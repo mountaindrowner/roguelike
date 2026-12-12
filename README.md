@@ -23,3 +23,9 @@ What the systems do:
 - **Growth.** Homes add capacity. A new goblin crawls out of the burrow every 18 s if there's a free bed and 2 food.
 - **Roar (Q).** Shakes the camera, sends out rings, and makes nearby goblins answer and work faster for 6 s.
 - **Hall interior.** Hold E at the Hall door to fade into a fire-lit room.
+
+## goblin-town/gallery.html
+
+This is an environment kit: every tree, building and prop from the trailer, grouped by area. The areas are the goblin village, blossom grove, Mistlands, mushroom wood, Cindermaw's lair, puzzle caves and hidden rooms, and the drowned temple. Each area opens with an animated scene, with its own lighting and particles, followed by a sheet of the individual sprites.
+
+`gallery.src.html` is the source. A build step puts the sprite code shared with `index.html` in place of the `/*SPRITES*/` marker and writes the result to `gallery.html`.
