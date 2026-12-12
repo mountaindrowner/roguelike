@@ -29,3 +29,9 @@ What the systems do:
 This is an environment kit: every tree, building and prop from the trailer, grouped by area. The areas are the goblin village, blossom grove, Mistlands, mushroom wood, Cindermaw's lair, puzzle caves and hidden rooms, and the drowned temple. Each area opens with an animated scene, with its own lighting and particles, followed by a sheet of the individual sprites.
 
 `gallery.src.html` is the source. A build step puts the sprite code shared with `index.html` in place of the `/*SPRITES*/` marker and writes the result to `gallery.html`.
+
+## goblin-town/world.html: the 2.5D rebuild
+
+The trailer turned out to be 2.5D: a tilted perspective camera over a textured ground plane, upright pixel sprites, walls built as real blocks, grass tufts that stand up, point lights and fog, all rendered at low resolution and scaled up. `world.html` rebuilds that with Three.js r128 (loaded from cdnjs). It has eight walkable areas and a procedural soundtrack with ambience for each area. Build it with `python3 goblin-town/build.py`, which assembles `world.html` and `gallery.html` from their `.src.html` templates plus the shared sprite code.
+
+`goblin-town/compare/` is a page that puts trailer frames side by side with the flat and 2.5D versions. It also includes the skull and grass close-ups and the soundtrack analysis.

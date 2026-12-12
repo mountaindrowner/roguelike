@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goblin Hollow: video vs recreation</title>
+<meta name="claude:search" content="A side-by-side comparison of frames from a pixel-art goblin village and dungeon game trailer against two code-drawn recreations: a flat 2D version and a 2.5D version rendered in 3D. It covers every area, a close look at the giant skull and the grass, the trailer's soundtrack analysis, and a live, walkable 2.5D diorama.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16121a;--ink:#eadfc4;--gold:#f0c860;--line:#3a3040;--card:#211b26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Pixelify Sans',system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 8px}
+h1{font-size:44px;line-height:1.05;margin:0 0 10px;color:var(--gold);font-weight:600;text-shadow:3px 3px 0 #000}
+h2{font-size:30px;line-height:1.1;margin:40px 0 6px;font-weight:600}
+h3{font-size:20px;margin:22px 0 6px;font-weight:600}
+p{max-width:72ch}
+nav{position:sticky;top:0;z-index:3;background:#16121af0;border-bottom:2px solid #2a2230}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 10px;border:2px solid var(--line);background:var(--card);font-size:14px}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+html{scroll-padding-top:64px}
+.live{border:3px solid #7a5434;box-shadow:0 0 0 2px #000;aspect-ratio:16/10;max-height:72vh;width:100%;background:#000}
+.live iframe{width:100%;height:100%;border:0;display:block}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.find div{background:var(--card);border:2px solid var(--line);padding:12px 14px}
+.find b{color:var(--gold);display:block;margin-bottom:4px;font-weight:600}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0;background:var(--card);border:2px solid var(--line)}
+figcaption{padding:6px 10px;font-size:14px;border-top:2px solid var(--line)}
+figure.vid{border-color:#7a5434}
+figure .none{aspect-ratio:16/10;display:grid;place-items:center;opacity:.55;font-size:14px;padding:12px;text-align:center}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 0;font-size:15px}
+.notes div{padding:8px 12px;border-left:4px solid var(--line);background:#1c1720}
+.notes .ok{border-color:#7ad06a}.notes .no{border-color:#e0704a}
+.bars{display:flex;align-items:flex-end;gap:2px;height:120px;background:var(--card);border:2px solid var(--line);padding:10px}
+.bars i{flex:1;background:#c8a070}.bars i.hot{background:#ff7a20}
+.ax{display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.facts div{background:var(--card);border:2px solid var(--line);padding:10px 12px}
+.facts strong{display:block;font-size:28px;color:var(--gold);line-height:1.1;font-weight:600}
+footer{padding:40px 0;opacity:.6;font-size:14px}
+@media(max-width:640px){.row,.row.four{grid-template-columns:minmax(0,1fr)}.row.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}}
+</style></head><body>
+<header class="wrap"><h1>Video vs recreation</h1>
+<p>Each row puts a frame from your trailer next to the two versions I drew in code: the first flat 2D pass, and the new 2.5D rebuild. The 2.5D version renders a real 3D scene at low resolution, so pixels stay chunky while depth, lighting and the camera work the way your game's do.</p></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+
+<section id="live"><h2>Walk it yourself</h2>
+<p>This is the 2.5D rebuild, running live. Use WASD to walk the Boss, drag to orbit, scroll to zoom, and the tabs to switch areas. Turn on Sound for the soundtrack and ambience.</p>
+<div class="live"><iframe src="world.html" title="Goblin Hollow 2.5D live diorama" loading="lazy"></iframe></div>
+<p><a href="world.html" style="color:var(--gold)">Open the 2.5D view on its own page</a></p></section>
+
+<section id="findings"><h2>What the video is really doing</h2>
+<p>Your trailer isn't flat top-down art. Several frames give it away, and these are the layers I rebuilt to match.</p>
+<div class="find">
+<div><b>A tilted perspective camera</b>The hidden room's side walls slant inward like a box seen in perspective, and the temple's floor tiles converge toward the back. It's a 3D camera looking down at roughly 45–50°.</div>
+<div><b>Upright sprites on a ground plane</b>Huts, trees, goblins and the skull are flat pixel cards standing on a textured floor and leaned toward the camera. Things near the bottom of the frame are drawn bigger: the fences and pillars in the temple, and the canopy at the bottom of the village.</div>
+<div><b>Walls are real blocks</b>The lava cliffs, sandstone walls and temple walls have lit tops and shaded front faces with thickness. They're textured 3D boxes, not painted strips.</div>
+<div><b>Grass with height</b>The ground is covered in small tufts that stand up off the floor: snowy clumps in the Mistlands, ember grass in the lair, seaweed-dark grass in the temple. It isn't just speckle painted onto the ground.</div>
+<div><b>Low-res render, real lights</b>The whole 3D frame is rendered small and scaled up, so the lights fall off in soft blocky steps. Lanterns, braziers, candles and lava are real point lights, and there's fog and a vignette for depth.</div>
+<div><b>Each area has its own colour grade</b>Warm olive for the village, pink for the grove, cold blue-white for the Mistlands, violet for the mushroom wood, red-black for the lair, amber for the caves and teal for the temple.</div>
+</div></section>
+
+<section id="village"><h2>Goblin village</h2>
+<div class="row"><figure class="vid"><img src="img/vid_village.jpg" alt="Trailer frame of the goblin village" loading="lazy"><figcaption>In the video · 0:00</figcaption></figure>
+<figure><img src="img/v1_village.jpg" alt="Flat 2D village recreation" loading="lazy"><figcaption>Flat 2D version</figcaption></figure>
+<figure><img src="img/v2_village.jpg" alt="2.5D village recreation" loading="lazy"><figcaption>2.5D rebuild</figcaption></figure></div>
+<div class="notes"><div class="ok">These match: the red-roofed hall with purple banners, the crowned Idol, yellow and green tents, the crystal, the smelter, lanterns, twisted trees, and the big pale canopy close to the camera.</div><div class="no">These are still off: your village is much denser, with crops, wells and more homes packed in, and your camera sits closer. Your hall roof also has more tile detail.</div></div></section>
+
+<section id="blossom"><h2>Blossom grove</h2>
+<div class="row"><figure class="vid"><img src="img/vid_blossom.jpg" alt="Trailer frame of pink cherry trees" loading="lazy"><figcaption>In the video · 0:08</figcaption></figure>
+<figure><img src="img/v1_blossom.jpg" alt="Flat blossom recreation" loading="lazy"><figcaption>Flat 2D version</figcaption></figure>
+<figure><img src="img/v2_blossom.jpg" alt="2.5D blossom recreation" loading="lazy"><figcaption>2.5D rebuild</figcaption></figure></div>
+<div class="notes"><div class="ok">These match: the scalloped pink lobes, each with its own dark outline, the painted totem poles (blue orb, gold star, red crest), the lantern and the rope line to the crates.</div><div class="no">These are still off: your cherry trees are bigger and fill the foreground, and their lobes are larger and fewer. The grass in your grove is a brighter, cleaner green.</div></div></section>
+
+<section id="mist"><h2>The Mistlands</h2>
+<div class="row"><figure class="vid"><img src="img/vid_mist.jpg" alt="Trailer frame of the Mistlands with a giant skull" loading="lazy"><figcaption>In the video · 0:09</figcaption></figure>
+<figure><img src="img/v1_mist.jpg" alt="Flat Mistlands recreation" loading="lazy"><figcaption>Flat 2D version (now with the new skull)</figcaption></figure>
+<figure><img src="img/v2_mist.jpg" alt="2.5D Mistlands recreation" loading="lazy"><figcaption>2.5D rebuild</figcaption></figure></div>
+<div class="row two"><figure class="vid"><img src="img/vid_snowfight.jpg" alt="Trailer frame of snow combat" loading="lazy"><figcaption>In the video · 0:12, snowfield combat</figcaption></figure><figure><div class="none">Combat isn't rebuilt yet: the creatures, health bars, damage numbers and R/T/C ability slots.</div><figcaption>Not built</figcaption></figure></div>
+<div class="notes"><div class="ok">These match: the stone wall along the back, the graves, the purple portal door, snowy bushes, the lantern, the iron cage, the standing stone, and the snowy tufts with height.</div><div class="no">These are still off: your snow has a creamier, warmer grey, and the bushes in your snowfield are blue-green clumps with more of them.</div></div></section>
+
+<section id="skull"><h2>The giant skull, up close</h2>
+<p>You were right: my first skull looked nothing like yours. Yours is a hollow bone you can see through. The eye sockets and nostrils are open holes showing the snow and wall behind them, the shading is smooth bands with a red-brown left side, the teeth are a few big broken ones, and a long tusk runs off to the lower right. A lantern hangs in the right socket.</p>
+<div class="row four"><figure class="vid"><img src="img/vid_skull.jpg" alt="Trailer close-up of the giant skull" loading="lazy"><figcaption>In the video</figcaption></figure>
+<figure><img src="img/old_skull.png" alt="Earlier skull attempt" loading="lazy"><figcaption>My earlier skull</figcaption></figure>
+<figure><img src="img/v1_skull_sprite.png" alt="New skull sprite" loading="lazy"><figcaption>New skull sprite</figcaption></figure>
+<figure><img src="img/v2_skull.jpg" alt="New skull standing in the 2.5D world" loading="lazy"><figcaption>New skull in 2.5D: see-through sockets</figcaption></figure></div>
+<div class="notes"><div class="ok">These match now: the open sockets and nostrils, the banded shading lit from the top right, the dark left side, the big broken teeth, a single tusk and the lantern in the socket.</div><div class="no">These are still off: your skull is turned slightly, so the jaw sits lower right and the left side is deeper in shadow, and it's even bigger in the frame.</div></div></section>
+
+<section id="grass"><h2>Ground and grass texture</h2>
+<div class="row two"><figure class="vid"><img src="img/vid_grass.jpg" alt="Trailer close-up of village ground" loading="lazy"><figcaption>In the video: dirt path, tufts and soft light pools</figcaption></figure>
+<figure><img src="img/v2_grass.jpg" alt="2.5D grass close-up" loading="lazy"><figcaption>2.5D rebuild: standing tufts, noise ground, lantern light</figcaption></figure></div>
+<p>The ground is built in four layers: two-octave value noise with per-pixel dither on the floor texture, painted flowers and pebbles, about 1,500 upright tuft sprites that catch the light, and soft blob shadows under every object.</p></section>
+
+<section id="shroom"><h2>Mushroom wood</h2>
+<div class="row"><figure class="vid"><img src="img/vid_shroom.jpg" alt="Trailer frame of the mushroom wood" loading="lazy"><figcaption>In the video · 0:11</figcaption></figure>
+<figure><img src="img/v1_shroom.jpg" alt="Flat mushroom wood" loading="lazy"><figcaption>Flat 2D version</figcaption></figure>
+<figure><img src="img/v2_shroom.jpg" alt="2.5D mushroom wood" loading="lazy"><figcaption>2.5D rebuild</figcaption></figure></div>
+<div class="notes"><div class="ok">These match: the giant pink and teal mushrooms, the striped merchant stall, the orange campfire clearing, the blue lamp, the little purple mushrooms and the violet grade.</div><div class="no">These are still off: your wood has a dense wall of round grey-violet trees across the back, and a teal stream crossing on the left.</div></div></section>
+
+<section id="lava"><h2>Cindermaw's lair</h2>
+<div class="row"><figure class="vid"><img src="img/vid_lava.jpg" alt="Trailer frame of the lava lair with the red dragon" loading="lazy"><figcaption>In the video · 0:14</figcaption></figure>
+<figure><img src="img/v1_lava.jpg" alt="Flat lava lair" loading="lazy"><figcaption>Flat 2D version</figcaption></figure>
+<figure><img src="img/v2_lava.jpg" alt="2.5D lava lair" loading="lazy"><figcaption>2.5D rebuild</figcaption></figure></div>
+<div class="notes"><div class="ok">These match: the cliff walls as real blocks with glowing veins, a raised ledge on the left, skull torches, braziers, the rune door, the horned arch, the rusted fence, ember grass, and lava pools that light the floor.</div><div class="no">These are still off: Cindermaw the dragon, its fire-zone circles and its health bar aren't built yet. Your lair is also redder and hazier overall.</div></div></section>
+
+<section id="cave"><h2>Puzzle cave & hidden room</h2>
+<div class="row"><figure class="vid"><img src="img/vid_cave.jpg" alt="Trailer frame of candle pillars" loading="lazy"><figcaption>In the video · 0:17</figcaption></figure>
+<figure><img src="img/v1_cave.jpg" alt="Flat puzzle cave" loading="lazy"><figcaption>Flat 2D version</figcaption></figure>
+<figure><img src="img/v2_cave.jpg" alt="2.5D puzzle cave" loading="lazy"><figcaption>2.5D rebuild</figcaption></figure></div>
+<div class="row two"><figure class="vid"><img src="img/vid_room.jpg" alt="Trailer frame of the hidden room" loading="lazy"><figcaption>In the video · 0:20, the hidden room</figcaption></figure>
+<figure><img src="img/v2_room.jpg" alt="2.5D hidden room" loading="lazy"><figcaption>2.5D rebuild: walls slant in perspective, like yours</figcaption></figure></div>
+<div class="notes"><div class="ok">These match: the four candle pillars, the sandstone walls built as blocks with glowing cracks, and the hidden room's plank back wall with shelves, the slanted side walls, bunks, chest, rug and warm lantern light.</div><div class="no">These are still off: your cave floor outside the room is big dark flagstones, and your room is brighter and more saturated orange.</div></div></section>
+
+<section id="temple"><h2>Drowned temple</h2>
+<div class="row"><figure class="vid"><img src="img/vid_temple.jpg" alt="Trailer frame of the temple pond" loading="lazy"><figcaption>In the video · 0:21</figcaption></figure>
+<figure><img src="img/v1_temple.jpg" alt="Flat temple" loading="lazy"><figcaption>Flat 2D version</figcaption></figure>
+<figure><img src="img/v2_temple.jpg" alt="2.5D temple" loading="lazy"><figcaption>2.5D rebuild</figcaption></figure></div>
+<div class="row two"><figure class="vid"><img src="img/vid_arena.jpg" alt="Trailer frame of the raid boss arena" loading="lazy"><figcaption>In the video · 0:23, raid fight with Ebb, the Blade</figcaption></figure><figure><div class="none">Raid bosses aren't built yet: The Maw, Ebb the Blade and Old Fathom, plus their attacks and boss bars.</div><figcaption>Not built</figcaption></figure></div>
+<div class="notes"><div class="ok">These match: the tiled floor converging in perspective, the glowing pond with its light shaft, the teal fences, lamp pillars, carved medallions, well, tomb, shrine and dragon statues.</div><div class="no">These are still off: your pond has a frothy foam edge, and your temple walls have more alcoves and statues stacked behind them.</div></div></section>
+
+<section id="sound"><h2>Soundscape</h2>
+<p>I analyzed the trailer's audio track. It's a melodic soundtrack, not ambience: a plucked lead over warm bass, with accent hits on the scene cuts and a heavy, loud section under the Cindermaw fight.</p>
+<div class="facts"><div><strong>~92 BPM</strong>The beat detector reads 184.6, which is double time.</div><div><strong>F major</strong>The strongest notes are C, F, G, A, D and B♭.</div><div><strong>400–1000 Hz</strong>That's where the lead melody sits, over strong bass.</div><div><strong>0:14.5–0:17</strong>The loudest stretch, about 4× the rest, during the lava boss.</div></div>
+<div class="bars" id="bars" aria-label="Loudness every half second"></div><div class="ax"><span>0:00</span><span>0:06</span><span>0:12</span><span>0:18</span><span>0:25</span></div>
+<figure style="margin-top:12px"><img src="img/spectrogram.jpg" alt="Spectrogram of the trailer audio" loading="lazy"><figcaption>Spectrogram: the flat lines are held melody notes, and the bright block from 14.5 to 17 s is the lava section.</figcaption></figure>
+<h3>What the 2.5D view plays</h3>
+<p>It plays an original procedural score in the same spirit, not a copy of the track. Each area gets its own tempo and chords:</p>
+<div class="notes"><div><b>Village & grove:</b> 92 BPM in F major, with plucked triangle leads, a soft pad, bass and light hats, plus crickets and birds.</div><div><b>Mistlands:</b> 80 BPM, with sparse sine bells and a wind bed.</div><div><b>Mushroom wood:</b> 86 BPM in D minor colours, with fire crackle and crickets.</div><div><b>Cindermaw's lair:</b> 120 BPM, low and heavy, with kick and snare hits, a lava rumble and crackle.</div><div><b>Caves:</b> 76 BPM, with echoing water drips.</div><div><b>Drowned temple:</b> 70 BPM, low and slow, with a drone and drips.</div></div></section>
+
+<section id="feel"><h2>The feel</h2>
+<p>As I see it, what makes your game feel the way it does is the contrast. Small warm pools of lantern and fire light sit against a cooler, darker ground. The camera is close and tilted, so every area reads like a little toy diorama. Things keep moving: drifting motes, fireflies, swaying banners, smoke. And each area is soaked in one colour so you know where you are without reading anything. Those are the four things the 2.5D rebuild leans on, and they're the biggest change from my flat first pass.</p></section>
+
+<section id="next"><h2>Still to build</h2>
+<div class="notes"><div class="no">Characters and creatures: the goblin crew, snow creatures, Cindermaw, The Maw, Ebb the Blade and Old Fathom.</div><div class="no">The combat HUD: R/T/C ability slots, boss health bars, damage numbers and attack telegraphs.</div><div class="no">The town's systems (building, jobs, roar) moved into the 2.5D renderer.</div><div class="no">Denser set dressing in every area, to match how packed your scenes are.</div></div></section>
+</main>
+<footer class="wrap">Video frames come from your uploaded trailer. Every recreation is drawn in code, with no image files.</footer>
+<script>
+{
+const secs=[['live','Live 2.5D'],['findings','What it does'],['village','Village'],['blossom','Grove'],['mist','Mistlands'],['skull','Skull'],['grass','Grass'],['shroom','Mushroom wood'],['lava','Lair'],['cave','Caves'],['temple','Temple'],['sound','Sound'],['feel','Feel'],['next','To build']];
+document.getElementById('nav').innerHTML=secs.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('');
+const L=[.08,.04,.03,.03,.03,.04,.03,.10,.10,.03,.04,.04,.04,.03,.04,.08,.10,.03,.03,.03,.02,.03,.04,.05,.05,.13,.13,.08,.08,.34,.35,.41,.40,.36,.11,.08,.04,.04,.05,.04,.04,.03,.09,.08,.04,.03,.10,.04,.04,.08,.24];
+document.getElementById('bars').innerHTML=L.map((v,i)=>`<i class="${v>.3?'hot':''}" style="height:${Math.round(v/.41*100)}%" title="${(i/2).toFixed(1)}s"></i>`).join('');
+}
+</script></body></html>

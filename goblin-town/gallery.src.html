@@ -78,16 +78,31 @@ const grave=(cross)=>mk(14,20,({R,P,E2})=>{R(2,6,10,14,K.s1);R(3,4,8,2,K.s1);R(4
 const cage=mk(30,30,({R,P})=>{R(0,0,30,3,K.s1);R(0,0,30,1,K.s2);R(0,27,30,3,K.s0);for(let x=2;x<29;x+=4){R(x,3,2,24,K.s1);R(x,3,1,24,K.s2)}R(0,13,30,2,K.s0);R(13,14,4,4,K.y1);R(0,0,30,1,'#eef4f8')});
 const standStone=mk(16,28,({R,P})=>{for(let y=0;y<28;y++){const hw=y<4?3+y:Math.min(7,6+(y>20?1:0));R(8-hw,y,hw*2,1,K.s1);R(8-hw,y,2,1,K.s0);P(8+hw-2,y,K.s2)}R(4,8,2,6,'#5a7a5a');R(9,14,3,2,'#5a7a5a');R(5,0,6,2,'#eef4f8')});
 const portal=mk(30,34,({R,P,C,E2})=>{R(2,12,26,22,K.s1);E(P,15,12,13,12,K.s1);R(5,14,20,20,K.p1);E(P,15,14,10,9,K.p1);E(P,15,14,8,7,K.p2);R(7,14,16,20,K.p2);R(14,5,2,29,K.p0);R(7,20,16,2,K.p0);P(10,10,K.p4);P(11,9,K.p3);R(8,24,6,1,K.p3);R(0,31,30,3,K.s0);R(13,0,4,3,K.y1);R(14,3,2,2,K.y2)});
-const giantSkull=mk(106,86,({R,P,L})=>{const B0='#6e4e30',B1='#a8804e',B2='#d2ac74',B3='#eed4a2',H='#241612';
-  E(P,50,34,38,32,B1);E(P,47,31,35,28,B2);E(P,40,20,20,12,B3);E(P,52,58,26,16,B1);E(P,50,56,23,13,B2);
-  E(P,34,36,10,11,B0);E(P,34,37,8,9,H);E(P,64,36,10,11,B0);E(P,64,37,8,9,H);P(30,33,'#5a4a3a');P(68,40,K.y2);P(68,41,K.y1);
-  for(let y=46;y<55;y++){const hw=Math.floor((y-46)/3);R(48-hw,y,hw*2+3,1,H)}
-  R(30,61,40,2,B0);for(let x=32;x<68;x+=4){R(x,63,3,6,B3);R(x+3,63,1,6,B0)}R(35,63,4,13,B3);R(35,63,1,13,B2);R(61,63,4,13,B3);P(36,75,B2);P(62,75,B2);
-  L(22,18,30,26,B0);L(30,26,28,32,B0);L(60,6,64,14,B0);L(70,50,76,46,B0);
-  for(let t=0;t<=1;t+=.02){const x=74+Math.sin(t*2.4)*24,y=58-t*48;R(x,y,3,3,t>.8?B3:B2);P(x,y+2,B0)}
-  for(let t=0;t<=1;t+=.02){const x=84-t*40+Math.sin(t*3)*4,y=66+t*12;R(x,y,3,2,B2);P(x,y+1,B1)}
-  for(let t=0;t<=1;t+=.02){const x=24-Math.sin(t*2.4)*22,y=58-t*48;R(x,y,3,3,t>.8?B3:B2);P(x+2,y+2,B0)}
-  E(P,47,4,16,2,'#eef4f8');E(P,30,9,6,1,'#eef4f8');E(P,66,8,7,1,'#eef4f8')});
+const giantSkull=mk(128,108,({R,P,L,g})=>{
+  const ramp=['#7a3a2a','#9a5038','#b87a52','#d4a272','#e6c08c','#f4dcb0'];
+  const Lv=[.45,-.55,.7],ln=Math.hypot(...Lv);
+  const shade=(nx,ny)=>{const nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny));const l=(nx*Lv[0]+ny*Lv[1]+nz*Lv[2])/ln;return ramp[clamp(Math.floor((l+.55)*3.6),0,5)]};
+  for(let y=0;y<108;y++)for(let x=0;x<128;x++){
+    let nx=(x-62)/52,ny=(y-46)/44;const inC=nx*nx+ny*ny<=1;
+    const jx=(x-62)/36,jy=(y-82)/16;const inJ=jx*jx+jy*jy<=1&&y>64;
+    if(inC)P(x,y,shade(nx*.95,ny*.95));else if(inJ)P(x,y,shade(jx*.8,jy*.25-.1))}
+  for(let y=6;y<70;y++)for(let x=10;x<26;x++){const nx=(x-62)/52,ny=(y-46)/44;if(nx*nx+ny*ny<=1&&(x-10)<(y*.25))P(x,y,ramp[0])}
+  const crack=(pts)=>{for(let i=0;i<pts.length-1;i++){L(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],'#5a2c1e');L(pts[i][0]+1,pts[i][1],pts[i+1][0]+1,pts[i+1][1],ramp[5])}};
+  crack([[40,8],[46,18],[43,26],[50,34]]);crack([[20,40],[28,46],[26,54]]);crack([[92,20],[98,30],[104,32]]);crack([[30,76],[36,84],[34,92]]);
+  R(30,82,66,3,ramp[2]);R(30,82,66,1,'#5a2c1e');
+  for(let t=0;t<=1;t+=.01){const x=92+t*34,y=86+Math.sin(t*2.6)*-6+t*16,w=Math.round(5-t*4);R(x,y,2,w,t>.85?ramp[5]:ramp[4]);P(x,y+w,ramp[2])}
+  g.globalCompositeOperation='destination-out';g.fillStyle='#000';
+  const hole=(cx,cy,rx,ry)=>{g.beginPath();g.ellipse(cx+1,cy+1,rx,ry,0,0,6.283);g.fill()};
+  hole(42,50,14,15);hole(84,48,13,14);
+  g.beginPath();g.moveTo(57,60);g.lineTo(50,76);g.lineTo(58,79);g.lineTo(63,63);g.fill();
+  g.beginPath();g.moveTo(68,60);g.lineTo(76,76);g.lineTo(69,79);g.lineTo(65,63);g.fill();
+  g.beginPath();g.moveTo(31,87);g.lineTo(96,87);g.lineTo(96,110);g.lineTo(31,110);g.fill();
+  g.globalCompositeOperation='source-over';
+  const TEETH=[[34,8,20,1],[45,9,9,0],[57,8,14,2],[68,9,6,1],[80,9,18,0]];
+  for(const[tx,tw,tl,jag]of TEETH)for(let y=84;y<84+tl;y++){const taper=y>84+tl-5?Math.floor((y-(84+tl-5))*.8):0;for(let x=tx+taper;x<tx+tw-taper+(jag===2?-1:0);x++){const tip=y===84+tl-1&&(x+jag)%3===0;if(!tip)P(x,y,x===tx+taper?ramp[3]:x>=tx+tw-taper-2?ramp[2]:ramp[5-((y-84)>tl*.6?1:0)])}}
+  for(const[cx,cy,rx,ry]of[[42,50,14,15],[84,48,13,14]]){for(let a=Math.PI*.9;a<Math.PI*2.1;a+=.03)P(cx+Math.cos(a)*(rx+1),cy+Math.sin(a)*(ry+1),ramp[1])}
+  P(88,56,K.y2);P(88,57,K.y1);P(89,57,K.y2);
+});
 const icePond=mk(44,16,({R,P})=>{E(P,22,8,21,7,'#8ab8d0');E(P,22,8,18,5,'#a8d0e2');for(let i=0;i<5;i++)R(8+i*7,4+i%3*2,4,1,'#e4f4fa');P(30,10,'#6a98b0')});
 
 // ===== mushroom wood =====
