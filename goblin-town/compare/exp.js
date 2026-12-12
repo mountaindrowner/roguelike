@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs');
+const L=JSON.parse(fs.readFileSync(__dirname+'/list.json'));
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/fonts\.(googleapis|gstatic)/,r=>r.fulfill({body:''}));
+await p.goto('file:///tmp/claude-0/s/651263914179/scratchpad/asset/gal_tmp.html');await p.waitForTimeout(800);
+const req=L.filter(r=>r[4]).map(r=>[r[0],r[1],r[4],r[5]]);
+const res=await p.evaluate(req=>req.map(([a,n,ar,it])=>{const A=window.__A.find(x=>x.id===ar);const I=A&&A.items.find(i=>i[0]===it);if(!I)return null;let c=I[1];if(Array.isArray(c))c=c[0];return c.toDataURL()}),req);
+const out='/home/user/roguelike/goblin-town/compare/img/a/';
+req.forEach((r,i)=>{if(!res[i]){console.log('MISSING',r);return}const slug=(r[0]+' '+r[1]).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');fs.writeFileSync(out+'o_'+slug+'.png',Buffer.from(res[i].split(',')[1],'base64'))});
+console.log('ERRORS',errs);await b.close()})();

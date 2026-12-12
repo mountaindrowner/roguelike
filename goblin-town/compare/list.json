@@ -1,0 +1,977 @@
+[
+[
+"village",
+"Goblin Hall",
+"0.3",
+[
+220,
+42,
+155,
+123
+],
+"village",
+"Goblin Hall",
+"Same red split roof, sun emblem, purple-banner doors and stone footing. Theirs is wider, with a second gable on the right.",
+"d"
+],
+[
+"village",
+"Goblin Hut (yellow tent)",
+"0.3",
+[
+380,
+220,
+70,
+80
+],
+"village",
+"Goblin Hut",
+"Same A-frame straw tent, but theirs has crossed timber poles, lit trim and straw texture. Ours is a plain yellow triangle.",
+"d"
+],
+[
+"village",
+"Longhouse",
+"0.3",
+[
+457,
+185,
+119,
+80
+],
+"village",
+"Longhouse",
+"A round-roof timber house with pumpkins out front. Ours has a flatter roof.",
+"d"
+],
+[
+"village",
+"Thatched house",
+"0.3",
+[
+300,
+310,
+195,
+85
+],
+"village",
+"Longhouse",
+"Large thatched roof with a gable window. We have no separate sprite for it, so the longhouse stands in.",
+"d"
+],
+[
+"village",
+"Mist Crystal",
+"0.3",
+[
+410,
+117,
+40,
+53
+],
+"village",
+"Mist Crystal",
+"Same purple, but theirs is a cluster of several facets on a stone base. Ours is a single shard.",
+"d"
+],
+[
+"village",
+"Idol of the King",
+"0.3",
+[
+385,
+170,
+42,
+60
+],
+"village",
+"Idol of the King",
+"Crowned green goblin bust on a post. Close match.",
+"c"
+],
+[
+"village",
+"Watchtower",
+"0.3",
+[
+530,
+85,
+46,
+115
+],
+"village",
+"Watchtower",
+"Red-roof hut on stilts with a ladder. Close match.",
+"c"
+],
+[
+"village",
+"Farm plot",
+"0.3",
+[
+115,
+242,
+135,
+53
+],
+"village",
+"Farm Plot",
+"Tilled rows with sprouts and a green progress bar. Ours is drawn at a growth stage, without the bar.",
+"d"
+],
+[
+"village",
+"Woodpile / stockpile",
+"0.3",
+[
+75,
+145,
+70,
+55
+],
+"village",
+"Stockpile",
+"Theirs is a stack of round log ends. Ours is crates and logs.",
+"d"
+],
+[
+"village",
+"War banner",
+"0.3",
+[
+160,
+180,
+25,
+55
+],
+"village",
+"War Banner",
+"Red banner with a gold sun on a pole. Close match.",
+"c"
+],
+[
+"village",
+"Skull totem",
+"0.3",
+[
+195,
+145,
+65,
+65
+],
+"village",
+"Skull Totem",
+"Theirs is a wide rack of hanging skulls. Ours is a single totem pole.",
+"d"
+],
+[
+"village",
+"Smelter",
+"6.4",
+[
+102,
+210,
+140,
+160
+],
+"village",
+"Smelter",
+"Grey stone chimney, glowing fire mouth and a red awning. Close match.",
+"c"
+],
+[
+"village",
+"Shaman hut (green tent)",
+"6.4",
+[
+305,
+250,
+75,
+120
+],
+"village",
+"Shaman Hut",
+"Both are green tents with antlers. Theirs adds white rune marks and a skull at the peak.",
+"d"
+],
+[
+"village",
+"Burrow",
+"6.4",
+[
+80,
+97,
+55,
+30
+],
+"village",
+"Burrow",
+"A dirt mound with a dark hole. Close match.",
+"c"
+],
+[
+"village",
+"Canopy tree (foreground)",
+"0.3",
+[
+0,
+435,
+300,
+55
+],
+"village",
+"Canopy tree",
+"Big pale-green lobes framing the bottom of the shot. Close match.",
+"c"
+],
+[
+"village",
+"Blue-roof cottage",
+"0.3",
+[
+15,
+65,
+105,
+65
+],
+null,
+null,
+"Not built yet.",
+"m"
+],
+[
+"village",
+"Brick kiln",
+"6.4",
+[
+475,
+102,
+65,
+115
+],
+null,
+null,
+"Not built yet.",
+"m"
+],
+[
+"blossom",
+"Cherry tree",
+"8.2",
+[
+300,
+10,
+230,
+155
+],
+"blossom",
+"Wide cherry",
+"Pink lobes, each with a dark outline, over twisted trunks. Close match.",
+"c"
+],
+[
+"blossom",
+"Orb totem",
+"8.2",
+[
+165,
+10,
+40,
+140
+],
+"blossom",
+"Orb totem",
+"Striped pole with a blue ring on top. Ours adds a carved face at the base.",
+"c"
+],
+[
+"blossom",
+"Star totem",
+"8.2",
+[
+222,
+20,
+45,
+158
+],
+"blossom",
+"Star totem",
+"Gold star, crossbar and antlers. Close match.",
+"c"
+],
+[
+"blossom",
+"Crest totem",
+"8.2",
+[
+297,
+47,
+28,
+103
+],
+"blossom",
+"Crest totem",
+"Theirs has a big red crest spread like wings over a pale pole. Ours is smaller and thinner.",
+"d"
+],
+[
+"blossom",
+"Lantern post",
+"8.2",
+[
+265,
+160,
+40,
+80
+],
+"blossom",
+"Lantern",
+"Hooked post with a hanging yellow lantern. Close match.",
+"c"
+],
+[
+"blossom",
+"Pale bush",
+"8.2",
+[
+330,
+160,
+105,
+35
+],
+"blossom",
+"Pale bush",
+"Low cream-green shrubs. Close match.",
+"c"
+],
+[
+"blossom",
+"Rope line & crates",
+"8.2",
+[
+400,
+225,
+176,
+80
+],
+"blossom",
+"Rope post & crates",
+"Post and rope running to orange supply crates. Close match.",
+"c"
+],
+[
+"mist",
+"Giant skull",
+"9.4",
+[
+220,
+0,
+280,
+195
+],
+"mist",
+"Giant skull",
+"Hollow eyes, a lantern in one socket, broken teeth and one tusk. Theirs curls a long horn round the right side.",
+"d"
+],
+[
+"mist",
+"Portal door",
+"9.4",
+[
+97,
+100,
+68,
+95
+],
+"mist",
+"Portal door",
+"Purple arched door in both. Theirs stands between skull posts with a lantern above and a chest in front. Ours is the door alone.",
+"d"
+],
+[
+"mist",
+"Gravestone",
+"9.4",
+[
+200,
+115,
+30,
+50
+],
+"mist",
+"Gravestone",
+"Theirs is a carved headstone with a cross-shaped top and a base. Ours is a plain slab.",
+"d"
+],
+[
+"mist",
+"Snowy bush",
+"9.4",
+[
+190,
+190,
+85,
+55
+],
+"mist",
+"Snowy bush",
+"Theirs are small olive shrubs on visible stems, lightly dusted. Ours is a rounder lump with heavy snow caps.",
+"d"
+],
+[
+"mist",
+"Iron cage",
+"9.4",
+[
+260,
+320,
+90,
+75
+],
+"mist",
+"Iron cage",
+"Barred iron cage. Close match.",
+"c"
+],
+[
+"mist",
+"Standing stone",
+"9.4",
+[
+200,
+340,
+50,
+55
+],
+"mist",
+"Standing stone",
+"Theirs is a squat, rounded tan boulder. Ours is a tall grey slab with moss.",
+"d"
+],
+[
+"mist",
+"Pine",
+"14.2",
+[
+45,
+30,
+90,
+120
+],
+"mist",
+"Tall pine",
+"Dark teal pine with snow. Theirs has softer, cloudier tiers.",
+"d"
+],
+[
+"mist",
+"Snow pine",
+"14.2",
+[
+520,
+255,
+56,
+115
+],
+"mist",
+"Pine",
+"Stacked tiers with heavy snow. Close match.",
+"c"
+],
+[
+"mist",
+"Ice spike",
+"14.2",
+[
+170,
+165,
+20,
+30
+],
+"mist",
+"Ice spike",
+"Pale blue icicle shard. Close match.",
+"c"
+],
+[
+"shroom",
+"Pink giant mushroom",
+"11.0",
+[
+85,
+55,
+85,
+90
+],
+"shroom",
+"Pink giant mushroom",
+"Pink cap on a pale stem. Close match.",
+"c"
+],
+[
+"shroom",
+"Teal giant mushroom",
+"11.0",
+[
+0,
+140,
+38,
+85
+],
+"shroom",
+"Teal giant mushroom",
+"Teal cap. Only part of it is in frame.",
+"d"
+],
+[
+"shroom",
+"Little mushrooms",
+"11.0",
+[
+320,
+80,
+80,
+45
+],
+"shroom",
+"Little mushrooms",
+"Spotted purple caps. Close match.",
+"c"
+],
+[
+"shroom",
+"Merchant stall",
+"11.0",
+[
+37,
+305,
+85,
+90
+],
+"shroom",
+"Merchant stall",
+"Red-and-cream striped awning over a wooden counter. Close match.",
+"c"
+],
+[
+"shroom",
+"Campfire",
+"11.0",
+[
+510,
+170,
+30,
+25
+],
+"shroom",
+"Campfire",
+"Small fire on a ring of stones. Close match.",
+"c"
+],
+[
+"shroom",
+"Blue lamp",
+"11.0",
+[
+262,
+340,
+28,
+55
+],
+"shroom",
+"Blue lamp",
+"Theirs is a pale blue globe sitting on top of a dark post, with a warm glow below. Ours hangs from a hooked post.",
+"d"
+],
+[
+"shroom",
+"Bone pile",
+"11.0",
+[
+525,
+210,
+50,
+28
+],
+"shroom",
+"Bone pile",
+"Theirs is a heap of chunky pale bones. Ours is a flat skeleton lying down.",
+"d"
+],
+[
+"shroom",
+"Bench",
+"0.3",
+[
+57,
+305,
+63,
+25
+],
+"shroom",
+"Bench",
+"Wooden plank bench. Close match.",
+"c"
+],
+[
+"lava",
+"Cracked lava wall",
+"15.6",
+[
+0,
+30,
+150,
+120
+],
+"lava",
+"Cracked lava wall",
+"Both are dark rock with orange seams, but theirs is a rough cliff of rock layers. Ours is a row of blocks.",
+"d"
+],
+[
+"lava",
+"Burnt tree",
+"15.6",
+[
+0,
+0,
+100,
+75
+],
+"lava",
+"Burnt tree",
+"Bare red branches. Close match.",
+"c"
+],
+[
+"lava",
+"Crates & jar",
+"15.6",
+[
+72,
+145,
+100,
+62
+],
+"lava",
+"Crates & jar",
+"Two crates, a clay jar and a lantern box. Close match.",
+"c"
+],
+[
+"lava",
+"Skull torch",
+"15.6",
+[
+338,
+270,
+25,
+50
+],
+"lava",
+"Skull torch",
+"Skull on a pole with a flame. Close match.",
+"c"
+],
+[
+"lava",
+"Lava pool",
+"15.6",
+[
+198,
+280,
+52,
+26
+],
+"lava",
+"Lava pool",
+"Bright orange oval pool. Close match.",
+"c"
+],
+[
+"lava",
+"Rusted fence",
+"15.6",
+[
+450,
+30,
+75,
+40
+],
+"lava",
+"Rusted fence",
+"Tall rusted iron bars. Close match.",
+"c"
+],
+[
+"lava",
+"Horned arch",
+"15.6",
+[
+330,
+52,
+50,
+35
+],
+"lava",
+"Horned arch",
+"Theirs is dark red horns curling round a dark doorway. Ours is pale bone.",
+"d"
+],
+[
+"lava",
+"Cindermaw (boss)",
+"15.6",
+[
+325,
+130,
+105,
+75
+],
+null,
+null,
+"Not built yet: the boss characters are still missing.",
+"m"
+],
+[
+"cave",
+"Candle pillar",
+"17.6",
+[
+190,
+110,
+35,
+85
+],
+"cave",
+"Candle pillar (lit)",
+"Stone pillar with a bright flame. Close match.",
+"c"
+],
+[
+"cave",
+"Sandstone wall",
+"17.6",
+[
+50,
+25,
+150,
+275
+],
+"cave",
+"Sandstone wall",
+"Stepped orange rock face. Ours is one block; theirs is a whole cliff.",
+"d"
+],
+[
+"cave",
+"Ore boulder",
+"17.6",
+[
+500,
+42,
+70,
+55
+],
+"cave",
+"Ore boulder",
+"This big one in the shot is smooth orange-lit rock. A smaller boulder nearby has gold flecks like ours.",
+"d"
+],
+[
+"cave",
+"Stalagmite",
+"17.6",
+[
+155,
+210,
+30,
+60
+],
+"cave",
+"Stalagmite",
+"Pointed rock spire. Close match.",
+"c"
+],
+[
+"cave",
+"Skull pike",
+"17.6",
+[
+0,
+145,
+35,
+140
+],
+"cave",
+"Skull pike",
+"Skull on a tall red stake. Close match.",
+"c"
+],
+[
+"cave",
+"Bunk beds",
+"20.3",
+[
+45,
+165,
+100,
+50
+],
+"cave",
+"Bunk bed",
+"Wooden bunks with green blankets. Close match.",
+"c"
+],
+[
+"cave",
+"Chest",
+"20.3",
+[
+215,
+175,
+45,
+58
+],
+"cave",
+"Chest",
+"Dark chest with a gold trim. Close match.",
+"c"
+],
+[
+"cave",
+"Rug",
+"20.3",
+[
+152,
+257,
+88,
+23
+],
+"cave",
+"Rug",
+"Red patterned rug. Close match.",
+"c"
+],
+[
+"temple",
+"Glowing pond",
+"21.6",
+[
+125,
+65,
+325,
+140
+],
+"temple",
+"Glowing pond",
+"Deep blue pool with a foam rim and a shaft of light. Close match.",
+"c"
+],
+[
+"temple",
+"Iron fence",
+"21.6",
+[
+82,
+270,
+183,
+70
+],
+"temple",
+"Iron fence",
+"Pale teal iron railing. Close match.",
+"c"
+],
+[
+"temple",
+"Lamp pillar",
+"21.6",
+[
+245,
+265,
+75,
+130
+],
+"temple",
+"Lamp pillar",
+"Round stone column with a lamp cap. Close match.",
+"c"
+],
+[
+"temple",
+"Dragon statue",
+"21.6",
+[
+420,
+305,
+156,
+95
+],
+"temple",
+"Dragon statue",
+"Coiled stone dragon with a wing. Theirs is cut off by the frame edge.",
+"d"
+],
+[
+"temple",
+"Carved medallion",
+"21.6",
+[
+5,
+70,
+45,
+45
+],
+"temple",
+"Carved medallion",
+"Round carved wall disc. Close match.",
+"c"
+],
+[
+"temple",
+"Well",
+"23.6",
+[
+300,
+125,
+65,
+85
+],
+"temple",
+"Well",
+"Theirs is an open square brick shaft with chains. Ours has a roof and a bucket.",
+"d"
+],
+[
+"temple",
+"Sealed tomb",
+"23.6",
+[
+300,
+255,
+90,
+85
+],
+"temple",
+"Sealed tomb",
+"Theirs is a wide stone box with a raised pyramid lid. Ours is narrower with a flared top.",
+"d"
+],
+[
+"temple",
+"Candle shrine",
+"23.6",
+[
+450,
+80,
+25,
+28
+],
+"temple",
+"Candle shrine",
+"Small candle cluster with a glow. Close match.",
+"c"
+]
+]
