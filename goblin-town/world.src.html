@@ -121,7 +121,7 @@ village:{name:'Goblin village',cap:'Build the <b>goblin village</b>',biome:'vill
   paths:[[0,-3,0,10,.5],[-14,0,14,0,.4],[0,1,6,3,.3],[0,1,-6,4,.3]],plaza:[0,0,1.8],
   build(){const L=[2.2,0xffb060,2.2,6];bb(S.hall,0,-4.5,{glow:.9});bb(S.tent,5,-4.8);bb(S.tentg,-4.2,-3.8);bb(S.crystal,3.4,-6,{glow:.8,light:[0,.9,0xa070ff,1.5,5]});bb(S.idol,2.6,-1.4);
     bb(S.banner,-1.3,-2.5);bb(S.banner,1.3,-2.5);bb(S.stock,-2.4,-2);bb(S.cauldron,-2.8,.6,{glow:true,light:[0,.4,0xff7a30,2.5,5]});decal(S.farm[3],-5.6,1.4);noGrass.push([-5.6,1.4,1.1,.6],[0,0,1.9,1.9]);
-    bb(S.smelter,5.2,3,{glow:true,light:[-.6,.8,0xff6a20,3.5,7]});bb(S.lumber,-8.5,-.8);bb(S.tower,8.4,-3.8);bb(S.long,-6.5,4.6,{glow:.8});bb(S.totem,-1.9,-3.3);bb(S.burrow,-5,-5.8);bb(S.sign,-9.5,1);
+    bb(S.smelter,5.2,3,{glow:true,light:[-.6,.8,0xff6a20,3.5,7]});bb(S.lumber,-8.5,-.8);bb(S.tower,8.4,-3.8);bb(S.long,-6.5,4.6,{glow:.8});bb(S.totem,-1.9,-3.3);bb(S.burrow,-5,-5.8);bb(S.sign,-9.5,1);bb(S.cottage,-10.4,-3.6,{glow:.8,light:[0,2.6,0xff9040,1.5,4]});bb(S.thatch,4.6,6.8,{glow:.6});bb(S.kiln,10.4,-.6,{glow:true,light:[0,.6,0xff6a20,2.5,5]});noGrass.push([4.6,6.8,2.2,.8]);
     for(const[x,z]of[[-1.2,1.2],[1.2,1.2],[-3.6,-1],[3.2,-.2],[0,4.5],[-7,2],[6.5,.6]])bb(S.lantern,x,z,{glow:true,light:[.25,1.25,0xffb060,2,5]});
     bb(S.dead[0],2.6,2.2);bb(S.dead[1],-7.8,-5.2);bb(S.dead[2],9.5,4.5);
     for(const[x,z,v]of[[-12,-7,0],[-9.5,-8.5,1],[11,-7.5,2],[12.5,-2,0],[-12.5,3,1],[11.5,6,2],[-3,-8.6,0],[6,-8.8,1]])bb(S.tree[v],x,z);
@@ -151,7 +151,7 @@ lava:{name:"Cindermaw's lair",cap:'Dungeons. Beat <b>guardians</b>',biome:'lava'
     bb(runeDoor,-2.5,-6.9,{glow:true,light:[0,.9,0xff4010,1.5,4]});bb(hornArch,2.5,-6.9);bb(rustFence,7,-6.9);
     for(const[x,z]of[[-6,-3],[5,-2.4],[-7.5,3.2],[1,5.5]])bb(skullTorch,x,z,{glow:true,light:[.1,1.6,0xff6a20,2.5,6]});
     for(const[x,z]of[[-3,-4],[3.6,-4.6]])bb(brazier,x,z,{glow:true,light:[.1,.9,0xff6a20,2.5,6]});
-    bb(lairCrates,-6.6,-5.2,{glow:.8});bb(redTree(5),8.5,1);bb(redTree(9),-7.5,6.5);
+    bb(lairCrates,-6.6,-5.2,{glow:.8});bb(cindermaw,1,-1.6,{glow:.5,light:[-1.2,1.2,0xff5010,2,5]});bb(redTree(5),8.5,1);bb(redTree(9),-7.5,6.5);
     for(const[x,z,rx,rz]of[[-3,1.5,1.1,.45],[4,3.5,1.3,.5],[0,6.5,1,.4],[7.5,6,.8,.35]]){surface(x,z,rx,rz,LV,1.2);lamp(x,.5,z,0xff5010,2.2,5)}}},
 cave:{name:'Puzzle cave',cap:'Puzzles and <b>hidden rooms</b>',biome:'cave',W:22,D:16,amb:[0x6a5038,.6],sun:[0xffd090,.25],fog:[0x1a1208,18,44],parts:'dust',music:'cave',
   build(){block(-8.5,-1,5,3,14,'sand',{glow:true});block(0,-7.2,22,2.4,1.6,'sand',{glow:true});block(9.5,0,3,1.2,16,'rock');

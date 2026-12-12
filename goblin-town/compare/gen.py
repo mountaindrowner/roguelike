@@ -5,10 +5,10 @@ def size(p):
     b=open(p,'rb').read(24);return struct.unpack('>II',b[16:24])
 NAMES={'village':'Goblin village','blossom':'Blossom grove','mist':'The Mistlands','shroom':'Mushroom wood','lava':"Cindermaw's lair",'cave':'Puzzle cave & hidden room','temple':'Drowned temple'}
 TIME={'0.3':'0:00','6.4':'0:06','8.2':'0:08','9.4':'0:09','11.0':'0:11','14.2':'0:14','15.6':'0:15','17.6':'0:17','20.3':'0:20','21.6':'0:21','23.6':'0:23'}
-cnt={'ok':0,'diff':0,'miss':0};secs=[]
+cnt={'ok':0,'diff':0,'miss':0};secs=[];fixed=0
 for area in NAMES:
     cards=[]
-    for a,name,t,box,oa,oi,note,rt in L:
+    for a,name,t,box,oa,oi,note,rt,bf in L:
         if a!=area:continue
         slug=re.sub(r'[^a-z0-9]+','_',(a+' '+name).lower()).strip('_')
         vw,vh=size(D+'v_'+slug+'.png')
@@ -20,8 +20,13 @@ for area in NAMES:
             ours=f'<div class="pane"><div class="box"><img src="img/a/o_{slug}.png" alt="Our sprite: {html.escape(oi)}" loading="lazy"></div><small>Ours · {html.escape(oi)} · {ow}×{oh}px</small></div>'
         else:
             ours='<div class="pane"><div class="box empty">Not built yet</div><small>Ours · none</small></div>'
-        cards.append(f'''<article class="pair {k}"><header><h3>{html.escape(name)}</h3><span class="tag {k}">{lab}</span></header>
-<div class="panes"><div class="pane vid"><div class="box"><img src="img/a/v_{slug}.png" alt="Trailer crop: {html.escape(name)}" loading="lazy"></div><small>Video · {TIME[t]} · {vw}×{vh}px</small></div>{ours}</div>
+        bef=''
+        if bf=='b':
+            bw,bh=size(D+'b_'+slug+'.png');bef=f'<div class="pane old"><div class="box"><img src="img/a/b_{slug}.png" alt="Our earlier sprite: {html.escape(name)}" loading="lazy"></div><small>Before · {bw}×{bh}px</small></div>'
+        elif bf=='none':bef='<div class="pane old"><div class="box empty">Didn\'t exist</div><small>Before · none</small></div>'
+        if bf: fixed+=1; ours=ours.replace('<small>Ours ·','<small>Now ·')
+        cards.append(f'''<article class="pair {k}{' fixed' if bf else ''}"><header><h3>{html.escape(name)}</h3><span class="tag {k}">{lab}</span>{'<span class="tag new">Redrawn</span>' if bf else ''}</header>
+<div class="panes{' three' if bf else ''}"><div class="pane vid"><div class="box"><img src="img/a/v_{slug}.png" alt="Trailer crop: {html.escape(name)}" loading="lazy"></div><small>Video · {TIME[t]} · {vw}×{vh}px</small></div>{bef}{ours}</div>
 <p>{html.escape(note)}</p></article>''')
     secs.append(f'<section id="{area}"><h2>{NAMES[area]}</h2><div class="pairs">{"".join(cards)}</div></section>')
 total=sum(cnt.values())
@@ -57,8 +62,15 @@ html{{scroll-padding-top:64px}}
 .pair header{{display:flex;justify-content:space-between;align-items:center;gap:8px}}
 .pair h3{{margin:0;font-size:19px;font-weight:600}}
 .tag{{font-size:13px;padding:2px 8px;border:2px solid;flex:none}}
+.pair header h3{{margin-right:auto}}
 .tag.ok{{color:var(--ok)}}.tag.diff{{color:var(--diff)}}.tag.miss{{color:var(--miss)}}
 .panes{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}}
+.panes.three{{grid-template-columns:1fr 1fr 1fr;gap:6px}}.panes.three .box{{height:140px}}
+.old .box{{border-style:dashed;opacity:.8}}
+.tag.new{{color:#9ad0ff;margin-left:auto}}.pair header .tag.new+.tag{{margin-left:0}}
+.pair header{{flex-wrap:wrap}}
+.filter{{display:flex;gap:8px;align-items:center;margin:4px 0 0;font-size:15px}}
+body.only-fixed .pair:not(.fixed){{display:none}}
 .box{{height:170px;position:relative;display:grid;place-items:center;background:#0e0b12;border:2px solid var(--line);overflow:hidden}}
 .vid .box{{border-color:#7a5434}}
 .box img{{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;image-rendering:pixelated}}
@@ -69,8 +81,9 @@ footer{{margin:48px 0 32px;font-size:14px;opacity:.7}}
 @media (max-width:520px){{h1{{font-size:32px}}.box{{height:130px}}}}
 </style></head><body>
 <div class="wrap"><header class="top"><h1>Asset for asset: video vs ours</h1>
-<p>Every object here is cropped from the trailer and set beside the sprite we drew in code to match it. Both are scaled to fit the same box, so compare shape and colour rather than size; the real pixel size is listed under each image. <a href="index.html">Back to the area-by-area comparison</a>.</p>
-<div class="tally"><div><b>{total}</b>assets checked</div><div class="ok"><b>{cnt['ok']}</b>close match</div><div class="diff"><b>{cnt['diff']}</b>differ in a visible way</div><div class="miss"><b>{cnt['miss']}</b>not built yet</div></div>
+<p>Every object here is cropped from the trailer and set beside the sprite we drew in code to match it. In this round we redrew {fixed} of them after studying the trailer's style: separate planks, brick and tile courses, straw strokes, warm-lit windows and light snow dusting. Those show three panes: <b>video</b>, our <b>before</b> sprite (dashed) and what we have <b>now</b>. Everything is scaled to fit the same box; the real pixel size is listed under each image. <a href="index.html">Back to the area-by-area comparison</a>.</p>
+<div class="tally"><div><b>{total}</b>assets checked</div><div class="ok"><b>{cnt['ok']}</b>close match</div><div class="diff"><b>{cnt['diff']}</b>differ in a visible way</div><div class="miss"><b>{cnt['miss']}</b>not built yet</div><div><b style="color:#9ad0ff">{fixed}</b>redrawn this round</div></div>
+<label class="filter"><input type="checkbox" onchange="document.body.classList.toggle('only-fixed',this.checked)"> Show only the redrawn assets</label>
 </header></div>
 <nav><div class="wrap">{nav}</div></nav>
 <main class="wrap">{"".join(secs)}</main>

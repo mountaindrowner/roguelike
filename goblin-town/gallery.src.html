@@ -40,6 +40,7 @@ html{scroll-padding-top:60px}
 {
 /*SPRITES*/
 const E=(P,cx,cy,rx,ry,col)=>{for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++)if((x*x)/(rx*rx+.25)+(y*y)/(ry*ry+.25)<=1)P(cx+x,cy+y,col)};
+const inTri=(x,y,a,b,c)=>{const sg=(p,q,r)=>(p[0]-r[0])*(q[1]-r[1])-(q[0]-r[0])*(p[1]-r[1]);const pt=[x,y],d1=sg(pt,a,b),d2=sg(pt,b,c),d3=sg(pt,c,a);return!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))};
 const fire=(P,r,x0,x1,y0,y1,cx,spread)=>{for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const v=(y-y0)/(y1-y0)+r()*.6-Math.abs(x-cx)/spread;if(v>.5)P(x,y,v>1.15?K.f3:v>.9?K.f2:v>.7?K.f1:K.f0)}};
 LT.b=mkLight(26,[110,170,255],.45);LT.t=mkLight(34,[110,240,220],.4);LT.l=mkLight(30,[255,80,20],.5);LT.c=mkLight(36,[255,190,90],.55);
 
@@ -52,14 +53,14 @@ function blossom(seed,w,h){const r=rng(seed);return mk(w,h,({R,L,C,P})=>{const c
   bl.sort((a,b)=>a[1]-b[1]);
   for(const[x,y,rr]of bl){C(x,y,rr+1,K.o);C(x,y,rr,PK[1]);C(x-1,y-1,rr-1,PK[2]);if(rr>3)C(x-1,y-2,rr-3,PK[3]);for(let k=0;k<3;k++)P(x-rr/2+r()*rr*.8,y-rr/2+r()*rr*.6,r()<.5?PK[4]:PK[3])}
 })}
-function totemPole(top){return mk(14,46,({R,P,L,C})=>{
-  R(6,10,3,36,K.w3);R(6,10,1,36,K.w4);R(8,10,1,36,K.w2);for(const y of[18,26,36])R(5,y,5,2,K.w1);
-  L(5,31,1,27,K.b1);L(3,29,1,30,K.b1);L(9,31,13,27,K.b1);L(11,29,13,30,K.b1);
-  R(5,20,5,5,K.w2);P(6,21,K.d0);P(8,21,K.d0);R(6,23,3,1,K.d0);
+function totemPole(top){return mk(top==='crest'?22:14,46,({R,P,L,C})=>{const ox=top==='crest'?4:0;
+  if(top==='crest'){R(10,10,3,36,K.b0);R(10,10,1,36,K.b1);R(12,10,1,36,'#8a7c62')}else{R(6,10,3,36,K.w3);R(6,10,1,36,K.w4);R(8,10,1,36,K.w2)}for(const y of[18,26,36])R(5+ox,y,5,2,K.w1);
+  L(5+ox,31,1+ox,27,K.b1);L(3+ox,29,1+ox,30,K.b1);L(9+ox,31,13+ox,27,K.b1);L(11+ox,29,13+ox,30,K.b1);
+  R(5+ox,20,5,5,K.w2);P(6+ox,21,K.d0);P(8+ox,21,K.d0);R(6+ox,23,3,1,K.d0);
   if(top==='orb'){C(7,5,4,'#2e3c8a');C(6,4,2,'#5a6ad0');P(5,3,'#c0c8ff');R(6,9,3,1,K.y1)}
   if(top==='star'){R(6,1,3,8,K.y2);R(3,4,9,3,K.y2);P(7,0,K.y2);P(2,5,K.y2);P(12,5,K.y2);R(7,3,1,4,K.y3)}
-  if(top==='crest'){L(7,9,2,2,K.r2);L(7,9,12,2,K.r2);L(7,9,7,1,K.r1);R(6,6,3,4,K.r1);P(7,7,K.y2)}
-  R(4,44,7,2,K.s1)})}
+  if(top==='crest'){for(let y=0;y<12;y++){const w=y<3?3+y*2:Math.max(0,9-(y-3));if(!w)continue;R(11-w,y,w,1,y<6?K.r2:K.r1);R(12,y,w,1,y<6?K.r3:K.r2)}for(const x of[2,5,17,20])P(x,1,K.r0);R(10,2,3,9,K.r1);R(11,3,1,7,K.r0);P(11,5,K.y2);L(11,11,4,8,K.r0);L(11,11,18,8,K.r0)}
+  R(4+ox,44,7,2,K.s1)})}
 const paleBush=mk(22,12,({C,P})=>{const r=rng(5);C(6,7,5,'#a8b07a');C(15,7,5,'#a8b07a');C(10,5,5,'#c4ca94');for(let i=0;i<14;i++)P(3+r()*16,2+r()*8,r()<.5?'#e0e4b8':'#8a9462')});
 const ropePost=mk(46,24,({R,P,L})=>{R(4,4,2,20,K.w2);R(1,2,8,5,'#e8e0c8');R(1,6,8,1,'#b8ac90');L(6,6,40,14,'#d8c8a0');R(30,14,7,6,K.w2);R(30,14,7,1,K.w3);R(37,16,8,5,'#b06030');R(38,15,6,1,'#d08050');P(33,17,K.w1);R(26,20,6,3,K.s1)});
 
@@ -71,15 +72,42 @@ function pine(seed,h){const r=rng(seed);return mk(28,h,({R,P})=>{R(12,h-8,4,8,K.
     for(let y=top;y<top+4;y++){const hw=Math.max(1,Math.round((y-top)/12*hb));R(14-hw,y,hw*2,1,y===top+3?'#c8d8e0':'#eef4f8')}
     for(let k=0;k<3;k++)P(14-hb*.6+r()*hb*1.2,top+4,'#d8e4ea')}
   R(13,0,2,2,'#eef4f8')})}
-const snowBush=mk(20,12,({C,P})=>{const r=rng(9);C(6,7,5,'#5a7468');C(14,7,4,'#5a7468');C(9,5,4,'#6e8a7c');C(8,3,3,'#eef4f8');C(14,4,2,'#eef4f8');for(let i=0;i<8;i++)P(3+r()*14,5+r()*5,'#86a092')});
+function softPine(seed,h){const r=rng(seed),G=['#1e3a3c','#2e5552','#41716a','#5e8f84','#86b0a4'];return mk(40,h,({R,P})=>{const X=20;
+  R(18,h-9,4,9,K.w1);R(18,h-9,1,9,K.w0);R(21,h-9,1,9,K.w2);
+  const tiers=Math.floor((h-12)/8);
+  for(let t=0;t<tiers;t++){const top=1+t*8,bot=top+14,hb=Math.min(19,6+t*3.4);
+    for(let y=top;y<bot&&y<h-7;y++){const hw=Math.max(1,Math.round((y-top)/(bot-top)*hb));const j=hash(y,t*9)<.35?1:0;
+      for(let x=X-hw-j;x<X+hw+j;x++){if(y===bot-1&&(x+t)%4===0)continue;const u=(x-X+.5)/hw;P(x,y,u<-.45?G[1]:u<.25?G[2]:u<.7?G[3]:G[2])}
+      P(X-hw-j,y,G[0])}
+    for(let k=0;k<hb*.8;k++)P(X-hb+r()*hb*2,top+3+r()*(bot-top-4),'#e6eef2');P(X-hb*.3,top+2,G[4])}
+  R(19,0,2,2,G[3])})}
+const snowBush=mk(26,16,({R,P,C})=>{const r=rng(9),O=['#3e4a30','#5e6c46','#7e8c5e','#a4b282'];
+  for(const[cx,cy]of[[6,6],[19,5]]){R(cx,cy+5,1,16-cy-5,'#4a3a2a');R(cx-2,cy+8,1,3,'#4a3a2a');
+    C(cx-2,cy+4,3,O[1]);C(cx+2,cy+4,3,O[1]);C(cx,cy,3,O[1]);C(cx-1,cy-1,2,O[2]);C(cx-3,cy+3,1,O[2]);C(cx+1,cy+3,1,O[2]);
+    for(let i=0;i<9;i++)P(cx-4+r()*8,cy-3+r()*9,r()<.45?'#eef4f8':O[3]);P(cx+3,cy+6,O[0]);P(cx-4,cy+6,O[0])}});
 const iceSpike=mk(12,20,({R,P})=>{for(let y=0;y<20;y++){const hw=Math.min(4,Math.floor(y/3)+1);R(6-hw,y,hw,1,'#7ab0c8');R(6,y,hw,1,'#bfe2f0');P(6,y,'#eefaff')}for(let y=10;y<20;y++)R(1,y,Math.min(3,y-9),1,'#a0cce0');R(0,18,12,2,'#e0eef4')});
-const grave=(cross)=>mk(14,20,({R,P,E2})=>{R(2,6,10,14,K.s1);R(3,4,8,2,K.s1);R(4,3,6,1,K.s1);R(3,6,1,13,K.s2);R(2,18,10,2,K.s0);
-  if(cross){R(6,7,2,8,K.s0);R(4,9,6,2,K.s0)}else{R(5,8,4,1,K.s0);R(5,11,4,1,K.s0)}R(3,3,8,2,'#eef4f8');P(2,5,'#eef4f8')});
+const grave=(cross)=>mk(16,26,({R,P})=>{const G=['#5c5b66','#8a8994','#aeadb8','#d4d3dc'];
+  R(0,21,16,5,G[1]);R(0,21,16,1,G[2]);R(0,25,16,1,G[0]);R(1,22,2,3,G[2]);
+  R(3,9,10,12,G[2]);R(3,9,1,12,G[3]);R(12,9,1,12,G[1]);
+  if(cross){R(6,0,4,9,G[2]);R(6,0,1,9,G[3]);R(9,0,1,9,G[1]);R(3,3,10,3,G[2]);R(3,3,10,1,G[3]);R(3,5,10,1,G[1]);R(5,7,6,2,G[2])}
+  else{R(4,7,8,2,G[2]);R(5,6,6,1,G[2]);R(6,5,4,1,G[2]);R(4,7,8,1,G[3])}
+  R(5,11,1,8,G[0]);R(10,11,1,8,G[0]);R(5,18,6,1,G[0]);R(6,11,4,1,G[1]);R(6,12,4,6,G[1]);
+  P(7,0,'#eef4f8');P(3,3,'#eef4f8');P(12,3,'#eef4f8');P(0,21,'#eef4f8')});
 const cage=mk(30,30,({R,P})=>{R(0,0,30,3,K.s1);R(0,0,30,1,K.s2);R(0,27,30,3,K.s0);for(let x=2;x<29;x+=4){R(x,3,2,24,K.s1);R(x,3,1,24,K.s2)}R(0,13,30,2,K.s0);R(13,14,4,4,K.y1);R(0,0,30,1,'#eef4f8')});
-const standStone=mk(16,28,({R,P})=>{for(let y=0;y<28;y++){const hw=y<4?3+y:Math.min(7,6+(y>20?1:0));R(8-hw,y,hw*2,1,K.s1);R(8-hw,y,2,1,K.s0);P(8+hw-2,y,K.s2)}R(4,8,2,6,'#5a7a5a');R(9,14,3,2,'#5a7a5a');R(5,0,6,2,'#eef4f8')});
-const portal=mk(30,34,({R,P,C,E2})=>{R(2,12,26,22,K.s1);E(P,15,12,13,12,K.s1);R(5,14,20,20,K.p1);E(P,15,14,10,9,K.p1);E(P,15,14,8,7,K.p2);R(7,14,16,20,K.p2);R(14,5,2,29,K.p0);R(7,20,16,2,K.p0);P(10,10,K.p4);P(11,9,K.p3);R(8,24,6,1,K.p3);R(0,31,30,3,K.s0);R(13,0,4,3,K.y1);R(14,3,2,2,K.y2)});
-const giantSkull=mk(128,108,({R,P,L,g})=>{
+const standStone=mk(22,22,({R,P})=>{const T=['#6a6050','#8a8070','#a89c88','#c4b8a2','#ddd2bc'];
+  for(let y=0;y<22;y++){const t=Math.min(1,(y+1)/13),hw=Math.round(10.5*Math.sqrt(1-(1-t)*(1-t)));if(hw<1)continue;
+    for(let x=11-hw;x<11+hw;x++){const u=(x-11+.5)/hw;let c=T[2];if(u<-.55)c=T[1];else if(u>.45)c=T[3];if(y<5&&u>-.4)c=T[3];P(x,y,c)}}
+  P(13,2,T[4]);P(14,3,T[4]);P(15,4,T[4]);P(6,12,T[1]);P(12,15,T[1]);P(15,10,T[2]);R(1,20,20,2,T[0]);R(9,0,4,1,'#eef4f8')});
+const portal=mk(44,46,({R,P,L})=>{
+  R(8,18,28,25,K.s1);E(P,22,18,14,12,K.s1);R(8,18,1,25,K.s2);E(P,22,19,11,10,K.p1);R(11,19,22,24,K.p1);E(P,22,19,9,8,K.p2);R(13,19,18,24,K.p2);
+  R(21,9,2,34,K.p0);R(13,26,18,2,K.p0);P(15,13,K.p4);P(16,12,K.p3);R(14,30,6,1,K.p3);P(17,15,K.p3);
+  for(const x of[2,38]){R(x,14,4,30,K.b0);R(x,14,1,30,K.b1);R(x-1,8,6,5,K.b1);P(x,10,K.d0);P(x+3,10,K.d0);R(x+1,13,2,1,K.b0);L(x-2,8,x-3,5,K.b1);L(x+5,8,x+6,5,K.b1)}
+  R(21,0,2,3,K.s1);R(19,2,6,6,K.d0);R(20,3,4,4,K.y2);P(20,3,K.y3);R(19,8,6,1,K.s1);
+  R(15,36,14,8,K.w2);R(15,36,14,3,K.w3);R(15,36,14,1,K.w4);R(15,39,14,1,K.w0);R(18,36,1,8,K.y1);R(25,36,1,8,K.y1);R(21,38,2,2,K.y2);
+  R(0,43,44,3,'#c8d4dc');R(0,43,44,1,'#eef4f8')});
+const giantSkull=mk(136,108,({R,P,L,g})=>{
   const ramp=['#7a3a2a','#9a5038','#b87a52','#d4a272','#e6c08c','#f4dcb0'];
+  for(let a=-2.7;a<=2.7;a+=.008){const t=(a+2.7)/5.4,rr=17-t*12,th=Math.max(1.5,9-t*7.5),cx=117,cy=28;for(let k=0;k<th;k++){const x=cx+Math.cos(a)*(rr+k-th/2),y=cy+Math.sin(a)*(rr+k-th/2);P(x,y,k<1?ramp[1]:k>th-2?ramp[5]:(Math.floor(t*26)%3===0?ramp[2]:ramp[4]))}}
   const Lv=[.45,-.55,.7],ln=Math.hypot(...Lv);
   const shade=(nx,ny)=>{const nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny));const l=(nx*Lv[0]+ny*Lv[1]+nz*Lv[2])/ln;return ramp[clamp(Math.floor((l+.55)*3.6),0,5)]};
   for(let y=0;y<108;y++)for(let x=0;x<128;x++){
@@ -119,18 +147,24 @@ const stall=mk(36,36,({R,P})=>{R(2,10,2,26,K.w1);R(32,10,2,26,K.w1);R(0,0,36,2,K
   R(6,17,3,4,'#5a8a3a');R(11,16,3,5,K.y1);R(16,18,5,3,K.r2);R(23,17,3,4,K.p2);R(28,18,3,3,K.s3);P(12,16,K.y3);
   P(8,12,K.y2);P(8,13,K.y1);P(26,12,K.g2);P(26,13,K.g1)});
 const campfire=[0,1,2].map(f=>{const r=rng(f*7+2);return mk(20,18,({P,C,L})=>{L(3,16,17,12,K.w1);L(3,12,17,16,K.w2);for(const[x,y]of[[1,15],[6,17],[13,17],[18,15],[2,11],[18,11]])C(x,y,1,K.s1);fire(P,r,5,15,2,15,10,4.5)})});
-const bonePile=mk(20,10,({R,P,L})=>{L(1,8,12,5,K.b1);L(6,9,18,6,K.b1);R(11,2,5,4,K.b1);P(12,3,K.d0);P(14,3,K.d0);R(12,6,3,1,K.b0);P(0,7,K.b1);P(0,9,K.b1);P(19,5,K.b1);P(19,7,K.b1)});
-const blueLamp=mk(9,26,({R,P})=>{R(2,3,1,23,K.s1);R(1,24,3,2,K.s0);R(2,2,5,1,K.s1);R(4,4,4,6,K.d0);R(5,5,2,4,'#6ab0f0');P(5,5,'#d0ecff')});
+const bonePile=mk(26,16,({R,P})=>{const B=['#5a3c26','#a88c66','#d8c6a0','#f4ead0'];
+  const blk=(x,y,w,h)=>{R(x,y,w,h,B[2]);R(x,y,w,1,B[3]);R(x,y+h-1,w,1,B[1]);R(x+w-1,y,1,h,B[1]);R(x,y,1,h-1,B[3]);P(x+w-1,y+h-1,B[0])};
+  blk(1,10,7,5);blk(8,11,6,4);blk(14,9,7,6);blk(20,11,5,4);blk(4,6,6,5);blk(11,5,6,5);blk(15,1,6,6);
+  P(16,3,K.d0);P(19,3,K.d0);R(17,5,2,1,B[1]);R(0,14,26,2,B[0]);R(3,13,2,1,B[3]);P(22,9,B[3]);P(23,10,B[3])});
+const blueLamp=mk(12,30,({R,P})=>{R(5,13,2,17,K.d1);R(5,13,1,17,K.s0);R(3,27,6,3,K.s0);R(3,27,6,1,K.s1);
+  R(3,7,6,6,K.d0);R(4,8,4,4,K.f2);R(4,10,4,2,K.f1);P(4,8,K.f3);R(2,13,8,1,K.s0);
+  for(let y=0;y<7;y++){const hw=y<4?y+1:7-y;R(6-hw,y,hw*2,1,y<3?'#7a9ae0':'#5a7ad0')}P(5,1,'#d0e0ff');P(4,2,'#a8c0f4');R(2,6,8,1,'#3a4a8a')});
 const bench=mk(22,10,({R})=>{R(0,2,22,3,K.w3);R(0,4,22,1,K.w1);R(2,5,2,5,K.w1);R(18,5,2,5,K.w1);R(0,0,22,1,K.w2)});
 
 // ===== cinder lair =====
 const LV=['#3a1410','#c23a1a','#ff7a20','#ffc040','#fff0a0'];
 const lavaPool=[0,1,2].map(f=>{const r=rng(f+40);return mk(34,14,({P,R})=>{E(P,17,7,16,6,LV[0]);E(P,17,7,14,5,LV[1]);E(P,17,7,11,4,LV[2]);for(let i=0;i<10;i++)R(6+r()*20,4+r()*5,2,1,r()<.4?LV[4]:LV[3])})});
 const RK=['#24140f','#3a221a','#523024','#6c4030'];
-const lavaWall=mk(64,34,({R,P,L})=>{R(0,8,64,26,RK[1]);for(let x=0;x<64;x+=8){const h=4+((x*7)%5);R(x,8-h,8,h,RK[2]);R(x,8-h,8,1,RK[3]);R(x+7,8-h,1,26+h,RK[0])}
-  R(0,20,64,2,RK[0]);R(0,22,64,1,RK[2]);
-  let x=2,y=14;for(let i=0;i<12;i++){const nx=x+5,ny=12+((i*5)%9);L(x,y,nx,ny,LV[2]);P(x,y-1,LV[3]);x=nx;y=ny}
-  L(10,26,22,30,LV[1]);L(22,30,34,27,LV[2]);L(44,28,58,25,LV[2])});
+const lavaWall=mk(64,40,({R,P,L})=>{
+  for(let x=0;x<64;x++){const t=Math.round(4+Math.sin(x*.21)*2+Math.sin(x*.07+1)*2);for(let y=t;y<40;y++){const yy=y+Math.round(Math.sin(x*.18+y*.04)*2.2),m=yy%5,band=Math.floor(yy/5);P(x,y,m===0?RK[3]:m===4?RK[0]:band%2?RK[1]:RK[2])}P(x,t,RK[3])}
+  const vein=(x,y,a,len,d)=>{const ex=x+Math.cos(a)*len,ey=y+Math.sin(a)*len;L(x,y,ex,ey,d>1?LV[2]:LV[1]);if(d>0){vein(ex,ey,a-.6,len*.7,d-1);vein(ex,ey,a+.55,len*.7,d-1)}};
+  vein(14,6,1.1,6,3);vein(40,6,1.4,7,3);vein(57,9,2.1,5,2);vein(28,22,.4,6,2);
+  for(const[x,y]of[[15,7],[41,7],[29,23]])P(x,y,LV[3]);R(0,38,64,2,RK[0])});
 const skullTorch=[0,1,2].map(f=>{const r=rng(f+60);return mk(10,30,({R,P})=>{R(4,10,2,20,'#7a2a20');R(4,10,1,20,'#a8402e');R(2,13,6,4,K.b1);P(3,14,K.d0);P(6,14,K.d0);R(3,17,4,1,K.b0);R(1,9,8,2,K.s1);fire(P,r,1,9,0,9,5,3)})});
 const brazier=[0,1,2].map(f=>{const r=rng(f+70);return mk(16,18,({R,P})=>{R(7,12,2,5,K.s0);R(4,16,8,2,K.s0);R(1,8,14,2,'#a83a2a');R(2,10,12,2,'#7a2a20');R(4,12,8,1,'#5a1e18');P(2,8,'#d05a3a');fire(P,r,2,14,0,9,8,4)})});
 const lairCrates=mk(36,22,({R,P})=>{R(0,8,12,12,K.w2);R(0,8,12,1,K.w3);R(0,13,12,1,K.w1);R(5,8,1,12,K.w1);R(20,10,12,10,K.w2);R(20,10,12,1,K.w3);R(25,10,1,10,K.w1);
@@ -140,7 +174,24 @@ function redTree(seed){const r=rng(seed),C2=['#2a0e0c','#4a1814','#6e2a1e','#944
   const br=(x,y,a,len,d)=>{const ex=x+Math.cos(a)*len,ey=y+Math.sin(a)*len;L(x,y,ex,ey,d>2?C2[1]:C2[2]);if(d>0){br(ex,ey,a-.5-r()*.3,len*.7,d-1);br(ex,ey,a+.5+r()*.3,len*.7,d-1)}else L(ex,ey,ex+1,ey-2,C2[3])};br(15,23,-Math.PI/2,9,4)})}
 const rustFence=mk(40,22,({R})=>{R(0,4,40,2,'#7a4a2e');R(0,16,40,2,'#5a3420');for(let x=1;x<40;x+=5){R(x,0,2,22,'#8a5a3a');R(x,0,1,22,'#b07a50');R(x,0,2,1,'#c89060')}});
 const runeDoor=mk(22,30,({R,P,L})=>{R(0,2,22,28,RK[1]);R(0,0,22,3,RK[3]);R(3,5,16,25,RK[0]);R(4,6,14,24,'#2c1814');L(8,10,14,10,LV[2]);L(11,10,11,22,LV[2]);L(8,16,14,22,LV[2]);P(11,9,LV[3])});
-const hornArch=mk(34,30,({L,R,P,C})=>{for(let a=0;a<=Math.PI;a+=.06){const x=17+Math.cos(a)*13,y=26-Math.sin(a)*20;R(x-1,y-1,3,3,K.b1);P(x,y,K.b0)}L(4,26,0,6,K.b1);L(3,16,0,14,K.b1);L(30,26,34,6,K.b1);L(31,16,34,14,K.b1);C(17,6,3,K.b1);P(16,5,K.d0);P(18,5,K.d0);R(2,27,30,3,RK[2])});
+const hornArch=mk(36,30,({R,P,L})=>{const H=['#3a100c','#6a2018','#94352a','#b8523e'];
+  E(P,18,19,10,10,'#1a0806');E(P,18,19,7,7,'#2a0e0a');
+  for(let a=0;a<6.3;a+=.05){const x=18+Math.cos(a)*11,y=19+Math.sin(a)*11;R(x-1,y-1,2,2,H[2]);P(x,y-1,H[3])}
+  for(let i=0;i<9;i++){const a=Math.PI*(1+i/8),x0=18+Math.cos(a)*12,y0=19+Math.sin(a)*12,x1=18+Math.cos(a)*17,y1=19+Math.sin(a)*17;L(x0,y0,x1,y1,H[3]);L(x0+1,y0,x1+1,y1,H[1]);const ca=a+1.1;L(x1,y1,x1+Math.cos(ca)*3,y1+Math.sin(ca)*3,H[2])}
+  R(2,27,32,3,RK[2]);R(2,27,32,1,RK[3])});
+function dragon(f){const D=['#4a1410','#7a2418','#b83a22','#e0602e','#f4a060'];return mk(66,48,({R,P,L,C})=>{const b=f;
+  const sh=[36,26-b],tips=[[34,0],[48,0],[60,3],[66,14],[64,26]];
+  for(let y=0;y<34;y++)for(let x=26;x<66;x++)for(let k=0;k<4;k++)if(inTri(x,y,sh,tips[k],tips[k+1])){const e=Math.hypot(x-sh[0],y-sh[1])/30;P(x,y,e>.8?D[2]:e>.35?(((x+y)%9)?D[2]:D[1]):D[1]);break}
+  for(const t of tips){L(sh[0],sh[1],t[0],t[1],D[0]);L(sh[0]-1,sh[1],t[0]-1,t[1],D[3])}
+  for(let i=0;i<=20;i++){const t=i/20;C(50+t*14,41-Math.sin(t*3)*6,Math.max(1,Math.round(4-t*3)),D[1])}
+  E(P,34,33-b,18,11,D[1]);E(P,33,31-b,16,9,D[2]);E(P,31,29-b,10,5,D[3]);E(P,30,38-b,12,3,D[4]);
+  for(let x=20;x<50;x+=4){const y=Math.round(22-b+((x-34)/18)**2*9);P(x,y-1,D[4]);P(x,y-2,D[3])}
+  for(let i=0;i<=14;i++){const t=i/14;C(22-t*10,28-t*10-b,Math.round(6-t*2),D[2]);P(22-t*10,24-t*10-b,D[3])}
+  E(P,9,16-b,7,5,D[2]);R(1,17-b,8,3,D[2]);R(0,19-b,8,1,D[0]);R(1,20-b,7,2,D[1]);P(8,14-b,K.y3);P(7,14-b,K.y2);R(4,13-b,6,1,D[3]);
+  L(10,11-b,14,4-b,K.b1);L(7,11-b,7,4-b,K.b1);P(1,20-b,K.b1);P(4,20-b,K.b1);
+  R(22,40,5,7,D[1]);R(40,40,5,7,D[1]);R(22,46,6,1,K.b1);R(40,46,6,1,K.b1);
+  if(f){P(0,22,K.f2);P(1,24,K.f1);P(0,26,K.f0)}})}
+const cindermaw=[0,1].map(dragon);
 const emberGrass=mk(12,8,({P})=>{for(let i=0;i<6;i++){const x=1+i*2;P(x,7,'#7a3a1e');P(x,6,'#b8602a');P(x+(i%2),4+(i%3),'#e08a3a')}});
 
 // ===== puzzle caves =====
@@ -148,10 +199,13 @@ const SD=['#5a3e28','#7a5638','#9a7048','#bc8e5e','#dcb07a'];
 const candlePillar=[0,1,2].map(f=>{const r=rng(f+90);return mk(16,34,({R,P})=>{R(3,14,10,20,SD[2]);R(3,14,3,20,SD[1]);R(11,14,2,20,SD[3]);R(1,30,14,4,SD[1]);R(1,30,14,1,SD[3]);R(2,12,12,3,SD[3]);R(5,10,6,3,'#e8dcc0');
   for(let y=0;y<10;y++){const hw=Math.round(Math.sin(y/10*Math.PI)*3.5+(y>6?.5:0));for(let x=8-hw;x<8+hw;x++){const v=1-Math.abs(x-7.5)/(hw+.5)+(y/10)*.5+r()*.2;P(x,y,v>1.1?K.f3:v>.8?K.f2:K.f1)}}})});
 const pillarOff=mk(16,26,({R})=>{R(3,6,10,20,SD[2]);R(3,6,3,20,SD[1]);R(11,6,2,20,SD[3]);R(1,22,14,4,SD[1]);R(1,22,14,1,SD[3]);R(2,4,12,3,SD[3]);R(5,2,6,3,'#c8bca0');R(7,0,2,2,K.d0)});
-const sandWall=mk(48,46,({R,P,L})=>{for(let x=0;x<48;x+=6){const h=40-((x*13)%9);R(x,46-h,6,h,SD[(x/6)%2?1:2]);R(x,46-h,6,2,SD[3]);R(x+5,46-h,1,h,SD[0])}
-  L(10,12,14,24,K.f2);L(14,24,12,34,K.f1);L(30,10,34,20,K.f2);L(34,20,38,30,K.f1);P(13,18,K.f3);P(33,15,K.f3)});
+const sandWall=mk(56,64,({R,P,L})=>{
+  for(let x=0;x<56;x++){const t=Math.round(3+Math.abs(Math.sin(x*.19))*4+(x%11<2?2:0));for(let y=t;y<64;y++){const yy=y+Math.floor(x*.35),m=yy%8,band=Math.floor(yy/8);let c=m===0?SD[4]:m===1?SD[3]:m===7?SD[0]:band%2?SD[1]:SD[2];if(hash(x>>2,band)<.12&&m>1&&m<7)c=SD[0];if(y>54&&hash(x,y)<.35)c=hash(x,y)<.15?'#5a7a3a':'#4a6a32';P(x,y,c)}P(x,t,SD[4])}
+  L(12,14,15,26,K.f2);L(15,26,13,36,K.f1);L(36,12,39,22,K.f2);L(39,22,43,32,K.f1);P(14,20,K.f3);P(38,17,K.f3)});
 const stalagmite=mk(10,22,({R,P})=>{for(let y=0;y<22;y++){const hw=Math.floor(y/4)+1;R(5-hw,y,hw*2,1,SD[2]);R(5-hw,y,Math.ceil(hw/2),1,SD[1]);P(5+hw-1,y,SD[3])}});
-const oreBoulder=mk(24,16,({P,R})=>{E(P,12,9,11,7,'#5a4434');E(P,11,8,9,5,'#76604a');const r=rng(4);for(let i=0;i<9;i++){P(5+r()*14,5+r()*7,K.y2)}P(8,4,'#9a8468');R(2,14,20,2,'#3a2c22')});
+const oreBoulder=mk(30,22,({P,R})=>{const O=['#3e2a1c','#5e3e28','#845632','#a87040','#d09858'];
+  for(let y=0;y<20;y++)for(let x=0;x<30;x++){const nx=(x-15)/14.5,ny=(y-12)/(y<12?11:8);const d=nx*nx+ny*ny;if(d>1)continue;const nz=Math.sqrt(1-d),l=-nx*.45-ny*.6+nz*.55;P(x,y,O[clamp(Math.floor((l+.35)*3.2),0,4)])}
+  const r=rng(4);for(let i=0;i<6;i++)P(8+r()*12,4+r()*8,K.y2);P(12,3,K.y3);R(2,19,26,2,'#2a1c12')});
 const skullPike=mk(10,34,({R,P})=>{R(4,4,2,30,'#6a4a30');R(4,0,2,4,K.s3);P(4,0,K.s4);R(1,12,8,6,K.b1);P(3,14,K.d0);P(6,14,K.d0);R(3,18,4,2,K.b0);R(2,8,6,2,K.b1)});
 const bunk=mk(26,26,({R})=>{R(0,0,2,26,K.w1);R(24,0,2,26,K.w1);R(2,2,22,6,K.t2);R(2,6,22,3,'#8a9a3a');R(2,9,22,2,K.w2);R(3,3,6,3,K.b1);R(2,15,22,6,K.t2);R(2,19,22,3,'#8a9a3a');R(2,22,22,2,K.w2);R(3,16,6,3,K.b1)});
 const chest=mk(16,12,({R,P})=>{R(0,4,16,8,K.w2);R(0,0,16,5,K.w3);R(0,0,16,1,K.w4);R(0,4,16,1,K.w0);R(3,0,2,12,K.y1);R(11,0,2,12,K.y1);R(7,4,2,3,K.y2);P(7,5,K.d0)});
@@ -164,18 +218,27 @@ const pond=[0,1,2].map(f=>{const r=rng(f+120);return mk(90,46,({P,R})=>{E(P,45,2
   for(let i=0;i<16;i++)R(12+r()*66,8+r()*30,2+Math.floor(r()*3),1,r()<.3?'#7ad0e0':'#2e7a8a')})});
 const tealFence=mk(46,20,({R})=>{R(0,6,46,1,TP[5]);R(0,14,46,1,TP[4]);for(let x=1;x<46;x+=4){R(x,1,2,19,TP[4]);R(x,1,1,19,TP[5]);R(x,0,2,1,'#d8fff6')}});
 const lampPillar=mk(20,44,({R,P,C})=>{R(5,16,10,24,TP[2]);R(5,16,3,24,TP[1]);R(13,16,2,24,TP[3]);R(2,38,16,6,TP[1]);R(2,38,16,1,TP[3]);R(3,13,14,4,TP[3]);C(10,7,6,TP[2]);C(9,6,4,TP[3]);P(7,4,TP[5]);R(4,12,12,1,TP[1])});
-const dragonStatue=mk(56,60,({R,P,L,C})=>{const D=['#1e4656','#2e6a80','#4a90a8','#7ab8c8','#b8e4ee'];
-  for(let i=0;i<=40;i++){const t=i/40,x=14+t*30+Math.sin(t*6)*8,y=50-t*36+Math.cos(t*5)*4,rr=Math.round(6-t*3);C(x,y,rr,D[1]);C(x-1,y-1,Math.max(1,rr-2),D[2])}
-  for(let i=0;i<=40;i+=4){const t=i/40,x=14+t*30+Math.sin(t*6)*8,y=50-t*36+Math.cos(t*5)*4;P(x+1,y-2,D[4])}
-  C(46,12,5,D[2]);R(48,12,8,4,D[2]);R(52,15,4,1,D[0]);P(46,10,D[4]);P(47,11,'#e8fff8');L(44,7,40,0,D[3]);L(47,7,46,0,D[3]);L(42,14,38,18,D[3]);
-  const tri=(x,y,a,b,c)=>{const s=(p,q,r)=>(p[0]-r[0])*(q[1]-r[1])-(q[0]-r[0])*(p[1]-r[1]);const pt=[x,y],d1=s(pt,a,b),d2=s(pt,b,c),d3=s(pt,c,a);return!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))};
-  const sh=[28,30],tips=[[2,12],[8,3],[18,0],[28,4]];for(let y=0;y<34;y++)for(let x=0;x<32;x++)for(let k=0;k<3;k++)if(tri(x,y,sh,tips[k],tips[k+1])){const sc=Math.hypot(x-(tips[k][0]+tips[k+1][0])/2,y-(tips[k][1]+tips[k+1][1])/2)<3;if(!sc)P(x,y,(x+y)%6?D[1]:D[2])}
+const dragonStatue=mk(64,58,({R,P,L,C})=>{const D=['#163846','#2e6a80','#4a90a8','#7ab8c8','#b8e4ee'];
+  const sh=[26,34],tips=[[1,14],[6,4],[16,0],[27,6]];
+  for(let y=0;y<40;y++)for(let x=0;x<32;x++)for(let k=0;k<3;k++)if(inTri(x,y,sh,tips[k],tips[k+1])){P(x,y,(x+y)%6?D[1]:D[2]);break}
   for(const t of tips)L(sh[0],sh[1],t[0],t[1],D[3]);
-  R(4,54,46,6,'#2c4a48');R(4,54,46,1,TP[3])});
-const well=mk(30,32,({R,P,L})=>{R(4,0,2,16,TP[1]);R(24,0,2,16,TP[1]);R(2,0,26,3,TP[3]);R(14,3,1,8,K.s2);R(12,10,5,3,K.w2);
-  E(P,15,20,13,6,TP[2]);E(P,15,19,10,4,'#0c2028');R(2,20,26,10,TP[2]);for(let y=21;y<30;y+=3){R(2,y,26,1,TP[1]);for(let x=2+((y/3|0)%2)*3;x<28;x+=6)R(x,y,1,3,TP[1])}R(2,20,26,1,TP[4]);L(22,20,22,28,K.s1);L(23,22,23,30,K.s1)});
-const tomb=mk(30,28,({R,P})=>{R(0,10,30,18,TP[2]);R(0,10,30,2,TP[3]);R(1,26,28,2,TP[0]);for(let x=4;x<28;x+=8)R(x,14,1,10,TP[1]);
-  for(let y=0;y<11;y++){const hw=Math.round(15-y*.6);R(15-hw,y,hw*2,1,y<2?TP[3]:'#163a40')}R(14,1,2,9,TP[4]);P(10,4,'#7ad0e0');P(20,6,'#7ad0e0')});
+  const pt=t=>{if(t<.72){const s=t/.72;return[6+s*40,48-Math.abs(Math.sin(s*Math.PI*2))*13]}const s=(t-.72)/.28;return[46+s*4,48-s*34]};
+  const rad=t=>t<.12?2+t/.12*4:t>.85?6-(t-.85)/.15*2:6;
+  for(let i=0;i<=90;i++){const t=i/90,[x,y]=pt(t);C(x,y,Math.round(rad(t))+1,D[0])}
+  for(let i=0;i<=90;i++){const t=i/90,[x,y]=pt(t);C(x,y,Math.round(rad(t)),D[2])}
+  for(let i=0;i<=90;i++){const t=i/90,[x,y]=pt(t);C(x-1,y-2,Math.max(1,Math.round(rad(t)*.4)),D[3]);if(i%5===0)P(x+1,y+1,D[1])}
+  C(51,12,5,D[0]);C(51,12,4,D[2]);R(53,11,9,4,D[2]);R(53,14,9,1,D[0]);R(55,15,6,1,D[1]);P(50,10,D[4]);P(52,11,'#e8fff8');L(49,7,45,0,D[3]);L(52,7,52,0,D[3]);
+  R(2,52,58,6,'#2c4a48');R(2,52,58,1,TP[3])});
+const well=mk(32,34,({R,P})=>{
+  R(1,3,30,9,TP[3]);R(4,5,24,6,'#061418');R(4,5,24,1,TP[1]);R(1,3,30,1,TP[4]);for(let x=1;x<31;x+=6)R(x,3,1,9,TP[2]);R(1,11,30,1,TP[2]);
+  bricks(R,P,1,12,30,20,[TP[0],TP[2],TP[3]],6,4);R(1,12,1,20,TP[4]);
+  for(let y=4;y<30;y+=2){P(23,y,K.s3);P(24,y+1,K.s1);P(27,y,K.s3);P(28,y+1,K.s1)}
+  R(0,32,32,2,TP[0]);P(9,27,TP[5]);P(10,28,TP[5])});
+const tomb=mk(36,30,({R,P,L})=>{
+  R(0,14,36,16,TP[2]);R(0,14,36,2,TP[3]);R(0,28,36,2,TP[0]);for(let x=5;x<32;x+=9)R(x,18,1,8,TP[1]);
+  R(0,2,36,13,TP[3]);R(0,2,36,1,TP[4]);R(2,4,32,10,'#163a40');
+  for(let y=5;y<14;y++){const hw=Math.round((y-5)*1.7)+1;R(18-hw,y,hw,1,TP[1]);R(18,y,hw,1,TP[2])}L(18,5,18,13,TP[4]);
+  P(13,10,'#7ad0e0');P(24,8,'#7ad0e0')});
 const shrine=[0,1,2].map(f=>{const r=rng(f+150);return mk(26,26,({R,P})=>{R(0,4,26,22,TP[1]);R(0,2,26,3,TP[3]);R(4,8,18,14,'#0e2426');for(const x of[7,12,17]){R(x,16,2,6,'#e8e0c8');fire(P,r,x-1,x+3,11,16,x+.5,1.5)}R(0,22,26,4,TP[2])})});
 const medallion=mk(26,26,({P,L})=>{E(P,13,13,12,12,TP[2]);E(P,13,13,10,10,TP[1]);E(P,13,13,8,8,TP[3]);E(P,13,13,3,3,TP[1]);for(let a=0;a<6.28;a+=.785)L(13+Math.cos(a)*4,13+Math.sin(a)*4,13+Math.cos(a)*9,13+Math.sin(a)*9,TP[1])});
 const tGrave=mk(14,20,({R,P})=>{R(2,6,10,14,TP[2]);R(3,4,8,2,TP[2]);R(4,3,6,1,TP[2]);R(3,6,1,13,TP[3]);R(2,18,10,2,TP[0]);R(6,8,2,7,TP[1]);R(4,10,6,2,TP[1])});
@@ -183,15 +246,15 @@ const tGrave=mk(14,20,({R,P})=>{R(2,6,10,14,TP[2]);R(3,4,8,2,TP[2]);R(4,3,6,1,TP
 // ===== registry =====
 const AREAS=[
  {id:'village',name:'Goblin village',biome:'village',cap:'The opening shot: the hall, huts, workshops and the Idol of the King.',accent:'#e8c040',
-  items:[['Goblin Hall',S.hall],['Goblin Hut',S.tent],['Shaman Hut',S.tentg],['Longhouse',S.long],['Smelter',S.smelter,'f',-10,-12],['Kitchen',S.cauldron,'f',0,-3],['Farm Plot',S.farm[3]],['Watchtower',S.tower],['Lumber Camp',S.lumber],['Quarry',S.quarry],['Idol of the King',S.idol],['Mist Crystal',S.crystal,'p',0,-12],['Lantern',S.lantern,'w',4,-18],['War Banner',S.banner],['Skull Totem',S.totem],['Stockpile',S.stock],['Burrow',S.burrow],['Signpost',S.sign],['Sleeping Pile',S.pile],['Twisted tree',S.dead[0]],['Oak',S.tree[0]],['Canopy tree',S.big[0]],['Berry bush',S.bush[1]]],
-  scene:[['Canopy tree',-4,220],['Twisted tree',300,110],['Goblin Hall',180,92],['Goblin Hut',248,90],['Shaman Hut',118,98],['Mist Crystal',232,80],['Idol of the King',214,128],['War Banner',160,116],['War Banner',200,116],['Smelter',300,160],['Kitchen',140,138],['Farm Plot',78,150],['Lantern',112,130],['Lantern',250,135],['Lantern',190,170],['Skull Totem',98,112],['Stockpile',150,120],['Oak',30,90],['Oak',340,92],['Berry bush',260,170],['Watchtower',350,140],['Longhouse',50,196],['Canopy tree',230,230],['Canopy tree',380,226],['Oak',90,40],['Oak',150,30],['Oak',270,34],['Twisted tree',40,56],['Oak',320,48],['Berry bush',120,60],['Berry bush',230,52]],
+  items:[['Goblin Hall',S.hall],['Goblin Hut',S.tent],['Shaman Hut',S.tentg],['Longhouse',S.long],['Smelter',S.smelter,'f',-10,-12],['Kitchen',S.cauldron,'f',0,-3],['Farm Plot',S.farm[3]],['Watchtower',S.tower],['Lumber Camp',S.lumber],['Quarry',S.quarry],['Idol of the King',S.idol],['Mist Crystal',S.crystal,'p',0,-12],['Lantern',S.lantern,'w',4,-18],['War Banner',S.banner],['Skull Rack',S.totem],['Stockpile',S.stock],['Burrow',S.burrow],['Signpost',S.sign],['Sleeping Pile',S.pile],['Twisted tree',S.dead[0]],['Oak',S.tree[0]],['Canopy tree',S.big[0]],['Berry bush',S.bush[1]],['Thatched House',S.thatch],['Blue-roof Cottage',S.cottage],['Brick Kiln',S.kiln,'f',0,-8]],
+  scene:[['Canopy tree',-4,220],['Twisted tree',300,110],['Goblin Hall',180,92],['Goblin Hut',248,90],['Shaman Hut',118,98],['Mist Crystal',232,80],['Idol of the King',214,128],['War Banner',160,116],['War Banner',200,116],['Smelter',300,160],['Kitchen',140,138],['Farm Plot',78,150],['Lantern',112,130],['Lantern',250,135],['Lantern',190,170],['Skull Rack',98,112],['Stockpile',150,120],['Oak',30,90],['Oak',340,92],['Berry bush',260,170],['Watchtower',350,140],['Longhouse',50,196],['Canopy tree',230,230],['Canopy tree',380,226],['Oak',90,40],['Oak',150,30],['Oak',270,34],['Twisted tree',40,56],['Oak',320,48],['Berry bush',120,60],['Berry bush',230,52]],
   path:[[180,96,180,190,7],[0,140,360,140,6]]},
  {id:'blossom',name:'Blossom grove',biome:'blossom',cap:'Pink cherry trees with outlined lobes, painted totem poles and a rope line to the supply crates.',accent:'#f6a6c0',
   items:[['Cherry tree',blossom(3,64,62)],['Small cherry',blossom(8,44,46)],['Wide cherry',blossom(14,84,60)],['Orb totem',totemPole('orb')],['Star totem',totemPole('star')],['Crest totem',totemPole('crest')],['Pale bush',paleBush],['Rope post & crates',ropePost],['Lantern',S.lantern,'w',4,-18]],
   scene:[['Wide cherry',300,60],['Cherry tree',230,56],['Orb totem',120,60],['Star totem',148,64],['Crest totem',176,58],['Pale bush',200,100],['Lantern',150,120],['Rope post & crates',250,126],['Small cherry',60,70],['Wide cherry',40,190],['Cherry tree',150,200],['Small cherry',330,190],['Pale bush',290,150]],
   path:[[0,110,360,96,5],[150,96,170,200,4]]},
  {id:'mist',name:'The Mistlands',biome:'snow',cap:'A snowfield under a giant tusked skull, with graves, an iron cage, a standing stone and a purple portal door.',accent:'#c8e4f0',
-  items:[['Giant skull',giantSkull],['Pine',pine(2,46)],['Tall pine',pine(6,62)],['Snowy bush',snowBush],['Ice spike',iceSpike],['Gravestone',grave(false)],['Cross grave',grave(true)],['Iron cage',cage],['Standing stone',standStone],['Portal door',portal,'p',0,-14],['Frozen pond',icePond],['Lantern',S.lantern,'w',4,-18]],
+  items:[['Giant skull',giantSkull],['Pine',pine(2,46)],['Tall pine',softPine(6,62)],['Snowy bush',snowBush],['Ice spike',iceSpike],['Gravestone',grave(false)],['Cross grave',grave(true)],['Iron cage',cage],['Standing stone',standStone],['Portal door',portal,'p',0,-14],['Frozen pond',icePond],['Lantern',S.lantern,'w',4,-18]],
   scene:[['Giant skull',220,96],['Tall pine',330,70],['Pine',300,60],['Pine',20,80],['Portal door',80,84,],['Gravestone',112,82],['Cross grave',130,86],['Gravestone',60,70],['Snowy bush',40,110],['Snowy bush',100,116],['Snowy bush',290,120],['Lantern',180,124],['Iron cage',180,168],['Standing stone',130,170],['Ice spike',250,150],['Ice spike',262,156],['Frozen pond',320,170],['Tall pine',350,190]],
   path:[[180,124,60,190,4],[180,124,320,190,4]]},
  {id:'shroom',name:'Mushroom wood',biome:'shroom',cap:'Dark woods with giant pink and teal mushrooms, a striped merchant stall, a campfire clearing and a blue lamp.',accent:'#d86a9a',
@@ -199,8 +262,8 @@ const AREAS=[
   scene:[['Shadow tree',20,60],['Shadow tree',70,50],['Shadow tree',250,48],['Shadow tree',330,56],['Pink giant mushroom',110,70],['Teal giant mushroom',30,120],['Little mushrooms',160,72],['Little mushrooms',200,66],['Bone pile',250,86],['Campfire',250,120,],['Lantern',160,124],['Bench',60,122],['Merchant stall',70,180],['Blue lamp',180,184],['Little mushrooms',20,190],['Pink giant mushroom',340,180]],
   path:[[160,60,190,200,4]],clearing:[250,118,40,20]},
  {id:'lava',name:"Cindermaw's lair",biome:'lava',cap:'The guardian dungeon: ember grass, lava pools, skull torches, braziers, rune doors and a horned bone arch.',accent:'#ff7a20',
-  items:[['Lava pool',lavaPool,'l',0,-6],['Cracked lava wall',lavaWall],['Skull torch',skullTorch,'f',5,-24],['Brazier',brazier,'f',8,-12],['Crates & jar',lairCrates,'w',29,-16],['Burnt tree',redTree(5)],['Rusted fence',rustFence],['Rune door',runeDoor,'l',11,-14],['Horned arch',hornArch],['Ember grass',emberGrass]],
-  scene:[['Cracked lava wall',32,40],['Cracked lava wall',96,40],['Rune door',140,42],['Cracked lava wall',200,40],['Horned arch',200,44],['Cracked lava wall',264,40],['Rusted fence',300,40],['Cracked lava wall',328,40],['Skull torch',90,90],['Skull torch',300,96],['Brazier',130,80],['Brazier',260,74],['Crates & jar',50,100],['Burnt tree',330,130],['Lava pool',100,150],['Lava pool',290,160],['Lava pool',200,190],['Skull torch',60,150],['Ember grass',170,120],['Ember grass',230,140],['Burnt tree',20,190]]},
+  items:[['Lava pool',lavaPool,'l',0,-6],['Cracked lava wall',lavaWall],['Skull torch',skullTorch,'f',5,-24],['Brazier',brazier,'f',8,-12],['Crates & jar',lairCrates,'w',29,-16],['Burnt tree',redTree(5)],['Cindermaw',cindermaw],['Rusted fence',rustFence],['Rune door',runeDoor,'l',11,-14],['Horned arch',hornArch],['Ember grass',emberGrass]],
+  scene:[['Cracked lava wall',32,40],['Cracked lava wall',96,40],['Rune door',140,42],['Cracked lava wall',200,40],['Horned arch',200,44],['Cracked lava wall',264,40],['Rusted fence',300,40],['Cracked lava wall',328,40],['Skull torch',90,90],['Skull torch',300,96],['Brazier',130,80],['Brazier',260,74],['Crates & jar',50,100],['Cindermaw',230,120],['Burnt tree',330,130],['Lava pool',100,150],['Lava pool',290,160],['Lava pool',200,190],['Skull torch',60,150],['Ember grass',230,140],['Burnt tree',20,190]]},
  {id:'cave',name:'Puzzle caves & hidden rooms',biome:'cave',cap:'Light the four candle pillars; behind the sandstone wall is a hidden bunk room with a chest.',accent:'#f0b040',
   items:[['Candle pillar (lit)',candlePillar,'c',0,-28],['Candle pillar (unlit)',pillarOff],['Sandstone wall',sandWall,'f',0,-24],['Stalagmite',stalagmite],['Ore boulder',oreBoulder],['Skull pike',skullPike],['Bunk bed',bunk],['Chest',chest],['Rug',rug]],
   scene:[['Sandstone wall',20,80],['Sandstone wall',68,70],['Ore boulder',220,50],['Ore boulder',300,46],['Candle pillar (lit)',120,110],['Candle pillar (lit)',160,110],['Candle pillar (lit)',200,110],['Candle pillar (unlit)',240,110],['Stalagmite',96,150],['Stalagmite',300,130],['Skull pike',20,170],['Skull pike',340,180],['Bunk bed',250,180],['Bunk bed',280,180],['Chest',310,184],['Rug',270,196]]},

@@ -118,42 +118,94 @@ function outline(c){const g=c.getContext('2d'),W=c.width,H=c.height,d=g.getImage
     if((x>0&&s[i-1])||(x<W-1&&s[i+1])||(y>0&&s[i-W])||(y<H-1&&s[i+W])){a[i*4]=28;a[i*4+1]=20;a[i*4+2]=16;a[i*4+3]=255}}
   g.putImageData(d,0,0)}
 
+// ---------- texture helpers (learned from the trailer: planks, brick courses, tile rows, straw strokes) ----------
+function hash(x,y){let h=(x|0)*374761393+(y|0)*668265263;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function planks(R,P,x,y,w,h,step,c){R(x,y,w,h,c[1]);for(let i=x;i<x+w;i+=step){R(i,y,1,h,c[0]);if(i+1<x+w)R(i+1,y,1,h,c[2])}for(let i=x+2;i<x+w;i+=step*2){P(i,y+1,c[3]);P(i,y+h-2,c[3])}}
+function bricks(R,P,x,y,w,h,c,bw=5,bh=3){R(x,y,w,h,c[1]);for(let yy=y,row=0;yy<y+h;yy+=bh,row++){R(x,Math.min(yy+bh-1,y+h-1),w,1,c[0]);const off=row%2?Math.floor(bw/2):0;for(let xx=x+off-bw;xx<x+w;xx+=bw){if(xx>=x)R(xx,yy,1,Math.min(bh-1,y+h-yy),c[0]);const a=Math.max(x,xx+1),b=Math.min(x+w,xx+bw);if(b>a)R(a,yy,b-a,1,c[2])}}}
+function tileRow(R,P,x0,x1,y,k,pal){x0=Math.round(x0);x1=Math.round(x1);if(x1<=x0)return;const m=k%3;R(x0,y,x1-x0,1,m===2?pal[0]:pal[2]);if(m!==2){const off=((k/3|0)%2)*3;for(let x=x0+off;x<x1;x+=6){P(x,y,pal[1]);if(m===0&&x+1<x1)P(x+1,y,pal[3])}}}
+function strawPx(P,x,y,pal){const h=hash(x,(y>>1)*3+(x&1));P(x,y,h<.18?pal[0]:h>.86?pal[3]:h>.55?pal[2]:pal[1])}
+
 // ---------- sprites ----------
 const S={};
-S.hall=mk(64,50,({R,P,L,C})=>{
-  R(4,40,56,10,K.s1);
-  for(let y=40;y<50;y+=3){R(4,y,56,1,K.s0);for(let x=4+((y/3|0)%2)*3;x<60;x+=6)R(x,y,1,3,K.s0)}
-  R(4,40,56,1,K.s2);for(let x=6;x<58;x+=6)P(x,41,K.s3);
-  R(6,24,52,16,K.w2);for(let x=6;x<58;x+=4)R(x,24,1,16,K.w1);for(let x=8;x<58;x+=8)P(x,30,K.w3);
-  R(6,24,52,2,K.w0);R(6,38,52,2,K.w1);
-  for(const wx of[10,48]){R(wx,29,7,7,K.w0);R(wx+1,30,5,5,K.y2);P(wx+1,30,K.y3);R(wx+3,30,1,5,K.y1);R(wx+1,32,5,1,K.y1)}
-  R(25,27,14,21,K.w0);R(26,28,12,20,K.w1);R(32,28,1,20,K.w0);for(let y=31;y<48;y+=4)R(26,y,12,1,K.w0);P(30,38,K.y2);P(34,38,K.y2);
-  for(const bx of[19,42]){R(bx,26,4,12,K.p1);R(bx+1,27,2,10,K.p2);R(bx+1,30,2,3,K.y2);P(bx+1,37,K.p1)}
-  for(let y=12;y<24;y++){const ins=Math.floor((24-y)/3);R(ins,y,64-ins*2,1,y%3===0?K.r1:K.r2)}
-  for(let y=13;y<24;y+=3)for(let x=2+((y/3|0)%2)*3;x<62;x+=6)P(x,y,K.r3);
-  R(0,23,64,1,K.r0);
-  for(let y=0;y<24;y++){const hw=Math.floor(y*.8)+1;R(32-hw,y,hw*2,1,K.r2);P(32-hw,y,K.r0);P(32+hw-1,y,K.r3);if(y%4===2&&hw>3)R(32-hw+2,y,hw*2-4,1,K.r1)}
-  C(32,14,3,K.y1);C(32,14,2,K.y2);P(31,13,K.y3);
-  P(29,1,K.b1);P(28,0,K.b1);P(34,1,K.b1);P(35,0,K.b1);
+S.hall=mk(72,56,({R,P,L,C})=>{
+  const WD=[K.w0,K.w2,K.w3,K.w4],RF=[K.r0,K.r1,K.r2,K.r3];
+  bricks(R,P,3,46,66,10,[K.s0,K.s1,K.s2],6,3);R(3,46,66,1,K.s3);
+  planks(R,P,5,26,62,20,4,WD);R(5,26,62,2,K.w0);R(5,44,62,2,K.w1);for(const x of[5,23,41,66])R(x,26,1,20,K.w0);
+  for(const wx of[12,52]){R(wx,31,7,8,K.w0);R(wx+1,32,5,6,K.y2);R(wx+1,32,5,1,K.y3);R(wx+3,32,1,6,K.y1);R(wx+1,35,5,1,K.y1);R(wx,39,7,1,K.w3)}
+  for(let y=14;y<28;y++){const ins=Math.floor((27-y)*.7);tileRow(R,P,ins,40,y,y-14,RF);P(ins,y,K.r3)}
+  for(let y=8;y<28;y++){const hw=Math.floor((y-8)*.85)+1;tileRow(R,P,58-hw,Math.min(72,58+hw),y,y-8,RF);P(58-hw,y,K.w3)}
+  R(0,27,72,1,K.r0);
+  for(let y=0;y<31;y++){const hw=Math.floor(y*.66)+2;tileRow(R,P,30-hw,30+hw,y,y,RF);P(30-hw,y,K.w3);P(30-hw+1,y,K.w2);P(30+hw-1,y,K.w1)}
+  R(10,30,41,1,K.r0);
+  C(30,16,3,K.y1);C(30,16,2,K.y2);P(29,15,K.y3);for(const[dx,dy]of[[0,-5],[0,5],[-5,0],[5,0],[-4,-4],[4,-4],[-4,4],[4,4]])P(30+dx,16+dy,K.y2);
+  L(28,2,25,0,K.b1);L(32,2,35,0,K.b1);
+  R(24,32,13,14,K.w0);R(25,33,11,13,K.w1);R(30,33,1,13,K.w0);for(let y=36;y<46;y+=3){R(25,y,5,1,K.w2);R(31,y,5,1,K.w2)}P(28,40,K.y2);P(32,40,K.y2);R(24,32,13,1,K.w3);
+  for(const bx of[19,38]){R(bx,29,4,13,K.p1);R(bx+1,30,2,11,K.p2);R(bx+1,33,2,3,K.y2);P(bx,42,K.p1);P(bx+3,42,K.p1);R(bx-1,29,6,1,K.b0)}
+  for(let i=0;i<3;i++){R(58+i*3,46+i*3,12-i*3,3,K.s2);R(58+i*3,46+i*3,12-i*3,1,K.s3)}
 });
-function tent(c0,c1,c2,c3,antler){return mk(26,31,({R,P,L})=>{
-  for(let y=5;y<31;y++){const hw=Math.floor((y-3)*.48)+1;R(13-hw,y,hw*2,1,c2);P(13-hw,y,c1);P(13+hw-1,y,c3)}
-  for(let y=9;y<31;y+=6){const hw=Math.floor((y-3)*.48)+1;R(13-hw+1,y,hw*2-2,1,c1)}
-  L(13,6,7,30,c1);L(13,6,19,30,c3);
-  for(let y=19;y<31;y++){const hw=Math.floor((y-18)*.42)+1;R(13-hw,y,hw*2,1,K.d0)}
-  if(antler){L(10,6,6,0,K.b1);L(8,3,5,3,K.b1);L(16,6,20,0,K.b1);L(18,3,21,3,K.b1)}else{L(9,0,16,8,K.w1);L(17,0,10,8,K.w2)}
-  R(2,29,22,2,c0);
+function tent(pal,green){const[c0,c1,c2,c3,c4]=pal;return mk(32,40,({R,P,L})=>{const top=7,cx=16;
+  for(let y=top;y<38;y++){const hw=Math.floor((y-top)*.52)+1;
+    for(let x=cx-hw;x<cx+hw;x++){const u=(x-cx+.5)/hw,h=hash(x*3+y,(y>>1)+x*7);let col=h<.22?c1:h>.8?c3:c2;if(u>.4)col=h<.3?c2:h>.7?c4:c3;if(u<-.55)col=h>.65?c2:c1;P(x,y,col)}
+    P(cx-hw,y,c0)}
+  for(const yy of[16,25,33]){const hw=Math.floor((yy-top)*.52)+1;R(cx-hw+1,yy,hw*2-2,1,c1);for(let x=cx-hw+2;x<cx+hw-1;x+=3)P(x,yy+1,c0)}
+  for(let y=20;y<38;y++){const hw=Math.floor((y-20)*.45)+1;R(cx-hw,y,hw*2,1,K.d0);P(cx-hw-1,y,c3);P(cx+hw,y,c4)}
+  R(cx-3,22,7,1,K.b1);R(cx,20,1,6,K.b1);P(cx-3,23,K.b0);P(cx+3,23,K.b0);
+  R(1,37,30,3,c0);R(2,37,28,1,c1);
+  if(green){
+    for(const[x,y]of[[7,30],[22,30],[10,23],[19,23]]){P(x,y,K.b1);P(x+1,y+1,K.b1);P(x+2,y,K.b1);P(x+1,y-1,K.b0)}
+    R(cx-2,3,5,5,K.b1);P(cx-1,4,K.d0);P(cx+1,4,K.d0);R(cx-1,7,3,1,K.b0);P(cx,6,K.d0);
+    L(cx-3,4,cx-7,0,K.b1);L(cx-5,2,cx-8,3,K.b1);L(cx+3,4,cx+7,0,K.b1);L(cx+5,2,cx+8,3,K.b1);
+  }else{L(cx-6,0,cx+3,11,K.w1);L(cx+6,0,cx-3,11,K.w2);P(cx-6,0,K.w3);P(cx+6,0,K.w3);R(cx-1,7,3,2,K.w0);P(cx,7,K.w3)}
 })}
-S.tent=tent(K.t0,K.t1,K.t2,K.t3,false);
-S.tentg=tent(K.g0,'#3c5a3a','#56785a','#7a9a70',true);
-S.long=mk(50,36,({R,P})=>{
-  R(4,18,42,16,K.w2);for(let x=4;x<46;x+=3)R(x,18,1,16,K.w1);R(4,32,42,2,K.w0);
-  R(20,22,10,12,K.d0);R(21,23,8,11,K.w0);R(25,23,1,11,K.d0);
-  for(const wx of[8,37]){R(wx,23,5,4,K.y2);P(wx,23,K.y3);R(wx+2,23,1,4,K.y1)}
-  for(let y=0;y<19;y++){const ins=Math.floor((18-y)*12/18);for(let x=ins;x<50-ins;x++){const v=(x*7+y*3)%9;P(x,y,v===0?K.t1:v===4?K.t3:(x+y*2)%11===0?K.t4:K.t2)}}
-  for(let x=0;x<50;x++)if(x%3!==1)P(x,18,K.t1);
-  for(let x=13;x<37;x++)P(x,0,K.t1);
+S.tent=tent([K.t0,K.t1,K.t2,K.t3,K.t4],false);
+S.tentg=tent([K.g0,'#3c5a3a','#56785a','#7a9a70','#a8c49a'],true);
+S.long=mk(54,40,({R,P,C})=>{
+  const WD=[K.w0,K.w2,K.w3,K.w4],SH=['#22160f',K.w0,K.w1,K.w2];
+  R(3,35,48,3,K.s1);R(3,35,48,1,K.s2);
+  planks(R,P,5,19,44,16,3,WD);R(5,19,44,2,K.w0);for(const x of[5,48])R(x,19,1,16,K.w0);
+  R(21,22,12,13,K.w0);R(22,23,10,12,K.d0);R(21,22,12,1,K.w3);R(22,23,10,2,'#3a2418');P(24,33,K.f1);
+  for(const wx of[9,39]){R(wx,24,6,5,K.w0);R(wx+1,25,4,3,K.y2);P(wx+1,25,K.y3);R(wx+2,25,1,3,K.y1);R(wx,29,6,1,K.w3)}
+  for(let y=0;y<20;y++){const hw=Math.round(9+18*Math.pow(y/19,.55));tileRow(R,P,27-hw,27+hw,y,y,SH);P(27-hw,y,K.w2)}
+  R(18,0,18,1,K.w2);R(0,19,54,1,'#22160f');R(23,6,8,5,K.w0);R(24,7,6,3,K.d1);R(26,7,1,3,K.w0);
+  for(const[x,y]of[[11,37],[16,38],[40,37]]){C(x,y,2,'#c8641e');P(x-1,y-1,'#f09a4a');P(x,y-3,K.g2)}
+  R(1,22,1,15,K.w1);R(0,24,3,4,K.d0);P(1,25,K.y2);P(1,26,K.y1);
 });
+S.thatch=mk(62,42,({R,P,L})=>{
+  const WD=[K.w0,K.w2,K.w3,K.w4],TH=[K.t1,K.t2,K.t3,K.t4];
+  R(4,39,54,3,K.s1);R(4,39,54,1,K.s2);
+  planks(R,P,6,28,50,11,4,WD);R(6,28,50,2,K.w0);for(const x of[6,20,41,55])R(x,28,1,11,K.w0);
+  for(const wx of[10,45]){R(wx,31,7,5,K.d0);R(wx,31,7,1,K.w3);R(wx+3,31,1,5,K.w1)}
+  R(26,30,10,9,K.w0);R(27,31,8,8,K.w1);R(31,31,1,8,K.w0);P(29,35,K.y2);
+  for(let y=6;y<30;y++){const ins=Math.floor((29-y)*.55);for(let x=ins;x<62-ins;x++)strawPx(P,x,y,TH);if((y-6)%5===4)for(let x=ins;x<62-ins;x+=2)P(x,y,K.t1);P(ins,y,K.t0);P(61-ins,y,K.t4)}
+  for(let x=0;x<62;x++)P(x,29+(x%3===0?1:0),x%2?K.t1:K.t0);
+  R(13,6,36,1,K.t0);
+  for(let y=1;y<9;y++){const hw=y+3;for(let x=31-hw;x<31+hw;x++)strawPx(P,x,y,TH);P(31-hw,y,K.t0)}
+  R(26,9,11,10,K.w0);R(27,10,9,8,K.y1);R(27,10,9,2,K.y2);P(28,10,K.y3);R(31,10,1,8,K.w0);R(27,13,9,1,K.w0);R(26,19,11,1,K.w3);
+});
+S.cottage=mk(48,40,({R,P,C})=>{
+  const WD=[K.w0,K.w2,K.w3,K.w4],BL=['#20264a','#34406e','#4a5c98','#7a90cc'];
+  bricks(R,P,4,36,40,4,[K.s0,K.s1,K.s2],6,2);
+  planks(R,P,6,22,36,14,3,WD);R(6,22,36,2,K.w0);for(const x of[6,41])R(x,22,1,14,K.w0);
+  R(20,26,8,10,K.w0);R(21,27,6,9,K.w1);R(24,27,1,9,K.w0);P(22,31,K.y2);
+  for(const wx of[9,33]){R(wx,26,6,5,K.w0);R(wx+1,27,4,3,K.y2);P(wx+1,27,K.y3);R(wx+2,27,1,3,K.y1)}
+  for(let y=0;y<23;y++){const hw=Math.floor(y*1.04)+2;tileRow(R,P,Math.max(0,24-hw),Math.min(48,24+hw),y,y,BL);if(24-hw>=0)P(24-hw,y,BL[3]);if(24+hw-1<48)P(24+hw-1,y,BL[0])}
+  R(0,22,48,1,BL[0]);
+  R(20,8,9,8,K.w0);R(21,9,7,6,K.f1);R(21,9,7,2,K.f2);P(22,10,K.f3);R(24,9,1,6,K.w0);R(20,16,9,1,K.w3);
+  P(24,0,K.y2);P(24,1,K.y1);
+  C(3,35,3,K.s2);R(1,30,5,2,K.s3);R(2,29,3,1,K.s1);P(2,34,K.s3);P(5,37,K.s1);
+  R(44,28,1,10,K.w1);R(42,26,6,3,K.w3);R(42,28,6,1,K.w1);
+});
+function kiln(f){const r=rng(f*13+9),BR=['#4a1a16','#7a2e24','#a8443a','#cc6a52'];return mk(30,52,({R,P,C})=>{
+  bricks(R,P,10,2,10,20,BR,5,3);R(9,0,12,3,BR[2]);R(9,0,12,1,BR[3]);R(9,2,12,1,BR[0]);R(10,3,1,19,BR[3]);
+  for(let y=20;y<29;y++){const ins=Math.round(10-(y-20)*.85);R(ins,y,30-ins*2,1,(y-20)%3===2?BR[0]:BR[1]);P(ins,y,BR[3])}
+  bricks(R,P,3,28,24,20,BR,5,3);R(3,28,1,20,BR[3]);
+  for(let y=34;y<48;y++)for(let x=9;x<21;x++){const ins=y>=40||((x-14.5)**2/36+(y-40)**2/36)<=1;if(!ins)continue;const v=(y-34)/14+r()*.55-Math.abs(x-14.5)/12;P(x,y,v>1.05?K.f3:v>.8?K.f2:v>.55?K.f1:v>.35?K.f0:K.d0)}
+  for(let a=Math.PI;a<=Math.PI*2+.01;a+=.12){P(14.5+Math.cos(a)*7,40+Math.sin(a)*7,K.s2)}
+  R(1,48,28,4,K.s1);R(1,48,28,1,K.s2);R(1,51,28,1,K.s0);
+  C(6,24,2,'#c8641e');R(5,21,3,1,'#8a4428');P(5,23,'#f09a4a');
+})}
+S.kiln=[0,1,2].map(kiln);
+
 function smelter(f){const r=rng(f*31+5);return mk(40,44,({R,P,L})=>{
   R(36,24,2,20,K.w1);
   R(24,36,8,3,K.s1);R(26,39,4,4,K.s0);R(22,36,2,1,K.s1);P(24,36,K.s3);P(25,36,K.s3);
@@ -175,11 +227,10 @@ function cauldron(f){const r=rng(f*17+3);return mk(22,20,({R,P,L,C})=>{
   R(6,5,11,1,K.g2);for(let i=0;i<3;i++)P(7+Math.floor(r()*9),5,K.g4);
 })}
 S.cauldron=[0,1,2].map(cauldron);
-function farm(s){return mk(28,14,({R,P,C})=>{
-  R(0,0,28,14,K.w1);for(let y=2;y<14;y+=3)R(1,y,26,1,K.w0);
-  R(0,0,28,1,K.w3);R(0,13,28,1,K.w0);R(0,0,1,14,K.w2);R(27,0,1,14,K.w2);
-  for(let y=1;y<13;y+=3)for(let x=3;x<26;x+=4){
-    if(s>=1)P(x,y+1,K.g2);if(s>=2){P(x-1,y,K.g3);P(x+1,y,K.g2)}if(s>=3){P(x,y,K.g3);P(x,y-1,(x+y)%3?K.g4:K.r3)}}
+function farm(s){const r=rng(s+3);return mk(28,14,({R,P})=>{
+  R(0,0,28,14,'#3e2a1c');for(let y=1;y<14;y+=4){R(1,y,26,2,'#5e4230');R(1,y,26,1,'#76563a');R(1,y+2,26,1,'#2e2016')}
+  for(let y=2;y<14;y+=4)for(let x=3;x<26;x+=5){const xx=x+((y>>2)%2)*2;
+    if(s>=1){P(xx,y,K.g1)}if(s>=2){P(xx-1,y-1,K.g2);P(xx+1,y-1,K.g2);P(xx,y-1,K.g1)}if(s>=3){P(xx,y-2,K.g3);P(xx-1,y-2,K.g2);P(xx+1,y-2,K.g3);P(xx,y-3,r()<.25?K.r3:K.g4)}}
 })}
 S.farm=[0,1,2,3].map(farm);
 S.tower=mk(24,54,({R,P,L})=>{
@@ -209,12 +260,11 @@ S.idol=mk(26,42,({R,P,L})=>{
   R(9,16,8,1,K.d0);P(10,17,K.b1);P(15,17,K.b1);P(18,14,K.r3);P(7,14,K.r3);
   R(6,4,14,4,K.y1);R(6,4,14,1,K.y2);for(const[x,h]of[[6,2],[10,3],[13,4],[16,3],[19,2]])R(x,4-h,1,h,K.y2);P(13,5,K.r2);P(9,6,K.p2);P(17,6,K.p2);
 });
-S.crystal=mk(16,24,({R,P,L})=>{
-  for(let y=0;y<24;y++){const hw=y<8?Math.floor(y*.7)+1:6;R(8-hw,y,hw,1,K.p1);R(8,y,hw,1,K.p2)}
-  L(8,1,8,22,K.p3);P(10,5,K.p4);P(10,6,K.p3);P(5,14,K.p2);
-  for(let y=12;y<24;y++){const hw=y<16?y-11:4;R(1,y,hw,1,K.p2);P(1,y,K.p1)}
-  for(let y=14;y<24;y++){R(13,y,y<17?y-13:3,1,K.p1)}
-  R(0,22,16,2,K.s1);
+S.crystal=mk(24,30,({R,P,L})=>{
+  const shard=(cx,top,bot,hw)=>{for(let y=top;y<bot;y++){const w=Math.min(hw,Math.floor((y-top)*.75)+1);R(cx-w,y,w,1,K.p1);R(cx,y,w,1,K.p2);P(cx,y,K.p3);P(cx-w,y,K.p0);if(w>2)P(cx+w-1,y,K.p3)}};
+  shard(5,11,26,4);shard(19,8,26,4);shard(12,0,26,5);
+  P(13,4,K.p4);P(14,7,K.p4);P(14,8,K.p4);P(15,12,K.p3);L(10,9,9,22,K.p0);P(20,12,K.p4);P(6,15,K.p3);
+  R(2,25,20,4,K.s1);R(1,26,22,2,K.s1);R(2,25,20,1,K.s2);R(3,28,18,1,K.s0);P(5,26,K.s3);P(15,27,K.s3);P(10,26,K.s2);
 });
 S.lantern=mk(9,24,({R,P})=>{R(2,3,1,21,K.w1);R(1,22,3,2,K.w0);R(2,2,5,1,K.w1);R(5,3,1,1,K.s0);R(4,4,4,5,K.d0);R(5,5,2,3,K.y2);P(5,5,K.y3);R(4,9,4,1,K.s1)});
 function banner(f){return mk(10,26,({R,P})=>{
@@ -223,15 +273,23 @@ function banner(f){return mk(10,26,({R,P})=>{
   const s=Math.round(Math.sin(f*1.57+17*.45)*.8);R(2+s,17,3,1,K.r1);R(6+s,17,3,1,K.r1);
 })}
 S.banner=[0,1,2,3].map(banner);
-S.totem=mk(12,30,({R,P})=>{
-  R(5,0,2,30,K.w1);R(5,0,1,30,K.w2);R(0,6,12,1,K.w1);
-  const sk=(x,y)=>{R(x-2,y-2,5,4,K.b1);R(x-1,y+2,3,1,K.b0);P(x-1,y-1,K.d0);P(x+1,y-1,K.d0);P(x,y+1,K.b0)};
-  sk(6,3);sk(2,10);sk(10,10);sk(6,15);R(4,22,4,2,K.r1);R(3,28,6,2,K.s1);
+S.totem=mk(30,34,({R,P,L})=>{
+  for(const x of[2,14,26]){R(x,2,2,32,K.w1);R(x,2,1,32,K.w2)}
+  R(0,1,30,2,K.w2);R(0,1,30,1,K.w3);R(0,3,30,1,K.w0);
+  const sk=(x,y)=>{R(x-2,y,5,4,K.b1);R(x-1,y+4,3,1,K.b0);P(x-1,y+1,K.d0);P(x+1,y+1,K.d0);P(x-2,y,K.b0);P(x,y+3,K.b0)};
+  for(const x of[8,20]){R(x,4,1,26,K.w0);sk(x,7);P(x-1,13,K.b1);P(x+1,13,K.b1);sk(x,15);sk(x,23)}
+  R(27,4,1,5,K.s1);R(25,9,5,6,K.d0);R(26,10,3,4,K.y2);P(26,10,K.y3);R(25,15,5,1,K.s1);
+  R(0,32,30,2,K.w0);
 });
-S.stock=mk(24,15,({R,P,C})=>{
-  R(0,5,9,9,K.w2);R(0,5,9,1,K.w3);R(0,9,9,1,K.w1);R(4,5,1,9,K.w1);
-  R(10,9,13,4,K.w2);R(10,9,13,1,K.w3);C(22,11,2,K.w3);P(22,11,K.w4);R(11,5,10,4,K.w2);R(11,5,10,1,K.w3);C(20,7,2,K.w3);P(20,7,K.w4);
-  C(4,2,2,K.s2);P(3,1,K.s3);C(16,2,2,K.s1);
+S.stock=mk(28,24,({R,P})=>{
+  R(25,0,1,14,K.w1);R(23,2,5,5,K.d0);R(24,3,3,3,K.y2);P(24,3,K.y3);R(23,7,5,1,K.s1);
+  R(1,8,25,15,K.w0);
+  const log=(x,y)=>{R(x+1,y,3,1,K.w3);R(x,y+1,5,3,'#d8bc82');R(x+1,y+4,3,1,K.w2);P(x,y+1,K.w3);P(x,y+3,K.w2);P(x+4,y+1,K.w3);P(x+4,y+3,K.w2);P(x+2,y+2,K.w2);P(x+1,y+1,'#f0dca8');P(x+3,y+3,'#b89660')};
+  [[2,18],[7,18],[12,18],[17,18],[22,18]].forEach(p=>log(...p));
+  [[4,13],[9,13],[14,13],[19,13]].forEach(p=>log(...p));
+  [[7,8],[12,8],[17,8]].forEach(p=>log(...p));
+  [[9,3],[14,3]].forEach(p=>log(...p));
+  R(1,23,26,1,K.w1);
 });
 S.burrow=mk(22,12,({R,C,P})=>{C(11,8,6,K.w1);C(6,9,4,K.w2);C(16,9,4,K.w2);R(0,10,22,2,K.w1);C(11,9,3,K.d0);R(8,9,7,3,K.d0);P(5,6,K.w3);P(16,6,K.w3)});
 S.sign=mk(14,18,({R,P})=>{R(6,4,2,14,K.w1);R(1,3,11,4,K.w3);R(1,6,11,1,K.w1);P(12,4,K.w3);P(12,5,K.w3);R(3,5,6,1,K.w1);R(2,9,9,3,K.w2);R(2,11,9,1,K.w1);P(1,10,K.w2)});
@@ -339,23 +397,26 @@ const ground=document.createElement('canvas');ground.width=WW;ground.height=WH;
 })();
 
 const TYPES={
- hall:{name:'Goblin Hall',img:()=>S.hall,fw:58,fh:12,home:4,lights:[[-19,-14,'w'],[19,-14,'w']]},
- tent:{name:'Goblin Hut',img:()=>S.tent,fw:20,fh:8,home:2,cost:{wood:6},tab:'Homes',desc:'A hide hut. Sleeps two goblins.'},
- tentg:{name:'Shaman Hut',img:()=>S.tentg,fw:20,fh:8,home:2},
+ hall:{name:'Goblin Hall',img:()=>S.hall,fw:64,fh:12,home:4,lights:[[-21,-20,'w'],[19,-20,'w']]},
+ tent:{name:'Goblin Hut',img:()=>S.tent,fw:24,fh:8,home:2,cost:{wood:6},tab:'Homes',desc:'A hide hut. Sleeps two goblins.'},
+ tentg:{name:'Shaman Hut',img:()=>S.tentg,fw:24,fh:8,home:2},
  pile:{name:'Sleeping Pile',img:()=>S.pile,fw:16,fh:6,home:1,cost:{wood:2},tab:'Homes',desc:'A heap of hay. One goblin, many fleas.'},
- long:{name:'Longhouse',img:()=>S.long,fw:46,fh:10,home:4,cost:{wood:8,stone:4},tab:'Homes',desc:'Thatched longhouse. Sleeps four.'},
+ long:{name:'Longhouse',img:()=>S.long,fw:50,fh:10,home:4,cost:{wood:8,stone:4},tab:'Homes',desc:'Thatched longhouse. Sleeps four.'},
+ thatch:{name:'Thatched House',img:()=>S.thatch,fw:58,fh:10,home:5,cost:{wood:12,stone:2},tab:'Homes',desc:'A big straw roof over a big goblin family.'},
+ cottage:{name:'Blue-roof Cottage',img:()=>S.cottage,fw:42,fh:9,home:3,cost:{wood:6,stone:4},tab:'Homes',lights:[[0,-27,'f']],desc:'Slate roof, lit gable. Fancy.'},
  lumber:{name:'Lumber Camp',img:()=>S.lumber,fw:26,fh:8,cost:{wood:4},tab:'Gathering',job:{cap:3,prod:'wood',every:5},desc:'Workers chop wood.'},
  quarry:{name:'Quarry',img:()=>S.quarry,fw:22,fh:8,cost:{wood:4},tab:'Gathering',job:{cap:2,prod:'stone',every:6},desc:'Workers break stone.'},
  smelter:{name:'Smelter',img:o=>S.smelter[Math.floor(T*9+o.x)%3],fw:36,fh:10,cost:{stone:8,wood:4},tab:'Workshops',job:{cap:2,prod:'gold',every:8,uses:'stone'},lights:[[-10,-10,'f']],smoke:[-10,-44],desc:'Turns stone into gold. Somehow.'},
+ kiln:{name:'Brick Kiln',img:o=>S.kiln[Math.floor(T*9+o.x)%3],fw:24,fh:8,cost:{stone:6,wood:2},tab:'Workshops',job:{cap:1,prod:'stone',every:7},lights:[[0,-8,'f']],smoke:[0,-52],desc:'Bakes river mud into bricks.'},
  farm:{name:'Farm Plot',img:o=>S.farm[o.state==='done'?Math.min(3,Math.floor(o.prog*4)):0],fw:28,fh:14,flat:true,cost:{wood:2},tab:'Food',job:{cap:2,prod:'food',every:7},desc:'Grows mushrooms and roots.'},
  kitchen:{name:'Kitchen',img:o=>S.cauldron[Math.floor(T*8+o.x)%3],fw:14,fh:5,cost:{stone:3,wood:3},tab:'Food',job:{cap:4,prod:'food',every:5},lights:[[0,-3,'f']],smoke:[0,-14],desc:'A bubbling pot of something.'},
- totem:{name:'Skull Totem',img:()=>S.totem,fw:6,fh:4,cost:{wood:3},tab:'Faith',desc:'The ancestors are watching.'},
+ totem:{name:'Skull Rack',img:()=>S.totem,fw:26,fh:5,cost:{wood:3},tab:'Faith',desc:'The ancestors are watching.'},
  idol:{name:'Idol of the King',img:()=>S.idol,fw:18,fh:6},
  tower:{name:'Watchtower',img:()=>S.tower,fw:20,fh:6,cost:{wood:10,stone:2},tab:'War',job:{cap:1},desc:'One goblin squints at the mist.'},
  lantern:{name:'Lantern',img:()=>S.lantern,fw:4,fh:3,cost:{wood:1},tab:'Decor',lights:[[4,-18,'w']],desc:'Warm light on a crooked post.'},
  banner:{name:'War Banner',img:o=>S.banner[Math.floor(T*4+o.x*.1)%4],fw:4,fh:3,cost:{wood:1},tab:'Decor',desc:'Red cloth, angry flame.'},
- crystal:{name:'Mist Crystal',img:()=>S.crystal,fw:14,fh:5,cost:{gold:2},tab:'Decor',lights:[[0,-12,'p']],desc:'Hums at night. Glows always.'},
- stock:{name:'Stockpile',img:()=>S.stock,fw:22,fh:7},
+ crystal:{name:'Mist Crystal',img:()=>S.crystal,fw:18,fh:5,cost:{gold:2},tab:'Decor',lights:[[0,-12,'p']],desc:'Hums at night. Glows always.'},
+ stock:{name:'Stockpile',img:()=>S.stock,fw:24,fh:7},
  burrow:{name:'Burrow',img:()=>S.burrow,fw:16,fh:5},
  sign:{name:'Signpost',img:()=>S.sign,fw:3,fh:3},
  dead:{img:o=>S.dead[o.v],fw:6,fh:4},
@@ -369,9 +430,9 @@ function add(type,x,y,o){const ob=Object.assign({type,t:TYPES[type],x,y,state:'d
 const HALL=add('hall',256,152),STOCK=add('stock',226,176),BURROW=add('burrow',176,138),IDOL=add('idol',302,186);
 add('tent',332,146);add('tentg',196,152);add('long',150,244);
 const SMELT=add('smelter',352,256),KITCH=add('kitchen',224,206),FARM=add('farm',190,226),LUMB=add('lumber',96,196),TOWER=add('tower',392,152);
-add('crystal',316,140);add('totem',214,168);add('banner',238,170);add('banner',275,170);add('banner',300,214);add('sign',132,186);
+add('crystal',316,140);add('totem',166,176);add('thatch',330,312);add('cottage',122,150);add('kiln',462,214);add('banner',238,170);add('banner',275,170);add('banner',300,214);add('sign',132,186);
 for(const[x,y]of[[240,212],[272,212],[206,190],[310,198],[168,204],[352,212],[256,250],[120,210],[392,206],[300,262]])add('lantern',x,y);
-add('dead',322,238,{v:0});add('dead',140,150,{v:1});add('dead',420,250,{v:2});add('dead',60,250,{v:0});
+add('dead',322,238,{v:0});add('dead',84,118,{v:1});add('dead',420,250,{v:2});add('dead',60,250,{v:0});
 {const r=rng(77);const spots=[];
  for(let i=0;i<70;i++){const x=r()*WW,y=40+r()*(WH-60);const e=Math.min(x,WW-x,y-30,WH-y);if(e>78&&r()<.85)continue;if(Math.hypot(x-256,y-195)<130)continue;spots.push([x,y])}
  for(const[x,y]of spots)add(r()<.2?'dead':'tree',x,y,{v:Math.floor(r()*3)});
