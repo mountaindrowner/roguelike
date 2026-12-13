@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Five Floors Down</title>
+<style>
+:root{--bg:#120e0b;--ink:#efe2c4;--dim:#9c8c70;--gold:#e8b84a;--red:#d8503a;--green:#7ad06a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;touch-action:none}
+#app{display:flex;flex-direction:column;align-items:center;height:100%;padding:8px;gap:6px}
+#hud{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px}
+#hud b{color:var(--gold);font-weight:normal}
+.bar{display:inline-block;width:80px;height:9px;background:#3a2a22;vertical-align:middle;border:1px solid #000}
+.bar i{display:block;height:100%;background:var(--red)}.bar.xp i{background:#6aa0e0}
+#wrap{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+canvas{image-rendering:pixelated;width:min(100%,calc((100vh - 190px)*640/448));height:auto;background:#000;border:2px solid #3a2c20}
+#log{width:min(100%,640px);height:66px;overflow:hidden;font-size:13px;color:var(--dim)}
+#log div:last-child{color:var(--ink)}
+#pad{display:none;gap:4px;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px)}
+#pad button{font:inherit;font-size:18px;background:#2a2018;color:var(--ink);border:1px solid #4a3828;border-radius:6px}
+@media (pointer:coarse){#pad{display:grid}}
+#over{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,7,5,.82)}
+#over div{text-align:center;padding:24px 28px;border:2px solid var(--gold);background:#1c150f;max-width:340px}
+#over h2{margin:0 0 8px;color:var(--gold);font-size:22px}
+#over button{margin-top:14px;font:inherit;padding:8px 18px;background:var(--gold);color:#1c150f;border:0;cursor:pointer}
+.k{color:var(--dim);font-size:12px}
+</style></head><body>
+<div id="app">
+ <div id="hud"><span>Floor <b id="fl">1</b>/5</span><span>HP <span class="bar"><i id="hpb"></i></span> <b id="hp"></b></span><span>Lv <b id="lv"></b> <span class="bar xp"><i id="xpb"></i></span></span><span>ATK <b id="atk"></b></span><span>DEF <b id="def"></b></span><span>Potions <b id="pot"></b></span><span>Gold <b id="gold"></b></span></div>
+ <div id="wrap"><canvas id="cv" width="640" height="448"></canvas></div>
+ <div id="log"></div>
+ <div id="pad"><span></span><button data-d="0,-1">▲</button><button data-d="q">🧪</button><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div>
+ <div class="k">Arrows/WASD move and attack · Q drink potion · Space wait · find the stairs ▼</div>
+</div>
+<div id="over"><div><h2 id="ot"></h2><div id="om"></div><button id="again">New dungeon</button></div></div>
+<script>
+const W=40,H=28,TS=16,cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+const R=n=>Math.floor(Math.random()*n),rr=(a,b)=>a+R(b-a+1);
+// ---- tiny pixel sprites: 8x8 strings, drawn at 2x ----
+const PAL={'.':null,k:'#120c08',w:'#efe2c4',g:'#6fbf4a',G:'#3f7a2a',r:'#d8503a',R:'#8a2a1e',y:'#e8b84a',b:'#6aa0e0',B:'#2f4f8a',s:'#b8b0a0',S:'#6c6458',p:'#b060d0',o:'#d88a3a',n:'#7a5434',c:'#ffd0a0'};
+const SP={
+hero:['..yyyy..','.yccccy.','..cwkc..','..cccc..','.bbsbbb.','c.bbbb.c','..b..b..','..n..n..'],
+rat:['........','........','.....ss.','..sssskS','.ssssss.','s.S..S..','........','........'],
+gob:['........','g.gggg.g','.gykgyg.','..gggg..','.nnGGnn.','g.nnnn.g','..G..G..','..k..k..'],
+skel:['..wwww..','.wkwwkw.','..wwww..','...ww...','.wwwwww.','w..ww..w','..w..w..','..w..w..'],
+orc:['.GGGGGG.','GGrGGrGG','GGGGGGGG','.GwGGwG.','RRRRRRRR','GRRRRRRG','.RR..RR.','.kk..kk.'],
+king:['y.y..y.y','yyyyyyyy','.pppppp.','pprpprpp','pppppppp','.pRRRRp.','pRRRRRRp','.kk..kk.'],
+potion:['........','...nn...','...ww...','..rrrr..','.rrwrrr.','.rrrrrr.','..rrrr..','........'],
+gold:['........','........','...yy...','..yyyy..','.yyyyyy.','..yyyy..','........','........'],
+sword:['......ss','.....ss.','....ss..','...ss...','n.ss....','.nn.....','.nn.....','n..n....'],
+shield:['........','.ssssss.','.sBBBBs.','.sBybBs.','.sBBBBs.','..sBBs..','...ss...','........'],
+stairs:['kkkkkkkk','kSSSSSSk','kkkSSSSk','kkkkkSSk','kkkkkkkk','kSSSSSSk','kkkSSSSk','kkkkkkkk']};
+const IMG={};for(const[n,rows]of Object.entries(SP)){const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');rows.forEach((row,y)=>[...row].forEach((ch,i)=>{if(PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(i,y,1,1)}}));IMG[n]=c}
+// ---- monsters by floor ----
+const MON={rat:{n:'Rat',hp:5,atk:2,def:0,xp:2},gob:{n:'Goblin',hp:9,atk:4,def:1,xp:5},skel:{n:'Skeleton',hp:15,atk:6,def:2,xp:8},orc:{n:'Orc',hp:24,atk:8,def:3,xp:14},king:{n:'The Bone King',hp:75,atk:11,def:5,xp:0}};
+const POOL=[['rat','rat','gob'],['rat','gob','gob'],['gob','skel','skel'],['skel','orc','gob'],['orc','skel','orc']];
+let map,seen,vis,mons,items,P,floor,logs,over,turn;
+function log(t){logs.push(t);if(logs.length>4)logs.shift();document.getElementById('log').innerHTML=logs.map(l=>'<div>'+l+'</div>').join('')}
+// ---- a new map every floor, every run: random rooms joined by corridors ----
+function gen(){
+  map=Array.from({length:H},()=>Array(W).fill(1));seen=Array.from({length:H},()=>Array(W).fill(false));
+  const rooms=[];
+  for(let t=0;t<200&&rooms.length<9;t++){const w=rr(4,9),h=rr(3,6),x=rr(1,W-w-2),y=rr(1,H-h-2);
+    if(rooms.some(r=>x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y))continue;rooms.push({x,y,w,h,cx:x+(w>>1),cy:y+(h>>1)})}
+  for(const r of rooms)for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)map[y][x]=0;
+  rooms.sort((a,b)=>a.cx-b.cx);
+  const dig=(a,b)=>{let x=a.cx,y=a.cy;const hf=R(2);while(x!==b.cx||y!==b.cy){if((hf&&x!==b.cx)||y===b.cy)x+=Math.sign(b.cx-x);else y+=Math.sign(b.cy-y);map[y][x]=0}};
+  for(let i=1;i<rooms.length;i++)dig(rooms[i-1],rooms[i]);
+  if(rooms.length>3)dig(rooms[0],rooms[rr(2,rooms.length-1)]);// one loop so it isn't always a straight line
+  const free=r=>{for(let t=0;t<30;t++){const x=rr(r.x,r.x+r.w-1),y=rr(r.y,r.y+r.h-1);if(!at(x,y)&&!(x===P.x&&y===P.y)&&map[y][x]===0)return{x,y}}return null};
+  const start=rooms[0],end=rooms[rooms.length-1];P.x=start.cx;P.y=start.cy;mons=[];items=[];
+  if(floor<5)items.push({k:'stairs',x:end.cx,y:end.cy});
+  else{const m=MON.king;mons.push({...m,k:'king',max:m.hp,x:end.cx,y:end.cy,awake:false})}
+  const n=3+floor*2;for(let i=0;i<n;i++){const r=rooms[rr(1,rooms.length-1)],p=free(r);if(!p)continue;const k=POOL[floor-1][R(3)],m=MON[k];mons.push({...m,k,max:m.hp,x:p.x,y:p.y,awake:false})}
+  const loot=['potion','potion','gold','gold','gold'];if(R(2)||floor===1)loot.push(R(2)?'sword':'shield');
+  for(const k of loot){const p=free(rooms[R(rooms.length)]);if(p)items.push({k,x:p.x,y:p.y})}
+  fov()}
+function at(x,y){return mons.find(m=>m.x===x&&m.y===y)}
+function fov(){vis=Array.from({length:H},()=>Array(W).fill(false));
+  for(let a=0;a<360;a+=2){const dx=Math.cos(a*Math.PI/180),dy=Math.sin(a*Math.PI/180);let x=P.x+.5,y=P.y+.5;
+    for(let i=0;i<8;i++){const tx=x|0,ty=y|0;if(tx<0||ty<0||tx>=W||ty>=H)break;vis[ty][tx]=seen[ty][tx]=true;if(map[ty][tx])break;x+=dx;y+=dy}}}
+function hit(a,d){return Math.max(1,a.atk-d.def+rr(-1,1))}
+function act(dx,dy){if(over)return;
+  if(dx==='q'){if(P.pot<1){log('No potions left.');return}P.pot--;const h=Math.min(P.max-P.hp,10+floor*2);P.hp+=h;log('You drink a potion: +'+h+' HP.')}
+  else if(dx||dy){const nx=P.x+dx,ny=P.y+dy,m=at(nx,ny);
+    if(m){const d=hit(P,m);m.hp-=d;m.awake=true;
+      if(m.hp<=0){mons.splice(mons.indexOf(m),1);
+        if(m.k==='king'){draw();return end(true)}
+        P.xp+=m.xp;log('You slay the '+m.n+'. +'+m.xp+' XP');levelUp()}
+      else log('You hit the '+m.n+' for '+d+'.')}
+    else if(map[ny][nx]===0){P.x=nx;P.y=ny;pickup()}else return}
+  turn++;monsters();fov();draw()}
+function levelUp(){while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.6);P.max+=6;P.hp=P.max;P.atk+=1;if(P.lv%2)P.def+=1;log('<span style="color:#e8b84a">Level up! You are level '+P.lv+'. Fully healed.</span>')}}
+function pickup(){const i=items.findIndex(t=>t.x===P.x&&t.y===P.y);if(i<0)return;const t=items[i];
+  if(t.k==='stairs'){floor++;log('You go down to floor '+floor+(floor===5?'. Something big is waiting here.':'.'));gen();return}
+  items.splice(i,1);
+  if(t.k==='potion'){P.pot++;log('You found a potion.')}
+  if(t.k==='gold'){const g=rr(3,8)*floor;P.gold+=g;log('You found '+g+' gold.')}
+  if(t.k==='sword'){P.atk+=2;log('You found a sharper blade: ATK +2.')}
+  if(t.k==='shield'){P.def+=1;log('You found a shield: DEF +1.')}}
+function monsters(){for(const m of mons){
+  const dx=P.x-m.x,dy=P.y-m.y,dist=Math.abs(dx)+Math.abs(dy);
+  if(vis[m.y][m.x]&&dist<9)m.awake=true;if(!m.awake)continue;
+  if(Math.abs(dx)<=1&&Math.abs(dy)<=1&&(dx===0||dy===0)){const d=hit(m,P);P.hp-=d;log('The '+m.n+' hits you for '+d+'.');if(P.hp<=0){P.hp=0;draw();return end(false)}continue}
+  if(m.k==='king'&&turn%3===0)continue;// the king is slow, which gives you room to drink
+  const opts=Math.abs(dx)>Math.abs(dy)?[[Math.sign(dx),0],[0,Math.sign(dy)]]:[[0,Math.sign(dy)],[Math.sign(dx),0]];
+  for(const[sx,sy]of opts){if(!sx&&!sy)continue;const nx=m.x+sx,ny=m.y+sy;if(map[ny][nx]===0&&!at(nx,ny)&&!(nx===P.x&&ny===P.y)){m.x=nx;m.y=ny;break}}}}
+function end(win){over=true;const o=document.getElementById('over');o.style.display='flex';
+  document.getElementById('ot').textContent=win?'You defeated the Bone King!':'You died on floor '+floor;
+  document.getElementById('om').innerHTML=(win?'The dungeon is yours.':'The dungeon claims another.')+'<br>Level '+P.lv+' · '+P.gold+' gold · '+turn+' turns'}
+function draw(){ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!seen[y][x])continue;const v=vis[y][x],X=x*TS,Y=y*TS;
+    if(map[y][x]){ctx.fillStyle=v?'#5a4636':'#2a2018';ctx.fillRect(X,Y,TS,TS);ctx.fillStyle=v?'#73594a':'#33281e';ctx.fillRect(X,Y,TS,3);ctx.fillStyle=v?'#3e3026':'#1e1712';ctx.fillRect(X+((x+y)%2?3:9),Y+7,4,1)}
+    else{ctx.fillStyle=v?'#2c2620':'#16120e';ctx.fillRect(X,Y,TS,TS);if((x*7+y*13)%5===0){ctx.fillStyle=v?'#3a322a':'#1c1712';ctx.fillRect(X+5,Y+9,2,2)}}}
+  for(const t of items)if(vis[t.y][t.x]||(t.k==='stairs'&&seen[t.y][t.x]))ctx.drawImage(IMG[t.k],t.x*TS,t.y*TS,TS,TS);
+  for(const m of mons){if(!vis[m.y][m.x])continue;ctx.drawImage(IMG[m.k],m.x*TS,m.y*TS,TS,TS);if(m.hp<m.max){ctx.fillStyle='#000';ctx.fillRect(m.x*TS,m.y*TS-3,TS,3);ctx.fillStyle='#d8503a';ctx.fillRect(m.x*TS,m.y*TS-3,Math.ceil(TS*m.hp/m.max),2)}}
+  ctx.drawImage(IMG.hero,P.x*TS,P.y*TS,TS,TS);
+  const $=id=>document.getElementById(id);$('fl').textContent=floor;$('hp').textContent=P.hp+'/'+P.max;$('hpb').style.width=(100*P.hp/P.max)+'%';
+  $('lv').textContent=P.lv;$('xpb').style.width=(100*P.xp/P.next)+'%';$('atk').textContent=P.atk;$('def').textContent=P.def;$('pot').textContent=P.pot;$('gold').textContent=P.gold}
+function newGame(){P={x:0,y:0,hp:24,max:24,atk:4,def:1,lv:1,xp:0,next:10,pot:1,gold:0};floor=1;turn=0;logs=[];over=false;
+  document.getElementById('over').style.display='none';gen();log('You enter the dungeon. Five floors down, the Bone King waits.');draw()}
+const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],q:['q',0],' ':[0,0]};
+addEventListener('keydown',e=>{if(over&&(e.key==='Enter'||e.key===' ')){newGame();return}const k=KEYS[e.key.length===1?e.key.toLowerCase():e.key];if(k){e.preventDefault();act(...k)}});
+document.querySelectorAll('#pad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const d=b.dataset.d;d==='q'?act('q',0):act(...d.split(',').map(Number))}));
+let sw=null;cv.addEventListener('pointerdown',e=>sw=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];sw=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?act(Math.sign(dx),0):act(0,Math.sign(dy))});
+document.getElementById('again').onclick=newGame;
+newGame();
+</script></body></html>
