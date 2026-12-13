@@ -40,7 +40,7 @@ const cvs=document.getElementById('view');
 let renderer;try{renderer=new T3.WebGLRenderer({canvas:cvs,antialias:false})}catch(e){document.getElementById('err').style.display='grid'}
 renderer.setPixelRatio(1);
 const camera=new T3.PerspectiveCamera(30,1.6,.1,300);
-let scene,anim=[],flick=[],bbs=[],grassSets=[],particles=null,water=[],noGrass=[],player=null,area=null,yaw=0,pitch=.84,dist=27,T=0;
+let scene,anim=[],flick=[],bbs=[],grassSets=[],particles=null,water=[],noGrass=[],player=null,area=null,yaw=0,pitch=.8,dist=27,T=0;
 const camT=new T3.Vector3();
 const texCache=new Map();
 function tex(c){let t=texCache.get(c);if(!t){t=new T3.CanvasTexture(c);t.magFilter=T3.NearestFilter;t.minFilter=T3.NearestFilter;t.generateMipmaps=false;texCache.set(c,t)}return t}

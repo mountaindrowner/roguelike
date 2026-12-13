@@ -66,6 +66,21 @@ footer{padding:40px 0;opacity:.6;font-size:14px}
 <div><b>Each area has its own colour grade</b>Warm olive for the village, pink for the grove, cold blue-white for the Mistlands, violet for the mushroom wood, red-black for the lair, amber for the caves and teal for the temple.</div>
 </div></section>
 
+<section id="angle"><h2>Camera angle: top-down vs 45°</h2>
+<p>You were right. The playable 2D town looked straight down at the map, but your trailer's camera is tilted to about 45°. The temple floor gives the clearest measurement: its square tiles show up about 14 px tall and 19.5 px wide. A square seen at angle θ looks sin θ as tall as it is wide, and 14 ÷ 19.5 = 0.72, which works out to about 46°. The tile rows also get narrower toward the back of the room, so the trailer uses a true perspective camera, not a flat squash.</p>
+<div class="row two"><figure class="vid"><img src="img/ang_tiles.jpg" alt="Temple floor tiles from the trailer, squashed and converging toward the back" loading="lazy"><figcaption>In the video · 0:21 · tiles 14 × 19.5 px ≈ 46°</figcaption></figure>
+<figure><svg viewBox="0 0 400 250" style="display:block;width:100%;background:#15130f" role="img" aria-label="Side view: the old camera looks straight down at 90°, the new one looks down at 45°">
+<line x1="20" y1="215" x2="380" y2="215" stroke="#7a6a4a" stroke-width="3"/><text x="200" y="240" fill="#b8a888" font-size="14" text-anchor="middle">ground</text>
+<rect x="95" y="20" width="30" height="20" fill="#6a6a6a"/><line x1="110" y1="40" x2="110" y2="212" stroke="#888" stroke-dasharray="6 5" stroke-width="2"/><text x="110" y="14" fill="#aaa" font-size="13" text-anchor="middle">old · 90°</text>
+<rect x="300" y="45" width="30" height="20" fill="#d8b04a" transform="rotate(45 315 55)"/><line x1="303" y1="67" x2="160" y2="212" stroke="#d8b04a" stroke-width="2.5"/><text x="330" y="32" fill="#d8b04a" font-size="13" text-anchor="middle">new · 45°</text>
+<path d="M 200 215 A 40 40 0 0 1 188 186" fill="none" stroke="#d8b04a" stroke-width="2"/><text x="214" y="200" fill="#d8b04a" font-size="13">45°</text>
+<rect x="150" y="180" width="8" height="35" fill="#5a8a3a"/><text x="154" y="174" fill="#9c9" font-size="11" text-anchor="middle">sprite</text></svg><figcaption>Side view of the two cameras</figcaption></figure></div>
+<div class="row two"><figure><img src="img/ang_old.jpg" alt="Old playable town, looking straight down" loading="lazy"><figcaption>Before · top-down</figcaption></figure>
+<figure><img src="img/ang_new.jpg" alt="Playable town with the new 45° camera" loading="lazy"><figcaption>Now · 45° perspective</figcaption></figure></div>
+<div class="row two"><figure><img src="img/ang_old2.jpg" alt="Old town, south side, top-down" loading="lazy"><figcaption>Before · south side</figcaption></figure>
+<figure><img src="img/ang_new2.jpg" alt="Town south side with the 45° camera" loading="lazy"><figcaption>Now · south side</figcaption></figure></div>
+<div class="notes"><div class="ok">What changed: the ground is now a plane tilted 45° away from you, rendered row by row the way the trailer's low-res 3D render does it. Things nearer the camera are drawn up to about 20% bigger, things at the back smaller, with a dark haze at the back. Buildings, goblins and trees stand upright on that plane, and farm plots lie flat in it. Lights, smoke, shadows, labels, the roar ring and the build placement grid all follow the same projection.</div><div class="no">Still different: the trailer's walls are real 3D boxes with lit tops, while ours are still flat standing cards. The 2.5D view was already tilted to 48°; it now starts at 46° to match the measurement.</div></div></section>
+
 <section id="village"><h2>Goblin village</h2>
 <div class="row"><figure class="vid"><img src="img/vid_village.jpg" alt="Trailer frame of the goblin village" loading="lazy"><figcaption>In the video · 0:00</figcaption></figure>
 <figure><img src="img/v1_village.jpg" alt="Flat 2D village recreation" loading="lazy"><figcaption>Flat 2D version</figcaption></figure>
@@ -143,7 +158,7 @@ footer{padding:40px 0;opacity:.6;font-size:14px}
 <footer class="wrap">Video frames come from your uploaded trailer. Every recreation is drawn in code, with no image files.</footer>
 <script>
 {
-const secs=[['live','Live 2.5D'],['findings','What it does'],['village','Village'],['blossom','Grove'],['mist','Mistlands'],['skull','Skull'],['grass','Grass'],['shroom','Mushroom wood'],['lava','Lair'],['cave','Caves'],['temple','Temple'],['sound','Sound'],['feel','Feel'],['next','To build']];
+const secs=[['live','Live 2.5D'],['findings','What it does'],['angle','Angle'],['village','Village'],['blossom','Grove'],['mist','Mistlands'],['skull','Skull'],['grass','Grass'],['shroom','Mushroom wood'],['lava','Lair'],['cave','Caves'],['temple','Temple'],['sound','Sound'],['feel','Feel'],['next','To build']];
 document.getElementById('nav').innerHTML=secs.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('');
 const L=[.08,.04,.03,.03,.03,.04,.03,.10,.10,.03,.04,.04,.04,.03,.04,.08,.10,.03,.03,.03,.02,.03,.04,.05,.05,.13,.13,.08,.08,.34,.35,.41,.40,.36,.11,.08,.04,.04,.05,.04,.04,.03,.09,.08,.04,.03,.10,.04,.04,.08,.24];
 document.getElementById('bars').innerHTML=L.map((v,i)=>`<i class="${v>.3?'hot':''}" style="height:${Math.round(v/.41*100)}%" title="${(i/2).toFixed(1)}s"></i>`).join('');
