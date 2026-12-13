@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble gallery.html and world.html from their .src.html templates.
+"""Assemble gallery.html, world.html and dungeon.html from their .src.html templates.
 Shared sprite code comes from index.html (helpers -> world marker) and the kit/ground
 sections of gallery.src.html."""
 import pathlib
@@ -14,4 +14,8 @@ ground = gal[gal.index('// ===== ground ====='):gal.index('// ===== render =====
 (here / 'gallery.html').write_text(gal.replace('/*SPRITES*/', core))
 w = (here / 'world.src.html').read_text()
 (here / 'world.html').write_text(w.replace('/*SPRITES*/', core).replace('/*KIT*/', kit).replace('/*GROUND*/', ground))
-print('built gallery.html, world.html')
+d = (here / 'dungeon.src.html').read_text()
+dungeon = d.replace('/*SPRITES*/', core).replace('/*KIT*/', kit).replace('/*GROUND*/', ground)
+(here / 'dungeon.html').write_text(dungeon)
+(here.parent / 'mini-rogue' / 'index.html').write_text(dungeon)
+print('built gallery.html, world.html, dungeon.html (+ mini-rogue/index.html)')
