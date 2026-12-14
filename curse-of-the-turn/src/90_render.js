@@ -94,7 +94,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
   for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH)])}
   for(const t of trees)if(inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)}]);
-  for(const b of bldgs)if(inView(b.x,b.y,5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})}]);
+  for(const b of bldgs)if(inView(b.x,b.y,5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,im);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})}]);
   for(const p of props)if(inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.ty)-.3,()=>{let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
     if(p.kind==='mill')millSails(ctx,p.x,p.y-38,T*.9)}]);
   for(const f of fprops)if(inView(f.tx,f.ty,1)&&seen[f.ty][f.tx])L.push([FY(f.ty)-TH+2,()=>{const im=frameOf(f.img,f.tx);blitSway(im,f.x,f.y,SWAMP[f.kind]||0,f.ph);if(FL[f.kind])hits.push({x:f.x-im.width/2,y:f.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:f},prop:1})}]);

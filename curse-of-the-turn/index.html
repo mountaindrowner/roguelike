@@ -3434,7 +3434,7 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
   for(const b of bldgs){b.kind=typeof b.s==='string'?b.s:(Object.keys(S).find(k=>S[k]===b.s)||'');const im=Array.isArray(b.img)?b.img[0]:b.img;
     b.seed=((hash(b.x*3+1,b.y*5+2)*997)|0)+1;b.wo=Object.assign({},WKIND[b.kind]||{eave:im.height*.5,str:.7});
     const near=[];for(const t of trees)if(Math.abs(t.tx-b.x)<=4&&Math.abs(t.ty-b.y)<=4)near.push(...treeCols(t.img).leaf.slice(0,3));if(near.length)b.wo.leaf=near;
-    b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();
+    b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();b.over=b.kind==='tentg'?drawTentSkull:null;
 }
   for(const t of trees){t.raw=t.img;t.img=treeAged(t.img)}
   if(!nat)return;
@@ -3804,56 +3804,182 @@ function treeCharacter(){const shroom=B.biome==='shroom',village=B.biome==='vill
       if(!ok||map[t.ty][t.tx+1]===4)continue;const d=HD[t.ty+1][t.tx];if(d<=6&&d<bd){bd=d;best=t}}
     if(best){const ti=treeInfo(best.raw||best.img);if(ti){(best.acc=best.acc||[]).push({k:'swing',x:ti.tc+7,y:ti.tt+1,len:Math.max(10,ti.h-ti.tt+3)});note('swing: by a home')}}}}
 
-// ================= the ox skull over Fennel's tent =================
-// Hand-placed, pixel by pixel: a horned ox skull lit from the upper left. The poll is domed with a bright crown,
-// the brow ridge throws its shade into deep sockets whose lower lip catches the light, the face narrows to a dark
-// nasal keyhole and two nostrils, and the horns run out level from the poll before turning up into darker tips.
-// The right half is the mirror of the left a tone darker (turned from the light); then the asymmetric things:
-// a crack across the crown, red cord lashing it at the horn roots, a bead and a feather hanging from the left horn.
+// ================= the horned skull over Fennel's tent =================
+// Not drawn flat: it is rendered from a small 3D model (tools/skull3d) — a beast skull with a domed crown,
+// brow ridge, cheekbones, a long muzzle with fangs, deep sockets and ram's horns that curl out, down and
+// forward under themselves, ringed in gold, with witch-crystal growing from a crack in the crown. Lit from the
+// upper left with ambient occlusion in the hollows, a cool rim on the far edges, selective outlines where one
+// surface passes in front of another, then baked here as pixels. In the world it hangs over the tent as its
+// own layer: it casts a shadow onto the cloth, charms on cords sway under each horn, and its eyes and crystal
+// give off a cold light that you notice at dusk.
+const SKULLX={pal:["#1c1218", "#8ef0dc", "#e0fff6", "#3cc8b8", "#f8d878", "#7a6684", "#a08ca4", "#584664", "#d09a34", "#20908c", "#3c2e48", "#140e1a", "#94601c", "#dcc6a2", "#261c30", "#5a3814", "#f4e8cc", "#fffaf0", "#bc9e7e", "#94765e", "#6a4e44", "#432e2c", "#22161c", "#140c12", "#3a2826", "#2a9a90", "#5a4034", "#08050a", "#c8fff0", "#d8c4a0", "#f4ead2"],
+  rows:[
+  '.................a..................',
+  '................aba.................',
+  '................aca.................',
+  '................aca..a..............',
+  '....aaaaaaaa....acdaaca.aaaaaaaa....',
+  '...aeffgfhihaa.aacdacjaafegffhfia...',
+  '..aggefffhefhkacbcbbcafgfegfffefha..',
+  '.aggfhiffheffhlccccbblfgfeffhehfhka.',
+  '.agffhmhhifffhhnccbbdlfffhihkiffgfa.',
+  'aggfkopoomffhfqrqqqnsthhhkpoomhfgfka',
+  'agfhooaaaohhfqrrrqqnnstkkooaaaofgfka',
+  'agfhoa...aohqrrrqqnnssuvooa...afgfka',
+  'aggha.....aanqrqrqqnsstvaa.....agfka',
+  'afffha..a..aqnwwwqnxxwsta..a..agfhoa',
+  '.afgfhaafa.aswyyyqsxwwwua.afaagghoa.',
+  '..ahhffhka.anyzABqsBwzysa.ahffhhoa..',
+  '...akkkaa.aqyzCzBqnBzCzyta.aakooa...',
+  '....aaa...aqnyzBrqqsBzysua...aaa....',
+  '..........assqqrrwystuuvva..........',
+  '...........ausnqnxwsuvvva...........',
+  '............aatqywyyuvaa............',
+  '..............aqnwynua..............',
+  '..............aqqnntua..............',
+  '...............aDtuEa...............',
+  '...............aDaaEa...............',
+  '................a..a................'],
+  eyes:[[14, 16], [21, 16]],crystal:[17,3],horns:[[6, 16], [29, 16]],cx:18,jaw:25};
+SKULLX.img=(()=>{const R=SKULLX.rows,c=document.createElement('canvas');c.width=R[0].length;c.height=R.length;const g=c.getContext('2d'),key='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  for(let y=0;y<R.length;y++)for(let x=0;x<R[y].length;x++){const ch=R[y][x];if(ch==='.')continue;g.fillStyle=SKULLX.pal[key.indexOf(ch)];g.fillRect(x,y,1,1)}return c})();
+// take the old stick-horned skull off the tent; the new one is drawn over the apex as its own layer
+(function(){const im=S.tentg;if(!im)return;const g=im.getContext('2d');g.clearRect(0,0,im.width,8);const d=g.getImageData(0,8,im.width,2);
+  for(let x=0;x<im.width;x++)if(x<14||x>19)for(let y=0;y<2;y++)d.data[(y*im.width+x)*4+3]=0;g.putImageData(d,0,8)})();
+WKIND.tentg.hole=[17,9];
+const SK_DY=14;// the tent row the skull's fangs reach down to
+// its shadow, falling down and to the right, only where there is tent cloth to land on
+SKULLX.shadow=(()=>{const t=S.tentg,c=document.createElement('canvas');c.width=t.width;c.height=t.height;const g=c.getContext('2d'),s=SKULLX.img;
+  g.drawImage(s,t.width/2-SKULLX.cx+2,SK_DY-SKULLX.jaw+3);g.globalCompositeOperation='source-in';g.fillStyle='rgba(12,20,16,.42)';g.fillRect(0,0,c.width,c.height);
+  g.globalCompositeOperation='destination-in';g.drawImage(t,0,0);return c})();
+function drawTentSkull(b,im){const tx=b.px-im.width/2,ty=b.py-im.height,x0=Math.round(b.px-SKULLX.cx),y0=ty+SK_DY-SKULLX.jaw;
+  ctx.drawImage(SKULLX.shadow,tx,ty);ctx.drawImage(SKULLX.img,x0,y0);
+  // charms under the horns: on the left a red cord, a gold bead and a feather tipped in teal; on the right a cord and a teal bead
+  const sw=Math.sin(T*1.6+b.st*6)*wind()*1.4,P=(x,y,c,k)=>{ctx.fillStyle=c;ctx.fillRect(x0+x+Math.round(sw*k),y0+y,1,1)};
+  const[l,r]=SKULLX.horns;if(l){const[x,y]=l;P(x,y+1,'#a83224',0);P(x,y+2,'#7a2016',.2);P(x,y+3,'#a83224',.35);P(x-1,y+4,K.o,.5);P(x+1,y+4,K.o,.5);P(x,y+4,'#f0b040',.5);P(x,y+5,'#8a5018',.6);
+    for(let k=0;k<5;k++){const yy=y+6+k,ff=.7+k*.12;P(x-1,yy,K.o,ff);P(x+1,yy,K.o,ff);P(x,yy,k<2?'#f4f0e8':k<4?'#cfcac0':'#3aa8a0',ff)}P(x,y+11,K.o,1.3)}
+  if(r){const[x,y]=r;P(x,y+1,'#a83224',0);P(x,y+2,'#7a2016',.3);P(x-1,y+3,K.o,.5);P(x+1,y+3,K.o,.5);P(x,y+3,'#3ac8b8',.5);P(x,y+4,K.o,.6)}
+  // the cold light: always faintly there, stronger as the day goes
+  const dark=1-ambient(),a=.12+.5*Math.max(0,dark);for(const[x,y]of SKULLX.eyes)glowAt.push([x0+x+.5,y0+y+.5,'120,240,220',a]);glowAt.push([x0+SKULLX.crystal[0],y0+SKULLX.crystal[1]+2,'140,250,230',a*.9])}
+// a small skull for camps, keeps and caves: lit crown, deep sockets, dark nose, broken teeth
 const BONE={'5':'#fff4dc','4':'#e8dcc0','3':'#cdbc9c','2':'#a8957a','1':'#7c6a54','0':'#4a3a2c',d:'#140e0b'};
-const HORN={a:'#c8b08a',b:'#9c866a',c:'#76624a',e:'#4e3f30',f:'#2e241c'};
-const SKULL_L=[// left half, the last column is the centre line
-  '..o.........',
-  '.ofo........',
-  '.oeo........',
-  '.obco...oooo',
-  '.oabo..o5554',
-  '.oaabooo5544',
-  '..oaaaaa5443',
-  '..obcccc4433',
-  '...oooo45533',
-  '......o2dd23',
-  '......o3dd13',
-  '......o44321',
-  '.......o3320',
-  '.......o4320',
-  '........o3d2',
-  '........o221',
-  '.........ooo'];
-const DARKER={'5':'4','4':'3','3':'3','2':'2','1':'1','0':'0',a:'b',b:'c',c:'e',e:'e',f:'f'};
-function skullRows(){return SKULL_L.map(r=>{const L=r.slice(0,11),C=r[11];return L+C+[...L].reverse().map(ch=>DARKER[ch]||ch).join('')})}
-function paintSkull(g,ox,oy){const rows=skullRows(),col=ch=>ch==='o'?K.o:BONE[ch]||HORN[ch];
-  for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const c=col(rows[y][x]);if(c){g.fillStyle=c;g.fillRect(ox+x,oy+y,1,1)}}
-  const P=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+x,oy+y,1,1)};
-  // a crack across the crown, dark with a lit lower lip
-  for(const[x,y]of[[12,4],[13,5],[13,6],[14,7]]){P(x,y,BONE['1']);P(x+1,y,BONE['3'])}
-  // red cord wound round both horn roots
-  const red=['#5a1810','#a83224','#e0603e'];for(const[x,s]of[[7,0],[15,1]]){P(x,6,red[2-s]);P(x,7,red[1-s]);P(x+(s?1:-1),6,red[0])}
-  // from the left horn: a cord, a gold bead and a pale feather tipped in teal; from the right a short cord and a teal bead
-  for(let y=8;y<=10;y++)P(3,y,y===10?red[0]:red[1]);P(3,11,'#f0b040');P(3,12,'#8a5018');
-  for(const[x,y,c]of[[3,13,'#f4f0e8'],[3,14,'#e4e0d8'],[2,14,'#c8c4bc'],[3,15,'#d8d4cc'],[2,15,'#b0aca4'],[3,16,'#8ab8c0'],[3,17,'#3a7a8a']])P(x,y,c);
-  for(const[x,y]of[[2,13],[4,13],[4,14],[1,14],[4,15],[1,15],[2,16],[4,16],[2,17],[4,17],[3,18]])P(x,y,K.o);
-  P(19,8,red[1]);P(19,9,red[0]);P(19,10,'#3a7a8a');for(const[x,y]of[[18,10],[20,10],[19,11]])P(x,y,K.o)}
-// rebuild the green tent four pixels taller so the skull and its horns sit clear above the apex
-(function(){const old=S.tentg;if(!old)return;const c=document.createElement('canvas');c.width=old.width;c.height=old.height+4;const g=c.getContext('2d');
-  g.drawImage(old,0,0,old.width,old.height,0,4,old.width,old.height);
-  g.clearRect(0,0,c.width,12);const d=g.getImageData(0,12,c.width,2);for(let x=0;x<c.width;x++)if(x<14||x>19)for(let y=0;y<2;y++)d.data[(y*c.width+x)*4+3]=0;g.putImageData(d,0,12);
-  paintSkull(g,6,0);S.tentg=c})();
-WKIND.tentg.hole=[22,16];
-// a small skull for camps, keeps and caves, drawn the same way: lit crown, deep sockets, dark nose, broken teeth
 LVA.skull=(()=>{const c=document.createElement('canvas');c.width=12;c.height=9;const g=c.getContext('2d');
   const rows=['..oooooo....','.o544433o...','o54443322o..','o4dd43dd1o..','o3dd32dd1o..','.o3320321o..','..o2d1d1o...','..o2o2o1o...','...o.o.o....'];
   for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const ch=rows[y][x],col=ch==='o'?K.o:BONE[ch];if(col){g.fillStyle=col;g.fillRect(x+1,y,1,1)}}return c})();
+
+// ================= the fossil skull: a great beast's head, long since turned to stone =================
+// Reworks the shared kit's cartoon giantSkull for this game. Rendered from a 3D model (tools/fossil3d):
+// a long-snouted horned skull half sunk in the earth, one horn snapped off, a bite gone from the crown.
+// The bone has turned to stone: ochre mineral with grey strata laid through it, chalky calcite crusted on
+// whatever faces the sky and run down in drips below, cracks that follow the stone in three dimensions,
+// lichen and moss, dark fossil teeth, faceted rocks and turned earth heaped at its base, and a fern
+// growing under the eye. Baked here as pixels; the grass on its base takes the colours of the place it sits in.
+const FOSSIL={pal:["#141010", "#ceb48e", "#b49670", "#987a56", "#e6ebe2", "#e4d0ae", "#7c6042", "#868c86", "#fafdf6", "#acb2aa", "#604832", "#463426", "#2e221a", "#a89c8e", "#c2b6a6", "#56504a", "#ccd2c8", "#dad0c0", "#8c8276", "#706860", "#1c1410", "#3e3a34", "#1a1816", "#5e625e", "#2a2724", "#3a3c3a", "#0e0b0a", "#060505", "#b8b048", "#7a7a30", "#181412", "#241e1a", "#30281f", "#a8d060", "#84b448", "#4e7c30", "#16161a", "#88888a", "#a6a6a4", "#525256", "#2c4a20", "#6c6c70", "#3a3a3e", "#26262a", "#4a4430", "#7c7252", "#66983a", "#3c6228", "#625a40", "#34301f", "#1e3418", "#66523e", "#4a3a2c", "#22201a", "#32261e", "#86705a", "#1e1612", "#0e0a08"],grass:[33, 34, 35, 40, 46, 47, 50],key:"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{|}~",
+  rows:[
+  "                                                                                                                            aaaaa                                      ",
+  "                                                                                                                         aaabbbcdaa                                    ",
+  "                                                                                                                      aaaeefffbcdgha                                   ",
+  "                                                                                                                    aabceebbibbcdgja                                   ",
+  "                                                                                                                  aaebeeeebfebbcdgkha                                  ",
+  "                                                                                                                aabeieeefbebbbccdglma                                  ",
+  "                                                                                                              aabbbeeiefbbbbbccdgklma                                  ",
+  "                                                                                                             abbieieeenoooonnpkgklmma                                  ",
+  "                                                                                                           aaiiiiiiqirrooonnssttulmma                                  ",
+  "                                                                                                         aabeeeiiiieeooonnsstppvvwma                                   ",
+  "                                                                                                        abbfiiiiiirrronnnsttppxxyyua                                   ",
+  "                                                                                                       afbfeiiieqeroonnssstppvxxxxa                   aaaaaaaaaaaaaaa  ",
+  "                                                                                                     aabfffieiiirooonnnsstppvyyxxa            aaaaaaaaqeqeeeeeejjeeeea ",
+  "                                                                                                    abbbfbfeieiqoonnsssstjhvyyyya         aaaaqeeqeeeeeeeeejjeeereeeeja",
+  "                                                                                                   abfbffffeiieronnnssttphvyyyya      aaaaxeeeeeeeeebbeiejeeeooonnnnsva",
+  "                                                                                                  abffbffbeeeoooonsssttppvyyyxa   aaaaeeehxeeeieeeeeeeejeoonnnssjtpvvya",
+  "                                                                                                  afggbfbebboroonnsjjtppvyyyxa aaabeeiieeheeeeeeeeeeeegnnnnssstpvvyaaa ",
+  "                                                                                                 akgebbbeejoooonnssjhppvyyyyaaaebeieeeiexxieeeeeeeccctsssttppvyyyaa    ",
+  "                                                                                                 abfefebbooononnsstjhhvyyyyzzeeieiiefffcxiieeeqeeectssttppvvyyyaa      ",
+  "                                                                                         aaaa   abbeeeebooonnnnssttppvyyyyyzzeeeeeeefbfbxeieecccckstttpvvyyyyaa        ",
+  "                                                                                      aaaubcdaa abbfeidooonnnnssqsjpppvyyyyyzzueebbbbbbxeebbcccdpsttppvyyyyaa          ",
+  "                                                                                    aazzubdAABuaabbbbdooonnnnnsssjtpppvwmmuyvwzzqdccllkbccecqddttppvvyyyyaa            ",
+  "                                                                                aaaacukbbbkAAAuuubbdsooooonnvnnnsstttykkllluvppzzqmlccccccqqqlttpvvyyyyaa              ",
+  "                                                                            aaaazcuckbbbebjBBBBzccoonnnnonnnvnngcdddgggkkkklkppvwzjgddddddqltppvvyyyyaa                ",
+  "                                                                       aaaaaqeekbbkkbeeeeeeqzuucctoonnnnnnnnvnccccddddggggkkkkypvwzxxklptsttppvyyyyya                  ",
+  "                                                                    aaacbbbbeeexexCCCeiiejjjxbbcgnnnnnnnnnnnnlccbcccdddddggggkkkvvzzjttttppvvyyyyyaa                   ",
+  "                                                                  aaeebfbfffffexxeCCejeiiqxtoooonnnnnnnnnnnngkcbbbccccddddgggkkklvyzhpppppvvyyyyya                     ",
+  "                                                                aaxxjeieifffffxxjeeeeeeixxnoooononnsnnnnnnntkkbbbbbccccddddggDjkllzzzvvvvvyyyyyaa                      ",
+  "                                                               aeejmlkgceffffghxxqeeeijhxeeooeeeeonnnnnnntglkkdbeeeeccccdddgjjhhhlhxzzyvyxyyyya                        ",
+  "                                                             aaebEABABBBBdffthqxxjeiijhqieeeeeeeennnnnnntlllkdkeeqeeeqcdddgjjjDhhhhxzzyyyyyyya                         ",
+  "                                                            aeedAABAAABABButhqexxjeqhhjieieeeCCeeenonnttlllddbkeeexeeeqdddgjjjhhhhhhxzwywyyaa                          ",
+  "                                                           aeedAABABAAAAABByhjijxhqhhjeeeeeeeeoooooootvllgjcbbkkblxqqcdkppvvlhjhhhhxhzwywya                            ",
+  "                                                           abcAABAAAAAAEAEBBxxhhxhhhxhjererrrrrrooosppldbbebbbdkllzqccpsssttpyklllmmmzwwya                             ",
+  "                                                          acbAABAAAAAAEEEEEBjxxjhxxxxxhtnrrrrrncdddkkgbcbbeebbbcllcccpsssttppppllmmmxmuza                              ",
+  "                                                          acdABAAAAEEEEEEEEBwjjhhhxxhqccgtncffffdkkkdbcbbbeecbcclcccpsssjtttppvvulmmxmza                               ",
+  "                                                         accgAAAAAEEEEEEEEFBwjjxhhxxjjcdfcgkcbfdkkdbbbbcbceecccclcgsssqtjttppvvvvwmmxmua                               ",
+  "                                                         adckAAAAEEEEFEFFFFBwjxhxhxxjjfffffckkdgkdbbbbcbccccccccltssssttttpppvvvyyymxmua                               ",
+  "                                                         addkAAAEEEEEEFFFFFBwjhxxxxjqbfffbbbbdkkdbbcbccccdcdcdddyysssttttpppvvvyyyyymmua                               ",
+  "                                                         adntAAEEEEFFFFFFFFBwjxxxhkddbbfbbbbbbdkdbcbccccccdcdddmysysttttppppvvvvyyyxmmua                               ",
+  "                                                         acntAEEEEFEFFFFFFFBzxxxxkddbbbbbbbcbbblklcccccccdddddmysssttttppppvvvvyyyyywmua                               ",
+  "                                                        acnotEEEEFFFFFFFFGGBlxxxxkddbbbbbbbbbbcxxxlgccccddddddmptsttttppppvvvvyyyyyxxmka                               ",
+  "                                                       azhoojEEEEEFFFFFFGFGBklkxxldbbbbbbbbcbccjzzzzgdddddddduwtttjtthppwvvvvyyyyyyxymua                               ",
+  "                                                     aaeqeeosEEEEFFFFFFGGGBzjxkkllgbbbbbbbcbccqjzzhzzkdddksswwttttwwppppvvwwwwyyyyxxyua                                ",
+  "                                                   aazeqeeeonEEEFFFFFFGGGGBejxxlllgcbcccbcbcqqqhzzhzzkksssstwtttwwwwpppvvvvyyyyyyxyyyua                                ",
+  "                                                 aaeeeCeeieCCEEEFFFFFGGGGBzbexxxllgccccccbccceqclzzdyysssstwttptwwppppvvvvyywummyyyyyua                                ",
+  "                                                ajeeeexeeeishEEEFFFFGFGBBzeeejxzklggccccccccccqdkyyssyytttwttppppppvvvvvvywmmmmmyyyyya                                 ",
+  "                                              aaxxFFEEFxxxqieFEEFHFFFGBBzeeqeezzxvvtntcccgtttgppsyyysywtwwwtppppppvvvvywmmmmmmmmyxyya                                  ",
+  "                                            aaexFEEEEBBxxxeeeqEEIFIFBBubeeeeeezvvvvppsnppsnsssssssyyywwwwwwwwppvvvvvvyummmmmmmmwyyypa                                  ",
+  "                                          aaexFFEFEFFBBieieeeeFHBIBHubeejeieeenyyyyypssssssssssssstywwwwpwwwvvvvvvyyyummmmmmmmuyyywa                                   ",
+  "                                        aaehGFFEFFFFFBxpieeeeeIzJBJbJseeeeeeeqswwwwwysssssssststtttwwwwpwwwvvvvvuuuuuuuuuummmuyyyaa                                    ",
+  "                                       aexrGFFFFFFFGBBjkbeeieJeebcrrrIoooooonsswwwwwwyystststtttttttwwpywwzhvullmuuKLLLLLuuuuyyya                                      ",
+  "                                     aaxerFFFFFFGGGGBkbkbeeeJeJdJeJeeoonnnnnsstpwwwwwwwwwttttttttwwwwwywwwwxlmmmuuKLLLLLLLLuwwaa                                       ",
+  "                                   aaeerrGFFFGGGGGGBgbbbxexeIiIeIiIooonnsnssttpvvvvppttwwwwwwwwwwwwwwwwwwulxmmmmuKLLLLLLLMLMNa                                         ",
+  "                                 aaejerrrFFFGGGGGBBbbbbexeeCJjJeOoJnnnsqstttphxyyyvvppttwwwwwwwwwwwwzwwwwllmmmmuKLMMMLLPLPLNNNa                                        ",
+  "                               aaooeeirroFFFFBBBBubbbbcxeCCCOiIoonInsstjjtppwwyyyyypptttwwwwwwwwwwwwzwwwllmmmmuuMMMMPPPPPPPLNKa                                        ",
+  "                              anooreerrCbFFFBBBbbbbbbbxeCCfbdoJneqOqjjjhhzwuuwyyyyvpttssyywwwwwwwwwwwwwmmmmmmmuPPMMPPPPPPPPPNNKa                                       ",
+  "                             aorrrrrorcCeiieebebbbbffgiiefbbtnOsssqjjhhhxywyyyyyyvptsnqeqqqpvywwwwwwwuummmmmmzuNNNPPPPPPPPPLPNKa                                       ",
+  "                           aaworroroodiefeeeeeebbbfffgbbbccdsssttjpvhxhxxyxxxxyvttsswzhqqjjjjpvvyyywuuuummmuuzuQNNPPPPPPPPPPPNNa             aaaaa                     ",
+  "                         aaBworrrrorbfiebeeeeiefCfbfbbbcglmlvpppvhxxxxxxxxxhhjtqjtwucbbccdptppvyyyyummmuuuuuuuuQQNNPPPPPPPPPPPa             aLLLLLa                    ",
+  "                       aaFBworrnrrnbbeeebeieeifbbbbbbccgxmxzuzvyyyyyyyyyhhjjqqjjtdcbbbfkkcduuuwwwwuummmuuuuuuuuQQNQQQQNPPPPPPQa            aKLLLLLPa                   ",
+  "                     aaFBBzoofffffbfbeeibieeeifbbbccccdlxmlhytzzyyyyyvpvkzqCjqqCCbbbffffkluuKPPKKKKuzmmmmummmmuKQNRRRRRRRRRQNa       aaaaaaKLMLLLLLQa                  ",
+  "                   aaBBBzdbbfffffbfbeeeeeeeeebbccccddgkmmlmtsssthxvpvdqqzzCqqebbfbbbfffbbluPLLPPPNNNKummmmmmzuaQQRRRRRRRRRRRa   aaaaaSSTTJUJLPNNNNPQNa                 ",
+  "                  aiepoeefffffffffbeeeebbcqeebccqdggkklmuptssnsstttyqqqzzzqeffffffbfffbbcuKLPLLLLLNNQuuuuuuuaaSVQRRRRRRRRRRa aaaWWWSSWSXSVOVOVXSWNNNNNa                ",
+  "                 aeeopxxeefffffbfbeebbbccceqqddggkklllmmvvtsnnnssssjqqxxxeefffCfffbbbbbccuuLLPPNNQQQQSSuuYOVVSXXRRRRRRRRRRRXaOSXXXXXXOOOOXXXXXXXXQNNQNa                ",
+  "                aoejffeeeCffffffbfbbbbccdddddggkklllxmuyvptZZ0eessdqzCCeffffffffffbbbcccdduQQRRRRRRRXOOXXXXOOXXXXXOXXXRRRRXXXOXXXXXXXXOOXXXXXXRRRRRRRa                 ",
+  "               aobffgfeeeefffbbbbbbcccdddvgggklllmuwyxhpttsZ00ewnceeeCCffffffffbbccccddguuXORRRRRRRRX1XXXXXXXXXOOOOOX1XXX1XOOYOOX1XXX1X1X1OXORRRRRRRa                  ",
+  "               abffcceebbfbbbbbbbccccddkttpvxuxmuzhvpjjsqqqqqzwdeeeiiiCfffffbbbbccddduuuSXXOORRRRRRXXXXXXXXXXXOOOOXOXXXXXXOOOOOXXXXXXXXXOOXXXXRRRRRRXa                 ",
+  "              atbcggfbbbbbbcccccccdpsttttjtyywwpppjts0qqqqqsnnfeieeeiefbfbbbbcccdduuu1SXXXX1XXXXOOOXXXOOOXXXXXX1XXXXXXXXXXXXXXXXOOXXXXXOOOX1XXXXXRXXOa                 ",
+  "              abdkdkdbbbccdcddddksttjtjjqZ02vv0Z0tqqssnqqeoocffieieibfbbbbccdddduuzVOXXXXOOOOXOOXXXXOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXXOOOOOXXXXXXXXOOaa                  ",
+  "              aldbbglcccdgggddhqptt3Z0pz0ZZ22t000jqqqqxeeerffbbeebbbbbbcccddduuuVXOXOOOOX1XXX1OOOYXOOYXXX1XOOYOXXXXXOYXXX1XOOYOXXXOOX1XXXXXXXOOOOaa                    ",
+  "              agccccmdducdkku3ZZ4ps3Z04pwZZ02qqqqqezzzzzzsbbbbccbbbbccccdkpjwmOXOXXXOOOOOOOOOOOOOXXXXXXOOXXXOOXXOOOOXXXXXXSaaXXXXXOXXXXXXOXXXXXaa                      ",
+  "              adcuuuuku3302u0ZZ04ytZZ04vw0Z0qqeeeezzuPKuucbecccccccccddkvttz1XOOOOOOOOO1XXOYOOX1XXXXXXOOOOXOOXXOOOX1XXXXXXa  aaaOOOYXJXXXOaVaaa                        ",
+  "              auu33Z2u03Z04m03Z04ywZZ04wwyvexeeiezKMMMNNNucqdcqddcqdddvtpp1VXXXXXXXXXXXXXXXOXOXXXOOOXXXXXXXXXXXOOOOOXXXXaa      aaaaaaaaaa a                           ",
+  "              auuZZ02u0ZZ02mwZZ04yw0Z02CCooptthxzKMMLQRQNuudddqjdddjlvtpvVSXX1XXO1XXXOOXX1O1X1XXXXXXX1XXX1XXX1OXXYOXXaaa                                               ",
+  "               a53ZZ4wwZZZ2wwZZZ4wwwZseinrCrttxzwNQRRRRRQNzggggjgggvppvvpXXXXXXXOOOOOOXOXXXXXXXXXXXOOXXXXXXXXXXXOOOOa                                                  ",
+  "               a0ZZ02ww5ZZ2ww5Z02zjsfiiifffbbkbbuRRRRRRRRRukkkkhkkyvvvvOOOOOOOOXXOOYOOOOOXXXXXX1XXOXXOX1XXX1XXXaaaaa                                                   ",
+  "                aZZZ2wvw555wwwZexfffiiiebfbbclccduzKRRRKuzkklkllluwwwwwyyOXXXXXXXXXOOOXXXXXXXXXXXOOXOXXXXOXXSWaaaaa                                                    ",
+  "                a0ZZ2www555wwwkggbbbbbecccuuuuuuuzVzYYYOJWVJJSWmzuuummmuuuXXXXXXX1XXX1XXXOXXX1X1OYOXOOXOOOOOOOXXSSXa                                                   ",
+  "                a0ZZ2wwLLLLLKubkCbbccuuuuuuuuTXSXXXXOOOOXOOOXOOOOOzumm5555XXX55OOOXXXXXXXXOOOOXXXOXXXXXOOOOOXXXXXXXa                                                   ",
+  "                 aZZ2wMMMMMLLKuuuuuuuzzzWXXXXXXXXXXXOOOXXXXOOXXXXOOXaa5Z25aa555aaa111XOOOXOOXXX1XOOXOOOXXXXXXXXXXaa                                                    ",
+  "    aaaaaaaa     a0Z5MMMPLPPNNu1uu1SXOOOOOOOXXXXXXOXXXXOOOXXXXXXXXXXaa0Z25aa555WSSSXXOOOXXOOXXXXXXXOOXOXXOOOOOOaa                                                      ",
+  "   aPPPPPPPPaa   a055NNRNNNQNVSVVXXXX1XXX1XOOXXXX1XXXXOXOOOXXYXXXX5a a5551SOVSXYOYX1X1XXXXOXO1XXXXXOOOOXXXO1XSa                                                        ",
+  "  aLPPPPKKKKPNa   a55QRRRRRRRRXOOXXXXXXXXXXXXXXXXXXXXOOOOOXXXXOOXaaaa1WWXXXXXXXOOXXXXXXXXOXXOOOOOOXXXOOOOXXOaa                                                         ",
+  " aLLLLPPPPPPPNNa  a05RRRRRRRROXXOOOXOOXOXXXXXXXXXXXXXXOOOOOXXXX1aWSSSSXXXXXXXOOYOXXXXXX1XXXXXOOOOXXXXXXOOaaa                                                           ",
+  "aLLLLLLLLPPPNNNQa a55ORRRRRXXXXXXOOXOOXOOXXXXOXXXXOOOOOOOXXXXO11VSXXXXXXXXXXXOXXXXOOOOOOXXOOOOOOXXXXXXXaa                                                              ",
+  "aNLLLLLLLPPNNNNQaaaVXXXXOYXXX1XOOOXXX1XOOYOOOYOOXYOOOOOOOXXXSXXXXXXXXXXOOYXOO1O1XXXXX1X1X1XOO1XOX1aaaaa                                                                ",
+  " aLLLLLLPPPPNNNNKVVOOOXXXOOOXXXXXXXOXXXXOOXXXOOOOXOOOOXOOOOOOOOOOOOXXXOOOOOXOXXXXXXOXXXXXXXOOOOaaa                                                                     ",
+  " aPLLLLPPPPNPQQNSOOOOOOXXOOOOXXXXXX1OOXXXXXXXXOXXXXXXXXXXOOXXOOOXOOOXXX1XXXXXXXXXOOOXXXXXXX1aaa                                                                        ",
+  "  aNNNRRRRRQQROXXOOXXXXXXXXXXXXXXXOOOOOXOOXXXXXXXXXXXSXXXOXXXXXXXOOOOOOXXXOXXXXOOOOOOOXXaaaa                                                                           ",
+  "  aRRRRRRRRRRRRXXXXOX1XXOYOOX1XOOOOOX1XXXXXOO1XX5Y1XX1XXXXXXX1X1X1OOOYOXX1XXXXXOOYO1aaaa                                                                               ",
+  "   aRRRRRRRRRRROOXOOOOOOOOOOXOOOOOXXXXXXXXOOaaaYJOXXXXXXXXXXXXXXXXXOOOOOOXXXOXOOXaaa                                                                                   ",
+  "   aRRRRRRRRRRROXXOOOOOOXXXXXXXXXXXXOYOYaaaa aVOXXXXOOXOOXXXX1X1XXXXOXX1XXXaaaaaa                                                                                      ",
+  "    aRRRRRRRaaOWaaaOXOOXXXXXXXXaaaaaaaaa    aSXXXXXXXXXOOOOXXXXOXXXXXaaaaaa                                                                                            ",
+  "     aRaaaaa  aa   aaaaaaaaaaaa             a1XXXXXXX1XOOYX1XSXXaaaaa                                                                                                  ",
+  "      a                                      aSaXXXXXXXaaaaaaaaa                                                                                                       ",
+  "                                              a aaaaaaa                                                                                                                "]};
+const FOSSILC=new Map();
+function fossilSkull(biome){biome=biome||'village';if(FOSSILC.has(biome))return FOSSILC.get(biome);
+  const G={shroom:['#2e2448','#4a3a6a','#6a5a9a','#8a7ab8'],snow:['#8a98b0','#b8c4d8','#e8eef8','#ffffff'],cave:['#2a2420','#3e342a','#54483a','#6a5c48'],temple:['#2a2420','#3e342a','#54483a','#6a5c48']}[biome];
+  const pal=FOSSIL.pal.slice();if(G){const lum=c=>parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11;
+    const gs=FOSSIL.grass.slice().sort((a,b)=>lum(pal[a])-lum(pal[b]));gs.forEach((i,k)=>pal[i]=G[Math.min(G.length-1,Math.floor(k*G.length/gs.length))])}
+  const R=FOSSIL.rows,c=document.createElement('canvas');c.width=R[0].length;c.height=R.length;const g=c.getContext('2d');
+  for(let y=0;y<R.length;y++)for(let x=0;x<R[y].length;x++){const ch=R[y][x];if(ch===' ')continue;g.fillStyle=pal[FOSSIL.key.indexOf(ch)];g.fillRect(x,y,1,1)}
+  FOSSILC.set(biome,c);return c}
 
 // ================= render: the 45 degree look, and a world that keeps moving while you think =================
 function resize(){dpr=Math.min(window.devicePixelRatio||1,2);cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
@@ -3951,7 +4077,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
   for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH)])}
   for(const t of trees)if(inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)}]);
-  for(const b of bldgs)if(inView(b.x,b.y,5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})}]);
+  for(const b of bldgs)if(inView(b.x,b.y,5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,im);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})}]);
   for(const p of props)if(inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.ty)-.3,()=>{let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
     if(p.kind==='mill')millSails(ctx,p.x,p.y-38,T*.9)}]);
   for(const f of fprops)if(inView(f.tx,f.ty,1)&&seen[f.ty][f.tx])L.push([FY(f.ty)-TH+2,()=>{const im=frameOf(f.img,f.tx);blitSway(im,f.x,f.y,SWAMP[f.kind]||0,f.ph);if(FL[f.kind])hits.push({x:f.x-im.width/2,y:f.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:f},prop:1})}]);
