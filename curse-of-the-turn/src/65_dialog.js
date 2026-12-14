@@ -4,7 +4,7 @@
 let dlgNode=null,dlgTxt='',dlgShown=0,dlgDone=false;
 function talkTo(n){if(!canAct()&&!dlg)return;const d=n.def;if(d.stone&&d.stone()&&!d.talkStone){showLine(d.stoneTxt||d.name+' has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.');return}
   n.face=Math.sign(P.x-n.x)||n.face;openDlg(d,n)}
-function openDlg(def,obj){const conv=def.talk?def.talk(obj):{start:'a',a:{t:'...'}};dlg={def,obj,conv};SFX.info();hideInfo();targeting=null;travel=null;showNode(conv.start||'a')}
+function openDlg(def,obj,after){if(modal&&$('perks').classList.contains('on')){later(.4,()=>openDlg(def,obj,after));return}const conv=def.talk?def.talk(obj):{start:'a',a:{t:'...'}};dlg={def,obj,conv,after};SFX.info();hideInfo();targeting=null;travel=null;showNode(conv.start||'a')}
 function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=typeof id==='object'?id:dlg.conv[id];if(!node){closeDlg();return}
   if(node.do){const r=node.do();if(typeof r==='string'&&r!==id){showNode(r);return}}
   dlgNode=node;const who=node.who||dlg.def.id;const sp=SPEAK[who]||npcSpeak(who)||{name:dlg.def.name,img:()=>dlg.def.spr()};
@@ -21,8 +21,8 @@ function fmt(t){return esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<
 function closeDlg(){if(!dlg)return;const after=dlg.after;dlg=null;dlgNode=null;$('dlg').classList.remove('on');document.body.classList.remove('talking');questTick();hud();if(after)after()}
 function typeTick(dt){if(!dlg||dlgDone)return;dlgShown=Math.min(dlgTxt.length,dlgShown+dt*90);$('dlgT').innerHTML=fmt(dlgTxt.slice(0,Math.floor(dlgShown)));if(dlgShown>=dlgTxt.length)dlgOpts();else if(Math.floor(dlgShown)%3===0)tone(600+fr()*200,.012,'square',.012)}
 // a line from the narrator, from Tock, or a yes/no question
-function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t}})};openDlg(def,null);if(after)dlg.after=after}
-function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:'Tock',talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null);if(after)dlg.after=after}
+function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t}})};openDlg(def,null,after)}
+function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:'Tock',talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null,after)}
 let pendingTock=null;
 function ask(title,t,opts){const def={id:'narr',name:title,talk:()=>({start:'a',a:{who:'narr',t,o:opts.map(o=>[o[0],()=>{if(o[1])o[1]();return null}])}})};openDlg(def,null);$('dlgN').textContent=title}
 // who is speaking: portrait sprites for the special voices

@@ -12,7 +12,7 @@ function act(dx,dy){
   if(h&&h.down){snap();h.down=false;h.hp=Math.max(1,Math.ceil(h.max*.25));ftext(wx(h),wy(h)-20,'ON YOUR FEET!','#9aff9a',.9);SFX.heal();burst(wx(h),wy(h),'#9aff9a',16,70,-40);if(!combat)h.nt=P.nt;spend(100);return true}
   if((m&&m.ally)||h){const o=m||h;snap();const ox=P.x,oy=P.y;P.x=o.x;P.y=o.y;o.x=ox;o.y=oy;P.still=0;spend(P.move);return true}
   if(n){talkTo(n);return false}
-  if(it&&it.k==='chest'){snap();openChest(it);spend(100);return true}
+  if(it&&it.k==='chest'){if(it.loot&&openChestSealed(it))return false;snap();openChest(it);spend(100);return true}
   const door=doorAt(nx,ny);if(door){useDoor(door);return false}
   if(solid(nx,ny)){const pr=props.find(p=>p.tx===nx&&p.ty===ny&&FL[p.kind]);if(pr){showInfo({t:'prop',o:pr},true,innerWidth/2,innerHeight*.55);return false}
     if(isWater(nx,ny)&&!flags.tut_water){flags.tut_water=1;log('Deep water. Nobody here can swim, but shove a foe in and the splash stuns them.','#9cf')}
@@ -47,6 +47,7 @@ function take(it){items=items.filter(t=>t!==it);if(it.tid)ms(cur.id).took[it.tid
   hud()}
 function gainMat(k,n,X,Y){inv.mat[k]=(inv.mat[k]||0)+n;if(X!=null)ftext(X,Y-12,'+'+n+' '+MAT[k][0].toUpperCase(),'#e8d0a0',.85,1.1);SFX.coin(2);questTick()}
 function magnet(){if(!P||!P.magnet)return;for(const it of items.slice())if(['gold','potion','heart','mat'].includes(it.k)&&manh(it.x,it.y,P.x,P.y)<=P.magnet&&vis[it.y][it.x]){arrows.push({x1:TX(it.x),y1:TY(it.y),x2:wx(P),y2:wy(P),t:0,img:it.k==='gold'?COIN:it.k==='potion'?POT:HEART});take(it)}}
+function openChestSealed(it){const bk=(HOLES[it.loot]||{}).boss,bm=bk&&mons.find(m=>m.k===bk&&!m.dead&&m.hp>0);if(bm){SFX.info();ftext(TX(it.x),TY(it.y)-14,'SEALED','#b8b8c8',.9,1.2);log('The chest is held shut by the hour. '+MD[bk].n+' still has a turn to take.','#b8b8c8');return true}return false}
 function openChest(it){items=items.filter(t=>t!==it);if(it.cid)ms(cur.id).open[it.cid]=1;const X=TX(it.x),Y=TY(it.y);
   if(it.mimic){const m=spawn('mimic',it.x,it.y,false);m.awake=true;m.nt=clock+40;m.temp=1;SFX.mimic();shake(7);flash('#f00',.3);bigText("IT'S A MIMIC!",'#ff5a3a');burst(X,Y,'#a07446',24,120);startCombat();return}
   stats.chests++;SFX.chest();shake(4);flash('#ffd23a',.25);hitstop(.08);ring(X,Y,'#ffd23a',36,3);burst(X,Y,'#ffd23a',40,190,200,2.2,.9);

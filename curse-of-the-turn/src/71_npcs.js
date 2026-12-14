@@ -2,7 +2,7 @@
 // talk(obj) returns a conversation: {start, nodeId:{who, t, o:[[label, next|fn, cond]], go, do}}
 const look=hid=>HSPR[HD(hid).spr];
 const GOAT=[0,1].map(f=>mk(18,16,({R,P})=>{R(3,5,11,6,'#e8e0d0');R(2,6,1,3,'#e8e0d0');R(13,2,4,5,'#e8e0d0');R(16,4,1,2,'#c8b8a0');P(14,1,'#8a7a6a');P(16,1,'#8a7a6a');P(15,3,'#1a120d');R(4,11,2,4-f,'#c8b8a0');R(11,11,2,3+f,'#c8b8a0');R(4,5,9,1,'#fff');P(13,7,'#c8b8a0')}));
-const story=(lines,done)=>{const conv={start:'s0'};lines.forEach((l,i)=>conv['s'+i]={who:l[0],t:l[1],go:i<lines.length-1?'s'+(i+1):null,do:l[2]});openDlg({id:'narr',name:'',talk:()=>conv},null);if(done)dlg.after=done};
+const story=(lines,done)=>{const conv={start:'s0'};lines.forEach((l,i)=>conv['s'+i]={who:l[0],t:l[1],go:i<lines.length-1?'s'+(i+1):null,do:l[2]});openDlg({id:'narr',name:'',talk:()=>conv},null,done)};
 function npcSpeak(id){const n=NPCS.find(q=>q.id===id);if(!n)return null;return{name:n.name,img:()=>{const s=n.spr();return n.stone&&n.stone()&&!n.puzzle?stoneOf(Array.isArray(s)?s[0]:s):s}}}
 const has=(k,n)=>(inv.mat[k]||0)>=n;
 const Q=id=>qs[id]==null?-1:qs[id];

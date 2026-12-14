@@ -114,7 +114,7 @@ function genHole(h,fl){const id=h.id+'#'+fl;const W=34,H=24;
   for(const r of rms){if(rr0()<.35){const x=RR(r.x,r.x+r.w-1),y=RR(r.y,r.y+r.h-1);if(tiles[y][x]==='.')tiles[y][x]=rr0()<.5?'B':(h.ter||',')}}
   for(let i=0;i<RR(2,4);i++){const r=rms[RR(1,rms.length-1)],x=RR(r.x,r.x+r.w-1),y=RR(r.y,r.y+r.h-1);if(tiles[y][x]==='.'){tiles[y][x]='$';}}
   legend['$']={item:{k:'gold',v:RR(4,9)*h.tier}};
-  if(last){const x=z.cx,y=z.cy;if(h.boss){legend['Z']={mon:h.boss,unique:1};tiles[y][x]='Z';const ex=rms[rms.length-2]||a;if(tiles[ex.cy][ex.cx]==='.'){tiles[ex.cy][ex.cx]='C'}legend['C']={chest:{loot:h.reward,id:h.id}}}
+  if(last){const x=z.cx,y=z.cy;if(h.boss){legend['Z']={mon:h.boss,unique:1};tiles[y][x]='Z';let spot=null;for(let yy=z.y;yy<z.y+z.h&&!spot;yy++)for(let xx=z.x+z.w-1;xx>=z.x;xx--)if((xx!==x||yy!==y)&&manh(xx,yy,x,y)>=2&&tiles[yy][xx]!=='#'&&tiles[yy][xx]!=='<'){spot=[xx,yy];break}if(!spot)spot=[x+1,y];tiles[spot[1]][spot[0]]='C';legend['C']={chest:{loot:h.reward,id:h.id}}}
     else{tiles[y][x]='C';legend['C']={chest:{loot:h.reward,id:h.id}}}}
   else{const r=rms[Math.floor(rms.length/2)];if(rr0()<.6&&tiles[r.cy][r.cx]==='.'){tiles[r.cy][r.cx]='c';legend['c']={chest:{small:1}}}}
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(tiles[y][x]==='#'&&y+1<H&&tiles[y+1][x]!=='#'&&rr0()<.07){legend['*']={prop:{img:h.lamp||candlePillar,kind:'candle',lamp:'w',lh:28,solid:1}};tiles[y][x]='*'}

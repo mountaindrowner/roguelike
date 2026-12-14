@@ -23,7 +23,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}
   if(fadeT>0){fadeA=Math.min(1,fadeA+real*4);if(fadeA>=1){fadeT=0;const f=fadeFn;fadeFn=null;if(f)f()}}else fadeA=Math.max(0,fadeA-real*2.5);
   const ct=camTarget();
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
-  {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH;camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh>vh2*2?clamp(camY,vh2-WH,Hh-vh2):Hh/2}
+  {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh+padM>vh2*2?clamp(camY,vh2-WH,Hh-vh2+padM):(Hh+padM)/2}
   if(state==='play'&&combat&&P.hp<P.max*.3){beatT-=real;if(beatT<=0){beatT=1;SFX.beat()}}
   if(travel){tStep-=real;if(tStep<=0){tStep=.1;travelStep()}}
   if(targeting)tPrompt();
