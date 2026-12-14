@@ -42,9 +42,6 @@ function fossilFront(opt){opt=opt||{};const W=138,H=112,OX=1,OY=1;
   const TEETH=[[34,8,20,1],[45,9,9,0],[57,8,14,2],[68,9,6,1],[80,9,18,0]];
   for(const[tx,tw,tl,jag]of TEETH)for(let y=82;y<84+tl;y++)for(let x=tx;x<tx+tw;x++){const taper=y>84+tl-5?(y-(84+tl-5))*.8:0,xa=tx+taper,xb=tx+tw-taper;if(x+.5<xa||x+.5>xb)continue;if(y===84+tl-1&&(x+jag)%3===0)continue;
     const s=((x+.5)-(xa+xb)/2)/((xb-xa)/2),z=Math.sqrt(Math.max(0,1-s*s)),i=id(x+OX,y+OY);const hh=26+4*z-(y>84+tl-4?2:0);if(hh>HT[i]){HT[i]=hh;NX[i]=s*.85;NY[i]=y<85?-.5:.1;MT[i]=1}}
-  // 10 rubble and a few stones fallen at its foot
-  const rocks=[[14,96,7,5],[24,101,5,4],[104,104,6,4],[118,108,4,3],[8,104,4,3],[96,108,3,2.5]];
-  for(const[cx,cy,rx,ry]of rocks)layer(cx-rx-1,cy-ry-1,cx+rx+2,cy+ry+2,(x,y)=>{const u=(x-cx-OX)/rx,v=(y-cy-OY)/ry;const ang=Math.atan2(v,u),facet=Math.round(ang/1.05)*1.05,d=Math.sqrt(u*u+v*v)*(1+.12*Math.cos((ang-facet)*3));if(d>1)return null;return[6+5*(1-d),Math.cos(facet)*d*.9,Math.sin(facet)*d*.9-.2]},3);
   // chips knocked out of the silhouette, and pits weathered into the stone
   for(let a=0;a<6.283;a+=.05){if(h1(a*10,3)>.16)continue;const cx=62+OX+Math.cos(a)*52,cy=46+OY+Math.sin(a)*44,r=1.5+h1(a,7)*2.5;
     for(let y=Math.floor(cy-r);y<=cy+r;y++)for(let x=Math.floor(cx-r);x<=cx+r;x++){if(x<0||y<0||x>=W||y>=H)continue;const i=id(x,y);if(MT[i]===0&&Math.hypot(x-cx,y-cy)<r&&y<84){HT[i]=-1e9;MT[i]=-1}}}
@@ -105,8 +102,32 @@ function fossilFront(opt){opt=opt||{};const W=138,H=112,OX=1,OY=1;
     if(edge&&(x>W*.45||y>H*.6)){const R=ramp[MT[i]]||ramp[0];fin[i]=R[Math.min(R.length-1,3)]}}
   // outline
   const OUT='#1a100c',res=fin.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(fin[i])continue;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&fin[id(xx,yy)]){res[i]=OUT;break}}}
-  // contact shadow on the ground under it
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(res[i])continue;const u=(x-W/2)/58,v=(y-104)/7;if(u*u+v*v<1)res[i]='rgba(20,16,10,'+(.38*(1-u*u-v*v)+.12).toFixed(2)+')'}
+  // ---- sunk: a heap of earth swallows it past the teeth, piled highest against the stone ----
+  const hex=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)],toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+  const darken=(c,k)=>c&&c[0]==='#'?toHex(hex(c).map(v=>v*k)):c;
+  let sx0=W,sx1=0;for(let i=0;i<N;i++)if(MT[i]>=0&&MT[i]!==2){const x=i%W;sx0=Math.min(sx0,x);sx1=Math.max(sx1,x)}
+  const mcx=(sx0+sx1)/2+2,mcy=opt.sink||96,mrx=(sx1-sx0)/2+8,mry=8;
+  const top=x=>{const u=(x+.5-mcx)/mrx;if(Math.abs(u)>=1)return 1e9;return mcy-mry*Math.sqrt(1-u*u)-12*Math.exp(-Math.pow((x-mcx)/38,2))-2.5*fbm(x*.13,3)},
+    bot=x=>{const u=(x+.5-mcx)/mrx;return Math.abs(u)>=1?-1e9:mcy+mry*.62*Math.sqrt(1-u*u)};
+  const EARTH=['#1c140c','#2c2014','#3e2e1c','#524026','#685232','#7e6640','#94784e'],GRASS=['#1a3216','#24441c','#2e5424','#3a6a2a','#4a7c32','#5e9a3e'];
+  for(let x=0;x<W;x++){const ty=top(x),by=bot(x);if(ty>H)continue;
+    // the stone just above the soil is stained dark and damp
+    for(let k=1;k<=3;k++){const y=Math.floor(ty)-k;if(y>=0&&res[id(x,y)]&&MT[id(x,y)]>=0)res[id(x,y)]=darken(res[id(x,y)],.62+k*.1)}
+    for(let y=Math.max(0,Math.floor(ty));y<H;y++){const i=id(x,y),t=(y-ty)/Math.max(1,by-ty),u=(x+.5-mcx)/mrx;
+      if(y>by+2){res[i]=null;continue}
+      // the far edge fades into the map's own grass instead of ending in a hard line
+      const edge=Math.min(1,(by+2-y)/4,(1-Math.abs(u))*10),bay=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]][y&3][x&3]/16;
+      if(edge<bay){res[i]=null;continue}
+      let v=.6-.34*t-.22*u+.18*(fbm(x*.3,y*.3)-.5);if(y-ty<1.2)v+=.12;
+      const grassy=fbm(x*.11+9,y*.16)>.55||t>.7&&h1(x,y)<.6;let R=grassy?GRASS:EARTH;
+      if(!grassy&&h1(x*7,y*3)<.06)R=['#2a2a2c','#44444a','#66666a','#8a8a88','#a8a8a4','#c0beb8','#d6d4ce'];// pebbles in the turned earth
+      let k=Math.round(Math.max(0,Math.min(1,v))*(R.length-1)+(bay-.5)*.5);res[i]=R[Math.max(0,Math.min(R.length-1,k))];MT[i]=5}
+    // grass blades along the burial line, some reaching up over the stone
+    if(h1(x,17)<.55){const hgt=2+Math.floor(h1(x,23)*5),lean=h1(x,29)<.5?0:(h1(x,31)<.5?-1:1);for(let k=0;k<hgt;k++){const y=Math.floor(ty)-1-k,xx=x+(k>hgt*.6?lean:0);if(y>=0&&xx>=0&&xx<W)res[id(xx,y)]=GRASS[Math.min(GRASS.length-1,1+((k+(h1(x,37)*3|0))%4))]}}}
+  // stones half buried in the heap
+  for(const[rx,ry,r]of[[mcx-mrx*.72,0,4.5],[mcx-mrx*.55,0,2.8],[mcx+mrx*.62,0,4],[mcx+mrx*.78,0,2.6],[mcx+mrx*.08,0,2.4]]){const cy=top(Math.round(rx))+4+r*.3;
+    for(let y=Math.floor(cy-r);y<=cy+1;y++)for(let x=Math.floor(rx-r-1);x<=rx+r+1;x++){if(x<0||y<0||x>=W||y>=H)continue;const u=(x+.5-rx)/(r+1),w=(y+.5-cy)/r;if(u*u+w*w>1)continue;
+      const R=['#1e1e20','#34343a','#4e4e54','#6a6a6c','#88888a','#a6a6a2'],v=.65-u*.35-w*.45;res[id(x,y)]=(u*u+w*w>.72)?'#1a1614':R[Math.max(0,Math.min(5,Math.round(v*5)))]}}
   return{W,H,px:res}}
 let FOSSILIMG=null;
 function fossilSkull(){if(FOSSILIMG)return FOSSILIMG;const r=fossilFront(),c=document.createElement('canvas');c.width=r.W;c.height=r.H;const g=c.getContext('2d');
