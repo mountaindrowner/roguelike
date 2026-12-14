@@ -1,0 +1,59 @@
+// ================= conversations =================
+// A conversation is a set of nodes: {t:text, who:speaker, do:fn, o:[[label, next|fn, cond?], ...], go:next}.
+// next is a node id, a function (run it, it may return a node id), or null to end.
+let dlgNode=null,dlgTxt='',dlgShown=0,dlgDone=false;
+function talkTo(n){if(!canAct()&&!dlg)return;const d=n.def;if(d.stone&&d.stone()&&!d.talkStone){showLine(d.stoneTxt||d.name+' has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.');return}
+  n.face=Math.sign(P.x-n.x)||n.face;openDlg(d,n)}
+function openDlg(def,obj){const conv=def.talk?def.talk(obj):{start:'a',a:{t:'...'}};dlg={def,obj,conv};SFX.info();hideInfo();targeting=null;travel=null;showNode(conv.start||'a')}
+function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=typeof id==='object'?id:dlg.conv[id];if(!node){closeDlg();return}
+  if(node.do){const r=node.do();if(typeof r==='string'&&r!==id){showNode(r);return}}
+  dlgNode=node;const who=node.who||dlg.def.id;const sp=SPEAK[who]||npcSpeak(who)||{name:dlg.def.name,img:()=>dlg.def.spr()};
+  $('dlgN').textContent=typeof sp.name==='function'?sp.name():sp.name;dlgTxt=fill(typeof node.t==='function'?node.t():node.t||'');dlgShown=0;dlgDone=false;$('dlgT').innerHTML='';
+  drawPortrait($('dlgP'),typeof sp.img==='function'?sp.img():sp.img,sp.tint);$('dlg').classList.add('on');document.body.classList.add('talking');$('dlgO').innerHTML='';hud()}
+function fill(t){return t.replace(/\{name\}/g,party[0]?party[0].name:'Traveller').replace(/\{cls\}/g,party[0]?HD(party[0].hid).cls:'')}
+function dlgOpts(){const node=dlgNode;if(!node)return;let opts=(node.o||[]).filter(o=>!o[2]||o[2]());if(!opts.length)opts=[[node.go!=null?'Continue':'Goodbye',node.go!=null?node.go:null]];
+  $('dlgO').innerHTML=opts.map((o,i)=>'<button class="dopt" data-i="'+i+'"><span class="k">'+(i+1)+'</span>'+fill(typeof o[0]==='function'?o[0]():o[0])+'</button>').join('');
+  $('dlgO').querySelectorAll('.dopt').forEach(b=>b.onclick=e=>{e.stopPropagation();choose(+b.dataset.i)});dlgDone=true;dlg.opts=opts}
+function choose(i){if(!dlg)return;if(!dlgDone){finishType();return}const o=dlg.opts&&dlg.opts[i];if(!o)return;SFX.click();const nx=o[1];
+  if(typeof nx==='function'){const r=nx();if(!dlg)return;if(r===undefined||r===null){closeDlg();return}showNode(r);return}showNode(nx)}
+function finishType(){dlgShown=dlgTxt.length;$('dlgT').innerHTML=fmt(dlgTxt);dlgOpts()}
+function fmt(t){return esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function closeDlg(){if(!dlg)return;const after=dlg.after;dlg=null;dlgNode=null;$('dlg').classList.remove('on');document.body.classList.remove('talking');questTick();hud();if(after)after()}
+function typeTick(dt){if(!dlg||dlgDone)return;dlgShown=Math.min(dlgTxt.length,dlgShown+dt*90);$('dlgT').innerHTML=fmt(dlgTxt.slice(0,Math.floor(dlgShown)));if(dlgShown>=dlgTxt.length)dlgOpts();else if(Math.floor(dlgShown)%3===0)tone(600+fr()*200,.012,'square',.012)}
+// a line from the narrator, from Tock, or a yes/no question
+function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t}})};openDlg(def,null);if(after)dlg.after=after}
+function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:'Tock',talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null);if(after)dlg.after=after}
+let pendingTock=null;
+function ask(title,t,opts){const def={id:'narr',name:title,talk:()=>({start:'a',a:{who:'narr',t,o:opts.map(o=>[o[0],()=>{if(o[1])o[1]();return null}])}})};openDlg(def,null);$('dlgN').textContent=title}
+// who is speaking: portrait sprites for the special voices
+const SPEAK={
+ narr:{name:'',img:()=>SCROLL},
+ tock:{name:'Tock',img:()=>TOCK,tint:'#9cf'},
+ you:{name:()=>party[0].name,img:()=>HSPR[HD(party[0].hid).spr][0]}};
+function drawPortrait(c,img,tint){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle='#120c08';g.fillRect(0,0,c.width,c.height);if(tint){g.fillStyle=tint;g.globalAlpha=.18;g.fillRect(0,0,c.width,c.height);g.globalAlpha=1}
+  if(!img)return;img=Array.isArray(img)?img[0]:img;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}
+
+// ================= shops, the workbench, beds =================
+function shopNode(back,list,greet){return{t:greet||'Take a look.',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
+function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k].d+')':k==='pot'?'⚱ Potion':STRAT[k]?STRAT[k].i+' '+STRAT[k].n:MAT[k]?MAT[k][0]:k;return name+' · '+p+' gold'+(inv.gold<p?' (you have '+inv.gold+')':'')}
+function ownsGear(k){return inv.gear.includes(k)||party.some(h=>Object.values(h.gear).includes(k))||inv.bench.some(h=>Object.values(h.gear).includes(k))}
+function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return}inv.gold-=p;dispGold=inv.gold;SFX.buy();
+  if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud()}
+function craftNode(back){return{t:'Pip\'s workbench. Tools hang in neat rows, except the ones that are on fire.',o:[...RECIPES.map(r=>[()=>r.n+' ← '+Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]||0)+')').join(', ')+(canCraft(r)?'':' ✗'),()=>{craft(r);return'craft'}]),['Done',back]]}}
+const canCraft=r=>Object.entries(r.need).every(([k,n])=>(inv.mat[k]||0)>=n);
+function craft(r){if(!canCraft(r)){SFX.deny();log('Not enough materials.','#ff8a7a');return}for(const[k,n]of Object.entries(r.need))inv.mat[k]-=n;inv[r.out[0]]=(inv[r.out[0]]||0)+r.out[1];SFX.grow();log('Crafted: '+r.n+'.','#9aff9a');stats.crafted++;questTick();hud()}
+// sleeping: the hour moves on, wounds close, the Turn-Stone drinks your rest and fills again. The world restocks its monsters.
+function sleep(why){if(combat){showLine('You cannot sleep with enemies this close.');return}
+  fadeT=1;fadeFn=()=>{const m=minuteOf()%1440,add=((24*60+6*60)-m)%(24*60)||24*60;clock+=add*100;nextTick=Math.ceil(clock/100)*100+100;
+    for(const h of [...party,...inv.bench]){h.down=false;h.hp=h.max;h.burn=h.poison=h.blind=0;h.buffAtk=h.buffDef=0;h.buffDodge=0;h.rage=h.bear=h.temp=0;for(const a of h.abs)a.cd=0;if(h.hid==='orc')h.relent=1}
+    inv.stones=inv.stoneMax;for(const k in mstates){const st=mstates[k];if(!st)continue;for(const d in st.dead)if(st.dead[d]!==2)delete st.dead[d];for(const u in st.used)if(u[0]!=='!')delete st.used[u]}
+    stats.nights++;const here=cur.id,at=[leader().x,leader().y];loadMap(here,at);autoSave();
+    later(.5,()=>bigText('DAY '+dayNum(),'#ffd23a','You wake rested. The Turn-Stone glows again ('+inv.stones+').'));if(cur.onWake)later(1,cur.onWake);questTick()};SFX.level()}
+const bedFL={n:'Bed',d:'A real bed. The Turn-Stone in your pocket hums when you look at it: it wants you to sleep.',acts:[{n:'Sleep until morning',r:'safe',f:o=>{later(.1,()=>sleep());return'You lie down...'}}],renew:1};
+
+// ================= the notice board: bounties on champions =================
+const BOUNTY=[{id:'b_road',map:'road',n:'Champion on the Petal Road',t:'A Champion bandit has been robbing carts on the Petal Road.',gold:40},
+ {id:'b_grove',map:'grove',n:'Champion in Petalfall Grove',t:'Something big prowls the Grove at dusk. Pilgrims are scared to go.',gold:50},
+ {id:'b_cap',map:'capwood',n:'Champion of the Capwood',t:'A Champion beast has made the Capwood its own.',gold:60}];
+function boardNode(){const open=BOUNTY.filter(b=>!flags[b.id+'_paid']);return{t:open.length?'Notices flap in a wind that keeps no turns. Most are about lost goats. Three are bounties:':'The board is full of thank-you notes. Somebody has drawn you, badly, with a crown.',
+  o:[...open.map(b=>[()=>b.n+' · '+b.gold+' gold'+((flags['champ_'+b.map]||0)>0?' ✔ (claim)':''),()=>{if((flags['champ_'+b.map]||0)>0){flags[b.id+'_paid']=1;inv.gold+=b.gold;SFX.buy();log('Bounty claimed: +'+b.gold+' gold.','#ffd23a');return'b'}return{t:b.t+' Look for the golden glow. Beat it, then come back.',go:'b'}}]),['Walk away',null]]}}
