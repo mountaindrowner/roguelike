@@ -81,7 +81,8 @@ function bakeDetail(g){
       else if(h<.2)peb(X+6+((h2*12)|0),Y+8)}
     else{if(h<.1)peb(X+4+((h2*14)|0),Y+5+((h2*70)|0)%9,h<.05);else if(h<.15){g.fillStyle='rgba(0,0,0,.22)';let cx=X+4+((h2*10)|0),cy=Y+4;for(let i=0;i<7;i++){g.fillRect(cx,cy,1,1);cx+=hash(i,x)<.5?1:0;cy+=1}}}}
   for(const b of bldgs){const im=Array.isArray(b.img)?b.img[0]:b.img;g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(b.px,b.py-3,Math.min(im.width*.5,b.wt*TW*.62),7,0,0,6.283);g.fill()}
-  for(const p of props){if(p.flat)continue;g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(p.x,p.y-1,p.big?16:8,p.big?5:3,0,0,6.283);g.fill()}}
+  for(const p of props){if(p.flat)continue;g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(p.x,p.y-1,p.big?16:8,p.big?5:3,0,0,6.283);g.fill()}
+  bakeLived(g)}
 
 // ---------- soft light: one pixel per tile, smoothed up to the screen ----------
 function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==MH){darkC=document.createElement('canvas');darkC.width=MW;darkC.height=MH;darkX=darkC.getContext('2d');darkD=darkX.createImageData(MW,MH)}
@@ -99,7 +100,7 @@ const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(
 const BFLY_COLS=['#f8e070','#f8f4e8','#f0a0d0','#8ac8f8','#f09040'];
 const BIRD=[0,1,2].map(f=>mk(7,3,({P})=>{const c='#2a2420';P(3,1,c);if(f===0){P(0,0,c);P(1,0,c);P(2,1,c);P(4,1,c);P(5,0,c);P(6,0,c)}else if(f===1){P(1,1,c);P(2,1,c);P(4,1,c);P(5,1,c)}else{P(1,2,c);P(2,1,c);P(4,1,c);P(5,2,c)}},false));
 const tintSpr=(()=>{const cache=new WeakMap();return(img,col)=>{const k=col;let m=cache.get(img);if(!m){m=new Map();cache.set(img,m)}if(!m.has(k)){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(img,0,0);m.set(k,c)}return m.get(k)}})();
-function lifeUpdate(dt){if(!map||!cur)return;
+function lifeUpdate(dt){if(!map||!cur)return;livedUpdate(dt);
   // footsteps: a hop is drawn from how far each body still has to travel; here we only kick up dust
   if(state==='play')for(const e of [...party,...mons,...npcs]){if(e._ox!=null&&(e._ox!==e.x||e._oy!==e.y)){const dd=Math.abs(e._ox-e.x)+Math.abs(e._oy-e.y);if(dd<=2&&!e.fly&&!e.obj&&!(e.def&&e.def.puzzle)){const X=TX(e._ox),Y=FY(e._oy);if(!cur.indoor&&!(map[e._oy]&&map[e._oy][e._ox]===3)){const c=cur.dark?'#8a7a6a':B.biome==='shroom'?'#6a5a7a':'#c8b890';for(let i=0;i<3;i++)parts.push({x:X+(fr()-.5)*8,y:Y-1,vx:(fr()-.5)*14-(e.x-e._ox)*10,vy:-6-fr()*8,g:22,t:0,life:.32+fr()*.2,c,s:1})}}}e._ox=e.x;e._oy=e.y}
   if(!pressT||pressT.length!==MH||pressT[0].length!==MW)pressT=grid(-9);
