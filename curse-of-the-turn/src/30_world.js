@@ -75,6 +75,7 @@ function buildLayer(){const W=MW*TW,Hh=MH*TH;layer=document.createElement('canva
     if(y>0&&map[y-1][x]===1){g.fillStyle='rgba(0,0,0,.38)';g.fillRect(X,Y,TW,4);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(X,Y+4,TW,4)}
     if(x>0&&map[y][x-1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y,3,TH)}if(x<MW-1&&map[y][x+1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X+TW-3,Y,3,TH)}
     if(map[y][x]===2){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(X+12,Y+14,13,6,0,0,6.283);g.fill()}}
+  bakeDetail(g);
   wallRows=[];
   for(let y=0;y<MH;y++){const c=document.createElement('canvas');c.width=W;c.height=TH+WH;const w=c.getContext('2d');wallRows.push(c);
     for(let x=0;x<MW;x++){if(map[y][x]!==1)continue;const X=x*TW,south=y+1<MH&&map[y+1][x]!==1,north=y>0&&map[y-1][x]!==1;

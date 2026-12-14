@@ -7,7 +7,7 @@ function npcSpeak(id){const n=NPCS.find(q=>q.id===id);if(!n)return null;return{n
 const has=(k,n)=>(inv.mat[k]||0)>=n;
 const Q=id=>qs[id]==null?-1:qs[id];
 function qset(id,n){if(Q(id)>=n)return;const fresh=qs[id]==null;qs[id]=n;const q=QUESTS[id];if(!q)return;
-  if(fresh&&!q.main){log('New quest: '+q.n,'#ffd23a');SFX.perk(1)}else if(n>=q.st.length-1&&!q.main){log('Quest complete: '+q.n,'#9aff9a');SFX.level();bigText('QUEST COMPLETE','#9aff9a',q.n)}else log('Journal updated: '+q.n,'#ffd080');questTick()}
+  if(fresh&&!q.main){log('New quest: '+q.n,'#ffd23a');SFX.perk(1);toast('NEW QUEST · '+q.n,stepText(q.st[n]||q.st[0]),'gold',4.5)}else if(n>=q.st.length-1&&!q.main){log('Quest complete: '+q.n,'#9aff9a');SFX.level();toast('QUEST COMPLETE',q.n+'. '+stepText(q.st[n]),'green',4.5)}else{log('Journal updated: '+q.n,'#ffd080');toast('JOURNAL · '+q.n,stepText(q.st[n]))}questTick()}
 
 const NPCS=[
 // ---------------- Tumbledown ----------------

@@ -40,25 +40,29 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}
   for(const w of wisps){if(Math.hypot(w.tx-w.x,w.ty-w.y)<4){let tx,ty,t=0;do{tx=w.home[0]+rr(-4,4);ty=w.home[1]+rr(-3,3);t++}while((!inb(tx,ty)||map[ty][tx]===1)&&t<10);w.tx=TX(tx)+fr()*10;w.ty=TY(ty)-6}
     w.x+=(w.tx-w.x)*real*.35+Math.sin(T*1.3+w.ph)*real*6;w.y+=(w.ty-w.y)*real*.35+Math.cos(T*1.1+w.ph)*real*5}
   const L=leader();if(L){const tx=L.rx*TW+12+(L.face<0?14:-14),ty=L.ry*TH-14+Math.sin(T*2.2)*3;tock.x+=(tx-tock.x)*Math.min(1,real*3);tock.y+=(ty-tock.y)*Math.min(1,real*3)}
-  if(eyeT>0)eyeT+=real}
-let offX=0,offY=0,hits=[],pvs=[];
+  lifeUpdate(real);if(eyeT>0)eyeT+=real}
+let offX=0,offY=0,hits=[],pvs=[],lastQT=0;
 const frameOf=(a,k=0)=>{if(typeof a==='function')a=a();return Array.isArray(a)?a[Math.floor(T*6+k)%a.length]:a};
 function blit(img,cx,by,flip){if(!img)return;const w=img.width,h=img.height,x=Math.round(cx-w/2),y=Math.round(by-h);if(flip){ctx.save();ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(img,0,0);ctx.restore()}else ctx.drawImage(img,x,y)}
 const wind=()=>.7+.5*Math.sin(T*.37)+.25*Math.sin(T*1.13);
-function blitSway(img,cx,by,amp,ph){if(!amp){blit(img,cx,by);return}const w=img.width,h=img.height,x=Math.round(cx-w/2),y=Math.round(by-h),s=Math.sin(T*1.4+ph)*amp*wind();
-  for(let r=0;r<h;r+=2){const off=Math.round(s*Math.pow((h-r)/h,1.6));ctx.drawImage(img,0,r,w,Math.min(2,h-r),x+off,y+r,w,Math.min(2,h-r))}}
+// swaying sprites: each pose is cut once and cached, so a forest costs one drawImage per tree
+const swayCache=new Map();
+function swayPose(img,q){let m=swayCache.get(img);if(!m){m=new Map();swayCache.set(img,m)}let c=m.get(q);if(!c){const w=img.width,h=img.height,s=q/2,pad=8;c=document.createElement('canvas');c.width=w+pad*2;c.height=h;const g=c.getContext('2d');
+  for(let r=0;r<h;r+=2){const off=Math.round(s*Math.pow((h-r)/h,1.6));g.drawImage(img,0,r,w,Math.min(2,h-r),pad+off,r,w,Math.min(2,h-r))}m.set(q,c)}return c}
+function blitSway(img,cx,by,amp,ph){if(!amp){blit(img,cx,by);return}const s=Math.sin(T*1.4+ph)*amp*wind(),q=Math.max(-14,Math.min(14,Math.round(s*2)));const c=swayPose(img,q);ctx.drawImage(c,Math.round(cx-img.width/2)-8,Math.round(by-img.height))}
 function monImg(m){if(m.k==='barrel')return BARREL;if(m.k==='turret')return TURRET[Math.floor(T*4)%2];const sp=MD[m.k].spr||m.k,s=MS[sp];let img=!Array.isArray(s)?s:sp==='bandit'?s[T-m.moved<.25?1+(Math.floor(T*10)%2):0]:m.boss?s[Math.floor(T*2.5)%2]:s[Math.floor(T*(m.fly?10:5)+m.ph)%s.length];
   return MD[m.k].stone?stoneOf(img):img}
 function heroImg(h){return h.bear>0?BEAR[(h.step+(T-(h.mt||0)<.2?1:0))%2]:HSPR[HD(h.hid).spr][h.step]}
 function npcImg(n){const s=n.def.spr();let img=Array.isArray(s)?(n.def.still?s[0]:s[Math.floor(T*2+n.ph)%s.length]):s;if(n.def.stone&&n.def.stone()&&!n.def.puzzle)img=stoneOf(Array.isArray(s)?s[0]:s);return img}
 function drawEnt(e,img,kind){const cx=(e.rx+e.lx)*TW+12,by=(e.ry+e.ly)*TH+TH-2,flip=e.face<0,isH=kind==='hero',bob=isH?(Math.sin(T*2.6+(e.ph||0))>.75?1:0):e.obj||kind==='npc'?0:(e.fly?Math.round(Math.sin(T*6+e.ph)*2)-5:(Math.sin(T*5+e.ph)>0?1:0)),sw=Math.min(img.width,e.boss?50:26);
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(cx,by,sw/2.6,e.boss?6:2.5,0,0,6.283);ctx.fill();
-  const y=by-(isH?0:bob)+(isH?bob:0);
+  const hop=(e.fly||e.obj||(e.def&&(e.def.puzzle||e.def.still)))?0:Math.round(Math.sin(Math.min(1,Math.abs(e.x-e.rx)+Math.abs(e.y-e.ry))*Math.PI)*3),y=by-(isH?0:bob)+(isH?bob:0)-hop;
   if(isH&&e.down){ctx.save();ctx.translate(cx,by-2);ctx.rotate(-1.4);ctx.globalAlpha=.7;ctx.drawImage(sil(img,'#777'),-img.width/2,-img.height/2);ctx.restore();ctx.globalAlpha=1;hits.push({x:cx-10,y:by-10,w:20,h:12,ref:{t:'hero',h:e}});return}
   if(isH&&combat&&e===P&&state==='play'){const a=.5+.4*Math.sin(T*8);ctx.strokeStyle='rgba(255,220,80,'+a+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,by,11,4,0,0,6.283);ctx.stroke();ctx.fillStyle='#ffd23a';const ay=y-img.height-6+Math.round(Math.sin(T*6)*1.5);ctx.fillRect(cx-2,ay,5,2);ctx.fillRect(cx-1,ay+2,3,1);ctx.fillRect(cx,ay+3,1,1)}
   if(e.elite||e.boss){const c=e.boss?'#ff5010':'#ffd23a',s=sil(img,c);ctx.globalAlpha=.55+.4*Math.sin(T*6);for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])blit(s,cx+ox,y+oy,flip);ctx.globalAlpha=1}
   if(e.glow){const s=sil(img,'#7ae8ff');ctx.globalAlpha=.6+.4*Math.sin(T*10);for(const[ox,oy]of[[2,0],[-2,0],[0,2],[0,-2]])blit(s,cx+ox,y+oy,flip);ctx.globalAlpha=1}
   if(e.frozen>0){blit(sil(img,'#9cf'),cx,y,flip);ctx.globalAlpha=.5;blit(img,cx,y,flip);ctx.globalAlpha=1}else blit(img,cx,y,flip);
+  if(kind==='npc'&&e.def.stone&&e.def.stone()&&!e.def.puzzle)drawStillMotes(e,cx,y-img.height);
   if(e.tele&&!(e.frozen>0)){ctx.globalAlpha=.35+.35*Math.sin(T*20);blit(sil(img,'#ff2a1a'),cx,y,flip);ctx.globalAlpha=1}
   if(e.hex){ctx.globalAlpha=.3+.2*Math.sin(T*5);blit(sil(img,'#c070ff'),cx,y,flip);ctx.globalAlpha=1}
   if(e.flash>0){ctx.globalAlpha=Math.min(1,e.flash*9);blit(sil(img,'#ffffff'),cx,y,flip);ctx.globalAlpha=1}
@@ -77,14 +81,15 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   ctx.drawImage(layer,vx,Math.max(0,vy),vw,Math.min(vh,layer.height-Math.max(0,vy)),vx,Math.max(0,vy),vw,Math.min(vh,layer.height-Math.max(0,vy)));
   // flat ground: water and bridges, lava, ice, spikes
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!seen[y][x])continue;const t=ter[y][x],X=x*TW,Y=y*TH;
-    if(map[y][x]===3){drawWater(x,y,X,Y);continue}if(map[y][x])continue;
-    if(t==='bridge'){drawWater(x,y,X,Y);ctx.fillStyle='#5c3e28';ctx.fillRect(X,Y+1,TW,TH-2);for(let i=0;i<TW;i+=4){ctx.fillStyle=i%8?'#7c5636':'#6e4a30';ctx.fillRect(X+i,Y+1,3,TH-2)}ctx.fillStyle='#3e2a1c';ctx.fillRect(X,Y+1,TW,1);ctx.fillRect(X,Y+TH-2,TW,1)}
+    if(map[y][x]===3){drawWaterFx(x,y,X,Y);continue}if(map[y][x])continue;
+    if(t==='bridge'){}
     else if(t==='lava'){ctx.fillStyle='#8e1e10';ctx.fillRect(X,Y,TW,TH);for(let i=0;i<5;i++){const h=hash(x*7+i,y*13),kk=(T*.25+h)%1;ctx.fillStyle=i%2?'#ff7a20':'#f0c040';ctx.fillRect(X+((h*31+T*4*(i%2?1:-1))%TW+TW)%TW,Y+((h*53+kk*TH)|0)%TH,3+(i%3),1)}}
     else if(t==='ice'){ctx.fillStyle='rgba(190,225,255,.5)';ctx.fillRect(X,Y,TW,TH)}
     else if(t==='spikes'){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X+3,Y+3,TW-6,TH-6);for(let i=0;i<6;i++){const px=X+5+(i%3)*6,py=Y+5+((i/3)|0)*6;ctx.fillStyle=K.s3;ctx.fillRect(px,py,2,2)}}
     else if(t==='rubble'){for(let i=0;i<5;i++){const h=hash(x*3+i,y*5);ctx.fillStyle=i%2?B.face[2]:B.face[0];ctx.fillRect(X+(h*20|0)+1,Y+((hash(i,x*y)*13)|0)+2,3,2)}}
     if(fireG[y][x]>0){ctx.fillStyle='rgba(60,20,10,.35)';ctx.fillRect(X,Y,TW,TH)}}
   for(const tr of traps)if(seen[tr.y][tr.x])blit(tr.k==='cal'?CALT:SNARE,TX(tr.x),FY(tr.y)-2);
+  drawLifeShadows();
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
   for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,TH+WH,vx,yy*TH-WH,vw,TH+WH)])}
@@ -106,7 +111,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   for(const m of mons)if(vis[m.y][m.x])L.push([FY(m.ry),()=>drawEnt(m,monImg(m),'mon')]);
   for(const d of dying){d.m.flash=.2;L.push([FY(d.m.ry),()=>drawEnt(d.m,monImg(d.m),'mon')])}
   if(state!=='title')for(const h of party)L.push([FY(h.ry)+(h===P?.3:.2),()=>drawEnt(h,heroImg(h),'hero')]);
-  L.sort((a,b)=>a[0]-b[0]);for(const d of L)d[1]();
+  L.sort((a,b)=>a[0]-b[0]);for(const d of L)d[1]();drawLife();
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(smoke[y][x]>0&&seen[y][x]){for(let i=0;i<3;i++){const h=hash(x*3+i,y*7),px=TX(x)+Math.sin(T*.8+h*6)*6,py=TY(y)-4+Math.cos(T*.6+h*5)*4;ctx.globalAlpha=.32*Math.min(1,smoke[y][x]/2);ctx.fillStyle='#c8c8c8';ctx.beginPath();ctx.ellipse(px,py,10+h*4,7,0,0,6.283);ctx.fill()}ctx.globalAlpha=1}
   for(const p of parts){ctx.globalAlpha=Math.min(1,(1-p.t/p.life)*1.6);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.globalAlpha=1;
   for(const r of rings){const k=r.t/.45;ctx.strokeStyle=r.c;ctx.globalAlpha=1-k;ctx.lineWidth=r.w*(1-k)+.5;ctx.beginPath();ctx.ellipse(r.x,r.y,r.r*(.2+k*.8),r.r*(.2+k*.8)*.75,0,0,6.283);ctx.stroke()}ctx.globalAlpha=1;
@@ -119,18 +124,20 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   const amb0=ambient();if(!cur.dark&&!cur.indoor&&amb0<1){const dusk=minuteOf()%1440<12*60?'#d8b8c8':'#e0a070';ctx.fillStyle=amb0>.7?dusk:'#5a6aa8';ctx.globalAlpha=amb0>.7?(1-amb0)*2:1;ctx.fillRect(vx,vy,vw,vh);ctx.globalAlpha=1}
   ctx.globalCompositeOperation='source-over';
   const outA=state==='title'?.15:cur.dark?.8:.3+(1-amb0)*.4;
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const a=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(cur.dark?.97:1):outA;if(a>.02){const r=tileRect(x,y);ctx.fillStyle='rgba(6,4,14,'+a.toFixed(2)+')';ctx.fillRect(r[0],r[1],r[2],r[3])}}
-  ctx.globalCompositeOperation='lighter';const nightK=cur.dark||cur.indoor?1:Math.max(.25,1-amb0*.85);
+  drawDark(x0,y0,x1,y1,outA);
+  ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;const nightK=cur.dark||cur.indoor?1:Math.max(.25,1-amb0*.85);
   for(const l of lamps){if(l.tx<x0-3||l.tx>x1+3||l.ty<y0-3||l.ty>y1+3||!seen[l.ty][l.tx])continue;const im=LT[l.k],f=.88+.12*Math.sin(T*9+l.tx*3)+.05*Math.sin(T*23+l.ty),s=1.8;ctx.globalAlpha=Math.min(1,f*nightK);ctx.drawImage(im,l.x-im.width*s/2,l.y-im.height*s/2,im.width*s,im.height*s)}
   if(state!=='title'){ctx.globalAlpha=.45*nightK;const pl=LT.w;for(const h of alive())ctx.drawImage(pl,h.rx*TW+12-pl.width*1.5,h.ry*TH+2-pl.height*1.5,pl.width*3,pl.height*3)}
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(fireG[y][x]>0&&vis[y][x]){ctx.globalAlpha=.5+.2*Math.sin(T*13+x);const im=LT.f;ctx.drawImage(im,TX(x)-im.width/2,TY(y)-im.height/2)}
   for(const m of mons)if((m.boss||m.glow)&&vis[m.y][m.x]){ctx.globalAlpha=.7;const im=m.glow?LT.p:LT.f;ctx.drawImage(im,wx(m)-im.width,wy(m)-14-im.height,im.width*2,im.height*2)}
   for(const w of wisps){const tx=Math.floor(w.x/TW),ty=Math.floor((w.y+6)/TH);if(!inb(tx,ty)||!vis[ty][tx])continue;const im=LT[B.biome==='blossom'||B.biome==='village'?'w':'b']||LT.p;ctx.globalAlpha=.55+.25*Math.sin(T*3+w.ph);ctx.drawImage(im,w.x-im.width*.4,w.y-im.height*.4,im.width*.8,im.height*.8);ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.fillRect(Math.round(w.x)-1,Math.round(w.y)-1,2,2);hits.push({x:w.x-7,y:w.y-7,w:14,h:14,ref:{t:'wisp',w}})}
-  if(state!=='title'&&flags.prologue){ctx.globalAlpha=.6+.2*Math.sin(T*4);const im=LT.s;ctx.drawImage(im,tock.x-im.width*2,tock.y-im.height*2,im.width*4,im.height*4);ctx.globalAlpha=1;blit(TOCK,tock.x,tock.y+3);hits.push({x:tock.x-6,y:tock.y-6,w:12,h:12,ref:{t:'tock'}})}
+  drawFireflies();
+  if(state!=='title'&&flags.prologue){ctx.globalAlpha=.6+.2*Math.sin(T*4);const im=glowOf('190,230,255');ctx.drawImage(im,tock.x-16,tock.y-14,32,32);ctx.globalAlpha=1;blit(TOCK2[(T%4.2)<.14?1:0],tock.x,tock.y+5);hits.push({x:tock.x-6,y:tock.y-6,w:12,h:12,ref:{t:'tock'}})}
   for(const a of amb){const tx=Math.floor(a.x/TW),ty=Math.floor(a.y/TH);if(!inb(tx,ty)||!seen[ty][tx]||!a.glow)continue;const lv=vis[ty][tx]?.35+.65*light[ty][tx]:.2;ctx.globalAlpha=Math.min(1,a.t*2,(a.life-a.t))*lv;ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,a.s+1,a.s+1)}
-  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=false;
   for(const a of amb){if(a.glow)continue;const tx=Math.floor(a.x/TW),ty=Math.floor(a.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;const lv=vis[ty][tx]?.3+.7*light[ty][tx]:.3;ctx.globalAlpha=Math.min(1,a.t*2,(a.life-a.t))*lv*.9;ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,a.s+(a.c==='#f8cad6'||a.c==='#e8a4b8'?1:0),a.s)}ctx.globalAlpha=1;
-  ctx.fillStyle='#000';for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(!seen[y][x]){const r=tileRect(x,y);ctx.fillRect(r[0],r[1],r[2],r[3])}
+  ctx.fillStyle='#000';for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(!seen[y][x]&&!(seen[y-1]&&seen[y-1][x])&&!(seen[y+1]&&seen[y+1][x])&&!seen[y][x-1]&&!seen[y][x+1]){const r=tileRect(x,y);ctx.fillRect(r[0],r[1],r[2],r[3])}
+  drawMarks();
   // x-ray: heroes behind something tall show as an outline
   if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,e.face<0);ctx.globalAlpha=1}}
   // tactics on top: announced attacks, who acts how soon, targeting, the hovered tile
@@ -145,6 +152,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
         const hh=heroAt(x,y);if(hh&&ok&&t.ab.id==='bomb')pvs.push([TX(x),y*TH-8,'-'+Math.ceil((atkNow()+3)/2)+' to '+hh.name,'#ff7a5a'])}
       const cx=t.ab.tgt==='dir'?P.x+d[0]:t.cx,cy=t.ab.tgt==='dir'?P.y+d[1]:t.cy;ctx.strokeStyle='#fff';ctx.lineWidth=1;const bl=Math.sin(T*8)>0?1:0;ctx.strokeRect(cx*TW+.5-bl,cy*TH+.5-bl,TW-1+bl*2,TH-1+bl*2)}
     else if(hover&&inb(hover[0],hover[1])&&seen[hover[1]][hover[0]]&&!map[hover[1]][hover[0]]){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;ctx.strokeRect(hover[0]*TW+.5,hover[1]*TH+.5,TW-1,TH-1)}
+    drawHoverPath();
     if(travel){ctx.strokeStyle='rgba(255,230,140,'+(.4+.3*Math.sin(T*8))+')';ctx.strokeRect(travel.x*TW+2.5,travel.y*TH+2.5,TW-5,TH-5)}}
   // screen space
   ctx.setTransform(1,0,0,1,0,0);ctx.textAlign='center';ctx.lineJoin='round';
@@ -153,13 +161,14 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;txt(f.text,f.x*SC+offX,f.y*SC+offY,fs,f.col)}ctx.globalAlpha=1;
   for(const f of flyers){const X=f.sx==null?f.x*SC+offX:f.px,Y=f.sx==null?f.y*SC+offY:f.py,s=Math.max(5,SC*3);ctx.fillStyle='#7a5010';ctx.fillRect(X-s/2-1,Y-s/2-1,s+2,s+2);ctx.fillStyle='#d8a030';ctx.fillRect(X-s/2,Y-s/2,s,s);ctx.fillStyle='#fff4a0';ctx.fillRect(X-s/2,Y-s/2,s/2,s/2)}
   if(eyeT>0)drawEye();
-  if(state==='play'&&!modal){const mm=Math.max(2,Math.round(2.4*dpr)),mx=cw-MW*mm-10*dpr,my=Math.round(($('res').getBoundingClientRect().bottom+8)*dpr);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(mx-3,my-3,MW*mm+6,MH*mm+6);
+  if(state==='play'&&!modal){const mm=Math.max(2,Math.round(2.4*dpr)),mx=cw-MW*mm-10*dpr,my=Math.round(($('res').getBoundingClientRect().bottom+8)*dpr);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(mx-3,my-3,MW*mm+6,MH*mm+6);{const qt=Math.round((my+MH*mm+12*dpr)/dpr);if(qt!==lastQT){lastQT=qt;$('quest').style.top=qt+'px'}}
     for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(seen[y][x]){const m=map[y][x];if(m===1||m===2)continue;ctx.fillStyle=m===3?'#2a5a8a':m===4?'#8a5a3a':vis[y][x]?'#7a6a5a':'#3e342c';ctx.fillRect(mx+x*mm,my+y*mm,mm,mm)}
     for(const e of exits){ctx.fillStyle='#c8a0ff';ctx.fillRect(mx+e.x*mm,my+e.y*mm,mm,mm)}
     for(const it of items)if(seen[it.y][it.x]&&(it.k==='chest'||it.k==='hole')){ctx.fillStyle=it.k==='hole'?'#c8a0ff':'#ffd23a';ctx.fillRect(mx+it.x*mm-1,my+it.y*mm-1,mm+2,mm+2)}
     for(const n of npcs)if(!n.gone&&!n.def.puzzle){ctx.fillStyle='#f0c040';ctx.fillRect(mx+n.x*mm,my+n.y*mm,mm,mm)}
     for(const m of mons)if(!m.obj&&vis[m.y][m.x]){ctx.fillStyle=m.boss?'#ff7a20':'#e0503a';ctx.fillRect(mx+m.x*mm,my+m.y*mm,mm,mm)}
     if(T%1<.7)for(const h of alive()){ctx.fillStyle='#7aff8a';ctx.fillRect(mx+h.x*mm-1,my+h.y*mm-1,mm+2,mm+2)}}
+  drawGoal();
   ctx.fillStyle=vign;ctx.fillRect(0,0,cw,ch);
   if(state==='play'&&combat&&P.hp<P.max*.3){ctx.fillStyle='rgba(200,0,0,'+(.1+.08*Math.sin(T*6))+')';ctx.fillRect(0,0,cw,ch)}
   if(flashA>0){ctx.globalAlpha=flashA;ctx.fillStyle=flashC;ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}

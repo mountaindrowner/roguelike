@@ -26,7 +26,7 @@ const QUESTS={
 let questBusy=false;
 function questTick(){if(questBusy||!inv)return;questBusy=true;try{
   for(const id in qs){const q=QUESTS[id];if(!q)continue;let g=0;while(qs[id]<q.st.length-1&&q.st[qs[id]].auto&&q.st[qs[id]].auto()&&g++<20){qs[id]++;
-    if(q.main){bigText('THE STOPPED HOUR','#ffd23a',stepText(q.st[qs[id]]));SFX.perk(1)}else if(qs[id]>=q.st.length-1){log('Quest complete: '+q.n,'#9aff9a');SFX.level()}else log('Journal: '+stepText(q.st[qs[id]]),'#ffd080')}}
+    if(q.main){toast('NEW OBJECTIVE',stepText(q.st[qs[id]]),'gold',5.5);SFX.perk(1)}else if(qs[id]>=q.st.length-1){log('Quest complete: '+q.n,'#9aff9a');SFX.level();toast('QUEST COMPLETE',q.n,'green',4.5)}else{log('Journal: '+stepText(q.st[qs[id]]),'#ffd080');toast('JOURNAL · '+q.n,stepText(q.st[qs[id]]))}}}
   if(flags.rot_done&&qs.rot==null)qs.rot=1;
   if(flags.hour_home&&!flags.feast_done&&cur&&cur.id==='town'&&isNight()&&!dlg&&!combat&&state==='play')later(1,lanternNight);
   }finally{questBusy=false}renderQuestHud()}
