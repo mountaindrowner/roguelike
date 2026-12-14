@@ -18,5 +18,5 @@ MS.dragon=cindermaw;
 const POT=mk(8,10,({R,P})=>{R(3,0,2,2,K.w2);R(3,2,2,1,K.b1);R(1,3,6,7,'#c8303a');R(2,3,4,1,'#e8606a');P(2,5,'#ffb0b0');R(1,8,6,2,'#8e1e28')});
 const COIN=mk(11,7,({R,P})=>{for(const[x,y]of[[1,3],[5,3],[3,1],[7,2]]){R(x,y,4,3,K.y1);R(x,y,4,1,K.y2);P(x+1,y,K.y3)}});
 const HEART=mk(9,8,({R,P})=>{R(1,0,3,2,'#e0405a');R(5,0,3,2,'#e0405a');R(0,1,9,3,'#e0405a');R(1,4,7,1,'#e0405a');R(2,5,5,1,'#c02a44');R(3,6,3,1,'#c02a44');P(4,7,'#c02a44');P(2,1,'#ffb0c0')});
-const SIL=new Map();
+const SIL=new WeakMap();
 function sil(img,col){let m=SIL.get(img);if(!m){m={};SIL.set(img,m)}if(!m[col]){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);m[col]=c}return m[col]}

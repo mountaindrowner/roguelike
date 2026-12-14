@@ -46,7 +46,7 @@ const frameOf=(a,k=0)=>{if(typeof a==='function')a=a();return Array.isArray(a)?a
 function blit(img,cx,by,flip){if(!img)return;const w=img.width,h=img.height,x=Math.round(cx-w/2),y=Math.round(by-h);if(flip){ctx.save();ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(img,0,0);ctx.restore()}else ctx.drawImage(img,x,y)}
 const wind=()=>.7+.5*Math.sin(T*.37)+.25*Math.sin(T*1.13);
 // swaying sprites: each pose is cut once and cached, so a forest costs one drawImage per tree
-const swayCache=new Map();
+const swayCache=new WeakMap();
 function swayPose(img,q){let m=swayCache.get(img);if(!m){m=new Map();swayCache.set(img,m)}let c=m.get(q);if(!c){const w=img.width,h=img.height,s=q/2,pad=8;c=document.createElement('canvas');c.width=w+pad*2;c.height=h;const g=c.getContext('2d');
   for(let r=0;r<h;r+=2){const off=Math.round(s*Math.pow((h-r)/h,1.6));g.drawImage(img,0,r,w,Math.min(2,h-r),pad+off,r,w,Math.min(2,h-r))}m.set(q,c)}return c}
 function blitSway(img,cx,by,amp,ph){if(!amp){blit(img,cx,by);return}const s=Math.sin(T*1.4+ph)*amp*wind(),q=Math.max(-14,Math.min(14,Math.round(s*2)));const c=swayPose(img,q);ctx.drawImage(c,Math.round(cx-img.width/2)-8,Math.round(by-img.height))}

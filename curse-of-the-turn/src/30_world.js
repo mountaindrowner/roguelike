@@ -26,7 +26,7 @@ function loadMap(id,at,keepParty){
   const st=ms(id),r0=rng(hashStr(id));let mi=0;
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=rows[y][x]||'#';const g=def.legend&&def.legend[ch]||GLYPH[ch]||{};
     if(g.m)map[y][x]=g.m;if(g.t)ter[y][x]=g.t;if(g.path)pathTiles.push([x,y]);if(g.under)ter[y][x]=g.under;if(g.upath)pathTiles.push([x,y]);
-    if(g.m===2){const t=g.tree?g.tree():B.tree();if(t)trees.push({img:t,x:TX(x)+((r0()*6)|0)-3,y:FY(y)+2,tx:x,ty:y,ph:r0()*6})}
+    if(g.m===2){const t=treeOf(g.tree||B.tree,x,y);if(t)trees.push({img:t,x:TX(x)+((r0()*6)|0)-3,y:FY(y)+2,tx:x,ty:y,ph:r0()*6})}
     if(g.spr==='fence')props.push({img:FENCE,kind:'fence',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0,flat:1});
     if(g.spr==='crate')props.push({img:CRATE,kind:'crate',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0});
     if(g.mon){const mid='m'+(mi++);if(!st.dead[mid]){const m=spawn(g.mon,x,y,g.elite);m.mid=mid;m.pack=g.pack||null;m.unique=g.unique}}
@@ -54,6 +54,12 @@ function loadMap(id,at,keepParty){
   if(state==='title'){}else if(!st.seen){st.seen=1;later(.35,()=>bigText(def.name.toUpperCase(),'#f0c040',def.sub||''));if(def.firstVisit)later(.8,def.firstVisit)}
   else later(.2,()=>bigText(def.name,'#f0c040',''));
   camX=TX(leader().x);camY=TY(leader().y);later(.1,()=>{questTick();hud()})}
+// trees are painted procedurally and each painting is slow (~20ms), so every kind keeps a pool of variations
+const TREEPOOL=new Map(),TREE_VARS=8;
+function treeOf(gen,x,y){if(!gen)return null;let pool=TREEPOOL.get(gen);if(!pool){pool=[];TREEPOOL.set(gen,pool)}const i=(hash(x*7+3,y*13+5)*TREE_VARS|0)%TREE_VARS;if(!pool[i])pool[i]=gen();return pool[i]}
+function warmTrees(){const gens=[];for(const k in BIO)if(typeof BIO[k].tree==='function')gens.push(BIO[k].tree);for(const id in MAPS){const L=MAPS[id].legend||{};for(const c in L)if(L[c]&&typeof L[c].tree==='function')gens.push(L[c].tree)}
+  const jobs=[];for(const g of gens)for(let i=0;i<TREE_VARS;i++)jobs.push([g,i]);const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),30));
+  const step=dl=>{while(jobs.length&&dl.timeRemaining()>4){const[g,i]=jobs.shift();let pool=TREEPOOL.get(g);if(!pool){pool=[];TREEPOOL.set(g,pool)}if(!pool[i])pool[i]=g()}if(jobs.length)idle(step)};idle(step)}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function placeParty(x,y){const L=alive();if(!L.length)return;const taken=new Set();const free=(a,b)=>inb(a,b)&&!solid(a,b)&&!monAt(a,b)&&!npcAt(a,b)&&!taken.has(a+','+b);
   const spots=[[x,y]];const d=bfs(x,y,true);const cand=[];for(let yy=0;yy<MH;yy++)for(let xx=0;xx<MW;xx++)if(d[yy][xx]<6&&(xx!==x||yy!==y))cand.push([xx,yy,d[yy][xx]]);cand.sort((a,b)=>a[2]-b[2]);
