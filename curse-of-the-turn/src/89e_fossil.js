@@ -54,6 +54,22 @@ function fossilFront(opt){opt=opt||{};const W=138,H=112,OX=1,OY=1;
   // carved cracks: grooves with a dark side and a lit lip
   const crack=(pts)=>{for(let k=0;k<pts.length-1;k++){const[ax,ay]=pts[k],[bx,by]=pts[k+1],n=Math.ceil(Math.hypot(bx-ax,by-ay));for(let s=0;s<=n;s++){const x=Math.round(ax+(bx-ax)*s/n)+OX,y=Math.round(ay+(by-ay)*s/n)+OY,i=id(x,y);if(MT[i]===0){HT[i]-=3.5;NX[i]=.7;NY[i]=.5;const j=id(x+1,y);if(MT[j]===0){NX[j]=-.5;NY[j]=-.6}}}}};
   crack([[40,8],[46,18],[43,26],[50,34],[47,38]]);crack([[20,40],[28,46],[26,54],[30,58]]);crack([[92,20],[98,30],[104,32],[108,38]]);crack([[30,76],[36,84]]);crack([[64,4],[61,12],[66,20]]);crack([[100,74],[106,80]]);
+  // ---- turn it: every column of relief becomes solid (the crown mirrored into a full rounded skull, the
+  // horn, teeth, spine and stones given their own thickness), then the whole is yawed to the right and
+  // redrawn nearest-surface-first, so its left side, the inner socket walls and the sides of each layer show
+  const yaw=(opt.yaw!=null?opt.yaw:20)*Math.PI/180,cs=Math.cos(yaw),sn=Math.sin(yaw),CX=62+OX;
+  const ZB=new Float32Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0)continue;const u=(x+.5-CX)/52,v=(y+.5-46-OY)/44,d=u*u+v*v,ju=(x+.5-CX)/36,jv=(y+.5-82-OY)/16,jd=ju*ju+jv*jv;
+    const m=MT[i];ZB[i]=m===1?HT[i]-7:m===2?6-(HT[i]-6):m===3?6-(HT[i]-6)*.8:d<1?8-28*Math.sqrt(1-d):jd<1?10-15*Math.sqrt(1-jd):4-(HT[i]-4)}
+  if(yaw){let lo=1e9,hi=-1e9;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0)continue;for(const z of[ZB[i],HT[i]]){const X=(x+.5-CX)*cs+z*sn;lo=Math.min(lo,X);hi=Math.max(hi,X)}}
+    const shift=W/2-(lo+hi)/2;
+    const H2=new Float32Array(N).fill(-1e9),M2=new Int8Array(N).fill(-1),X2=new Float32Array(N),Y2=new Float32Array(N),C2=new Uint8Array(N),TU=new Float32Array(N),TV=new Float32Array(N);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0)continue;const zf=HT[i],zb=Math.min(ZB[i],zf-.5),left=x>0&&MT[i-1]>=0?HT[i-1]:-1e9;
+      for(let z=zf;z>=zb;z-=.5){const X=Math.floor((x+.5-CX)*cs+z*sn+shift),D=-(x+.5-CX)*sn+z*cs;if(X<0||X>=W)continue;const j=id(X,y);if(D<=H2[j])continue;
+        let nx,ny,nz;if(z>zf-.75){nx=NX[i];ny=NY[i];nz=Math.sqrt(Math.max(.05,1-nx*nx-ny*ny))}else if(z<zb+.75){nx=NX[i];ny=NY[i];nz=-Math.sqrt(Math.max(.05,1-nx*nx-ny*ny))}else if(z>left){nx=-1;ny=0;nz=0}else{nx=1;ny=0;nz=0}
+        H2[j]=D;M2[j]=MT[i];X2[j]=nx*cs+nz*sn;Y2[j]=ny;C2[j]=z>zf-.75?CA[i]:0;TU[j]=x-(z-8)*.55;TV[j]=y}}
+    HT.set(H2);MT.set(M2);NX.set(X2);NY.set(Y2);CA.set(C2);opt.TU=TU;opt.TV=TV}
+  else{opt.TU=new Float32Array(N).map((_,i)=>i%W);opt.TV=new Float32Array(N).map((_,i)=>(i/W)|0)}
+  const TU=opt.TU,TV=opt.TV,C2pit=i=>h1(i%W,(i/W)|0)<.02;
   // ---- shade ----
   const L=[-.62,-.58,.53],ramp={0:['#24160f','#3c2618','#583a24','#785234','#986c46','#b48a5e','#ccaa7c','#e2c89c','#f2e2c0','#fcf6e4'],
     st:['#20180f','#342a1e','#4c3e2e','#665642','#807058','#9a8a70','#b2a48a','#cabea6','#e0d6c2','#f2ecde'],
@@ -73,24 +89,24 @@ function fossilFront(opt){opt=opt||{};const W=138,H=112,OX=1,OY=1;
     let occ=0;for(const[dx,dy]of[[3,0],[-3,0],[0,3],[0,-3],[2,2],[-2,2],[2,-2],[-2,-2]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=id(xx,yy);if(MT[j]>=0)occ+=Math.max(0,HT[j]-HT[i])}occ=Math.min(1,occ/40);
     let v=(.22+.78*Math.max(0,dl))*(1-.55*sh)*(1-(MT[i]===4?.25:.6)*occ);if(MT[i]===4)v*=.45+.55*Math.max(0,dl);lv[i]=v;
     let mat=MT[i],R=ramp[mat];
-    if(mat===0){const band=Math.sin(y*.38+fbm(x*.05,y*.05)*6);if(band>.72)R=ramp.st;
-      if(CA[i]){R=ramp.calc;v=v*.78+.24*fbm(x*.7,y*.7);if(!sh&&h1(x*3,y*5)<.04)v=1.2}
-      v*=.93+.14*fbm(x*.35,y*.35);if(h1(x,y)<.025)v*=.55}
-    if(mat===2){if(Math.sin(x*.9+y*.9)>.6)v*=.82;v*=.9+.2*fbm(x*.4,y*.4)}
+    if(mat===0){const band=Math.sin(TV[i]*.38+fbm(TU[i]*.05,TV[i]*.05)*6);if(band>.72)R=ramp.st;
+      if(CA[i]){R=ramp.calc;v=v*.78+.24*fbm(TU[i]*.7,TV[i]*.7);if(!sh&&h1(Math.round(TU[i])*3,TV[i]*5)<.04)v=1.2}
+      v*=.93+.14*fbm(TU[i]*.35,TV[i]*.35);if(C2pit(i))v*=.55}
+    if(mat===2){if(Math.sin(TU[i]*.9+TV[i]*.9)>.6)v*=.82;v*=.9+.2*fbm(TU[i]*.4,TV[i]*.4)}
     const bay=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]][y&3][x&3]/16-.5;let k=Math.round(Math.max(0,Math.min(1,v))*(R.length-1)+bay*.45);k=Math.max(0,Math.min(R.length-1,k));let c=R[k];
-    if(mat===0&&ny<-.2&&!sh){const ln=fbm(x*.22+50,y*.22);if(ln>.76)c=v>.5?'#b4ac48':'#767430';else if(ln<.13)c=v>.45?'#5e7a34':'#3e5426'}
+    if(mat===0&&ny<-.2&&!sh){const ln=fbm(TU[i]*.22+50,TV[i]*.22);if(ln>.76)c=v>.5?'#b4ac48':'#767430';else if(ln<.13)c=v>.45?'#5e7a34':'#3e5426'}
     out[i]=c}
   // lit lip on upper edges, dark crease on lower edges between layers
   const fin=out.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0)continue;
-    const up=y>0?i-W:-1,lf=x>0?i-1:-1;if((up>=0&&MT[up]>=0&&HT[up]>HT[i]+4)||(lf>=0&&MT[lf]>=0&&HT[lf]>HT[i]+4))fin[i]=(ramp[MT[i]]||ramp[0])[0];
-    else if((y<H-1&&MT[i+W]>=0&&HT[i+W]<HT[i]-4)&&lv[i]>.35&&MT[i]!==4)fin[i]=(ramp[MT[i]]||ramp[0])[Math.min(8,(ramp[MT[i]]||ramp[0]).length-2)]}
+    const up=y>0?i-W:-1,lf=x>0?i-1:-1,jump=(a,b)=>a>=0&&b>=0&&MT[a]>=0&&MT[b]>=0&&HT[a]-HT[i]>4&&HT[a]-HT[i]>2*Math.abs(HT[i]-HT[b])+2;if(jump(up,y<H-1?i+W:-1)||jump(lf,x<W-1?i+1:-1))fin[i]=(ramp[MT[i]]||ramp[0])[0];
+    else if((y<H-1&&MT[i+W]>=0&&HT[i+W]<HT[i]-4&&HT[i]-HT[i+W]>2*Math.abs((up>=0&&MT[up]>=0?HT[up]:HT[i])-HT[i])+2)&&lv[i]>.35&&MT[i]!==4)fin[i]=(ramp[MT[i]]||ramp[0])[Math.min(8,(ramp[MT[i]]||ramp[0]).length-2)]}
   // bounce light: warm ground light caught along the lower right edge of each form
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0||MT[i]===4||lv[i]>.42)continue;const edge=(x<W-1&&MT[i+1]<0)||(y<H-1&&MT[i+W]<0)||(x<W-2&&MT[i+2]<0)||(y<H-2&&MT[i+2*W]<0);
     if(edge&&(x>W*.45||y>H*.6)){const R=ramp[MT[i]]||ramp[0];fin[i]=R[Math.min(R.length-1,3)]}}
   // outline
   const OUT='#1a100c',res=fin.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(fin[i])continue;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&fin[id(xx,yy)]){res[i]=OUT;break}}}
   // contact shadow on the ground under it
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(res[i])continue;const u=(x-64)/58,v=(y-104)/7;if(u*u+v*v<1)res[i]='rgba(20,16,10,'+(.38*(1-u*u-v*v)+.12).toFixed(2)+')'}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(res[i])continue;const u=(x-W/2)/58,v=(y-104)/7;if(u*u+v*v<1)res[i]='rgba(20,16,10,'+(.38*(1-u*u-v*v)+.12).toFixed(2)+')'}
   return{W,H,px:res}}
 let FOSSILIMG=null;
 function fossilSkull(){if(FOSSILIMG)return FOSSILIMG;const r=fossilFront(),c=document.createElement('canvas');c.width=r.W;c.height=r.H;const g=c.getContext('2d');
