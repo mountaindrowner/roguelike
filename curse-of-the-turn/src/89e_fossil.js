@@ -1,113 +1,97 @@
-// ================= the fossil skull: a great beast's head, long since turned to stone =================
-// Reworks the shared kit's cartoon giantSkull for this game. Rendered from a 3D model (tools/fossil3d):
-// a long-snouted horned skull half sunk in the earth, one horn snapped off, a bite gone from the crown.
-// The bone has turned to stone: ochre mineral with grey strata laid through it, chalky calcite crusted on
-// whatever faces the sky and run down in drips below, cracks that follow the stone in three dimensions,
-// lichen and moss, dark fossil teeth, faceted rocks and turned earth heaped at its base, and a fern
-// growing under the eye. Baked here as pixels; the grass on its base takes the colours of the place it sits in.
-const FOSSIL={pal:["#141010", "#ceb48e", "#b49670", "#987a56", "#e6ebe2", "#e4d0ae", "#7c6042", "#868c86", "#fafdf6", "#acb2aa", "#604832", "#463426", "#2e221a", "#a89c8e", "#c2b6a6", "#56504a", "#ccd2c8", "#dad0c0", "#8c8276", "#706860", "#1c1410", "#3e3a34", "#1a1816", "#5e625e", "#2a2724", "#3a3c3a", "#0e0b0a", "#060505", "#b8b048", "#7a7a30", "#181412", "#241e1a", "#30281f", "#a8d060", "#84b448", "#4e7c30", "#16161a", "#88888a", "#a6a6a4", "#525256", "#2c4a20", "#6c6c70", "#3a3a3e", "#26262a", "#4a4430", "#7c7252", "#66983a", "#3c6228", "#625a40", "#34301f", "#1e3418", "#66523e", "#4a3a2c", "#22201a", "#32261e", "#86705a", "#1e1612", "#0e0a08"],grass:[33, 34, 35, 40, 46, 47, 50],key:"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-/:;<=>?@[]^_{|}~",
-  rows:[
-  "                                                                                                                            aaaaa                                      ",
-  "                                                                                                                         aaabbbcdaa                                    ",
-  "                                                                                                                      aaaeefffbcdgha                                   ",
-  "                                                                                                                    aabceebbibbcdgja                                   ",
-  "                                                                                                                  aaebeeeebfebbcdgkha                                  ",
-  "                                                                                                                aabeieeefbebbbccdglma                                  ",
-  "                                                                                                              aabbbeeiefbbbbbccdgklma                                  ",
-  "                                                                                                             abbieieeenoooonnpkgklmma                                  ",
-  "                                                                                                           aaiiiiiiqirrooonnssttulmma                                  ",
-  "                                                                                                         aabeeeiiiieeooonnsstppvvwma                                   ",
-  "                                                                                                        abbfiiiiiirrronnnsttppxxyyua                                   ",
-  "                                                                                                       afbfeiiieqeroonnssstppvxxxxa                   aaaaaaaaaaaaaaa  ",
-  "                                                                                                     aabfffieiiirooonnnsstppvyyxxa            aaaaaaaaqeqeeeeeejjeeeea ",
-  "                                                                                                    abbbfbfeieiqoonnsssstjhvyyyya         aaaaqeeqeeeeeeeeejjeeereeeeja",
-  "                                                                                                   abfbffffeiieronnnssttphvyyyya      aaaaxeeeeeeeeebbeiejeeeooonnnnsva",
-  "                                                                                                  abffbffbeeeoooonsssttppvyyyxa   aaaaeeehxeeeieeeeeeeejeoonnnssjtpvvya",
-  "                                                                                                  afggbfbebboroonnsjjtppvyyyxa aaabeeiieeheeeeeeeeeeeegnnnnssstpvvyaaa ",
-  "                                                                                                 akgebbbeejoooonnssjhppvyyyyaaaebeieeeiexxieeeeeeeccctsssttppvyyyaa    ",
-  "                                                                                                 abfefebbooononnsstjhhvyyyyzzeeieiiefffcxiieeeqeeectssttppvvyyyaa      ",
-  "                                                                                         aaaa   abbeeeebooonnnnssttppvyyyyyzzeeeeeeefbfbxeieecccckstttpvvyyyyaa        ",
-  "                                                                                      aaaubcdaa abbfeidooonnnnssqsjpppvyyyyyzzueebbbbbbxeebbcccdpsttppvyyyyaa          ",
-  "                                                                                    aazzubdAABuaabbbbdooonnnnnsssjtpppvwmmuyvwzzqdccllkbccecqddttppvvyyyyaa            ",
-  "                                                                                aaaacukbbbkAAAuuubbdsooooonnvnnnsstttykkllluvppzzqmlccccccqqqlttpvvyyyyaa              ",
-  "                                                                            aaaazcuckbbbebjBBBBzccoonnnnonnnvnngcdddgggkkkklkppvwzjgddddddqltppvvyyyyaa                ",
-  "                                                                       aaaaaqeekbbkkbeeeeeeqzuucctoonnnnnnnnvnccccddddggggkkkkypvwzxxklptsttppvyyyyya                  ",
-  "                                                                    aaacbbbbeeexexCCCeiiejjjxbbcgnnnnnnnnnnnnlccbcccdddddggggkkkvvzzjttttppvvyyyyyaa                   ",
-  "                                                                  aaeebfbfffffexxeCCejeiiqxtoooonnnnnnnnnnnngkcbbbccccddddgggkkklvyzhpppppvvyyyyya                     ",
-  "                                                                aaxxjeieifffffxxjeeeeeeixxnoooononnsnnnnnnntkkbbbbbccccddddggDjkllzzzvvvvvyyyyyaa                      ",
-  "                                                               aeejmlkgceffffghxxqeeeijhxeeooeeeeonnnnnnntglkkdbeeeeccccdddgjjhhhlhxzzyvyxyyyya                        ",
-  "                                                             aaebEABABBBBdffthqxxjeiijhqieeeeeeeennnnnnntlllkdkeeqeeeqcdddgjjjDhhhhxzzyyyyyyya                         ",
-  "                                                            aeedAABAAABABButhqexxjeqhhjieieeeCCeeenonnttlllddbkeeexeeeqdddgjjjhhhhhhxzwywyyaa                          ",
-  "                                                           aeedAABABAAAAABByhjijxhqhhjeeeeeeeeoooooootvllgjcbbkkblxqqcdkppvvlhjhhhhxhzwywya                            ",
-  "                                                           abcAABAAAAAAEAEBBxxhhxhhhxhjererrrrrrooosppldbbebbbdkllzqccpsssttpyklllmmmzwwya                             ",
-  "                                                          acbAABAAAAAAEEEEEBjxxjhxxxxxhtnrrrrrncdddkkgbcbbeebbbcllcccpsssttppppllmmmxmuza                              ",
-  "                                                          acdABAAAAEEEEEEEEBwjjhhhxxhqccgtncffffdkkkdbcbbbeecbcclcccpsssjtttppvvulmmxmza                               ",
-  "                                                         accgAAAAAEEEEEEEEFBwjjxhhxxjjcdfcgkcbfdkkdbbbbcbceecccclcgsssqtjttppvvvvwmmxmua                               ",
-  "                                                         adckAAAAEEEEFEFFFFBwjxhxhxxjjfffffckkdgkdbbbbcbccccccccltssssttttpppvvvyyymxmua                               ",
-  "                                                         addkAAAEEEEEEFFFFFBwjhxxxxjqbfffbbbbdkkdbbcbccccdcdcdddyysssttttpppvvvyyyyymmua                               ",
-  "                                                         adntAAEEEEFFFFFFFFBwjxxxhkddbbfbbbbbbdkdbcbccccccdcdddmysysttttppppvvvvyyyxmmua                               ",
-  "                                                         acntAEEEEFEFFFFFFFBzxxxxkddbbbbbbbcbbblklcccccccdddddmysssttttppppvvvvyyyyywmua                               ",
-  "                                                        acnotEEEEFFFFFFFFGGBlxxxxkddbbbbbbbbbbcxxxlgccccddddddmptsttttppppvvvvyyyyyxxmka                               ",
-  "                                                       azhoojEEEEEFFFFFFGFGBklkxxldbbbbbbbbcbccjzzzzgdddddddduwtttjtthppwvvvvyyyyyyxymua                               ",
-  "                                                     aaeqeeosEEEEFFFFFFGGGBzjxkkllgbbbbbbbcbccqjzzhzzkdddksswwttttwwppppvvwwwwyyyyxxyua                                ",
-  "                                                   aazeqeeeonEEEFFFFFFGGGGBejxxlllgcbcccbcbcqqqhzzhzzkksssstwtttwwwwpppvvvvyyyyyyxyyyua                                ",
-  "                                                 aaeeeCeeieCCEEEFFFFFGGGGBzbexxxllgccccccbccceqclzzdyysssstwttptwwppppvvvvyywummyyyyyua                                ",
-  "                                                ajeeeexeeeishEEEFFFFGFGBBzeeejxzklggccccccccccqdkyyssyytttwttppppppvvvvvvywmmmmmyyyyya                                 ",
-  "                                              aaxxFFEEFxxxqieFEEFHFFFGBBzeeqeezzxvvtntcccgtttgppsyyysywtwwwtppppppvvvvywmmmmmmmmyxyya                                  ",
-  "                                            aaexFEEEEBBxxxeeeqEEIFIFBBubeeeeeezvvvvppsnppsnsssssssyyywwwwwwwwppvvvvvvyummmmmmmmwyyypa                                  ",
-  "                                          aaexFFEFEFFBBieieeeeFHBIBHubeejeieeenyyyyypssssssssssssstywwwwpwwwvvvvvvyyyummmmmmmmuyyywa                                   ",
-  "                                        aaehGFFEFFFFFBxpieeeeeIzJBJbJseeeeeeeqswwwwwysssssssststtttwwwwpwwwvvvvvuuuuuuuuuummmuyyyaa                                    ",
-  "                                       aexrGFFFFFFFGBBjkbeeieJeebcrrrIoooooonsswwwwwwyystststtttttttwwpywwzhvullmuuKLLLLLuuuuyyya                                      ",
-  "                                     aaxerFFFFFFGGGGBkbkbeeeJeJdJeJeeoonnnnnsstpwwwwwwwwwttttttttwwwwwywwwwxlmmmuuKLLLLLLLLuwwaa                                       ",
-  "                                   aaeerrGFFFGGGGGGBgbbbxexeIiIeIiIooonnsnssttpvvvvppttwwwwwwwwwwwwwwwwwwulxmmmmuKLLLLLLLMLMNa                                         ",
-  "                                 aaejerrrFFFGGGGGBBbbbbexeeCJjJeOoJnnnsqstttphxyyyvvppttwwwwwwwwwwwwzwwwwllmmmmuKLMMMLLPLPLNNNa                                        ",
-  "                               aaooeeirroFFFFBBBBubbbbcxeCCCOiIoonInsstjjtppwwyyyyypptttwwwwwwwwwwwwzwwwllmmmmuuMMMMPPPPPPPLNKa                                        ",
-  "                              anooreerrCbFFFBBBbbbbbbbxeCCfbdoJneqOqjjjhhzwuuwyyyyvpttssyywwwwwwwwwwwwwmmmmmmmuPPMMPPPPPPPPPNNKa                                       ",
-  "                             aorrrrrorcCeiieebebbbbffgiiefbbtnOsssqjjhhhxywyyyyyyvptsnqeqqqpvywwwwwwwuummmmmmzuNNNPPPPPPPPPLPNKa                                       ",
-  "                           aaworroroodiefeeeeeebbbfffgbbbccdsssttjpvhxhxxyxxxxyvttsswzhqqjjjjpvvyyywuuuummmuuzuQNNPPPPPPPPPPPNNa             aaaaa                     ",
-  "                         aaBworrrrorbfiebeeeeiefCfbfbbbcglmlvpppvhxxxxxxxxxhhjtqjtwucbbccdptppvyyyyummmuuuuuuuuQQNNPPPPPPPPPPPa             aLLLLLa                    ",
-  "                       aaFBworrnrrnbbeeebeieeifbbbbbbccgxmxzuzvyyyyyyyyyhhjjqqjjtdcbbbfkkcduuuwwwwuummmuuuuuuuuQQNQQQQNPPPPPPQa            aKLLLLLPa                   ",
-  "                     aaFBBzoofffffbfbeeibieeeifbbbccccdlxmlhytzzyyyyyvpvkzqCjqqCCbbbffffkluuKPPKKKKuzmmmmummmmuKQNRRRRRRRRRQNa       aaaaaaKLMLLLLLQa                  ",
-  "                   aaBBBzdbbfffffbfbeeeeeeeeebbccccddgkmmlmtsssthxvpvdqqzzCqqebbfbbbfffbbluPLLPPPNNNKummmmmmzuaQQRRRRRRRRRRRa   aaaaaSSTTJUJLPNNNNPQNa                 ",
-  "                  aiepoeefffffffffbeeeebbcqeebccqdggkklmuptssnsstttyqqqzzzqeffffffbfffbbcuKLPLLLLLNNQuuuuuuuaaSVQRRRRRRRRRRa aaaWWWSSWSXSVOVOVXSWNNNNNa                ",
-  "                 aeeopxxeefffffbfbeebbbccceqqddggkklllmmvvtsnnnssssjqqxxxeefffCfffbbbbbccuuLLPPNNQQQQSSuuYOVVSXXRRRRRRRRRRRXaOSXXXXXXOOOOXXXXXXXXQNNQNa                ",
-  "                aoejffeeeCffffffbfbbbbccdddddggkklllxmuyvptZZ0eessdqzCCeffffffffffbbbcccdduQQRRRRRRRXOOXXXXOOXXXXXOXXXRRRRXXXOXXXXXXXXOOXXXXXXRRRRRRRa                 ",
-  "               aobffgfeeeefffbbbbbbcccdddvgggklllmuwyxhpttsZ00ewnceeeCCffffffffbbccccddguuXORRRRRRRRX1XXXXXXXXXOOOOOX1XXX1XOOYOOX1XXX1X1X1OXORRRRRRRa                  ",
-  "               abffcceebbfbbbbbbbccccddkttpvxuxmuzhvpjjsqqqqqzwdeeeiiiCfffffbbbbccddduuuSXXOORRRRRRXXXXXXXXXXXOOOOXOXXXXXXOOOOOXXXXXXXXXOOXXXXRRRRRRXa                 ",
-  "              atbcggfbbbbbbcccccccdpsttttjtyywwpppjts0qqqqqsnnfeieeeiefbfbbbbcccdduuu1SXXXX1XXXXOOOXXXOOOXXXXXX1XXXXXXXXXXXXXXXXOOXXXXXOOOX1XXXXXRXXOa                 ",
-  "              abdkdkdbbbccdcddddksttjtjjqZ02vv0Z0tqqssnqqeoocffieieibfbbbbccdddduuzVOXXXXOOOOXOOXXXXOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXXOOOOOXXXXXXXXOOaa                  ",
-  "              aldbbglcccdgggddhqptt3Z0pz0ZZ22t000jqqqqxeeerffbbeebbbbbbcccddduuuVXOXOOOOX1XXX1OOOYXOOYXXX1XOOYOXXXXXOYXXX1XOOYOXXXOOX1XXXXXXXOOOOaa                    ",
-  "              agccccmdducdkku3ZZ4ps3Z04pwZZ02qqqqqezzzzzzsbbbbccbbbbccccdkpjwmOXOXXXOOOOOOOOOOOOOXXXXXXOOXXXOOXXOOOOXXXXXXSaaXXXXXOXXXXXXOXXXXXaa                      ",
-  "              adcuuuuku3302u0ZZ04ytZZ04vw0Z0qqeeeezzuPKuucbecccccccccddkvttz1XOOOOOOOOO1XXOYOOX1XXXXXXOOOOXOOXXOOOX1XXXXXXa  aaaOOOYXJXXXOaVaaa                        ",
-  "              auu33Z2u03Z04m03Z04ywZZ04wwyvexeeiezKMMMNNNucqdcqddcqdddvtpp1VXXXXXXXXXXXXXXXOXOXXXOOOXXXXXXXXXXXOOOOOXXXXaa      aaaaaaaaaa a                           ",
-  "              auuZZ02u0ZZ02mwZZ04yw0Z02CCooptthxzKMMLQRQNuudddqjdddjlvtpvVSXX1XXO1XXXOOXX1O1X1XXXXXXX1XXX1XXX1OXXYOXXaaa                                               ",
-  "               a53ZZ4wwZZZ2wwZZZ4wwwZseinrCrttxzwNQRRRRRQNzggggjgggvppvvpXXXXXXXOOOOOOXOXXXXXXXXXXXOOXXXXXXXXXXXOOOOa                                                  ",
-  "               a0ZZ02ww5ZZ2ww5Z02zjsfiiifffbbkbbuRRRRRRRRRukkkkhkkyvvvvOOOOOOOOXXOOYOOOOOXXXXXX1XXOXXOX1XXX1XXXaaaaa                                                   ",
-  "                aZZZ2wvw555wwwZexfffiiiebfbbclccduzKRRRKuzkklkllluwwwwwyyOXXXXXXXXXOOOXXXXXXXXXXXOOXOXXXXOXXSWaaaaa                                                    ",
-  "                a0ZZ2www555wwwkggbbbbbecccuuuuuuuzVzYYYOJWVJJSWmzuuummmuuuXXXXXXX1XXX1XXXOXXX1X1OYOXOOXOOOOOOOXXSSXa                                                   ",
-  "                a0ZZ2wwLLLLLKubkCbbccuuuuuuuuTXSXXXXOOOOXOOOXOOOOOzumm5555XXX55OOOXXXXXXXXOOOOXXXOXXXXXOOOOOXXXXXXXa                                                   ",
-  "                 aZZ2wMMMMMLLKuuuuuuuzzzWXXXXXXXXXXXOOOXXXXOOXXXXOOXaa5Z25aa555aaa111XOOOXOOXXX1XOOXOOOXXXXXXXXXXaa                                                    ",
-  "    aaaaaaaa     a0Z5MMMPLPPNNu1uu1SXOOOOOOOXXXXXXOXXXXOOOXXXXXXXXXXaa0Z25aa555WSSSXXOOOXXOOXXXXXXXOOXOXXOOOOOOaa                                                      ",
-  "   aPPPPPPPPaa   a055NNRNNNQNVSVVXXXX1XXX1XOOXXXX1XXXXOXOOOXXYXXXX5a a5551SOVSXYOYX1X1XXXXOXO1XXXXXOOOOXXXO1XSa                                                        ",
-  "  aLPPPPKKKKPNa   a55QRRRRRRRRXOOXXXXXXXXXXXXXXXXXXXXOOOOOXXXXOOXaaaa1WWXXXXXXXOOXXXXXXXXOXXOOOOOOXXXOOOOXXOaa                                                         ",
-  " aLLLLPPPPPPPNNa  a05RRRRRRRROXXOOOXOOXOXXXXXXXXXXXXXXOOOOOXXXX1aWSSSSXXXXXXXOOYOXXXXXX1XXXXXOOOOXXXXXXOOaaa                                                           ",
-  "aLLLLLLLLPPPNNNQa a55ORRRRRXXXXXXOOXOOXOOXXXXOXXXXOOOOOOOXXXXO11VSXXXXXXXXXXXOXXXXOOOOOOXXOOOOOOXXXXXXXaa                                                              ",
-  "aNLLLLLLLPPNNNNQaaaVXXXXOYXXX1XOOOXXX1XOOYOOOYOOXYOOOOOOOXXXSXXXXXXXXXXOOYXOO1O1XXXXX1X1X1XOO1XOX1aaaaa                                                                ",
-  " aLLLLLLPPPPNNNNKVVOOOXXXOOOXXXXXXXOXXXXOOXXXOOOOXOOOOXOOOOOOOOOOOOXXXOOOOOXOXXXXXXOXXXXXXXOOOOaaa                                                                     ",
-  " aPLLLLPPPPNPQQNSOOOOOOXXOOOOXXXXXX1OOXXXXXXXXOXXXXXXXXXXOOXXOOOXOOOXXX1XXXXXXXXXOOOXXXXXXX1aaa                                                                        ",
-  "  aNNNRRRRRQQROXXOOXXXXXXXXXXXXXXXOOOOOXOOXXXXXXXXXXXSXXXOXXXXXXXOOOOOOXXXOXXXXOOOOOOOXXaaaa                                                                           ",
-  "  aRRRRRRRRRRRRXXXXOX1XXOYOOX1XOOOOOX1XXXXXOO1XX5Y1XX1XXXXXXX1X1X1OOOYOXX1XXXXXOOYO1aaaa                                                                               ",
-  "   aRRRRRRRRRRROOXOOOOOOOOOOXOOOOOXXXXXXXXOOaaaYJOXXXXXXXXXXXXXXXXXOOOOOOXXXOXOOXaaa                                                                                   ",
-  "   aRRRRRRRRRRROXXOOOOOOXXXXXXXXXXXXOYOYaaaa aVOXXXXOOXOOXXXX1X1XXXXOXX1XXXaaaaaa                                                                                      ",
-  "    aRRRRRRRaaOWaaaOXOOXXXXXXXXaaaaaaaaa    aSXXXXXXXXXOOOOXXXXOXXXXXaaaaaa                                                                                            ",
-  "     aRaaaaa  aa   aaaaaaaaaaaa             a1XXXXXXX1XOOYX1XSXXaaaaa                                                                                                  ",
-  "      a                                      aSaXXXXXXXaaaaaaaaa                                                                                                       ",
-  "                                              a aaaaaaa                                                                                                                "]};
-const FOSSILC=new Map();
-function fossilSkull(biome){biome=biome||'village';if(FOSSILC.has(biome))return FOSSILC.get(biome);
-  const G={shroom:['#2e2448','#4a3a6a','#6a5a9a','#8a7ab8'],snow:['#8a98b0','#b8c4d8','#e8eef8','#ffffff'],cave:['#2a2420','#3e342a','#54483a','#6a5c48'],temple:['#2a2420','#3e342a','#54483a','#6a5c48']}[biome];
-  const pal=FOSSIL.pal.slice();if(G){const lum=c=>parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11;
-    const gs=FOSSIL.grass.slice().sort((a,b)=>lum(pal[a])-lum(pal[b]));gs.forEach((i,k)=>pal[i]=G[Math.min(G.length-1,Math.floor(k*G.length/gs.length))])}
-  const R=FOSSIL.rows,c=document.createElement('canvas');c.width=R[0].length;c.height=R.length;const g=c.getContext('2d');
-  for(let y=0;y<R.length;y++)for(let x=0;x<R[y].length;x++){const ch=R[y][x];if(ch===' ')continue;g.fillStyle=pal[FOSSIL.key.indexOf(ch)];g.fillRect(x,y,1,1)}
-  FOSSILC.set(biome,c);return c}
+// ================= the giant skull, turned to stone =================
+// Reworks the shared kit's flat giantSkull for this game, keeping its face-on design (round crown, two great
+// sockets, the nose, hanging teeth, the curled horn and the trailing spine) but built as layered relief: every part is a raised form with its own height,
+// lit from the upper left, with shadows cast from higher layers onto lower ones, occlusion in the hollows,
+// a lit lip on every upper edge, and a fossil surface (mineral strata, calcite crust, carved cracks, pores, lichen).
+function fossilFront(opt){opt=opt||{};const W=138,H=112,OX=1,OY=1;
+  const h1=(x,y)=>{let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
+  const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,s=t=>t*t*(3-2*t);const a=h1(xi,yi),b=h1(xi+1,yi),c=h1(xi,yi+1),d=h1(xi+1,yi+1);return a+(b-a)*s(xf)+(c-a)*s(yf)+(a-b-c+d)*s(xf)*s(yf)};
+  const fbm=(x,y)=>vn(x,y)*.5+vn(x*2.1,y*2.1)*.3+vn(x*4.7,y*4.7)*.2;
+  const N=W*H,HT=new Float32Array(N).fill(-1e9),MT=new Int8Array(N).fill(-1),NX=new Float32Array(N),NY=new Float32Array(N);
+  const id=(x,y)=>y*W+x;
+  // put a raised form: f(x,y) returns [height,nx,ny] or null; mat: 0 bone, 1 tooth, 2 horn, 3 rock, 4 socket
+  const layer=(x0,y0,x1,y1,f,mat,mode)=>{for(let y=Math.max(0,y0|0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0|0);x<Math.min(W,x1);x++){const r=f(x+.5,y+.5);if(!r)continue;const i=id(x,y);
+      if(mode==='cut'){if(HT[i]>-1e8&&r[0]<HT[i]){HT[i]=r[0];NX[i]=r[1];NY[i]=r[2];MT[i]=mat}continue}
+      if(mode==='add'){if(HT[i]>-1e8){HT[i]+=r[0];NX[i]+=r[1];NY[i]+=r[2];if(mat>=0)MT[i]=mat}continue}
+      if(r[0]>HT[i]){HT[i]=r[0];NX[i]=r[1];NY[i]=r[2];MT[i]=mat}}};
+  const dome=(cx,cy,rx,ry,hgt,base)=>(x,y)=>{const u=(x-cx)/rx,v=(y-cy)/ry,d=u*u+v*v;if(d>1)return null;const z=Math.sqrt(1-d);return[base+hgt*z,u*.9,v*.9]};
+  // 1 behind: the curled horn, a tapering ridged tube wound round (117,28)
+  for(let a=-2.7;a<=2.7;a+=.004){const t=(a+2.7)/5.4,rr=17-t*12,th=Math.max(1.6,9.5-t*7.8),cx=117+OX,cy=28+OY,ridge=Math.pow(Math.abs(Math.sin(t*38)),4)*.9;
+    const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr,nxr=Math.cos(a),nyr=Math.sin(a);
+    for(let k=-th/2;k<=th/2;k+=.5){const x=Math.round(px+nxr*k),y=Math.round(py+nyr*k);if(x<0||y<0||x>=W||y>=H)continue;const s=k/(th/2),z=Math.sqrt(Math.max(0,1-s*s)),i=id(x,y),hh=6+th*.5*z+ridge;if(hh>HT[i]){HT[i]=hh;NX[i]=nxr*s*.9;NY[i]=nyr*s*.9;MT[i]=2}}}
+  // 2 behind: the tail of spine trailing off to the lower right, in knuckled segments
+  for(let t=0;t<=1;t+=.004){const x0=92+OX+t*34,y0=86+OY+Math.sin(t*2.6)*-6+t*16,w=5.4-t*4.2,knuck=1+.35*Math.pow(Math.abs(Math.sin(t*15)),6);
+    for(let k=-w*knuck/2;k<=w*knuck/2;k+=.5){const x=Math.round(x0),y=Math.round(y0+k+w/2),i=id(x,y);if(x<0||y<0||x>=W||y>=H)continue;const s=k/(w*knuck/2),z=Math.sqrt(Math.max(0,1-s*s)),hh=4+w*.6*z;if(hh>HT[i]){HT[i]=hh;NX[i]=-.2;NY[i]=s*.9;MT[i]=0}}}
+  // 3 the cranium dome and 4 the jaw mass
+  layer(0,0,W,H,dome(62+OX,46+OY,52,44,30,8),0);
+  layer(0,64,W,H,(x,y)=>{const r=dome(62+OX,82+OY,36,16,16,10)(x,y);return r&&y>64+OY?r:null},0);
+  // the dark shadow-side wedge the old skull had on its left, now a true plane: the temple, set back
+  layer(0,0,W,H,(x,y)=>{const u=(x-(20+OX))/12,v=(y-(44+OY))/22;return u*u+v*v<1?[-3*(1-u*u-v*v),.25,0]:null},-1,'add');
+  // 5 brow ridges standing proud over each socket, 6 cheekbones, 7 the muzzle plate between them
+  for(const[cx,cy,rx,ry]of[[42,50,14,15],[84,48,13,14]]){const X=cx+OX,Y=cy+OY;
+    layer(X-rx-8,Y-ry-8,X+rx+8,Y+4,(x,y)=>{const u=(x-X)/(rx+5),v=(y-Y)/(ry+5),d=Math.sqrt(u*u+v*v);if(d>1.02||d<.66||y>Y+1)return null;const s=(d-.84)/.18;return[5*Math.sqrt(Math.max(0,1-s*s)),u*.5,-.6+s*.4]},-1,'add')}
+  for(const[cx,cy]of[[24,70],[100,68]])layer(0,0,W,H,(x,y)=>{const u=(x-cx-OX)/11,v=(y-cy-OY)/8,d=u*u+v*v;return d<1?[4.5*Math.sqrt(1-d),u*.6,v*.6]:null},-1,'add');
+  layer(0,0,W,H,(x,y)=>{const u=(x-63-OX)/15,v=(y-70-OY)/15,d=u*u+v*v;return d<1?[4*Math.sqrt(1-d),u*.5,v*.5]:null},-1,'add');
+  // 8 the hollows: deep eye sockets with sloping inner walls; the nose; the space under the upper teeth
+  const socket=(cx,cy,rx,ry,depth)=>(x,y)=>{const u=(x-cx)/rx,v=(y-cy)/ry,d=Math.sqrt(u*u+v*v);if(d>1)return null;const wall=Math.min(1,(1-d)*4.5),base=HT[id(Math.floor(x),Math.floor(y))];return[base-depth*wall,-u*1.4*(1-wall*.6),-v*1.4*(1-wall*.6)]};
+  layer(0,0,W,H,socket(42+OX,50+OY,14,15,26),4,'cut');layer(0,0,W,H,socket(84+OX,48+OY,13,14,26),4,'cut');
+  const tri=(pts)=>(x,y)=>{let inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside}return inside?[HT[id(Math.floor(x),Math.floor(y))]-14,0,-.3]:null};
+  layer(0,0,W,H,tri([[57+OX,60+OY],[50+OX,76+OY],[58+OX,79+OY],[63+OX,63+OY]]),4,'cut');layer(0,0,W,H,tri([[68+OX,60+OY],[76+OX,76+OY],[69+OX,79+OY],[65+OX,63+OY]]),4,'cut');
+  for(let y=87+OY;y<H;y++)for(let x=31+OX;x<96+OX;x++){const i=id(x,y);HT[i]=-1e9;MT[i]=-1}
+  // 9 the upper teeth hanging in front, each a worn peg with its own roundness; some snapped
+  const TEETH=[[34,8,20,1],[45,9,9,0],[57,8,14,2],[68,9,6,1],[80,9,18,0]];
+  for(const[tx,tw,tl,jag]of TEETH)for(let y=82;y<84+tl;y++)for(let x=tx;x<tx+tw;x++){const taper=y>84+tl-5?(y-(84+tl-5))*.8:0,xa=tx+taper,xb=tx+tw-taper;if(x+.5<xa||x+.5>xb)continue;if(y===84+tl-1&&(x+jag)%3===0)continue;
+    const s=((x+.5)-(xa+xb)/2)/((xb-xa)/2),z=Math.sqrt(Math.max(0,1-s*s)),i=id(x+OX,y+OY);const hh=26+4*z-(y>84+tl-4?2:0);if(hh>HT[i]){HT[i]=hh;NX[i]=s*.85;NY[i]=y<85?-.5:.1;MT[i]=1}}
+  // 10 rubble and a few stones fallen at its foot
+  const rocks=[[14,96,7,5],[24,101,5,4],[104,104,6,4],[118,108,4,3],[8,104,4,3],[96,108,3,2.5]];
+  for(const[cx,cy,rx,ry]of rocks)layer(cx-rx-1,cy-ry-1,cx+rx+2,cy+ry+2,(x,y)=>{const u=(x-cx-OX)/rx,v=(y-cy-OY)/ry;const ang=Math.atan2(v,u),facet=Math.round(ang/1.05)*1.05,d=Math.sqrt(u*u+v*v)*(1+.12*Math.cos((ang-facet)*3));if(d>1)return null;return[6+5*(1-d),Math.cos(facet)*d*.9,Math.sin(facet)*d*.9-.2]},3);
+  // chips knocked out of the silhouette, and pits weathered into the stone
+  for(let a=0;a<6.283;a+=.05){if(h1(a*10,3)>.16)continue;const cx=62+OX+Math.cos(a)*52,cy=46+OY+Math.sin(a)*44,r=1.5+h1(a,7)*2.5;
+    for(let y=Math.floor(cy-r);y<=cy+r;y++)for(let x=Math.floor(cx-r);x<=cx+r;x++){if(x<0||y<0||x>=W||y>=H)continue;const i=id(x,y);if(MT[i]===0&&Math.hypot(x-cx,y-cy)<r&&y<84){HT[i]=-1e9;MT[i]=-1}}}
+  for(let k=0;k<140;k++){const x=Math.floor(h1(k,1)*W),y=Math.floor(h1(k,2)*H*.8),i=id(x,y);if(MT[i]!==0)continue;HT[i]-=2.5;if(h1(k,3)<.4&&x+1<W&&MT[i+1]===0)HT[i+1]-=2}
+  // calcite: a raised crust built up where water stood on the upper surfaces
+  const CA=new Uint8Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]!==0||NY[i]>-.28)continue;const cn=fbm(x*.11+20,y*.11);if(cn>.585){CA[i]=1;HT[i]+=1.2+(cn-.585)*6}}
+  // carved cracks: grooves with a dark side and a lit lip
+  const crack=(pts)=>{for(let k=0;k<pts.length-1;k++){const[ax,ay]=pts[k],[bx,by]=pts[k+1],n=Math.ceil(Math.hypot(bx-ax,by-ay));for(let s=0;s<=n;s++){const x=Math.round(ax+(bx-ax)*s/n)+OX,y=Math.round(ay+(by-ay)*s/n)+OY,i=id(x,y);if(MT[i]===0){HT[i]-=3.5;NX[i]=.7;NY[i]=.5;const j=id(x+1,y);if(MT[j]===0){NX[j]=-.5;NY[j]=-.6}}}}};
+  crack([[40,8],[46,18],[43,26],[50,34],[47,38]]);crack([[20,40],[28,46],[26,54],[30,58]]);crack([[92,20],[98,30],[104,32],[108,38]]);crack([[30,76],[36,84]]);crack([[64,4],[61,12],[66,20]]);crack([[100,74],[106,80]]);
+  // ---- shade ----
+  const L=[-.62,-.58,.53],ramp={0:['#24160f','#3c2618','#583a24','#785234','#986c46','#b48a5e','#ccaa7c','#e2c89c','#f2e2c0','#fcf6e4'],
+    st:['#20180f','#342a1e','#4c3e2e','#665642','#807058','#9a8a70','#b2a48a','#cabea6','#e0d6c2','#f2ecde'],
+    calc:['#5c5448','#7c7262','#9c917e','#b8ae98','#d0c6ae','#e2dac4','#f0ead8','#fcf8ec'],
+    1:['#140c08','#2a1a10','#44301e','#62482e','#846446','#a88660','#cdb084'],
+    2:['#1e1410','#34241a','#4c3626','#664a34','#806048','#9c7a5e','#b89878','#d4b898'],
+    3:['#1c1c1e','#2e2e30','#444446','#5c5c5c','#767674','#929088','#aeaaa0'],4:['#080504','#120b07','#1e130c','#2c1d12','#3e2a1a','#563c26','#70503a']};
+  const out=new Array(N).fill(null);const lv=new Float32Array(N);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0)continue;let nx=NX[i],ny=NY[i];
+    // normal from the height field too, so every layer edge and crack reads
+    const hL=x>0&&MT[i-1]>=0?HT[i-1]:HT[i]-2,hR=x<W-1&&MT[i+1]>=0?HT[i+1]:HT[i]-2,hU=y>0&&MT[i-W]>=0?HT[i-W]:HT[i]-2,hD=y<H-1&&MT[i+W]>=0?HT[i+W]:HT[i]-2;
+    nx=nx*.55+Math.max(-1.2,Math.min(1.2,(hL-hR)*.22))*.45;ny=ny*.55+Math.max(-1.2,Math.min(1.2,(hU-hD)*.22))*.45;
+    const nz=Math.sqrt(Math.max(.05,1-nx*nx-ny*ny)),l=Math.hypot(nx,ny,nz);let dl=(nx/l*L[0]+ny/l*L[1]+nz/l*L[2]);
+    // cast shadow: walk toward the light; a higher layer in the way shades this pixel
+    let sh=0;for(let k=1;k<16;k++){const sx=Math.round(x+L[0]*k*1.2),sy=Math.round(y+L[1]*k*1.2);if(sx<0||sy<0||sx>=W||sy>=H)break;const j=id(sx,sy);if(MT[j]>=0&&HT[j]>HT[i]+k*1.15+.5){sh=1;break}}
+    // occlusion: how far the surroundings rise above this pixel
+    let occ=0;for(const[dx,dy]of[[3,0],[-3,0],[0,3],[0,-3],[2,2],[-2,2],[2,-2],[-2,-2]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=id(xx,yy);if(MT[j]>=0)occ+=Math.max(0,HT[j]-HT[i])}occ=Math.min(1,occ/40);
+    let v=(.22+.78*Math.max(0,dl))*(1-.55*sh)*(1-(MT[i]===4?.25:.6)*occ);if(MT[i]===4)v*=.45+.55*Math.max(0,dl);lv[i]=v;
+    let mat=MT[i],R=ramp[mat];
+    if(mat===0){const band=Math.sin(y*.38+fbm(x*.05,y*.05)*6);if(band>.72)R=ramp.st;
+      if(CA[i]){R=ramp.calc;v=v*.78+.24*fbm(x*.7,y*.7);if(!sh&&h1(x*3,y*5)<.04)v=1.2}
+      v*=.93+.14*fbm(x*.35,y*.35);if(h1(x,y)<.025)v*=.55}
+    if(mat===2){if(Math.sin(x*.9+y*.9)>.6)v*=.82;v*=.9+.2*fbm(x*.4,y*.4)}
+    const bay=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]][y&3][x&3]/16-.5;let k=Math.round(Math.max(0,Math.min(1,v))*(R.length-1)+bay*.45);k=Math.max(0,Math.min(R.length-1,k));let c=R[k];
+    if(mat===0&&ny<-.2&&!sh){const ln=fbm(x*.22+50,y*.22);if(ln>.76)c=v>.5?'#b4ac48':'#767430';else if(ln<.13)c=v>.45?'#5e7a34':'#3e5426'}
+    out[i]=c}
+  // lit lip on upper edges, dark crease on lower edges between layers
+  const fin=out.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0)continue;
+    const up=y>0?i-W:-1,lf=x>0?i-1:-1;if((up>=0&&MT[up]>=0&&HT[up]>HT[i]+4)||(lf>=0&&MT[lf]>=0&&HT[lf]>HT[i]+4))fin[i]=(ramp[MT[i]]||ramp[0])[0];
+    else if((y<H-1&&MT[i+W]>=0&&HT[i+W]<HT[i]-4)&&lv[i]>.35&&MT[i]!==4)fin[i]=(ramp[MT[i]]||ramp[0])[Math.min(8,(ramp[MT[i]]||ramp[0]).length-2)]}
+  // bounce light: warm ground light caught along the lower right edge of each form
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(MT[i]<0||MT[i]===4||lv[i]>.42)continue;const edge=(x<W-1&&MT[i+1]<0)||(y<H-1&&MT[i+W]<0)||(x<W-2&&MT[i+2]<0)||(y<H-2&&MT[i+2*W]<0);
+    if(edge&&(x>W*.45||y>H*.6)){const R=ramp[MT[i]]||ramp[0];fin[i]=R[Math.min(R.length-1,3)]}}
+  // outline
+  const OUT='#1a100c',res=fin.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(fin[i])continue;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&fin[id(xx,yy)]){res[i]=OUT;break}}}
+  // contact shadow on the ground under it
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=id(x,y);if(res[i])continue;const u=(x-64)/58,v=(y-104)/7;if(u*u+v*v<1)res[i]='rgba(20,16,10,'+(.38*(1-u*u-v*v)+.12).toFixed(2)+')'}
+  return{W,H,px:res}}
+let FOSSILIMG=null;
+function fossilSkull(){if(FOSSILIMG)return FOSSILIMG;const r=fossilFront(),c=document.createElement('canvas');c.width=r.W;c.height=r.H;const g=c.getContext('2d');
+  for(let i=0;i<r.px.length;i++)if(r.px[i]){g.fillStyle=r.px[i];g.fillRect(i%r.W,(i/r.W)|0,1,1)}return FOSSILIMG=c}
