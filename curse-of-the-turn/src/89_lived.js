@@ -108,7 +108,7 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
     const near=[];for(const t of trees)if(Math.abs(t.tx-b.x)<=4&&Math.abs(t.ty-b.y)<=4)near.push(...treeCols(t.img).leaf.slice(0,3));if(near.length)b.wo.leaf=near;
     b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();
     for(const s of BSLOT[b.kind]||[]){const img=s[2]==='cat'?LVS.cat:lvSpr(s[2]);clutter.push({img,x:b.px+s[0],y:b.py+s[1],z:FY(b.y)-.1+(s[1]<0?-.01:0),cat:s[2]==='cat'})}}
-  for(const t of trees)t.img=treeAged(t.img);
+  for(const t of trees){t.raw=t.img;t.img=treeAged(t.img)}
   if(!nat)return;
   for(const s of cfg.stuff||[])clutter.push({img:lvSpr(s[2]),x:TX(s[0]),y:FY(s[1])-3,z:FY(s[1])-5,sway:s[2]==='scare'?.4:0,ph:s[0]});
   for(const l of cfg.lines||[])lines.push({x0:TX(l[0])-4,x1:TX(l[2])+4,y:FY(l[1])-3,seed:l[0]*7+l[1],z:FY(l[1])-4});
@@ -120,9 +120,9 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
       const k=h<.025?'stump':h<.045?'log':'rock',hx=hash(x,y*3);clutter.push({img:LVS[k],x:TX(x)+((hx*10)|0)-5,y:FY(y)-4-((hx*5)|0),z:FY(y)-7,flip:hx<.5})}}}
 // weeds, grass and stones along a building's foot (drawn just after it so they hide its hard bottom edge)
 const FOOTC=new Map();
-function footStrip(w,seed,kind){const key=w+'|'+seed+'|'+B.biome;if(FOOTC.has(key))return FOOTC.get(key);const c=document.createElement('canvas');c.width=w;c.height=8;const g=c.getContext('2d'),R=rng(seed+5),bio=B.biome;
+function footStrip(w,seed,kind){const key=w+'|'+seed+'|'+B.biome+'|'+kind;if(FOOTC.has(key))return FOOTC.get(key);const c=document.createElement('canvas');c.width=w;c.height=8;const g=c.getContext('2d'),R=rng(seed+5),bio=B.biome;
   const G=bio==='shroom'?['#4a3a6a','#6a5a9a','#2e2448']:bio==='snow'?['#e8eef8','#b8c4d8','#8a98b0']:['#3a6a2a','#5e9a3e','#2c5424','#7ab84a'];
-  for(let x=1;x<w-1;x++){if(Math.abs(x-w/2)<8&&kind!=='smelter')continue;const r=R();if(r<.32){const bh=2+((R()*4)|0),lean=R()<.5?-1:1;g.fillStyle=G[(R()*G.length)|0];for(let k=0;k<bh;k++)g.fillRect(x+(k>bh*.6?lean:0),7-k,1,1)}
+  for(let x=1;x<w-1;x++){if(kind!=='nogap'&&kind!=='smelter'&&Math.abs(x-w/2)<8)continue;const r=R();if(r<.32){const bh=2+((R()*4)|0),lean=R()<.5?-1:1;g.fillStyle=G[(R()*G.length)|0];for(let k=0;k<bh;k++)g.fillRect(x+(k>bh*.6?lean:0),7-k,1,1)}
     else if(r<.36){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(x,7,3,1);g.fillStyle=K.s2;g.fillRect(x,6,2,1);g.fillStyle=K.s3;g.fillRect(x,6,1,1)}
     else if(r<.38&&bio!=='snow'){const fc=FLOWER_COLS[(R()*FLOWER_COLS.length)|0];g.fillStyle='#2e5a22';g.fillRect(x,5,1,2);g.fillStyle=fc[0];g.fillRect(x,4,1,1)}}
   FOOTC.set(key,c);return c}
@@ -144,7 +144,7 @@ function bakeLived(g){const W=MW*TW,H=MH*TH,bio=B.biome,BI=BIOME[bio],pc=BI.path
     for(let k=0;k<pts.length-1;k++){const a=pts[k],c=pts[k+1],L=Math.hypot(c[0]-a[0],c[1]-a[1]);for(let s=0;s<L;s+=1.5){const x=a[0]+(c[0]-a[0])*s/L,y=a[1]+(c[1]-a[1])*s/L,j=(nz(x*3,y*3)-.5)*3;stamp(x+j*(c[1]-a[1])/L,y-j*(c[0]-a[0])/L,2.4,1.7,.75)}}}
   // feet gather where people stop: before stalls, boards, benches, the well, the tower
   const PW={stall:[0,7,18,7,.9],board:[0,7,14,6,.9],bench:[0,5,12,5,.75],well:[2,5,20,9,.95],clocktower:[0,4,16,7,.75],sign:[0,3,7,4,.65],cauldron:[0,3,16,7,.95],totem:[0,3,9,4,.65],mill:[0,6,24,9,.85],cart:[0,4,18,6,.65],lamp:[0,2,6,3,.55],hay:[0,2,13,5,.6]};
-  for(const p of props){const w=PW[p.kind];if(w)stamp(p.x+w[0],p.y+w[1],w[2],w[3],w[4])}
+  for(const p of props){const w=PW[p.kind]||LV_PW[p.kind];if(w)stamp(p.x+w[0],p.y+w[1],w[2],w[3],w[4])}
   const cfg=LIVED[cur.id]||{};for(const[hx,hy]of cfg.hens||[])stamp(TX(hx),FY(hy)-4,20,9,.6);for(const s of cfg.stuff||[])if(s[2]==='block')stamp(TX(s[0]),FY(s[1])-3,10,5,.6);
   for(const l of cfg.lines||[])stamp((TX(l[0])+TX(l[2]))/2,FY(l[1])-1,(TX(l[2])-TX(l[0]))/2+4,3,.5);
   for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){const i=y*W+x,v=wear[i];if(v<=.03||!okT(x,y))continue;const B4=(BAYER4[(y&3)*4+(x&3)]+.5),j=i*4;
@@ -185,7 +185,7 @@ function livedUpdate(dt){if(!cur||state==='title'&&!bldgs.length)return;const vw
     h.f=h.st==='peck'?(Math.sin(T*7+h.hx)>.3?1:0):h.st==='run'?2:(Math.floor(T*8+h.hx)%2?0:2);h.vis=day}}
 function drawHen(h){const tx=Math.floor(h.x/TW),ty=Math.floor((h.y+2)/TH);if(!inb(tx,ty)||!seen[ty][tx])return;ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(Math.round(h.x)-3,Math.round(h.y),7,1);
   blit(HENS[h.c][h.f],Math.round(h.x),Math.round(h.y)+1-(h.st==='run'&&Math.sin(T*20+h.hx)>0?1:0),h.face<0)}
-function drawClutter(c){if(c.cat){const f=(Math.floor(T*1.6+c.x)%9===0)?1:0;blit(LVS.cat[f],c.x,c.y);return}if(c.sway)blitSway(c.img,c.x,c.y,c.sway,c.ph);else blit(c.img,c.x,c.y,c.flip)}
+function drawClutter(c){if(c.win){blit(c.img[dayLight()>.35?0:1],c.x,c.y);return}if(Array.isArray(c.img)&&!c.cat){blit(c.img[Math.floor(T*(c.fps||2)+c.x*.37)%c.img.length],c.x,c.y,c.flip);return}if(c.cat){const f=(Math.floor(T*1.6+c.x)%9===0)?1:0;blit(LVS.cat[f],c.x,c.y);return}if(c.sway)blitSway(c.img,c.x,c.y,c.sway,c.ph);else blit(c.img,c.x,c.y,c.flip)}
 const WASH=['#ece4d0','#8ac8f8','#e85a6a','#c8a060','#a0c060','#b894e6'];
 function drawLine(l){blit(LVS.post,l.x0,l.y);blit(LVS.post,l.x1,l.y);const top=l.y-15,w=l.x1-l.x0,wd=wind();ctx.fillStyle='#d8ccb0';
   for(let x=0;x<=w;x++){const s=Math.sin(Math.PI*x/w)*3;ctx.fillRect(l.x0+x,Math.round(top+s),1,1)}
