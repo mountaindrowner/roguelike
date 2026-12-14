@@ -166,3 +166,39 @@ const TOCKP=mk(22,24,({R,P,C})=>{R(9,0,4,2,'#f0d070');R(10,2,2,2,'#b88a30');P(9,
 
 // ---------- toasts: quest news slides in under the tracker instead of shouting across the screen ----------
 function toast(k,t,cls,life){const box=$('toasts');if(!box)return;const d=document.createElement('div');d.className='toast'+(cls?' '+cls:'');d.style.setProperty('--life',(life||3.6)+'s');d.innerHTML='<span class="k">'+esc(k)+'</span>'+esc(t);box.appendChild(d);while(box.children.length>3)box.removeChild(box.firstChild);setTimeout(()=>d.remove(),((life||3.6)+.6)*1000)}
+
+// ---------- the sun: every standing thing throws a long shadow that turns with the hour ----------
+// a shadow is the sprite's silhouette sheared onto the ground: height becomes a lean of sx and a length of sy
+function sunNow(){if(!cur||cur.indoor||cur.dark)return null;const m=minuteOf()%1440,f=(m-360)/840;
+  if(f<0||f>1)return{sx:.35,sy:.22,a:.12};const c=Math.cos(Math.PI*f),edge=Math.min(1,Math.min(f,1-f)*7);
+  return{sx:-c*1.25,sy:.2+.22*Math.abs(c),a:.4*(.35+.65*edge)}}
+let shC=null,shX=null;
+function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;
+  const sw=Math.max(1,cw>>1),sh=Math.max(1,ch>>1);if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
+  const g=shX;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sw,sh);g.setTransform(SC/2,0,0,SC/2,offX/2,offY/2);g.imageSmoothingEnabled=false;
+  const cast=(img,cx,by,k)=>{if(!img)return;const s=sil(img,'#000');g.save();g.translate(Math.round(cx),Math.round(by));g.transform(1,0,-sun.sx*(k||1),-sun.sy*(k||1),0,0);g.drawImage(s,-Math.round(img.width/2),-img.height);g.restore()};
+  const iv=(tx,ty,m=6)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m;
+  for(const t of trees)if(iv(t.tx,t.ty))cast(t.img,t.x,t.y-2);
+  for(const b of bldgs)if(iv(b.x,b.y,8))cast(frameOf(b.img,b.x),b.px,b.py-3,.9);
+  for(const p of props)if(!p.flat&&iv(p.tx,p.ty)&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1);
+  const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2);
+  for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
+  for(const m of mons)if(vis[m.y][m.x]&&!m.fly)ent(m,monImg(m));
+  if(state!=='title')for(const h of party)if(!h.down)ent(h,heroImg(h));
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=sun.a;ctx.imageSmoothingEnabled=true;ctx.drawImage(shC,0,0,cw,ch);ctx.restore()}
+
+// ---------- tilt-shift: the top and bottom of the view go soft, like a model village under a lens ----------
+let tsB=null,tsD=null,tiltOn=true;try{tiltOn=localStorage.getItem('cott_tilt')!=='0'}catch(e){}
+function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Math.max(1,h>>2);
+  if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
+  const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
+  // only the two bands that will be softened are read back: the top 30% and the bottom 36%
+  const ft=state!=='title'&&leader()?clamp(((leader().ry*TH+TH/2)*SC+offY)/h,.25,.85):.47,t1=clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));
+  d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh);
+  // laid back in strips whose opacity falls toward the sharp middle
+  const N=8;for(let i=0;i<N;i++){const k=1-i/N,a0=t1*i/N,a1=t1*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
+  for(let i=0;i<N;i++){const k=(i+1)/N,a0=b0+(1-b0)*i/N,a1=b0+(1-b0)*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
+  ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
+  // a breath of distance haze at the far (top) edge, outdoors by day
+  if(state==='title'||(!cur.indoor&&!cur.dark)){const am=ambient();if(am>.6){const hz=ctx.createLinearGradient(0,0,0,h*.4);hz.addColorStop(0,'rgba(220,230,255,'+(.1*(am-.6)/.4).toFixed(3)+')');hz.addColorStop(1,'rgba(220,230,255,0)');ctx.fillStyle=hz;ctx.fillRect(0,0,w,h*.4)}}}
+function toggleTilt(){tiltOn=!tiltOn;try{localStorage.setItem('cott_tilt',tiltOn?'1':'0')}catch(e){}}

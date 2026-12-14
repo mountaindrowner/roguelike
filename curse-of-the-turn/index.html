@@ -2623,7 +2623,7 @@ function drawPanel(){const tabs=[['journal','Journal (J)'],['party','Party (I)']
     h+='<h3>Pack</h3><div class="pack">⚱ Potions <b>'+inv.pot+'</b> · '+Object.keys(STRAT).map(k=>STRAT[k].i+' '+STRAT[k].n+' <b>'+inv[k]+'</b>').join(' · ')+'<br>'+Object.keys(MAT).map(k=>'<span title="'+esc(MAT[k][1])+'">'+MAT[k][0]+' <b>'+(inv.mat[k]||0)+'</b></span>').join(' · ')+'<br>Gold <b>'+inv.gold+'</b> · Turn-Stone <b>'+inv.stones+'/'+inv.stoneMax+'</b>'+(inv.gear.length?'<br>Spare gear: '+inv.gear.map(id=>GEAR[id].ic+' '+GEAR[id].n).join(', '):'')+'</div>'}
   else if(panelTab==='map'){h+='<div class="dim" style="text-align:center">'+esc(cur.name)+(cur.sub?' · '+esc(cur.sub):'')+'</div><canvas id="bigmap"></canvas><div class="legend"><span style="color:#7aff8a">■</span> party <span style="color:#f0c040">■</span> people <span style="color:#e0503a">■</span> foes <span style="color:#c8a0ff">■</span> ways out <span style="color:#ffd23a">■</span> chests</div>'+
     '<h3>The world so far</h3><div class="world">'+['town','road','grove','capwood','keep'].map(id=>'<span class="'+(mstates[id]&&mstates[id].seen?'':'unk')+(cur.id===id?' here':'')+'">'+(mstates[id]&&mstates[id].seen?MAPS[id].name:'???')+'</span>').join('')+'</div><div class="dim">Tumbledown sits in the middle: the Grove to the west, the Capwood to the east, the Petal Road to the south. The road east is the Toll Gate.</div>'}
-  else if(panelTab==='menu'){h+='<div class="menu"><button class="btn" data-m="resume">Resume</button><button class="btn alt" data-m="save">Save game</button><button class="btn alt" data-m="load"'+(localStorage.getItem(SAVE_KEY)?'':' disabled')+'>Load last save</button><button class="btn alt" data-m="mute">Sound: '+(muted?'off':'on')+'</button><button class="btn alt" data-m="help">Controls</button><button class="btn alt" data-m="title">Quit to title</button></div><div id="helpT" class="dim" style="display:none;text-align:left;margin-top:10px">'+HELP+'</div>'}
+  else if(panelTab==='menu'){h+='<div class="menu"><button class="btn" data-m="resume">Resume</button><button class="btn alt" data-m="save">Save game</button><button class="btn alt" data-m="load"'+(localStorage.getItem(SAVE_KEY)?'':' disabled')+'>Load last save</button><button class="btn alt" data-m="mute">Sound: '+(muted?'off':'on')+'</button><button class="btn alt" data-m="tilt">Tilt-shift: '+(tiltOn?'on':'off')+'</button><button class="btn alt" data-m="help">Controls</button><button class="btn alt" data-m="title">Quit to title</button></div><div id="helpT" class="dim" style="display:none;text-align:left;margin-top:10px">'+HELP+'</div>'}
   $('pbox').innerHTML=h+'</div>';
   $('pbox').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='x')closePanel();else{panelTab=t;drawPanel()}});
   $('pbox').querySelectorAll('.pbtn').forEach(b=>{const all=[...party,...inv.bench],q=all[+b.dataset.h];drawPortrait(b.querySelector('canvas'),HSPR[HD(q.hid).spr][0]);b.onclick=()=>{panelHero=+b.dataset.h;drawPanel()}});
@@ -2631,7 +2631,7 @@ function drawPanel(){const tabs=[['journal','Journal (J)'],['party','Party (I)']
   $('pbox').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{equip(cq(),b.dataset.eq);SFX.buy();drawPanel();partySig=''});
   $('pbox').querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{unequip(cq(),b.dataset.un);SFX.click();drawPanel();partySig=''});
   $('pbox').querySelectorAll('[data-lead]').forEach(b=>b.onclick=()=>{const q=cq();party=[q,...party.filter(x=>x!==q)];setActor(q);SFX.sel();panelHero=0;drawPanel();partySig='';fov()});
-  $('pbox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='resume')closePanel();if(m==='save'){autoSave(true);closePanel()}if(m==='load'){closePanel();loadGame()}if(m==='mute'){toggleMute();drawPanel()}if(m==='help')$('helpT').style.display='block';if(m==='title'){closePanel();toTitle()}});
+  $('pbox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='resume')closePanel();if(m==='save'){autoSave(true);closePanel()}if(m==='load'){closePanel();loadGame()}if(m==='mute'){toggleMute();drawPanel()}if(m==='tilt'){toggleTilt();drawPanel()}if(m==='help')$('helpT').style.display='block';if(m==='title'){closePanel();toTitle()}});
   if(panelTab==='map')drawBigMap()}
 function drawBigMap(){const c=$('bigmap');const s=Math.max(3,Math.min(12,Math.floor(Math.min((innerWidth-80)/MW,(innerHeight*.55)/MH))));c.width=MW*s;c.height=MH*s;const g=c.getContext('2d');g.fillStyle='#0a0705';g.fillRect(0,0,c.width,c.height);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!seen[y][x])continue;const m=map[y][x];g.fillStyle=m===1?'#4a3a2a':m===2?'#2e4a24':m===3?'#2a5a8a':m===4?'#8a5a3a':m===5?'#5a4a3a':pathTiles.some(p=>p[0]===x&&p[1]===y)?'#9a8060':'#4e5e3a';g.fillRect(x*s,y*s,s,s)}
@@ -2850,6 +2850,42 @@ const TOCKP=mk(22,24,({R,P,C})=>{R(9,0,4,2,'#f0d070');R(10,2,2,2,'#b88a30');P(9,
 // ---------- toasts: quest news slides in under the tracker instead of shouting across the screen ----------
 function toast(k,t,cls,life){const box=$('toasts');if(!box)return;const d=document.createElement('div');d.className='toast'+(cls?' '+cls:'');d.style.setProperty('--life',(life||3.6)+'s');d.innerHTML='<span class="k">'+esc(k)+'</span>'+esc(t);box.appendChild(d);while(box.children.length>3)box.removeChild(box.firstChild);setTimeout(()=>d.remove(),((life||3.6)+.6)*1000)}
 
+// ---------- the sun: every standing thing throws a long shadow that turns with the hour ----------
+// a shadow is the sprite's silhouette sheared onto the ground: height becomes a lean of sx and a length of sy
+function sunNow(){if(!cur||cur.indoor||cur.dark)return null;const m=minuteOf()%1440,f=(m-360)/840;
+  if(f<0||f>1)return{sx:.35,sy:.22,a:.12};const c=Math.cos(Math.PI*f),edge=Math.min(1,Math.min(f,1-f)*7);
+  return{sx:-c*1.25,sy:.2+.22*Math.abs(c),a:.4*(.35+.65*edge)}}
+let shC=null,shX=null;
+function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;
+  const sw=Math.max(1,cw>>1),sh=Math.max(1,ch>>1);if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
+  const g=shX;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sw,sh);g.setTransform(SC/2,0,0,SC/2,offX/2,offY/2);g.imageSmoothingEnabled=false;
+  const cast=(img,cx,by,k)=>{if(!img)return;const s=sil(img,'#000');g.save();g.translate(Math.round(cx),Math.round(by));g.transform(1,0,-sun.sx*(k||1),-sun.sy*(k||1),0,0);g.drawImage(s,-Math.round(img.width/2),-img.height);g.restore()};
+  const iv=(tx,ty,m=6)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m;
+  for(const t of trees)if(iv(t.tx,t.ty))cast(t.img,t.x,t.y-2);
+  for(const b of bldgs)if(iv(b.x,b.y,8))cast(frameOf(b.img,b.x),b.px,b.py-3,.9);
+  for(const p of props)if(!p.flat&&iv(p.tx,p.ty)&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1);
+  const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2);
+  for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
+  for(const m of mons)if(vis[m.y][m.x]&&!m.fly)ent(m,monImg(m));
+  if(state!=='title')for(const h of party)if(!h.down)ent(h,heroImg(h));
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=sun.a;ctx.imageSmoothingEnabled=true;ctx.drawImage(shC,0,0,cw,ch);ctx.restore()}
+
+// ---------- tilt-shift: the top and bottom of the view go soft, like a model village under a lens ----------
+let tsB=null,tsD=null,tiltOn=true;try{tiltOn=localStorage.getItem('cott_tilt')!=='0'}catch(e){}
+function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Math.max(1,h>>2);
+  if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
+  const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
+  // only the two bands that will be softened are read back: the top 30% and the bottom 36%
+  const ft=state!=='title'&&leader()?clamp(((leader().ry*TH+TH/2)*SC+offY)/h,.25,.85):.47,t1=clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));
+  d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh);
+  // laid back in strips whose opacity falls toward the sharp middle
+  const N=8;for(let i=0;i<N;i++){const k=1-i/N,a0=t1*i/N,a1=t1*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
+  for(let i=0;i<N;i++){const k=(i+1)/N,a0=b0+(1-b0)*i/N,a1=b0+(1-b0)*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
+  ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
+  // a breath of distance haze at the far (top) edge, outdoors by day
+  if(state==='title'||(!cur.indoor&&!cur.dark)){const am=ambient();if(am>.6){const hz=ctx.createLinearGradient(0,0,0,h*.4);hz.addColorStop(0,'rgba(220,230,255,'+(.1*(am-.6)/.4).toFixed(3)+')');hz.addColorStop(1,'rgba(220,230,255,0)');ctx.fillStyle=hz;ctx.fillRect(0,0,w,h*.4)}}}
+function toggleTilt(){tiltOn=!tiltOn;try{localStorage.setItem('cott_tilt',tiltOn?'1':'0')}catch(e){}}
+
 // ================= render: the 45 degree look, and a world that keeps moving while you think =================
 function resize(){dpr=Math.min(window.devicePixelRatio||1,2);cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
   SC=Math.max(2,Math.floor(Math.min(cw/(TW*(cw<ch?10:16)),ch/(TH*12))));const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');vign=g}
@@ -2941,7 +2977,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
     else if(t==='rubble'){for(let i=0;i<5;i++){const h=hash(x*3+i,y*5);ctx.fillStyle=i%2?B.face[2]:B.face[0];ctx.fillRect(X+(h*20|0)+1,Y+((hash(i,x*y)*13)|0)+2,3,2)}}
     if(fireG[y][x]>0){ctx.fillStyle='rgba(60,20,10,.35)';ctx.fillRect(X,Y,TW,TH)}}
   for(const tr of traps)if(seen[tr.y][tr.x])blit(tr.k==='cal'?CALT:SNARE,TX(tr.x),FY(tr.y)-2);
-  drawLifeShadows();
+  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
   for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,TH+WH,vx,yy*TH-WH,vw,TH+WH)])}
@@ -3007,7 +3043,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
     drawHoverPath();
     if(travel){ctx.strokeStyle='rgba(255,230,140,'+(.4+.3*Math.sin(T*8))+')';ctx.strokeRect(travel.x*TW+2.5,travel.y*TH+2.5,TW-5,TH-5)}}
   // screen space
-  ctx.setTransform(1,0,0,1,0,0);ctx.textAlign='center';ctx.lineJoin='round';
+  ctx.setTransform(1,0,0,1,0,0);tiltShift();ctx.textAlign='center';ctx.lineJoin='round';
   const txt=(t,X,Y,fs,col)=>{ctx.font='bold '+fs+'px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=Math.max(3,fs/5);ctx.strokeStyle='#000';ctx.strokeText(t,X,Y);ctx.fillStyle=col;ctx.fillText(t,X,Y)};
   for(const p of pvs)txt(p[2],p[0]*SC+offX,p[1]*SC+offY,Math.max(12*dpr,SC*5),p[3]);
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;txt(f.text,f.x*SC+offX,f.y*SC+offY,fs,f.col)}ctx.globalAlpha=1;
