@@ -21,7 +21,7 @@ function act(dx,dy){
   if(ex&&ex.lock){const why=ex.lock();if(why){showLine(why);SFX.deny();return false}}
   const danger=(ter[ny][nx]==='lava'&&H.id!=='tiefling')||(ter[ny][nx]==='spikes'&&!P.hazard)||(ter[ny][nx]==='pod'&&!P.hazard)||(fireG[ny][nx]>0&&H.id!=='tiefling');
   if(danger&&!(confirmT&&confirmT[0]===nx&&confirmT[1]===ny&&now-confirmT[2]<2500)){confirmT=[nx,ny,now];SFX.warn();ftext(TX(nx),TY(ny)-10,'DANGER! again to step','#ff7a5a',.8,1.2);log('That tile will hurt. Press the same direction again to step on it anyway.','#ff8a7a');return false}
-  confirmT=null;snap();const ox=P.x,oy=P.y;P.x=nx;P.y=ny;P.step^=1;P.mt=T;SFX.step();enterTile(P);if(state!=='play')return true;
+  confirmT=null;snap();const ox=P.x,oy=P.y;P.x=nx;P.y=ny;P.step^=1;P.mt=T;SFX.step(surfAt(nx,ny),P.step);enterTile(P);if(state!=='play')return true;
   if(!combat&&!P.down)follow(ox,oy);
   slide(dx,dy);pickup();P.still=0;
   if(ex){spend(P.move);useExit(ex);return true}

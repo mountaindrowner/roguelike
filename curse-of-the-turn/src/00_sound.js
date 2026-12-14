@@ -1,11 +1,21 @@
 // ================= sound: everything synthesized =================
 let AC=null,master=null,muted=false,noiseBuf=null,lastCoin=0;
-function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.55;master.connect(AC.destination)}catch(e){AC=null}}
-function tone(f,d,type='square',v=.12,f2=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03)}
+// three faders (effects, music, the world's own sound) and one shared reverb whose size follows the place
+let OUT=null,sfxBus=null,musBus=null,ambBus=null,revOut=null;const SND={sfx:1,mus:.7,amb:.85};
+try{Object.assign(SND,JSON.parse(localStorage.getItem('cott_vol')||'{}'))}catch(e){}
+function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.55;master.connect(AC.destination);buses()}catch(e){AC=null}}
+function buses(){sfxBus=AC.createGain();musBus=AC.createGain();ambBus=AC.createGain();for(const b of[sfxBus,musBus,ambBus])b.connect(master);OUT=sfxBus;
+  const conv=AC.createConvolver(),len=(AC.sampleRate*2.4)|0,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const a=ir.getChannelData(c);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.4)*(i<200?i/200:1)}
+  conv.buffer=ir;const rin=AC.createGain();revOut=AC.createGain();revOut.gain.value=.1;rin.connect(conv);conv.connect(revOut);revOut.connect(master);
+  const s1=AC.createGain();s1.gain.value=.55;sfxBus.connect(s1);s1.connect(rin);const s2=AC.createGain();s2.gain.value=.8;ambBus.connect(s2);s2.connect(rin);
+  const s3=AC.createGain();s3.gain.value=.35;musBus.connect(s3);s3.connect(rin);applyVol();ambInit()}
+function applyVol(){if(!sfxBus)return;sfxBus.gain.value=SND.sfx;musBus.gain.value=SND.mus*.9;ambBus.gain.value=SND.amb;try{localStorage.setItem('cott_vol',JSON.stringify(SND))}catch(e){}}
+function tone(f,d,type='square',v=.12,f2=0,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(OUT||master);o.start(t);o.stop(t+d+.03)}
 function noise(d,v=.2,f=1500,delay=0){if(!AC||muted)return;if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
-  const t=AC.currentTime+delay,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(Math.max(80,f/6),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+d+.03)}
+  const t=AC.currentTime+delay,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(Math.max(80,f/6),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(OUT||master);s.start(t);s.stop(t+d+.03)}
 const SFX={
- step(){tone(110+Math.random()*30,.035,'triangle',.05)},
+ step(surf,foot){stepSnd(surf||'dirt',foot)},
  bump(){tone(80,.05,'square',.05)},
  hit(){noise(.09,.28,2500);tone(240,.08,'square',.07,110)},
  crit(){noise(.14,.38,5000);tone(700,.14,'square',.1,200);tone(1400,.1,'sine',.07,0,.03)},
@@ -36,7 +46,8 @@ const SFX={
 };
 // music: a slow, gentle loop while exploring (a different key per region), a driving one in battle
 let mstep=0;
-function music(){const fight=typeof combat!=='undefined'&&combat;setTimeout(music,fight?200:340);if(!AC||muted||state!=='play')return;
+function music(){const fight=typeof combat!=='undefined'&&combat;setTimeout(music,fight?200:340);if(!AC||muted||state!=='play')return;OUT=musBus;try{musicStep(fight)}finally{OUT=sfxBus}}
+function musicStep(fight){
   const base=fight?40:(typeof cur!=='undefined'&&cur&&cur.key)||45,night=typeof dayLight==='function'&&dayLight()<.5;
   if(fight){const pat=[0,0,12,0,7,0,3,10],n=pat[mstep%8];tone(440*Math.pow(2,(base+n-69)/12),.18,'triangle',.05);if(mstep%4===2)noise(.05,.05,3000)}
   else{const pat=[0,7,12,7,3,7,10,7],n=pat[mstep%8];tone(440*Math.pow(2,(base+n-57)/12),.32,'sine',night?.02:.03);

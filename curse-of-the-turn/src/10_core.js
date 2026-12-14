@@ -31,7 +31,7 @@ function shake(a){shakeAmt=Math.max(shakeAmt,a)}
 function hitstop(t){freeze=Math.max(freeze,t)}
 function flash(c,a){flashC=c;flashA=Math.max(flashA,a)}
 function ring(x,y,c,r,w=2){rings.push({x,y,c,r,w,t:0})}
-function bigText(t,c='#f0c040',s=''){const b=$('big');b.className='';b.innerHTML='<div class="t" style="color:'+c+'">'+t+'</div>'+(s?'<div class="s">'+s+'</div>':'');void b.offsetWidth;b.className='go'}
+function bigText(t,c='#f0c040',s='',kick=''){const b=$('big');b.className='';b.innerHTML=(kick?'<div class="kick">'+kick+'</div>':'')+'<div class="orn" style="color:'+c+'"><i></i>◆<i></i></div><div class="t" style="color:'+c+'">'+t+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'<div class="orn" style="color:'+c+'"><i></i>◇<i></i></div>';void b.offsetWidth;b.className='go'}
 const grid=v=>Array.from({length:MH},()=>Array(MW).fill(v));
 const inb=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH;
 

@@ -1,5 +1,5 @@
 // ================= detail: baked ground life, real water, soft light, small creatures, quest marks and the way forward =================
-let waterD=null,darkC=null,darkX=null,darkD=null,life=[],birdT=8,hoverPath=null,hoverKey='',mapGraph=null;
+let waterFoam=null,waterD=null,darkC=null,darkX=null,darkD=null,life=[],birdT=8,hoverPath=null,hoverKey='',mapGraph=null;
 const isWet=(x,y)=>!inb(x,y)||map[y][x]===3||ter[y][x]==='bridge';
 const isLand=(x,y)=>!isWet(x,y);
 
@@ -8,25 +8,37 @@ function bakeWater(g){
   const deepPal=B.biome==='shroom'?['#16223e','#1c2c4c','#24385c','#30486c','#4a6888']:B.biome==='temple'?['#123a40','#18484c','#20585a','#2c6c6a','#4a8c84']:['#1a3e62','#204c74','#285e88','#36749c','#5a9ab8'];
   waterD=grid(0);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!isWet(x,y))continue;let d=4;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(inb(x+dx,y+dy)&&isLand(x+dx,y+dy))d=Math.min(d,Math.max(Math.abs(dx),Math.abs(dy)));waterD[y][x]=d}
-  const r=8;
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!isWet(x,y))continue;const X=x*TW,Y=y*TH;
-    const L=isLand(x-1,y),R=isLand(x+1,y),U=isLand(x,y-1),D=isLand(x,y+1),UL=isLand(x-1,y-1),UR=isLand(x+1,y-1),DL=isLand(x-1,y+1),DR=isLand(x+1,y+1);
-    for(let py=0;py<TH;py++)for(let px=0;px<TW;px++){const cx=px+.5,cy=py+.5;
-      let eL=L?cx:99,eR=R?TW-cx:99,eU=U?cy:99,eD=D?TH-cy:99;
-      if(U&&L&&cx<r&&cy<r){const v=r-Math.hypot(cx-r,cy-r);eL=eU=v}
-      if(U&&R&&cx>TW-r&&cy<r){const v=r-Math.hypot(cx-(TW-r),cy-r);eR=eU=v}
-      if(D&&L&&cx<r&&cy>TH-r){const v=r-Math.hypot(cx-r,cy-(TH-r));eL=eD=v}
-      if(D&&R&&cx>TW-r&&cy>TH-r){const v=r-Math.hypot(cx-(TW-r),cy-(TH-r));eR=eD=v}
-      let eC=99;if(UL&&!U&&!L)eC=Math.hypot(cx,cy)-1.5;if(UR&&!U&&!R)eC=Math.min(eC,Math.hypot(TW-cx,cy)-1.5);if(DL&&!D&&!L)eC=Math.min(eC,Math.hypot(cx,TH-cy)-1.5);if(DR&&!D&&!R)eC=Math.min(eC,Math.hypot(TW-cx,TH-cy)-1.5);
-      const d=Math.min(eL,eR,eU,eD,eC);if(d<0)continue;
-      const h=hash(X+px,Y+py);let col;
-      if(eU<3.2&&eU<=d+.01){col=eU<1.2?'#5e4a32':eU<2.2?'#4a3a28':'#2c2218'}
-      else if(d<1.1)col='#2a3a3a';
-      else{const dv=d+(waterD[y][x]-1)*TH*.9+(h-.5)*3.2;col=dv<3.5?deepPal[4]:dv<8?deepPal[3]:dv<15?deepPal[2]:dv<26?deepPal[1]:deepPal[0];
-        if(U&&eU<6&&eU>=3.2)col=shade(col,.72)}
-      g.fillStyle=col;g.fillRect(X+px,Y+py,1,1)}
+  // the water's outline is a smoothed field of the wet tiles, so a staircase of tiles becomes a slanting bank;
+  // it may lap a little into a land tile's corner but never reaches the middle, where people stand
+  const WW=MW*TW,HH=MH*TH,WN=gnoise(rng(hashStr(cur.id)+5),5,WW,HH),WN2=gnoise(rng(hashStr(cur.id)+6),2,WW,HH),WK=new Uint8Array(WW*HH),FW=tileField(isWet);
+  const landPx=(gx,gy)=>{const tx=Math.floor(gx/TW),ty=Math.floor(gy/TH);return inb(tx,ty)&&isLand(tx,ty)};
+  const wv=(gx,gy)=>FW(gx,gy)+(WN(gx,gy)*.8+WN2(gx,gy)*.2-.5)*.46-.05-(landPx(gx,gy)?.13:0);
+  const IMG=g.getImageData(0,0,WW,HH),ID=IMG.data,HC={},hx=c=>HC[c]||(HC[c]=c[0]==='#'?hex2(c):c.slice(4,-1).split(',').map(Number)),pads=[];
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const wet=isWet(x,y);let near=wet;if(!wet)for(let dy=-1;dy<=1&&!near;dy++)for(let dx=-1;dx<=1;dx++)if(inb(x+dx,y+dy)&&isWet(x+dx,y+dy)&&(dx||dy)){near=true;break}
+    if(!near||map[y][x]===1)continue;const X=x*TW,Y=y*TH,wd=Math.max(1,waterD[y][x]);
+    for(let py=0;py<TH;py++)for(let px=0;px<TW;px++){const gx=X+px,gy=Y+py,v=wv(gx,gy);if(v<.5)continue;
+      const d=(v-.5)*22;let bk=0;for(let k=1;k<=3;k++)if(gy-k<0||wv(gx,gy-k)<.5){bk=gy-k<0?0:k;break}
+      const h=hash(gx,gy);let col;
+      if(bk){col=bk===1?'#5e4a32':bk===2?'#4a3a28':'#2c2218';WK[gy*WW+gx]=1}
+      else{WK[gy*WW+gx]=2;
+        if(d<1.1)col='#2a3a3a';
+        else{const dv=d+(wd-1)*TH*.9+(h-.5)*3.2;col=dv<3.5?deepPal[4]:dv<8?deepPal[3]:dv<15?deepPal[2]:dv<26?deepPal[1]:deepPal[0];
+          if(gy>=6&&wv(gx,gy-6)<.5)col=shade(col,.72)}}
+      put(ID,(gy*WW+gx)*4,hx(col),1)}
+    if(wet)pads.push(x,y)}
+  g.putImageData(IMG,0,0);
+  for(let q=0;q<pads.length;q+=2){const x=pads[q],y=pads[q+1],X=x*TW,Y=y*TH;
     // lily pads and weed in the shallows
-    const hh=hash(x*41+7,y*23+3);if(waterD[y][x]<=1&&hh<.12&&ter[y][x]!=='bridge'){const lx=X+6+((hh*90)|0)%12,ly=Y+6+((hh*300)|0)%6;g.fillStyle='#2e6a2e';g.fillRect(lx-2,ly,5,2);g.fillRect(lx-1,ly-1,3,1);g.fillStyle='#4a8a3a';g.fillRect(lx-1,ly,2,1);if(hh<.04){g.fillStyle='#f0b8d0';g.fillRect(lx,ly-2,2,1);g.fillStyle='#fff';g.fillRect(lx,ly-3,1,1)}}}
+    const hh=hash(x*41+7,y*23+3);if(waterD[y][x]<=1&&hh<.12&&ter[y][x]!=='bridge'){const lx=X+6+((hh*90)|0)%12,ly=Y+6+((hh*300)|0)%6;g.fillStyle='#2e6a2e';g.fillRect(lx-2,ly,5,2);g.fillRect(lx-1,ly-1,3,1);g.fillStyle='#4a8a3a';g.fillRect(lx-1,ly,2,1);if(hh<.04){g.fillStyle='#f0b8d0';g.fillRect(lx,ly-2,2,1);g.fillStyle='#fff';g.fillRect(lx,ly-2,1,1)}}}
+  // foam: the water pixels that touch the bank, found once so the lapping can follow a crooked shore
+  waterFoam=grid(null);const green=B.biome==='village'||B.biome==='blossom';
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===1||ter[y][x]==='bridge')continue;const X=x*TW,Y=y*TH,arr=[];
+    for(let py=0;py<TH;py++)for(let px=0;px<TW;px++){const gx=X+px,gy=Y+py,i=gy*WW+gx;if(WK[i]!==2)continue;
+      const k=(xx,yy)=>xx<0||yy<0||xx>=WW||yy>=HH?2:WK[yy*WW+xx];
+      if(k(gx-1,gy)!==2||k(gx+1,gy)!==2||k(gx,gy-1)!==2||k(gx,gy+1)!==2){arr.push(px|py<<5);
+        // reeds and cattails where the bank is green
+        if(green&&hash(gx*3+1,gy*7)<.035&&k(gx,gy-1)!==2){for(let b=0;b<3;b++){const bx=gx+b*2-2,hh=4+((hash(bx,gy)*4)|0);g.fillStyle=b%2?'#2e5a26':'#3e7030';g.fillRect(bx,gy-hh,1,hh);if(b===1&&hash(gx,gy)<.5){g.fillStyle='#5a3a22';g.fillRect(bx,gy-hh-1,1,3)}}}}}
+    waterFoam[y][x]=arr.length?arr:null}
   // bridges: planks, rails, posts, and their shadow on the water
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(ter[y][x]!=='bridge')continue;const X=x*TW,Y=y*TH,horiz=!(map[y-1]&&map[y-1][x]===3&&map[y+1]&&map[y+1][x]===3)?false:true;
     g.fillStyle='rgba(0,0,0,.3)';horiz?g.fillRect(X,Y+TH-2,TW,3):g.fillRect(X+TW-2,Y,3,TH);
@@ -43,11 +55,9 @@ function drawWaterFx(x,y,X,Y){const L=isLand(x-1,y),R=isLand(x+1,y),U=isLand(x,y
   for(let i=0;i<2;i++){const h=hash(x*7+i*3,y*11+i),sp=3+h*4,len=3+((h*5)|0),pos=((T*sp+h*80)%(TW+len*2))-len,yy=Y+4+i*7+((h*3)|0)+Math.round(Math.sin(T*1.3+h*6+x*.6));
     const a=Math.max(X+m0,X+pos),b=Math.min(X+TW-m1,X+pos+len);if(b>a&&yy>=Y+t0&&yy<Y+t1){ctx.fillStyle='rgba(200,235,255,'+(.18+.16*Math.sin(T*1.7+h*9)+(wd>1?0:.08)).toFixed(2)+')';ctx.fillRect(a,yy,b-a,1)}}
   const gh=hash(x*13+1,y*17+2),ph=(T*.45+gh*9)%1;if(ph<.08){const gx=X+5+((gh*97)|0)%14,gy=Y+t0+((gh*311)|0)%Math.max(1,t1-t0-2);ctx.fillStyle='rgba(255,255,255,'+(1-ph/.08).toFixed(2)+')';ctx.fillRect(gx,gy,1,1);if(ph<.04){ctx.fillRect(gx-1,gy,3,1);ctx.fillRect(gx,gy-1,1,3)}}
-  const w=Math.sin(T*2+x*.9+y*.7),fa=(.22+.18*w).toFixed(2),o=w>0?1:0;ctx.fillStyle='rgba(225,245,255,'+fa+')';
-  if(L)for(let yy=U?8:1;yy<(D?TH-8:TH-1);yy+=2)if(hash(x*3,yy+y*5)<.75)ctx.fillRect(X+1+o,Y+yy,1,1);
-  if(R)for(let yy=U?8:1;yy<(D?TH-8:TH-1);yy+=2)if(hash(x*5,yy+y*3)<.75)ctx.fillRect(X+TW-2-o,Y+yy,1,1);
-  if(D)for(let xx=L?8:1;xx<(R?TW-8:TW-1);xx+=2)if(hash(xx+x*7,y*9)<.75)ctx.fillRect(X+xx,Y+TH-2-o,1,1);
-  if(U)for(let xx=L?8:1;xx<(R?TW-8:TW-1);xx+=2)if(hash(xx+x*3,y*13)<.7)ctx.fillRect(X+xx,Y+4+o,1,1)}
+  drawFoam(x,y,X,Y)}
+function drawFoam(x,y,X,Y){const fm=waterFoam&&waterFoam[y]&&waterFoam[y][x];if(fm){const w=Math.sin(T*2+x*.9+y*.7);ctx.fillStyle='rgba(225,245,255,'+(.24+.18*w).toFixed(2)+')';
+    const sh=((T*1.6+x*3+y*5)|0)&1;for(let i=sh;i<fm.length;i+=2){const v=fm[i];ctx.fillRect(X+(v&31),Y+(v>>5),1,1)}}}
 
 // ---------- the ground, baked: flowers, pebbles, clover, petals, moss and soft tone, plus contact shadows ----------
 const FLOWER_COLS=[['#f8f4e8','#f0c040'],['#e85a6a','#ffd0a0'],['#8a9af8','#e8eaff'],['#f0c848','#b07020'],['#f0a0d0','#fff4f8'],['#c890f0','#fff']];
@@ -78,7 +88,11 @@ function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==
   const d=darkD.data,dk=cur.dark,ax=Math.max(0,x0-1),ay=Math.max(0,y0-1),bx=Math.min(MW-1,x1+1),by=Math.min(MH-1,y1+1);
   for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const a=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(dk?.97:1):outA,i=(y*MW+x)*4;d[i]=6;d[i+1]=4;d[i+2]=14;d[i+3]=Math.round(Math.max(0,Math.min(1,a))*255)}
   darkX.putImageData(darkD,0,0,ax,ay,bx-ax+1,by-ay+1);
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(darkC,0,0,MW,MH,0,-4,MW*TW,MH*TH);ctx.imageSmoothingEnabled=false}
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(darkC,ax,ay,bx-ax+1,by-ay+1,ax*TW,ay*TH-4,(bx-ax+1)*TW,(by-ay+1)*TH);
+  // the deep unknown: a second, softer veil where nothing near has been seen (no hard black squares)
+  let any=false;const u=(xx,yy)=>!inb(xx,yy)||!seen[yy][xx];
+  for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const i=(y*MW+x)*4;d[i]=0;d[i+1]=0;d[i+2]=4;if(u(x,y)){any=true;d[i+3]=u(x-1,y)&&u(x+1,y)&&u(x,y-1)&&u(x,y+1)?255:150}else d[i+3]=0}
+  if(any){darkX.putImageData(darkD,0,0,ax,ay,bx-ax+1,by-ay+1);const sx=Math.max(0,ax),sy=Math.max(0,ay);ctx.drawImage(darkC,sx,sy,bx-sx+1,by-sy+1,sx*TW,sy*TH-4,(bx-sx+1)*TW,(by-sy+1)*TH)}ctx.imageSmoothingEnabled=false}
 
 // ---------- little lives: butterflies by day, fireflies by night, birds overhead, dust under feet ----------
 const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(3,1,c);P(4,0,c)}else{P(1,0,c);P(3,0,c);P(1,1,c);P(3,1,c)}P(2,1,'#2a1a10');P(2,2,'#2a1a10')},false));
@@ -88,22 +102,36 @@ const tintSpr=(()=>{const cache=new WeakMap();return(img,col)=>{const k=col;let 
 function lifeUpdate(dt){if(!map||!cur)return;
   // footsteps: a hop is drawn from how far each body still has to travel; here we only kick up dust
   if(state==='play')for(const e of [...party,...mons,...npcs]){if(e._ox!=null&&(e._ox!==e.x||e._oy!==e.y)){const dd=Math.abs(e._ox-e.x)+Math.abs(e._oy-e.y);if(dd<=2&&!e.fly&&!e.obj&&!(e.def&&e.def.puzzle)){const X=TX(e._ox),Y=FY(e._oy);if(!cur.indoor&&!(map[e._oy]&&map[e._oy][e._ox]===3)){const c=cur.dark?'#8a7a6a':B.biome==='shroom'?'#6a5a7a':'#c8b890';for(let i=0;i<3;i++)parts.push({x:X+(fr()-.5)*8,y:Y-1,vx:(fr()-.5)*14-(e.x-e._ox)*10,vy:-6-fr()*8,g:22,t:0,life:.32+fr()*.2,c,s:1})}}}e._ox=e.x;e._oy=e.y}
+  if(!pressT||pressT.length!==MH||pressT[0].length!==MW)pressT=grid(-9);
+  if(state==='play')for(const e of [...party,...mons,...npcs]){if(e._qx!==e.x||e._qy!==e.y){if(e._qx!=null&&!e.fly&&!e.obj&&!(e.def&&e.def.puzzle)&&!e.down&&Math.abs(e._qx-e.x)+Math.abs(e._qy-e.y)<=2)qualStep(e);e._qx=e.x;e._qy=e.y}}
   const outdoor=!cur.indoor&&!cur.dark,a0=ambient(),vw=cw/SC,vh=ch/SC,lx=camX-vw/2,ly=camY-vh/2;
   const wantB=outdoor&&a0>.8&&(B.biome==='village'||B.biome==='blossom')?7:0,wantF=(outdoor&&a0<.62)||cur.id==='capwood'?16:0;
   let nb=0,nf=0;for(const l of life){if(l.k==='bf')nb++;else if(l.k==='ff')nf++}
   const spot=()=>{for(let t=0;t<8;t++){const x=lx+fr()*vw,y=ly+fr()*vh,tx=Math.floor(x/TW),ty=Math.floor(y/TH);if(inb(tx,ty)&&!map[ty][tx]&&seen[ty][tx])return[x,y]}return null};
   if(nb<wantB&&fr()<dt*2){const s=spot();if(s)life.push({k:'bf',x:s[0],y:s[1],z:8+fr()*8,tx:s[0],ty:s[1],t:0,life:25+fr()*20,ph:fr()*6,c:BFLY_COLS[(fr()*BFLY_COLS.length)|0]})}
   if(nf<wantF&&fr()<dt*4){const s=spot();if(s)life.push({k:'ff',x:s[0],y:s[1],z:4+fr()*14,vx:(fr()-.5)*6,vy:(fr()-.5)*4,t:0,life:10+fr()*10,ph:fr()*6,c:cur.id==='capwood'?(fr()<.5?'#9af0ff':'#d0a0ff'):'#d8ff80'})}
+  if(!cur.indoor&&fr()<dt*.7){for(let t=0;t<6;t++){const x=lx+fr()*vw,y=ly+fr()*vh,tx=Math.floor(x/TW),ty=Math.floor(y/TH);if(inb(tx,ty)&&map[ty][tx]===3&&waterD&&waterD[ty][tx]>=2&&seen[ty][tx]){life.push({k:'ring',x:Math.round(x),y:Math.round(y),t:0,life:1.8});break}}}
   birdT-=dt;if(birdT<=0){birdT=18+fr()*25;if(outdoor&&a0>.7&&!combat){const dir=fr()<.5?1:-1,y0=ly+vh*(.15+fr()*.6),n=3+((fr()*3)|0);for(let i=0;i<n;i++)life.push({k:'bird',x:dir>0?lx-30-i*14:lx+vw+30+i*14,y:y0+(i%2?7:0)+i*3,z:70+fr()*8,vx:dir*(46+fr()*6),t:0,life:30,ph:fr()*6})}}
   for(let i=life.length-1;i>=0;i--){const l=life[i];l.t+=dt;
     if(l.k==='bf'){if(Math.hypot(l.tx-l.x,l.ty-l.y)<3||fr()<dt*.3){l.tx=l.x+(fr()-.5)*90;l.ty=l.y+(fr()-.5)*60}const a=Math.atan2(l.ty-l.y,l.tx-l.x);l.x+=Math.cos(a)*14*dt+Math.sin(T*3+l.ph)*8*dt;l.y+=Math.sin(a)*10*dt;l.z=10+Math.sin(T*2.3+l.ph)*5;
       for(const h of party)if(Math.hypot(wx(h)-l.x,wy(h)-l.y)<20){l.tx=l.x+(l.x-wx(h))*3;l.ty=l.y+(l.y-wy(h))*3;l.z+=dt*30}}
     else if(l.k==='ff'){l.vx+=(fr()-.5)*dt*20;l.vy+=(fr()-.5)*dt*14;l.vx*=1-dt;l.vy*=1-dt;l.x+=l.vx*dt;l.y+=l.vy*dt}
     else if(l.k==='bird')l.x+=l.vx*dt;
+    else if(l.k==='bit'){l.x+=l.vx*dt;l.z+=l.vz*dt;l.vz-=110*dt;if(l.z<0)l.t=l.life}
     const far=l.x<lx-200||l.x>lx+vw+200||l.y<ly-200||l.y>ly+vh+200;if(l.t>l.life||far)life.splice(i,1)}}
-function drawLifeShadows(){for(const l of life)if(l.k==='bird'){ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(Math.round(l.x)-2,Math.round(l.y),5,1)}else if(l.k==='bf'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(Math.round(l.x)-1,Math.round(l.y),3,1)}}
+// small proofs that things are here: tall grass pressed down and springing back, bits of it kicked up, footprints on dirt and snow, rings on water
+let pressT=null;
+function qualStep(e){const ox=e._qx,oy=e._qy,t=ter[e.y]&&ter[e.y][e.x];if(!vis[e.y]||!vis[e.y][e.x])return;let np=0;for(const l of life)if(l.k==='pr'||l.k==='bit')np++;if(np>140)return;
+  if(t==='grass'){pressT[e.y][e.x]=T;const c=B.biome==='shroom'?['#6a5a9a','#4a3a6a']:['#5e9a3e','#3a6a2a'];for(let i=0;i<4;i++)life.push({k:'bit',x:TX(e.x)+(fr()-.5)*14,y:FY(e.y)-1,z:3+fr()*4,vx:(fr()-.5)*34,vz:22+fr()*26,t:0,life:1.2,c:c[i%2]})}
+  if(inb(ox,oy)&&!map[oy][ox]&&!cur.indoor){const sf=surfAt(ox,oy);if(sf==='dirt'||sf==='snow'){const dx=e.x-ox,dy=e.y-oy,px=TX(ox),py=FY(oy)-3,c=sf==='snow'?'rgba(110,130,160,.5)':'rgba(40,24,12,.28)';
+    life.push({k:'pr',x:px+(dy?-2:0),y:py+(dx?-1:0),t:0,life:16,c},{k:'pr',x:px+(dy?2:0)+dx*3,y:py+(dx?1:0)+dy*3,t:0,life:16,c})}}}
+function grassPress(x,y){if(entAt(x,y))return 1;return pressT?Math.max(0,1-(T-pressT[y][x])/1.1):0}
+function drawLifeShadows(){for(const l of life)if(l.k==='pr'){ctx.globalAlpha=Math.min(1,(l.life-l.t)/4);ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y),2,1);ctx.globalAlpha=1}
+  else if(l.k==='ring'){const p=l.t/l.life,r=2+p*9;ctx.globalAlpha=(1-p)*.5;ctx.strokeStyle='#cfeaff';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r,r*.45,0,0,6.283);ctx.stroke();if(p<.5){ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r*.5,r*.22,0,0,6.283);ctx.stroke()}ctx.globalAlpha=1}
+  else if(l.k==='bird'){ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(Math.round(l.x)-2,Math.round(l.y),5,1)}else if(l.k==='bf'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(Math.round(l.x)-1,Math.round(l.y),3,1)}}
 function drawLife(){for(const l of life){const fade=Math.min(1,l.t,(l.life-l.t));if(fade<=0)continue;ctx.globalAlpha=fade;
     if(l.k==='bf'){const f=Math.sin(T*16+l.ph)>0?1:0;blit(tintSpr(BFLY[f],l.c),l.x,l.y-l.z)}
+    else if(l.k==='bit'){ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}
     else if(l.k==='bird'){const f=Math.floor(T*8+l.ph)%4,im=BIRD[f===3?1:f];ctx.save();ctx.translate(Math.round(l.x),Math.round(l.y-l.z));if(l.vx<0)ctx.scale(-1,1);ctx.drawImage(im,-4,-2);ctx.restore()}}ctx.globalAlpha=1}
 const GLOWS={};function glowOf(rgb){if(!GLOWS[rgb]){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,'rgba('+rgb+',1)');gr.addColorStop(.25,'rgba('+rgb+',.55)');gr.addColorStop(.6,'rgba('+rgb+',.15)');gr.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=gr;g.fillRect(0,0,48,48);GLOWS[rgb]=c}return GLOWS[rgb]}
 function drawFireflies(){for(const l of life){if(l.k!=='ff')continue;const b=Math.max(0,Math.sin(T*1.6+l.ph)),a=Math.min(1,l.t,(l.life-l.t))*b*b;if(a<.03)continue;ctx.globalAlpha=a*.7;const im=glowOf(l.c==='#d8ff80'?'200,255,120':l.c==='#9af0ff'?'140,230,255':'200,150,255');ctx.drawImage(im,l.x-12,l.y-l.z-12,24,24);ctx.globalAlpha=a;ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}ctx.globalAlpha=1}

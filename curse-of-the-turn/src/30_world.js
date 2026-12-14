@@ -48,11 +48,11 @@ function loadMap(id,at,keepParty){
   if(Array.isArray(at))sp=at;
   placeParty(sp[0],sp[1]);
   wisps=[];const wn=def.wisps!=null?def.wisps:4;for(let i=0;i<wn;i++){let x,y,t=0;do{x=rr(1,MW-2);y=rr(1,MH-2);t++}while(map[y][x]&&t<50);wisps.push({x:TX(x),y:TY(y),tx:TX(x),ty:TY(y),ph:fr()*6,home:[x,y]})}
-  buildLayer();amb=[];
+  buildLayer();amb=[];life=[];placeReverb();
   if(def.onLoad)def.onLoad();
   combat=false;for(const h of party)h.nt=clock;fov();
-  if(state==='title'){}else if(!st.seen){st.seen=1;later(.35,()=>bigText(def.name.toUpperCase(),'#f0c040',def.sub||''));if(def.firstVisit)later(.8,def.firstVisit)}
-  else later(.2,()=>bigText(def.name,'#f0c040',''));
+  if(state==='title'){}else if(!st.seen){st.seen=1;later(.35,()=>bigText(def.name,'#ffd877',def.sub||'','A NEW PLACE'));if(def.firstVisit)later(.8,def.firstVisit)}
+  else later(.2,()=>bigText(def.name,'#ffd877',def.sub||''));
   camX=TX(leader().x);camY=TY(leader().y);later(.1,()=>{questTick();hud()})}
 // trees are painted procedurally and each painting is slow (~20ms), so every kind keeps a pool of variations
 const TREEPOOL=new Map(),TREE_VARS=8;
@@ -68,34 +68,30 @@ function decorate(list,r0){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][
 function placeNpc(n){const s=n.at?n.at():[n.x,n.y];const o={id:n.id,def:n,x:s[0],y:s[1],rx:s[0],ry:s[1],hx:s[0],hy:s[1],lx:0,ly:0,flash:0,face:n.face||1,ph:fr()*6,step:0,npc:1};npcs.push(o);return o}
 
 // ================= the ground: one textured canvas, paths and plank floors baked in; walls pre-drawn per row =================
-function buildLayer(){const W=MW*TW,Hh=MH*TH;layer=document.createElement('canvas');layer.width=W;layer.height=Hh;const g=layer.getContext('2d');
+// baked ground is kept for the last few places visited, so walking back and forth through town costs nothing
+const LAYERS=new Map();
+function buildLayer(){let hsh=pathTiles.length;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)hsh=(Math.imul(hsh,31)+map[y][x]*7+(ter[y][x]?ter[y][x].length:0))|0;
+  const key=cur.id.includes('#')?null:cur.id+'|'+MW+'x'+MH+'|'+hsh+'|'+bldgs.length+'|'+props.length;
+  if(key&&LAYERS.has(key)){const c=LAYERS.get(key);LAYERS.delete(key);LAYERS.set(key,c);layer=c.layer;wallRows=c.wallRows;waterFoam=c.waterFoam;waterD=c.waterD;return}
+  buildLayerNow();
+  if(key){LAYERS.set(key,{layer,wallRows,waterFoam,waterD});while(LAYERS.size>3)LAYERS.delete(LAYERS.keys().next().value)}}
+function buildLayerNow(){const W=MW*TW,Hh=MH*TH;layer=document.createElement('canvas');layer.width=W;layer.height=Hh;const g=layer.getContext('2d');
   g.drawImage(swatch(W,Hh,B.biome,hashStr(cur.id),[],null),0,0);
   const BI=BIOME[B.biome],pc=BI.path||BI.c;
   if(B.floor==='planks'){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===1)continue;const X=x*TW,Y=y*TH;for(let r=0;r<TH;r+=6){const h=hash(x,y*7+r);g.fillStyle=['#5c3e28','#6e4a30','#7c5636'][(h*3)|0];g.fillRect(X,Y+r,TW,6);g.fillStyle='#3e2a1c';g.fillRect(X,Y+r+5,TW,1);if(h<.5){g.fillRect(X+((h*40)|0)%TW,Y+r,1,5)}}}}
-  // paths: dirt with soft, broken edges
-  const isPath=new Set(pathTiles.map(p=>p[0]+','+p[1]));
-  for(const[x,y]of pathTiles){const X=x*TW,Y=y*TH;for(let yy=0;yy<TH;yy++)for(let xx=0;xx<TW;xx++){const e=Math.min(xx,TW-1-xx,yy,TH-1-yy),open=[[-1,0,xx],[1,0,TW-1-xx],[0,-1,yy],[0,1,TH-1-yy]];let edge=99;
+  const nat=!cur.indoor&&B.floor!=='planks';let edges=[];
+  if(nat){// paths, walls and their shade are worked pixel by pixel (87_terrain.js)
+    const img=g.getImageData(0,0,W,Hh);edges=bakePaths(img,W,Hh);wallRows=bakeWalls(img,W,Hh);g.putImageData(img,0,0);pathTufts(g,edges)}
+  else{const isPath=new Set(pathTiles.map(p=>p[0]+','+p[1]));
+    for(const[x,y]of pathTiles){const X=x*TW,Y=y*TH;for(let yy=0;yy<TH;yy++)for(let xx=0;xx<TW;xx++){const open=[[-1,0,xx],[1,0,TW-1-xx],[0,-1,yy],[0,1,TH-1-yy]];let edge=99;
       for(const[dx,dy,dd]of open)if(!isPath.has((x+dx)+','+(y+dy)))edge=Math.min(edge,dd);const h=hash(X+xx,Y+yy);if(edge<3&&h*3>edge+.4)continue;
-      const c=pc[clamp(Math.floor(hash(X+xx>>2,Y+yy>>2)*2+h*2),0,3)];g.fillStyle='rgb('+c.map(v=>v*(edge<2?.85:1)|0).join(',')+')';g.fillRect(X+xx,Y+yy,1,1)}}
+      const c=pc[clamp(Math.floor(hash(X+xx>>2,Y+yy>>2)*2+h*2),0,3)];g.fillStyle='rgb('+c.map(v=>v*(edge<2?.85:1)|0).join(',')+')';g.fillRect(X+xx,Y+yy,1,1)}}}
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===1||map[y][x]===3)continue;const X=x*TW,Y=y*TH;
-    if(y>0&&map[y-1][x]===1){g.fillStyle='rgba(0,0,0,.38)';g.fillRect(X,Y,TW,4);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(X,Y+4,TW,4)}
-    if(x>0&&map[y][x-1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y,3,TH)}if(x<MW-1&&map[y][x+1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X+TW-3,Y,3,TH)}
+    if(!nat){if(y>0&&map[y-1][x]===1){g.fillStyle='rgba(0,0,0,.38)';g.fillRect(X,Y,TW,4);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(X,Y+4,TW,4)}
+      if(x>0&&map[y][x-1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y,3,TH)}if(x<MW-1&&map[y][x+1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X+TW-3,Y,3,TH)}}
     if(map[y][x]===2){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(X+12,Y+14,13,6,0,0,6.283);g.fill()}}
   bakeDetail(g);
-  wallRows=[];
-  for(let y=0;y<MH;y++){const c=document.createElement('canvas');c.width=W;c.height=TH+WH;const w=c.getContext('2d');wallRows.push(c);
-    for(let x=0;x<MW;x++){if(map[y][x]!==1)continue;const X=x*TW,south=y+1<MH&&map[y+1][x]!==1,north=y>0&&map[y-1][x]!==1;
-      w.fillStyle=B.top[1];w.fillRect(X,0,TW,TH);
-      for(let i=0;i<8;i++){const h1=hash(x*31+i,y*17-i),h2=hash(x*7-i,y*29+i*3);w.fillStyle=B.top[h1<.5?0:2];w.fillRect(X+(h1*TW|0)-3,(h2*TH|0)-2,6,4)}
-      for(let i=0;i<3;i++){const h1=hash(x*13+i*5,y*11),h2=hash(x*3,y*19+i*7);if(h1<.35){w.fillStyle=B.dots[i%2];w.fillRect(X+(h2*22|0)+1,(h1*60|0)%16+1,1,1)}}
-      if(north){w.fillStyle=B.face[2];w.fillRect(X,0,TW,1);w.fillStyle='rgba(255,255,255,.08)';w.fillRect(X,1,TW,1)}
-      if(x>0&&map[y][x-1]!==1){w.fillStyle='rgba(0,0,0,.28)';w.fillRect(X,0,2,TH)}
-      if(x<MW-1&&map[y][x+1]!==1){w.fillStyle='rgba(0,0,0,.28)';w.fillRect(X+TW-2,0,2,TH)}
-      if(south){const fy=TH;w.fillStyle=B.face[1];w.fillRect(X,fy,TW,WH);w.fillStyle=B.face[2];w.fillRect(X,fy,TW,2);w.fillStyle=B.face[0];
-        for(let yy=fy+4;yy<fy+WH;yy+=3)for(let xx=X;xx<X+TW;xx++)if(hash(xx,yy+y*7)<.7)w.fillRect(xx,yy,1,1);
-        for(let i=0;i<3;i++){const h=hash(x*5+i,y*3);w.fillRect(X+(h*TW|0),fy+2,1,WH-2)}
-        w.fillStyle='rgba(0,0,0,.25)';w.fillRect(X,fy+WH-2,TW,2);
-        if(x>0&&map[y][x-1]!==1){w.fillStyle='rgba(0,0,0,.3)';w.fillRect(X,fy,2,WH)}if(x<MW-1&&map[y][x+1]!==1){w.fillStyle='rgba(255,255,255,.06)';w.fillRect(X+TW-2,fy,2,WH)}}}}}
+  if(!nat)wallRows=bakeWallsBuilt(W)}
 
 // ================= creatures =================
 function spawn(k,x,y,elite,o){const d=MD[k],tm=d.obj||d.boss?1:1+.12*(floor-1);
