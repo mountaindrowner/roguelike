@@ -3427,14 +3427,7 @@ function treeCols(img){let o=TCOLS.get(img);if(o)return o;const w=img.width,h=im
   const pick=[];for(let k=0;k<8&&cs.length;k++)pick.push(cs[(hash(k*13+w,h)*cs.length)|0]);o={leaf:pick.length?pick:[[74,122,48]],trunk};TCOLS.set(img,o);return o}
 
 // ---------- per place: where the clutter goes, washing lines, hens ----------
-// slots per building kind: [dx from centre, dy from base, sprite]
-const BSLOT={hall:[[-30,1,'barrel'],[-24,1,'keg'],[27,1,'sacks'],[33,0,'barrel']],
-  long:[[-27,1,'wood'],[23,1,'barrel'],[28,1,'bucket'],[8,2,'cat']],
-  cottage:[[-12,1,'pot0'],[-8,1,'pot2'],[12,1,'broom'],[16,1,'bucket']],
-  thatch:[[-25,1,'sacks'],[-17,1,'pot1'],[21,1,'basket'],[27,1,'fork']],
-  tentg:[[-13,1,'crate'],[-13,-8,'crate'],[13,1,'sacks']],
-  smelter:[[-15,1,'wood'],[18,1,'bucket'],[-4,2,'block']]};
-const LIVED={town:{lines:[[3,19,5],[17,24,20]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
+const LIVED={town:{lines:[[3,19,5],[19,21,21]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
 let clutter=[],hens=[],puffs=[],lines=[];
 function lvSpr(k){return k.startsWith('pot')?LVS.pots[+k[3]]:LVS[k]}
 function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id]||{},nat=!cur.indoor&&B.floor!=='planks';
@@ -3442,17 +3435,11 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
     b.seed=((hash(b.x*3+1,b.y*5+2)*997)|0)+1;b.wo=Object.assign({},WKIND[b.kind]||{eave:im.height*.5,str:.7});
     const near=[];for(const t of trees)if(Math.abs(t.tx-b.x)<=4&&Math.abs(t.ty-b.y)<=4)near.push(...treeCols(t.img).leaf.slice(0,3));if(near.length)b.wo.leaf=near;
     b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();
-    for(const s of BSLOT[b.kind]||[]){const img=s[2]==='cat'?LVS.cat:lvSpr(s[2]);clutter.push({img,x:b.px+s[0],y:b.py+s[1],z:FY(b.y)-.1+(s[1]<0?-.01:0),cat:s[2]==='cat'})}}
+}
   for(const t of trees){t.raw=t.img;t.img=treeAged(t.img)}
   if(!nat)return;
-  for(const s of cfg.stuff||[])clutter.push({img:lvSpr(s[2]),x:TX(s[0]),y:FY(s[1])-3,z:FY(s[1])-5,sway:s[2]==='scare'?.4:0,ph:s[0]});
-  for(const l of cfg.lines||[])lines.push({x0:TX(l[0])-4,x1:TX(l[2])+4,y:FY(l[1])-3,seed:l[0]*7+l[1],z:FY(l[1])-4});
-  for(const[hx,hy,n]of cfg.hens||[])for(let k=0;k<n;k++){const x=TX(hx)+(fr()-.5)*30,y=FY(hy)-4+(fr()-.5)*14;hens.push({x,y,hx:TX(hx),hy:FY(hy)-4,tx:x,ty:y,st:'peck',t:fr()*2,f:1,c:[0,1,0,2,1][(k+hx)%5],face:fr()<.5?1:-1})}
-  // the odd stump, fallen log or mossy rock where woods meet open ground
-  if(B.biome==='village'||B.biome==='blossom'||B.biome==='shroom'){const isP=new Set(pathTiles.map(p=>p[0]+','+p[1]));
-    for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(map[y][x]||isP.has(x+','+y)||ter[y][x]||itemAt(x,y)||exits.some(e=>e.x===x&&e.y===y)||props.some(p=>p.tx===x&&p.ty===y)||fprops.some(p=>p.tx===x&&p.ty===y))continue;
-      const nt=(map[y-1][x]===2)+(map[y+1][x]===2)+(map[y][x-1]===2)+(map[y][x+1]===2);if(!nt)continue;const h=hash(x*19+7,y*23+3);if(h>.07)continue;
-      const k=h<.025?'stump':h<.045?'log':'rock',hx=hash(x,y*3);clutter.push({img:LVS[k],x:TX(x)+((hx*10)|0)-5,y:FY(y)-4-((hx*5)|0),z:FY(y)-7,flip:hx<.5})}}}
+  for(const[hx,hy,n]of cfg.hens||[])for(let k=0;k<n;k++){const x=TX(hx)+(fr()-.5)*30,y=FY(hy)-4+(fr()-.5)*14;hens.push({x,y,hx:TX(hx),hy:FY(hy)-4,tx:x,ty:y,st:'peck',t:fr()*2,f:1,c:[0,1,0,2,1][(k+hx)%5],face:fr()<.5?1:-1})}}
+// clutter, washing lines, stumps and logs are no longer put down here: every one goes through the rules in 89c_decor.js
 // weeds, grass and stones along a building's foot (drawn just after it so they hide its hard bottom edge)
 const FOOTC=new Map();
 function footStrip(w,seed,kind){const key=w+'|'+seed+'|'+B.biome+'|'+kind;if(FOOTC.has(key))return FOOTC.get(key);const c=document.createElement('canvas');c.width=w;c.height=8;const g=c.getContext('2d'),R=rng(seed+5),bio=B.biome;
@@ -3578,20 +3565,7 @@ function treeInfo(img){if(TINFO.has(img))return TINFO.get(img);const w=img.width
   let o=null;if(best){const tc=Math.round(best[0]);let yy=y;while(yy>2&&bark(tc,yy-1))yy--;o={w,h,tc,hw:Math.max(1,Math.round(best[1])),tt:yy}}
   TINFO.set(img,o);return o}
 let owls=[];
-function treeCharacter(){const shroom=B.biome==='shroom',village=B.biome==='village'||cur.id==='town';
-  for(const t of trees){t.acc=null;const ti=treeInfo(t.raw||t.img);if(!ti)continue;const h=hash(t.tx*13+5,t.ty*17+9),open=inb(t.tx,t.ty+1)&&map[t.ty+1][t.tx]!==2,R=rng(((t.tx*73856093)^(t.ty*19349663))>>>0),side=R()<.5?-1:1,L=ti.h-ti.tt,a=[];
-    if(open&&L>=6){
-      if(h<.1)a.push({k:shroom?'glowcap':'fungus',x:ti.tc+side*(ti.hw+3),y:ti.h-2-((R()*L*.5)|0),f:side>0,glow:shroom});
-      else if(h<.17&&!shroom)a.push({k:'ivyT',x:ti.tc,y:ti.h-1});
-      else if(h<.21&&!shroom)a.push({k:'knot',x:ti.tc+side,y:ti.tt+Math.max(5,(L*.5)|0),owl:hash(t.tx,t.ty*3)<.6});
-      else if(h<.27&&!shroom)a.push({k:'stub',x:ti.tc+side*(ti.hw+3),y:ti.tt+((L*.35)|0)+3,f:side<0});
-      else if(h<.31&&village)a.push({k:'birdbox',x:ti.tc,y:ti.tt+((L*.55)|0)+4});
-      if(shroom&&hash(t.tx*3,t.ty*5)<.3)a.push({k:'glowcap',x:ti.tc-side*(ti.hw+3),y:ti.h-1,f:side<0,glow:1})}
-    if(!shroom&&hash(t.tx*5,t.ty*11)<.05)a.push({k:'nest',x:ti.tc+side*4,y:ti.tt+3});
-    if(a.length)t.acc=a}
-  // one rope swing in town, on the tree nearest the houses with open ground under it
-  if(cur.id==='town'){let best=null,bd=1e9;for(const t of trees){if(t.tx<2||t.tx>MW-3||t.ty<4||t.ty>MH-5||!inb(t.tx+1,t.ty+1)||map[t.ty+1][t.tx]!==0||map[t.ty+2][t.tx]!==0||map[t.ty+1][t.tx+1]!==0||map[t.ty+2][t.tx+1]!==0||map[t.ty][t.tx+1]===4)continue;const d=Math.hypot(t.tx-12,t.ty-18);if(d<bd){bd=d;best=t}}
-    if(best){const ti=treeInfo(best.raw||best.img);if(ti)(best.acc=best.acc||[]).push({k:'swing',x:ti.tc+7,y:ti.tt+1,len:Math.max(10,ti.h-ti.tt+3)})}}}
+// treeCharacter() lives with the placement rules in 89c_decor.js (R8)
 function drawTreeAcc(t){const im=t.img,w=im.width,h=im.height,x0=Math.round(t.x-w/2),y0=Math.round(t.y-h);let q=0;if(B.sway){const s=Math.sin(T*1.4+t.ph)*B.sway*wind();q=Math.max(-14,Math.min(14,Math.round(s*2)))}
   for(const a of t.acc){const off=Math.round(q/2*Math.pow(Math.max(0,h-a.y)/h,1.6)),X=x0+a.x+off,Y=y0+a.y;
     if(a.k==='swing'){const sw=Math.sin(T*1.3+t.ph)*2.2*wind(),bx=X+Math.round(sw),by=Y+a.len;ctx.fillStyle='#c8b890';for(let k=0;k<a.len;k++){const xx=X+Math.round(sw*k/a.len);ctx.fillRect(xx,Y+k,1,1);ctx.fillRect(xx+6,Y+k,1,1)}
@@ -3602,36 +3576,13 @@ function drawTreeAcc(t){const im=t.img,w=im.width,h=im.height,x0=Math.round(t.x-
 Object.assign(PKIND,{shrine:{eave:8,str:.8,ivy:1},stone:{eave:99,str:1.25},bell:{eave:99,str:.6},sealdoor:{eave:0,str:.9,ivy:1},tollgate:{eave:0,str:.7},tollinggate:{eave:0,str:.8},torch:{eave:0,str:.5},lamp:{eave:0,str:.45}});
 const LV_PW={shrine:[0,6,15,6,.9],bell:[0,4,9,4,.75],stone:[0,2,12,5,.35],sealdoor:[0,5,13,6,.75],tollgate:[0,3,15,7,.9],tollinggate:[0,3,15,7,.85],barricade:[0,3,13,5,.6],torch:[0,2,11,5,.7],shroomP:[0,2,12,5,.4]};
 const FOOTK=new Set(['stone','shrine','bell','sealdoor','tollgate','tollinggate','barricade','well','clocktower','mill','totem','sign','board','lamp','cart','stall','shroomP','rotcap']);
-const KITS={shrine:[[-12,1,'flowers'],[11,1,'candles'],[0,3,'bowl',2]],bell:[[-8,1,'flowers']],sealdoor:[[-12,1,'rubble'],[11,1,'rubble']],mill:[[-15,1,'sacks'],[14,1,'sackw'],[18,1,'sackw']],
-  cart:[[19,1,'sacks']],shroomP:[[-11,1,'glowcaps'],[10,1,'glowcaps']],hearth:[[-16,1,'logbasket'],[0,6,'rubble',3]],table:[[-7,6,'stool',4],[7,6,'stool',4]],bed:[[8,4,'boots',3]],shelf:[[14,1,'broom']]};
 let glowAt=[],smokers=[],mice=[],shafts=[];
 function kitSpr(k){return LVA[k]||LVS[k]||(k==='broom'?LVS.broom:null)}
 function addC(img,x,y,z,o){if(img)clutter.push(Object.assign({img,x,y,z},o||{}))}
-function assetsInit(){smokers=[];mice=[];shafts=[];glowAt=[];owls=[];treeCharacter();
+function assetsInit(){smokers=[];mice=[];shafts=[];glowAt=[];owls=[];decorPlace();treeCharacter();
   for(const p of props){const im=frameOf(p.img,0);if(FOOTK.has(p.kind)&&im&&!cur.indoor&&B.floor!=='planks')p.foot=footStrip(Math.max(8,im.width-4),((hash(p.tx,p.ty)*991)|0)+3,p.kind==='mill'||p.kind==='sealdoor'||p.kind==='shrine'?'door':'nogap');
-    const kit=KITS[p.kind];if(kit)for(const[dx,dy,s,dz]of kit){if(p.kind==='hearth'&&s==='rubble')continue;const img=kitSpr(s);addC(Array.isArray(img)&&s!=='candles'?img[0]:img,p.x+dx,p.y+dy,FY(p.ty)+(dz!=null?dz:-.25),{flip:dx<0&&s==='stool'?false:hash(p.tx+dx,p.ty)<.5&&s!=='flowers',fps:s==='candles'?3:0})}
-    if(p.kind==='stone'&&hash(p.tx*3,p.ty)<.5)addC(LVA.cairn,p.x+13,p.y,FY(p.ty)-.25);
-    if(p.kind==='torch'&&hash(p.tx,p.ty*7)<.5)addC(LVS.wood,p.x+14,p.y+1,FY(p.ty)-.25);
     if(p.kind==='shroomP'||p.kind==='lamp'&&B.biome==='shroom')glowAt.push([p.x,p.y-2,'120,220,240',.35,1])}
-  for(const c of clutter)if(c.img===LVA.glowcaps)c.glow='140,230,255';
-  // a bandit fire by the toll gate, still smouldering
-  const tg=props.find(p=>p.kind==='tollgate');if(tg){const free=(x,y)=>inb(x,y)&&map[y][x]===0&&!pathTiles.some(q=>q[0]===x&&q[1]===y)&&!itemAt(x,y)&&!mons.some(m=>m.x===x&&m.y===y)&&!exits.some(e=>e.x===x&&e.y===y);
-    let f=null;for(let r=2;r<=4&&!f;r++)for(let dy=-3;dy<=3&&!f;dy++){const x=tg.tx-r,y=tg.ty+dy;if(free(x,y)&&free(x-1,y)&&free(x,y-1))f=[x,y]}
-    if(f){const fx=TX(f[0]),fy=TY(f[1])+3;camp={x:fx,y:fy};addC(LVA.spit,fx,fy+3,FY(f[1])-3);smokers.push({x:fx,y:fy-2,st:0,thin:1});lamps.push({x:fx,y:fy-2,k:'f',tx:f[0],ty:f[1],r:2});
-      addC(LVA.bedroll,TX(f[0]-1),FY(f[1])-5,FY(f[1])-6);addC(LVS.barrel,TX(f[0])+2,FY(f[1]-1)-4,FY(f[1]-1)-5);addC(LVA.bones,fx+12,fy+8,FY(f[1])-2)}}
-  else camp=null;
-  // stone places people have lived in: their walls gather barrels, racks, bones, straw and webs
-  const cave=B.biome==='cave'||B.biome==='temple'||cur.dark||cur.id.includes('#');
-  if(cave&&!cur.indoor){const KIT={fort:['barrel','crate','sacks','rack','bones','straw','keg','bucket','rack'],cave:['barrel','sacks','crate','keg','bones','straw','bucket'],temple:['rubble','bones','urn','candles','rubble'],shroom:['glowcaps','bones','rubble','glowcaps']}[cur.bio]||['rubble','bones','straw'];
-    const isP=new Set(pathTiles.map(p=>p[0]+','+p[1]));
-    for(let y=1;y<MH;y++)for(let x=1;x<MW-1;x++){if(map[y][x]!==0||map[y-1][x]!==1||isP.has(x+','+y)||itemAt(x,y)||exits.some(e=>e.x===x&&e.y===y)||props.some(p=>p.tx===x&&p.ty===y)||mons.some(m=>m.x===x&&m.y===y)||npcs.some(n=>n.x===x&&n.y===y))continue;
-      const h=hash(x*29+3,y*31+7);if(h<(cur.bio==='fort'?.24:.12)){const k=KIT[(hash(x*7,y*13)*KIT.length)|0],img=kitSpr(k);addC(Array.isArray(img)?img:img,TX(x)+((hash(x,y*5)*12)|0)-6,y*TH+10,y*TH+9,{flip:hash(y,x)<.5,fps:k==='candles'?3:0,glow:k==='glowcaps'?'140,230,255':null})}
-      if((map[y][x-1]===1||map[y][x+1]===1)&&hash(x*3+1,y*3+1)<.45)addC(LVA.cobweb,map[y][x-1]===1?x*TW+5:x*TW+TW-5,y*TH-3,y*TH-1,{flip:map[y][x-1]!==1})}}
-  // rooms
-  const IN=INDOOR[cur.id];if(IN){for(const[x,y]of IN.windows||[]){addC(LVA.window,TX(x),y*TH+1,y*TH-1,{win:1});shafts.push({x:TX(x),y:y*TH-3})}
-    for(const[x,y,k,dx,dy]of IN.stuff||[]){const img=kitSpr(k);addC(img,TX(x)+(dx||0),FY(y)-8+(dy||0),FY(y)-9+(dy||0),{fps:k==='dog'?.5:0,dog:k==='dog'})}
-    if(IN.mice){const[x,y]=IN.mice;addC(LVA.mousehole,TX(x),y*TH+6,y*TH-1);mice.push({hx:TX(x),y:y*TH+9,x:TX(x),t:4+fr()*6,vx:0,on:0})}
-    for(let y=1;y<MH;y++)for(let x=1;x<MW-1;x++)if(map[y][x]!==1&&map[y-1][x]===1&&(map[y][x-1]===1||map[y][x+1]===1))addC(LVA.cobweb,map[y][x-1]===1?x*TW+5:x*TW+TW-5,y*TH-3,y*TH-1,{flip:map[y][x-1]!==1})}}
+  const IN=INDOOR[cur.id];if(IN)for(const[x,y]of IN.windows||[]){addC(LVA.window,TX(x),y*TH+1,y*TH-1,{win:1,dp:'R7 window'});shafts.push({x:TX(x),y:y*TH-3})}}
 let camp=null;
 const INDOOR={hall:{rugs:[[7,3,2,7,'#8e2e2a','#d8a030']],windows:[[5,2],[10,2]],lanes:[[7.5,10,7.5,3],[7.5,6,2.5,5],[7.5,6,13,5]],
     stuff:[[2,5,'dog',4,-1],[13,9,'barrel',-4,2],[13,9,'keg',6,3],[1,9,'barrel',6,2]]},
@@ -3690,6 +3641,219 @@ function drawLightLV(){// additive pass: window light by day, glowing caps, camp
   for(const c of clutter)if(c.glow){const tx=Math.floor(c.x/TW),ty=Math.floor(c.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;ctx.globalAlpha=.45+.15*Math.sin(T*2.2+c.x);const im=glowOf(c.glow);ctx.drawImage(im,c.x-8,c.y-12,16,16)}
   ctx.globalAlpha=1;glowAt=glowAt.filter(g=>g[4])}
 function drawOwls(){for(const[x,y]of owls){ctx.fillStyle='#f8e070';ctx.fillRect(x-1,y,1,1);ctx.fillRect(x+1,y,1,1)}owls=[]}
+
+// ================= where things go: the decoration rulebook =================
+// Nothing is scattered. Every decoration is put down by a rule that says what it leans on or serves,
+// and every placement passes the same global checks (G1-G8 below). decorAudit() re-checks a map;
+// the written version of these rules lives in .claude/skills/decor-placement/SKILL.md.
+//
+//  G1  Never on: paths and bridges, exits and their approach, a door and the two tiles before it,
+//      items and chests and the tile before them, NPC homes, spawn points, crops and puzzle plates, water.
+//  G2  Never in a walking lane: the routes people take between doors, exits, NPCs and the things they use.
+//  G3  No overlap: ground footprints never cross each other or another thing's base (a thing may lean on its own anchor).
+//  G4  Spacing and variety: the same sprite keeps its distance unless it is part of the same cluster; clusters are 1-3.
+//  G5  Density: a cap per 8x8-tile region, lower the tidier a place is.
+//  G6  Readability: a clear ring round anything you use (wells, boards, shrines, stalls...), except its own kit.
+//  G7  Context: things belong where they are (no hay in caves, no glowcaps in town, no cobwebs in the King's Hall).
+//  G8  Composition: tall things against the wall or corner, small things in front, staggered, mirrored for variety.
+
+const TONE={town:.6,road:.45,grove:.5,capwood:.3,keep:.2,hall:.95,inn:.7};// tidiness 0..1
+const tidy=()=>TONE[cur.id]!=null?TONE[cur.id]:cur.id.includes('#')?.1:.5;
+// ground footprint [width, depth] and height in px
+const DFOOT={barrel:[9,4,11],keg:[11,4,7],wood:[16,4,9],bucket:[6,3,6],sacks:[12,4,9],sackw:[6,3,8],broom:[4,2,15],fork:[4,2,16],basket:[9,3,6],crate:[10,4,9],
+  pot0:[5,2,7],pot1:[5,2,7],pot2:[5,2,7],block:[10,4,9],stump:[9,4,6],log:[16,4,6],rock:[8,3,5],cairn:[7,3,8],rubble:[10,3,4],bones:[8,3,4],skull:[8,3,6],straw:[12,3,3],urn:[6,3,8],
+  rack:[12,3,14],bedroll:[14,4,5],glowcaps:[8,3,5],candles:[8,2,7],flowers:[7,2,6],bowl:[6,2,3],stool:[6,3,5],boots:[7,3,5],logbasket:[10,4,8],scare:[8,3,22],spit:[12,6,10],
+  dog:[13,5,7],cat:[9,4,5],post:[3,2,17],cobweb:[9,1,9],mousehole:[5,1,4]};
+const DALLOW={scare:[8]};
+const NOFLIP=new Set(['flowers','candles','scare','cat','dog']);
+const FOCAL=new Set(['well','board','stall','shrine','bell','sealdoor','sign','clocktower','cauldron','tollgate','tollinggate','mill','cart','throne']);
+const RES_WHY=['','on a path','at an exit or spawn','in a doorway','on an item','on an NPC','on a prop','too close to something you use','on crops or a plate','on water'];
+function decorImg(n){return n.startsWith('pot')?LVS.pots[+n[3]]:n==='cat'?LVS.cat:n==='dog'?LVA.dog:LVA[n]||LVS[n]}
+
+const DECO={occ:[],log:[],res:null,lane:null,laneD:null,waterD:null,homeD:null,reg:null};
+function gridBFS(src,pass){const D=grid(99),q=[];for(const[x,y]of src)if(inb(x,y)&&D[y][x]>0){D[y][x]=0;q.push([x,y])}
+  for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[dx,dy]of D4){const nx=x+dx,ny=y+dy;if(!inb(nx,ny)||D[ny][nx]<=D[y][x]+1||(pass&&!pass(nx,ny)))continue;D[ny][nx]=D[y][x]+1;q.push([nx,ny])}}return D}
+// the model of a place: what is reserved, where people walk, how far things are from lanes, water and homes
+function decorModel(){DECO.occ=[];DECO.log=[];const res=grid(0),lane=grid(0),setR=(x,y,c)=>{if(inb(x,y)&&(!res[y][x]||c<res[y][x]))res[y][x]=c};
+  for(const[x,y]of pathTiles)setR(x,y,1);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(ter[y][x]==='bridge')setR(x,y,1);if(map[y][x]===3)setR(x,y,9)}
+  for(const e of exits){setR(e.x,e.y,2);for(const[dx,dy]of D4)setR(e.x+dx,e.y+dy,2)}
+  for(const k in cur.spawns||{}){const s=cur.spawns[k];if(Array.isArray(s))setR(s[0],s[1],2)}
+  for(const b of bldgs){setR(b.x,b.y+1,3);setR(b.x,b.y+2,3)}
+  for(const it of items){setR(it.x,it.y,4);setR(it.x,it.y+1,4)}
+  for(const n of npcs){setR(n.x,n.y,5);if(n.hx!=null)setR(n.hx,n.hy,5)}
+  for(const p of props){if(FOCAL.has(p.kind))for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy)setR(p.tx+dx,p.ty+dy,7)}
+  for(const f of fprops)if(f.kind==='farm'||f.kind==='plate'||f.kind==='ring')setR(f.tx,f.ty,8);
+  // walking lanes: from each point of interest, the shortest walk to its three nearest neighbours
+  const pass=(x,y)=>map[y][x]===0||map[y][x]===3&&ter[y][x]==='bridge'||exits.some(e=>e.x===x&&e.y===y);
+  const poi=[];const add=(x,y)=>{if(inb(x,y)&&pass(x,y)&&!poi.some(p=>p[0]===x&&p[1]===y))poi.push([x,y])};
+  for(const e of exits)add(e.x,e.y);for(const b of bldgs)add(b.x,b.y+1);for(const n of npcs)add(n.x,n.y);for(const it of items)add(it.x,it.y+1);
+  for(const p of props)if(FOCAL.has(p.kind))add(p.tx,p.ty+1);for(const k in cur.spawns||{}){const s=cur.spawns[k];if(Array.isArray(s))add(s[0],s[1])}
+  const fields=poi.map(p=>gridBFS([p],pass));
+  for(let i=0;i<poi.length;i++){const near=poi.map((p,j)=>[j,fields[i][p[1]][p[0]]]).filter(a=>a[0]!==i&&a[1]<99).sort((a,b)=>a[1]-b[1]).slice(0,3);
+    for(const[j]of near){let[x,y]=poi[j],last=null,guard=0;const F=fields[i];while(F[y][x]>0&&guard++<400){lane[y][x]=1;let best=null;
+      for(const[dx,dy]of D4){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&F[ny][nx]===F[y][x]-1){if(!best||last&&dx===last[0]&&dy===last[1])best=[dx,dy]}}if(!best)break;last=best;x+=best[0];y+=best[1]}lane[y][x]=1}}
+  for(const[x,y]of pathTiles)lane[y][x]=1;
+  const L=[],Wt=[],Hm=[];for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(lane[y][x])L.push([x,y]);if(map[y][x]===3)Wt.push([x,y])}for(const b of bldgs)Hm.push([b.x,b.y+1]);
+  DECO.res=res;DECO.lane=lane;DECO.laneD=gridBFS(L);DECO.waterD=gridBFS(Wt);DECO.homeD=gridBFS(Hm);DECO.reg={};DECO.regC=new Set();
+  for(const b of bldgs){const im=Array.isArray(b.img)?b.img[0]:b.img;DECO.occ.push({k:'building',x0:b.px-im.width/2,x1:b.px+im.width/2,y0:b.py-b.dep*TH,y1:b.py,own:b,base:1})}
+  for(const p of props){const im=frameOf(p.img,0);if(!im)continue;const w=Math.min(im.width-2,p.big?30:22);DECO.occ.push({k:p.kind,x0:p.x-w/2,x1:p.x+w/2,y0:p.y-7,y1:p.y+1,own:p,base:1})}}
+// put one thing down, if every rule allows it. o: rule, own (its anchor), z, kit, lean, lane, wall, allow:[res codes], door:{x,half}, cluster, img, extra clutter fields
+function dput(n,x,y,o){o=o||{};const f=DFOOT[n]||[8,3,6],x0=x-f[0]/2,x1=x+f[0]/2,y0=y-f[1],y1=y;x=Math.round(x);y=Math.round(y);
+  const fail=why=>{DECO.log.push({k:n,x,y,why,rule:o.rule||'?'});return false};
+  if(o.door&&Math.abs(x-o.door.x)<o.door.half+f[0]/2)return fail('in front of the door');
+  if(!o.wall){for(const[px,py]of[[x0+1,y0+.5],[x1-1,y0+.5],[x0+1,y1-.5],[x1-1,y1-.5],[x,y-.5]]){const tx=Math.floor(px/TW),ty=Math.floor(py/TH);if(!inb(tx,ty))return fail('outside the map');const m=map[ty][tx];
+      if(m===1||m===2)return fail(m===1?'inside a wall':'inside a tree');if(m===3&&ter[ty][tx]!=='bridge')return fail('on water');if((m===4||m===5)&&!o.lean&&!o.kit)return fail('on a building or prop');
+      const r=DECO.res[ty][tx];if(r&&!(o.allow&&o.allow.includes(r))&&!(DALLOW[n]&&DALLOW[n].includes(r)))return fail(RES_WHY[r]);if(DECO.lane[ty][tx]&&!o.lane)return fail('in a walking lane')}
+    const gap=o.kit?0:1;for(const q of DECO.occ){if(q.base&&(q.own===o.own||o.room&&q.k!=='building'))continue;if(o.cluster&&q.cluster===o.cluster)continue;if(x0<q.x1+gap&&x1>q.x0-gap&&y0<q.y1+gap&&y1>q.y0-gap)return fail('overlaps '+q.k)}
+    if(!o.kit)for(const q of DECO.occ)if(q.k===n&&q.cluster!==o.cluster&&!q.base&&Math.hypot((q.x0+q.x1)/2-x,q.y1-y)<TW*2)return fail('same thing too close');
+    const rk=Math.floor(x/TW/8)+','+Math.floor(y/TH/8),cap=Math.round(2+7*(1-tidy()));if(!o.kit&&(DECO.reg[rk]||0)>=cap)return fail('region is full');if(!o.kit&&!(o.cluster&&DECO.regC.has(o.cluster))){DECO.reg[rk]=(DECO.reg[rk]||0)+1;if(o.cluster)DECO.regC.add(o.cluster)}}
+  DECO.occ.push({k:n,x0,x1,y0,y1,own:o.own,cluster:o.cluster});
+  if(o.ghost)return true;const img=o.img||decorImg(n);if(!img)return true;
+  clutter.push(Object.assign({img,x,y,z:o.z!=null?o.z:y-.5,flip:o.flip!=null?o.flip:!NOFLIP.has(n)&&hash(x,y)<.5,dp:o.rule||1,cat:n==='cat',fps:n==='candles'?3:n==='dog'?.5:0,glow:n==='glowcaps'?'140,230,255':null},o.extra||{}));return true}
+// a cluster leaning on something: tallest first at the anchor, the rest stepping away from it, smaller ones a pixel or two in front
+let DCL=0;
+function dcluster(names,ax,ay,dir,o){const id=++DCL,list=[...names].sort((a,b)=>(DFOOT[b]||[0,0,0])[2]-(DFOOT[a]||[0,0,0])[2]);let x=ax,n=0;
+  for(let k=0;k<list.length;k++){const nm=list[k],f=DFOOT[nm]||[8,3,6];for(const[a,c]of o.skip||[]){const lo=Math.min(x,x+dir*f[0]),hi=Math.max(x,x+dir*f[0]);if(lo<c&&hi>a)x=dir>0?c+1:a-1}const cx=x+dir*f[0]/2,cy=ay+Math.min(2,k);if(dput(nm,cx,cy,Object.assign({},o,{cluster:id,flip:NOFLIP.has(nm)?false:dir<0}))){n++;x=cx+dir*(f[0]/2+1)}else if(k===0)return 0}return n}
+
+// ---------- the rules, one per kind of anchor ----------
+// R1 building corners: clutter gathers at the corners of a house, never across its door; each house has its own trade
+const BSET={hall:[['barrel','keg'],['sacks','barrel']],long:[['wood'],['barrel','keg','bucket']],cottage:[['pot0','pot2'],['broom','bucket']],thatch:[['sacks','pot1'],['fork','basket']],
+  tentg:[['crate','sacks'],['bucket']],smelter:[['wood'],['bucket','block']]};
+const BRES={long:[[-20,-9],[10,18]],cottage:[[-25,-18]]};// px ranges along the front already painted on the sprite
+const BPET={long:'cat'};
+const BDOOR={tentg:5,smelter:6,hall:12};const BOUT={tentg:1,smelter:1};
+function ruleBuildings(){for(const b of bldgs){const im=Array.isArray(b.img)?b.img[0]:b.img,hw=im.width/2,set=BSET[b.kind];if(!set)continue;
+    const skip=(BRES[b.kind]||[]).map(r=>[b.px+r[0],b.px+r[1]]),o={rule:'R1 building corner',own:b,lean:1,lane:1,allow:[1,3],door:{x:b.px,half:BDOOR[b.kind]||9},skip,z:FY(b.y)-.1},out=BOUT[b.kind];
+    // tallest thing tucked into the corner, smaller ones stepping toward the door; if the front is taken (door, painted pumpkins), out along the side instead
+    for(const[k,side]of[[0,-1],[1,1]]){if(!set[k])continue;const edge=b.px+side*(hw-1),inw=-side;
+      if(out||!dcluster(set[k],edge,b.py+1,inw,o))dcluster(set[k],edge+side,b.py+1,side,o)}
+    const pet=BPET[b.kind];if(pet)for(const dx of[13,-13,17,-17,22]){if(dput(pet,b.px+dx,b.py+4,Object.assign({},o,{rule:'R1 pet by the door',door:null,z:null})))break}}}
+// R2 prop kits: what a thing is used for leaves its traces at its foot (offerings at a shrine, sacks at a mill, stools at a table)
+const KIT2={shrine:[[-12,1,'flowers'],[11,1,'candles'],[0,3,'bowl']],bell:[[-8,1,'flowers']],sealdoor:[[-12,1,'rubble'],[11,1,'rubble']],mill:[[-15,1,'sacks'],[14,1,'sackw'],[19,1,'sackw']],
+  cart:[[19,1,'sacks']],shroomP:[[-11,1,'glowcaps'],[10,1,'glowcaps']],hearth:[[-16,1,'logbasket']],table:[[-7,6,'stool'],[7,6,'stool']],bed:[[8,4,'boots']],shelf:[[14,1,'broom']],
+  stone:[[13,0,'cairn',.5]],torch:[[14,1,'wood',.5]]};
+function ruleKits(){for(const p of props){const kc=++DCL;for(const[dx,dy,n,chance]of KIT2[p.kind]||[]){if(chance&&hash(p.tx*3+dx,p.ty)>chance)continue;
+    dput(n,p.x+dx,p.y+dy,{rule:'R2 kit of '+p.kind,own:p,kit:1,cluster:kc,allow:[7],lane:dy<=3||cur.indoor,z:FY(p.ty)+(dy>3?dy-2:-.25),flip:NOFLIP.has(n)?false:dx<0})}}}
+// R3 camps: a fire off the road, within sight of what is guarded; bedroll and stores on its far side
+function ruleCamp(){camp=null;const tg=props.find(p=>p.kind==='tollgate');if(!tg)return;const ok=(x,y)=>inb(x,y)&&map[y][x]===0&&!DECO.res[y][x]&&!DECO.lane[y][x];
+  let f=null;for(let r=2;r<=5&&!f;r++)for(let dy=-3;dy<=3&&!f;dy++){const x=tg.tx-r,y=tg.ty+dy;if(ok(x,y)&&ok(x-1,y)&&ok(x,y-1))f=[x,y]}if(!f)return;
+  const fx=TX(f[0]),fy=TY(f[1])+3;if(!dput('spit',fx,fy+3,{rule:'R3 camp fire'}))return;camp={x:fx,y:fy};smokers.push({x:fx,y:fy-2,st:0,thin:1});lamps.push({x:fx,y:fy-2,k:'f',tx:f[0],ty:f[1],r:2});
+  dput('bedroll',TX(f[0]-1),FY(f[1])-4,{rule:'R3 camp'});dput('barrel',TX(f[0])+3,FY(f[1]-1)-4,{rule:'R3 camp'});const bc=++DCL;if(dput('bones',fx+13,fy+8,{rule:'R3 camp',cluster:bc}))dput('skull',fx+20,fy+7,{rule:'R3 camp',cluster:bc,flip:false})}
+// R4 wall runs (keeps, caves, cellars): stores pushed into the corners of rooms deep enough to walk past them, one cluster per stretch of wall
+const WKIT={fort:[['barrel','keg'],['rack'],['crate','sacks'],['straw','bucket'],['bones','skull']],cave:[['barrel','sacks'],['crate','keg'],['straw','bucket']],temple:[['urn','rubble'],['bones','skull'],['candles','urn'],['rubble']],shroom:[['glowcaps'],['bones','skull'],['rubble','glowcaps']]};
+function ruleWalls(){const cave=B.biome==='cave'||B.biome==='temple'||cur.dark||cur.id.includes('#');if(!cave||cur.indoor)return;const kit=WKIT[cur.bio]||WKIT.cave,t=tidy();let last=-99,lastY=-1,used=0;
+  for(let y=1;y<MH-2;y++){for(let x=1;x<MW-1;x++){if(map[y][x]!==0||map[y-1][x]!==1)continue;
+      const corner=map[y][x-1]===1||map[y][x+1]===1,deep=map[y+1][x]===0&&map[y+2]&&map[y+2][x]===0&&map[y+1][x-1]!==1&&map[y+1][x+1]!==1;if(!deep)continue;
+      const runEnd=corner||map[y-1][x-1]!==1||map[y-1][x+1]!==1;if(!runEnd&&hash(x*5,y*9)>.18*(1-t))continue;if(y===lastY&&x-last<5)continue;
+      const set=kit[(hash(x*7,y*13)*kit.length)|0],dir=map[y][x-1]===1?1:map[y][x+1]===1?-1:hash(x,y)<.5?1:-1,ax=dir>0?x*TW+1:x*TW+TW-1;
+      if(dcluster(set,ax,y*TH+10,dir,{rule:'R4 wall run',lean:1,z:y*TH+9})){last=x;lastY=y;used++}}}}
+// R5 corners: cobwebs only in the upper inner corners of rooms nobody sweeps, never over a door or exit
+function ruleWebs(){if(!(cur.indoor||B.biome==='cave'||B.biome==='temple'||cur.dark||cur.id.includes('#')))return;const p=1-tidy();
+  for(let y=1;y<MH;y++)for(let x=1;x<MW-1;x++){if(map[y][x]===1||map[y-1][x]!==1)continue;const L=map[y][x-1]===1,R=map[y][x+1]===1;if(!L&&!R)continue;if(DECO.res[y][x]===2||DECO.res[y][x]===3)continue;
+    if(hash(x*3+1,y*3+1)>p)continue;dput('cobweb',L?x*TW+5:x*TW+TW-5,y*TH-3,{rule:'R5 corner web',wall:1,z:y*TH-1,flip:!L})}}
+// R6 wood edges: stumps where people cut near their roads, fallen logs deeper along the woods, mossy rocks near water; spaced well apart
+function ruleWoodEdge(){if(!(B.biome==='village'||B.biome==='blossom'||B.biome==='shroom')||cur.indoor)return;const c=[];
+  for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(map[y][x]||DECO.res[y][x]||DECO.lane[y][x]||ter[y][x])continue;const nt=(map[y-1][x]===2)*2+(map[y][x-1]===2)+(map[y][x+1]===2);if(!nt)continue;if(fprops.some(p=>p.tx===x&&p.ty===y))continue;
+    c.push([x,y,nt+hash(x*19+7,y*23+3)*1.5])}
+  c.sort((a,b)=>b[2]-a[2]);const budget=Math.max(1,Math.round(c.length/12*(1.25-tidy()))),got=[];
+  for(const[x,y]of c){if(got.length>=budget)break;if(got.some(g=>Math.hypot(g[0]-x,g[1]-y)<7))continue;
+    const k=DECO.laneD[y][x]<=3?'stump':DECO.waterD[y][x]<=4?'rock':'log',hx=hash(x,y*3);if(got.length&&got[got.length-1][2]===k&&k!=='log'&&hx<.5)continue;
+    if(dput(k,TX(x)+((hx*8)|0)-4,FY(y)-5,{rule:'R6 wood edge',z:FY(y)-7}))got.push([x,y,k])}}
+// R7 authored places (washing lines, the chopping block, the scarecrow, rooms): written by hand, still checked
+const NUDGE=[0,-4,4,-8,8,-12,12];
+function dnudge(n,x,y,o){for(const d of NUDGE){const before=DECO.log.length;if(dput(n,x+d,y,o)){DECO.log.length=before;return d===0?true:d}}DECO.log.length=DECO.log.length-NUDGE.length+1;return false}
+function ruleAuthored(){const cfg=LIVED[cur.id]||{};
+  for(const l of cfg.lines||[]){let x0=TX(l[0])-4,x1=TX(l[2])+4;const y=FY(l[1])-3,o={rule:'R7 washing line',ghost:1};let a=dnudge('post',x0,y,o);if(!a)continue;if(a!==true)x0+=a;let c=dnudge('post',x1,y,o);if(!c){DECO.occ.pop();continue}if(c!==true)x1+=c;lines.push({x0,x1,y,seed:l[0]*7+l[1],z:FY(l[1])-4})}
+  for(const s of cfg.stuff||[])dnudge(s[2],TX(s[0]),FY(s[1])-3,{rule:'R7 yard',z:FY(s[1])-5,extra:s[2]==='scare'?{sway:.4,ph:s[0]}:{}});
+  const IN=INDOOR[cur.id];if(!IN)return;const anch={};for(const[x,y,k,dx,dy]of IN.stuff||[]){const id=anch[x+','+y]=anch[x+','+y]||++DCL;dnudge(k,TX(x)+(dx||0),FY(y)-8+(dy||0),{rule:'R7 room',lean:1,room:1,cluster:id,allow:[7],lane:k!=='dog',z:FY(y)-9+(dy||0)})}
+  if(IN.mice){const[x,y]=IN.mice;if(dput('mousehole',TX(x),y*TH+6,{rule:'R7 mouse hole',wall:1,z:y*TH-1}))mice.push({hx:TX(x),y:y*TH+9,x:TX(x),t:4+fr()*6,vx:0,on:0})}}
+function decorPlace(){DCL=0;decorModel();ruleAuthored();ruleKits();ruleBuildings();ruleCamp();ruleWalls();ruleWoodEdge();ruleWebs()}
+
+// ---------- checking: everything placed must have come through a rule, and still pass them ----------
+function decorAudit(){const out={map:cur.id,placed:clutter.length,unruled:clutter.filter(c=>!c.dp).length,rejected:{},violations:[]};
+  for(const l of DECO.log)out.rejected[l.why]=(out.rejected[l.why]||0)+1;
+  const items=DECO.occ.filter(q=>!q.base);for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(a.cluster&&a.cluster===b.cluster)continue;if(a.k==='cobweb'||b.k==='cobweb'||a.k==='mousehole'||b.k==='mousehole')continue;
+    if(a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0)out.violations.push('overlap '+a.k+'/'+b.k)}
+  return out}
+// ?decor in the address shows the model: lanes blue, reserved red, footprints green, refusals as red crosses
+let DECOR_DEBUG=typeof location!=='undefined'&&/[?&]decor/.test(location.search);
+function decorDebugDraw(){if(!DECOR_DEBUG||!DECO.res)return;ctx.globalAlpha=.22;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(DECO.lane[y][x]){ctx.fillStyle='#3a7aff';ctx.fillRect(x*TW,y*TH,TW,TH)}if(DECO.res[y][x]){ctx.fillStyle='#ff3a3a';ctx.fillRect(x*TW+2,y*TH+2,TW-4,TH-4)}}
+  ctx.globalAlpha=1;ctx.lineWidth=1;for(const q of DECO.occ){ctx.strokeStyle=q.base?'rgba(255,255,255,.5)':'#4aff6a';ctx.strokeRect(Math.round(q.x0)+.5,Math.round(q.y0)+.5,Math.max(1,q.x1-q.x0),Math.max(1,q.y1-q.y0))}
+  ctx.strokeStyle='#ff3030';for(const l of DECO.log){ctx.beginPath();ctx.moveTo(l.x-2,l.y-2);ctx.lineTo(l.x+2,l.y+2);ctx.moveTo(l.x+2,l.y-2);ctx.lineTo(l.x-2,l.y+2);ctx.stroke()}}
+
+// R8 trees: what hangs on a tree says why it is there. Bird boxes are put up by people, so only near homes;
+// nests and owls want quiet, so only away from the lanes; fungus and ivy want damp, so near water or deep in the wood;
+// a sawn-off branch is where someone cleared the way, so beside a lane. One thing per trunk, so no tree is a catalogue.
+function treeCharacter(){const shroom=B.biome==='shroom',village=B.biome==='village'||cur.id==='town',LD=DECO.laneD,WD=DECO.waterD,HD=DECO.homeD;
+  const dens=t=>trees.filter(u=>Math.abs(u.tx-t.tx)<=2&&Math.abs(u.ty-t.ty)<=2).length-1,far=(list,t,d)=>list.every(u=>Math.hypot(u.tx-t.tx,u.ty-t.ty)>=d);
+  const boxes=[],nests=[],owlsT=[];DECO.trees={};const note=k=>DECO.trees[k]=(DECO.trees[k]||0)+1;
+  const order=[...trees].sort((a,b)=>hash(a.tx*13+5,a.ty*17+9)-hash(b.tx*13+5,b.ty*17+9));
+  for(const t of order){t.acc=null;const ti=treeInfo(t.raw||t.img);if(!ti)continue;const h=hash(t.tx*13+5,t.ty*17+9),open=inb(t.tx,t.ty+1)&&map[t.ty+1][t.tx]!==2&&map[t.ty+1][t.tx]!==1,
+      R=rng(((t.tx*73856093)^(t.ty*19349663))>>>0),side=R()<.5?-1:1,L=ti.h-ti.tt,a=[],ld=LD[t.ty][t.tx],wd=WD[t.ty][t.tx],hd=HD[t.ty][t.tx],dn=dens(t),damp=wd<=3,deep=dn>=5;
+    if(open&&L>=6){
+      if(shroom){if((damp||deep)&&h<.35){a.push({k:'glowcap',x:ti.tc+side*(ti.hw+3),y:ti.h-2-((R()*L*.5)|0),f:side>0,glow:1});note('glowcap: damp or deep')}}
+      else if(village&&hd<=6&&ld>=1&&boxes.length<3&&far(boxes,t,5)&&h<.6){a.push({k:'birdbox',x:ti.tc,y:ti.tt+((L*.55)|0)+4});boxes.push(t);note('birdbox: near a home')}
+      else if(ld>=3&&dn>=4&&h<.22&&far(owlsT,t,6)){a.push({k:'knot',x:ti.tc+side,y:ti.tt+Math.max(5,(L*.5)|0),owl:ld>=4});owlsT.push(t);note('knot: quiet dense wood')}
+      else if((damp||deep)&&h<.3){a.push(damp&&R()<.6?{k:'ivyT',x:ti.tc,y:ti.h-1}:{k:'fungus',x:ti.tc+side*(ti.hw+3),y:ti.h-2-((R()*L*.5)|0),f:side>0});note('ivy/fungus: damp or deep')}
+      else if(ld<=1&&h<.12){a.push({k:'stub',x:ti.tc+side*(ti.hw+3),y:ti.tt+((L*.35)|0)+3,f:side<0});note('stub: cut back from a lane')}}
+    if(shroom&&open&&(damp||dn>=3)&&hash(t.tx*3,t.ty*5)<.35)a.push({k:'glowcap',x:ti.tc-side*(ti.hw+3),y:ti.h-1,f:side<0,glow:1});
+    if(!shroom&&ld>=3&&nests.length<4&&far(nests,t,6)&&hash(t.tx*5,t.ty*11)<.12){a.push({k:'nest',x:ti.tc+side*4,y:ti.tt+3});nests.push(t);note('nest: away from lanes')}
+    if(a.length)t.acc=a}
+  // one rope swing in a village: the tree nearest a home with open, unreserved ground under its branch
+  if(village){let best=null,bd=1e9;for(const t of trees){if(t.tx<2||t.tx>MW-3||t.ty<4||t.ty>MH-5)continue;let ok=true;for(const[dx,dy]of[[0,1],[0,2],[1,1],[1,2]]){const x=t.tx+dx,y=t.ty+dy;if(!inb(x,y)||map[y][x]!==0||DECO.res[y][x]||DECO.lane[y][x])ok=false}
+      if(!ok||map[t.ty][t.tx+1]===4)continue;const d=HD[t.ty+1][t.tx];if(d<=6&&d<bd){bd=d;best=t}}
+    if(best){const ti=treeInfo(best.raw||best.img);if(ti){(best.acc=best.acc||[]).push({k:'swing',x:ti.tc+7,y:ti.tt+1,len:Math.max(10,ti.h-ti.tt+3)});note('swing: by a home')}}}}
+
+// ================= the ox skull over Fennel's tent =================
+// Hand-placed, pixel by pixel: a horned ox skull lit from the upper left. The poll is domed with a bright crown,
+// the brow ridge throws its shade into deep sockets whose lower lip catches the light, the face narrows to a dark
+// nasal keyhole and two nostrils, and the horns run out level from the poll before turning up into darker tips.
+// The right half is the mirror of the left a tone darker (turned from the light); then the asymmetric things:
+// a crack across the crown, red cord lashing it at the horn roots, a bead and a feather hanging from the left horn.
+const BONE={'5':'#fff4dc','4':'#e8dcc0','3':'#cdbc9c','2':'#a8957a','1':'#7c6a54','0':'#4a3a2c',d:'#140e0b'};
+const HORN={a:'#c8b08a',b:'#9c866a',c:'#76624a',e:'#4e3f30',f:'#2e241c'};
+const SKULL_L=[// left half, the last column is the centre line
+  '..o.........',
+  '.ofo........',
+  '.oeo........',
+  '.obco...oooo',
+  '.oabo..o5554',
+  '.oaabooo5544',
+  '..oaaaaa5443',
+  '..obcccc4433',
+  '...oooo45533',
+  '......o2dd23',
+  '......o3dd13',
+  '......o44321',
+  '.......o3320',
+  '.......o4320',
+  '........o3d2',
+  '........o221',
+  '.........ooo'];
+const DARKER={'5':'4','4':'3','3':'3','2':'2','1':'1','0':'0',a:'b',b:'c',c:'e',e:'e',f:'f'};
+function skullRows(){return SKULL_L.map(r=>{const L=r.slice(0,11),C=r[11];return L+C+[...L].reverse().map(ch=>DARKER[ch]||ch).join('')})}
+function paintSkull(g,ox,oy){const rows=skullRows(),col=ch=>ch==='o'?K.o:BONE[ch]||HORN[ch];
+  for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const c=col(rows[y][x]);if(c){g.fillStyle=c;g.fillRect(ox+x,oy+y,1,1)}}
+  const P=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+x,oy+y,1,1)};
+  // a crack across the crown, dark with a lit lower lip
+  for(const[x,y]of[[12,4],[13,5],[13,6],[14,7]]){P(x,y,BONE['1']);P(x+1,y,BONE['3'])}
+  // red cord wound round both horn roots
+  const red=['#5a1810','#a83224','#e0603e'];for(const[x,s]of[[7,0],[15,1]]){P(x,6,red[2-s]);P(x,7,red[1-s]);P(x+(s?1:-1),6,red[0])}
+  // from the left horn: a cord, a gold bead and a pale feather tipped in teal; from the right a short cord and a teal bead
+  for(let y=8;y<=10;y++)P(3,y,y===10?red[0]:red[1]);P(3,11,'#f0b040');P(3,12,'#8a5018');
+  for(const[x,y,c]of[[3,13,'#f4f0e8'],[3,14,'#e4e0d8'],[2,14,'#c8c4bc'],[3,15,'#d8d4cc'],[2,15,'#b0aca4'],[3,16,'#8ab8c0'],[3,17,'#3a7a8a']])P(x,y,c);
+  for(const[x,y]of[[2,13],[4,13],[4,14],[1,14],[4,15],[1,15],[2,16],[4,16],[2,17],[4,17],[3,18]])P(x,y,K.o);
+  P(19,8,red[1]);P(19,9,red[0]);P(19,10,'#3a7a8a');for(const[x,y]of[[18,10],[20,10],[19,11]])P(x,y,K.o)}
+// rebuild the green tent four pixels taller so the skull and its horns sit clear above the apex
+(function(){const old=S.tentg;if(!old)return;const c=document.createElement('canvas');c.width=old.width;c.height=old.height+4;const g=c.getContext('2d');
+  g.drawImage(old,0,0,old.width,old.height,0,4,old.width,old.height);
+  g.clearRect(0,0,c.width,12);const d=g.getImageData(0,12,c.width,2);for(let x=0;x<c.width;x++)if(x<14||x>19)for(let y=0;y<2;y++)d.data[(y*c.width+x)*4+3]=0;g.putImageData(d,0,12);
+  paintSkull(g,6,0);S.tentg=c})();
+WKIND.tentg.hole=[22,16];
+// a small skull for camps, keeps and caves, drawn the same way: lit crown, deep sockets, dark nose, broken teeth
+LVA.skull=(()=>{const c=document.createElement('canvas');c.width=12;c.height=9;const g=c.getContext('2d');
+  const rows=['..oooooo....','.o544433o...','o54443322o..','o4dd43dd1o..','o3dd32dd1o..','.o3320321o..','..o2d1d1o...','..o2o2o1o...','...o.o.o....'];
+  for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const ch=rows[y][x],col=ch==='o'?K.o:BONE[ch];if(col){g.fillStyle=col;g.fillRect(x+1,y,1,1)}}return c})();
 
 // ================= render: the 45 degree look, and a world that keeps moving while you think =================
 function resize(){dpr=Math.min(window.devicePixelRatio||1,2);cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
@@ -3833,7 +3997,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=false;
   for(const a of amb){if(a.glow)continue;const tx=Math.floor(a.x/TW),ty=Math.floor(a.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;const lv=vis[ty][tx]?.3+.7*light[ty][tx]:.3;ctx.globalAlpha=Math.min(1,a.t*2,(a.life-a.t))*lv*.9;ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,a.s+(a.c==='#f8cad6'||a.c==='#e8a4b8'?1:0),a.s)}ctx.globalAlpha=1;
 
-  drawMoths();drawOwls();drawMarks();
+  drawMoths();drawOwls();decorDebugDraw();drawMarks();
   // x-ray: heroes behind something tall show as an outline
   if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,e.face<0);ctx.globalAlpha=1}}
   // tactics on top: announced attacks, who acts how soon, targeting, the hovered tile

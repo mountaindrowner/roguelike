@@ -43,20 +43,7 @@ function treeInfo(img){if(TINFO.has(img))return TINFO.get(img);const w=img.width
   let o=null;if(best){const tc=Math.round(best[0]);let yy=y;while(yy>2&&bark(tc,yy-1))yy--;o={w,h,tc,hw:Math.max(1,Math.round(best[1])),tt:yy}}
   TINFO.set(img,o);return o}
 let owls=[];
-function treeCharacter(){const shroom=B.biome==='shroom',village=B.biome==='village'||cur.id==='town';
-  for(const t of trees){t.acc=null;const ti=treeInfo(t.raw||t.img);if(!ti)continue;const h=hash(t.tx*13+5,t.ty*17+9),open=inb(t.tx,t.ty+1)&&map[t.ty+1][t.tx]!==2,R=rng(((t.tx*73856093)^(t.ty*19349663))>>>0),side=R()<.5?-1:1,L=ti.h-ti.tt,a=[];
-    if(open&&L>=6){
-      if(h<.1)a.push({k:shroom?'glowcap':'fungus',x:ti.tc+side*(ti.hw+3),y:ti.h-2-((R()*L*.5)|0),f:side>0,glow:shroom});
-      else if(h<.17&&!shroom)a.push({k:'ivyT',x:ti.tc,y:ti.h-1});
-      else if(h<.21&&!shroom)a.push({k:'knot',x:ti.tc+side,y:ti.tt+Math.max(5,(L*.5)|0),owl:hash(t.tx,t.ty*3)<.6});
-      else if(h<.27&&!shroom)a.push({k:'stub',x:ti.tc+side*(ti.hw+3),y:ti.tt+((L*.35)|0)+3,f:side<0});
-      else if(h<.31&&village)a.push({k:'birdbox',x:ti.tc,y:ti.tt+((L*.55)|0)+4});
-      if(shroom&&hash(t.tx*3,t.ty*5)<.3)a.push({k:'glowcap',x:ti.tc-side*(ti.hw+3),y:ti.h-1,f:side<0,glow:1})}
-    if(!shroom&&hash(t.tx*5,t.ty*11)<.05)a.push({k:'nest',x:ti.tc+side*4,y:ti.tt+3});
-    if(a.length)t.acc=a}
-  // one rope swing in town, on the tree nearest the houses with open ground under it
-  if(cur.id==='town'){let best=null,bd=1e9;for(const t of trees){if(t.tx<2||t.tx>MW-3||t.ty<4||t.ty>MH-5||!inb(t.tx+1,t.ty+1)||map[t.ty+1][t.tx]!==0||map[t.ty+2][t.tx]!==0||map[t.ty+1][t.tx+1]!==0||map[t.ty+2][t.tx+1]!==0||map[t.ty][t.tx+1]===4)continue;const d=Math.hypot(t.tx-12,t.ty-18);if(d<bd){bd=d;best=t}}
-    if(best){const ti=treeInfo(best.raw||best.img);if(ti)(best.acc=best.acc||[]).push({k:'swing',x:ti.tc+7,y:ti.tt+1,len:Math.max(10,ti.h-ti.tt+3)})}}}
+// treeCharacter() lives with the placement rules in 89c_decor.js (R8)
 function drawTreeAcc(t){const im=t.img,w=im.width,h=im.height,x0=Math.round(t.x-w/2),y0=Math.round(t.y-h);let q=0;if(B.sway){const s=Math.sin(T*1.4+t.ph)*B.sway*wind();q=Math.max(-14,Math.min(14,Math.round(s*2)))}
   for(const a of t.acc){const off=Math.round(q/2*Math.pow(Math.max(0,h-a.y)/h,1.6)),X=x0+a.x+off,Y=y0+a.y;
     if(a.k==='swing'){const sw=Math.sin(T*1.3+t.ph)*2.2*wind(),bx=X+Math.round(sw),by=Y+a.len;ctx.fillStyle='#c8b890';for(let k=0;k<a.len;k++){const xx=X+Math.round(sw*k/a.len);ctx.fillRect(xx,Y+k,1,1);ctx.fillRect(xx+6,Y+k,1,1)}
@@ -67,36 +54,13 @@ function drawTreeAcc(t){const im=t.img,w=im.width,h=im.height,x0=Math.round(t.x-
 Object.assign(PKIND,{shrine:{eave:8,str:.8,ivy:1},stone:{eave:99,str:1.25},bell:{eave:99,str:.6},sealdoor:{eave:0,str:.9,ivy:1},tollgate:{eave:0,str:.7},tollinggate:{eave:0,str:.8},torch:{eave:0,str:.5},lamp:{eave:0,str:.45}});
 const LV_PW={shrine:[0,6,15,6,.9],bell:[0,4,9,4,.75],stone:[0,2,12,5,.35],sealdoor:[0,5,13,6,.75],tollgate:[0,3,15,7,.9],tollinggate:[0,3,15,7,.85],barricade:[0,3,13,5,.6],torch:[0,2,11,5,.7],shroomP:[0,2,12,5,.4]};
 const FOOTK=new Set(['stone','shrine','bell','sealdoor','tollgate','tollinggate','barricade','well','clocktower','mill','totem','sign','board','lamp','cart','stall','shroomP','rotcap']);
-const KITS={shrine:[[-12,1,'flowers'],[11,1,'candles'],[0,3,'bowl',2]],bell:[[-8,1,'flowers']],sealdoor:[[-12,1,'rubble'],[11,1,'rubble']],mill:[[-15,1,'sacks'],[14,1,'sackw'],[18,1,'sackw']],
-  cart:[[19,1,'sacks']],shroomP:[[-11,1,'glowcaps'],[10,1,'glowcaps']],hearth:[[-16,1,'logbasket'],[0,6,'rubble',3]],table:[[-7,6,'stool',4],[7,6,'stool',4]],bed:[[8,4,'boots',3]],shelf:[[14,1,'broom']]};
 let glowAt=[],smokers=[],mice=[],shafts=[];
 function kitSpr(k){return LVA[k]||LVS[k]||(k==='broom'?LVS.broom:null)}
 function addC(img,x,y,z,o){if(img)clutter.push(Object.assign({img,x,y,z},o||{}))}
-function assetsInit(){smokers=[];mice=[];shafts=[];glowAt=[];owls=[];treeCharacter();
+function assetsInit(){smokers=[];mice=[];shafts=[];glowAt=[];owls=[];decorPlace();treeCharacter();
   for(const p of props){const im=frameOf(p.img,0);if(FOOTK.has(p.kind)&&im&&!cur.indoor&&B.floor!=='planks')p.foot=footStrip(Math.max(8,im.width-4),((hash(p.tx,p.ty)*991)|0)+3,p.kind==='mill'||p.kind==='sealdoor'||p.kind==='shrine'?'door':'nogap');
-    const kit=KITS[p.kind];if(kit)for(const[dx,dy,s,dz]of kit){if(p.kind==='hearth'&&s==='rubble')continue;const img=kitSpr(s);addC(Array.isArray(img)&&s!=='candles'?img[0]:img,p.x+dx,p.y+dy,FY(p.ty)+(dz!=null?dz:-.25),{flip:dx<0&&s==='stool'?false:hash(p.tx+dx,p.ty)<.5&&s!=='flowers',fps:s==='candles'?3:0})}
-    if(p.kind==='stone'&&hash(p.tx*3,p.ty)<.5)addC(LVA.cairn,p.x+13,p.y,FY(p.ty)-.25);
-    if(p.kind==='torch'&&hash(p.tx,p.ty*7)<.5)addC(LVS.wood,p.x+14,p.y+1,FY(p.ty)-.25);
     if(p.kind==='shroomP'||p.kind==='lamp'&&B.biome==='shroom')glowAt.push([p.x,p.y-2,'120,220,240',.35,1])}
-  for(const c of clutter)if(c.img===LVA.glowcaps)c.glow='140,230,255';
-  // a bandit fire by the toll gate, still smouldering
-  const tg=props.find(p=>p.kind==='tollgate');if(tg){const free=(x,y)=>inb(x,y)&&map[y][x]===0&&!pathTiles.some(q=>q[0]===x&&q[1]===y)&&!itemAt(x,y)&&!mons.some(m=>m.x===x&&m.y===y)&&!exits.some(e=>e.x===x&&e.y===y);
-    let f=null;for(let r=2;r<=4&&!f;r++)for(let dy=-3;dy<=3&&!f;dy++){const x=tg.tx-r,y=tg.ty+dy;if(free(x,y)&&free(x-1,y)&&free(x,y-1))f=[x,y]}
-    if(f){const fx=TX(f[0]),fy=TY(f[1])+3;camp={x:fx,y:fy};addC(LVA.spit,fx,fy+3,FY(f[1])-3);smokers.push({x:fx,y:fy-2,st:0,thin:1});lamps.push({x:fx,y:fy-2,k:'f',tx:f[0],ty:f[1],r:2});
-      addC(LVA.bedroll,TX(f[0]-1),FY(f[1])-5,FY(f[1])-6);addC(LVS.barrel,TX(f[0])+2,FY(f[1]-1)-4,FY(f[1]-1)-5);addC(LVA.bones,fx+12,fy+8,FY(f[1])-2)}}
-  else camp=null;
-  // stone places people have lived in: their walls gather barrels, racks, bones, straw and webs
-  const cave=B.biome==='cave'||B.biome==='temple'||cur.dark||cur.id.includes('#');
-  if(cave&&!cur.indoor){const KIT={fort:['barrel','crate','sacks','rack','bones','straw','keg','bucket','rack'],cave:['barrel','sacks','crate','keg','bones','straw','bucket'],temple:['rubble','bones','urn','candles','rubble'],shroom:['glowcaps','bones','rubble','glowcaps']}[cur.bio]||['rubble','bones','straw'];
-    const isP=new Set(pathTiles.map(p=>p[0]+','+p[1]));
-    for(let y=1;y<MH;y++)for(let x=1;x<MW-1;x++){if(map[y][x]!==0||map[y-1][x]!==1||isP.has(x+','+y)||itemAt(x,y)||exits.some(e=>e.x===x&&e.y===y)||props.some(p=>p.tx===x&&p.ty===y)||mons.some(m=>m.x===x&&m.y===y)||npcs.some(n=>n.x===x&&n.y===y))continue;
-      const h=hash(x*29+3,y*31+7);if(h<(cur.bio==='fort'?.24:.12)){const k=KIT[(hash(x*7,y*13)*KIT.length)|0],img=kitSpr(k);addC(Array.isArray(img)?img:img,TX(x)+((hash(x,y*5)*12)|0)-6,y*TH+10,y*TH+9,{flip:hash(y,x)<.5,fps:k==='candles'?3:0,glow:k==='glowcaps'?'140,230,255':null})}
-      if((map[y][x-1]===1||map[y][x+1]===1)&&hash(x*3+1,y*3+1)<.45)addC(LVA.cobweb,map[y][x-1]===1?x*TW+5:x*TW+TW-5,y*TH-3,y*TH-1,{flip:map[y][x-1]!==1})}}
-  // rooms
-  const IN=INDOOR[cur.id];if(IN){for(const[x,y]of IN.windows||[]){addC(LVA.window,TX(x),y*TH+1,y*TH-1,{win:1});shafts.push({x:TX(x),y:y*TH-3})}
-    for(const[x,y,k,dx,dy]of IN.stuff||[]){const img=kitSpr(k);addC(img,TX(x)+(dx||0),FY(y)-8+(dy||0),FY(y)-9+(dy||0),{fps:k==='dog'?.5:0,dog:k==='dog'})}
-    if(IN.mice){const[x,y]=IN.mice;addC(LVA.mousehole,TX(x),y*TH+6,y*TH-1);mice.push({hx:TX(x),y:y*TH+9,x:TX(x),t:4+fr()*6,vx:0,on:0})}
-    for(let y=1;y<MH;y++)for(let x=1;x<MW-1;x++)if(map[y][x]!==1&&map[y-1][x]===1&&(map[y][x-1]===1||map[y][x+1]===1))addC(LVA.cobweb,map[y][x-1]===1?x*TW+5:x*TW+TW-5,y*TH-3,y*TH-1,{flip:map[y][x-1]!==1})}}
+  const IN=INDOOR[cur.id];if(IN)for(const[x,y]of IN.windows||[]){addC(LVA.window,TX(x),y*TH+1,y*TH-1,{win:1,dp:'R7 window'});shafts.push({x:TX(x),y:y*TH-3})}}
 let camp=null;
 const INDOOR={hall:{rugs:[[7,3,2,7,'#8e2e2a','#d8a030']],windows:[[5,2],[10,2]],lanes:[[7.5,10,7.5,3],[7.5,6,2.5,5],[7.5,6,13,5]],
     stuff:[[2,5,'dog',4,-1],[13,9,'barrel',-4,2],[13,9,'keg',6,3],[1,9,'barrel',6,2]]},

@@ -92,14 +92,7 @@ function treeCols(img){let o=TCOLS.get(img);if(o)return o;const w=img.width,h=im
   const pick=[];for(let k=0;k<8&&cs.length;k++)pick.push(cs[(hash(k*13+w,h)*cs.length)|0]);o={leaf:pick.length?pick:[[74,122,48]],trunk};TCOLS.set(img,o);return o}
 
 // ---------- per place: where the clutter goes, washing lines, hens ----------
-// slots per building kind: [dx from centre, dy from base, sprite]
-const BSLOT={hall:[[-30,1,'barrel'],[-24,1,'keg'],[27,1,'sacks'],[33,0,'barrel']],
-  long:[[-27,1,'wood'],[23,1,'barrel'],[28,1,'bucket'],[8,2,'cat']],
-  cottage:[[-12,1,'pot0'],[-8,1,'pot2'],[12,1,'broom'],[16,1,'bucket']],
-  thatch:[[-25,1,'sacks'],[-17,1,'pot1'],[21,1,'basket'],[27,1,'fork']],
-  tentg:[[-13,1,'crate'],[-13,-8,'crate'],[13,1,'sacks']],
-  smelter:[[-15,1,'wood'],[18,1,'bucket'],[-4,2,'block']]};
-const LIVED={town:{lines:[[3,19,5],[17,24,20]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
+const LIVED={town:{lines:[[3,19,5],[19,21,21]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
 let clutter=[],hens=[],puffs=[],lines=[];
 function lvSpr(k){return k.startsWith('pot')?LVS.pots[+k[3]]:LVS[k]}
 function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id]||{},nat=!cur.indoor&&B.floor!=='planks';
@@ -107,17 +100,11 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
     b.seed=((hash(b.x*3+1,b.y*5+2)*997)|0)+1;b.wo=Object.assign({},WKIND[b.kind]||{eave:im.height*.5,str:.7});
     const near=[];for(const t of trees)if(Math.abs(t.tx-b.x)<=4&&Math.abs(t.ty-b.y)<=4)near.push(...treeCols(t.img).leaf.slice(0,3));if(near.length)b.wo.leaf=near;
     b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();
-    for(const s of BSLOT[b.kind]||[]){const img=s[2]==='cat'?LVS.cat:lvSpr(s[2]);clutter.push({img,x:b.px+s[0],y:b.py+s[1],z:FY(b.y)-.1+(s[1]<0?-.01:0),cat:s[2]==='cat'})}}
+}
   for(const t of trees){t.raw=t.img;t.img=treeAged(t.img)}
   if(!nat)return;
-  for(const s of cfg.stuff||[])clutter.push({img:lvSpr(s[2]),x:TX(s[0]),y:FY(s[1])-3,z:FY(s[1])-5,sway:s[2]==='scare'?.4:0,ph:s[0]});
-  for(const l of cfg.lines||[])lines.push({x0:TX(l[0])-4,x1:TX(l[2])+4,y:FY(l[1])-3,seed:l[0]*7+l[1],z:FY(l[1])-4});
-  for(const[hx,hy,n]of cfg.hens||[])for(let k=0;k<n;k++){const x=TX(hx)+(fr()-.5)*30,y=FY(hy)-4+(fr()-.5)*14;hens.push({x,y,hx:TX(hx),hy:FY(hy)-4,tx:x,ty:y,st:'peck',t:fr()*2,f:1,c:[0,1,0,2,1][(k+hx)%5],face:fr()<.5?1:-1})}
-  // the odd stump, fallen log or mossy rock where woods meet open ground
-  if(B.biome==='village'||B.biome==='blossom'||B.biome==='shroom'){const isP=new Set(pathTiles.map(p=>p[0]+','+p[1]));
-    for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(map[y][x]||isP.has(x+','+y)||ter[y][x]||itemAt(x,y)||exits.some(e=>e.x===x&&e.y===y)||props.some(p=>p.tx===x&&p.ty===y)||fprops.some(p=>p.tx===x&&p.ty===y))continue;
-      const nt=(map[y-1][x]===2)+(map[y+1][x]===2)+(map[y][x-1]===2)+(map[y][x+1]===2);if(!nt)continue;const h=hash(x*19+7,y*23+3);if(h>.07)continue;
-      const k=h<.025?'stump':h<.045?'log':'rock',hx=hash(x,y*3);clutter.push({img:LVS[k],x:TX(x)+((hx*10)|0)-5,y:FY(y)-4-((hx*5)|0),z:FY(y)-7,flip:hx<.5})}}}
+  for(const[hx,hy,n]of cfg.hens||[])for(let k=0;k<n;k++){const x=TX(hx)+(fr()-.5)*30,y=FY(hy)-4+(fr()-.5)*14;hens.push({x,y,hx:TX(hx),hy:FY(hy)-4,tx:x,ty:y,st:'peck',t:fr()*2,f:1,c:[0,1,0,2,1][(k+hx)%5],face:fr()<.5?1:-1})}}
+// clutter, washing lines, stumps and logs are no longer put down here: every one goes through the rules in 89c_decor.js
 // weeds, grass and stones along a building's foot (drawn just after it so they hide its hard bottom edge)
 const FOOTC=new Map();
 function footStrip(w,seed,kind){const key=w+'|'+seed+'|'+B.biome+'|'+kind;if(FOOTC.has(key))return FOOTC.get(key);const c=document.createElement('canvas');c.width=w;c.height=8;const g=c.getContext('2d'),R=rng(seed+5),bio=B.biome;
