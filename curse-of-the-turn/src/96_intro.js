@@ -246,7 +246,7 @@ body:has(#create.on) #intro .il,body:has(#create.on) #intro .ib{display:none}
   const pos=e=>{const b=I.cv.getBoundingClientRect();return[(e.clientX-b.left)/I.S,(e.clientY-b.top)/I.S]};
   r.addEventListener('mousemove',e=>{if(!I.built)return;I.mouse=pos(e);I.mouseT=I.t;const[x,y]=I.mouse;I.hover=null;(I.items||[]).forEach((it,k)=>{const b=it.box;if(x>=b.x0-(it.relief?3:8)&&x<=b.x1+(it.relief?3:8)&&y>=b.y0-3&&y<=b.y1+3){I.hover=k;if(I.sel!==k){I.sel=k;try{SFX.tick()}catch(e){}}}});r.style.cursor=I.hover!=null&&I.t>4.4?'pointer':''});
   r.addEventListener('wheel',e=>{if(I.page==='options'&&I.hover!=null){inOptSet(I.hover,e.deltaY<0?1:-1);e.preventDefault()}},{passive:false});
-  r.addEventListener('mousedown',()=>{if(I.t<4.4)introSkip()});
+  r.addEventListener('mousedown',()=>{audio();if(I.t<4.4)introSkip()});
   r.addEventListener('click',()=>{if(I.t>4.4&&I.hover!=null)introGo(I.hover)});
   addEventListener('resize',()=>{if(I.on){clearTimeout(I.rz);I.rz=setTimeout(()=>{I.built=false},120)}})}
 const IN_HINT={main:'⏎ select',options:'▴▾ choose · ◂▸ change · esc back',heroes:'⏎ play as · esc back'};
@@ -262,7 +262,7 @@ function introGo(k){const I=INTRO,it=I.items[k];if(!it||I.pending)return;audio()
   else if(it.k==='back')inPage('main');
   else if(it.starter){selH=STARTERS.indexOf(it.h.id);try{SFX.sel()}catch(e){}showCreate()}
   else{I.shake=.14;try{SFX.tick()}catch(e){}}}
-function introKey(k,e){const I=INTRO;if(I.t<4.4){introSkip();e.preventDefault();return}if(I.pending){e.preventDefault();return}
+function introKey(k,e){const I=INTRO;audio();if(I.t<4.4){introSkip();e.preventDefault();return}if(I.pending){e.preventDefault();return}
   const n=I.items.length,mv=d=>{I.sel=(I.sel+d+n)%n;I.kbT=I.t;try{SFX.tick()}catch(er){}},up=k==='arrowup'||k==='w',dn=k==='arrowdown'||k==='s',lf=k==='arrowleft'||k==='a',rt=k==='arrowright'||k==='d';
   if(I.page==='options'&&(lf||rt)){inOptSet(I.sel,rt?1:-1);I.kbT=I.t}
   else if(up||lf)mv(-1);else if(dn||rt)mv(1);

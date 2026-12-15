@@ -45,13 +45,4 @@ const SFX={
  mimic(){tone(200,.3,'sawtooth',.12,600);noise(.3,.2,2000)}
 };
 // music: a slow, gentle loop while exploring (a different key per region), a driving one in battle
-let mstep=0;
-function music(){const fight=typeof combat!=='undefined'&&combat;setTimeout(music,fight?200:340);if(!AC||muted||state!=='play')return;OUT=musBus;try{musicStep(fight)}finally{OUT=sfxBus}}
-function musicStep(fight){
-  const base=fight?40:(typeof cur!=='undefined'&&cur&&cur.key)||45,night=typeof dayLight==='function'&&dayLight()<.5;
-  if(fight){const pat=[0,0,12,0,7,0,3,10],n=pat[mstep%8];tone(440*Math.pow(2,(base+n-69)/12),.18,'triangle',.05);if(mstep%4===2)noise(.05,.05,3000)}
-  else{const pat=[0,7,12,7,3,7,10,7],n=pat[mstep%8];tone(440*Math.pow(2,(base+n-57)/12),.32,'sine',night?.02:.03);
-    if(mstep%16===0)tone(440*Math.pow(2,(base-12-57)/12),1.4,'triangle',.03);
-    if(mstep%8===5&&fr()<.5)tone(440*Math.pow(2,(base+24+[0,3,7,10,12][mstep/8%5|0]-57)/12),.8,'sine',.014)}
-  mstep++}
-setTimeout(music,500);
+// the music lives in 01_music.js

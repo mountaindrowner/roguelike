@@ -1,0 +1,90 @@
+// ================= music: a small harpsichord consort that composes as it plays =================
+// Instruments are synthesized: a harpsichord (Karplus-Strong plucked strings, an 8' and a 4' choir and the quill's click),
+// a recorder, a celesta, a frame drum and a tambourine. A composer writes little baroque pieces in binary form (A A B B):
+// chord progressions from the period, a motif that is repeated and sequenced over the chords, Alberti or minuet basses,
+// trills at cadences, and ornaments added on the repeats. Each place has its own seed, so each place has its own tune.
+const HPS={};
+function hpsBuf(m){if(HPS[m])return HPS[m];const sr=AC.sampleRate,len=Math.floor(sr*Math.min(3,.9+Math.max(0,84-m)*.045)),out=new Float32Array(len);
+  const choir=(fq,amp,s,pos,t60)=>{const D=sr/fq-(1-s),E=Math.ceil(D),g=Math.pow(10,-3/(t60*fq)),y=new Float32Array(len),e=new Float32Array(E+2);
+    for(let n=0;n<E;n++)e[n]=Math.random()*2-1;const pk=Math.max(1,Math.floor(D*pos));for(let n=E-1;n>=pk;n--)e[n]-=e[n-pk];
+    const Di=Math.floor(D),fr=D-Di,c0=g*s*(1-fr),c1=g*(s*fr+(1-s)*(1-fr)),c2=g*(1-s)*fr;
+    for(let n=0;n<len;n++){let v=n<E?e[n]*.8:0;const k=n-Di;if(k>=0)v+=c0*y[k];if(k>=1)v+=c1*y[k-1];if(k>=2)v+=c2*y[k-2];y[n]=v}
+    for(let n=0;n<len;n++)out[n]+=y[n]*amp};
+  const f=440*Math.pow(2,(m-69)/12),t60=1.1+2.4*Math.max(0,Math.min(1,(84-m)/48));
+  const br=.7+.27*Math.max(0,Math.min(1,(m-50)/38));choir(f,1,br,.12,t60);choir(f*2*1.0015,.3,Math.min(.97,br+.05),.09,t60*.7);
+  const ck=Math.floor(sr*.004);let prev=0;for(let n=0;n<ck;n++){const r=Math.random()*2-1;out[n]+=(r-prev)*.25*(1-n/ck);prev=r}
+  let pk=0;for(let n=0;n<len;n++)pk=Math.max(pk,Math.abs(out[n]));const b=AC.createBuffer(1,len,sr);const d=b.getChannelData(0);for(let n=0;n<len;n++)d[n]=out[n]/pk*.9;
+  return HPS[m]=b}
+const mHz=m=>440*Math.pow(2,(m-69)/12);
+function mOut(pan){const p=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();if(p.pan)p.pan.value=pan;p.connect(musBus);return p}
+// one note on one instrument, at an exact time
+function mNote(ins,m,t,dur,v){if(!AC||muted||!musBus)return;const pan=Math.max(-.6,Math.min(.6,(m-62)/40));
+  if(ins==='hps'){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=hpsBuf(m);g.gain.setValueAtTime(v*.5,t);g.gain.setValueAtTime(v*.5,t+dur);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.14);s.connect(g);g.connect(mOut(pan));s.start(t);s.stop(t+dur+.16);return}
+  if(ins==='rec'){const o=AC.createOscillator(),o2=AC.createOscillator(),lf=AC.createOscillator(),lg=AC.createGain(),fl=AC.createBiquadFilter(),g=AC.createGain(),f=mHz(m);
+    o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;lf.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.004,t+Math.min(.3,dur));lf.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
+    fl.type='lowpass';fl.frequency.value=2600;const g2=AC.createGain();g2.gain.value=.18;o.connect(fl);o2.connect(g2);g2.connect(fl);fl.connect(g);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*.12,t+.045);g.gain.setValueAtTime(v*.1,t+Math.max(.05,dur-.06));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.08);g.connect(mOut(pan*.5));
+    for(const x of[o,o2,lf]){x.start(t);x.stop(t+dur+.1)}
+    if(noiseBuf){const n=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();n.buffer=noiseBuf;bp.type='bandpass';bp.frequency.value=f*3;bp.Q.value=2;ng.gain.setValueAtTime(v*.05,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.05);n.connect(bp);bp.connect(ng);ng.connect(mOut(0));n.start(t);n.stop(t+.06)}return}
+  if(ins==='cel'){const f=mHz(m);for(const[r,a,d]of[[1,1,1.6],[2,.25,.5],[4.02,.12,.18]]){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*r;g.gain.setValueAtTime(v*.09*a,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mOut(pan));o.start(t);o.stop(t+d+.02)}return}
+  if(ins==='tick'){const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=mHz(m);g.gain.setValueAtTime(v*.03,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g);g.connect(mOut(.3));o.start(t);o.stop(t+.04);return}
+  if(ins==='drum'){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(52,t+.22);g.gain.setValueAtTime(v*.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(mOut(-.1));o.start(t);o.stop(t+.32);return}
+  if(ins==='tamb'&&noiseBuf){const n=AC.createBufferSource(),hp=AC.createBiquadFilter(),g=AC.createGain();n.buffer=noiseBuf;n.playbackRate.value=1+Math.random()*.2;hp.type='highpass';hp.frequency.value=6500;g.gain.setValueAtTime(v*.11,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);n.connect(hp);hp.connect(g);g.connect(mOut(.35));n.start(t,Math.random()*.5);n.stop(t+.1)}}
+
+// ---------- the composer ----------
+const MSCALE={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],dorian:[0,2,3,5,7,9,10]};
+const MPROG={major:{A:[[0,4,5,2,3,0,3,4],[0,3,4,0,5,1,4,0],[0,0,3,4,0,5,1,4]],B:[[4,1,4,0,5,3,4,0],[5,2,3,0,1,4,0,0],[3,4,2,5,1,4,0,0]]},
+  minor:{A:[[0,3,6,2,5,1,4,0],[0,5,3,4,0,3,4,0],[0,6,5,4,0,3,4,4]],B:[[2,6,2,5,1,4,0,0],[5,3,0,4,2,5,4,0],[3,0,5,1,4,4,0,0]]}};
+// each place: key, mode, metre, speed and who plays; night and battle change the mood
+const MPLACE={title:{t:50,mode:'dorian',met:3,bpm:84,lead:'hps',tick:1},town:{t:53,mode:'major',met:4,bpm:112,lead:'hps',bass:'alb'},road:{t:55,mode:'major',met:3,bpm:104,lead:'rec'},
+  grove:{t:50,mode:'major',met:3,bpm:88,lead:'rec',cel:1},capwood:{t:52,mode:'dorian',met:3,bpm:90,lead:'cel'},keep:{t:45,mode:'minor',met:4,bpm:100,lead:'hps',drum:1},
+  hall:{t:58,mode:'major',met:3,bpm:116,lead:'hps',tamb:1},inn:{t:58,mode:'major',met:3,bpm:116,lead:'rec',tamb:1}};
+function mRng(seed){let a=seed>>>0||1;return()=>{a^=a<<13;a^=a>>>17;a^=a<<5;return(a>>>0)/4294967296}}
+const mPick=(R,a)=>a[Math.floor(R()*a.length)];
+function mCompose(mood,place,seed){const P=Object.assign({},MPLACE[place]||MPLACE.town),R=mRng(seed);
+  if(mood==='night'){P.mode=P.mode==='major'?'dorian':P.mode;P.bpm=Math.round(P.bpm*.78);P.lead=P.lead==='hps'?'rec':P.lead;P.cel=1;P.drum=0;P.tamb=0;P.soft=1}
+  if(mood==='fight'){P.mode='minor';P.met=4;P.bpm=148;P.lead='hps';P.bass='drive';P.drum=1;P.tamb=1;P.cel=0;P.tick=0}
+  const sc=MSCALE[P.mode],pr=MPROG[P.mode==='major'?'major':'minor'],beat=60/P.bpm,met=P.met,E=met*2; // bar length in eighths
+  const pitch=(st,deg)=>{const o=Math.floor(st/7),k=((st%7)+7)%7;let p=P.t+12*o+sc[k];if(P.mode!=='major'&&deg===4&&k===6)p++;return p};
+  const RH=met===3?[[2,2,2],[3,1,2],[1,1,2,2],[4,2],[2,1,1,2],[1,1,1,1,2]]:[[2,2,2,2],[1,1,2,2,2],[3,1,2,2],[2,1,1,4],[1,1,1,1,2,2],[2,2,1,1,2]];
+  const motif=()=>{const r=mPick(R,RH),o=[0];for(let k=1;k<r.length;k++)o.push(o[k-1]+mPick(R,[-1,-1,1,1,-2,2,0,3,-3,1,-1]));return{r,o}};
+  const mA=motif(),mB=motif(),mI={r:mA.r,o:mA.o.map(x=>-x)},progA=mPick(R,pr.A),progB=mPick(R,pr.B);
+  let last=15;const bars=[];
+  const section=(prog,motifs,ending,orn)=>prog.forEach((deg,b)=>{const lastBar=b===7,degF=lastBar?ending:deg,ct=[degF,degF+2,degF+4],ev=[];
+    const near=(st)=>{let best=st,bd=99;for(let o=-2;o<=3;o++)for(const c of ct){const v=c+7*o;if(Math.abs(v-st)<bd&&v>=10&&v<=21){bd=Math.abs(v-st);best=v}}return best};
+    if(lastBar){const st=near(last);if(R()<.5&&orn){ev.push([0,1,pitch(st+2,degF),P.lead,.8]);ev.push([1,E-1,pitch(st,degF),P.lead,.9])}else ev.push([0,E,pitch(st,degF),P.lead,.9]);last=st}
+    else{const m=motifs[b%motifs.length],s0=near(last+m.o[0]*0);let tt=0;m.r.forEach((d,k)=>{let st=s0+m.o[k];if(tt%2===0&&tt%(met===3?2:4)===0)st=near(st);st=Math.max(9,Math.min(22,st));
+        let rest=P.soft&&k>0&&R()<.2;if(!rest){const v=k===0?.95:.75+R()*.15;if(orn&&R()<.12&&d>=2){ev.push([tt,.5,pitch(st+1,degF),P.lead,.5]);ev.push([tt+.5,d-.5,pitch(st,degF),P.lead,v])}else ev.push([tt,d*(P.bass==='drive'?.6:1),pitch(st,degF),P.lead,v])}
+        last=st;tt+=d});
+      if(b===6){const L=ev[ev.length-1];if(L&&L[1]>=1.5){const st=last,n=Math.floor(L[1]*2);ev.pop();for(let q=0;q<n;q++)ev.push([L[0]+q*.5,.5,pitch(q%2?st:st+1,degF),P.lead,.7])}}}
+    // the bass and the harmony
+    const bass=pitch(degF-7,degF),root=pitch(degF,degF),third=pitch(degF+2,degF),fifth=pitch(degF+4,degF);
+    if(P.bass==='drive'){for(let q=0;q<E;q++)ev.push([q,.45,q%2?bass+12:(q%4===2?pitch(degF-3,degF):bass),'hps',.8])}
+    else if(met===3){ev.push([0,2,bass,'hps',.9]);for(const q of[2,4]){ev.push([q,1.6,third,'hps',.5]);ev.push([q,1.6,fifth,'hps',.5])}}
+    else{ev.push([0,E,bass,'hps',.7]);const al=[root,fifth,third,fifth];for(let q=0;q<E;q++)ev.push([q,.9,al[q%4],'hps',.5])}
+    if(P.tick)for(let q=0;q<met;q++)ev.push([q*2,.1,q%2?93:98,'tick',1]);
+    if(P.cel&&(b%2===1||orn)&&R()<.6)ev.push([E-2,2,pitch(ct[0]+14,degF),'cel',.7]);
+    if(P.drum)for(let q=0;q<met;q++)ev.push([q*2,.3,0,'drum',q===0?1:.5]);
+    if(P.tamb)for(let q=1;q<E;q+=2)ev.push([q,.1,0,'tamb',.6]);
+    if(orn&&P.lead!=='rec'&&motifs===mBs&&R()<.5)ev.filter(e=>e[3]===P.lead).forEach(e=>ev.push([e[0],e[1],e[2],'rec',.6]));
+    bars.push({ev,eighth:beat/2})});
+  const mAs=[mA,mA,mB,mA],mBs=[mI,mB,mI,mB];
+  section(progA,mAs,4,0);section(progA,mAs,0,1);section(progB,mBs,4,0);section(progB,mBs,0,1);
+  return{bars,barDur:met*beat,mood,place}}
+
+// ---------- the player: a look-ahead scheduler on the audio clock ----------
+const MUS={mood:null,place:null,piece:null,bar:0,next:0,loop:0,iv:null};
+function mWant(){if(typeof state==='undefined')return null;if(state==='title')return['title','title'];if(state!=='play')return null;
+  const fight=typeof combat!=='undefined'&&!!combat,night=typeof dayLight==='function'&&dayLight()<.45,pl=(typeof cur!=='undefined'&&cur&&cur.id)||'town';return[fight?'fight':night?'night':'day',pl]}
+const mSeed=(mood,pl,loop)=>{let h=2166136261;for(const c of mood+'/'+pl+'/'+loop)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function musTick(){if(!AC||!musBus)return;if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const w=mWant(),now=AC.currentTime;
+  if(!w){MUS.piece=null;MUS.mood=null;return}
+  const[mood,pl]=w;if(mood!==MUS.mood||pl!==MUS.place){const start=MUS.piece&&mood!=='fight'&&MUS.mood!=='fight'?Math.max(now+.05,MUS.next):now+.08;
+    MUS.mood=mood;MUS.place=pl;MUS.loop=0;MUS.piece=mCompose(mood==='day'?'day':mood,pl,mSeed(mood,pl,0));MUS.bar=0;MUS.next=start}
+  if(!MUS.warm||MUS.warm.pc!==MUS.piece){const ms=new Set();for(const b of MUS.piece.bars)for(const e of b.ev)if(e[3]==='hps'&&!HPS[e[2]])ms.add(e[2]);MUS.warm={pc:MUS.piece,q:[...ms]}}
+  if(MUS.warm.q.length)hpsBuf(MUS.warm.q.shift());
+  if(MUS.next<now-.5)MUS.next=now+.05;
+  while(MUS.next<now+.35){const pc=MUS.piece,b=pc.bars[MUS.bar],t0=MUS.next;
+    if(!muted)for(const[s,d,m,ins,v]of b.ev)mNote(ins,m,t0+s*b.eighth+(Math.random()-.5)*.006,Math.max(.06,d*b.eighth),v);
+    MUS.next+=pc.barDur;MUS.bar++;if(MUS.bar>=pc.bars.length){MUS.bar=0;MUS.loop++;MUS.piece=mCompose(MUS.mood==='day'?'day':MUS.mood,pl,mSeed(MUS.mood,pl,MUS.loop%3))}}}
+function music(){if(!MUS.iv)MUS.iv=setInterval(musTick,60)}
