@@ -394,6 +394,70 @@ body:has(#title.on) #dock,body:has(#create.on) #dock,body.talking #dock{display:
 }
 
 @media (pointer:coarse),(max-width:760px){#order{top:max(70px,calc(env(safe-area-inset-top) + 62px));bottom:auto;max-width:94vw;overflow:hidden}#order canvas{width:22px;height:22px}#order canvas.now{width:28px;height:28px}}
+/* ================= design system v3: the clock's own windows ================= */
+/* obsidian glass in a gold pixel frame with cut corners (tools/make_frames.py), the same windows as the prologue */
+:root{--ink:#efe6d2;--dim:#a898b0;--gold:#e8c47a;--goldhi:#ffd877;--line:#b08a4c;--line2:#3a2a4c;--panel:rgba(22,13,30,.94);--frame:rgba(22,13,30,.94);
+ --edge:0 6px 16px rgba(0,0,0,.42);--fw:12px;--sw:10px}
+.ov{background:rgba(8,4,12,.72)}#panel{background:rgba(8,4,12,.58)}
+.pnl,#res,#quest,.pm,#abil .hd,.toast,#tip,#info,#order,#tprompt,.box,#dlgN,.card{background:none;border:1px solid transparent;border-radius:0;
+ border-image:var(--fr) 6 fill / var(--fw) / 0 round;image-rendering:pixelated;box-shadow:var(--edge)}
+#dlg,#panel .box{background:none;border:1px solid transparent;border-radius:0;border-image:var(--frt) 7 fill / 14px / 0 round;image-rendering:pixelated;box-shadow:var(--edge)}
+.pm.turn,.pm.act,#info.pin,.toast.gold{border-image-source:var(--fron);background:none}
+.pm.turn{box-shadow:var(--edge),0 0 18px rgba(255,216,119,.28)}
+/* the dialogue: name on a plate set into the frame, the face in a clock ring */
+#dlg{padding:18px 20px 20px}
+#panel .box{padding-bottom:12px}
+#dlgN{color:var(--goldhi);background:none;padding:4px 14px 5px;top:-15px;font-variant:small-caps;letter-spacing:.1em;text-shadow:0 1px 0 #000;box-shadow:none}
+#dlgP{border-radius:50%;border:0;background:radial-gradient(circle at 50% 40%,#5a3a5e,#2a1634 58%,#120a1a);
+ box-shadow:0 0 0 2px #b08a4c,0 0 0 3px #5a4426,0 0 0 5px #050208,0 0 0 6px rgba(232,196,122,.25)}
+#dlgT{color:var(--ink)}#dlgT b{color:var(--goldhi)}
+.dopt{background:none;border:1px solid transparent;border-radius:0;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated}
+.dopt:hover,.dopt:focus-visible{background:none;border-image-source:var(--sockon)}
+.dopt .k{border-radius:0;background:#120a1a;border:1px solid #5a4426;color:var(--goldhi)}
+/* party frames: portraits in rings */
+.pm canvas{border-radius:50%;background:radial-gradient(circle at 50% 40%,#4a2e50,#160c1e 70%);box-shadow:0 0 0 1px #b08a4c,0 0 0 2px #050208}
+.bar,.pm .bar,#info .hpbar{border-radius:0}
+.pm .bar{background:#1a0c14;border-color:#050208}
+/* slots, rows, tabs, sockets */
+.qrow,.statg div,.gslot,.pbtn,.hc,.up,.sum div,.mini,#heroName,.abchip,.world span,.lockmsg{background:none;border:1px solid transparent;border-radius:0;
+ border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;box-shadow:none}
+.gslot{border-style:solid}
+.qrow.main,.gslot.full,.pbtn.on,.hc.on,.mini.eq,.world .here{border-image-source:var(--sockon);background:none}
+.hc.on,.pbtn.on{box-shadow:0 0 14px rgba(232,196,122,.25)}
+.tab{border-radius:0}.tab.on{background:none;border:1px solid transparent;border-image:var(--sockon) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;color:var(--goldhi)}
+.tab kbd{border-radius:0;border-color:#5a4426}
+#panel .tabs{border-bottom:1px solid #5a4426;background:linear-gradient(rgba(0,0,0,.2),transparent)}
+h3{color:var(--gold);border-bottom-color:rgba(176,138,76,.3)}
+/* buttons: gold plates, and quiet obsidian ones */
+.btn,#titleBox .btn{background:none;border:1px solid transparent;border-radius:0;border-image:var(--plate) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;color:#1e1008;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.btn.alt,#titleBox .btn.alt{background:none;border:1px solid transparent;border-image:var(--plateoff) 5 fill / var(--sw) / 0 round;color:var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.btn:active,#titleBox .btn:active{transform:translateY(2px);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.act{border-radius:0}
+/* the hotbar and the dock */
+#dock button{background:none;border:1px solid transparent;border-radius:0;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;box-shadow:var(--edge)}
+#dock button:hover{border-image-source:var(--sockon)}
+#abil .ab,#abil .ab.mini,.ab{background:none;border:1px solid transparent;border-radius:0;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated}
+#abil .ab:hover{border-image-source:var(--sockon)}
+#abil .ab.sel,.ab.sel{background:none;border-image-source:var(--sockon);box-shadow:0 0 16px rgba(255,216,119,.4)}
+@media (pointer:fine) and (min-width:761px){#abil{background:none;border:1px solid transparent;border-radius:0;border-image:var(--frt) 7 fill / 14px / 0 round;image-rendering:pixelated;box-shadow:var(--edge);padding:9px 11px 12px}
+ #abil .ab,#abil .ab.mini{border-image:var(--sock) 5 fill / var(--sw) / 0 round}#abil .ab.sel{border-image-source:var(--sockon)}}
+/* the turn order and the log */
+#order canvas{border-radius:0;border-color:#050208;background:#120a1a}
+#log div{background:rgba(10,6,14,.74);border-radius:0;box-shadow:0 0 0 1px rgba(176,138,76,.25)}
+#quest b::before{background:var(--goldhi)}
+.toast .k{color:var(--gold)}
+
+/* frames:begin (tools/make_frames.py) */
+:root{
+ --fr:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAOCAYAAAArMezNAAAAsUlEQVR42mNgQAKsTBz/Xxyp+s/KxEEShulBNosR2dDHh4rgEieOXWIgBlhY6cHZsnZ9DL///WCEG8zKxPF/dYcLQ1rzpY+XtsfwB6URZygMrJulx6DnueTjrFo9/tCKPQy///1gZEQ2lIEKAGY4E0xARVaPn4GKgImBRmDUYDoafOcxdZIb3ODf/34whlbsYZhVS3lyQ8kgyFl6dYcLRQbDDEUpK2CGU2IwzFAGBgYGABzWU9CCurH7AAAAAElFTkSuQmCC);--fr-s:6;
+ --frt:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAYAAAAMJL+VAAAAvUlEQVR42mNgQAKsTBz/Xxyp+s/KxEEWhulFNpMR2fDHh4rgEieOXWIgBVhY6cHZsnZ9DL///WCEW8DKxPF/dYcLQ1rzpY+XtsfwB6WRZjgMrJulx6DnueTjrFo9/tCKPQy///1gZEQ2nIGKAGYJE0xARVaPn4EGgImBxmDUgpFuQYq/ED/VLLjzmLiM5mLOQZKlTL///WAMrdjDMKuWehkNpahALuxWd7hQxQKY4SilKcwSalgAM5yBgYEBAEIWV1aEqYqXAAAAAElFTkSuQmCC);--frt-s:7;
+ --fron:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAOCAYAAAArMezNAAAAwklEQVR42mNgQAKsTBz//3848Z+ViYMkDNODbBYjsqG/3h2AS7y8somBGCCu4wdnswk5MPz+94ORgYGBgQVm6ONDRQzismEfXz5exW9t1cJAPLjEcPRYDYO4bNjHx4eK+GXt+v7//veDkRFmqJ7nko8MVACXtsfwy9r1MTDBBFRk9fgZqAiYGGgERg2mo8F3Hl/6SFWDf//7wShr18dwaXsMP7XS8O9/PxhRsvTjQ0UUGQwzFKWsgBlOicEwQxkYGBgATi9WZxrH9CoAAAAASUVORK5CYII=);--fron-s:6;
+ --sock:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAAT0lEQVR42mNkgAJWJo7/DBSA3/9+MDIwMDAwwgwLdZKjxDyG1fseMfz+94OREWbYhkMvplNiYICdRObqfY8YmBioDEYNHAkGUj9hUzvrAQC1Ox4ikJCYcgAAAABJRU5ErkJggg==);--sock-s:5;
+ --sockon:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAAT0lEQVR42mNkgAJWJo7/DBSA3/9+MDIwMDAwwgx7fKiIEvMYZO36GH7/+8HIAjPMIWzOSUoMfHyoyFzWru8/EwOVwaiBI8FAqidsRmpnPQA/Lx9tsl/Z0AAAAABJRU5ErkJggg==);--sockon-s:5;
+ --plate:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAAZUlEQVR42mNkgAJWJo7/DBSA3/9+MDIwMDAwwgz7dS2fEvMY2LQmMvz+94OREWbY9RPHGTSdIsgy7Pq+FQyaFpYMbFoTGVhggppOEQzX961goBQwMVAZjBpIRQOpEcO0SdjUznoAM3MlYWLt/6kAAAAASUVORK5CYII=);--plate-s:5;
+ --plateoff:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAAZ0lEQVR42mNkgAJWJo7/DBSA3/9+MDIwMDAwwgxb3eFCiXkMoRV7GH7/+8HICDOspO/BNzEhBS5yDHv17sG3niIFrtCKPQwsMEExIQWuV+8efGOgEDAxUBmMGkhFA6kRw7RJ2NTOegBwhinSQcwjFgAAAABJRU5ErkJggg==);--plateoff-s:5;
+}
+/* frames:end */
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud" style="display:none">
@@ -4539,7 +4603,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;txt(f.text,f.x*SC+offX,f.y*SC+offY,fs,f.col)}ctx.globalAlpha=1;
   for(const f of flyers){const X=f.sx==null?f.x*SC+offX:f.px,Y=f.sx==null?f.y*SC+offY:f.py,s=Math.max(5,SC*3);ctx.fillStyle='#7a5010';ctx.fillRect(X-s/2-1,Y-s/2-1,s+2,s+2);ctx.fillStyle='#d8a030';ctx.fillRect(X-s/2,Y-s/2,s,s);ctx.fillStyle='#fff4a0';ctx.fillRect(X-s/2,Y-s/2,s/2,s/2)}
   if(eyeT>0)drawEye();
-  if(state==='play'&&!modal){const mm=Math.max(2,Math.round(2.4*dpr)),mx=cw-MW*mm-10*dpr,my=Math.round(($('res').getBoundingClientRect().bottom+8)*dpr);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(mx-3,my-3,MW*mm+6,MH*mm+6);{const qt=Math.round((my+MH*mm+12*dpr)/dpr);if(qt!==lastQT){lastQT=qt;$('quest').style.top=qt+'px'}}
+  if(state==='play'&&!modal){const mm=Math.max(2,Math.round(2.4*dpr)),mx=cw-MW*mm-10*dpr,my=Math.round(($('res').getBoundingClientRect().bottom+8)*dpr);uiFrame(ctx,mx,my,MW*mm,MH*mm,Math.max(1,Math.round(2*dpr)));{const qt=Math.round((my+MH*mm+12*dpr)/dpr);if(qt!==lastQT){lastQT=qt;$('quest').style.top=qt+'px'}}
     for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(seen[y][x]){const m=map[y][x];if(m===1||m===2)continue;ctx.fillStyle=m===3?'#2a5a8a':m===4?'#8a5a3a':vis[y][x]?'#7a6a5a':'#3e342c';ctx.fillRect(mx+x*mm,my+y*mm,mm,mm)}
     for(const e of exits){ctx.fillStyle='#c8a0ff';ctx.fillRect(mx+e.x*mm,my+e.y*mm,mm,mm)}
     for(const it of items)if(seen[it.y][it.x]&&(it.k==='chest'||it.k==='hole')){ctx.fillStyle=it.k==='hole'?'#c8a0ff':'#ffd23a';ctx.fillRect(mx+it.x*mm-1,my+it.y*mm-1,mm+2,mm+2)}
@@ -4557,6 +4621,13 @@ function drawEye(){const k=Math.min(1,eyeT/1.5),W=Math.min(cw,ch)*.5,cx=cw/2,cy=
   ctx.globalAlpha=op;ctx.beginPath();ctx.ellipse(cx,cy,W*.5,W*.22*k,0,0,6.283);ctx.fillStyle='#ffb040';ctx.fill();ctx.strokeStyle='#300';ctx.lineWidth=6*dpr;ctx.stroke();
   ctx.beginPath();ctx.ellipse(cx+Math.sin(T*.7)*W*.05,cy,W*.05,W*.2*k,0,0,6.283);ctx.fillStyle='#200';ctx.fill();ctx.restore()}
 let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{update(dt);render()}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
+
+// the gold cut-corner frame of the interface, for things drawn on the canvas (the corner map). u = one art pixel.
+function uiFrame(c,x,y,w,h,u){const p=3*u,X=x-p,Y=y-p,W=w+2*p,H=h+2*p;
+  const box=(o,col)=>{c.fillStyle=col;const ox=X+o*u,oy=Y+o*u,ow=W-2*o*u,oh=H-2*o*u,k=3*u;c.fillRect(ox+k,oy,ow-2*k,oh);c.fillRect(ox,oy+k,ow,oh-2*k);
+    for(let i=1;i<3;i++){c.fillRect(ox+(3-i)*u,oy+i*u,ow-2*(3-i)*u,oh-2*i*u)}};
+  box(0,'#050208');box(1,'#b08a4c');box(2,'rgba(22,13,30,.94)');c.fillStyle='#3a2a4c';c.fillRect(X+5*u,Y+2*u,W-10*u,u);
+  c.fillStyle='#e8c47a';for(const gx of[X+4*u,X+W-5*u]){c.fillRect(gx,Y,u,3*u);c.fillRect(gx-u,Y+u,3*u,u)}}
 
 // ================= input: keyboard, mouse and touch all drive the same turn =================
 for(const k in AB)AB[k].id=k;
