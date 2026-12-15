@@ -15,7 +15,7 @@ function pxBuild(id,D,im){let L=0,R=0,U=0,B=0;
   const C={ok:1,W,H,fp,port:pc};
   for(const k in D.fr){const[an,dir]=k.split('|');(C[an]=C[an]||{})[dir]=D.fr[k].map(([sx,sy,w,h,dx,dy])=>{const c=document.createElement('canvas');c.width=W;c.height=H;
     c.getContext('2d').drawImage(im,sx,sy,w,h,Math.round(half+dx),Math.round(U+dy),w,h);c.fp=H-Math.round(U);c.port=pc;c.px=id;return c})}
-  for(const an of['idle','walk'])if(!C[an])C[an]=C.rot;for(const an of['idle','walk','attack'])if(C[an]){if(!C[an].ne)C[an].ne=C[an].se;if(!C[an].se)C[an].se=C[an].ne}
+  for(const an of['idle','walk'])if(!C[an])C[an]=C.rot;for(const an of['idle','walk','attack'])if(C[an]){const A=C[an];A.se=A.se||A.ne||A.s||A.n;A.ne=A.ne||A.se}
   C.waits=Object.keys(C).filter(k=>/^wait\d$/.test(k));for(const k of C.waits){if(!C[k].ne)C[k].ne=C[k].se;if(!C[k].se)C[k].se=C[k].ne}
   PX[id]=C;
   // the old tables now hand out the painted frames, so portraits, the party bar and the title gallery follow

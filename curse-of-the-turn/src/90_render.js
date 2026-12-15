@@ -181,4 +181,4 @@ function drawEye(){const k=Math.min(1,eyeT/1.5),W=Math.min(cw,ch)*.5,cx=cw/2,cy=
   const g=ctx.createRadialGradient(cx,cy,W*.05,cx,cy,W*.8);g.addColorStop(0,'rgba(255,90,20,.5)');g.addColorStop(1,'rgba(80,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
   ctx.globalAlpha=op;ctx.beginPath();ctx.ellipse(cx,cy,W*.5,W*.22*k,0,0,6.283);ctx.fillStyle='#ffb040';ctx.fill();ctx.strokeStyle='#300';ctx.lineWidth=6*dpr;ctx.stroke();
   ctx.beginPath();ctx.ellipse(cx+Math.sin(T*.7)*W*.05,cy,W*.05,W*.2*k,0,0,6.283);ctx.fillStyle='#200';ctx.fill();ctx.restore()}
-let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else{update(dt);render()}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{update(dt);render()}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}

@@ -2,7 +2,7 @@
 for(const k in AB)AB[k].id=k;
 const KM={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],' ':[0,0],'.':[0,0],z:[0,0],q:['q',0]};
 function toggleMute(){muted=!muted;$('mute').textContent='sound: '+(muted?'off':'on');if(typeof dockSync==='function')dockSync()}
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='prologue'){ltKey(k,e);return}
   if(e.target&&e.target.tagName==='INPUT'){if(k==='enter'){newGame();e.preventDefault()}return}
   if($('create').classList.contains('on')){if(k==='arrowright'||k==='d'){selH=(selH+1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='arrowleft'||k==='a'){selH=(selH+STARTERS.length-1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='enter'){newGame();e.preventDefault()}return}
   if(state==='title'){if(!$('create').classList.contains('on')){introKey(k,e);return}if(k==='enter'){if(localStorage.getItem(SAVE_KEY))loadGame();else showCreate();e.preventDefault()}return}

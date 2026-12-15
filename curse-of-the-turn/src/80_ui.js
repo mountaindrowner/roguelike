@@ -170,7 +170,8 @@ function renderCreate(){const h=HD(STARTERS[selH]);const nm=$('heroName')?$('her
   $('createBox').querySelectorAll('.hc').forEach(b=>{const q=HD(STARTERS[+b.dataset.i]);drawPortrait(b.querySelector('canvas'),HSPR[q.spr][0]);b.onclick=()=>{selH=+b.dataset.i;SFX.tick();renderCreate()}});
   $('goB').onclick=()=>newGame();$('backB').onclick=()=>{$('create').classList.remove('on');renderTitle();$('title').classList.add('on')}}
 const newStats=()=>({turns:0,battles:0,kills:0,chests:0,gold:0,elites:0,slams:0,ff:0,maxCombo:0,crafted:0,nights:0});
-function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();
+function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],()=>startChapter(name))}
+function startChapter(name){
   party=[mkHero(STARTERS[selH],name)];setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={};qs={};mstates={};kills={};
   clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];state='play';showHud(true);partySig='';abSig='';
   for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];loadMap('road','start');hud()}

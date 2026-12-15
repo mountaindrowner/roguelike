@@ -11,24 +11,25 @@ import os,sys,json,base64,io,glob,re
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=os.path.join(ROOT,'art','px');OUT=os.path.join(ROOT,'src','03a_pxdata.js')
-DIRS={'south-east':'se','north-east':'ne'}
+DIRS={'south-east':'se','north-east':'ne','south':'s','north':'n'}  # s and n are kept as stills (and as clips when a character has them)
 def load(p):
     im=Image.open(p).convert('RGBA');a=im.split()[3].point(lambda v:255 if v>=128 else 0);im.putalpha(a);return im
 def pack_char(cid):
     d=os.path.join(SRC,cid);rot={}
-    for dn in['south','south-east','north-east']:
+    for dn in['south','south-east','north-east','north']:
         p=os.path.join(d,'rotations',dn+'.png')
         if os.path.exists(p):rot[dn]=load(p)
     N=rot['south-east'].width
     frames={}   # key -> list of (image, offset of its canvas from the rotation canvas)
-    for dn,k in DIRS.items():frames['rot|'+k]=[(rot[dn],0)]
+    for dn,k in DIRS.items():
+        if dn in rot:frames['rot|'+k]=[(rot[dn],(0,0))]
     for f in glob.glob(os.path.join(d,'anim','*.png')):
-        m=re.match(r'(idle|walk|attack|wait\d)_(south-east|north-east)_(\d+)\.png',os.path.basename(f))
+        m=re.match(r'(idle|walk|attack|revoke|wait\d)_(south-east|north-east|south|north)_(\d+)\.png',os.path.basename(f))
         if not m:continue
         frames.setdefault(m[1]+'|'+DIRS[m[2]],[]).append((int(m[3]),f))
     for k,v in list(frames.items()):
         if k.startswith('rot|'):continue
-        v.sort();ims=[load(f) for _,f in v];frames[k]=[(im,(im.width-N)//2) for im in ims]
+        v.sort();ims=[load(f) for _,f in v];frames[k]=[(im,((im.width-N)//2,(im.height-N)//2)) for im in ims]
     # the feet: bottom of the still south-east sprite, at the centre of its canvas
     bb=rot['south-east'].getbbox();fx=N/2;fy=bb[3]
     tiles=[];meta={}
@@ -37,7 +38,7 @@ def pack_char(cid):
         for im,off in v:
             b=im.getbbox()
             if not b:b=(0,0,1,1)
-            t=im.crop(b);meta[k].append([len(tiles),b[0]-off-fx,b[1]-off-fy]);tiles.append(t)
+            t=im.crop(b);meta[k].append([len(tiles),b[0]-off[0]-fx,b[1]-off[1]-fy]);tiles.append(t)
     # portrait: head and shoulders from the south view
     sb=rot['south'].getbbox();ph=max(12,int((sb[3]-sb[1])*.56));pw=min(sb[2]-sb[0],int(ph*1.2));cxp=(sb[0]+sb[2])//2;port=rot['south'].crop((cxp-pw//2,sb[1],cxp-pw//2+pw,sb[1]+ph));tiles.append(port);meta['port']=len(tiles)-1
     # shelf packing
