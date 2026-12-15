@@ -147,7 +147,22 @@ const NPCS=[
 {id:'grell',name:'Grell',map:'keep',x:9,y:27,when:()=>!flags.joined_grell,spr:()=>look('orc'),still:1,talk(){
   return{start:'a',a:{t:'You\'re not a bandit. Bandits don\'t look scared AND determined. Get me out of here, and I\'ll break whatever you point at.',o:[['Why are you locked up?','w'],['Break the lock','b']]},
    w:{t:'Knuckles told me to take the toll off a family of goblins. Kids. I took his toll-box and threw it in the river instead. He wanted me to go Still in here. I\'m too angry to go Still.',go:'a'},
-   b:{t:'CLANG. Ha! Right. Where\'s Knuckles? I want to have a WORD. Several words. Mostly with my fists.',do:()=>{SFX.crash();shake(4);qset('grell',1);later(.3,()=>{const n=npcs.find(q=>q.id==='grell');if(n)n.gone=1;joinParty('grell')})}}}}}];
+   b:{t:'CLANG. Ha! Right. Where\'s Knuckles? I want to have a WORD. Several words. Mostly with my fists.',do:()=>{SFX.crash();shake(4);qset('grell',1);later(.3,()=>{const n=npcs.find(q=>q.id==='grell');if(n)n.gone=1;joinParty('grell')})}}}}},
+
+// ---------------- travellers: folk from beyond the valley, stranded when the Hour stopped ----------------
+{id:'lark',name:'Lark',map:'inn',x:9,y:8,spr:()=>look('ranger'),wander:1,talk(){
+  return{start:'a',a:{t:pick(['Same song, nine hundred verses. The last note won\'t come. It\'s waiting for the hour.','Every tavern from here to the sea knows my songs. This one knows one, and it\'s stuck.']),o:[['Play something.','p'],['Goodbye',null]]},
+   p:{who:'narr',t:'Lark plays. It is lovely, right up until the end, which never comes.'}}}},
+{id:'quill',name:'Quill',map:'inn',x:14,y:7,spr:()=>look('ranger'),still:1,talk(){
+  return{start:'a',a:{t:pick(['I\'ve mapped the Petal Road nine times. Every map is right. They just don\'t agree.','Mark anything odd you find. Odd is how maps start.','Somebody hid something in this valley long before the Hour stopped. I\'d stake my compass on it.'])}}}},
+{id:'tess',name:'Tess Ratchet',map:'town',x:24,y:6,spr:()=>look('ranger'),wander:1,talk(){
+  return{start:'a',a:{t:flags.hour_home?'Tick. Tock. Tick. I could listen to that all day. I might.':pick(['Every gear in that tower is perfect. Oiled, true, fine. It\'s the HOUR that\'s stuck, not the clock.','Hear that? Neither do I. Worst sound a clock can make.'])}}}},
+{id:'thorne',name:'Ser Thorne',map:'road',x:29,y:17,spr:()=>look('ranger'),still:1,talk(){
+  return{start:'a',a:{t:pick(['I swore to reach the Sun-Clock by dawn. Dawn has been... uncooperative.','Forty years a knight. Never once had a morning refuse me.','Rest your feet. The road isn\'t going anywhere. Nor is anything else.'])}}}},
+{id:'vale',name:'Vale',map:'road',x:24,y:5,spr:()=>look('ranger'),wander:1,talk(){
+  return{start:'a',a:{t:pick(['Hired to guard a cart to Tumbledown. The cart\'s been "almost there" for a week.','Mudgrins on the toll road. I\'d charge you to come along, but you can\'t afford me.'])}}}},
+{id:'sorrel',name:'Sorrel',map:'grove',x:8,y:28,spr:()=>look('ranger'),wander:1,talk(){
+  return{start:'a',a:{t:pick(['The petals don\'t wilt anymore. Lovely. Also terrifying.','If you find capcaps, leave the small ones. They\'re still deciding what to be.'])}}}}];
 const SP_EXTRA={};
 
 // news from the innkeeper points at whatever you have not done

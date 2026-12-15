@@ -5,7 +5,7 @@
 const PX={};
 // which painted character plays each game sprite, monster kind and named person
 const PX_MON={slinger:'slinger',snag:'snag',knight:'knight'};
-const PX_NPC={pip:'dwarf',tin:'gnome',grub:'grub',nettle:'nettle',bramble:'bramble',fennel:'fennel',snout:'snout',pebble:'pebble',wick:'wick',dimble:'dimble',marigold:'marigold',dunnet:'dunnet'};
+const PX_NPC={pip:'dwarf',tin:'gnome',grub:'grub',nettle:'nettle',bramble:'bramble',fennel:'fennel',snout:'snout',pebble:'pebble',wick:'wick',dimble:'dimble',marigold:'marigold',dunnet:'dunnet',lark:'lark',quill:'quill',tess:'tess',thorne:'thorne',vale:'vale',sorrel:'sorrel'};
 function pxLoad(){if(typeof PXD==='undefined')return;
   for(const id in PXD){const D=PXD[id],im=new Image();im.onload=()=>{try{pxBuild(id,D,im)}catch(e){console.warn('px',id,e)}};im.src=D.src}}
 function pxBuild(id,D,im){let L=0,R=0,U=0,B=0;
