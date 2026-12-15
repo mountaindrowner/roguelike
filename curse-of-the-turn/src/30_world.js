@@ -55,11 +55,11 @@ function loadMap(id,at,keepParty){
   else later(.2,()=>bigText(def.name,'#ffd877',def.sub||''));
   camX=TX(leader().x);camY=TY(leader().y);later(.1,()=>{questTick();hud()})}
 // trees are painted procedurally and each painting is slow (~20ms), so every kind keeps a pool of variations
-const TREEPOOL=new Map(),TREE_VARS=8;
-function treeOf(gen,x,y){if(!gen)return null;let pool=TREEPOOL.get(gen);if(!pool){pool=[];TREEPOOL.set(gen,pool)}const i=(hash(x*7+3,y*13+5)*TREE_VARS|0)%TREE_VARS;if(!pool[i])pool[i]=gen();return pool[i]}
+const TREEPOOL=new Map(),TREE_VARS=16;
+function treeOf(gen,x,y){if(!gen)return null;let pool=TREEPOOL.get(gen);if(!pool){pool=[];TREEPOOL.set(gen,pool)}const i=(hash(x*7+3,y*13+5)*TREE_VARS|0)%TREE_VARS;if(!pool[i])pool[i]=gen(i);return pool[i]}
 function warmTrees(){const gens=[];for(const k in BIO)if(typeof BIO[k].tree==='function')gens.push(BIO[k].tree);for(const id in MAPS){const L=MAPS[id].legend||{};for(const c in L)if(L[c]&&typeof L[c].tree==='function')gens.push(L[c].tree)}
   const jobs=[];for(const g of gens)for(let i=0;i<TREE_VARS;i++)jobs.push([g,i]);const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),30));
-  const step=dl=>{while(jobs.length&&dl.timeRemaining()>4){const[g,i]=jobs.shift();let pool=TREEPOOL.get(g);if(!pool){pool=[];TREEPOOL.set(g,pool)}if(!pool[i])pool[i]=g()}if(jobs.length)idle(step)};idle(step)}
+  const step=dl=>{while(jobs.length&&dl.timeRemaining()>4){const[g,i]=jobs.shift();let pool=TREEPOOL.get(g);if(!pool){pool=[];TREEPOOL.set(g,pool)}if(!pool[i])pool[i]=g(i)}if(jobs.length)idle(step)};idle(step)}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function placeParty(x,y){const L=alive();if(!L.length)return;const taken=new Set();const free=(a,b)=>inb(a,b)&&!solid(a,b)&&!monAt(a,b)&&!npcAt(a,b)&&!taken.has(a+','+b);
   const spots=[[x,y]];const d=bfs(x,y,true);const cand=[];for(let yy=0;yy<MH;yy++)for(let xx=0;xx<MW;xx++)if(d[yy][xx]<6&&(xx!==x||yy!==y))cand.push([xx,yy,d[yy][xx]]);cand.sort((a,b)=>a[2]-b[2]);

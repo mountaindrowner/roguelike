@@ -109,6 +109,10 @@ For anything whose pieces move (tree clumps, banners, a jaw), give each piece it
 
 - **Giant fossil skull.**
 - **Trees:** blossom, village leafy, Capwood shadow trees, burnt keep tree, snow pine.
+- **Tree variants** (`89f_trees.js`): each pool holds 16 individuals (`TREE_VARS`), and the variant index picks
+  from weighted families: shape (broad, round, tall, lopsided, twin trunk, sapling, old with a knot hole),
+  palette, bark, and extras (apples, pears, berries, glowing pods). The same index gives the same tree every
+  load. To add a family, add a weighted entry to `TV`, `TSHAPE`, `TV_BARK` or `FRUIT`.
 
 **Good next candidates:** rocks and boulders (`sdLump` and `sdCrack`), standing stones and shrines (`sdTurn`
 and `sdSink`), the tent skull's bone charms, stumps and logs (`sdTube` with end rings), mushroom caps
