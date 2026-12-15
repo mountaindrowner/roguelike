@@ -16,6 +16,7 @@ function pxBuild(id,D,im){let L=0,R=0,U=0,B=0;
   for(const k in D.fr){const[an,dir]=k.split('|');(C[an]=C[an]||{})[dir]=D.fr[k].map(([sx,sy,w,h,dx,dy])=>{const c=document.createElement('canvas');c.width=W;c.height=H;
     c.getContext('2d').drawImage(im,sx,sy,w,h,Math.round(half+dx),Math.round(U+dy),w,h);c.fp=H-Math.round(U);c.port=pc;c.px=id;return c})}
   for(const an of['idle','walk'])if(!C[an])C[an]=C.rot;for(const an of['idle','walk','attack'])if(C[an]){if(!C[an].ne)C[an].ne=C[an].se;if(!C[an].se)C[an].se=C[an].ne}
+  C.waits=Object.keys(C).filter(k=>/^wait\d$/.test(k));for(const k of C.waits){if(!C[k].ne)C[k].ne=C[k].se;if(!C[k].se)C[k].se=C[k].ne}
   PX[id]=C;
   // the old tables now hand out the painted frames, so portraits, the party bar and the title gallery follow
   if(typeof HSPR!=='undefined'&&HSPR[id]){const f=C.idle.se[0];HSPR[id]=[f,f]}}
@@ -27,7 +28,13 @@ function pxFrame(e,id){const C=PX[id];if(!C)return null;
   const d=e._fy<0?'ne':'se';let s,i;
   if(C.attack&&e._atk!=null&&T-e._atk<C.attack[d].length/16){s=C.attack[d];i=Math.floor((T-e._atk)*16)}
   else if(e._wt!=null&&T-e._wt<.14){s=C.walk[d];i=Math.floor((e._wd||0)*4)}
-  else{s=C.idle[d];i=Math.floor(T*(s.length>4?7:3)+(e.ph||0)*3)}
+  else{
+    // standing about: after a few quiet seconds, now and then a fidget that starts and ends on the rest pose
+    const W=C.waits,last=Math.max(e._wt||0,e._atk||0);
+    if(W&&W.length){if(e._wa&&e._wa.t0<last)e._wa=null;
+      if(!e._wa&&T-last>(e._wn||(e._wn=3+Math.random()*3))&&T>(e._wq||0))e._wa={k:W[Math.floor(Math.random()*W.length)],t0:T};
+      if(e._wa){const w=C[e._wa.k][d],j=Math.floor((T-e._wa.t0)*8);if(j<w.length)return w[j];e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
+    s=C.idle[d];i=Math.floor((T-(e._ip||0))*(s.length>4?7:3)+(e._ip?0:(e.ph||0)*3))}
   return s[((i%s.length)+s.length)%s.length]}
 const pxHero=h=>h.bear>0?(PX.bear?'bear':null):(typeof HD==='function'?HD(h.hid).spr:null);
 const pxMon=m=>PX_MON[m.k]||(typeof MD!=='undefined'&&MD[m.k]&&MD[m.k].spr)||m.k;

@@ -23,7 +23,7 @@ def pack_char(cid):
     frames={}   # key -> list of (image, offset of its canvas from the rotation canvas)
     for dn,k in DIRS.items():frames['rot|'+k]=[(rot[dn],0)]
     for f in glob.glob(os.path.join(d,'anim','*.png')):
-        m=re.match(r'(idle|walk|attack)_(south-east|north-east)_(\d+)\.png',os.path.basename(f))
+        m=re.match(r'(idle|walk|attack|wait\d)_(south-east|north-east)_(\d+)\.png',os.path.basename(f))
         if not m:continue
         frames.setdefault(m[1]+'|'+DIRS[m[2]],[]).append((int(m[3]),f))
     for k,v in list(frames.items()):
