@@ -44,8 +44,8 @@ function treeInfo(img){if(TINFO.has(img))return TINFO.get(img);const w=img.width
   TINFO.set(img,o);return o}
 let owls=[];
 // treeCharacter() lives with the placement rules in 89c_decor.js (R8)
-function drawTreeAcc(t){const im=t.img,w=im.width,h=im.height,x0=Math.round(t.x-w/2),y0=Math.round(t.y-h);let q=0;if(B.sway){const s=Math.sin(T*1.4+t.ph)*B.sway*wind();q=Math.max(-14,Math.min(14,Math.round(s*2)))}
-  for(const a of t.acc){const off=Math.round(q/2*Math.pow(Math.max(0,h-a.y)/h,1.6)),X=x0+a.x+off,Y=y0+a.y;
+function drawTreeAcc(t){const im=t.img,w=im.width,h=im.height,x0=Math.round(t.x-w/2),y0=Math.round(t.y-h);let q=0,sl=null;if(B.sway){if(im.rig)sl=rigSL(B.sway,t.ph);else{const s=Math.sin(T*1.4+t.ph)*B.sway*wind();q=Math.max(-3,Math.min(3,Math.round(s)))}}
+  for(const a of t.acc){const off=sl?rigAccOff(im,a.x,a.y,sl[0],sl[1]):Math.round(q/2*Math.pow(Math.max(0,h-a.y)/h,1.6)),X=x0+a.x+off,Y=y0+a.y;
     if(a.k==='swing'){const sw=Math.sin(T*1.3+t.ph)*2.2*wind(),bx=X+Math.round(sw),by=Y+a.len;ctx.fillStyle='#c8b890';for(let k=0;k<a.len;k++){const xx=X+Math.round(sw*k/a.len);ctx.fillRect(xx,Y+k,1,1);ctx.fillRect(xx+6,Y+k,1,1)}
       ctx.fillStyle=K.o;ctx.fillRect(bx-1,by,9,3);ctx.fillStyle=K.w3;ctx.fillRect(bx,by,7,1);ctx.fillStyle=K.w1;ctx.fillRect(bx,by+1,7,1);continue}
     blit(LVA[a.k],X,Y,a.f);if(a.owl&&1-ambient()>.45&&((T*.6+t.ph)%5)>.15)owls.push([X,Y-3]);if(a.glow)glowAt.push([X,Y-3,'140,230,255',.5])}}

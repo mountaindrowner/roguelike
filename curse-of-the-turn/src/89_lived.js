@@ -78,7 +78,9 @@ function weatherNow(img,seed,o){const w=img.width,h=img.height,c=document.create
   g.putImageData(id,0,0);return c}
 // trees: a darker, mossy foot on the trunk, picked from the bark itself
 const TAGED=new WeakMap();
-function treeAged(img){if(!img)return img;let c=TAGED.get(img);if(c)return c;const w=img.width,h=img.height;c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0);
+function treeAged(img){if(!img)return img;let c=TAGED.get(img);if(c)return c;
+  // a rigged tree: only the bark layer is aged, so low leaves never go mossy; the clumps are shared
+  if(img.rig){const r=img.rig,tr=treeAged(r.trunk);c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(tr,0,0);for(const p of r.parts)g.drawImage(p.c,p.x,p.y);c.rig=Object.assign({},r,{trunk:tr,poses:new Map()});if(TINFO.has(img))TINFO.set(c,TINFO.get(img));TAGED.set(img,c);return c}const w=img.width,h=img.height;c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0);
   const id=g.getImageData(0,0,w,h),d=id.data,R=rng(w*31+h),nb=gnoise(R,3,w,h);
   for(let y=Math.floor(h*.55);y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]<=20||d[i]+d[i+1]+d[i+2]<110)continue;const r=d[i],gg=d[i+1],b=d[i+2];if(!(r>gg&&r>b+12))continue;// bark only
     const up=(h-y)/(h*.45);if(nb(x,y)>.45+up*.5){mix3(d,i,[58,90,40],.45)}if(h-y<5&&nb(x*2,y)>.4){d[i]*=.82;d[i+1]*=.82;d[i+2]*=.82}}
