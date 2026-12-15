@@ -5,7 +5,7 @@ function toggleMute(){muted=!muted;$('mute').textContent='sound: '+(muted?'off':
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();
   if(e.target&&e.target.tagName==='INPUT'){if(k==='enter'){newGame();e.preventDefault()}return}
   if($('create').classList.contains('on')){if(k==='arrowright'||k==='d'){selH=(selH+1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='arrowleft'||k==='a'){selH=(selH+STARTERS.length-1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='enter'){newGame();e.preventDefault()}return}
-  if(state==='title'){if(k==='enter'){if(localStorage.getItem(SAVE_KEY))loadGame();else showCreate();e.preventDefault()}return}
+  if(state==='title'){if(!$('create').classList.contains('on')){introKey(k,e);return}if(k==='enter'){if(localStorage.getItem(SAVE_KEY))loadGame();else showCreate();e.preventDefault()}return}
   if($('end').classList.contains('on')){if(k==='enter'){const b=$('endBox').querySelector('button');if(b)b.click();e.preventDefault()}return}
   if(dlg){e.preventDefault();if(k===' '||k==='enter'){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0)}else if(/^[1-9]$/.test(k))choose(+k-1);else if(k==='escape'&&dlgDone&&(!dlg.opts||dlg.opts.length===1))choose(0);return}
   if($('perks').classList.contains('on')){if(k&&'1234'.includes(k))pickPerk(+k-1);e.preventDefault();return}
