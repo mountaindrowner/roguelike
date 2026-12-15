@@ -85,11 +85,14 @@ function bakeDetail(g){
   bakeLived(g);bakeAssets(g)}
 
 // ---------- soft light: one pixel per tile, smoothed up to the screen ----------
+let darkB=null,darkBX=null;
 function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==MH){darkC=document.createElement('canvas');darkC.width=MW;darkC.height=MH;darkX=darkC.getContext('2d');darkD=darkX.createImageData(MW,MH)}
-  const d=darkD.data,dk=cur.dark,ax=Math.max(0,x0-1),ay=Math.max(0,y0-1),bx=Math.min(MW-1,x1+1),by=Math.min(MH-1,y1+1);
+  const d=darkD.data,dk=cur.dark,ax=Math.max(0,x0-3),ay=Math.max(0,y0-3),bx=Math.min(MW-1,x1+3),by=Math.min(MH-1,y1+3);
   for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const a=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(dk?.97:1):outA,i=(y*MW+x)*4;d[i]=6;d[i+1]=4;d[i+2]=14;d[i+3]=Math.round(Math.max(0,Math.min(1,a))*255)}
   darkX.putImageData(darkD,0,0,ax,ay,bx-ax+1,by-ay+1);
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(darkC,ax,ay,bx-ax+1,by-ay+1,ax*TW,ay*TH-4,(bx-ax+1)*TW,(by-ay+1)*TH);
+  ctx.imageSmoothingEnabled=true;{const U=4,w=bx-ax+1,h=by-ay+1;if(!darkB||darkB.width!==MW*U||darkB.height!==MH*U){darkB=document.createElement('canvas');darkB.width=MW*U;darkB.height=MH*U;darkBX=darkB.getContext('2d')}
+    darkBX.clearRect(ax*U-8,ay*U-8,w*U+16,h*U+16);darkBX.imageSmoothingEnabled=true;darkBX.filter='blur(2.4px)';darkBX.drawImage(darkC,ax,ay,w,h,ax*U,ay*U,w*U,h*U);darkBX.filter='none';
+    ctx.drawImage(darkB,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,(ax+1)*TW,(ay+1)*TH-4,(w-2)*TW,(h-2)*TH)}
   // the deep unknown: a second, softer veil where nothing near has been seen (no hard black squares)
   let any=false;const u=(xx,yy)=>!inb(xx,yy)||!seen[yy][xx];
   for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const i=(y*MW+x)*4;d[i]=0;d[i+1]=0;d[i+2]=4;if(u(x,y)){any=true;d[i+3]=u(x-1,y)&&u(x+1,y)&&u(x,y-1)&&u(x,y+1)?255:150}else d[i+3]=0}
@@ -134,7 +137,7 @@ function drawLife(){for(const l of life){const fade=Math.min(1,l.t,(l.life-l.t))
     if(l.k==='bf'){const f=Math.sin(T*16+l.ph)>0?1:0;blit(tintSpr(BFLY[f],l.c),l.x,l.y-l.z)}
     else if(l.k==='bit'){ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}
     else if(l.k==='bird'){const f=Math.floor(T*8+l.ph)%4,im=BIRD[f===3?1:f];ctx.save();ctx.translate(Math.round(l.x),Math.round(l.y-l.z));if(l.vx<0)ctx.scale(-1,1);ctx.drawImage(im,-4,-2);ctx.restore()}}ctx.globalAlpha=1}
-const GLOWS={};function glowOf(rgb){if(!GLOWS[rgb]){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,'rgba('+rgb+',1)');gr.addColorStop(.25,'rgba('+rgb+',.55)');gr.addColorStop(.6,'rgba('+rgb+',.15)');gr.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=gr;g.fillRect(0,0,48,48);GLOWS[rgb]=c}return GLOWS[rgb]}
+const GLOWS={};function glowOf(rgb){if(!GLOWS[rgb]){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);for(let i=0;i<=16;i++){const q=i/16,f=(.55*Math.exp(-q*q*10)+.45*Math.exp(-q*q*3.4))*Math.pow(1-q*q,1.5)*.82;gr.addColorStop(q,'rgba('+rgb+','+f.toFixed(3)+')')}g.fillStyle=gr;g.fillRect(0,0,48,48);GLOWS[rgb]=c}return GLOWS[rgb]}
 function drawFireflies(){for(const l of life){if(l.k!=='ff')continue;const b=Math.max(0,Math.sin(T*1.6+l.ph)),a=Math.min(1,l.t,(l.life-l.t))*b*b;if(a<.03)continue;ctx.globalAlpha=a*.7;const im=glowOf(l.c==='#d8ff80'?'200,255,120':l.c==='#9af0ff'?'140,230,255':'200,150,255');ctx.drawImage(im,l.x-12,l.y-l.z-12,24,24);ctx.globalAlpha=a;ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}ctx.globalAlpha=1}
 // the Stilled: dust that hangs in the air around them and never falls
 function drawStillMotes(n,cx,top){const h=n.ph||0;for(let i=0;i<5;i++){const a=h+i*1.26+T*.05,rr=7+((i*5)%4),x=cx+Math.cos(a)*rr,y=top+8+i*3+Math.sin(a*2)*2;ctx.fillStyle=i%2?'rgba(210,210,220,.55)':'rgba(160,165,180,.5)';ctx.fillRect(Math.round(x),Math.round(y),1,1)}}

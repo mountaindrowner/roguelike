@@ -1498,7 +1498,7 @@ function fov(){vis=grid(false);light=grid(0);const amb0=ambient(),night=!cur.dar
       for(let i=0;i<=sight;i++){const tx=x|0,ty=y|0;if(tx<0||ty<0||tx>=MW||ty>=MH)break;const d=Math.hypot(tx-h.x,ty-h.y);
         if(!vis[ty][tx])mark(tx,ty);vis[ty][tx]=true;const lr=cur.dark?h.sight+.5:night?5.5:99;const l=d<lr?1-Math.pow(d/lr,2)*.82:0;light[ty][tx]=Math.max(light[ty][tx],l,amb0);
         if(opaque(tx,ty))break;x+=dx;y+=dy}}}
-  for(const t of lamps){if(!seen[t.ty]||!seen[t.ty][t.tx])continue;const r=t.r||4;for(let y=t.ty-r;y<=t.ty+r;y++)for(let x=t.tx-r;x<=t.tx+r;x++){if(!inb(x,y)||!vis[y][x])continue;const d=Math.hypot(x-t.tx,y-t.ty)/(r+.6);if(d<1)light[y][x]=Math.max(light[y][x],(1-d)*.95)}}}
+  for(const t of lamps){if(!seen[t.ty]||!seen[t.ty][t.tx])continue;const r=t.r||4,R=Math.ceil(r+1.4);for(let y=t.ty-R;y<=t.ty+R;y++)for(let x=t.tx-R;x<=t.tx+R;x++){if(!inb(x,y)||!vis[y][x])continue;const d=Math.hypot(x-t.tx,y-t.ty)/(r+1.4);if(d<1)light[y][x]=Math.max(light[y][x],Math.pow(1-d*d,2)*.9)}}}
 
 // ================= monsters =================
 // spd: how much time they gain per 100 of yours. tele: the attack they wind up a turn ahead (and it hits ANYONE standing there).
@@ -1939,6 +1939,21 @@ function shareXP(x){if(!x)return;for(const h of alive())withP(h,()=>gainXP(Math.
 function gainXP(x){P.xp+=x;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.38+4);P.max+=3;P.hp=Math.min(P.max,P.hp+3+Math.ceil(P.max*.25));if(P.lv%2===0)P.atk++;const lv=P.lv,h=P;
   later(.25,()=>{bigText('LEVEL UP!','#ffd23a',h.name+' is now level '+lv);SFX.level();flash('#ffd23a',.2);for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#ffd23a',30+i*14,2));burst(wx(h),wy(h),'#ffd23a',44,200,80,2.2,.9)});
   queuePerk(P.name+' · LEVEL '+lv,'Choose a talent',0,P)}}
+
+// ================= soft light =================
+// The shared sprite core builds its glows in five hard steps, which reads as rings around every lamp. This game
+// rebuilds them as wide, dithered falloffs: a gaussian core that thins into a long tail and reaches nothing without
+// an edge. Same keys, same colours; each glow is larger and gentler so light pools into the scene.
+const LIGHT_SOFT={spread:1.6,peak:1.25};
+function softLight(r,rgb,str){const R=Math.round(r*LIGHT_SOFT.spread),n=R*2,c=document.createElement('canvas');c.width=c.height=n;
+  const g=c.getContext('2d'),im=g.createImageData(n,n),d=im.data,pk=str*LIGHT_SOFT.peak;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const q=Math.hypot(x-R+.5,y-R+.5)/R;if(q>=1)continue;
+    // a bright, quick core and a long soft shoulder, tapered so the very edge is exactly zero
+    const f=(.4*Math.exp(-q*q*10)+.6*Math.exp(-q*q*2.8))*Math.pow(1-q*q,1.4);
+    const a=Math.max(0,Math.min(255,f*pk*255+(Math.random()-.5)*1.6)),i=(y*n+x)*4;d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=a}
+  g.putImageData(im,0,0);return c}
+for(const[k,r,rgb,s]of[['w',30,[255,170,80],.42],['f',42,[255,120,40],.5],['p',26,[170,110,255],.45],['s',5,[220,255,140],.9],
+  ['b',26,[110,170,255],.45],['t',34,[110,240,220],.4],['l',30,[255,80,20],.5],['c',36,[255,190,90],.55]])LT[k]=softLight(r,rgb,s);
 
 // ================= monsters: Into the Breach rules. Big attacks are announced a turn ahead and hit whoever stands there =================
 const mFree=(m,x,y)=>!solid(x,y)&&!entAt(x,y)&&!(itemAt(x,y)&&['chest','hole'].includes(itemAt(x,y).k))&&(m.fly||!hazard(x,y))&&!exits.some(e=>e.x===x&&e.y===y);
@@ -3395,11 +3410,14 @@ function bakeDetail(g){
   bakeLived(g);bakeAssets(g)}
 
 // ---------- soft light: one pixel per tile, smoothed up to the screen ----------
+let darkB=null,darkBX=null;
 function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==MH){darkC=document.createElement('canvas');darkC.width=MW;darkC.height=MH;darkX=darkC.getContext('2d');darkD=darkX.createImageData(MW,MH)}
-  const d=darkD.data,dk=cur.dark,ax=Math.max(0,x0-1),ay=Math.max(0,y0-1),bx=Math.min(MW-1,x1+1),by=Math.min(MH-1,y1+1);
+  const d=darkD.data,dk=cur.dark,ax=Math.max(0,x0-3),ay=Math.max(0,y0-3),bx=Math.min(MW-1,x1+3),by=Math.min(MH-1,y1+3);
   for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const a=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(dk?.97:1):outA,i=(y*MW+x)*4;d[i]=6;d[i+1]=4;d[i+2]=14;d[i+3]=Math.round(Math.max(0,Math.min(1,a))*255)}
   darkX.putImageData(darkD,0,0,ax,ay,bx-ax+1,by-ay+1);
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(darkC,ax,ay,bx-ax+1,by-ay+1,ax*TW,ay*TH-4,(bx-ax+1)*TW,(by-ay+1)*TH);
+  ctx.imageSmoothingEnabled=true;{const U=4,w=bx-ax+1,h=by-ay+1;if(!darkB||darkB.width!==MW*U||darkB.height!==MH*U){darkB=document.createElement('canvas');darkB.width=MW*U;darkB.height=MH*U;darkBX=darkB.getContext('2d')}
+    darkBX.clearRect(ax*U-8,ay*U-8,w*U+16,h*U+16);darkBX.imageSmoothingEnabled=true;darkBX.filter='blur(2.4px)';darkBX.drawImage(darkC,ax,ay,w,h,ax*U,ay*U,w*U,h*U);darkBX.filter='none';
+    ctx.drawImage(darkB,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,(ax+1)*TW,(ay+1)*TH-4,(w-2)*TW,(h-2)*TH)}
   // the deep unknown: a second, softer veil where nothing near has been seen (no hard black squares)
   let any=false;const u=(xx,yy)=>!inb(xx,yy)||!seen[yy][xx];
   for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const i=(y*MW+x)*4;d[i]=0;d[i+1]=0;d[i+2]=4;if(u(x,y)){any=true;d[i+3]=u(x-1,y)&&u(x+1,y)&&u(x,y-1)&&u(x,y+1)?255:150}else d[i+3]=0}
@@ -3444,7 +3462,7 @@ function drawLife(){for(const l of life){const fade=Math.min(1,l.t,(l.life-l.t))
     if(l.k==='bf'){const f=Math.sin(T*16+l.ph)>0?1:0;blit(tintSpr(BFLY[f],l.c),l.x,l.y-l.z)}
     else if(l.k==='bit'){ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}
     else if(l.k==='bird'){const f=Math.floor(T*8+l.ph)%4,im=BIRD[f===3?1:f];ctx.save();ctx.translate(Math.round(l.x),Math.round(l.y-l.z));if(l.vx<0)ctx.scale(-1,1);ctx.drawImage(im,-4,-2);ctx.restore()}}ctx.globalAlpha=1}
-const GLOWS={};function glowOf(rgb){if(!GLOWS[rgb]){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,'rgba('+rgb+',1)');gr.addColorStop(.25,'rgba('+rgb+',.55)');gr.addColorStop(.6,'rgba('+rgb+',.15)');gr.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=gr;g.fillRect(0,0,48,48);GLOWS[rgb]=c}return GLOWS[rgb]}
+const GLOWS={};function glowOf(rgb){if(!GLOWS[rgb]){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);for(let i=0;i<=16;i++){const q=i/16,f=(.55*Math.exp(-q*q*10)+.45*Math.exp(-q*q*3.4))*Math.pow(1-q*q,1.5)*.82;gr.addColorStop(q,'rgba('+rgb+','+f.toFixed(3)+')')}g.fillStyle=gr;g.fillRect(0,0,48,48);GLOWS[rgb]=c}return GLOWS[rgb]}
 function drawFireflies(){for(const l of life){if(l.k!=='ff')continue;const b=Math.max(0,Math.sin(T*1.6+l.ph)),a=Math.min(1,l.t,(l.life-l.t))*b*b;if(a<.03)continue;ctx.globalAlpha=a*.7;const im=glowOf(l.c==='#d8ff80'?'200,255,120':l.c==='#9af0ff'?'140,230,255':'200,150,255');ctx.drawImage(im,l.x-12,l.y-l.z-12,24,24);ctx.globalAlpha=a;ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}ctx.globalAlpha=1}
 // the Stilled: dust that hangs in the air around them and never falls
 function drawStillMotes(n,cx,top){const h=n.ph||0;for(let i=0;i<5;i++){const a=h+i*1.26+T*.05,rr=7+((i*5)%4),x=cx+Math.cos(a)*rr,y=top+8+i*3+Math.sin(a*2)*2;ctx.fillStyle=i%2?'rgba(210,210,220,.55)':'rgba(160,165,180,.5)';ctx.fillRect(Math.round(x),Math.round(y),1,1)}}

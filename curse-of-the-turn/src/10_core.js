@@ -73,4 +73,4 @@ function fov(){vis=grid(false);light=grid(0);const amb0=ambient(),night=!cur.dar
       for(let i=0;i<=sight;i++){const tx=x|0,ty=y|0;if(tx<0||ty<0||tx>=MW||ty>=MH)break;const d=Math.hypot(tx-h.x,ty-h.y);
         if(!vis[ty][tx])mark(tx,ty);vis[ty][tx]=true;const lr=cur.dark?h.sight+.5:night?5.5:99;const l=d<lr?1-Math.pow(d/lr,2)*.82:0;light[ty][tx]=Math.max(light[ty][tx],l,amb0);
         if(opaque(tx,ty))break;x+=dx;y+=dy}}}
-  for(const t of lamps){if(!seen[t.ty]||!seen[t.ty][t.tx])continue;const r=t.r||4;for(let y=t.ty-r;y<=t.ty+r;y++)for(let x=t.tx-r;x<=t.tx+r;x++){if(!inb(x,y)||!vis[y][x])continue;const d=Math.hypot(x-t.tx,y-t.ty)/(r+.6);if(d<1)light[y][x]=Math.max(light[y][x],(1-d)*.95)}}}
+  for(const t of lamps){if(!seen[t.ty]||!seen[t.ty][t.tx])continue;const r=t.r||4,R=Math.ceil(r+1.4);for(let y=t.ty-R;y<=t.ty+R;y++)for(let x=t.tx-R;x<=t.tx+R;x++){if(!inb(x,y)||!vis[y][x])continue;const d=Math.hypot(x-t.tx,y-t.ty)/(r+1.4);if(d<1)light[y][x]=Math.max(light[y][x],Math.pow(1-d*d,2)*.9)}}}
