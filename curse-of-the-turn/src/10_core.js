@@ -23,11 +23,12 @@ let undoSnap=null,targeting=null,travel=null,confirmT=null,hover=null,pinned=nul
 let parts=[],floats=[],rings=[],bolts=[],arrows=[],lobs=[],flyers=[],dying=[],fxq=[],chain=0;
 let camX=0,camY=0,shakeAmt=0,freeze=0,flashA=0,flashC='#fff',fadeA=0,fadeT=0,fadeFn=null,T=0,dispGold=0,beatT=0,SC=3,cw=0,ch=0,dpr=1,vign=null;
 
-function log(t,c){const el=$('log'),d=document.createElement('div');d.innerHTML=c?'<span style="color:'+c+'">'+t+'</span>':t;el.appendChild(d);while(el.children.length>4)el.removeChild(el.firstChild);setTimeout(()=>d.style.opacity=0,4800);setTimeout(()=>d.remove(),5900)}
+let GOPT={shake:1,nums:1,log:1};try{Object.assign(GOPT,JSON.parse(localStorage.getItem('cott_opt')||'{}'))}catch(e){}
+function log(t,c){if(!GOPT.log)return;const el=$('log'),d=document.createElement('div');d.innerHTML=c?'<span style="color:'+c+'">'+t+'</span>':t;el.appendChild(d);while(el.children.length>4)el.removeChild(el.firstChild);setTimeout(()=>d.style.opacity=0,4800);setTimeout(()=>d.remove(),5900)}
 function later(t,fn){if(t<=0)fn();else fxq.push({t,fn})}
-function ftext(x,y,text,col='#fff',size=1,dur=.8){floats.push({x,y,text,col,size,t:0,dur,vy:-30-size*8})}
+function ftext(x,y,text,col='#fff',size=1,dur=.8){if(!GOPT.nums)return;floats.push({x,y,text,col,size,t:0,dur,vy:-30-size*8})}
 function burst(x,y,col,n,spd=90,grav=200,size=2,life=.55){for(let i=0;i<n;i++){const a=fr()*6.283,v=spd*(.3+fr()*.9);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.75-spd*.4,g:grav,c:col,s:size*(.6+fr()*.8),t:0,life:life*(.6+fr()*.8)})}}
-function shake(a){shakeAmt=Math.max(shakeAmt,a)}
+function shake(a){if(GOPT.shake)shakeAmt=Math.max(shakeAmt,a)}
 function hitstop(t){freeze=Math.max(freeze,t)}
 function flash(c,a){flashC=c;flashA=Math.max(flashA,a)}
 function ring(x,y,c,r,w=2){rings.push({x,y,c,r,w,t:0})}
