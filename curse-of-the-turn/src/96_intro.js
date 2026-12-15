@@ -119,11 +119,12 @@ function inOptSet(q,dir){const I=INTRO,it=I.items[q];if(!it)return;const k=it.k;
   if(k==='mus'||k==='amb'||k==='sfx'){let v=Math.round(SND[k]*10);v=dir?Math.max(0,Math.min(10,v+dir)):(v>=10?0:v+1);SND[k]=v/10;try{applyVol();localStorage.setItem('cott_vol',JSON.stringify(SND))}catch(e){}}
   else if(k==='tilt')toggleTilt();else{GOPT[k]=GOPT[k]?0:1;try{localStorage.setItem('cott_opt',JSON.stringify(GOPT))}catch(e){}if(k==='shake'&&GOPT.shake)I.shake=.15}
   audio();try{SFX.tick()}catch(e){}inOptValLayer(it,q)}
+const inTrim=img=>{const w=img.width,h=img.height,d=img.getContext?img.getContext('2d').getImageData(0,0,w,h).data:null;if(!d)return img;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)return img;const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(img,-x0,-y0);return c};
 const inUp=(img,k)=>{if(k===1)return img;const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(img,0,0,c.width,c.height);return c};
 // heroes carved either side of the clock, large; on narrow screens, a small row beneath it
-function inPageHeroes(){const I=INTRO,t0=I.t,n=HEROES.length,raw=HEROES.map(h=>HSPR[h.spr][0]),{ccx,ccy,R,MF}=I;
+function inPageHeroes(){const I=INTRO,t0=I.t,n=HEROES.length,raw=HEROES.map(h=>inTrim(HSPR[h.spr][0])),{ccx,ccy,R,MF}=I;
   let nameF=Math.max(9,Math.round(I.TF*.5));const longest=HEROES.map(h=>(h.race+' '+h.cls).toUpperCase()).sort((a,b)=>b.length-a.length)[0];while(nameF>8&&inText(longest,nameF,1.2).w>I.safeW)nameF--;
-  const side=ccx-R-24,mw=Math.max(...raw.map(c=>c.width)),mh=Math.max(...raw.map(c=>c.height)),half=Math.ceil(n/2),sc=side>=2*(mw*2+10)&&ccy+mh*2+8<I.H-I.GR-60?2:side>=2*(mw+8)?1:0;
+  const side=ccx-R-24,mw=Math.max(...raw.map(c=>c.width)),mh=Math.max(...raw.map(c=>c.height)),half=Math.ceil(n/2),fit=k=>side>=2*(mw*k+10)&&Math.ceil(half/2)*(mh*k+12)<I.H-I.GR-120&&ccy+mh*k+8<I.H-I.GR-60,sc=fit(3)?3:fit(2)?2:side>=2*(mw+8)?1:0;
   let pos;if(sc){const cw=mw*sc+10,rh=mh*sc+12,rows=Math.ceil(half/2),y0=Math.round(ccy-rows*rh/2+mh*sc);
       pos=k=>{const s=k<half?-1:1,q=k<half?k:k-half,c=q%2,r=Math.floor(q/2),bx=s<0?Math.round(side/2):Math.round(I.W-side/2);return[Math.round(bx+(c-.5)*cw),y0+r*rh]};
       I.infoY=Math.min(I.H-I.GR-4-(nameF+MF+6)-MF-12,ccy+R+8)}

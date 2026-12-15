@@ -85,7 +85,7 @@ const STONE=mk(9,8,({R,P})=>{R(1,1,7,7,'#4a5a8a');R(2,0,5,1,'#6a7aaa');P(3,2,'#a
 // ================= the adventure's own sprites (same palette K, same 1px outline) =================
 // stone: what the Stilled look like. Any sprite, recoloured to weathered grey by brightness.
 const _stoneC=new WeakMap();
-function stoneOf(img){if(_stoneC.has(img))return _stoneC.get(img);const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);
+function stoneOf(img){if(_stoneC.has(img))return _stoneC.get(img);const c=document.createElement('canvas');c.width=img.width;c.height=img.height;if(img.fp)c.fp=img.fp;if(img.port)c.port=img.port;const g=c.getContext('2d');g.drawImage(img,0,0);
   const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const l=(a[i]*.3+a[i+1]*.55+a[i+2]*.15)/255,v=l<.2?58:l<.4?96:l<.6?132:l<.8?166:196;a[i]=v;a[i+1]=v-2;a[i+2]=v+8}
   g.putImageData(d,0,0);_stoneC.set(img,c);return c}
 // the bandit baron: a big goblin in a stolen coat, the Hour-Stone glowing in his gauntlet

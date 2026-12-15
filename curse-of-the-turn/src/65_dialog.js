@@ -31,7 +31,7 @@ const SPEAK={
  tock:{name:'Tock',img:()=>TOCKP,tint:'#9cf'},
  you:{name:()=>party[0].name,img:()=>HSPR[HD(party[0].hid).spr][0]}};
 function drawPortrait(c,img,tint){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle='#120c08';g.fillRect(0,0,c.width,c.height);if(tint){g.fillStyle=tint;g.globalAlpha=.18;g.fillRect(0,0,c.width,c.height);g.globalAlpha=1}
-  if(!img)return;img=Array.isArray(img)?img[0]:img;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}
+  if(!img)return;img=Array.isArray(img)?img[0]:img;if(img.port)img=img.port;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}
 
 // ================= shops, the workbench, beds =================
 function shopNode(back,list,greet){return{t:greet||'Take a look.',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
