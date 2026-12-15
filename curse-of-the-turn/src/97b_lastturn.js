@@ -38,7 +38,7 @@ function ltResize(){const cv=LST.cv;if(!cv)return;cv.width=cw;cv.height=ch;const
 addEventListener('resize',()=>{if(LST.on)ltResize()});
 // where the 400x250 stage sits: centred, its floor on the bottom of the screen; tall screens get more sky
 // narrow screens stack the battle windows, so the stage rises to make room
-const ltNarrow=()=>LST.W<300,ltO=()=>[Math.floor(LST.W/2-LT_STAGE.w/2),LST.H-LT_STAGE.h-(ltNarrow()?42:0)];
+const ltNarrow=()=>LST.W<300,ltO=()=>[Math.floor(LST.W/2-LT_STAGE.w/2),LST.H-LT_STAGE.h-(ltNarrow()?46:0)];
 
 // ---------- the script, as a coroutine ----------
 const ltWait=s=>new Promise((res,rej)=>LST.waits.push({until:LST.t+s,res,rej}));
@@ -244,38 +244,59 @@ function ltText(g,s,x,y,c,sh,outline){const a=ltTint(c),b=sh&&ltTint(sh);if(!a)r
     if(b){if(outline)for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])g.drawImage(b,code*w,0,w,h,x+i*w+dx,y+dy,w,h);else g.drawImage(b,code*w,0,w,h,x+i*w+1,y+1,w,h)}
     g.drawImage(a,code*w,0,w,h,x+i*w,y,w,h)}}
 function ltWrap(s,n){const out=[];for(const para of s.split('\n')){let line='';for(const w of para.split(' ')){if((line+(line?' ':'')+w).length>n&&line){out.push(line);line=w}else line+=(line?' ':'')+w}out.push(line)}return out}
-function ltWin(g,x,y,w,h){x=Math.round(x);y=Math.round(y);for(let i=0;i<h;i++){const k=i/h,r=Math.round(52-36*k),gg=Math.round(66-44*k),b=Math.round(170-80*k);g.fillStyle='rgb('+r+','+gg+','+b+')';g.fillRect(x+1,y+i,w-2,1)}
-  g.fillStyle='#000';g.fillRect(x+1,y+h,w,1);g.fillRect(x+w,y+1,1,h);
-  g.fillStyle='#e8e8f4';g.fillRect(x+1,y,w-2,1);g.fillRect(x+1,y+h-1,w-2,1);g.fillRect(x,y+1,1,h-2);g.fillRect(x+w-1,y+1,1,h-2);
-  g.fillStyle='#8a8ab8';g.fillRect(x+2,y+1,w-4,1);g.fillRect(x+1,y+2,1,h-4);g.fillStyle='#20286a';g.fillRect(x+2,y+h-2,w-4,1);g.fillRect(x+w-2,y+2,1,h-4)}
-function ltUI(g){const W=LST.W,H=LST.H,t=LST.t;
-  // ???'s words, in the classic window at the top
-  const oy=ltO()[1],b=LST.box;if(b){const n=Math.max(16,Math.floor((W-8-62-10)/LTF.w)),lines=ltWrap(b.text,n),bh=Math.max(54,12+13*(lines.length+1)),y=Math.max(4,oy-bh-6);ltWin(g,4,y,W-8,bh);
-    g.fillStyle='#14081e';g.fillRect(10,y+6,44,44);g.fillStyle='#4a4a7a';g.fillRect(10,y+6,44,1);g.fillRect(10,y+49,44,1);g.fillRect(10,y+6,1,44);g.fillRect(53,y+6,1,44);
-    const pt=PX.sov&&PX.sov.port;if(pt){const s=Math.min(1,42/Math.max(pt.width,pt.height));g.drawImage(pt,Math.round(32-pt.width*s/2),Math.round(y+28-pt.height*s/2),Math.round(pt.width*s),Math.round(pt.height*s))}
-    ltText(g,b.who+':',62,y+6,'#f4f4f4','#101040');let left=Math.floor(b.shown);
-    lines.forEach((l,i)=>{const s=l.slice(0,Math.max(0,left));left-=l.length+1;ltText(g,s,62,y+6+13*(i+1),'#f4f4f4','#101040')});
-    if(b.done&&Math.floor(t*2.5)%2===0){const ax=W-18,ay=y+bh-9;g.fillStyle='#fff';g.fillRect(ax,ay,7,1);g.fillRect(ax+1,ay+1,5,1);g.fillRect(ax+2,ay+2,3,1);g.fillRect(ax+3,ay+3,1,1)}}
-  if(LST.battle&&!LST.black){const bt=Math.min(1,(t-LST.battleT)/.5),wy=Math.round(H-56+(1-bt)*60);
+// ---- the prologue's own windows: obsidian glass in a gold frame with cut corners, a clock-dial ruler along the foot,
+// speakers named on a plate set into the frame, portraits held in a clock ring, an hourglass that turns while it waits.
+const LTC={fill0:[30,18,40],fill1:[12,7,18],gold:'#b08a4c',gold2:'#e8c47a',dkgold:'#5a4426',edge:'#050208',glass:'#3a2a4c',
+  text:'#efe6d2',shade:'#08040c',name:'#e8c47a',dim:'#6a5a78',mp:'#a898b8',hot:'#ffd877'};
+function ltWin(g,x,y,w,h,ticks){x=Math.round(x);y=Math.round(y);w=Math.round(w);h=Math.round(h);const c=3,[a0,a1,a2]=LTC.fill0,[b0,b1,b2]=LTC.fill1;
+  const inset=i=>i<c?c-i:i>=h-c?i-(h-c-1):0;
+  g.fillStyle=LTC.edge;for(let i=-1;i<=h;i++){const k=inset(Math.max(0,Math.min(h-1,i)));g.fillRect(x+k-1,y+i,w-2*k+2,1)}
+  for(let i=0;i<h;i++){const k=inset(i),f=i/h;g.fillStyle='rgba('+Math.round(a0+(b0-a0)*f)+','+Math.round(a1+(b1-a1)*f)+','+Math.round(a2+(b2-a2)*f)+',.93)';g.fillRect(x+k,y+i,w-2*k,1)}
+  g.fillStyle=LTC.gold;g.fillRect(x+c,y,w-2*c,1);g.fillRect(x+c,y+h-1,w-2*c,1);g.fillRect(x,y+c,1,h-2*c);g.fillRect(x+w-1,y+c,1,h-2*c);
+  for(let i=1;i<c;i++){g.fillRect(x+c-i,y+i,1,1);g.fillRect(x+w-1-c+i,y+i,1,1);g.fillRect(x+c-i,y+h-1-i,1,1);g.fillRect(x+w-1-c+i,y+h-1-i,1,1)}
+  g.fillStyle=LTC.glass;g.fillRect(x+c+1,y+1,w-2*c-2,1);g.fillRect(x+1,y+c+1,1,h-2*c-2);
+  if(ticks!==false&&w>40){for(let tx=x+8,n=0;tx<x+w-8;tx+=5,n++){g.fillStyle=n%6===0?'#7a5c30':LTC.dkgold;g.fillRect(tx,y+h-(n%6===0?4:3),1,n%6===0?3:2)}}
+  // a gold diamond at each end of the head rail
+  for(const dx of[c+1,w-c-2]){g.fillStyle=LTC.gold2;g.fillRect(x+dx,y-1,1,3);g.fillRect(x+dx-1,y,3,1)}}
+function ltPlate(g,x,y,s){const w=s.length*LTF.w+12;ltWin(g,x,y,w,15,false);ltText(g,s,x+6,y+2,LTC.name,LTC.shade);return w}
+function ltHourglass(g,x,y,t){const ph=t%2,flip=ph>1.6,k=Math.min(1,ph/1.6),G=LTC.gold2,S='#d8b878';g.fillStyle=LTC.gold;g.fillRect(x,y,7,1);g.fillRect(x,y+8,7,1);
+  g.fillStyle='#6a5a78';for(const[r,a,b]of[[1,1,5],[2,1,5],[3,2,3],[4,3,1],[5,2,3],[6,1,5],[7,1,5]])g.fillRect(x+a,y+r,b,1);
+  if(flip)return;const top=Math.round((1-k)*3),bot=Math.round(k*3);g.fillStyle=S;for(let i=0;i<top;i++)g.fillRect(x+1+(i===2?1:0),y+3-i+0,5-(i===2?2:0),1);
+  for(let i=0;i<bot;i++)g.fillRect(x+1,y+7-i,5,1);if(k<1)g.fillRect(x+3,y+4,1,2)}
+function ltHand(g,x,y,c){g.fillStyle=c;g.fillRect(x,y+2,5,1);g.fillRect(x+4,y+1,1,3);g.fillRect(x+5,y+2,1,1);g.fillRect(x-1,y+1,1,3)}
+function ltPortraitRing(g,cx,cy,r){g.fillStyle=LTC.edge;g.beginPath();g.arc(cx,cy,r+2,0,6.283);g.fill();
+  const gl=g.createRadialGradient(cx,cy-3,1,cx,cy,r);gl.addColorStop(0,'#6a3a6a');gl.addColorStop(.55,'#2e1636');gl.addColorStop(1,'#120a1a');g.fillStyle=gl;g.beginPath();g.arc(cx,cy,r,0,6.283);g.fill();
+  const pt=PX.sov&&PX.sov.port;if(pt){g.save();g.beginPath();g.arc(cx,cy,r-1,0,6.283);g.clip();const s=Math.min(1,(r*2)/Math.max(pt.width,pt.height));
+    g.drawImage(pt,Math.round(cx-pt.width*s/2),Math.round(cy-pt.height*s/2+2),Math.round(pt.width*s),Math.round(pt.height*s));g.restore()}
+  ltRing(g,cx,cy,r,LTC.gold);ltRing(g,cx,cy,r+1,LTC.dkgold);for(let i=0;i<12;i++){const a=i/12*6.283;ltPx(g,cx+Math.cos(a)*(r+2),cy+Math.sin(a)*(r+2),i%3?LTC.dkgold:LTC.gold2)}}
+function ltUI(g){const W=LST.W,H=LST.H,t=LST.t,oy=ltO()[1],b=LST.box;
+  // ???'s words: low and centred, the speaker's face in a clock ring breaking the frame
+  if(b){const bw=Math.min(W-12,330),bx=Math.round(W/2-bw/2),n=Math.max(14,Math.floor((bw-62)/LTF.w)),lines=ltWrap(b.text,n),bh=Math.max(46,18+13*lines.length),by=H-bh-8;
+    ltWin(g,bx+12,by,bw-12,bh);ltPortraitRing(g,bx+24,by+Math.round(bh/2),21);ltPlate(g,bx+52,by-8,b.who);let left=Math.floor(b.shown);
+    lines.forEach((l,i)=>{const s=l.slice(0,Math.max(0,left));left-=l.length+1;ltText(g,s,bx+54,by+11+13*i,LTC.text,LTC.shade)});
+    if(b.done)ltHourglass(g,bx+bw-14,by+bh-15,t)}
+  if(LST.battle&&!LST.black&&!b){const bt=Math.min(1,(t-LST.battleT)/.5),wy=Math.round(H-58+(1-bt)*62);
     // the turn order: the shape of the curse
-    if(!b)ltOrder(g,bt);
-    // party
-    const nar=ltNarrow(),px=nar?4:Math.min(W-8-196,Math.max(120,Math.floor(W*.36))),my=nar?wy-42:wy,mw=nar?Math.min(W-8,150):px-6,mh=nar?40:54;ltWin(g,px,wy,W-4-px,54);
-    LST.party.forEach((p,i)=>{const y=wy+4+i*12,on=LST.active===p,col=p.dead?(LST.stone?'#8a8a90':'#b0b0c0'):on?'#ffe070':'#f4f4f4';ltText(g,p.name,px+8,y,col,'#101040');
-      const hp=p.dead&&LST.stone&&LST.t-LST.stone>1.6?'STILL':ltFmt(p.hp)+'/'+ltFmt(p.max);ltText(g,hp,W-4-8-hp.length*LTF.w,y,p.dead&&LST.stone?'#9a9aa8':'#f4f4f4','#101040')});
+    ltOrder(g,bt);
+    const nar=ltNarrow(),px=nar?4:Math.min(W-8-196,Math.max(120,Math.floor(W*.36))),my=nar?wy-48:wy,mw=nar?Math.min(W-8,150):px-6,mh=nar?44:54;ltWin(g,px,wy,W-4-px,54);
+    LST.party.forEach((p,i)=>{const y=wy+4+i*12,on=LST.active===p,col=p.dead?LTC.dim:on?LTC.hot:LTC.text;ltText(g,p.name,px+9,y,col,LTC.shade);
+      const hp=p.dead&&LST.stone&&LST.t-LST.stone>1.6?'STILL':ltFmt(p.hp)+'/'+ltFmt(p.max);ltText(g,hp,W-4-9-hp.length*LTF.w,y,p.dead&&LST.stone?'#9a9aa8':LTC.text,LTC.shade)});
     // the enemy, unnamed
-    if(!LST.menu&&!nar){ltWin(g,4,wy,px-6,54);ltText(g,'???',12,wy+5,'#f4f4f4','#101040')}
-    const m=LST.menu;if(m){const w=mw,rx=12,ry=my+5;ltWin(g,4,my,w,mh);m.rect=[4,ry,w];
-      m.p.cmds.forEach(([nm,mp],i)=>{const y=ry+i*12,big=m.p.hero&&i===2,c=m.dead?'#6a6a8a':big?'#ffd877':'#f4f4f4';ltText(g,nm,rx+8,y,c,'#101040');if(mp&&!m.dead){const s=String(mp);ltText(g,s,4+w-8-s.length*LTF.w,y,m.dead?'#6a6a8a':'#b8c0e0','#101040')}});
-      if(!m.dead||Math.floor(t*3)%2){const y=ry+m.i*12+3;g.fillStyle=m.dead?'#8a8aa8':'#fff';g.fillRect(rx,y,1,5);g.fillRect(rx+1,y+1,1,3);g.fillRect(rx+2,y+2,1,1)}}}
-  // system messages
-  const s=LST.sys;if(s){const pad=s.big?12:8,lines=ltWrap(s.t,Math.floor((W-16-pad*2)/LTF.w)),w=Math.max(...lines.map(l=>l.length))*LTF.w+pad*2,h=lines.length*12+(s.big?12:8),
-    x=Math.round(W/2-w/2),y=s.small?Math.round(LST.battle?Math.max(28,oy+14):oy+60):Math.round(oy+84);ltWin(g,x,y,w,h);
-    lines.forEach((l,i)=>ltText(g,l,x+pad,y+(s.big?6:4)+i*12,s.big?'#ffe8e8':'#f4f4f4','#101040'))}
-  if(LST.seen&&!LST.battle&&t>1.5)ltText(g,'esc skip',W-60,H-14,'#6a6a8a')}
-function ltOrder(g,bt){const W=LST.W,n=7,iw=16,w=40+n*iw,x=W-4-w,y=Math.round(Math.max(4,ltO()[1]-28)-(1-bt)*30);ltWin(g,x,y,w,22);ltText(g,'NEXT',x+6,y+5,'#b8c0e0','#101040');
-  for(let i=0;i<n;i++){const who=LST.order[LST.pos+i];if(!who)continue;const ix=x+36+i*iw,iy=y+3,rv=LST.revoked.find(r=>r.i===LST.pos+i);
-    g.fillStyle=i===0?'#ffe070':'#3a4488';g.fillRect(ix,iy,15,15);g.fillStyle='#0c0820';g.fillRect(ix+1,iy+1,13,13);
+    if(!LST.menu&&!nar){ltWin(g,4,wy,px-6,54);ltText(g,'???',13,wy+5,LTC.name,LTC.shade)}
+    const m=LST.menu;if(m){const w=mw,rx=13,ry=my+5;ltWin(g,4,my,w,mh);m.rect=[4,ry,w];
+      m.p.cmds.forEach(([nm,mp],i)=>{const y=ry+i*12,big=m.p.hero&&i===2,c=m.dead?LTC.dim:big?LTC.hot:i===m.i?'#fff6e4':LTC.text;ltText(g,nm,rx+9,y,c,LTC.shade);if(mp&&!m.dead){const s=String(mp);ltText(g,s,4+w-9-s.length*LTF.w,y,LTC.mp,LTC.shade)}});
+      if(!m.dead||Math.floor(t*3)%2){ltHand(g,rx,ry+m.i*12+2+(m.dead?0:Math.round(Math.sin(t*6)*.6)),m.dead?LTC.dim:LTC.gold2)}}}
+  // system messages: a band across the dark, hung between two gold rules
+  const s=LST.sys;if(s){const lines=ltWrap(s.t,Math.floor((W-24)/LTF.w)),tw=Math.max(...lines.map(l=>l.length))*LTF.w,h=lines.length*12+(s.big?12:6),
+    y=s.small?Math.round(LST.battle?Math.max(30,oy+14):oy+60):Math.round(oy+84),bw=s.big?W:tw+56,x=Math.round(W/2-bw/2);
+    for(let i=0;i<h;i++){g.fillStyle='rgba(8,4,12,'+(s.big?.78:.7)+')';g.fillRect(x,y+i,bw,1)}
+    for(const ry of[y-1,y+h]){for(let xx=0;xx<bw;xx++){const d=Math.abs(xx-bw/2)/(bw/2),a=Math.max(0,1-d*d);if(a<=0)continue;g.globalAlpha=a;g.fillStyle=LTC.gold;g.fillRect(x+xx,ry,1,1)}g.globalAlpha=1;
+      g.fillStyle=LTC.gold2;g.fillRect(Math.round(W/2),ry-1,1,3);g.fillRect(Math.round(W/2)-1,ry,3,1)}
+    lines.forEach((l,i)=>ltText(g,l,Math.round(W/2-l.length*LTF.w/2),y+(s.big?6:3)+i*12,s.big?'#f4dcd4':LTC.text,LTC.shade))}
+  if(LST.seen&&!LST.battle&&t>1.5&&!b)ltText(g,'esc skip',W-62,H-14,LTC.dim)}
+function ltOrder(g,bt){const W=LST.W,n=7,iw=17,w=42+n*iw,x=W-4-w,y=Math.round(Math.max(5,ltO()[1]-28)-(1-bt)*30);ltWin(g,x,y,w,23,false);ltText(g,'NEXT',x+7,y+5,LTC.name,LTC.shade);
+  for(let i=0;i<n;i++){const who=LST.order[LST.pos+i];if(!who)continue;const ix=x+38+i*iw,iy=y+4,rv=LST.revoked.find(r=>r.i===LST.pos+i);
+    g.fillStyle=i===0?LTC.gold2:LTC.glass;g.fillRect(ix,iy,15,15);g.fillStyle='#0a0610';g.fillRect(ix+1,iy+1,13,13);
     const img=ltIcon(who);let dy=0,al=1;if(rv){const k=LST.t-rv.t0;dy=Math.max(0,k-.25)*40;al=Math.max(0,1-Math.max(0,k-.25)*2)}
     if(img){g.globalAlpha=al;g.drawImage(img,ix+1,iy+1+Math.round(dy));g.globalAlpha=1}
     if(rv&&LST.t-rv.t0<.5){g.fillStyle='#ff3a3a';for(let j=0;j<13;j++){g.fillRect(ix+1+j,iy+1+j,1,1);g.fillRect(ix+13-j,iy+1+j,1,1)}}}}
