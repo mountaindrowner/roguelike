@@ -1,5 +1,7 @@
 # The Curse of the Turn: story proposal
 
+*For the world itself (geography, history, peoples) see WORLD.md and world_map.png.*
+
 A working draft. Anything marked **Open** is a choice for you to make; the rest is what the game now shows or what I recommend.
 
 ## In one breath
@@ -48,7 +50,7 @@ Cindermaw is **not** the big bad. He is the boss who closes the opening act: the
 **Where he appears.**
 - *End of Chapter One (already in the game):* Lantern Night. His eye opens over Tumbledown's clock tower, ember-red with a cat's slit, and he says one word: *"...TICK."*
 - *The Mistlands arc:* the crack in the hour leads north, toward his roost in the ashes of the fallen clock.
-- *The fight:* his roost, a crater of black glass and brass gears, with statues standing in the ash.
+- *The fight:* his roost, **Heartfall Crater** in the Ashfall (Hour XII on the world map, WORLD.md): a crater of black glass and brass gears, with statues standing in the ash.
 
 ### His look
 
