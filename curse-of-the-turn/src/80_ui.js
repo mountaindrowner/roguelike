@@ -174,7 +174,7 @@ function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,
 function startChapter(name){
   party=[mkHero(STARTERS[selH],name)];setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={};qs={};mstates={};kills={};
   clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];state='play';showHud(true);partySig='';abSig='';
-  for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];loadMap('road','start');hud()}
+  for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];loadMap('road','start');party[0].wake=T;cutscene='wake';later(4,()=>{if(cutscene==='wake')cutscene=null});hud()}
 function gameOver(){if(state==='title')return;state='over';targeting=null;travel=null;hideInfo();tPrompt();const has=!!localStorage.getItem(SAVE_KEY);
   $('endBox').innerHTML='<h2 style="color:#ff6a5a">THE HOUR TAKES YOU</h2><div class="sub">Your whole party has fallen, the last to '+esc(killer)+'. Stone creeps in at the edges of the world...</div><div class="sub">...but the Turn-Stone remembers where you last rested.</div>'+(has?'<button class="btn" id="ldB">Wake at your last save</button>':'')+'<button class="btn alt" id="ttB">Title</button>';
   $('end').classList.add('on');if(has)$('ldB').onclick=()=>{$('end').classList.remove('on');loadGame()};$('ttB').onclick=()=>toTitle()}

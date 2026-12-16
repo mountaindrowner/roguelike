@@ -35,12 +35,13 @@ function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=
 
 // ================= the prologue on the Petal Road =================
 function prologue(){flags.prologue=1;qs.main=0;
-  later(.6,()=>story([['narr','Long ago, the Sun-Clock kept the hours. Then the dragon Cindermaw broke it, and the hours broke with it.'],
-   ['narr','Now the world only moves when someone acts. Take a step, and the world takes one too. Stand still, and so does everything else.'],
-   ['narr','Most folk got used to it. Some stopped taking turns altogether. They went Still, and the stone crept over them.'],
-   ['narr','You are a traveller on the Petal Road, and you have never once stood still for long.'],
-   ['tock','Oh! Oh oh oh. You MOVED! On your own! Nobody moves on their own out here anymore!'],
+  later(4.1,()=>story([['narr','Stone. Then a crack of light. Then breath.'],
+   ['narr','You wake on a road you don\'t know. Petals are falling. You cannot say how long you stood here.'],
+   ['narr','The world has changed. Nothing moves unless someone acts: take a step, and the world takes one too. Stand still, and so does everything else.'],
+   ['narr','Folk here say a dragon called Cindermaw broke the Sun-Clock, long ago. You remember it differently. A hooded figure. A light.'],
+   ['tock','Oh! Oh oh oh. You MOVED! You were STONE a second ago, and now you MOVED! Nobody moves on their own out here anymore!'],
    ['tock','I\'m Tock. I\'m a wisp, so I\'m Unbound: wind and water and wisps never learned to wait their turn. You do, though. Every step you take, the world takes one too.'],
+   ['tock','Some folk stop taking turns altogether. They go Still, and the stone creeps over them. You\'re the first I\'ve ever seen come BACK.'],
    ['tock','The road goes north to Tumbledown. Walk with the arrow keys or WASD, or click where you want to go. Click on anything to look at it.'],
    ['tock','And {name}? Watch the cart up ahead. The bandits on this road have been very, very bored.']]))}
 function afterAmbush(){inv.stoneMax=Math.max(1,inv.stoneMax);inv.stones=inv.stoneMax;hud();

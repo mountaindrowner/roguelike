@@ -1,7 +1,8 @@
 // ================= Prologue: The Last Turn =================
-// The game opens at its ending. A party at the height of its power stands on a ruined dais before ???, beneath a
-// broken Sun-Clock. ??? speaks; the party fights; when the hero reaches for the decisive blow, ??? takes away the
-// hero's turn, and the hero goes Still. Black. Silence. BEFORE THE END. Then Chapter One begins.
+// The story starts at the moment the world broke. A party at the height of its power stands on a ruined dais before ???,
+// beneath the Sun-Clock. ??? speaks; the party fights; when the hero reaches for the decisive blow, ??? takes away the
+// hero's turn, then brings down the light. The party turns to stone, the Sun-Clock breaks, the whole world begins to
+// take turns, and the stone heroes are thrown to the ends of the earth. Some time later, Chapter One: the hero wakes.
 // Drawn at a low resolution and scaled up with hard pixels, with its own pixel font (97a_ltfont.js) and its own sound.
 const LST={on:false,t:0,W:400,H:250,s:3,cv:null,ctx:null,lo:null,g:null,cb:null,skip:false,font:null,tint:{},
   sky:null,skyT:-1,stage:null,stageKey:'',rocks:[],party:[],sov:null,box:null,menu:null,sys:null,nums:[],fx:[],order:[],pos:0,
@@ -22,13 +23,13 @@ function ltStart(name,hid,cb){audio();state='prologue';showHud(false);LST.on=tru
     document.body.appendChild(c);LST.cv=c;LST.ctx=c.getContext('2d');c.addEventListener('pointerdown',ltTap)}
   if(!LST.font){LST.font=new Image();LST.font.src=LTF.src}
   LST.cv.style.display='block';ltResize();
-  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,seen:localStorage.getItem('cott_lt')==='1'});
+  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,seen:localStorage.getItem('cott_lt')==='1'});
   const hspr=HD(hid).spr;
   LST.party=[{id:'grell',px:'orc',name:'Grell',hp:4120,mp:96,cmds:[['Attack',0],['Worldbreaker',40],['Roar of Iron',24]],dx:-57},
     {id:'hero',px:hspr,name:(name||'Traveller').slice(0,9),hp:3280,mp:412,cmds:LT_CMDS[hid]||LT_CMDS.fighter,dx:-19,hero:1},
     {id:'pip',px:'dwarf',name:'Pip',hp:2960,mp:288,cmds:[['Attack',0],['Brass Thunder',36],['Overclock',50]],dx:19},
     {id:'ashlow',px:'tiefling',name:'Ashlow',hp:2710,mp:520,cmds:[['Attack',0],['Ashen Litany',64],['Benediction',48]],dx:57}];
-  for(const p of LST.party){p.max=p.hp;p.off=0;p.atk=-1;p.flip=p.dx>0}
+  for(const p of LST.party){p.max=p.hp;p.off=0;p.atk=-1;p.flip=p.dx>0;p.stone=0;p.stoneAt=0;p.fly=null;p.flown=0}
   LST.sov={anim:'idle',a0:0,white:0};
   LST.order=[];for(let i=0;i<6;i++)LST.order.push('grell','pip','sov','ashlow','hero');LST.pos=0;
   ltRocks();ltScript().catch(e=>{if(e!=='skip')console.error(e)})}
@@ -83,9 +84,25 @@ async function ltRevoke(p){const c=await ltChoose(p);ltCheck();LST.active=null;L
   const r=await Promise.race([ltChoose(p),ltWait(5.5).then(()=>-1)]);ltCheck();
   LST.sys={t:'There will be no next turn.',t0:LST.t,big:1};if(r===-1)ltSfx('deny');await ltWait(2.4);LST.menu=null;LST.active=null;LST.sys=null;ltCheck();
   await ltWait(1.4);await ltSay('Now...');ltCheck();await ltWait(1.6);ltCheck();await ltSay('Your turn is over.');ltCheck();
-  // ???'s turn: a hand of the clock points, and the hero goes Still
-  await ltWait(.8);LST.line=LST.t;ltSfx('line');await ltWait(1.3);LST.stone=LST.t;ltSfx('stone');await ltWait(3.0);LST.line=0;ltAudioStop(1.5);await ltWait(2.2)}
-async function ltEnding(){LST.black=LST.t;ltAudioStop(0);await ltWait(2.6);LST.title=LST.t;await ltWait(6.2)}
+  // ???'s turn. The light gathers in the halo...
+  await ltWait(.7);ltCheck();LST.charge=LST.t;LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=6;ltAudioStop(2.8);ltSfx('gather');await ltWait(3.0);ltCheck();
+  // ...and comes down on the hero
+  const h=LST.party.find(q=>q.hero);LST.beam=LST.t;LST.ringT=0;LST.flash=1;LST.shake=10;LST.charge=0;ltSfx('beam');
+  await ltWait(.45);h.stone=LST.t;h.dead=1;await ltWait(1.35);ltCheck();
+  // the stillness runs out of the hero and takes the others where they stand
+  LST.wave=LST.t;ltSfx('wave');for(const q of LST.party)if(!q.hero)q.stoneAt=LST.t+Math.abs(q.dx-h.dx)/115;
+  await ltWait(.9);LST.beamOff=LST.t;LST.sov.a0=LST.t-6/5.5;LST.sov.hold=0;await ltWait(1.4);ltCheck();
+  // the Sun-Clock breaks, and the world begins to take turns
+  LST.shatter=LST.t;LST.shake=7;LST.flash=.6;ltSfx('shatter');await ltWait(1.6);ltCheck();
+  LST.pulse=LST.t;LST.stepped=LST.t;LST.stepN=-1;LST.flash=.4;ltSfx('curse');await ltWait(2.4);ltCheck();
+  await ltSay('Let the whole world wait its turn.');ltCheck();await ltWait(.9);ltCheck();
+  // what is left of them is thrown to the ends of the world
+  const dirs=[[-1.15,-1],[-.15,-1.4],[.7,-1.25],[1.2,-.85]];
+  LST.party.forEach((q,i)=>{q.fly={t0:LST.t+i*.22,vx:dirs[i][0]*175,vy:dirs[i][1]*150,vr:(i%2?1:-1)*(2.5+i)}});
+  await ltWait(2.6);LST.fade=LST.t;await ltWait(1.8)}
+async function ltEnding(){LST.black=LST.t;LST.stepped=0;LST.ticking=false;await ltWait(2.2);
+  for(const s of['Stone, scattered to the far corners of the world.','Time passed. How much, no one can say.']){ltCheck();LST.card={s,t0:LST.t};await ltWait(5.4)}
+  LST.card=null;await ltWait(1.0)}
 
 // ---------- input ----------
 function ltKey(k,e){e.preventDefault();if(k==='escape'){ltSkip();return}
@@ -109,28 +126,48 @@ function ltFrame(dt){if(!LST.on)return;LST.t+=dt;const t=LST.t;
     else if(t-f.t0>f.d)LST.fx.splice(i,1)}
   for(let i=LST.nums.length-1;i>=0;i--)if(t-LST.nums[i].t0>1.3)LST.nums.splice(i,1);
   if(LST.ticking&&t>=LST.tick){LST.tick=Math.ceil(t)+.0001;ltSfx(Math.floor(t)%2?'tick':'tock')}
-  LST.shake=Math.max(0,LST.shake-dt*10);
-  const tgt=LST.frozen?.85:LST.stone?Math.max(LST.desatHold||0,.7):LST.desatHold||0;LST.desat+=(tgt-LST.desat)*Math.min(1,dt*(LST.frozen?4:1.5));
+  LST.shake=Math.max(0,LST.shake-dt*10);ltRevokeFrame(t,dt);
+  const tgt=LST.frozen?.85:LST.beam?.92:LST.desatHold||0;LST.desat+=(tgt-LST.desat)*Math.min(1,dt*(LST.frozen?4:1.5));
   ltDraw()}
 // time as the scene sees it: it stops when the hero's turn is taken
-const ltT=()=>LST.frozen?LST.frozen:LST.t;
+// ...and after the curse, it no longer flows: it steps, a turn at a time
+const ltT=()=>LST.frozen?LST.frozen:LST.stepped?LST.stepped+Math.floor((LST.t-LST.stepped)*1.5)/1.5:LST.t;
+const LT_PC=['#fff4d0','#ffd060','#ff6a8a','#c080ff','#ffffff','#ffb040'];
+function ltRevokeFrame(t,dt){const h=LST.party.find(q=>q.hero),hx=200+h.dx,hy=LT_PY-18,tx=200,ty=64-LST.rise;
+  if(LST.charge){const k=Math.min(1,(t-LST.charge)/3);LST.rise=k*5;LST.shake=Math.max(LST.shake,k*k*3.5);LST.spin+=dt*(2+k*k*70);
+    for(let i=0;i<2+k*10;i++){const a=Math.random()*6.283,r=130+Math.random()*150;LST.parts.push({k:'in',x:200+Math.cos(a)*r*1.3,y:64+Math.sin(a)*r*.8,vx:-Math.sin(a)*70,vy:Math.cos(a)*70,t0:t,life:3,c:LT_PC[(Math.random()*LT_PC.length)|0]})}
+    if(Math.random()<.4+k)LST.parts.push({k:'lift',x:110+Math.random()*180,y:132+Math.random()*100,vx:(Math.random()-.5)*4,vy:-6-Math.random()*22,t0:t,life:1.8,c:Math.random()<.5?'#8e7ca6':'#6a5a7e'})}
+  if(LST.beam&&!LST.beamOff){if(t-LST.ringT>.22){LST.ringT=t;LST.rings.push({x:hx,y:LT_PY+1,t0:t})}
+    for(let i=0;i<9;i++)LST.parts.push({k:'spark',x:hx+(Math.random()-.5)*8,y:hy+8,vx:(Math.random()-.5)*300,vy:-Math.random()*190-20,t0:t,life:.4+Math.random()*.6,c:LT_PC[(Math.random()*4)|0]});
+    LST.shake=Math.max(LST.shake,3)}
+  for(const q of LST.party){if(q.stoneAt&&!q.stone&&t>=q.stoneAt){q.stone=t;q.dead=1;ltSfx('petrify')}
+    if(q.fly&&!q.flown&&t>=q.fly.t0){q.flown=1;LST.shake=Math.max(LST.shake,4);ltSfx('crack');
+      for(let i=0;i<16;i++)LST.parts.push({k:'debris',x:200+q.dx+(Math.random()-.5)*12,y:LT_PY-10-Math.random()*20,vx:(Math.random()-.5)*160,vy:-Math.random()*150,t0:t,life:1.2,c:Math.random()<.5?'#9a9aa4':'#6a6a74'})}}
+  if(LST.stepped){const n=Math.floor((t-LST.stepped)*1.5);if(n!==LST.stepN){LST.stepN=n;ltSfx('clunk')}}
+  for(let i=LST.parts.length-1;i>=0;i--){const q=LST.parts[i],age=t-q.t0;if(age>q.life){LST.parts.splice(i,1);continue}
+    if(q.k==='in'){const dx=tx-q.x,dy=ty-q.y,d=Math.hypot(dx,dy)||1;if(d<5){LST.parts.splice(i,1);continue}const acc=260+age*520;q.vx+=dx/d*acc*dt;q.vy+=dy/d*acc*dt;q.vx*=1-dt*1.4;q.vy*=1-dt*1.4}
+    else if(q.k==='spark')q.vy+=280*dt;else if(q.k==='debris')q.vy+=320*dt;else if(q.k==='lift')q.vy-=6*dt;else if(q.k==='trail')q.vy+=20*dt;
+    q.px=q.x;q.py=q.y;q.x+=q.vx*dt;q.y+=q.vy*dt}
+  if(LST.parts.length>1600)LST.parts.splice(0,LST.parts.length-1600)}
 
 // ---------- drawing ----------
 function ltDraw(){const g=LST.g,W=LST.W,H=LST.H,t=LST.t;g.imageSmoothingEnabled=false;
-  if(LST.black){g.fillStyle='#000';g.fillRect(0,0,W,H);if(LST.title)ltTitle(g);ltBlit();return}
+  if(LST.black){g.fillStyle='#000';g.fillRect(0,0,W,H);ltCard(g);ltBlit();return}
   const[ox,oy]=ltO(),sh=LST.shake>0?Math.round((Math.random()-.5)*LST.shake):0;
   g.drawImage(ltSky(),0,0);
   g.save();g.translate(ox+sh,oy);
-  ltClockDraw(g);ltRocksDraw(g,0);g.drawImage(ltStage(),-ox,-oy);ltRocksDraw(g,1);
+  if(LST.shatter)ltShatterDraw(g);else ltClockDraw(g);ltRocksDraw(g,0);g.drawImage(ltStage(),-ox,-oy);ltRocksDraw(g,1);
   for(const p of LST.party)ltHeroDraw(g,p);
   g.restore();
+  if(LST.charge){const k=Math.min(1,(t-LST.charge)/3);g.fillStyle='rgba(30,0,18,'+(k*.4).toFixed(3)+')';g.fillRect(0,0,W,H)}
   // the colour drains from everything except ???
   if(LST.desat>.01){g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.globalAlpha=Math.min(1,LST.desat);g.fillRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over';
     if(LST.frozen){g.fillStyle='rgba(40,20,60,'+(.18*LST.desat).toFixed(3)+')';g.fillRect(0,0,W,H)}}
-  g.save();g.translate(ox+sh,oy);ltSovDraw(g);ltLineDraw(g);ltFxDraw(g);ltNumsDraw(g);g.restore();
+  g.save();g.translate(ox+sh,oy);ltRingsDraw(g);if(LST.shatter)ltShatterDraw(g,1);ltSovDraw(g);ltChargeDraw(g);ltBeamDraw(g);ltPartsDraw(g);ltPulseDraw(g);ltFxDraw(g);ltNumsDraw(g);g.restore();
   if(LST.flash>0){g.fillStyle='rgba(255,255,255,'+LST.flash.toFixed(2)+')';g.fillRect(0,0,W,H);LST.flash=Math.max(0,LST.flash-.08)}
   ltUI(g);
   if(t<1.4){g.fillStyle='rgba(0,0,0,'+(1-t/1.4).toFixed(3)+')';g.fillRect(0,0,W,H)}
+  if(LST.fade){g.fillStyle='rgba(0,0,0,'+Math.min(1,(t-LST.fade)/1.6).toFixed(3)+')';g.fillRect(0,0,W,H)}
   ltBlit()}
 function ltBlit(){const c=LST.ctx,s=LST.s;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.fillStyle='#000';c.fillRect(0,0,cw,ch);c.drawImage(LST.lo,0,0,LST.W*s,LST.H*s)}
 
@@ -161,7 +198,7 @@ function ltClockDraw(g){const cx=200,cy=64,R=66,gold='#b8904a',dk='#6a4e26',hi='
   for(let i=0;i<60;i++){const a=i/60*6.283-1.5708,r1=R-5,r2=i%5?R-7:R-9;if(i%5===0)continue;ltPx(g,cx+Math.cos(a)*r2,cy+Math.sin(a)*r2,dk)}
   for(let i=0;i<12;i++){const a=i/12*6.283-1.5708;if(i===4)continue;ltNumeral(g,LT_RN[i],cx+Math.cos(a)*(R-11),cy+Math.sin(a)*(R-11),i%3?dk:gold)}
   // hands: a minute to twelve
-  const ha=-1.5708-.0087*6,ma=-1.5708-.1047;ltLine(g,cx,cy,cx+Math.cos(ha)*R*.42,cy+Math.sin(ha)*R*.42,gold,2);ltLine(g,cx,cy,cx+Math.cos(ma)*R*.74,cy+Math.sin(ma)*R*.74,hi,1);
+  const sp=LST.spin||0,ha=-1.5708-.0087*6-sp/12,ma=-1.5708-.1047-sp;ltLine(g,cx,cy,cx+Math.cos(ha)*R*.42,cy+Math.sin(ha)*R*.42,gold,2);ltLine(g,cx,cy,cx+Math.cos(ma)*R*.74,cy+Math.sin(ma)*R*.74,hi,1);
   // the crack
   const crk=[[R*.95,-.62],[R*.7,-.55],[R*.52,-.7],[R*.3,-.5],[R*.1,-.9],[0,0],[R*.22,2.45],[R*.4,2.6],[R*.62,2.5],[R*.8,2.66],[R*1.02,2.6]];
   for(let i=0;i<crk.length-1;i++){const[a1,b1]=crk[i],[a2,b2]=crk[i+1];ltLine(g,cx+Math.cos(b1)*a1,cy+Math.sin(b1)*a1,cx+Math.cos(b2)*a2,cy+Math.sin(b2)*a2,'#12060c',1)}
@@ -205,9 +242,12 @@ function ltStage(){const W=LST.W,H=LST.H,key=W+'x'+H;if(LST.stage&&LST.stageKey=
 // party: seen from behind, facing ???. They breathe until time stops.
 function ltHeroDraw(g,p){const C=PX[p.px];if(!C)return;const tt=ltT(),x=200+p.dx,y=LT_PY-Math.round(p.off);
   let f=C.rot.n?C.rot.n[0]:C.rot.ne[0];if(p.atk>=0&&C.attack&&C.attack.ne){const i=Math.floor((tt-p.atk)*14);if(i<C.attack.ne.length)f=C.attack.ne[i]}
-  const bob=LST.frozen||p.dead?0:Math.round(Math.sin(tt*1.6+p.dx)*.5+.5);
+  const bob=LST.frozen||p.dead||LST.stepped?0:Math.round(Math.sin(tt*1.6+p.dx)*.5+.5);
   g.fillStyle='rgba(10,4,16,.45)';g.beginPath();g.ellipse(x,y+1,9,3,0,0,6.283);g.fill();
-  let img=f;if(LST.stone&&p.hero){const k=Math.min(1,(LST.t-LST.stone)/2.6),st=stoneOf(f),cut=Math.round(f.height*(1-k));ltSpr(g,f,x,y,p.flip,bob);
+  if(p.fly&&LST.t>=p.fly.t0){const k=LST.t-p.fly.t0,X=x+p.fly.vx*k,Y=y+p.fly.vy*k+60*k*k,sc=Math.max(.15,1-k*.4),st=stoneOf(f);
+    g.save();g.translate(Math.round(X),Math.round(Y-(f.height-f.fp)/2));g.rotate(p.fly.vr*k);g.scale(sc,sc);g.drawImage(st,-f.width/2,-f.height/2);g.restore();
+    if(k<2.5)for(let i=0;i<2;i++)LST.parts.push({k:'trail',x:X+(Math.random()-.5)*6,y:Y-10+(Math.random()-.5)*6,vx:0,vy:0,t0:LST.t,life:.6,c:Math.random()<.5?'#8a8a94':'#5a5a64'});return}
+  let img=f;if(p.stone){const k=Math.min(1,(LST.t-p.stone)/(p.hero?.9:.4)),st=stoneOf(f),cut=Math.round(f.height*(1-k));if(k>=1){ltSpr(g,st,x,y,p.flip,0);return}ltSpr(g,f,x,y,p.flip,bob);
     g.save();g.beginPath();g.rect(x-f.width,y-f.height+f.fp+cut-1-bob,f.width*2,f.height);g.clip();ltSpr(g,st,x,y,p.flip,bob);g.restore();
     if(k<1&&Math.random()<.5)LST.fx.push({k:'dust',x:x+(Math.random()-.5)*14,y:y-(f.height-f.fp)+cut+bob,t0:LST.t,d:.7,vx:(Math.random()-.5)*8});return}
   ltSpr(g,img,x,y,p.flip,bob);
@@ -215,13 +255,64 @@ function ltHeroDraw(g,p){const C=PX[p.px];if(!C)return;const tt=ltT(),x=200+p.dx
 function ltSpr(g,f,x,y,flip,bob){const X=Math.round(x-f.width/2),Y=Math.round(y-(f.height-f.fp)-(bob||0));if(flip){g.save();g.translate(X+f.width,Y);g.scale(-1,1);g.drawImage(f,0,0);g.restore()}else g.drawImage(f,X,Y)}
 // ???: barely moving. Only the halo glints, until the hand comes out of the sleeve.
 function ltSovDraw(g){const C=PX.sov;if(!C)return;const S=LST.sov,t=LST.t;let f=C.rot.s[0];
-  if(S.anim==='revoke'&&C.revoke&&C.revoke.s){const i=Math.floor((t-S.a0)*5.5);if(i<C.revoke.s.length)f=C.revoke.s[i];else{S.anim='idle'}}
+  if(S.anim==='revoke'&&C.revoke&&C.revoke.s){let i=Math.floor((t-S.a0)*5.5);if(S.hold)i=Math.min(i,S.hold);if(i<C.revoke.s.length)f=C.revoke.s[i];else{S.anim='idle'}}
   else if(C.idle&&C.idle.s){f=C.idle.s[Math.floor(t*4)%C.idle.s.length]}
-  g.fillStyle='rgba(6,2,10,.5)';g.beginPath();g.ellipse(200,124,26,5,0,0,6.283);g.fill();ltSpr(g,f,200,124,false,0);
-  if(S.white&&t-S.white<.12){g.globalCompositeOperation='lighter';g.globalAlpha=.55;ltSpr(g,f,200,124,false,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}}
-// the hand of the clock, pointing at the hero
-function ltLineDraw(g){if(!LST.line)return;const k=Math.min(1,(LST.t-LST.line)/1.1),h=LST.party.find(p=>p.hero),x1=200,y1=64,x2=200+h.dx,y2=LT_PY-30,
-  xe=x1+(x2-x1)*k,ye=y1+(y2-y1)*k;ltLine(g,x1,y1,xe,ye,'#e8c47a',1);ltLine(g,x1+1,y1,xe+1,ye,'#8a6a32',1);ltPx(g,xe,ye,'#fff')}
+  const ry=124-Math.round(LST.rise||0);g.fillStyle='rgba(6,2,10,.5)';g.beginPath();g.ellipse(200,124,26,5,0,0,6.283);g.fill();ltSpr(g,f,200,ry,false,0);
+  if(S.white&&t-S.white<.12){g.globalCompositeOperation='lighter';g.globalAlpha=.55;ltSpr(g,f,200,ry,false,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}}
+// the gathering: light pulled into the halo, spokes turning, a hairline that finds the hero and will not let go
+function ltChargeDraw(g){if(!LST.charge)return;const t=LST.t,k=Math.min(1,(t-LST.charge)/3),h=LST.party.find(p=>p.hero),x0=200,y0=64-LST.rise;
+  g.save();g.globalCompositeOperation='lighter';const r=6+k*k*34,gr=g.createRadialGradient(x0,y0,0,x0,y0,r);
+  gr.addColorStop(0,'rgba(255,250,230,'+(.5+.5*k).toFixed(3)+')');gr.addColorStop(.35,'rgba(255,200,90,'+(.55*k).toFixed(3)+')');gr.addColorStop(1,'rgba(160,60,200,0)');
+  g.fillStyle=gr;g.beginPath();g.arc(x0,y0,r,0,6.283);g.fill();
+  for(let i=0;i<10;i++){const a=i/10*6.283+t*(1+k*7);g.globalAlpha=.2+.55*k;ltLine(g,x0+Math.cos(a)*r*.45,y0+Math.sin(a)*r*.45,x0+Math.cos(a)*(r*1.25+6),y0+Math.sin(a)*(r*1.25+6),'#ffe8a0',1)}
+  if(k>.3&&Math.random()<.35+k*.65){g.globalAlpha=.3+.6*k;ltLine(g,x0,y0,200+h.dx+(Math.random()-.5)*2,LT_PY-18,k>.8?'#ffffff':'#ff7a5a',1)}
+  g.restore()}
+// the light itself
+function ltBeamDraw(g){if(!LST.beam)return;const t=LST.t,bt=t-LST.beam,off=LST.beamOff?Math.min(1,(t-LST.beamOff)/.8):0;if(off>=1)return;
+  const h=LST.party.find(p=>p.hero),x0=200,y0=64-LST.rise,x1=200+h.dx,y1=LT_PY-18,grow=Math.min(1,bt/.1),
+    W0=Math.max(.5,(bt<.3?24-bt*36:13)*grow*(1-off*off)*(1+.2*Math.sin(t*73)+.12*Math.sin(t*41)));
+  g.save();g.globalCompositeOperation='lighter';g.lineCap='round';g.lineJoin='round';
+  const n=18,pts=[];for(let i=0;i<=n;i++){const k=i/n,j=i===0||i===n?0:(Math.random()-.5)*W0*.4;pts.push([x0+(x1-x0)*k+j,y0+(y1-y0)*k])}
+  const layer=(w,col,a)=>{g.strokeStyle=col;g.globalAlpha=a;g.lineWidth=Math.max(1,w);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const q of pts)g.lineTo(q[0],q[1]);g.stroke()};
+  layer(W0*3.6,'#5a18b0',.28);layer(W0*2.4,'#ff2a5a',.38);layer(W0*1.4,'#ffb030',.75);layer(W0*.75,'#fff2c8',.95);layer(W0*.32,'#ffffff',1);
+  // rings of light running down the beam
+  g.lineWidth=1;for(let i=0;i<7;i++){const u=(bt*2.6+i/7)%1,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u;g.globalAlpha=.65*(1-off);g.strokeStyle=i%2?'#ffe8a0':'#ff9ab8';g.beginPath();g.ellipse(x,y,W0*1.5,W0*.45,0,0,6.283);g.stroke()}
+  // lightning thrown off the sides
+  for(let b=0;b<2;b++)if(Math.random()<.55*(1-off)){const u=.15+Math.random()*.8;let x=x0+(x1-x0)*u,y=y0+(y1-y0)*u;const dir=Math.random()<.5?-1:1,len=4+((Math.random()*5)|0);
+    g.globalAlpha=.9;g.strokeStyle=Math.random()<.5?'#ffffff':'#d8a0ff';g.beginPath();g.moveTo(x,y);for(let s=0;s<len;s++){x+=dir*(5+Math.random()*7);y+=(Math.random()-.4)*9;g.lineTo(x,y)}g.stroke()}
+  // blaze at both ends
+  for(const[x,y,r]of[[x1,y1+4,30+W0*2],[x0,y0,16+W0]]){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,'+(.95*(1-off)).toFixed(3)+')');gr.addColorStop(.3,'rgba(255,200,110,'+(.6*(1-off)).toFixed(3)+')');gr.addColorStop(1,'rgba(200,40,120,0)');
+    g.globalAlpha=1;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}
+  g.restore()}
+// shockwaves rolling over the floor, and the grey ring of stillness that follows them
+function ltRingsDraw(g){const t=LST.t;g.save();g.globalCompositeOperation='lighter';g.lineWidth=2;
+  for(let i=LST.rings.length-1;i>=0;i--){const r=LST.rings[i],k=(t-r.t0)/1.1;if(k>1){LST.rings.splice(i,1);continue}const rx=8+k*200;g.strokeStyle='rgba(255,210,140,'+(.7*(1-k)).toFixed(3)+')';g.beginPath();g.ellipse(r.x,r.y,rx,rx*.26,0,0,6.283);g.stroke()}
+  g.restore();
+  if(LST.wave){const k=(t-LST.wave)/1.7;if(k<1){const h=LST.party.find(p=>p.hero),rx=6+k*195;g.lineWidth=3;g.strokeStyle='rgba(205,205,215,'+(1-k).toFixed(3)+')';g.beginPath();g.ellipse(200+h.dx,LT_PY+1,rx,rx*.3,0,0,6.283);g.stroke();
+    g.lineWidth=1;g.strokeStyle='rgba(255,255,255,'+(.6*(1-k)).toFixed(3)+')';g.beginPath();g.ellipse(200+h.dx,LT_PY+1,rx*.9,rx*.27,0,0,6.283);g.stroke()}}}
+function ltPartsDraw(g){g.save();for(const q of LST.parts){const k=(LST.t-q.t0)/q.life,add=q.k==='in'||q.k==='spark';g.globalCompositeOperation=add?'lighter':'source-over';
+  g.globalAlpha=q.k==='in'?Math.min(1,k*4):q.k==='trail'?.6*(1-k):1-k*k;if(add&&q.px!=null)ltLine(g,q.px,q.py,q.x,q.y,q.c,1);else{g.fillStyle=q.c;g.fillRect(Math.round(q.x),Math.round(q.y),q.k==='debris'?2:1,q.k==='debris'?2:1)}}
+  g.restore()}
+// the curse taking hold: a dial the size of the world sweeps outward, and everything it passes begins to wait its turn
+function ltPulseDraw(g){if(!LST.pulse)return;const k=(LST.t-LST.pulse)/1.9;if(k>1)return;const r=8+k*540,a=1-k;
+  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;ltRing(g,200,64,r,'#ffffff');g.globalAlpha=a*.6;ltRing(g,200,64,r*.95,'#ffd877');
+  for(let i=0;i<60;i++){const an=i/60*6.283,l=i%5?5:12;g.globalAlpha=a;ltLine(g,200+Math.cos(an)*r,64+Math.sin(an)*r,200+Math.cos(an)*(r-l),64+Math.sin(an)*(r-l),i%5?'#e8c47a':'#ffffff',1)}
+  g.restore()}
+// the Sun-Clock breaking into its twelve hours
+function ltShatterDraw(g,fx){if(!LST.clockC){const c=document.createElement('canvas');c.width=400;c.height=150;ltClockDraw(c.getContext('2d'));LST.clockC=c}
+  const k=ltT()-LST.shatter,cx=200,cy=64;
+  for(let i=0;i<12;i++){const a0=i/12*6.283+.13,a1=(i+1)/12*6.283+.13,am=(a0+a1)/2,sp=(i*37%11)/11,d=k*(26+sp*30)+k*k*(14+sp*18),rot=(i%2?1:-1)*k*(.2+sp*.45);
+    g.save();g.globalAlpha=Math.max(0,1-Math.max(0,k-2)/3);g.translate(cx+Math.cos(am)*d,cy+Math.sin(am)*d+k*k*5);g.rotate(rot);g.translate(-cx,-cy);
+    if(!fx){g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,82,a0,a1);g.closePath();g.clip();g.drawImage(LST.clockC,0,0);g.restore();continue}
+    // the break glows white-hot along each wedge's edges, then cools
+    const hot=Math.max(0,1-k/1.6);if(hot>0){g.globalAlpha=hot;const c1=k<.35?'#ffffff':'#ffd877';for(const a of[a0,a1])ltLine(g,cx+Math.cos(a)*6,cy+Math.sin(a)*6,cx+Math.cos(a)*66,cy+Math.sin(a)*66,c1,k<.5?2:1);
+      for(let a=a0;a<a1;a+=.03)ltPx(g,cx+Math.cos(a)*66,cy+Math.sin(a)*66,c1)}
+    g.restore()}
+  if(!fx)return;
+  // the moment it breaks: a white burst and a ring of hot sparks thrown out
+  if(k<.7){const e=k/.7;g.globalAlpha=1-e;g.fillStyle='#fff8e0';const r=6+e*40;g.beginPath();g.arc(cx,cy,r*(1-e*.5),0,6.283);g.fill();
+    ltRing(g,cx,cy,20+e*110,'#ffe8a8');ltRing(g,cx,cy,16+e*96,'#ffffff');g.globalAlpha=1}
+  if(k<2.2){for(let i=0;i<48;i++){const a=i*2.399,sp=40+(i*53%29)*4,d=k*sp,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d+k*k*20;g.globalAlpha=Math.max(0,1-k/2.2);ltPx(g,x,y,i%3?'#ffd877':'#ffffff');if(k<1)ltPx(g,x-Math.cos(a),y-Math.sin(a),'#b8904a')}g.globalAlpha=1}}
 function ltFx(k,p){LST.fx.push({k,p,t0:LST.t,d:k==='heal'?1.1:k==='clock'||k==='roar'?.9:.5})}
 function ltFxDraw(g){const t=LST.t;for(const f of LST.fx){const k=(t-f.t0)/f.d;if(f.k==='step')continue;
   if(f.k==='slash'){for(let i=0;i<3;i++){const kk=k*3-i*.4;if(kk<0||kk>1)continue;ltLine(g,184+i*8,70+kk*30,212-i*6,98+kk*10-30,'#fff',1)}}
@@ -280,7 +371,7 @@ function ltUI(g){const W=LST.W,H=LST.H,t=LST.t,oy=ltO()[1],b=LST.box;
     ltOrder(g,bt);
     const nar=ltNarrow(),px=nar?4:Math.min(W-8-196,Math.max(120,Math.floor(W*.36))),my=nar?wy-48:wy,mw=nar?Math.min(W-8,150):px-6,mh=nar?44:54;ltWin(g,px,wy,W-4-px,54);
     LST.party.forEach((p,i)=>{const y=wy+4+i*12,on=LST.active===p,col=p.dead?LTC.dim:on?LTC.hot:LTC.text;ltText(g,p.name,px+9,y,col,LTC.shade);
-      const hp=p.dead&&LST.stone&&LST.t-LST.stone>1.6?'STILL':ltFmt(p.hp)+'/'+ltFmt(p.max);ltText(g,hp,W-4-9-hp.length*LTF.w,y,p.dead&&LST.stone?'#9a9aa8':LTC.text,LTC.shade)});
+      const hp=p.stone&&LST.t-p.stone>1?'STILL':ltFmt(p.hp)+'/'+ltFmt(p.max);ltText(g,hp,W-4-9-hp.length*LTF.w,y,p.stone?'#9a9aa8':LTC.text,LTC.shade)});
     // the enemy, unnamed
     if(!LST.menu&&!nar){ltWin(g,4,wy,px-6,54);ltText(g,'???',13,wy+5,LTC.name,LTC.shade)}
     const m=LST.menu;if(m){const w=mw,rx=13,ry=my+5;ltWin(g,4,my,w,mh);m.rect=[4,ry,w];
@@ -303,10 +394,9 @@ function ltOrder(g,bt){const W=LST.W,n=7,iw=17,w=42+n*iw,x=W-4-w,y=Math.round(Ma
 function ltIcon(who){const key='ic_'+who;if(LST[key])return LST[key];const px=who==='sov'?'sov':LST.party.find(p=>p.id===who).px,C=PX[px];if(!C)return null;
   const pt=C.port,c=document.createElement('canvas');c.width=c.height=13;const q=c.getContext('2d');q.imageSmoothingEnabled=false;const s=Math.min(13/pt.width,13/pt.height);
   q.drawImage(pt,Math.round(6.5-pt.width*s/2),Math.round(6.5-pt.height*s/2),Math.round(pt.width*s),Math.round(pt.height*s));return LST[key]=c}
-// the title, alone in the dark
-function ltTitle(g){const W=LST.W,H=LST.H,k=LST.t-LST.title,a=k<2.2?k/2.2:k<5?1:Math.max(0,1-(k-5)/1.1),s='BEFORE THE END';
-  if(a<=0)return;const big=document.createElement('canvas');big.width=s.length*LTF.w+2;big.height=LTF.h+2;const q=big.getContext('2d');ltText(q,s,1,1,'#e8e0d0','#3a2a1a');
-  const sc=Math.max(1,Math.min(3,Math.floor(W/(big.width*1.6))));g.globalAlpha=a;g.imageSmoothingEnabled=false;g.drawImage(big,Math.round(W/2-big.width*sc/2),Math.round(H/2-big.height*sc/2),big.width*sc,big.height*sc);g.globalAlpha=1}
+// after the dark: a line at a time, centred, fading in and out
+function ltCard(g){const c=LST.card;if(!c)return;const W=LST.W,H=LST.H,k=LST.t-c.t0,a=k<1.4?k/1.4:k<4?1:Math.max(0,1-(k-4)/1.2);if(a<=0)return;
+  const lines=ltWrap(c.s,Math.floor((W-24)/LTF.w));g.globalAlpha=a;lines.forEach((l,i)=>ltText(g,l,Math.round(W/2-l.length*LTF.w/2),Math.round(H/2-lines.length*7+i*14),'#d8d0c0','#1a1410'));g.globalAlpha=1}
 
 // ---------- sound: a low drone, a clock, and then nothing ----------
 function ltAudioStart(){if(!AC||muted)return;const now=AC.currentTime,out=AC.createGain();out.gain.setValueAtTime(0,now);out.gain.linearRampToValueAtTime(.32,now+4);
@@ -333,4 +423,12 @@ function ltSfx(k){if(!AC||muted)return;switch(k){
   case'thud':tone(48,1.2,'sine',.4,28);break;
   case'deny':tone(110,.25,'square',.1,90);tone(104,.25,'square',.08,85,.06);break;
   case'line':tone(1318,2,'sine',.06,1312);tone(659,2.2,'sine',.05);break;
-  case'stone':noise(2.8,.22,500);tone(60,2.6,'sawtooth',.06,40);break}}
+  case'stone':noise(2.8,.22,500);tone(60,2.6,'sawtooth',.06,40);break
+  case'gather':tone(40,3.1,'sawtooth',.2,170);tone(80,3.1,'square',.05,340);tone(700,3,'sine',.03,2600);for(let i=0;i<6;i++)noise(.7,.06+i*.035,300+i*320,i*.5);break
+  case'beam':noise(2.8,.55,1800);noise(.5,.6,7000);tone(62,2.6,'sawtooth',.28,28);tone(31,3,'sine',.55,22);tone(1760,2,'sine',.06,880);tone(2637,1.4,'triangle',.04,1318);break
+  case'petrify':noise(.5,.28,700);tone(130,.45,'square',.09,60);break
+  case'wave':noise(1.6,.32,480);tone(72,1.6,'sine',.32,34);break
+  case'shatter':for(let i=0;i<12;i++)tone(1800+Math.random()*3200,.3,'triangle',.05,900,i*.05);noise(.9,.45,5200);tone(110,1.1,'square',.13,40);break
+  case'curse':tone(36,3.6,'sine',.55,30);tone(73,3,'sawtooth',.13,58);noise(.25,.45,1200);break
+  case'clunk':noise(.08,.34,1500);tone(180,.14,'square',.11,90);tone(58,.32,'sine',.3,44);break
+  case'crack':noise(.35,.4,2400);noise(1.2,.18,600,.05);tone(90,.5,'square',.08,40);break}}
