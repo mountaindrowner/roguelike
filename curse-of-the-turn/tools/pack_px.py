@@ -13,7 +13,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=os.path.join(ROOT,'art','px');OUT=os.path.join(ROOT,'src','03a_pxdata.js')
 DIRS={'south-east':'se','north-east':'ne','south':'s','north':'n'}  # s and n are kept as stills (and as clips when a character has them)
 # portraits that the head-and-shoulders rule gets wrong (big winged creatures): a box on the south view
-PORT={'cindermaw':(44,34,104,96)}
+PORT={'cindermaw':(44,28,104,92)}
 def load(p):
     im=Image.open(p).convert('RGBA');a=im.split()[3].point(lambda v:255 if v>=128 else 0);im.putalpha(a);return im
 def pack_char(cid):

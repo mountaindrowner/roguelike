@@ -54,22 +54,22 @@ Cindermaw is **not** the big bad. He is the boss who closes the opening act: the
 
 | | |
 |---|---|
-| **Body** | A heavy, four-legged dragon, about three times the hero's height. He keeps his head low, like a dog guarding a bone. |
-| **Maw** | His jaws are always parted, and his throat glows like a furnace door. Embers spill out when he breathes. This is the "maw" in his name. |
-| **Horns** | Two long brass horns swept back like a clock's hour and minute hands. |
-| **Heart** | A round clock-face ember glowing through cracked obsidian chest plates. It pulses as he breathes. |
-| **Wings** | Tattered and ash-grey, with burning holes; usually folded half open. |
-| **Tail** | Ends in a heavy brass pendulum weight. |
-| **Palette** | Charcoal and ash-grey hide; ember-orange cracks; molten yellow at the maw and heart; tarnished brass (the same gold as the Sun-Clock). |
+| **Body** | A hulking, hunched dragon about three times the hero's height, built like an old iron furnace. He has stubby, powerful legs and black claws, and he keeps his head low. |
+| **Chest** | A grated furnace door, glowing orange. The heart of the Sun-Clock he swallowed burns behind the bars. It looks like any fire until you get close enough to hear it ticking. |
+| **Maw** | His mouth glows like the furnace. This is the "maw" in his name. |
+| **Horns** | Short chimney horns that vent smoke when he breathes. |
+| **Armour** | Iron-grey plates held on by tarnished brass bands (the same gold as the Sun-Clock). Embers show in the cracks. |
+| **Wings** | Ragged and leathery, the colour of old soot. |
+| **Palette** | Charcoal and iron-grey; ember-orange cracks; molten yellow at the grate and the maw; tarnished brass bands. |
 | **Voice** | He rarely speaks. When he does, it's slow and amused, and he counts. |
 
 ### How the fight could play (turn-based)
 
-1. **The countdown breath.** His fire breath is telegraphed: a number hangs over his head and drops each turn (TICK 3 → TICK 2 → TOCK). The burning tiles are marked. Players always get warning and a chance to move.
-2. **The stolen turn.** Every few rounds his heart flares and he takes two turns in a row. The heart glows brighter the round before, so players can see it coming.
-3. **The pendulum.** His tail sweep hits the tiles behind him on the back-swing, so standing behind him isn't safe.
-4. **The weak point is the heart.** Cold and water (the Unbound things) can stall the countdown for a turn. Undoing a turn with a Turn-Stone at the right moment can make him waste his breath.
-5. **Second phase.** At half health, his chest plates crack open and the countdown starts at 2 instead of 3. He's burning faster and running out of time.
+1. **The countdown breath.** His fire breath is telegraphed: a number hangs over his head and drops each turn (TICK 3 → TICK 2 → TOCK), and the grate glows brighter with each tick. The burning tiles are marked. Players always get warning and a chance to move.
+2. **The stolen turn.** Every few rounds the heart behind the grate flares and he takes two turns in a row. The grate glows white the round before, so players can see it coming.
+3. **Venting.** When he gets too hot, he throws the furnace door open and scorches every tile around him. That's dangerous for melee fighters, but while the door is open, the heart is exposed.
+4. **The weak point is the heart.** Hitting it through the open door does heavy damage. Cold and water (the Unbound things) can damp the furnace and stall the countdown for a turn. Undoing a turn with a Turn-Stone at the right moment can make him waste his breath.
+5. **Second phase.** At half health, the door's hinges melt and it stays open. The countdown starts at 2 instead of 3. He's burning faster and running out of time, but the heart stays exposed.
 6. **The prize.** The heart-shard: the largest Turn-Stone in the game. Maybe one of the scattered companions is standing in his statue hoard.
 
 ## Open questions
