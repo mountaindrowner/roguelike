@@ -6,21 +6,25 @@ The setting for *The Curse of the Turn*: its geography, history, peoples and pla
 
 ## The shape of the world
 
-The world is a clock face.
+The Hourlands are one great continent, ragged at the edges, about as wide as it is long and a little wider east to west. It's divided into **twelve Hours**: twelve regions, numbered I to XII. The numbers aren't map directions. They are the order the sun used to visit them each day, starting at the northern delta at dawn, sweeping down the east coast through the day and up the west coast through the night. The borders between the Hours follow the land: ridges, rivers and the edges of forests and deserts. They were drawn by the gods, not by surveyors, and they're older than any kingdom.
 
-The Hourlands are one great round continent, divided like a dial into **twelve Hours**: twelve regions, numbered I to XII clockwise from the north. Twelve mountain ridges, **the Spokes**, run out from the centre like the lines between the numbers, and they separate the Hours from each other. Passes cut through the Spokes, so each Hour is its own land, joined to its neighbours at a few places.
+**The coast.** In the north, the Brasswater delta drains into the long inlet of **the Firth of Locks**, and the black **Cinder Crown** volcanoes stand straight out of the sea beside it. To the northeast, the **Saltreach** cape juts into the ocean, flat and white. In the far east, **the Brindle Moors** run out on a long, windy peninsula. In the south, **the Gulf of Petals** cuts in between the Petal Vale and the Capwood. In the southwest, the Glasswaste runs out into a long, low spit of sand. The west coast is the drowned country of **the Lanternmarsh**, around **Lantern Bay**. The Mistlands in the northwest end in grey cliffs and fjords.
 
-At the centre lies **the Stillwater**, an inland sea, and in the middle of it stands **the Gnomon**: a spire of white stone as tall as a mountain. It's visible from almost everywhere in the Hourlands. The Sun-Clock once turned at its peak. Its broken frame still hangs there, and so does the dais where the four heroes fell.
+**The mountains.** **The Anvil Range** is the spine of the west. It runs north to south through the Deepholds, and the dwarves live inside it. **The Cinder Crown** is the volcanic chain of the north, where the Heart fell. **The Hushpine Hills** are worn-down old mountains under the pines of the Mistlands. **The Sunder Ridge** is a thin wall of rock between the Ochre Reaches and the Petal Vale. **Ambry Heights** are the terraced hills east of the Stillwater, covered in vineyards. **The Brindle Fells** run along the eastern peninsula. **The Glass Teeth** are a broken ridge of fused sand in the Glasswaste. Passes cut through each range, and most of them have names, tolls and stories.
 
-Around the dial runs **the Petal Road**, the old pilgrim road that circles the whole continent through all twelve Hours. In the old days walking it took a year: one Hour each month, and a blossom tree planted at every mile.
+**The rivers.** Rivers rise in the Anvil Range and the Cinder Crown. Most run west to the Lanternmarsh, north to the Firth of Locks, or south through the Vale and the Capwood to the Gulf. A few run inward to the Stillwater, and stop dead when they reach it. The Glasswaste has almost none.
 
-Beyond the round coast lies **the Rim Sea**, scattered with small islands, and beyond that, in the four corners of the map, lie **the Unmeasured**: lands the Sun-Clock never kept, where time has always run wild.
+**The centre.** Close to the middle of the continent lies **the Stillwater**, an inland sea, and on an island in it stands **the Gnomon**: a spire of white stone as tall as a mountain. It's visible from almost everywhere in the Hourlands. The Sun-Clock once turned at its peak. Its broken frame still hangs there, and so does the dais where the four heroes fell.
 
-### Walk clockwise, walk through a day
+**The Petal Road.** The old pilgrim road makes one long loop through all twelve Hours. It keeps to the valleys and goes round the mountains, never over them. It leaves the Stillwater to its own country, out of sight behind hills for days at a time. In the old days walking it took a year, about a month in each Hour, and there was a blossom tree planted at every mile.
+
+**Beyond.** Around the continent lies **the Rim Sea**, scattered with small islands. Past its edges, off every map anyone has drawn, lie **the Unmeasured**: four lands the Sun-Clock never kept, where time has always run wild. Mapmakers put them in the corners, half-drawn, because that's all anyone knows of them.
+
+### Walk the Petal Road, walk through a day
 
 Since the Revocation, time moves only when someone acts, and it moves *locally*. Every Hour has a time of day it settles back to, the way a pendulum settles. The sky still turns as you act, but leave a place long enough and it drifts home: the Capwood back to its green early afternoon, the Lanternmarsh back to its night.
 
-Taken in order, the resting times run like a single day around the ring:
+Taken in order, the resting times run like a single day. The day starts at dawn in the north, moves down the sunlit east coast and round through the south, then up the west coast into night and back to midnight in the north. Walking the Petal Road from Hour to Hour is walking through a day:
 
 | Hour | Region | Rests at |
 |---|---|---|
@@ -97,7 +101,7 @@ About a hundred years after the Revocation. Nobody is sure exactly how long it's
 Every entry follows the same pattern: what the land is like, who lives there, what the curse did to it, where its shard fell, places to go, and what's dangerous.
 
 ### I · Brasswater
-*North-northeast. Rests at dawn. Patron: Tamsel the Maker.*
+*North, on the Firth of Locks. Rests at dawn. Patron: Tamsel the Maker.*
 
 A river delta laced with canals, locks and brass bridges. It's the home of the gnome clockwrights who built the Sun-Clock.
 
@@ -108,7 +112,7 @@ A river delta laced with canals, locks and brass bridges. It's the home of the g
 - **Dangers:** runaway automatons, guild politics, canal eels.
 
 ### II · The Saltreach
-*Northeast. Rests at bright morning. Patron: Orra of the Tide.*
+*The northeast cape. Rests at bright morning. Patron: Orra of the Tide.*
 
 A long, white coast of salt flats, gull cliffs and fishing towns on stilts.
 
@@ -119,7 +123,7 @@ A long, white coast of salt flats, gull cliffs and fishing towns on stilts.
 - **Dangers:** pirates, salt wraiths, the undertow.
 
 ### III · Ambry
-*East-northeast. Rests at late morning. Patron: the Gildmother.*
+*East, on the far shore of the Stillwater. Rests at late morning. Patron: the Gildmother.*
 
 Terraced vineyards and orchards rise in steps toward a white palace on a hill. It was once the richest kingdom of the Hourlands.
 
@@ -130,7 +134,7 @@ Terraced vineyards and orchards rise in steps toward a white palace on a hill. I
 - **Dangers:** the Abeyance (it calls the Still Court holy ground), vine-hounds, the palace itself.
 
 ### IV · The Brindle Moors
-*East. Rests at noon. Patron: Hask the Wind-Shepherd.*
+*The long eastern peninsula. Rests at noon. Patron: Hask the Wind-Shepherd.*
 
 High, wide moorland with standing stones, and the wind never stops.
 
@@ -163,7 +167,7 @@ Blossom woods, river meadows and the old crossroads of the Petal Road. This is w
 - **Dangers:** bandits, wolves, the Stilled Knight.
 
 ### VII · The Ochre Reaches
-*South-southwest. Rests at sunset. Patron: the Red Mother.*
+*Southwest, behind the Sunder Ridge. Rests at sunset. Patron: the Red Mother.*
 
 Red canyon badlands: mesas, dry rivers, and arches of stone. The Gnomon's shadow falls across them in a long dark stripe called **the Shadowline**.
 
@@ -174,7 +178,7 @@ Red canyon badlands: mesas, dry rivers, and arches of stone. The Gnomon's shadow
 - **Dangers:** canyon raiders, shadow-beasts, flash floods (the water still moves).
 
 ### VIII · The Glasswaste
-*Southwest. Rests at dusk. Patron: Sahr of the Noon.*
+*The far southwest, out to the sand spit. Rests at dusk. Patron: Sahr of the Noon.*
 
 The desert where the sun stalled. Dunes of glass glow orange at dusk with heat they've stored up, and mirages hang in the air like real places.
 
@@ -185,7 +189,7 @@ The desert where the sun stalled. Dunes of glass glow orange at dusk with heat t
 - **Dangers:** heat, glass scorpions, the mirages.
 
 ### IX · The Deepholds
-*West. Rests at nightfall. Patron: Old Hollow.*
+*West, inside the Anvil Range. Rests at nightfall. Patron: Old Hollow.*
 
 The western mountains and the dwarven holds beneath them.
 
@@ -196,7 +200,7 @@ The western mountains and the dwarven holds beneath them.
 - **Dangers:** cave-ins, deep things, dwarven law.
 
 ### X · The Lanternmarsh
-*West-northwest. Rests at night. Patron: the Lamplighter.*
+*The west coast, around Lantern Bay. Rests at night. Patron: the Lamplighter.*
 
 A swamp of black water and reeds, lit by thousands of wisps.
 
@@ -207,7 +211,7 @@ A swamp of black water and reeds, lit by thousands of wisps.
 - **Dangers:** bog-things, false lights, getting lost.
 
 ### XI · The Mistlands
-*North-northwest. Rests at deep night, in fog. Patron: the Hush.*
+*Northwest, with cliffs and fjords. Rests at deep night, in fog. Patron: the Hush.*
 
 Pine forest and snow under a fog that hasn't lifted in a hundred years. *(Chapter One ends with the old well in Tumbledown opening onto it.)*
 
@@ -218,7 +222,7 @@ Pine forest and snow under a fog that hasn't lifted in a hundred years. *(Chapte
 - **Dangers:** wolves, cold, the fog itself.
 
 ### XII · The Ashfall
-*North. Rests at midnight, lit red from below. Patron: none. The god of this Hour was the first to fade.*
+*North, under the Cinder Crown. Rests at midnight, lit red from below. Patron: none. The god of this Hour was the first to fade.*
 
 The volcanic highlands where the Heart of the Sun-Clock fell, burning. Ash falls like snow.
 
@@ -238,9 +242,9 @@ The volcanic highlands where the Heart of the Sun-Clock fell, burning. Ash falls
 
 ## The four corners: the Unmeasured
 
-These lands were never part of the dial, and time there was always wild. In each, it is wild in a different way.
+These lands were never part of the Accord, and time there was always wild. In each, it is wild in a different way.
 
-| Corner | Name | Time there |
+| Where | Name | Time there |
 |---|---|---|
 | North-east | **The Ebb** | Runs *backwards*: a misty sea of islands where things un-happen. |
 | South-east | **The Verdance** | Runs *too fast*: a jungle that grows a season with every step you take. |
@@ -277,31 +281,32 @@ The four statues of the party were flung *"to the far corners of the world"*. Th
 
 ## Getting around
 
-- **The Petal Road** circles the dial. Its blossom trees mark every mile. Some stretches are safe, some are bandit country, and some are gone.
-- **The Spoke passes** cross between Hours. Each pass is a natural gateway: some are open, some are blocked by Still avalanches hanging in mid-fall or by Stilled gatekeepers.
+- **The Petal Road** loops through all twelve Hours. Its blossom trees mark every mile. Some stretches are safe, some are bandit country, and some are gone.
+- **The mountain passes** cross the ranges: the Wind Gap, the Western Stair, the Wolfgate and dozens more. Each pass is a natural gateway: some are open, some are blocked by Still avalanches hanging in mid-fall or by Stilled gatekeepers.
 - **Cracks in the hour:** places where time has split, like the old well in Tumbledown. Step through one and you come out in another Hour. Once found, they work as fast travel.
 - **The Long Caravan** can carry you, if you can find it.
 - **The Stillwater** can't be crossed by any ordinary means.
 
 ## How big
 
-The dial gives the world a natural size and rhythm:
+The twelve Hours give the world a natural size and rhythm:
 
 - **12 Hours**, each a region about the size of Chapter One or larger. Each has a town, a few wild areas, two or three dungeons and a Twice-Turned.
 - **The centre**, as a final destination, and **four corners** as optional, stranger lands.
-- At roughly **3 to 4 hours of play per Hour**, the ring alone is **35 to 50 hours**, before the corners.
-- It's **semi-open**: you start in the Petal Vale, and the ring opens in both directions through the Spoke passes and the cracks in the hour. You choose the order, within the limits of what the passes allow. The Gnomon is in view the whole time.
+- At roughly **3 to 4 hours of play per Hour**, the twelve Hours alone are **35 to 50 hours**, before the corners.
+- It's **semi-open**: you start in the Petal Vale, and the Petal Road opens in both directions, with the passes and the cracks in the hour as shortcuts. You choose the order, within the limits of what the passes allow. The Gnomon is in view the whole time.
 
 ## Glossary
 
-- **The Hourlands:** the world. Scholars call it the Twelvefold Dial.
+- **The Hourlands:** the world. Old scholars called it the Twelvefold Dial, after the Sun-Clock, not the shape of the land.
 - **An Hour:** one of the twelve regions.
-- **The Spokes:** the twelve ridges between the Hours.
-- **The Gnomon:** the spire at the centre.
-- **The Stillwater:** the frozen sea around it.
+- **The Anvil Range, the Cinder Crown, the Hushpine Hills, the Sunder Ridge, Ambry Heights, the Brindle Fells, the Glass Teeth:** the mountain ranges.
+- **The Firth of Locks, the Gulf of Petals, Lantern Bay:** the great inlets.
+- **The Gnomon:** the spire on its island in the Stillwater.
+- **The Stillwater:** the frozen inland sea around it.
 - **The Hemline:** the edge of the Stillwater, where rivers stop.
-- **The Petal Road:** the pilgrim ring road.
-- **The Rim Sea:** the sea between the dial and the four corners.
+- **The Petal Road:** the pilgrim road that loops through all twelve Hours.
+- **The Rim Sea:** the ocean around the Hourlands.
 - **The Sun-Clock:** the dial the Twelve raised to carry the sun. It broke into twelve wedges and a Heart.
 - **Turn-Stone:** a fragment of the Sun-Clock. It holds a scrap of the hour and can take back a turn.
 - **Still / the Stilled:** people who stopped acting and turned to stone.
@@ -309,7 +314,7 @@ The dial gives the world a natural size and rhythm:
 - **Twice-Turned:** a creature with a shard that can act twice.
 - **Turn-keeper:** someone who keeps acting so a village doesn't go Still.
 - **The Count:** the years since the Revocation, counted in turns. Every Hour has its own count, and none of them agree.
-- **The Unmeasured:** the four corners, outside the dial.
+- **The Unmeasured:** the four wild lands beyond the Rim Sea.
 
 ## Open questions
 
