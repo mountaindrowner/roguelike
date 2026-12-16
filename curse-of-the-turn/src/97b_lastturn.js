@@ -23,7 +23,7 @@ function ltStart(name,hid,cb){audio();state='prologue';showHud(false);LST.on=tru
     document.body.appendChild(c);LST.cv=c;LST.ctx=c.getContext('2d');c.addEventListener('pointerdown',ltTap)}
   if(!LST.font){LST.font=new Image();LST.font.src=LTF.src}
   LST.cv.style.display='block';ltResize();
-  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,skipArm:null,seen:localStorage.getItem('cott_lt')==='1'});
+  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,skipArm:null,musK:null,musFade:0,seen:localStorage.getItem('cott_lt')==='1'});
   const hspr=HD(hid).spr;
   LST.party=[{id:'grell',px:'orc',name:'Grell',hp:4120,mp:96,cmds:[['Attack',0],['Worldbreaker',40],['Roar of Iron',24]],dx:-57},
     {id:'hero',px:hspr,name:(name||'Traveller').slice(0,9),hp:3280,mp:412,cmds:LT_CMDS[hid]||LT_CMDS.fighter,dx:-19,hero:1},
@@ -50,7 +50,7 @@ async function ltScript(){
   ltAudioStart();await ltWait(.4);LST.ticking=true;await ltWait(2.2);ltCheck();
   for(let i=0;i<LT_MONO.length;i++){await ltWait(LT_PAUSE[i]);ltCheck();await ltSay(LT_MONO[i]);ltCheck()}
   // the battle: the turn order is the curse made visible
-  await ltWait(.8);ltCheck();LST.battle=1;LST.battleT=LST.t;ltSfx('start');await ltWait(1.1);
+  await ltWait(.8);ltCheck();LST.battle=1;LST.battleT=LST.t;LST.musK='prologue';ltSfx('start');await ltWait(1.1);
   for(;;){ltCheck();const who=LST.order[LST.pos];
     if(who==='sov'){await ltSovWaits();LST.pos++;continue}
     const p=LST.party.find(q=>q.id===who);LST.active=p;
@@ -85,7 +85,7 @@ async function ltRevoke(p){const c=await ltChoose(p);ltCheck();LST.active=null;L
   LST.sys={t:'There will be no next turn.',t0:LST.t,big:1};if(r===-1)ltSfx('deny');await ltWait(2.4);LST.menu=null;LST.active=null;LST.sys=null;ltCheck();
   await ltWait(1.4);await ltSay('Now...');ltCheck();await ltWait(1.6);ltCheck();await ltSay('Your turn is over.');ltCheck();
   // ???'s turn. The light gathers in the halo...
-  await ltWait(.7);ltCheck();LST.charge=LST.t;LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=6;ltAudioStop(2.8);ltSfx('gather');await ltWait(3.0);ltCheck();
+  await ltWait(.7);ltCheck();LST.charge=LST.t;LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=6;ltAudioStop(2.8);LST.musFade=2.8;LST.musK=null;ltSfx('gather');await ltWait(3.0);ltCheck();
   // ...and comes down on the hero
   const h=LST.party.find(q=>q.hero);LST.beam=LST.t;LST.ringT=0;LST.flash=1;LST.shake=10;LST.charge=0;ltSfx('beam');
   await ltWait(.45);h.stone=LST.t;h.dead=1;await ltWait(1.35);ltCheck();

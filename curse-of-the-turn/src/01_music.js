@@ -77,7 +77,8 @@ const MUS={mood:null,place:null,piece:null,bar:0,next:0,loop:0,iv:null};
 function mWant(){if(typeof state==='undefined')return null;if(state==='title')return['title','title'];if(state!=='play')return null;
   const fight=typeof combat!=='undefined'&&!!combat,night=typeof dayLight==='function'&&dayLight()<.45,pl=(typeof cur!=='undefined'&&cur&&cur.id)||'town';return[fight?'fight':night?'night':'day',pl]}
 const mSeed=(mood,pl,loop)=>{let h=2166136261;for(const c of mood+'/'+pl+'/'+loop)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-function musTick(){if(!AC||!musBus)return;if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const w=mWant(),now=AC.currentTime;
+function musTick(){if(!AC||!musBus)return;if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  if(ostTick()){MUS.piece=null;MUS.mood=null;return}const w=mWant(),now=AC.currentTime;
   if(!w){MUS.piece=null;MUS.mood=null;return}
   const[mood,pl]=w;if(mood!==MUS.mood||pl!==MUS.place){const start=MUS.piece&&mood!=='fight'&&MUS.mood!=='fight'?Math.max(now+.05,MUS.next):now+.08;
     MUS.mood=mood;MUS.place=pl;MUS.loop=0;MUS.piece=mCompose(mood==='day'?'day':mood,pl,mSeed(mood,pl,0));MUS.bar=0;MUS.next=start}
@@ -88,3 +89,29 @@ function musTick(){if(!AC||!musBus)return;if(!noiseBuf){noiseBuf=AC.createBuffer
     if(!muted)for(const[s,d,m,ins,v]of b.ev)mNote(ins,m,t0+s*b.eighth+(Math.random()-.5)*.006,Math.max(.06,d*b.eighth),v);
     MUS.next+=pc.barDur;MUS.bar++;if(MUS.bar>=pc.bars.length){MUS.bar=0;MUS.loop++;MUS.piece=mCompose(MUS.mood==='day'?'day':MUS.mood,pl,mSeed(MUS.mood,pl,MUS.loop%3))}}}
 function music(){if(!MUS.iv)MUS.iv=setInterval(musTick,60)}
+
+// ================= the recorded soundtrack =================
+// Recorded tracks live in music/ beside the page. Each one plays once it has downloaded; until then, or if it can't load
+// (offline, or opened from disk), the harpsichord consort above plays instead. ls/le are loop points in seconds: the
+// intro plays once, then ls..le repeats seamlessly. A track without loop points crossfades back to its start.
+const OST={title:{f:'title.mp3'},prologue:{f:'prologue.mp3'},field:{f:'field.mp3'},town:{f:'town.mp3'},capwood:{f:'capwood.mp3'},
+  keep:{f:'keep.mp3'},night:{f:'night.mp3'},battle:{f:'battle.mp3'},boss:{f:'boss.mp3'}};
+const OST_PLACE={road:'field',grove:'field',town:'town',hall:'town',inn:'town',capwood:'capwood',keep:'keep'};
+const OST_GAIN=.62;let ostCur=null,ostReq=null;
+function ostLoad(k){const t=OST[k];if(!t||t.buf||t.p||t.bad||!AC)return;if(location.protocol==='file:'){t.bad=1;return}
+  t.p=fetch('music/'+t.f).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{t.buf=b}).catch(()=>{t.bad=1})}
+function ostWant(){if(muted||typeof state==='undefined')return null;
+  if(state==='prologue')return typeof LST!=='undefined'&&LST.on?LST.musK||null:null;if(state==='title')return'title';if(state!=='play')return null;
+  if(typeof combat!=='undefined'&&combat)return typeof mons!=='undefined'&&mons.some(m=>m.boss&&m.awake&&m.hp>0)?'boss':'battle';
+  if(typeof dayLight==='function'&&dayLight()<.45)return'night';return OST_PLACE[(typeof cur!=='undefined'&&cur&&cur.id)||'town']||'field'}
+function ostStart(k,at,off,fadeIn){const t=OST[k],src=AC.createBufferSource(),g=AC.createGain();src.buffer=t.buf;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(OST_GAIN,at+fadeIn);
+  src.connect(g);g.connect(musBus);const lp=t.le!=null;if(lp){src.loop=true;src.loopStart=t.ls||0;src.loopEnd=t.le}src.start(at,off||0);
+  return{k,src,g,end:lp?Infinity:at+t.buf.duration-(off||0)}}
+function ostStop(c,fade){if(!c)return;const now=AC.currentTime;c.g.gain.cancelScheduledValues(now);c.g.gain.setValueAtTime(c.g.gain.value,now);c.g.gain.linearRampToValueAtTime(0,now+fade);try{c.src.stop(now+fade+.05)}catch(e){}}
+// returns true while a recorded track has the floor, so the consort stays quiet
+function ostTick(){const k=ostWant(),now=AC.currentTime;if(k)ostLoad(k);
+  if(ostCur&&ostCur.k===k){if(now>ostCur.end-4){const old=ostCur;ostCur=ostStart(k,now,OST[k].ls||0,3);ostStop(old,3.5)}
+    // once the current track is in, fetch the likely next ones quietly
+    if(!ostReq){ostReq=1;for(const n of['battle','night','field','town'])ostLoad(n)}return true}
+  const ready=k&&OST[k].buf;if(!ready){if(ostCur){ostStop(ostCur,k===null&&state==='prologue'?(LST.musFade||1.5):1.5);ostCur=null}return !!(k&&!OST[k].bad&&ostCur)}
+  const fight=k==='battle'||k==='boss'||(ostCur&&(ostCur.k==='battle'||ostCur.k==='boss'));ostStop(ostCur,fight?.6:1.8);ostCur=ostStart(k,now+.05,0,fight?.3:1.2);return true}
