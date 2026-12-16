@@ -23,7 +23,7 @@ function ltStart(name,hid,cb){audio();state='prologue';showHud(false);LST.on=tru
     document.body.appendChild(c);LST.cv=c;LST.ctx=c.getContext('2d');c.addEventListener('pointerdown',ltTap)}
   if(!LST.font){LST.font=new Image();LST.font.src=LTF.src}
   LST.cv.style.display='block';ltResize();
-  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,seen:localStorage.getItem('cott_lt')==='1'});
+  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,skipArm:null,seen:localStorage.getItem('cott_lt')==='1'});
   const hspr=HD(hid).spr;
   LST.party=[{id:'grell',px:'orc',name:'Grell',hp:4120,mp:96,cmds:[['Attack',0],['Worldbreaker',40],['Roar of Iron',24]],dx:-57},
     {id:'hero',px:hspr,name:(name||'Traveller').slice(0,9),hp:3280,mp:412,cmds:LT_CMDS[hid]||LT_CMDS.fighter,dx:-19,hero:1},
@@ -105,16 +105,24 @@ async function ltEnding(){LST.black=LST.t;LST.stepped=0;LST.ticking=false;await 
   LST.card=null;await ltWait(1.0)}
 
 // ---------- input ----------
-function ltKey(k,e){e.preventDefault();if(k==='escape'){ltSkip();return}
+function ltKey(k,e){e.preventDefault();if(k==='escape'){ltSkipPress();return}
   const m=LST.menu,b=LST.box;
   if(m){if(k==='arrowup'||k==='w'){m.i=(m.i+m.p.cmds.length-1)%m.p.cmds.length;ltSfx('cur')}else if(k==='arrowdown'||k==='s'){m.i=(m.i+1)%m.p.cmds.length;ltSfx('cur')}
     else if(k==='enter'||k===' '||k==='z')ltPick(m.i);return}
   if(b&&(k==='enter'||k===' '||k==='z'))ltAdvance()}
 function ltPick(i){const m=LST.menu;if(!m||LST.t-m.t0<.15)return;if(m.dead){ltSfx('deny');LST.menu=null;m.res(i);return}m.i=i;ltSfx('ok');LST.menu=null;m.res(i)}
 function ltAdvance(){const b=LST.box;if(!b)return;if(!b.done){b.shown=b.text.length;b.done=true;return}if(LST.t-b.t0<.35)return;LST.box=null;ltSfx('next');b.res()}
+// skip: always offered. The first time through it asks once more, so nobody loses the story to a stray key.
+function ltSkipArmed(){return LST.skipArm!=null&&LST.t-LST.skipArm<3}
+function ltSkipLabel(){return ltSkipArmed()?'press again to skip':LST.seen?'esc  skip':'esc  skip intro'}
+function ltSkipRect(){const w=ltSkipLabel().length*LTF.w+12;return LST.battle?[4,4,w,15]:[LST.W-w-4,LST.H-19,w,15]}
+function ltSkipPress(){if(LST.seen||ltSkipArmed()){ltSkip();return}LST.skipArm=LST.t;ltSfx('cur')}
+function ltSkipDraw(g){const[x,y,w,h]=ltSkipRect(),arm=ltSkipArmed();g.fillStyle=arm?'rgba(12,6,20,.85)':'rgba(8,4,12,.55)';g.fillRect(x,y,w,h);
+  if(arm){g.globalAlpha=.6+.4*Math.sin(LST.t*8);g.fillStyle=LTC.gold;g.fillRect(x,y,w,1);g.fillRect(x,y+h-1,w,1);g.globalAlpha=1}
+  ltText(g,ltSkipLabel(),x+6,y+2,arm?LTC.gold2:LTC.dim,LTC.shade)}
 function ltSkip(){if(LST.skip||!LST.on)return;LST.skip=true;for(const w of LST.waits)w.rej('skip');LST.waits=[];for(const o of [LST.box,LST.menu])if(o&&o.rej)o.rej('skip');LST.box=LST.menu=null;ltEnd()}
 function ltTap(e){e.preventDefault();audio();const r=LST.cv.getBoundingClientRect(),x=(e.clientX-r.left)*dpr/LST.s,y=(e.clientY-r.top)*dpr/LST.s;
-  if(LST.seen&&x>LST.W-40&&y>LST.H-18&&!LST.battle){ltSkip();return}
+  const sr=LST.t>1.5&&ltSkipRect();if(sr&&x>=sr[0]-4&&x<sr[0]+sr[2]+4&&y>=sr[1]-4&&y<sr[1]+sr[3]+4){ltSkipPress();return}
   const m=LST.menu;if(m&&m.rect){const[rx,ry,rw]=m.rect;const i=Math.floor((y-ry)/12);if(x>=rx&&x<rx+rw&&i>=0&&i<m.p.cmds.length){if(i===m.i)ltPick(i);else{m.i=i;ltSfx('cur')}}return}
   if(LST.box)ltAdvance()}
 
@@ -384,7 +392,7 @@ function ltUI(g){const W=LST.W,H=LST.H,t=LST.t,oy=ltO()[1],b=LST.box;
     for(const ry of[y-1,y+h]){for(let xx=0;xx<bw;xx++){const d=Math.abs(xx-bw/2)/(bw/2),a=Math.max(0,1-d*d);if(a<=0)continue;g.globalAlpha=a;g.fillStyle=LTC.gold;g.fillRect(x+xx,ry,1,1)}g.globalAlpha=1;
       g.fillStyle=LTC.gold2;g.fillRect(Math.round(W/2),ry-1,1,3);g.fillRect(Math.round(W/2)-1,ry,3,1)}
     lines.forEach((l,i)=>ltText(g,l,Math.round(W/2-l.length*LTF.w/2),y+(s.big?6:3)+i*12,s.big?'#f4dcd4':LTC.text,LTC.shade))}
-  if(LST.seen&&!LST.battle&&t>1.5&&!b)ltText(g,'esc skip',W-62,H-14,LTC.dim)}
+  if(t>1.5)ltSkipDraw(g)}
 function ltOrder(g,bt){const W=LST.W,n=7,iw=17,w=42+n*iw,x=W-4-w,y=Math.round(Math.max(5,ltO()[1]-28)-(1-bt)*30);ltWin(g,x,y,w,23,false);ltText(g,'NEXT',x+7,y+5,LTC.name,LTC.shade);
   for(let i=0;i<n;i++){const who=LST.order[LST.pos+i];if(!who)continue;const ix=x+38+i*iw,iy=y+4,rv=LST.revoked.find(r=>r.i===LST.pos+i);
     g.fillStyle=i===0?LTC.gold2:LTC.glass;g.fillRect(ix,iy,15,15);g.fillStyle='#0a0610';g.fillRect(ix+1,iy+1,13,13);
