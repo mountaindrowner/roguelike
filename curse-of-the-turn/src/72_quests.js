@@ -93,7 +93,7 @@ function lanternNight(){if(flags.feast_done||flags.feast_on||dlg||state!=='play'
    ['narr','The eye closes. In the plaza, the old well groans. Its water drains away, and cold mist pours out of it, smelling of pine and snow.',()=>{eyeT=0;flags.portal=1;const w=props.find(p=>p.kind==='well');if(w){burst(w.x,w.y-20,'#cdf',60,120,-40,2.4,1.4);ring(w.x,w.y-10,'#cdf',50,3)}}],
    ['tin','A crack in the hour! A BIG one! It goes north, I think. The Mistlands. Nobody\'s been to the Mistlands in a hundred years!'],
    ['grub','Then We suppose someone shall have to go. ...Not tonight. Tonight, We feast.']],()=>{flags.feast_done=1;questTick();later(1,endCard)}))}
-SPEAK.cinder={name:'Cindermaw',img:()=>cindermaw[0],tint:'#f40'};
+SPEAK.cinder={name:'Cindermaw',img:()=>PX.cindermaw?PX.cindermaw.port:cindermaw[0],tint:'#f40'};
 function endCard(){modal=true;const days=dayNum(),lv=Math.max(...party.map(h=>h.lv));
   $('endBox').innerHTML='<div class="kick">END OF CHAPTER ONE</div><h1>THE STOPPED HOUR</h1><div class="sub">Tumbledown keeps time again. Something in the ashes is counting.</div>'+
    '<div class="sum"><div><small>DAYS</small><b>'+days+'</b></div><div><small>TURNS</small><b>'+stats.turns+'</b></div><div><small>BATTLES</small><b>'+stats.battles+'</b></div><div><small>FOES BEATEN</small><b>'+stats.kills+'</b></div><div><small>PARTY LEVEL</small><b>'+lv+'</b></div><div><small>PLAY TIME</small><b>'+Math.round(playT/60)+'m</b></div></div>'+

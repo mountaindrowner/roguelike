@@ -12,6 +12,8 @@ from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=os.path.join(ROOT,'art','px');OUT=os.path.join(ROOT,'src','03a_pxdata.js')
 DIRS={'south-east':'se','north-east':'ne','south':'s','north':'n'}  # s and n are kept as stills (and as clips when a character has them)
+# portraits that the head-and-shoulders rule gets wrong (big winged creatures): a box on the south view
+PORT={'cindermaw':(44,34,104,96)}
 def load(p):
     im=Image.open(p).convert('RGBA');a=im.split()[3].point(lambda v:255 if v>=128 else 0);im.putalpha(a);return im
 def pack_char(cid):
@@ -40,7 +42,7 @@ def pack_char(cid):
             if not b:b=(0,0,1,1)
             t=im.crop(b);meta[k].append([len(tiles),b[0]-off[0]-fx,b[1]-off[1]-fy]);tiles.append(t)
     # portrait: head and shoulders from the south view
-    sb=rot['south'].getbbox();ph=max(12,int((sb[3]-sb[1])*.56));pw=min(sb[2]-sb[0],int(ph*1.2));cxp=(sb[0]+sb[2])//2;port=rot['south'].crop((cxp-pw//2,sb[1],cxp-pw//2+pw,sb[1]+ph));tiles.append(port);meta['port']=len(tiles)-1
+    sb=rot['south'].getbbox();ph=max(12,int((sb[3]-sb[1])*.56));pw=min(sb[2]-sb[0],int(ph*1.2));cxp=(sb[0]+sb[2])//2;port=rot['south'].crop(PORT[cid] if cid in PORT else (cxp-pw//2,sb[1],cxp-pw//2+pw,sb[1]+ph));tiles.append(port);meta['port']=len(tiles)-1
     # shelf packing
     W=max(256,max(t.width for t in tiles));x=y=sh=0;pos=[]
     for t in tiles:

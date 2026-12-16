@@ -37,16 +37,45 @@ Recommendation: make the twelve shards the long thread of the game. Each one giv
 3. **The legend is wrong.** Folk say *the dragon Cindermaw* broke the Sun-Clock. The hero remembers *a hooded figure and a light*. That gap is the first mystery.
 4. **The hero is outside the turn order.** Their turn was revoked, so they are no longer on ???'s ledger. Everyone else waits for permission; the hero acts by will, and the world has to answer. That's why Tock is so excited: *"You MOVED! On your own!"* It's why the hero matters, and it's something ??? will eventually notice.
 
-## Cindermaw
+## Cindermaw: the first great boss
 
-Cindermaw is real in the game: skull torches, the burnt tree, the eye over the clock tower. **Open:** who is he really?
-- **A. The warden.** ???'s dragon, set to guard the broken clock. History blames him because he's the one people saw. *(Recommended: keeps him as a real threat, and ??? stays hidden.)*
-- **B. The scapegoat.** He tried to stop ??? and was blamed for the ruin. A boss who turns out to be a victim.
-- **C. The mask.** Cindermaw *is* ???, wearing a shape people can fear.
+Cindermaw is **not** the big bad. He is the boss who closes the opening act: the first real wall the hero hits, and the first big shard of the Sun-Clock they win back.
+
+**Why the folk blame him.** When the Sun-Clock shattered, its largest piece fell out of the sky, burning, into the mountains. People saw a falling clock, a fire, and a dragon rising out of it. So that's the story they tell: *Cindermaw broke the Sun-Clock.* He didn't. He was just the biggest thing nearby. But he's vain, and he has never once corrected them.
+
+**What he did do.** He roosted on the burning wreck and **swallowed its heart**. Now his own heart is a piece of the Sun-Clock, and it ticks. In a world where everything waits its turn, a dragon with a clock in his chest can sometimes take *two*. He loves the curse. He hoards Turn-Stone shards and Still statues: stone people are his favourite treasure, because they never leave.
+
+**Where he appears.**
+- *End of Chapter One (already in the game):* Lantern Night. His eye opens over Tumbledown's clock tower, ember-red with a cat's slit, and he says one word: *"...TICK."*
+- *The Mistlands arc:* the crack in the hour leads north, toward his roost in the ashes of the fallen clock.
+- *The fight:* his roost, a crater of black glass and brass gears, with statues standing in the ash.
+
+### His look
+
+| | |
+|---|---|
+| **Body** | A heavy, four-legged dragon, about three times the hero's height. He keeps his head low, like a dog guarding a bone. |
+| **Maw** | His jaws are always parted, and his throat glows like a furnace door. Embers spill out when he breathes. This is the "maw" in his name. |
+| **Horns** | Two long brass horns swept back like a clock's hour and minute hands. |
+| **Heart** | A round clock-face ember glowing through cracked obsidian chest plates. It pulses as he breathes. |
+| **Wings** | Tattered and ash-grey, with burning holes; usually folded half open. |
+| **Tail** | Ends in a heavy brass pendulum weight. |
+| **Palette** | Charcoal and ash-grey hide; ember-orange cracks; molten yellow at the maw and heart; tarnished brass (the same gold as the Sun-Clock). |
+| **Voice** | He rarely speaks. When he does, it's slow and amused, and he counts. |
+
+### How the fight could play (turn-based)
+
+1. **The countdown breath.** His fire breath is telegraphed: a number hangs over his head and drops each turn (TICK 3 → TICK 2 → TOCK). The burning tiles are marked. Players always get warning and a chance to move.
+2. **The stolen turn.** Every few rounds his heart flares and he takes two turns in a row. The heart glows brighter the round before, so players can see it coming.
+3. **The pendulum.** His tail sweep hits the tiles behind him on the back-swing, so standing behind him isn't safe.
+4. **The weak point is the heart.** Cold and water (the Unbound things) can stall the countdown for a turn. Undoing a turn with a Turn-Stone at the right moment can make him waste his breath.
+5. **Second phase.** At half health, his chest plates crack open and the countdown starts at 2 instead of 3. He's burning faster and running out of time.
+6. **The prize.** The heart-shard: the largest Turn-Stone in the game. Maybe one of the scattered companions is standing in his statue hoard.
 
 ## Open questions
 
 - **The companions.** Grell, Pip and Ashlow are recruitable in Chapter One. Did they wake earlier, with no memory of the hero? Or are some still statues, so waking them is a quest? *(Recommendation: one already awake with no memory, one still stone and waiting to be found, one changed in a way that hurts.)*
+- **Cindermaw's fight:** which chapter, and is one of the old party in his statue hoard?
 - **Why the hero woke now.** A Turn-Stone shard nearby? Tock? Or did ??? let it happen?
 - **What ??? wants with the hero now.** Does he know the hero is outside the ledger?
 - **The name.** ??? stays unnamed for now. Some ideas: *the Hour-Warden*, *the Arbiter*, *the Last Bell*, *Vigil*.
