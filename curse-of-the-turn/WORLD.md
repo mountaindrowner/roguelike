@@ -1,6 +1,6 @@
 # The Hourlands: a world bible
 
-The setting for *The Curse of the Turn*: its geography, history, peoples and places. **There's no plot here.** It covers what the world is like, how it got that way and where things are; nothing about what happens in it. It builds on what's already in the game and in STORY.md. Map: `world_map.png`.
+The setting for *The Curse of the Turn*: its geography, history, peoples and places. **There's no plot here.** It covers what the world is like, how it got that way and where things are; nothing about what happens in it. It builds on what's already in the game and in STORY.md. Map: `world_map.png` (drawn by `tools/world_map.py`).
 
 ---
 
@@ -14,7 +14,7 @@ At the centre lies **the Stillwater**, an inland sea, and in the middle of it st
 
 Around the dial runs **the Petal Road**, the old pilgrim road that circles the whole continent through all twelve Hours. In the old days walking it took a year: one Hour each month, and a blossom tree planted at every mile.
 
-Beyond the round coast, in the four corners of the map, lie **the Unmeasured**: lands the Sun-Clock never kept, where time has always run wild.
+Beyond the round coast lies **the Rim Sea**, scattered with small islands, and beyond that, in the four corners of the map, lie **the Unmeasured**: lands the Sun-Clock never kept, where time has always run wild.
 
 ### Walk clockwise, walk through a day
 
@@ -301,6 +301,7 @@ The dial gives the world a natural size and rhythm:
 - **The Stillwater:** the frozen sea around it.
 - **The Hemline:** the edge of the Stillwater, where rivers stop.
 - **The Petal Road:** the pilgrim ring road.
+- **The Rim Sea:** the sea between the dial and the four corners.
 - **The Sun-Clock:** the dial the Twelve raised to carry the sun. It broke into twelve wedges and a Heart.
 - **Turn-Stone:** a fragment of the Sun-Clock. It holds a scrap of the hour and can take back a turn.
 - **Still / the Stilled:** people who stopped acting and turned to stone.
