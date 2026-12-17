@@ -79,7 +79,7 @@ Each job needs about seven more abilities and passives to fill ten levels. That 
 
 ### Companions
 
-The heroes already in the story (Pip, Sister Ashlow and the rest) become **companions**: allies with a fixed kit of three abilities and simple levels. You bring up to two. The deep build system belongs to the hero alone. This keeps a party on the grid, which the push-and-position combat needs, without multiplying the build work by eight. **This is an open decision; see section 13.**
+The heroes already in the story (Pip, Sister Ashlow and the rest) become **companions**: allies with a fixed kit of three abilities and simple levels. You bring up to two. The deep build system belongs to the hero alone. This keeps a party on the grid, which the push-and-position combat needs, without multiplying the build work by eight. **Decided: companions stay in.**
 
 ## 4. Stats
 
@@ -142,12 +142,14 @@ Each Winding has a standing rule that makes it play differently: "the floor floo
 
 Harder turns of the key add rules and enemy behaviours first, and only a little health:
 
-| Turn | What changes |
+**Two difficulties for now: normal and hard.**
+
+| Difficulty | What changes |
 |---|---|
-| First | The base Winding |
-| Second | A second standing rule; elites gain a new move |
-| Third | Fewer Turn-Stones; the Keeper gains a phase |
-| Beyond | Opt-in curses you choose for more reward |
+| Normal | The base Winding and its 8 layouts |
+| Hard | Its own 8 layouts; a second standing rule; elites gain a new move; the Keeper gains a phase; fewer Turn-Stones |
+
+Further turns of the key, and opt-in curses for more reward, can come later.
 
 ### Falling
 
@@ -183,15 +185,22 @@ How other developers solve this, and what fits here:
 | Unexplored | "Cyclic generation": levels are built around loops, not branching trees | Loops read as designed. Trees create dead ends and backtracking |
 | Into the Breach | No generation of battle maps. About a hundred hand-made 8×8 maps with a few random elements | For small tactical grids, hand-making is cheaper and better than a generator. Avoid closed corners |
 
-The plan for a Winding floor:
+**Decided: layouts are made ahead of time, not generated while you play.** The game never builds a map at run time; it loads one of a fixed set.
 
-1. **Lay the critical path first** on a small grid of room cells (Spelunky), entrance to stairs.
-2. **Close one loop** back onto the path (Unexplored), holding the optional elite or the treasure.
-3. **Fill each cell from a pool of hand-made rooms** for that biome: battle arenas of about 9×9 with a few random elements, trap rooms, puzzle rooms, treasure rooms. Arenas follow Into the Breach's rules: no sealed corners, enemies start away from the edges.
-4. **Fill fights from a budget**, not a fixed list: each mob family has roles (pusher, ranged, summoner, elite), and a fight spends points across them.
-5. **Pacing rules:** never two rooms of the same kind in a row; a landing before every Keeper.
+- Each Winding ships with a set of finished layouts: **8 for normal and 8 of its own for hard** to begin with (the rat cellar is the first).
+- A layout is hand-made rooms joined by paths. Rooms are interchangeable pieces, so the same room pool can be woven into many layouts.
+- **No repeats within three runs:** the game never picks a layout you saw in your last two visits to that Winding.
+- Every layout follows the same rules: the critical path from entrance to stairs comes first (Spelunky); one loop closes back onto it and holds the optional elite or the treasure (Unexplored); arenas are about 9×9 with no sealed corners and enemies starting away from the edges (Into the Breach).
+- **Every layout is checked before it ships.** A build tool walks each one and fails it if any room, the landing or the Keeper cannot be reached.
+- Layouts are assembled with the build tool and then adjusted by hand, so making 16 per Winding is practical.
 
-A new Winding is then a recipe, not a build-from-scratch: biome + room pool + mob family + standing rule + Keeper. Keepers and each region's landmark Winding are hand-made.
+What still varies inside a fixed layout:
+
+- **Fights are filled from a budget**, not a fixed list: each mob family has roles (pusher, ranged, summoner, elite), and a fight spends points across them.
+- Boon offers, treasure and which rooms hold the trap or the puzzle.
+- **Pacing rules:** never two rooms of the same kind in a row; a landing before every Keeper.
+
+A new Winding is then a recipe: biome + room pool + its layouts + mob family + standing rule + Keeper. Keepers and each region's landmark Winding are fully hand-made.
 
 ## 9. The overworld
 
@@ -267,14 +276,14 @@ Targets to tune against, for a game of about 40 hours.
 | Length of one run | 20 to 40 minutes |
 | Share of play time in Windings | About half |
 | Runs in a full playthrough | About 45 to 50 |
-| Distinct Windings | About 30, each with three turns of the key |
+| Distinct Windings | About 30, each with normal and hard |
 | Hero level cap | 50, about one level per 45 minutes |
 | Echo slots | 2 at the start, 8 at the end: a new slot roughly every 7 levels |
 | Echoes to collect | About 60 |
 | Jobs | 8 at first, 12 in the full game; a player masters 5 or 6 |
 | Mob families | 8 to 12, four or five mobs each |
 
-On "80 or more instances": 30 distinct Windings with three turns each is 90 clears' worth of content, and is a more honest target than 80 distinct places. More can be added as recipes once the first ones are fun.
+On "80 or more instances": 30 distinct Windings at two difficulties, each with 8 layouts, is 480 distinct maps, and is a more honest target than 80 distinct places. More can be added as recipes once the first ones are fun.
 
 ## 12. Pitfalls and answers
 
@@ -293,7 +302,7 @@ On "80 or more instances": 30 distinct Windings with three turns each is 90 clea
 
 ## 13. Open decisions
 
-1. **Party.** Hero plus up to two fixed-kit companions (recommended), or the hero alone?
+1. ~~Party~~ Decided: hero plus up to two fixed-kit companions.
 2. **Names.** Windings, Keepers, Echoes, turns of the key.
 3. **Falling.** Lose found gear on a fall (recommended, it makes the landing choice real), or keep everything?
 4. **Where fights happen on the overworld.** Shatter into a separate battle grid (as described), or fight in place on the map as now?
@@ -304,7 +313,7 @@ On "80 or more instances": 30 distinct Windings with three turns each is 90 clea
 
 1. Tags on the existing abilities.
 2. The hero with four jobs, job levels and the loadout screen.
-3. **One Winding, end to end: the rat cellar.** Three floors, boon draft, landing, the Rat King, falling, the Echo choice, two turns of the key.
+3. **One Winding, end to end: the rat cellar.** Three floors, boon draft, landing, the Rat King, falling, the Echo choice, normal and hard, 8 layouts each.
 4. One set-piece fight with the shatter transition.
 5. Play it. Change what is not fun before building more.
 
