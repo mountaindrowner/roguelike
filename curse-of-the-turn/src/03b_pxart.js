@@ -1,7 +1,8 @@
 // ================= painted characters: PixelLab sprites, animated =================
 // Every character is cut from its atlas into frames that share one canvas size per character, with the feet at
 // the canvas's bottom-centre plus `fp` pixels of room below (for a lunging foot or a swung axe), so frames never
-// jitter. Each has idle, walk and attack for the front (se) and back (ne) views; the game flips them for left.
+// jitter. Each has idle, walk and attack for the front (se) and back (ne) views, the game flipping them for left;
+// a character with straight-north (n) clips shows those when facing up.
 const PX={};
 // which painted character plays each game sprite, monster kind and named person
 const PX_MON={slinger:'slinger',snag:'snag',knight:'knight'};
@@ -25,16 +26,17 @@ function pxFrame(e,id){const C=PX[id];if(!C)return null;
   if(e._py!==undefined&&e.y!==e._py)e._fy=e.y<e._py?-1:1;e._py=e.y;
   const lz=Math.abs(e.lx||0)+Math.abs(e.ly||0);if(lz>.28&&!(e._lz>.28)){e._atk=T;if((e.ly||0)<-.2)e._fy=-1;else if((e.ly||0)>.2)e._fy=1}e._lz=lz;
   const dd=e._prx===undefined?0:Math.abs(e.rx-e._prx)+Math.abs(e.ry-e._pry);e._prx=e.rx;e._pry=e.ry;if(dd>.001){e._wd=(e._wd||0)+dd;e._wt=T}
-  const d=e._fy<0?'ne':'se';let s,i;
-  if(C.attack&&e._atk!=null&&T-e._atk<C.attack[d].length/16){s=C.attack[d];i=Math.floor((T-e._atk)*16)}
-  else if(e._wt!=null&&T-e._wt<.14){s=C.walk[d];i=Math.floor((e._wd||0)*4)}
+  // facing up: the straight-north clip when the character has one, else the diagonal back view
+  const d=e._fy<0?'ne':'se',V=A=>e._fy<0&&A.n?A.n:A[d]||A.se;let s,i;
+  if(C.attack&&e._atk!=null&&T-e._atk<V(C.attack).length/16){s=V(C.attack);i=Math.floor((T-e._atk)*16)}
+  else if(e._wt!=null&&T-e._wt<.14){s=V(C.walk);i=Math.floor((e._wd||0)*4)}
   else{
     // standing about: after a few quiet seconds, now and then a fidget that starts and ends on the rest pose
     const W=C.waits,last=Math.max(e._wt||0,e._atk||0);
-    if(W&&W.length){if(e._wa&&e._wa.t0<last)e._wa=null;
+    if(W&&W.length&&!(e._fy<0&&C.idle.n)){if(e._wa&&e._wa.t0<last)e._wa=null;
       if(!e._wa&&T-last>(e._wn||(e._wn=3+Math.random()*3))&&T>(e._wq||0))e._wa={k:W[Math.floor(Math.random()*W.length)],t0:T};
       if(e._wa){const w=C[e._wa.k][d],j=Math.floor((T-e._wa.t0)*8);if(j<w.length)return w[j];e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
-    s=C.idle[d];i=Math.floor((T-(e._ip||0))*(s.length>4?7:3)+(e._ip?0:(e.ph||0)*3))}
+    s=V(C.idle);i=Math.floor((T-(e._ip||0))*(s.length>4?7:3)+(e._ip?0:(e.ph||0)*3))}
   return s[((i%s.length)+s.length)%s.length]}
 const pxHero=h=>h.bear>0?(PX.bear?'bear':null):(typeof HD==='function'?HD(h.hid).spr:null);
 const pxMon=m=>PX_MON[m.k]||(typeof MD!=='undefined'&&MD[m.k]&&MD[m.k].spr)||m.k;
