@@ -1334,7 +1334,7 @@ const PXD={"archer":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAA
 // Every character is cut from its atlas into frames that share one canvas size per character, with the feet at
 // the canvas's bottom-centre plus `fp` pixels of room below (for a lunging foot or a swung axe), so frames never
 // jitter. Each has idle, walk and attack for the front (se) and back (ne) views, the game flipping them for left;
-// a character with straight-north (n) clips shows those when facing up.
+// a character with straight north and south (n, s) clips shows those after moving up or down.
 const PX={};
 // which painted character plays each game sprite, monster kind and named person
 const PX_MON={slinger:'slinger',snag:'snag',knight:'knight'};
@@ -1355,17 +1355,19 @@ function pxBuild(id,D,im){let L=0,R=0,U=0,B=0;
   if(typeof HSPR!=='undefined'&&HSPR[id]){const f=C.idle.se[0];HSPR[id]=[f,f]}}
 // the frame an entity shows now: attack when it lunges, walk while it moves, idle otherwise; back view after moving up
 function pxFrame(e,id){const C=PX[id];if(!C)return null;
-  if(e._py!==undefined&&e.y!==e._py)e._fy=e.y<e._py?-1:1;e._py=e.y;
-  const lz=Math.abs(e.lx||0)+Math.abs(e.ly||0);if(lz>.28&&!(e._lz>.28)){e._atk=T;if((e.ly||0)<-.2)e._fy=-1;else if((e.ly||0)>.2)e._fy=1}e._lz=lz;
+  // which way it last went: up or down shows the straight view, a step sideways turns it to the diagonal
+  if(e._py!==undefined&&e.y!==e._py){e._fy=e.y<e._py?-1:1;e._ax='v'}else if(e._px!==undefined&&e.x!==e._px)e._ax='h';e._py=e.y;e._px=e.x;
+  const lz=Math.abs(e.lx||0)+Math.abs(e.ly||0);if(lz>.28&&!(e._lz>.28)){e._atk=T;const ly=e.ly||0,lx=e.lx||0;if(ly<-.2)e._fy=-1;else if(ly>.2)e._fy=1;e._ax=Math.abs(ly)>Math.abs(lx)?'v':'h'}e._lz=lz;
   const dd=e._prx===undefined?0:Math.abs(e.rx-e._prx)+Math.abs(e.ry-e._pry);e._prx=e.rx;e._pry=e.ry;if(dd>.001){e._wd=(e._wd||0)+dd;e._wt=T}
-  // facing up: the straight-north clip when the character has one, else the diagonal back view
-  const d=e._fy<0?'ne':'se',V=A=>e._fy<0&&A.n?A.n:A[d]||A.se;let s,i;
+  // straight south or north (n, s) when it last moved up or down and has those clips, else the diagonal (se, ne)
+  const d=e._fy<0?'ne':'se',w=e._ax==='v'?(e._fy<0?'n':'s'):null,V=A=>w&&A[w]||A[d]||A.se;let s,i;
+  e._ns=!!(w&&C.idle[w]&&C.idle[w].length>1);
   if(C.attack&&e._atk!=null&&T-e._atk<V(C.attack).length/16){s=V(C.attack);i=Math.floor((T-e._atk)*16)}
   else if(e._wt!=null&&T-e._wt<.14){s=V(C.walk);i=Math.floor((e._wd||0)*4)}
   else{
     // standing about: after a few quiet seconds, now and then a fidget that starts and ends on the rest pose
     const W=C.waits,last=Math.max(e._wt||0,e._atk||0);
-    if(W&&W.length&&!(e._fy<0&&C.idle.n)){if(e._wa&&e._wa.t0<last)e._wa=null;
+    if(W&&W.length&&!e._ns){if(e._wa&&e._wa.t0<last)e._wa=null;
       if(!e._wa&&T-last>(e._wn||(e._wn=3+Math.random()*3))&&T>(e._wq||0))e._wa={k:W[Math.floor(Math.random()*W.length)],t0:T};
       if(e._wa){const w=C[e._wa.k][d],j=Math.floor((T-e._wa.t0)*8);if(j<w.length)return w[j];e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
     s=V(C.idle);i=Math.floor((T-(e._ip||0))*(s.length>4?7:3)+(e._ip?0:(e.ph||0)*3))}
@@ -4587,7 +4589,7 @@ function wakeBurst(h){SFX.hit();shake(4);flashA=.25;flashC='#e8e2d4';const x=wx(
   for(let i=0;i<8;i++)later(.12+i*.12,()=>burst(x+(fr()-.5)*10,y-18+i*2,'#8a8880',3,30,200,1,.5))}
 function heroImgBase(h){const pk=pxHero(h);if(pk&&PX[pk])return pxFrame(h,pk);return h.bear>0?BEAR[(h.step+(T-(h.mt||0)<.2?1:0))%2]:HSPR[HD(h.hid).spr][h.step]}
 function npcImg(n){{const pk=PX_NPC[n.def.id];if(pk&&PX[pk]){if(n.def.stone&&n.def.stone()&&!n.def.puzzle)return stoneOf(PX[pk].idle.se[0]);return pxFrame(n,pk)}}const s=n.def.spr();let img=Array.isArray(s)?(n.def.still?s[0]:s[Math.floor(T*2+n.ph)%s.length]):s;if(n.def.stone&&n.def.stone()&&!n.def.puzzle)img=stoneOf(Array.isArray(s)?s[0]:s);return img}
-function drawEnt(e,img,kind){const pxa=!!img.px||!!img.fp,lk=pxa?.45:1,cx=(e.rx+e.lx*lk)*TW+12,by=(e.ry+e.ly*lk)*TH+TH-2,flip=e.face<0,isH=kind==='hero',bob=pxa?(e.fly?-5:0):isH?(Math.sin(T*2.6+(e.ph||0))>.75?1:0):e.obj||kind==='npc'?0:(e.fly?Math.round(Math.sin(T*6+e.ph)*2)-5:(Math.sin(T*5+e.ph)>0?1:0)),sw=Math.min(img.width,e.boss?50:26);
+function drawEnt(e,img,kind){const pxa=!!img.px||!!img.fp,lk=pxa?.45:1,cx=(e.rx+e.lx*lk)*TW+12,by=(e.ry+e.ly*lk)*TH+TH-2,flip=e.face<0&&!e._ns,isH=kind==='hero',bob=pxa?(e.fly?-5:0):isH?(Math.sin(T*2.6+(e.ph||0))>.75?1:0):e.obj||kind==='npc'?0:(e.fly?Math.round(Math.sin(T*6+e.ph)*2)-5:(Math.sin(T*5+e.ph)>0?1:0)),sw=Math.min(img.width,e.boss?50:26);
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(cx,by,sw/2.6,e.boss?6:2.5,0,0,6.283);ctx.fill();
   const hop=(pxa||e.fly||e.obj||(e.def&&(e.def.puzzle||e.def.still)))?0:Math.round(Math.sin(Math.min(1,Math.abs(e.x-e.rx)+Math.abs(e.y-e.ry))*Math.PI)*3),y=by-(isH?0:bob)+(isH?bob:0)-hop+(img.fp||0);
   if(isH&&e.down){ctx.save();ctx.translate(cx,by-2);ctx.rotate(-1.4);ctx.globalAlpha=.7;ctx.drawImage(sil(img,'#777'),-img.width/2,-img.height/2);ctx.restore();ctx.globalAlpha=1;hits.push({x:cx-10,y:by-10,w:20,h:12,ref:{t:'hero',h:e}});return}
@@ -4675,7 +4677,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
 
   drawMoths();drawOwls();decorDebugDraw();drawMarks();
   // x-ray: heroes behind something tall show as an outline
-  if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,e.face<0);ctx.globalAlpha=1}}
+  if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,e.face<0&&!e._ns);ctx.globalAlpha=1}}
   // tactics on top: announced attacks, who acts how soon, targeting, the hovered tile
   if(state==='play'){const pulse=.3+.18*Math.sin(T*10);
     for(const m of mons){if(!vis[m.y][m.x]||!m.tele)continue;const fz=m.frozen>0;for(const[x,y]of teleTiles(m)){ctx.fillStyle=fz?'rgba(120,200,255,.3)':'rgba(255,40,20,'+pulse+')';ctx.fillRect(x*TW+1,y*TH+1,TW-2,TH-2);ctx.strokeStyle=fz?'#9cf':'#ff5a3a';ctx.lineWidth=1;ctx.strokeRect(x*TW+1.5,y*TH+1.5,TW-3,TH-3)}}
