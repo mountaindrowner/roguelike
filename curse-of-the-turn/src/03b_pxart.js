@@ -35,9 +35,9 @@ function pxFrame(e,id){const C=PX[id];if(!C)return null;
   else{
     // standing about: after a few quiet seconds, now and then a fidget that starts and ends on the rest pose
     const W=C.waits,last=Math.max(e._wt||0,e._atk||0);
-    if(W&&W.length&&!e._ns){if(e._wa&&e._wa.t0<last)e._wa=null;
+    if(W&&W.length&&!(e._ns&&!C[W[0]][w])){if(e._wa&&e._wa.t0<last)e._wa=null;
       if(!e._wa&&T-last>(e._wn||(e._wn=3+Math.random()*3))&&T>(e._wq||0))e._wa={k:W[Math.floor(Math.random()*W.length)],t0:T};
-      if(e._wa){const w=C[e._wa.k][d],j=Math.floor((T-e._wa.t0)*8);if(j<w.length)return w[j];e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
+      if(e._wa){const wf=V(C[e._wa.k]),j=Math.floor((T-e._wa.t0)*8);if(j<wf.length)return wf[j];e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
     s=V(C.idle);i=Math.floor((T-(e._ip||0))*(s.length>4?7:3)+(e._ip?0:(e.ph||0)*3))}
   return s[((i%s.length)+s.length)%s.length]}
 const pxHero=h=>h.bear>0?(PX.bear?'bear':null):(typeof HD==='function'?HD(h.hid).spr:null);

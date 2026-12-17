@@ -39,10 +39,6 @@ def collect(name,root):
             m=rx.match(os.path.basename(f))
             if not m:continue
             an=m[1];clips.setdefault(an,{}).setdefault(m[2],[]).append((int(m[3]),f))
-    if name=='fighter':
-        for f in glob.glob(S+'ref/wait/fighter/*.png'):
-            m=rx.match(os.path.basename(f))
-            if m:clips.setdefault(m[1],{}).setdefault(m[2],[]).append((int(m[3]),f))
     for an,ds in clips.items():
         for d,v in ds.items():
             if v and isinstance(v[0],tuple):v.sort();ds[d]=[f for _,f in v]
