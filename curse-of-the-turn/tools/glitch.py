@@ -47,7 +47,7 @@ b,a=ss.butter(2,[180/(sr/2),3800/(sr/2)],'band'); fz=ss.lfilter(b,a,y,axis=0)
 fz=np.clip(fz*9,-.55,.55); fz=np.sign(fz)*np.abs(fz)**.7
 sat=np.tanh(y*2.6)/np.tanh(2.6); y=(.5*y+.5*sat)*.75+fz*.38*amt
 # 6. faint digital crackle in the gaps
-cr=(rng.random(y.shape)<.0006)*rng.uniform(-.25,.25,y.shape)*env.repeat(hop)[:n,None].clip(.15,1)
+cr=(rng.random(y.shape)<.0006)*rng.uniform(-.25,.25,y.shape)*np.where(env.repeat(hop)[:n,None]>.08,env.repeat(hop)[:n,None],0)
 y+=cr*amt
 y/=np.abs(y).max()+1e-9
 print(f'{out}: onsets={len(on)} stutters={k} crush={int(round(amt*4*dl))} drops={int(round(amt*3*dl))}')
