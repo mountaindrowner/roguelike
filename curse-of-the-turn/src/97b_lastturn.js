@@ -29,6 +29,8 @@ function ltStart(name,hid,cb){audio();voxLoad();state='prologue';showHud(false);
     {id:'hero',px:hspr,name:(name||'Traveller').slice(0,9),hp:3280,mp:412,cmds:LT_CMDS[hid]||LT_CMDS.fighter,dx:-19,hero:1},
     {id:'pip',px:'dwarf',name:'Pip',hp:2960,mp:288,cmds:[['Attack',0],['Brass Thunder',36],['Overclock',50]],dx:19},
     {id:'ashlow',px:'tiefling',name:'Ashlow',hp:2710,mp:520,cmds:[['Attack',0],['Ashen Litany',64],['Benediction',48]],dx:57}];
+  // the party at the end of the Last Journey wears its legendary gear, where a legendary sprite exists
+  for(const p of LST.party)if(PXD&&PXD[p.px+'_legend'])p.px+='_legend';
   for(const p of LST.party){p.max=p.hp;p.off=0;p.atk=-1;p.flip=p.dx>0;p.stone=0;p.stoneAt=0;p.fly=null;p.flown=0}
   LST.sov={anim:'idle',a0:0,white:0};
   LST.order=[];for(let i=0;i<6;i++)LST.order.push('grell','pip','sov','ashlow','hero');LST.pos=0;
