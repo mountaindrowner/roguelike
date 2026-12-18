@@ -1,0 +1,66 @@
+# THE CURSE OF THE TURN — Decisions log
+
+The major decisions made so far, in one place, so nothing is lost between sessions.
+Details live in `STORY.md`, `STORY_PRIMER.md`, `WORLD.md`, `SYSTEMS.md` and `PIXELLAB.md`; this file only records what was decided.
+Last updated: 2026-12-18.
+
+## What comes next (agreed order)
+
+1. **Finish the soundtrack**, one track at a time, each confirmed by ear before the next.
+2. **Then build the systems from `SYSTEMS.md`**, starting with the rat cellar Winding, so it can be played and felt.
+3. Change what isn't fun before building more.
+
+## Story and world
+
+- The story is fixed as written in `STORY_PRIMER.md` (LOCKED / ESTABLISHED / OPEN tags). Other writers may add to OPEN parts, not change LOCKED ones.
+- The game opens with the prologue: the party at the end of their Last Journey, against ???. They lose; the curse takes hold; Chapter One starts with the hero waking from stone.
+- **The prologue party wears legendary gear** (separate `_legend` sprites, used only in that scene).
+- ??? is voiced. The voice is the **dry version**: deeper pitch, half-strength glitch and fuzz, no reverb.
+
+## Game systems (from SYSTEMS.md)
+
+- Open-world turn-based RPG with roguelike runs ("Windings") inside it. Overworld gives options; Windings give power.
+- **Party:** the hero plus up to two fixed-kit companions. Companions stay.
+- **Layouts are pre-made, never generated at run time.** 8 layouts for normal and 8 separate ones for hard, per Winding.
+- **Never the same layout within 3 consecutive runs.**
+- **Two difficulties for now:** normal and hard.
+- Every layout is checked by a build tool (every room, the landing and the Keeper must be reachable).
+- Falling in a Winding costs time, not progress (keep XP, gold, materials; lose the run's boons and un-carried gear).
+- Clearing a Winding offers three Echoes; keep one. Slots limit how many are equipped.
+- **First Winding: the rat cellar** under Old Dunnet's mill. Keeper: the Rat King. Monsters: the cellar vermin family.
+- First build slice: sprites in, layout tool + 8 normal maps, floors + boon draft + landing + Rat King + falling, the Echo choice. Hard mode, the day-by-day tightening and jobs come later.
+- Still open: names (Windings, Keepers, Echoes, turns of the key); whether overworld fights shatter into a separate grid.
+
+## Characters and animation
+
+- Sprites are made with PixelLab, 8 directions each.
+- **Facing rule:** moving up or down shows the straight north or south view. A sideways move after that shows the diagonal. Straight views are never mirrored.
+- **The warrior is the blue-tabard version** (he has the full set of wait animations). The scarf version is kept in `art/px_unused/`, not used.
+- All characters have north and south animations as well as the diagonals.
+- **Interchangeable armour and weapons:** yes, via PixelLab's equipment system. Adopted once the trousers problem is fixed (see `PIXELLAB.md`).
+
+## PixelLab tools (see PIXELLAB.md for costs)
+
+- **Adopted:** VFX, objects, sound effects, character states, edit animation, transfer outfit, interpolation.
+- **Probably:** music extras. **Later:** skeleton posing. **Not discussed:** tilesets.
+- Every emoji in the game was replaced by a PixelLab pixel-art icon (65 icons).
+- The Cellar Kit (props, VFX, sounds, stone states) is made and waiting in `art/pixellab_batch4/`; it is not in the game yet.
+
+## Music and sound
+
+- **The soundtrack is made with ElevenLabs**, not PixelLab.
+- **Title theme: intro take A.** It sets the style for everything else.
+- **Prologue battle music: prologue take A** (read from "prologue 8"; confirm if B was meant).
+- Every other track is generated with take A as its **audio style reference**, plus a prompt that carries A's ticking clock pulse with celesta and harp.
+- Seven tracks to go: field, town, Capwood, keep, night, battle, boss. **Field v1 is made and waiting for approval.** One take each, about 900 credits ($0.16) per track.
+- The boss track is fully orchestral (no electric guitar).
+- Recorded clock tick and tock (from PixelLab) replace the synth clicks in the prologue, the title clock and menu cursors.
+- Until a recorded track loads, the old harpsichord music plays as a fallback.
+- ElevenLabs music tools worth using later: composition plans (exact loop sections), stem separation, video-to-music for cutscenes. Check the licence before selling the game.
+
+## Working rules
+
+- Work on branch `claude/new-session-0om00h`; commit and push after each change. No pull requests unless asked.
+- The live game is the public artifact; it is updated after each verified change.
+- Generations cost money or monthly allowance: estimate first, never retry a paid generation blindly.
+- When the session is about 80% full, update this file before the conversation is compacted.
