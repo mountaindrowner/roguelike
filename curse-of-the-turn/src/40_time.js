@@ -185,6 +185,7 @@ function hurtP(d,m,o={}){if(state!=='play'||P.down)return;
     d=Math.max(1,d-P.def-P.buffDef-terDef(P.x,P.y)-(H.id==='dwarf'?2:0)+(P.rage>0?1:0)+rr(-1,1))}
   if(P.temp>0){const a=Math.min(P.temp,d);P.temp-=a;d-=a;ftext(wx(P),wy(P)-24,'-'+a,'#c8a070',.9);if(d<=0)return}
   P.hp-=d;P.flash=.15;ftext(wx(P),wy(P)-14,'-'+d,'#ff4a3a',o.heavy?1.6:1.15);SFX.hurt();shake(o.heavy?8:3);flash('#f00',o.heavy?.3:.16);hitstop(o.heavy?.1:.05);burst(wx(P),wy(P),'#e0503a',o.heavy?18:9,100);
+  if(m&&!m.dead)jobReact(P,m);
   if(m&&P.thorns&&!o.ranged&&!m.dead){const mm=m;later(.08,()=>burst(wx(mm),wy(mm),'#9aff6a',7,70));hurtMon(m,P.thorns,false,.08)}
   travel=null;
   if(P.hp<=0){if(P.relent>0){P.relent=0;P.hp=1;bigText('RELENTLESS','#ff5a3a',P.name+' refuses to fall');SFX.rage();flash('#a00',.5)}

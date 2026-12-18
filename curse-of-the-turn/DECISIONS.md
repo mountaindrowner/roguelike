@@ -55,16 +55,17 @@ In the game now (`src/74_jobs.js`):
 
 Left out on purpose: job levels 6 to 10, weapon limits (a Warrior can cast Mage spells with a sword in hand), stat growth by job, the look changing with the job, trainer characters, reaction slot, more slots later in the game.
 
-## Jobs: proposed restructure after research (NOT yet approved or built)
+## Jobs: restructured to match the well-loved job games (approved and built)
 
-Research into well-loved job games (Final Fantasy V and Tactics, Bravely Default, Octopath Traveler 2, Crystal Project, Dragon Quest VII, Metaphor) found the same skeleton in all of them. Proposed changes to match it:
-1. Main job + one sub-job. The ability bar is filled from those two jobs only, not from everything known.
-2. Typed passive slots: one reaction, one support, one movement (in place of a single free passive slot).
-3. Mastering a job gives a small permanent bonus that applies in every job.
-4. No wasted Job Points: once the main job is maxed, points flow to the sub-job; the sub-job always earns a share.
-5. New jobs are found in the world (trainers, shrines), some needing levels in two jobs first. Already in SYSTEMS.md.
-6. Changing jobs stays free at an inn or camp.
-The user paused work here; pick up by getting a yes or no on this list.
+Modelled on Final Fantasy V and Tactics, Bravely Default, Octopath Traveler 2 and Crystal Project. In the game now (`src/74_jobs.js`):
+1. **Main job + one sub job.** The 3-slot ability bar is filled from those two jobs only. Making the sub job the main swaps the two.
+2. **The main job gives a trait only while it is main** (Warrior +1 defense, Archer +1 sight, Thief +6% dodge, Mage abilities cost 10% less time).
+3. **Three typed passive slots:** support, reaction, movement. Passives from any job learned can be equipped. Reactions fire when an enemy hits the hero, once a turn (Counter, Return Fire, Smoke Reflex, Hex Back).
+4. **Seven job levels.** 2 support, 3 reaction, 4 new ability, 5 movement, 6 and 7 support. Level 7 is mastery: a permanent bonus kept in every job.
+5. **No wasted Job Points.** The sub job earns half; once the main is mastered it earns all.
+6. **One idea at a time.** The sub slot opens when a job reaches level 2.
+7. Changing anything is free, at the inn (Marigold: "Train"). Other jobs cost 40 gold there for now.
+Still to do: jobs found in the world (trainers, Winding clears, jobs needing two others), weapon limits, stat growth by job, more than 3 ability slots later in the game. Not play-tested by a person.
 
 ## Characters and animation
 
