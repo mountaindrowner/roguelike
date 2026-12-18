@@ -55,6 +55,17 @@ In the game now (`src/74_jobs.js`):
 
 Left out on purpose: job levels 6 to 10, weapon limits (a Warrior can cast Mage spells with a sword in hand), stat growth by job, the look changing with the job, trainer characters, reaction slot, more slots later in the game.
 
+## Jobs: proposed restructure after research (NOT yet approved or built)
+
+Research into well-loved job games (Final Fantasy V and Tactics, Bravely Default, Octopath Traveler 2, Crystal Project, Dragon Quest VII, Metaphor) found the same skeleton in all of them. Proposed changes to match it:
+1. Main job + one sub-job. The ability bar is filled from those two jobs only, not from everything known.
+2. Typed passive slots: one reaction, one support, one movement (in place of a single free passive slot).
+3. Mastering a job gives a small permanent bonus that applies in every job.
+4. No wasted Job Points: once the main job is maxed, points flow to the sub-job; the sub-job always earns a share.
+5. New jobs are found in the world (trainers, shrines), some needing levels in two jobs first. Already in SYSTEMS.md.
+6. Changing jobs stays free at an inn or camp.
+The user paused work here; pick up by getting a yes or no on this list.
+
 ## Characters and animation
 
 - Sprites are made with PixelLab, 8 directions each.
