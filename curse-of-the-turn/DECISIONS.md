@@ -121,3 +121,11 @@ In the game now (`src/75_tutor.js`):
 - The live game is the public artifact; it is updated after each verified change.
 - Generations cost money or monthly allowance: estimate first, never retry a paid generation blindly.
 - When the session is about 80% full, update this file before the conversation is compacted.
+
+## Hand-drawn props over generated ones (feedback round)
+- **Props and buildings are hand-drawn** (`mk`, palette `K`, flat front-on). The generated object sprites were dropped: wrong angle and pixel size next to everything else. `src/72b_wprops.js` now holds the hand-drawn `WP.*` set (sacks, crates, millstone, gears, bones, throne, nest, sconce, hatch, stairs), plus `MHOUSE` and `MILLBIG`.
+- **PixelLab stays for characters and monsters only** (unless the user says otherwise).
+- **Feet on shadows**: `tools/pack_px.py` stands every still, idle and walk frame on the feet line; the shadow sits under the feet; no bobbing in the prologue.
+- **No lanterns on poles indoors**: rooms use wall candles (`INDOOR[map].sconces`) and the hearth.
+- **Way down is a door or stairs, not a black hole**: hole items take `look:'hatch'` (cellar door that opens when the hero is near) or `look:'stairs'` (inside a Winding). Other clockholes keep the crack look.
+- **Buildings to the hero's scale**: miller's house is 5 tiles wide (118x90 px), windmill 3 tiles wide and 134 px tall with 46 px sails; both are `bld` entries on the road (`ov` hook draws the sails).

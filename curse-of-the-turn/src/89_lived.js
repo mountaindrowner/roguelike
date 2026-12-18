@@ -101,7 +101,7 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
   for(const b of bldgs){b.kind=typeof b.s==='string'?b.s:(Object.keys(S).find(k=>S[k]===b.s)||'');const im=Array.isArray(b.img)?b.img[0]:b.img;
     b.seed=((hash(b.x*3+1,b.y*5+2)*997)|0)+1;b.wo=Object.assign({},WKIND[b.kind]||{eave:im.height*.5,str:.7});
     const near=[];for(const t of trees)if(Math.abs(t.tx-b.x)<=4&&Math.abs(t.ty-b.y)<=4)near.push(...treeCols(t.img).leaf.slice(0,3));if(near.length)b.wo.leaf=near;
-    b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();b.over=b.kind==='tentg'?drawTentSkull:null;
+    b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();b.over=b.kind==='tentg'?drawTentSkull:(b.ov||null);
 }
   for(const t of trees){t.raw=t.img;t.img=treeAged(t.img)}
   if(!nat)return;

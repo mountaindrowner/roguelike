@@ -40,7 +40,11 @@ def pack_char(cid):
         for im,off in v:
             b=im.getbbox()
             if not b:b=(0,0,1,1)
-            t=im.crop(b);meta[k].append([len(tiles),b[0]-off[0]-fx,b[1]-off[1]-fy]);tiles.append(t)
+            t=im.crop(b);dy=b[1]-off[1]-fy;bot=dy+t.height
+            # stand every still, idle and walk frame on the feet line, so nobody hovers over their shadow
+            # (a big gap is a wing or a tail, not a foot: leave those alone)
+            if not k.startswith(('attack','revoke')) and abs(bot)<=4:dy-=bot
+            meta[k].append([len(tiles),b[0]-off[0]-fx,dy]);tiles.append(t)
     # portrait: head and shoulders from the south view
     sb=rot['south'].getbbox();ph=max(12,int((sb[3]-sb[1])*.56));pw=min(sb[2]-sb[0],int(ph*1.2));cxp=(sb[0]+sb[2])//2;port=rot['south'].crop(PORT[cid] if cid in PORT else (cxp-pw//2,sb[1],cxp-pw//2+pw,sb[1]+ph));tiles.append(port);meta['port']=len(tiles)-1
     # shelf packing

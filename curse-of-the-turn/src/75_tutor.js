@@ -52,9 +52,9 @@ function tutAfterWind(how){if(!tutOn()||WND)return;if(dlg||modal||perkQ.length){
   ()=>{flags.tut_done=1;bigText('THE STOPPED HOUR','#ffd23a','Tumbledown is north. Follow the petals.','CHAPTER ONE');SFX.level();questTick();autoSave()})}
 // ---- the miller's house: a furnished interior beside the mill, with the cellar hatch inside ----
 MAPS.millhouse={id:'millhouse',name:'The Miller\'s House',sub:'Old Dunnet keeps it tidy',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#e.e.s.h.s.kK#","#............#","#l..t...t...H#","#............#","#l.........l.#","#....dd......#","####....######"],
- legend:{e:pr(BED,'bed'),s:pr(SHELF,'shelf'),h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),t:pr(TABLE,'table'),l:LAMP(S.lantern),k:pr(WP.sacks,'sacks'),K:pr(WP.crates,'crate'),
-  H:{hole:{to:'cellar',label:'Cellar hatch'}},d:exitTo('road','mill')},
+ rows:["##############","##############","#e.e.s.h.s.kK#","#............#","#...t...t...H#","#............#","#............#","#....dd......#","####....######"],
+ legend:{e:pr(BED,'bed'),s:pr(SHELF,'shelf'),h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),t:pr(TABLE,'table'),k:pr(WP.sacks,'sacks'),K:pr(WP.crates,'crate'),
+  H:{hole:{to:'cellar',label:'Cellar hatch',look:'hatch'}},d:exitTo('road','mill')},
  spawns:{start:[5,6]},
  onLoad(){tutCatchUp()},
  firstVisit(){if(tutOn())later(.9,()=>tockSay('Warm. Tidy. And somebody who is still moving.'))}};
@@ -62,5 +62,7 @@ MAPS.millhouse={id:'millhouse',name:'The Miller\'s House',sub:'Old Dunnet keeps 
 function tutCatchUp(){if(tutOn()&&flags.cellar_done&&!WND)later(1.6,()=>tutAfterWind('clear'))}
 // ---- wiring into the road and the inn ----
 (function(){const R=MAPS.road,ol=R.onLoad;R.onLoad=function(){ol&&ol.call(this);if(!flags.tut_done)mons=mons.filter(m=>m.obj);tutCatchUp()};R.onTick=tutTick;
-  R.legend.H={};R.spawns.mill=[37,21];R.bld=[{s:'long',x:37,y:20,w:2,dep:2,lit:1,n:'The Miller\'s House',door:{to:'millhouse',at:'start'}}];
+  R.legend.H={};R.legend.M={};R.spawns.mill=[36,21];
+  R.bld=[{s:MILLBIG,x:30,y:19,w:3,dep:2,n:'The Windmill',door:{say:'The mill door is barred from inside. The sails turn anyway: the wind keeps no turns at all.'},ov:b=>millSailsBig(ctx,b.px,b.py-109,T*.7)},
+   {s:MHOUSE,x:36,y:20,w:5,dep:3,lit:1,n:'The Miller\'s House',door:{to:'millhouse',at:'start'}}];
   const I=MAPS.inn,fv=I&&I.firstVisit;if(I)I.firstVisit=function(){fv&&fv.call(this);later(1.6,()=>tockTip('Marigold can train you here: jobs and loadout. Press K to see yours.',9))}})();

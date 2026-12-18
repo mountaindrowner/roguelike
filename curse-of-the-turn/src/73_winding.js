@@ -8,9 +8,6 @@
 //  - Clearing it offers three Echoes: weaker, permanent versions of the boons you ended with. Keep one.
 // First Winding: the rat cellar under Old Dunnet's mill. Its Keeper is the Rat King.
 
-// ---------- Cellar Kit props (PixelLab objects), as canvases the map can use at once ----------
-const WP={};
-for(const k in WPROP_SRC){const[w,h,src]=WPROP_SRC[k],c=document.createElement('canvas');c.width=w;c.height=h;WP[k]=c;const im=new Image();im.onload=()=>c.getContext('2d').drawImage(im,0,0);im.src=src}
 
 // ---------- the cellar vermin ----------
 Object.assign(MD,{
@@ -89,7 +86,7 @@ function windLanding(w,fl){const last=fl>wFl(w);
 
 // ---------- building a floor from its pre-made layout ----------
 function windFloor(w,fl){const id=w.id+'#'+fl,L=WROWS[w.id].normal[WND.layout][fl-1],tiles=L.rows.map(r=>r.split(''));mstates[id]=null;
-  const legend={'<':{exit:{to:'@back',label:'Climb back out'}},'>':{hole:{to:w.id,fl:fl+1,label:fl>=wFl(w)?'Down to the Keeper':'Go deeper'}},
+  const legend={'<':{exit:{to:'@back',label:'Climb back out'}},'>':{hole:{to:w.id,fl:fl+1,look:'stairs',label:fl>=wFl(w)?'Down to the Keeper':'Go deeper'}},
    k:pr(WP.sacks,'sacks'),M:pr(WP.millstone,'millstone',{big:1}),g:pr(WP.gears,'gears'),b:fl_(WP.bones,'wbones'),l:{prop:{img:candlePillar,kind:'candle',lamp:'w',lh:28,solid:1,r:4}}};
   let gi=0;const put=(x,y,def)=>{const ch=String.fromCharCode(0x2500+gi++);legend[ch]=def;tiles[y][x]=ch};
   tiles[L.start[1]][L.start[0]]='<';tiles[L.stairs[1]][L.stairs[0]]='>';

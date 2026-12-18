@@ -253,8 +253,8 @@ function ltStage(){const W=LST.W,H=LST.H,key=W+'x'+H;if(LST.stage&&LST.stageKey=
 // party: seen from behind, facing ???. They breathe until time stops.
 function ltHeroDraw(g,p){const C=PX[p.px];if(!C)return;const tt=ltT(),x=200+p.dx,y=LT_PY-Math.round(p.off);
   let f=C.rot.n?C.rot.n[0]:C.rot.ne[0];if(p.atk>=0&&C.attack&&C.attack.ne){const i=Math.floor((tt-p.atk)*14);if(i<C.attack.ne.length)f=C.attack.ne[i]}
-  const bob=LST.frozen||p.dead||LST.stepped?0:Math.round(Math.sin(tt*1.6+p.dx)*.5+.5);
-  g.fillStyle='rgba(10,4,16,.45)';g.beginPath();g.ellipse(x,y+1,9,3,0,0,6.283);g.fill();
+  const bob=0;// feet stay planted on the shadow
+  g.fillStyle='rgba(10,4,16,.45)';g.beginPath();g.ellipse(x,y-2,9,3,0,0,6.283);g.fill();
   if(p.fly&&LST.t>=p.fly.t0){const k=LST.t-p.fly.t0,X=x+p.fly.vx*k,Y=y+p.fly.vy*k+60*k*k,sc=Math.max(.15,1-k*.4),st=stoneOf(f);
     g.save();g.translate(Math.round(X),Math.round(Y-(f.height-f.fp)/2));g.rotate(p.fly.vr*k);g.scale(sc,sc);g.drawImage(st,-f.width/2,-f.height/2);g.restore();
     if(k<2.5)for(let i=0;i<2;i++)LST.parts.push({k:'trail',x:X+(Math.random()-.5)*6,y:Y-10+(Math.random()-.5)*6,vx:0,vy:0,t0:LST.t,life:.6,c:Math.random()<.5?'#8a8a94':'#5a5a64'});return}
