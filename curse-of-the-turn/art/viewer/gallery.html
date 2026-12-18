@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellar Kit — PixelLab test batch</title><style>
+:root{--bg:#141019;--panel:#1d1724;--line:#3a2f45;--ink:#efe6d6;--dim:#a99c8c;--gold:#e0b25a;--goldhi:#ffd98a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px 22px;border-bottom:1px solid var(--line)}h1{margin:0;font:600 20px Georgia,serif;color:var(--goldhi)}
+header p{margin:4px 0 0;color:var(--dim);max-width:900px}header a{color:var(--gold)}
+main{padding:6px 22px 60px;max-width:1300px}
+h2{font:600 16px Georgia,serif;color:var(--gold);margin:28px 0 4px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.note{color:var(--dim);margin:6px 0 12px;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.card .pic{background:#2b2733;border-radius:5px;height:150px;display:grid;place-items:center;overflow:hidden}
+.card img{image-rendering:pixelated;max-width:100%;max-height:146px}
+.card b{display:block;font-size:13px;margin-top:6px}.card span{color:var(--dim);font-size:11.5px}
+.sfx{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.sfx div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.sfx b{font-size:13px;display:block;margin-bottom:4px}audio{width:100%;height:32px}
+.pair{display:flex;gap:6px;justify-content:center}.pair .pic{flex:1}
+</style></head><body><header><h1>Cellar Kit: PixelLab test batch</h1>
+<p>Everything made on 18 December 2026 for the rat cellar (the first Winding), plus tests of PixelLab tools we hadn't used. None of it is in the game yet. <a href="index.html">← Back to the sprite and animation viewer</a></p></header><main>
+<h2>Equipment you can see (paperdoll test)</h2><p class="note">One bare body, and every item as its own layer, stacked by code. Tested on idle (south-east) and walk (south). The leather row shows a gap: the trousers PixelLab took off the warrior are partial, because his tabard used to cover them. The gold recolour turned the tabard gold, not the steel. A real gold breastplate needs its own item.</p><div class="grid">
+<div class="card"><div class="pic"><img src="kit/outfit/steel_walk.gif" alt="Steel knight (original pieces) walk"></div><b>Steel knight (original pieces)</b><span>walk</span></div>
+<div class="card"><div class="pic"><img src="kit/outfit/steel_idle.gif" alt="Steel knight (original pieces) idle"></div><b>Steel knight (original pieces)</b><span>idle</span></div>
+<div class="card"><div class="pic"><img src="kit/outfit/leather_helm_walk.gif" alt="New leather jerkin + steel helm walk"></div><b>New leather jerkin + steel helm</b><span>walk</span></div>
+<div class="card"><div class="pic"><img src="kit/outfit/leather_helm_idle.gif" alt="New leather jerkin + steel helm idle"></div><b>New leather jerkin + steel helm</b><span>idle</span></div>
+<div class="card"><div class="pic"><img src="kit/outfit/gold_unarmed_walk.gif" alt="Recoloured, no weapon walk"></div><b>Recoloured, no weapon</b><span>walk</span></div>
+<div class="card"><div class="pic"><img src="kit/outfit/gold_unarmed_idle.gif" alt="Recoloured, no weapon idle"></div><b>Recoloured, no weapon</b><span>idle</span></div>
+<div class="card"><div class="pic"><img src="kit/outfit/bare_walk.gif" alt="Bare base walk"></div><b>Bare base</b><span>walk</span></div>
+<div class="card"><div class="pic"><img src="kit/outfit/bare_idle.gif" alt="Bare base idle"></div><b>Bare base</b><span>idle</span></div>
+</div>
+<h2>Props (objects)</h2><p class="note">16 at 64px for 10 generations, and 4 large ones at 128px for 10.</p><div class="grid">
+<div class="card"><div class="pic"><img src="kit/props/a_frame_0.png" alt="Millstone"></div><b>Millstone</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_1.png" alt="Grain sacks"></div><b>Grain sacks</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_2.png" alt="Rat nest"></div><b>Rat nest</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_3.png" alt="Broken barrel"></div><b>Broken barrel</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_4.png" alt="Chest (closed)"></div><b>Chest (closed)</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_5.png" alt="Cobwebbed crates"></div><b>Cobwebbed crates</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_6.png" alt="Cellar ladder"></div><b>Cellar ladder</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_7.png" alt="Rat trap"></div><b>Rat trap</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_8.png" alt="Rusted gears"></div><b>Rusted gears</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_9.png" alt="Chain and hook"></div><b>Chain and hook</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_10.png" alt="Stone well"></div><b>Stone well</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_11.png" alt="Wheelbarrow"></div><b>Wheelbarrow</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_12.png" alt="Workbench"></div><b>Workbench</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_13.png" alt="Firewood heap"></div><b>Firewood heap</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_14.png" alt="Pulley frame"></div><b>Pulley frame</b></div>
+<div class="card"><div class="pic"><img src="kit/props/a_frame_15.png" alt="Log pile"></div><b>Log pile</b></div>
+<div class="card"><div class="pic"><img src="kit/props/b_frame_0.png" alt="Rat King's junk throne"></div><b>Rat King's junk throne</b></div>
+<div class="card"><div class="pic"><img src="kit/props/b_frame_1.png" alt="Chest (open)"></div><b>Chest (open)</b></div>
+<div class="card"><div class="pic"><img src="kit/props/b_frame_2.png" alt="Rat hoard"></div><b>Rat hoard</b></div>
+<div class="card"><div class="pic"><img src="kit/props/b_frame_3.png" alt="Mouldy cheese wheel"></div><b>Mouldy cheese wheel</b></div>
+</div><h2>Effects (VFX)</h2><p class="note">About 1 generation each. They loop here so you can watch them; most play once in the game.</p><div class="grid">
+<div class="card"><div class="pic"><img src="kit/vfx/plague2.gif" alt="Plague cloud"></div><b>Plague cloud</b><span>Rat King</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/bite.gif" alt="Rat bite"></div><b>Rat bite</b><span>rats</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/screech.gif" alt="Rat King screech"></div><b>Rat King screech</b><span>Rat King</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/portal.gif" alt="Winding portal"></div><b>Winding portal</b><span>loops</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/hit.gif" alt="Hit spark"></div><b>Hit spark</b><span>any hit</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/undo.gif" alt="Turn-Stone undo"></div><b>Turn-Stone undo</b><span>U key</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/stonecurse.gif" alt="Stone curse"></div><b>Stone curse</b><span>going Still</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/whirlwind.gif" alt="Whirlwind"></div><b>Whirlwind</b><span>Warrior</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/timebolt.gif" alt="Time Bolt"></div><b>Time Bolt</b><span>Chronomancer</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/stasis.gif" alt="Stasis"></div><b>Stasis</b><span>Chronomancer, loops</span></div>
+<div class="card"><div class="pic"><img src="kit/vfx/heal.gif" alt="Heal"></div><b>Heal</b><span>Benediction, potions</span></div>
+</div><h2>Sound effects</h2><p class="note">About 1–2 generations each.</p><div class="sfx">
+<div><b>Cellar ambience</b><audio controls preload="none" src="kit/sfx/cellar_ambience.mp3"></audio></div>
+<div><b>Chest open</b><audio controls preload="none" src="kit/sfx/chest_open.mp3"></audio></div>
+<div><b>Clock tick</b><audio controls preload="none" src="kit/sfx/clock_tick.mp3"></audio></div>
+<div><b>Coins</b><audio controls preload="none" src="kit/sfx/coins.mp3"></audio></div>
+<div><b>Mill grind</b><audio controls preload="none" src="kit/sfx/mill_grind.mp3"></audio></div>
+<div><b>Plague hiss</b><audio controls preload="none" src="kit/sfx/plague_hiss.mp3"></audio></div>
+<div><b>Portal enter</b><audio controls preload="none" src="kit/sfx/portal_enter.mp3"></audio></div>
+<div><b>Rat bite</b><audio controls preload="none" src="kit/sfx/rat_bite.mp3"></audio></div>
+<div><b>Rat death</b><audio controls preload="none" src="kit/sfx/rat_death.mp3"></audio></div>
+<div><b>Rat scurry</b><audio controls preload="none" src="kit/sfx/rat_scurry.mp3"></audio></div>
+<div><b>Rat squeak</b><audio controls preload="none" src="kit/sfx/rat_squeak.mp3"></audio></div>
+<div><b>Ratking screech</b><audio controls preload="none" src="kit/sfx/ratking_screech.mp3"></audio></div>
+<div><b>Ratking step</b><audio controls preload="none" src="kit/sfx/ratking_step.mp3"></audio></div>
+<div><b>Rewind</b><audio controls preload="none" src="kit/sfx/rewind.mp3"></audio></div>
+<div><b>Shield bash</b><audio controls preload="none" src="kit/sfx/shield_bash.mp3"></audio></div>
+<div><b>Stone creep</b><audio controls preload="none" src="kit/sfx/stone_creep.mp3"></audio></div>
+<div><b>Sword slash</b><audio controls preload="none" src="kit/sfx/sword_slash.mp3"></audio></div>
+</div><h2>Stone versions (character states)</h2><p class="note">Ten generations each, applied to every direction at once. These would replace the grey tint for townsfolk who have gone Still.</p><div class="grid">
+<div class="card"><div class="pair"><div class="pic"><img src="kit/stone/grub_before.png" alt="King Grubnose"></div><div class="pic"><img src="kit/stone/grub_after.png" alt="King Grubnose, Still"></div></div><b>King Grubnose</b><span>before · Still</span></div>
+<div class="card"><div class="pair"><div class="pic"><img src="kit/stone/wick_before.png" alt="Old Wick"></div><div class="pic"><img src="kit/stone/wick_after.png" alt="Old Wick, Still"></div></div><b>Old Wick</b><span>before · Still</span></div>
+<div class="card"><div class="pair"><div class="pic"><img src="kit/stone/dimble_before.png" alt="Dimble"></div><div class="pic"><img src="kit/stone/dimble_after.png" alt="Dimble, Still"></div></div><b>Dimble</b><span>before · Still</span></div>
+<div class="card"><div class="pair"><div class="pic"><img src="kit/stone/baron_before.png" alt="Knuckles Mudgrin"></div><div class="pic"><img src="kit/stone/baron_after.png" alt="Knuckles Mudgrin, Still"></div></div><b>Knuckles Mudgrin</b><span>before · Still</span></div>
+</div><h2>Edit animation and transfer outfit</h2><p class="note">Ten generations each, applied to a whole 8-frame walk. Frozen, elite and poisoned work well. Transfer outfit reskinned the warrior in the thief's leathers but kept his sword and shield, because they are part of the animation. It is good for variants, but it can't turn one class into another.</p><div class="grid">
+<div class="card"><div class="pic"><img src="kit/edits/warrior.gif" alt="Warrior walk (original)"></div><b>Warrior walk (original)</b></div>
+<div class="card"><div class="pic"><img src="kit/edits/frozen_warrior_walk.gif" alt="Frozen (edit animation)"></div><b>Frozen (edit animation)</b></div>
+<div class="card"><div class="pic"><img src="kit/edits/thief_on_warrior_walk.gif" alt="Thief look (transfer outfit)"></div><b>Thief look (transfer outfit)</b></div>
+<div class="card"><div class="pic"><img src="kit/edits/rat.gif" alt="Spitting rat (original)"></div><b>Spitting rat (original)</b></div>
+<div class="card"><div class="pic"><img src="kit/edits/elite_rat_walk.gif" alt="Elite rat (edit animation)"></div><b>Elite rat (edit animation)</b></div>
+<div class="card"><div class="pic"><img src="kit/edits/poisoned_rat_walk.gif" alt="Poisoned (edit animation)"></div><b>Poisoned (edit animation)</b></div>
+</div></main></body></html>

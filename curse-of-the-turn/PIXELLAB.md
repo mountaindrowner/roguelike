@@ -2,7 +2,7 @@
 
 Notes on PixelLab (the pixel-art generator behind our characters, icons and animations): every tool its API offers, what we've used, and what each one could do for *The Curse of the Turn*. Source: PixelLab's own API reference (`api.pixellab.ai/v2/openapi.json`), read December 2026.
 
-Our plan is **Tier 3 (Pixel Architect)**: 10,000 generations a month. About 774 were left on 2026-12-18 before the monthly reset.
+Our plan is **Tier 3 (Pixel Architect)**: 10,000 generations a month. About 468 were left on 2026-12-18 after the test batch, before the monthly reset.
 
 ---
 
@@ -21,6 +21,28 @@ Our plan is **Tier 3 (Pixel Architect)**: 10,000 generations a month. About 774 
 | Equipment (paperdoll) | **Adopt, after the test.** |
 | Skeleton posing | **Later.** Try it when a move can't be prompted right. |
 | Tilesets | Not discussed yet. |
+
+## Test batch results (2026-12-18)
+
+All of it is in `art/pixellab_batch4/` (raw files and `ids.json` with the PixelLab ids), and on the viewer's **Cellar Kit** page (`art/viewer/gallery.html`). About 300 generations spent; **468 left** before the reset.
+
+| What | Real cost | Verdict |
+|---|---|---|
+| Paperdoll base | 10 | Works. A clean bare version of the warrior in all 8 views. |
+| Take the outfit apart | 26 | Works: 9 slots (trousers, boots, breastplate and tabard, belt, gloves, pauldrons, hair, sword and shield). The trousers are partial where the tabard covered them. |
+| New equipment item | 6 each | Works. Leather jerkin and steel helm look right in every view. |
+| Recolour an item | free | Works, but changes the item's **main** colour (the blue tabard went gold, not the steel). |
+| **Fit items to an animation** | **about 4 per item, per direction, per animation** | Layers stay aligned through idle and walk. This is the expensive part: one new item on 10 animations × 4 facings ≈ 160. |
+| Base animations | 1 per direction | The bare base needs its own animations before items go on. |
+| Objects at 64px | 10 for 16 props | Excellent. Asking for 8 gave 16: the 8 plus 8 related extras. |
+| Objects at 128px | 10 for 4 | Excellent (Rat King's throne, open chest, hoard, cheese wheel). |
+| VFX, lite | 1–2 each; changes about 1 | Good for slashes, hits, rings, portals, clocks, auras. Poor for crowds (a rat swarm came out tiny twice). Ask for things that **fill the frame**. |
+| Sound effects | 1–3 each (longer clips cost more) | 16 made, WAV. |
+| Character state (stone) | 10 each, all 8 views | Excellent. Ready to replace the grey tint for Still townsfolk. |
+| Edit animation | 10 per 8-frame clip | Excellent for status looks (frozen, poisoned) and elite variants. |
+| Transfer outfit | 10 per 8-frame clip | Reskins armour and clothes, but keeps what's held (sword, shield). Good for variants; **can't turn one class into another**. |
+
+**What this means for visible gear.** Visible armour is possible but costs about 160 per new item across a full set of animations, so roughly 60 items a month on our plan. Proposed: a small set of looks per slot (for example 3 chest pieces, 3 helms, 2 capes), each with free recolours for tiers, rather than a different look for every drop. Weapons stay tied to the job.
 
 ## Plan: equipment you can see (paperdoll) **[to test]**
 

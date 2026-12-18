@@ -1,0 +1,235 @@
+{
+ "frames": [
+  {
+   "filename": "bite 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  },
+  {
+   "filename": "bite 1.png",
+   "frame": {
+    "x": 47,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  },
+  {
+   "filename": "bite 2.png",
+   "frame": {
+    "x": 94,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  },
+  {
+   "filename": "bite 3.png",
+   "frame": {
+    "x": 0,
+    "y": 53,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  },
+  {
+   "filename": "bite 4.png",
+   "frame": {
+    "x": 47,
+    "y": 53,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  },
+  {
+   "filename": "bite 5.png",
+   "frame": {
+    "x": 94,
+    "y": 53,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  },
+  {
+   "filename": "bite 6.png",
+   "frame": {
+    "x": 0,
+    "y": 106,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  },
+  {
+   "filename": "bite 7.png",
+   "frame": {
+    "x": 47,
+    "y": 106,
+    "w": 47,
+    "h": 53
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 53
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 53
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.4528301886792453
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "bite.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 141,
+   "h": 159
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 22,
+   "y": 24
+  },
+  "frameTags": [
+   {
+    "name": "bite",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ]
+ }
+}

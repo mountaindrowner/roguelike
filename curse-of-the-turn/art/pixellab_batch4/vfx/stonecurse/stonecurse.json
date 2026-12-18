@@ -1,0 +1,521 @@
+{
+ "frames": [
+  {
+   "filename": "stonecurse 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 1.png",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 2.png",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 3.png",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 4.png",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 5.png",
+   "frame": {
+    "x": 0,
+    "y": 121,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 6.png",
+   "frame": {
+    "x": 80,
+    "y": 121,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 7.png",
+   "frame": {
+    "x": 160,
+    "y": 121,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 8.png",
+   "frame": {
+    "x": 240,
+    "y": 121,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 9.png",
+   "frame": {
+    "x": 320,
+    "y": 121,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 10.png",
+   "frame": {
+    "x": 0,
+    "y": 242,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 11.png",
+   "frame": {
+    "x": 80,
+    "y": 242,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 12.png",
+   "frame": {
+    "x": 160,
+    "y": 242,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 13.png",
+   "frame": {
+    "x": 240,
+    "y": 242,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 14.png",
+   "frame": {
+    "x": 320,
+    "y": 242,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 15.png",
+   "frame": {
+    "x": 0,
+    "y": 363,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 16.png",
+   "frame": {
+    "x": 80,
+    "y": 363,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 17.png",
+   "frame": {
+    "x": 160,
+    "y": 363,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  },
+  {
+   "filename": "stonecurse 18.png",
+   "frame": {
+    "x": 240,
+    "y": 363,
+    "w": 80,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5875,
+    "y": 0.14049586776859505
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "stonecurse.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 400,
+   "h": 484
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 47,
+   "y": 17
+  },
+  "frameTags": [
+   {
+    "name": "stonecurse",
+    "from": 0,
+    "to": 18,
+    "direction": "forward"
+   }
+  ]
+ }
+}

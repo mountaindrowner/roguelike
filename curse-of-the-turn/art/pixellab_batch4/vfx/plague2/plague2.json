@@ -1,0 +1,365 @@
+{
+ "frames": [
+  {
+   "filename": "plague2 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 1.png",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 2.png",
+   "frame": {
+    "x": 384,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 3.png",
+   "frame": {
+    "x": 576,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 4.png",
+   "frame": {
+    "x": 0,
+    "y": 136,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 5.png",
+   "frame": {
+    "x": 192,
+    "y": 136,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 6.png",
+   "frame": {
+    "x": 384,
+    "y": 136,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 7.png",
+   "frame": {
+    "x": 576,
+    "y": 136,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 8.png",
+   "frame": {
+    "x": 0,
+    "y": 272,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 9.png",
+   "frame": {
+    "x": 192,
+    "y": 272,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 10.png",
+   "frame": {
+    "x": 384,
+    "y": 272,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 11.png",
+   "frame": {
+    "x": 576,
+    "y": 272,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  },
+  {
+   "filename": "plague2 12.png",
+   "frame": {
+    "x": 0,
+    "y": 408,
+    "w": 192,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 91
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "plague2.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 768,
+   "h": 544
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 96,
+   "y": 68
+  },
+  "frameTags": [
+   {
+    "name": "plague2",
+    "from": 0,
+    "to": 12,
+    "direction": "forward"
+   }
+  ]
+ }
+}

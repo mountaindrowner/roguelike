@@ -1,0 +1,30 @@
+{
+ "warrior_character_id": "ccd01aba-18c3-450b-ae25-c96059f07b14",
+ "paperdoll_base_character_id": "bb34940c-2209-4557-933b-4b56c308c9d9",
+ "fitted_items": {
+  "ids": [
+   "bdd3fb2a-7968-4660-bb0b-461e2eed46e7:bottoms:item",
+   "a48debab-219f-482e-8feb-1b90dfeae0a2:shoes:item",
+   "a48debab-219f-482e-8feb-1b90dfeae0a2:waist:item",
+   "a48debab-219f-482e-8feb-1b90dfeae0a2:hands:item",
+   "a48debab-219f-482e-8feb-1b90dfeae0a2:shoulders:item",
+   "a48debab-219f-482e-8feb-1b90dfeae0a2:hair:item",
+   "a48debab-219f-482e-8feb-1b90dfeae0a2:held:item",
+   "e3c41d3f-3839-4871-bdd6-182348f86962",
+   "bdd3fb2a-7968-4660-bb0b-461e2eed46e7:top:item",
+   "64c3c550-ef18-4aff-9687-388ce944c932"
+  ],
+  "plate": "bdd3fb2a-7968-4660-bb0b-461e2eed46e7:top:item",
+  "jerk": "64c3c550-ef18-4aff-9687-388ce944c932",
+  "gold": "e0e4fb63-60a1-4bcd-8ef1-5b778482aa97"
+ },
+ "props_object_ids": [
+  "cc773c2f-1eda-4544-b070-bc08cfc58831"
+ ],
+ "stone_sources": {
+  "grub": "954cb0ca-61ea-4e1a-a2a0-ed9781be4c83",
+  "wick": "b87f30e9-90da-4423-98bd-13c385c20433",
+  "dimble": "3c7a2c29-68c1-4382-a971-c9c9c6f489d4",
+  "baron": "f4d92fb4-4eff-4435-a948-4667a2f87066"
+ }
+}
