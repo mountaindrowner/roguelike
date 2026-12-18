@@ -102,6 +102,8 @@ Few stats, and each one changes how the grid plays.
 
 Gear should change what you do on the grid, not only the numbers.
 
+**Gear you can see.** Armour shows on the hero, in every direction and animation, using PixelLab's equipment system: a bare body plus one layer per item, stacked by the game. Armour swaps freely; weapon type stays tied to the job; tiers and rarity are free recolours. Status: to test. See PIXELLAB.md.
+
 - **Slots:** weapon, armour, two charms.
 - **Weapon type sets the basic attack.** Sword: adjacent. Spear: two tiles in a line. Bow: ranged. Staff: an Arcana bolt. Daggers: adjacent, at lower time cost. Hammer: adjacent with a push.
 - **Rarity:** common, fine, rare, relic. Higher rarity adds affixes written in tags: "`push` abilities shove one tile further", "`fire` abilities leave burning ground".

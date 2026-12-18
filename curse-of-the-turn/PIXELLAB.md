@@ -1,0 +1,95 @@
+# PixelLab: what it can do for this game
+
+Notes on PixelLab (the pixel-art generator behind our characters, icons and animations): every tool its API offers, what we've used, and what each one could do for *The Curse of the Turn*. Source: PixelLab's own API reference (`api.pixellab.ai/v2/openapi.json`), read December 2026.
+
+Our plan is **Tier 3 (Pixel Architect)**: 10,000 generations a month. About 774 were left on 2026-12-18 before the monthly reset.
+
+---
+
+## Plan: equipment you can see (paperdoll) **[to test]**
+
+PixelLab has an **experimental equipment system**, so the hero can wear different armour and weapons that actually show in every direction and animation.
+
+**How it works**
+1. **Paperdoll base.** From a finished character (our blue-tabard warrior), make a bare version of the same person: underwear, barefoot, bald. (`create-character-state` with `paperdoll_base`)
+2. **Take the outfit apart.** The clothed character's outfit is split into separate items, each in its slot (breastplate, tabard, boots, sword, shield…). (`equipment/take-apart`)
+3. **New items from a description.** For example "leather jerkin", "horned helm" or "blue cape". Each item is drawn on every view as its own transparent layer. Hair, hats and back items get room above the head. (`equipment/items`)
+4. **Wear or take off.** Items go in slots; a dress takes off top and trousers. Free.
+5. **Fit items to animations.** Each item is fitted to each animation, every direction and every frame, as its own layer. (`equipment/animations/{id}`)
+6. **Recolour for free.** A copy of an item in new colours, carried across its rotations and every animation, with nothing redrawn. Good for tiers (iron, steel, gold) and rarity.
+7. **Hair under hats.** Redraws the hair so it sits under a helmet's rim instead of poking through. (`equipment/fit-hair`)
+8. **Export.** The dressed character, the bare body, and every item as its own layer, aligned pixel for pixel, plus `outfit.json` giving the stacking order. Free.
+
+**In the game:** stack the layers for whatever the hero has equipped. Our frame cutter already puts every frame on one shared anchor point, so this is mostly packing more layers and drawing them in order.
+
+**Design rule (proposed):** armour (body, head, cape, boots, gloves) swaps freely. **Weapon type stays tied to the job**, because a bow needs a different attack animation from a sword, not just a different layer. Weapon upgrades show as recolours, or as new items of the same type (a longer sword, a spiked shield).
+
+**Unknowns the test must answer**
+- What each item really costs. The cost is reported when an item is made, and grows with items × animations × directions.
+- Whether the bare base needs all its animations made again before items can go on.
+- Whether layers hold together through big motions (attack swings, the shield-tap fidget).
+
+**The test:** the base, take the warrior's outfit apart, one new armour set and one recoloured variant, fitted to idle and walk in the four views we use (S, SE, NE, N). Review in the viewer before going further. Expected cost: a few dozen generations.
+
+---
+
+## Every tool, and what it could do for us
+
+### Characters
+| Tool | What it does | Used? | For us |
+|---|---|---|---|
+| Create character, Pro (`create-character-pro`) | A character from a description, in 8 directions, on a body template (human, cat, dog, bear, custom), styled after a reference character. | **Yes, all 39 new characters** | Main character tool. |
+| Create character v3 (`create-character-v3`) | 8 directions from a description, or by rotating a south-facing sprite you give it. Can make a paperdoll base. | Not yet | Turn a hand-drawn or edited sprite into a full 8-direction character. |
+| 4-direction character (`create-character-with-4-directions`) | South, west, east, north, and the only tool that draws an **oblique** view. | No | Only if we change camera angle. |
+| Character state (`create-character-state`) | Apply a text edit to a character in every direction at once ("wounded", "wearing a hood", "turned to stone"), saved as a linked variant. | Not yet | **Still (stone) versions of NPCs**, night or corrupted versions, a hero after the curse. Can keep the original palette. |
+| Rotations (`generate-8-rotations-v3`, `rotate`) | Make the other directions from one picture. | No | Fixing a single view. |
+
+### Animation
+| Tool | What it does | Used? | For us |
+|---|---|---|---|
+| Character animation (`characters/animations`) | Animate a stored character from a template ("walking", "idle breathing") or a description, one direction per job. About 1 generation per direction. | **Yes: every clip, every facing** | Main animation tool. |
+| Edit animation (`edit-animation-v2`) | Apply one text edit to a whole animation and keep it consistent: "add a red cape", "make it glow blue". | No | Status effects as art: **frozen, burning, poisoned, stone creeping up**, a glowing Hour-Stone gauntlet. |
+| Transfer outfit (`transfer-outfit-v2`) | Put the look of a reference image onto existing animation frames. | No | Reskins: the same walk on a new costume or monster variant (elite rat, golden rat). |
+| Interpolation (`interpolation-v2`) | Draw the in-between frames between two key poses. | No | Smooth custom moves (Whirlwind, a boss's special) from two hand-picked poses. |
+| Skeleton animation (`estimate-skeleton`, `animate-with-skeleton-v3`, beta) | Find a sprite's skeleton, then pose it frame by frame. | No | Exact control of a signature move when text prompts go wrong. |
+| Animate with text (`animate-with-text-v3`, `animate-pixminimax`) | Animate a loose image (not a stored character) from a description. | No | Props and creatures we didn't make as characters. |
+
+### Objects (props, items, buildings)
+| Tool | What it does | Used? | For us |
+|---|---|---|---|
+| 1-direction / 8-direction object (`create-1-direction-object`, `create-8-direction-object`) | A prop from a description. 10–25 generations. | No | **The cellar Winding's props**: millstones, sacks, rat nests, the Rat King's junk throne. Chests, doors, levers, traps. |
+| Object animation (`objects/{id}/animations`) | Animate a prop ("v3" mode is cheaper and usually better). | No | Chests opening, levers, torches, the clock tower's hands, a Winding's portal swirling. |
+| Object state (`objects/{id}/states`) | A text edit of a prop, saved as a variant. | No | Broken, burnt, Still or overgrown versions of the same prop. |
+| Expand rotations (`objects/{id}/expand-rotations`) | Draw the other 7 directions of a 1-direction object. | No | — |
+
+### Images, editing and style
+| Tool | What it does | Used? | For us |
+|---|---|---|---|
+| Generate image, Pro (`generate-image-v2`) | 64 variations of a small image from a description, with style and subject references. | **Yes: the 65 icons** | Icons, item art, portraits. |
+| Generate with style (`generate-with-style-v2`) | New art matching the colours and shading of reference images. | No | Keeping every new asset in our house style. |
+| Pixen, Pixflux, Bitforge (`create-image-*`) | Single images with style, palette, outline and detail controls; up to 512×512. | No | Larger pieces: title art, map vignettes, chapter cards. |
+| Edit images (`edit-images-v2`), inpaint (`inpaint-v3`) | Edit a picture with text, or repaint one area. | No | Fixing a bad frame or detail without remaking the whole animation. |
+| Image to pixel art (`image-to-pixelart-pro`) | Turn any picture into clean pixel art; finds the right size by itself. | No | Turning concept sketches into usable sprites. |
+| Save to asset (`save-to-asset`) | Write an edited picture back into a character, object, tileset or equipment item. Free. | No | Hand-fixed frames go back into PixelLab, so later animations use them. |
+
+### Worlds
+| Tool | What it does | Used? | For us |
+|---|---|---|---|
+| Tilesets (`create-tileset`) | A full set of seamless top-down tiles joining two terrains (16 or 25 tiles), from descriptions. | No | **Windings' floors and walls**: damp brick to dirt for the cellar, moss to rot, ash to glass. Our current ground is painted in code. |
+
+### Effects and sound
+| Tool | What it does | Used? | For us |
+|---|---|---|---|
+| VFX (`vfx`) | Animated pixel effects from a description, built around a sprite if you give one: explosions, slashes, auras, spells, fire, lightning, hits, pickups. | No | **Ability effects** (Whirlwind, Time Bolt, Stasis, Rewind), hit flashes, Turn-Stone undo, the stone curse creeping. Our effects are drawn in code today. |
+| Music (`music`, `music/{id}/loop`, `music/improve-style`) | Songs from a style description; looped versions with exact loop points (instrumental only); a helper that turns a short idea into a full style. | **Yes: intro takes A–F** | The soundtrack. Waiting on your pick of take. Looped versions suit area themes. |
+| Sound effects (`sound-effects`) | One sound per request: hits, footsteps, creatures, UI clicks, ambience. | No | Replacing our synthesized sounds with real ones: rat squeaks, clock ticks, shield bashes, the bell. |
+
+---
+
+## Suggested uses, in order of value
+1. **Equipment test** (above), because gear you can see is a big part of the RPG layer in SYSTEMS.md.
+2. **Cellar Winding**: a tileset (damp brick and dirt), objects (millstones, sacks, nests, the Rat King's throne), and VFX for the Rat King's attacks.
+3. **Still versions** of NPCs via character states, replacing the grey-tint filter.
+4. **Ability VFX** for the 24 existing abilities.
+5. **Sound effects** pass.
+6. **Music**, once a style is picked.
