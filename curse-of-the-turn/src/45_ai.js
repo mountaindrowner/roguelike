@@ -11,6 +11,7 @@ function monAct(m,dm){
   const blind=m.blind>0||smoke[m.y][m.x]>0||(smoke[P.y][P.x]>0&&cheb(m.x,m.y,P.x,P.y)>1);
   if(blind){if(!(m.root>0)&&!m.rooted)randomStep(m);return}
   const dx=P.x-m.x,dy=P.y-m.y,adj=Math.abs(dx)+Math.abs(dy)===1,adj8=Math.max(Math.abs(dx),Math.abs(dy))<=1,tk=MD[m.k].tele;m.face=Math.sign(dx)||m.face;
+  if(MD[m.k].ai&&MD[m.k].ai(m,adj,adj8))return;
   if(m.k==='baron'){baronCharge(m);if(--m.summonT<=0){m.summonT=m.hp<m.max/2?5:8;summon(m,['bandit','slinger']);return}
     if(adj){setTele(m,'pound');return}const a=aligned(m,2,3);if(a&&chance(.6)){setTele(m,'lunge',a);return}}
   if(m.k==='rotmother'){if(--m.summonT<=0){m.summonT=5;summon(m,['slime','spore']);return}if(cheb(m.x,m.y,P.x,P.y)<=2){setTele(m,'bigburst');return}return}

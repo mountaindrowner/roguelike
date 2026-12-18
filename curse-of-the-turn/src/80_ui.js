@@ -2,17 +2,17 @@
 let perkCur=null;
 function queuePerk(t,s,minR,hero){perkQ.push({t,s,minR,hero:hero||P});if(!modal)later(.6,nextPerk)}
 let perkHero=null;
-function nextPerk(){if(modal||dlg||!perkQ.length||state!=='play'){if(perkQ.length&&state==='play')later(.8,nextPerk);return}const q=perkQ.shift();perkCur=q;if(!party.includes(q.hero)&&!inv.bench.includes(q.hero)){nextPerk();return}
-  modal=true;perkHero=q.hero;$('big').innerHTML='';targeting=null;travel=null;hideInfo();withP(perkHero,()=>{choices=rollPerks(q.minR)});$('perkT').textContent=q.t;$('perkS').textContent=q.s;drawCards();$('perks').classList.add('on')}
+function nextPerk(){if(modal||dlg||!perkQ.length||state!=='play'){if(perkQ.length&&state==='play')later(.8,nextPerk);return}const q=perkQ.shift();perkCur=q;if(q.cards)q.hero=leader();if(!party.includes(q.hero)&&!inv.bench.includes(q.hero)){nextPerk();return}
+  modal=true;perkHero=q.hero;$('big').innerHTML='';targeting=null;travel=null;hideInfo();withP(perkHero,()=>{choices=q.cards||rollPerks(q.minR)});$('perkT').textContent=q.t;$('perkS').textContent=q.s;drawCards();$('perks').classList.add('on')}
 function rollPerks(minR){const out=[],luck=(P.lv>6?.04:0),n=H.id==='fighter'?4:3;
   for(let i=0;i<n;i++){let r=chance(.1+luck+minR*.1)?2:chance(.33)?1:0;r=Math.max(r,minR);
     for(;r>=0;r--){const pool=PERKS.filter(p=>p.r===r&&!out.includes(p)&&!(p.max&&(P.perks[p.id]||0)>=p.max));if(pool.length){out.push(pick(pool));break}}}
   return out}
 function drawCards(){const h=perkHero;$('cards').innerHTML=choices.map((p,i)=>'<button class="card r'+p.r+'" data-i="'+i+'"><span class="key">'+(i+1)+'</span>'+(h.perks[p.id]?'<span class="st">owned x'+h.perks[p.id]+'</span>':'')+'<div class="ic">'+p.i+'</div><div class="nm">'+p.n+'</div><div class="rar">'+RAR[p.r][0]+'</div><div class="ds">'+p.d+'</div></button>').join('');
   $('cards').querySelectorAll('.card').forEach(b=>b.onclick=()=>pickPerk(+b.dataset.i));$('reroll').style.display='none';SFX.perk(Math.max(...choices.map(c=>c.r)))}
-function pickPerk(i){const p=choices[i];if(!modal||!p||!perkHero)return;const h=perkHero;withP(h,()=>{p.f();P.perks[p.id]=(P.perks[p.id]||0)+1});modal=false;perkHero=null;$('perks').classList.remove('on');undoSnap=null;perkCur=null;
+function pickPerk(i){const p=choices[i];if(!modal||!p||!perkHero)return;const h=perkHero,q=perkCur;withP(h,()=>{if(q&&q.pick)q.pick(p);else{p.f();P.perks[p.id]=(P.perks[p.id]||0)+1}});modal=false;perkHero=null;$('perks').classList.remove('on');undoSnap=null;perkCur=null;
   SFX.perk(p.r);const c=RAR[p.r][1];burst(wx(h),wy(h),c,34+p.r*20,160,50,2.2,.9);ring(wx(h),wy(h),c,36,3);ftext(wx(h),wy(h)-34,p.n.toUpperCase(),c,1.1,1.2);
-  log(h.name+' learns '+p.n+' ('+p.d+')',c);hud();if(perkQ.length)later(.25,nextPerk)}
+  log((q&&q.pick?'The party gains ':h.name+' learns ')+p.n+' ('+p.d+')',c);hud();if(perkQ.length)later(.25,nextPerk)}
 function reroll(){}
 
 // ================= HUD: the party on the left, the hour in the middle, your pockets on the right =================
@@ -146,13 +146,13 @@ function saveData(){return JSON.stringify({v:1,party,inv,flags,qs,mstates,clock,
 function autoSave(loud){if(!cur||cur.hole||state!=='play')return;try{localStorage.setItem(SAVE_KEY,saveData());lastSave=Date.now();if(loud){log('Game saved.','#9aff9a');SFX.click()}else{const e=$('saved');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}}catch(e){console.warn(e)}}
 function loadGame(){const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const s=JSON.parse(raw);
   party=s.party;inv=s.inv;flags=s.flags;qs=s.qs;mstates=s.mstates;clock=s.clock;nextTick=s.nextTick;stats=s.stats;kills=s.kills||{};playT=s.playT||0;turn=s.turn||0;
-  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}setActor(party[0]);
+  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}setActor(party[0]);
   showHud(true);loadMap(s.cur,s.at);partySig='';abSig='';hud();questTick();return true}
 function showHud(on){for(const id of ['hud','abil','quest'])$(id).style.display=on?'':'none';$('abil').style.display=on?'flex':'none'}
 
 // ================= the title, making your hero, and falling =================
 const STARTERS=['fighter','ranger','rogue'];let selH=0;
-function toTitle(){state='title';modal=false;dlg=null;$('dlg').classList.remove('on');showHud(false);$('order').style.display='none';$('end').classList.remove('on');$('create').classList.remove('on');
+function toTitle(){state='title';WND=null;windHud();modal=false;dlg=null;$('dlg').classList.remove('on');showHud(false);$('order').style.display='none';$('end').classList.remove('on');$('create').classList.remove('on');
   party=[mkHero('fighter','')];setActor(party[0]);inv={gold:0,pot:0,flask:0,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={};qs={};mstates={};clock=66000;nextTick=66100;stats=newStats();
   loadMap('town','start');renderTitle();$('title').classList.add('on');if(!window.__warmed){window.__warmed=1;warmTrees()}}
 function renderTitle(){const has=!!localStorage.getItem(SAVE_KEY);$('titleBox').innerHTML='<svg class="tclock" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#c8a040" stroke-width="3" opacity=".5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#c8a040" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/>'+Array.from({length:12},(_,i)=>'<rect x="98" y="10" width="4" height="'+(i%3?8:14)+'" fill="#ffd23a" opacity=".7" transform="rotate('+i*30+' 100 100)"/>').join('')+'<rect class="hh" x="97" y="46" width="6" height="56" rx="3" fill="#ffd23a" opacity=".55"/><rect class="mh" x="98.5" y="24" width="3" height="78" rx="1.5" fill="#fff2c0" opacity=".6"/><circle cx="100" cy="100" r="6" fill="#ffd23a" opacity=".8"/></svg><div class="kick">CHAPTER ONE · THE STOPPED HOUR</div><h1>THE CURSE<br>OF THE TURN</h1><div class="curseT">when you move, the world moves</div>'+
@@ -173,9 +173,9 @@ const newStats=()=>({turns:0,battles:0,kills:0,chests:0,gold:0,elites:0,slams:0,
 function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],()=>startChapter(name))}
 function startChapter(name){
   party=[mkHero(STARTERS[selH],name)];setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={};qs={};mstates={};kills={};
-  clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];state='play';showHud(true);partySig='';abSig='';
+  clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];WND=null;state='play';showHud(true);partySig='';abSig='';
   for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];loadMap('road','start');party[0].wake=T;cutscene='wake';later(4,()=>{if(cutscene==='wake')cutscene=null});hud()}
-function gameOver(){if(state==='title')return;state='over';targeting=null;travel=null;hideInfo();tPrompt();const has=!!localStorage.getItem(SAVE_KEY);
+function gameOver(){if(state==='title')return;if(WND){windFall();return}state='over';targeting=null;travel=null;hideInfo();tPrompt();const has=!!localStorage.getItem(SAVE_KEY);
   $('endBox').innerHTML='<h2 style="color:#ff6a5a">THE HOUR TAKES YOU</h2><div class="sub">Your whole party has fallen, the last to '+esc(killer)+'. Stone creeps in at the edges of the world...</div><div class="sub">...but the Turn-Stone remembers where you last rested.</div>'+(has?'<button class="btn" id="ldB">Wake at your last save</button>':'')+'<button class="btn alt" id="ttB">Title</button>';
   $('end').classList.add('on');if(has)$('ldB').onclick=()=>{$('end').classList.remove('on');loadGame()};$('ttB').onclick=()=>toTitle()}
 

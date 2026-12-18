@@ -157,7 +157,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(m.obj){if(m.k==='barrel')explode(m.x,m.y,6+floor*2,dl);else later(dl,()=>{burst(wx(m),wy(m),K.t2,20,110);SFX.crash()});return}
   if(m.ally)return;
   if(o.src==='mon')stats.ff++;
-  stats.kills++;battleKills++;P.combo++;P.comboT=4;stats.maxCombo=Math.max(stats.maxCombo,P.combo);const c=P.combo;
+  stats.kills++;battleKills++;windKill();P.combo++;P.comboT=4;stats.maxCombo=Math.max(stats.maxCombo,P.combo);const c=P.combo;
   const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1)));
   later(dl,()=>{burst(wx(m),wy(m),m.col,26,140,240,2.2,.7);burst(wx(m),wy(m),'#fff',6,60);SFX.kill(c);shake(m.boss?12:m.elite?6:3);hitstop(m.boss?.7:m.elite?.14:.06);
     if(o.src==='mon')ftext(wx(m),wy(m)-36,'FRIENDLY FIRE!','#ff9a6a',.8,1);

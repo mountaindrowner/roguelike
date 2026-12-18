@@ -31,6 +31,19 @@ Last updated: 2026-12-18.
 - First build slice: sprites in, layout tool + 8 normal maps, floors + boon draft + landing + Rat King + falling, the Echo choice. Hard mode, the day-by-day tightening and jobs come later.
 - Still open: names (Windings, Keepers, Echoes, turns of the key); whether overworld fights shatter into a separate grid.
 
+## Built so far: the rat cellar Winding (first slice)
+
+In the game now (`src/73_winding.js`, layouts from `tools/windings.py`):
+- Entered from the crack under Dunnet's mill on the Petal Road. 3 floors, then the Rat King's court.
+- 8 pre-made layouts; each floor is 6 hand-made rooms with a main path and one loop room (champion + chest). The last two layouts used are not picked again.
+- New vermin: spit rat (ranged), spider (poison), roach (armoured), rat piper (calls rats), nests (breed rats during a fight). Rat King: armour rises with each nest standing.
+- A boon draft (pick 1 of 3) after each fight; 18 boons; they apply to the whole party and are stripped on leaving.
+- A landing between floors: heal a third, go deeper or walk out.
+- Clearing offers three Echoes, keep one; 2 slots equipped.
+- Falling returns the party to the road at full health with XP and gold kept, boons lost.
+
+Left out on purpose, to do later: hard mode and its 8 layouts, jobs, the boon slot that leans toward how you played, losing found gear on a fall, an inn screen to swap Echoes, day-by-day tightening. Balance has only been checked by automated runs, not by a person.
+
 ## Characters and animation
 
 - Sprites are made with PixelLab, 8 directions each.

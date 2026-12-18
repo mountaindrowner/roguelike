@@ -50,7 +50,7 @@ const swayCache=new WeakMap();
 function swayPose(img,q){let m=swayCache.get(img);if(!m){m=new Map();swayCache.set(img,m)}let c=m.get(q);if(!c){const w=img.width,h=img.height,s=q/2,pad=8;c=document.createElement('canvas');c.width=w+pad*2;c.height=h;const g=c.getContext('2d');
   for(let r=0;r<h;r+=2){const off=Math.round(s*Math.pow((h-r)/h,1.6));g.drawImage(img,0,r,w,Math.min(2,h-r),pad+off,r,w,Math.min(2,h-r))}m.set(q,c)}return c}
 function blitSway(img,cx,by,amp,ph){if(!amp){blit(img,cx,by);return}if(img.rig){rigBlit(img,cx,by,amp,ph);return}const s=Math.sin(T*1.4+ph)*amp*wind(),q=Math.max(-3,Math.min(3,Math.round(s)));const c=swayPose(img,q);ctx.drawImage(c,Math.round(cx-img.width/2)-8,Math.round(by-img.height))}
-function monImg(m){if(m.k==='barrel')return BARREL;if(m.k==='turret')return TURRET[Math.floor(T*4)%2];{const pk=pxMon(m);if(PX[pk])return pxFrame(m,pk)}const sp=MD[m.k].spr||m.k,s=MS[sp];let img=!Array.isArray(s)?s:sp==='bandit'?s[T-m.moved<.25?1+(Math.floor(T*10)%2):0]:m.boss?s[Math.floor(T*2.5)%2]:s[Math.floor(T*(m.fly?10:5)+m.ph)%s.length];
+function monImg(m){if(m.k==='barrel')return BARREL;if(m.k==='nest')return WP.nest;if(m.k==='turret')return TURRET[Math.floor(T*4)%2];{const pk=pxMon(m);if(PX[pk])return pxFrame(m,pk)}const sp=MD[m.k].spr||m.k,s=MS[sp];let img=!Array.isArray(s)?s:sp==='bandit'?s[T-m.moved<.25?1+(Math.floor(T*10)%2):0]:m.boss?s[Math.floor(T*2.5)%2]:s[Math.floor(T*(m.fly?10:5)+m.ph)%s.length];
   return MD[m.k].stone?stoneOf(img):img}
 function heroImg(h){const img=heroImgBase(h);return h.wake!=null?wakeImg(h,img):img}
 // Chapter One opens on a statue: the hero stands in stone, trembles, then cracks free from the head down

@@ -63,9 +63,9 @@ function waited(){if(cur.onWait)cur.onWait()}
 function doorAt(x,y){for(const b of bldgs)if(b.door&&b.x===x&&b.y===y)return b;return null}
 function useDoor(b){const d=b.door;if(d.when&&!d.when()){showLine(d.no||'The door is barred.');SFX.deny();return}
   if(d.to){goMap(d.to,d.at);return}if(d.talk){const n=NPCS.find(q=>q.id===d.talk);if(n)openDlg(n,null);return}if(d.say)showLine(d.say)}
-function useExit(ex){if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y]);holeRet=null;return}goMap(ex.to,ex.at)}
+function useExit(ex){if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y]);holeRet=null;return}goMap(ex.to,ex.at)}
 let holeRet=null;
-function enterHolePrompt(it){const h=HOLES[it.to]||null;if(!h)return;
+function enterHolePrompt(it){if(WINDINGS[it.to]){windPrompt(it);return}const h=HOLES[it.to]||null;if(!h)return;
   if(it.fl&&it.fl>1){goMap(genHole(h,it.fl),'start');return}
   if(h.lock&&h.lock()){showLine(h.lock());return}
   ask(h.name,(h.desc||'A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.')+(flags['loot_'+h.reward]?' (You have already found its treasure. The caves inside change every time.)':''),[['Go in',()=>{holeRet={map:cur.id,x:it.x,y:it.y+1};mstates[h.id+'#1']=null;for(let f=2;f<=h.floors;f++)mstates[h.id+'#'+f]=null;goMap(genHole(h,1),'start')}],['Not yet',null]])}

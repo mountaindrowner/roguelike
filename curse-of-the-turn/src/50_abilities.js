@@ -100,7 +100,7 @@ function castSlot(i,x,y,d){const ab=slotAb(i);if(!ab)return;snap();if(d)P.face=d
   if(typeof i==='number'){P.abs[i].cd=ab.cd;if(ab.cd&&P.echo&&chance(P.echo)){P.abs[i].cd=0;later(.2,()=>ftext(wx(P),wy(P)-34,'ECHO!','#d070ff',.9))}}
   later(0,()=>ftext(wx(P),wy(P)-26,ab.n.toUpperCase(),'#e8e0c8',.65,.6));
   P.still=['vault','charge','step','leap','hook','swap','rewind'].includes(ab.strat?'':P.abs[i]&&P.abs[i].id)?0:1;
-  spend(Math.round((ab.t||0)*(ab.t?P.abTime:1)));renderAbil()}
+  spend(windAbCost(Math.round((ab.t||0)*(ab.t?P.abTime:1))));renderAbil()}
 function useStrat(s,x,y){if((inv[s]||0)<1)return say('None left.');
   if(s==='flask'){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:FLASK});later(.25,()=>{SFX.fire();flash('#ff6010',.15)});for(const[a,b]of sq(x,y)){ignite(a,b,3);const e=heroAt(a,b)||monAt(a,b);if(e&&e!==P)setBurn(e,3)}}
   if(s==='blink'){burst(wx(P),wy(P),'#c8a0ff',20,90,-30);P.x=x;P.y=y;P.rx=x;P.ry=y;SFX.zap();burst(wx(P),wy(P),'#c8a0ff',20,90,-30);enterTile(P);pickup()}

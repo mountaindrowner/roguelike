@@ -51,7 +51,8 @@ function afterAmbush(){inv.stoneMax=Math.max(1,inv.stoneMax);inv.stones=inv.ston
    ['tock','Now: Tumbledown is north. Follow the petals.']],()=>{bigText('TURN-STONE','#9cf','U: undo your last action. Refills when you sleep.');SFX.level()})}
 
 // ================= bosses =================
-function bossIntro(m){if(m.k==='snag'){ftext(wx(m),wy(m)-30,'TOLL\'S FIFTY GOLD. OR YOUR TEETH.','#c8d842',.9,2.2);SFX.roar();return}
+function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Every nest standing hardens his hide');later(1.4,()=>tockSay('He is too big to push, and the swarm shields him! Smash the nests and his hide softens. Watch for the grey plague burst: it reaches two tiles.'));return}
+  if(m.k==='snag'){ftext(wx(m),wy(m)-30,'TOLL\'S FIFTY GOLD. OR YOUR TEETH.','#c8d842',.9,2.2);SFX.roar();return}
   if(m.k==='rotmother'){SFX.roar();shake(6);bigText('THE ROT MOTHER','#b8b8a4','Fire hurts her. Spores do not.');later(1.4,()=>tockSay('She\'s too big to push! Watch the grey burst: it hits everything two tiles around her. Burn her if you can.'));return}
   if(m.k==='baron'){flags.baron_met=1;SFX.roar();shake(8);m.gc=0;questTick();
     later(.4,()=>story([['baron','So YOU\'RE the one who keeps moving. Do you know what this is? An HOUR. A whole hour, in my fist. And every hour I take back, I keep.'],
