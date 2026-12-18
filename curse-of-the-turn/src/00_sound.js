@@ -3,7 +3,7 @@ let AC=null,master=null,muted=false,noiseBuf=null,lastCoin=0;
 // three faders (effects, music, the world's own sound) and one shared reverb whose size follows the place
 let OUT=null,sfxBus=null,musBus=null,ambBus=null,revOut=null;const SND={sfx:1,mus:.7,amb:.85};
 try{Object.assign(SND,JSON.parse(localStorage.getItem('cott_vol')||'{}'))}catch(e){}
-function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.55;master.connect(AC.destination);buses()}catch(e){AC=null}}
+function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.55;master.connect(AC.destination);buses();if(typeof rsfxLoad==='function')rsfxLoad()}catch(e){AC=null}}
 function buses(){sfxBus=AC.createGain();musBus=AC.createGain();ambBus=AC.createGain();for(const b of[sfxBus,musBus,ambBus])b.connect(master);OUT=sfxBus;
   const conv=AC.createConvolver(),len=(AC.sampleRate*2.4)|0,ir=AC.createBuffer(2,len,AC.sampleRate);
   for(let c=0;c<2;c++){const a=ir.getChannelData(c);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.4)*(i<200?i/200:1)}

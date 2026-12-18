@@ -6,7 +6,7 @@ Object.assign(SFX,{
  freeze(){tone(1800,.4,'sine',.06,600);tone(2400,.3,'triangle',.04,900,.05)},
  grow(){[220,277,330,440].forEach((f,i)=>tone(f,.18,'triangle',.07,0,i*.05))},
  rage(){tone(110,.5,'sawtooth',.16,55);noise(.4,.3,900)},
- tick(){tone(1500,.03,'square',.04)},
+ tick(){if(!rsfx('tick',.4,1.2))tone(1500,.03,'square',.04)},
  undo(){[1568,1175,988,784,523].forEach((f,i)=>tone(f,.12,'sine',.07,0,i*.05))},
  sel(){tone(880,.05,'square',.05);tone(1320,.06,'square',.04,0,.05)},
  deny(){tone(160,.12,'square',.06,110)},

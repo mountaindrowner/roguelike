@@ -416,8 +416,8 @@ function ltAudioStart(){if(!AC||muted)return;const now=AC.currentTime,out=AC.cre
   const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.07;lg.gain.value=140;lfo.connect(lg);lg.connect(lp.frequency);lfo.start(now);oss.push(lfo);LST.drone={out,oss}}
 function ltAudioStop(fade){const d=LST.drone;if(!d||!AC)return;LST.drone=null;const now=AC.currentTime,f=fade||.05;d.out.gain.cancelScheduledValues(now);d.out.gain.setValueAtTime(d.out.gain.value,now);d.out.gain.linearRampToValueAtTime(0,now+f);for(const o of d.oss)o.stop(now+f+.05)}
 function ltSfx(k){if(!AC||muted)return;switch(k){
-  case'tick':noise(.03,.16,7000);tone(2200,.015,'square',.02);break;
-  case'tock':noise(.04,.2,3500);tone(1500,.02,'square',.025);break;
+  case'tick':if(!rsfx('tick',.85)){noise(.03,.16,7000);tone(2200,.015,'square',.02)}break;
+  case'tock':if(!rsfx('tock',.85)){noise(.04,.2,3500);tone(1500,.02,'square',.025)}break;
   case'type':tone(240+Math.random()*30,.03,'triangle',.025);break;
   case'next':tone(520,.05,'square',.03);break;
   case'cur':tone(880,.03,'square',.04);break;
