@@ -148,7 +148,7 @@ function saveData(){return JSON.stringify({v:1,party,inv,flags,qs,mstates,clock,
 function autoSave(loud){if(!cur||cur.hole||state!=='play')return;try{localStorage.setItem(SAVE_KEY,saveData());lastSave=Date.now();if(loud){log('Game saved.','#9aff9a');SFX.click()}else{const e=$('saved');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}}catch(e){console.warn(e)}}
 function loadGame(){const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const s=JSON.parse(raw);
   party=s.party;inv=s.inv;flags=s.flags;qs=s.qs;mstates=s.mstates;clock=s.clock;nextTick=s.nextTick;stats=s.stats;kills=s.kills||{};playT=s.playT||0;turn=s.turn||0;
-  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}setActor(party[0]);jobHero();
+  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}setActor(party[0]);jobHero();if(flags.tut==null)flags.tut_done=1;
   showHud(true);loadMap(s.cur,s.at);partySig='';abSig='';hud();questTick();return true}
 function showHud(on){for(const id of ['hud','abil','quest'])$(id).style.display=on?'':'none';$('abil').style.display=on?'flex':'none'}
 

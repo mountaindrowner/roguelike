@@ -67,6 +67,20 @@ Modelled on Final Fantasy V and Tactics, Bravely Default, Octopath Traveler 2 an
 7. Changing anything is free, at the inn (Marigold: "Train"). Other jobs cost 40 gold there for now.
 Still to do: jobs found in the world (trainers, Winding clears, jobs needing two others), weapon limits, stat growth by job, more than 3 ability slots later in the game. Not play-tested by a person.
 
+## The opening is an on-rails tutorial that ends in the first Winding (built)
+
+User's direction: the start must teach the situation and the non-combat systems first, with little text, hold off combat, then funnel the player into the underground place and explain there how Windings work and why they matter to the world. On rails, because otherwise it is too open-ended. Told to the hero and the player at once.
+
+In the game now (`src/75_tutor.js`):
+- Order: wake (4 short lines) > walk > wait (Space) > find the Turn-Stone in the cart > undo (U) > find Dunnet > the crack under the mill > the Mill Cellar > back outside.
+- Rules: controls are taught by the objective line and a one-line toast; lore is one short spoken line at a time. No dialog longer than five lines.
+- No fights on the Petal Road until the cellar is unwound (the old cart ambush is gone). The road north is shut until then.
+- At the crack, Tock explains a Winding in five lines: wound-tight Hour, boons each fight, boons fade, the Keeper leaves one thing for good, falling only costs time.
+- Inside, one line each the first time: arrival, first fight, first nest, first landing, first boon card, the Echo.
+- Until the first clear the cellar is 2 floors with lighter fights and a weaker Rat King; after that it is the full 3.
+- Outside after the clear: the mill wheel turns; Tock says Windings wind tighter and turn the land Still, and unwinding one gives the world time back. Then the main quest opens.
+- Old saves load with the rails off.
+
 ## Characters and animation
 
 - Sprites are made with PixelLab, 8 directions each.

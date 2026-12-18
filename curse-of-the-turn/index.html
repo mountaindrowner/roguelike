@@ -1805,7 +1805,7 @@ function snap(){undoSnap=JSON.stringify({party,pi:party.indexOf(P),mons,items,te
 function undo(){if(state!=='play'||modal||dlg||!undoSnap||inv.stones<1){SFX.deny();log(inv.stones<1?'Your Turn-Stone is dim. It drinks from your rest: sleep to refill it.':'Nothing to take back.','#ff8a7a');return}
   const s=JSON.parse(undoSnap),u=inv.stones-1;party=s.party;mons=s.mons;items=s.items;ter=s.ter;fireG=s.fireG;smoke=s.smoke;thorn=s.thorn;traps=s.traps;turn=s.turn;clock=s.clock;nextTick=s.nextTick;stats=s.stats;inv=s.inv;inv.stones=u;combat=s.combat;flags=s.flags;
   npcs.forEach((n,i)=>{if(s.np[i]){n.x=n.rx=s.np[i][0];n.y=n.ry=s.np[i][1]}});props.forEach((p,i)=>p.used=!!s.used[i]);fprops.forEach((p,i)=>p.used=!!s.fused[i]);
-  setActor(party[s.pi]||leader());undoSnap=null;fxq=[];dying=[];arrows=[];lobs=[];perkQ=[];
+  setActor(party[s.pi]||leader());undoSnap=null;fxq=[];dying=[];arrows=[];lobs=[];perkQ=[];later(.1,tutUndo);
   for(const e of [...party,...mons]){e.rx=e.x;e.ry=e.y;e.lx=e.ly=0}
   SFX.undo();flash('#8af',.35);ring(wx(P),wy(P),'#8af',40,3);for(let i=0;i<3;i++)later(i*.08,()=>ring(wx(P),wy(P),'#cdf',20+i*14,2));if(cur.sync)cur.sync();bigText('UNDONE','#9cf','The Turn-Stone bends the hour back... '+inv.stones+' charge'+(inv.stones===1?'':'s')+' left');fov();hud()}
 // a hero just acted: cost is the time it took
@@ -1835,10 +1835,10 @@ function wake(){let woke=false;
     if(m.boss||m.k==='snag')bossIntro(m);else ftext(wx(m),wy(m)-22,'!','#ffd23a',1.2,.5);
     if(m.pack)for(const o of mons)if(o.pack===m.pack&&!o.awake&&!o.dead){o.awake=true;o.nt=clock+rr(20,90)}}
   if(woke&&!combat)startCombat()}
-function startCombat(){combat=true;stats.battles++;battleKills=0;
+function startCombat(){combat=true;tutWind('fight');stats.battles++;battleKills=0;
   for(const h of alive())if(h!==P)h.nt=clock+rr(5,45);
   SFX.warn();bigText('BATTLE','#ff5a3a','Every hero takes their own turn. Watch the red tiles.');
-  if(!flags.tut_battle){flags.tut_battle=1;later(1.4,()=>tockSay('Red tiles are a promise: whatever stands there gets hit next turn. Friend or foe. Push them into each other!'))}
+  if(!flags.tut_battle){flags.tut_battle=1;later(1.4,()=>tockSay('Red tiles: that is where they strike next. Step off. Or shove THEM onto one.'))}
   $('order').style.display='flex'}
 let battleKills=0;
 function checkCombat(){if(!combat||state!=='play')return;
@@ -2231,7 +2231,7 @@ function waited(){if(cur.onWait)cur.onWait()}
 function doorAt(x,y){for(const b of bldgs)if(b.door&&b.x===x&&b.y===y)return b;return null}
 function useDoor(b){const d=b.door;if(d.when&&!d.when()){showLine(d.no||'The door is barred.');SFX.deny();return}
   if(d.to){goMap(d.to,d.at);return}if(d.talk){const n=NPCS.find(q=>q.id===d.talk);if(n)openDlg(n,null);return}if(d.say)showLine(d.say)}
-function useExit(ex){if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y]);holeRet=null;return}goMap(ex.to,ex.at)}
+function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(flags.tut<5?'Not yet. I want to see what you can do first.':'Not yet. The mill first: that crack is the reason this road is so quiet.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y]);holeRet=null;return}goMap(ex.to,ex.at)}
 let holeRet=null;
 function enterHolePrompt(it){if(WINDINGS[it.to]){windPrompt(it);return}const h=HOLES[it.to]||null;if(!h)return;
   if(it.fl&&it.fl>1){goMap(genHole(h,it.fl),'start');return}
@@ -2638,15 +2638,15 @@ town:{id:'town',name:'Tumbledown',sub:'A goblin town, stuck at the Hour',bio:'vi
 // ---------------- The Petal Road: where the story starts ----------------
 road:{id:'road',name:'The Petal Road',sub:'South of Tumbledown',bio:'blossom',tier:1,key:1,rows:ROWS.road,
  legend:{N:exitTo('town','south'),Q:exitTo('keep','west'),M:pr(MILLB,'mill',{big:1}),H:{hole:{to:'cellar'}},C:pr(CART,'cart'),s:{item:{k:'mat',m:'scrap'}},
-  '1':mon('bandit',{unique:1,pack:'amb'}),'2':mon('bandit',{unique:1,pack:'amb'}),'3':mon('snag',{unique:1,pack:'toll'}),'4':mon('bandit',{unique:1,pack:'toll'}),'5':mon('slinger',{unique:1,pack:'toll'}),
+  '1':{},'2':{},'3':mon('snag',{unique:1,pack:'toll'}),'4':mon('bandit',{unique:1,pack:'toll'}),'5':mon('slinger',{unique:1,pack:'toll'}),
   '6':mon('bandit',{elite:1,unique:1}),'7':mon('wolf',{pack:'rw'}),'8':mon('wolf',{pack:'rw'}),'9':mon('wolf',{pack:'rw'}),
   c:{chest:{small:1}},p:{item:{k:'mat',m:'petal'}},o:{},r:fl(REEDS,'reeds'),g:pr(SIGN,'sign'),v:pr(paleBush,'bush'),
   Z:pr(BARRI,'barricade'),X:pr(GATE[0],'tollgate')},
  spawns:{start:[12,30],north:[22,2],east:[47,12]},wisps:4,
  sync(){const g=props.find(p=>p.kind==='tollgate');if(g&&flags.snag_down){g.img=GATE[1];map[g.ty][g.tx]=0}},
  onLoad(){this.sync()},
- firstVisit(){prologue()},
- onBattleEnd(){if(flags.prologue===1&&!mons.some(m=>m.pack==='amb')){flags.prologue=2;later(1.2,afterAmbush)}}},
+ firstVisit(){prologue()}
+},
 
 // ---------------- Petalfall Grove ----------------
 grove:{id:'grove',name:'Petalfall Grove',sub:'West of Tumbledown',bio:'blossom',tier:2,key:2,rows:ROWS.grove,
@@ -2880,9 +2880,10 @@ const NPCS=[
 
 // ---------------- the Petal Road ----------------
 {id:'dunnet',name:'Old Dunnet',map:'road',x:32,y:18,spr:()=>S.gob[2],wander:1,talk(){
-  if(!flags.cellar_done)return{start:'a',a:{t:'Rats. Every night, RATS. From the crack under my mill. Not normal rats. Rats that move between turns. I haven\'t slept in a week, and my turns are getting... heavy.',o:[['I\'ll clear the cellar.','y'],['Heavy?','h'],['Goodbye',null]]},
+  flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);
+  if(!flags.cellar_done)return{start:'a',a:{t:'You MOVE! Then listen. Rats, from the crack under my mill. They come out wrong. And my turns are getting... heavy.',o:[['I\'ll go down.','y'],['Heavy?','h'],['Goodbye',null]]},
    h:{t:'Slow. Grey round the edges. That\'s how it starts, they say. You stop wanting the next thing. You stop.',go:'a'},
-   y:{t:'The crack\'s just by the mill. Mind yourself: the caves inside are different every time you go down. Cracks in the hour do that.',do:()=>qset('mill',0)}};
+   y:{t:'It is right by the mill. Mind yourself. It is never the same twice.'}};
   if(Q('mill')<2)return{start:'a',a:{t:'It\'s QUIET. Do you hear that? Nothing! I could kiss you. I won\'t. Take this, it was my father\'s, and this, it was my gold.',do:()=>{inv.gear.push('padded');dropGold(P.x,P.y,40);qset('mill',2);log('Dunnet gives you a Padded Jacket and 40 gold.','#9cf')}}};
   return{start:'a',a:{t:pick(['The sails turn on their own, you know. Wind never had to wait.','Slept nine hours last night. NINE.','Watch the toll road. Snag\'s lot have been getting bolder.'])}}}},
 
@@ -2954,7 +2955,7 @@ function swapNode(back){return{t:()=>'Your party: '+party.map(h=>h.name).join(',
 const townDone=()=>(flags.pip_done?1:0)+(flags.stew_done?1:0)+(Q('mill')>=2?1:0);
 const QUESTS={
  main:{n:'The Stopped Hour',main:1,st:[
-  {t:'Follow the Petal Road north to Tumbledown.',auto:()=>cur.id==='town'||flags.met_nettle},
+  {t:'Follow the Petal Road north to Tumbledown.',auto:()=>flags.tut_done&&(cur.id==='town'||flags.met_nettle)},
   {t:'Find whoever is in charge of Tumbledown. Try the King\'s Hall, north of the plaza.',auto:()=>flags.met_nettle},
   {t:()=>'Help Tumbledown with two of its troubles: Pip\'s pump, Bramble\'s stew, the Mill Cellar. ('+townDone()+'/2)',auto:()=>townDone()>=2},
   {t:'Tell Nettle that Tumbledown is back on its feet (King\'s Hall).',auto:()=>flags.nettle_ok},
@@ -2983,27 +2984,17 @@ function questTick(){if(questBusy||!inv)return;questBusy=true;try{
   if(flags.hour_home&&!flags.feast_done&&cur&&cur.id==='town'&&isNight()&&!dlg&&!combat&&state==='play')later(1,lanternNight);
   }finally{questBusy=false}renderQuestHud()}
 const stepText=s=>typeof s.t==='function'?s.t():s.t;
-function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=q.st[Q('main')];e.innerHTML=s?'<b>'+q.n+'</b>'+esc(stepText(s)):''}
+function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=q.st[Q('main')],tt=tutText();if(tt){e.innerHTML='<b>Waking</b>'+esc(tt);return}e.innerHTML=s?'<b>'+q.n+'</b>'+esc(stepText(s)):''}
 
 // ================= the prologue on the Petal Road =================
-function prologue(){flags.prologue=1;qs.main=0;
+function prologue(){flags.prologue=2;flags.tut=0;qs.main=0;
   later(4.1,()=>story([['narr','Stone. Then a crack of light. Then breath.'],
-   ['narr','You wake on a road you don\'t know. Petals are falling. You cannot say how long you stood here.'],
-   ['narr','The world has changed. Nothing moves unless someone acts: take a step, and the world takes one too. Stand still, and so does everything else.'],
-   ['narr','Folk here say a dragon called Cindermaw broke the Sun-Clock, long ago. You remember it differently. A hooded figure. A light.'],
-   ['tock','Oh! Oh oh oh. You MOVED! You were STONE a second ago, and now you MOVED! Nobody moves on their own out here anymore!'],
-   ['tock','I\'m Tock. I\'m a wisp, so I\'m Unbound: wind and water and wisps never learned to wait their turn. You do, though. Every step you take, the world takes one too.'],
-   ['tock','Some folk stop taking turns altogether. They go Still, and the stone creeps over them. You\'re the first I\'ve ever seen come BACK.'],
-   ['tock','The road goes north to Tumbledown. Walk with the arrow keys or WASD, or click where you want to go. Click on anything to look at it.'],
-   ['tock','And {name}? Watch the cart up ahead. The bandits on this road have been very, very bored.']]))}
-function afterAmbush(){inv.stoneMax=Math.max(1,inv.stoneMax);inv.stones=inv.stoneMax;hud();
-  story([['tock','You fought in TURNS! Every hero, every bandit, one after the other. That\'s the Curse of the Turn. It\'s how the whole world works now.'],
-   ['tock','Something fell out of that cart... a shard of Turn-Stone! Feel it hum? A Turn-Stone can bend the hour BACKWARDS. Just a little.'],
-   ['tock','Press U (or the hourglass button) to take back your last action. It has one charge, and it fills again while you sleep. Save it for when a turn goes badly wrong.'],
-   ['tock','Now: Tumbledown is north. Follow the petals.']],()=>{bigText('TURN-STONE','#9cf','U: undo your last action. Refills when you sleep.');SFX.level()})}
+   ['narr','A road you do not know. Petals falling. How long did you stand here?'],
+   ['tock','You MOVED! You were stone, and you MOVED! Nobody comes back from Still!'],
+   ['tock','I am Tock. Go on, {name}. Walk. I want to see it again.']],()=>renderQuestHud()))}
 
 // ================= bosses =================
-function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Every nest standing hardens his hide');later(1.4,()=>tockSay('He is too big to push, and the swarm shields him! Smash the nests and his hide softens. Watch for the grey plague burst: it reaches two tiles.'));return}
+function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Keeper of the Mill Cellar');later(1.4,()=>tockSay('The Keeper! Every nest standing hardens his hide. Break the nests, then him.'));return}
   if(m.k==='snag'){ftext(wx(m),wy(m)-30,'TOLL\'S FIFTY GOLD. OR YOUR TEETH.','#c8d842',.9,2.2);SFX.roar();return}
   if(m.k==='rotmother'){SFX.roar();shake(6);bigText('THE ROT MOTHER','#b8b8a4','Fire hurts her. Spores do not.');later(1.4,()=>tockSay('She\'s too big to push! Watch the grey burst: it hits everything two tiles around her. Burn her if you can.'));return}
   if(m.k==='baron'){flags.baron_met=1;SFX.roar();shake(8);m.gc=0;questTick();
@@ -3100,11 +3091,12 @@ Object.assign(FL,{
 
 // ---------- the Windings ----------
 const WINDINGS={
- cellar:{id:'cellar',name:'The Mill Cellar',bio:'cave',floors:3,keeper:'ratking',keeperName:'The Rat King\'s Court',
+ cellar:{id:'cellar',name:'The Mill Cellar',bio:'cave',floors:3 ,keeper:'ratking',keeperName:'The Rat King\'s Court',
   rule:'Nests breed. While a fight goes on, every nest in the room lets out a rat every few turns. Smash the nests.',
   desc:'A crack in the hour has opened under the mill, and the cellar below it is wound tight. It is never the same twice.',
   // what a fight may spend its points on, and from which floor
   mobs:[['rat',1,1,5],['spitrat',2,1,3],['spider',2,1,3],['roach',2,2,3],['ratpiper',3,3,2]]}};
+const wFl=w=>(WND&&WND.floors)||w.floors;
 let WND=null;   // the run in progress: {id,layout,fl,boons:[ids],fights,cleared}
 
 // ---------- boons: they change how the run plays, and end when you leave. Each has a fainter, permanent Echo ----------
@@ -3138,41 +3130,41 @@ function windKill(){if(WND&&P.wStone>0&&!WND.stoneUsed&&inv.stones<inv.stoneMax)
 
 // ---------- entering ----------
 function windPrompt(it){const w=WINDINGS[it.to];if(it.fl&&it.fl>1){windLanding(w,it.fl);return}
-  const st=flags['wind_'+w.id]||{runs:0,clears:0};
-  ask(w.name,w.desc+' Three floors, then its Keeper. After every fight you choose a boon; boons end when you leave. If you fall, you wake up here unhurt and keep your experience and gold. The rule down there: '+w.rule+(st.runs?' (Runs: '+st.runs+', cleared: '+st.clears+'.)':''),
+  const st=flags['wind_'+w.id]||{runs:0,clears:0};if(!st.runs){tutCrack(w,it);return}
+  ask(w.name,(st.clears?'Three floors, then its Keeper. ':'Two floors, then its Keeper. ')+'It has rearranged itself. The rule down there: '+w.rule+(st.runs?' (Runs: '+st.runs+', cleared: '+st.clears+'.)':''),
    [['Go in',()=>windStart(w,it)],['Not yet',null]])}
 function windStart(w,it){holeRet={map:cur.id,x:it.x,y:it.y+1};
   const st=flags['wind_'+w.id]=flags['wind_'+w.id]||{runs:0,clears:0,hist:[]},n=WROWS[w.id].normal.length;
   // never a layout from the last two runs
   const ok=[];for(let i=0;i<n;i++)if(!st.hist.slice(-2).includes(i))ok.push(i);const layout=ok[Math.floor(Math.random()*ok.length)];st.hist.push(layout);st.hist=st.hist.slice(-2);st.runs++;
-  WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0};goMap(windFloor(w,1),'start')}
-function windLanding(w,fl){const last=fl>w.floors;
-  ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing, and a great many small things are breathing with it. ':'A dry ledge between floors. Nothing down here will follow you onto it. ')+'You catch your breath (everyone heals a third). Go on, or walk out with what you have?',
-   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+w.floors+')',()=>{for(const h of party){if(h.down){h.down=false;h.hp=1}withP(h,()=>heal(Math.ceil(P.max/3),true))}WND.fl=fl;goMap(last?windKeeper(w):windFloor(w,fl),'start')}],
+  WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0};if(!st.clears){WND.floors=2;WND.easy=1}goMap(windFloor(w,1),'start')}
+function windLanding(w,fl){const last=fl>wFl(w);
+  tutWind('land');ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing. ':'A dry ledge between floors. ')+'Everyone heals a third. Go on, or walk out with what you have?',
+   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party){if(h.down){h.down=false;h.hp=1}withP(h,()=>heal(Math.ceil(P.max/3),true))}WND.fl=fl;goMap(last?windKeeper(w):windFloor(w,fl),'start')}],
     ['Walk out',()=>windEnd('left')]])}
 
 // ---------- building a floor from its pre-made layout ----------
 function windFloor(w,fl){const id=w.id+'#'+fl,L=WROWS[w.id].normal[WND.layout][fl-1],tiles=L.rows.map(r=>r.split(''));mstates[id]=null;
-  const legend={'<':{exit:{to:'@back',label:'Climb back out'}},'>':{hole:{to:w.id,fl:fl+1,label:fl>=w.floors?'Down to the Keeper':'Go deeper'}},
+  const legend={'<':{exit:{to:'@back',label:'Climb back out'}},'>':{hole:{to:w.id,fl:fl+1,label:fl>=wFl(w)?'Down to the Keeper':'Go deeper'}},
    k:pr(WP.sacks,'sacks'),M:pr(WP.millstone,'millstone',{big:1}),g:pr(WP.gears,'gears'),b:fl_(WP.bones,'wbones'),l:{prop:{img:candlePillar,kind:'candle',lamp:'w',lh:28,solid:1,r:4}}};
   let gi=0;const put=(x,y,def)=>{const ch=String.fromCharCode(0x2500+gi++);legend[ch]=def;tiles[y][x]=ch};
   tiles[L.start[1]][L.start[0]]='<';tiles[L.stairs[1]][L.stairs[0]]='>';
   const size=1+.35*(alive().length-1),pool=w.mobs.filter(m=>m[2]<=fl);
   L.rooms.forEach((r,ri)=>{const pack='r'+ri,slots=r.slots.slice().sort(()=>Math.random()-.5);
-    let pts=Math.round(({fight:3+2*fl,trap:2+fl,stairs:4+2*fl,loop:1+fl,start:0}[r.kind])*size);
+    let pts=Math.round(({fight:3+2*fl,trap:2+fl,stairs:4+2*fl,loop:1+fl,start:0}[r.kind])*size*(WND.easy?.7:1));
     if(r.elite){put(r.elite[0],r.elite[1],{mon:fl>=2?'roach':'spider',elite:1,pack})}
     if(r.chest)put(r.chest[0],r.chest[1],{chest:{small:1}});
     for(const s of slots){const can=pool.filter(m=>m[1]<=pts);if(!can.length)break;const m=wpick(can.map(m=>[m,m[3]]))[0];pts-=m[1];put(s[0],s[1],{mon:m[0],pack})}
     if(r.kind!=='start')for(const nst of r.nests)put(nst[0],nst[1],{mon:'nest',pack})});
-  MAPS[id]={id,name:w.name+' · '+fl+'/'+w.floors,sub:fl===1?'A Winding. '+w.rule:'',bio:w.bio,tier:fl,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:1,hole:HOLES[w.id]||w,wind:w,fl,decor:[],
-   onLoad(){for(const m of mons)if(!m.obj)m.aggro=5;windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
+  MAPS[id]={id,name:w.name+' · '+fl+'/'+wFl(w),sub:fl===1?'A Winding. '+w.rule:'',bio:w.bio,tier:fl,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:1,hole:HOLES[w.id]||w,wind:w,fl,decor:[],
+   onLoad(){for(const m of mons)if(!m.obj)m.aggro=5;windHud();tutWind('enter')},onBattleEnd:windBattleEnd,onTick:windTick};
   return id}
 const fl_=(img,kind)=>({prop:{img,kind,flat:1}});
 function windKeeper(w){const id=w.id+'#K',rows=WROWS[w.id].keeper;mstates[id]=null;let sx=1,sy=1;rows.forEach((r,y)=>{const x=r.indexOf('<');if(x>=0){sx=x;sy=y}});
-  MAPS[id]={id,name:w.keeperName,sub:'The Keeper of this Winding',bio:w.bio,tier:w.floors,dark:1,key:38,rows,spawns:{start:[sx,sy]},wisps:0,hole:HOLES[w.id]||w,wind:w,fl:w.floors+1,decor:[],
+  MAPS[id]={id,name:w.keeperName,sub:'The Keeper of this Winding',bio:w.bio,tier:wFl(w),dark:1,key:38,rows,spawns:{start:[sx,sy]},wisps:0,hole:HOLES[w.id]||w,wind:w,fl:wFl(w)+1,decor:[],
    legend:{'<':{exit:{to:'@back',label:'Climb back out'}},K:{mon:w.keeper,unique:1,pack:'court'},N:{mon:'nest',pack:'court'},T:pr(WP.throne,'wthrone',{big:1}),b:fl_(WP.bones,'wbones'),
     l:{prop:{img:candlePillar,kind:'candle',lamp:'w',lh:28,solid:1,r:5}}},
-   onLoad(){for(const m of mons)if(!m.obj)m.aggro=6;windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
+   onLoad(){for(const m of mons){if(!m.obj)m.aggro=6;if(m.boss&&WND.easy)m.hp=m.max=Math.round(m.max*.75)}windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
   return id}
 
 // ---------- the standing rule: nests breed while a fight goes on. The Keeper's hide hardens with every nest standing ----------
@@ -3181,16 +3173,16 @@ function windTick(){if(!WND)return;const nests=mons.filter(m=>m.k==='nest'&&!m.d
   if(!combat)return;
   for(const n of nests){if(!n.awake)continue;n.breed=(n.breed==null?3:n.breed)-1;if(n.breed>0)continue;n.breed=4;
     if(mons.filter(o=>o.temp&&!o.dead).length>=(king?6:4))continue;const s=freeNear(n.x,n.y);if(!s||cheb(s[0],s[1],n.x,n.y)>1)continue;
-    const r=spawn('rat',s[0],s[1],false);r.awake=true;r.nt=clock+70;r.temp=1;r.pack=n.pack;r.aggro=5;burst(TX(s[0]),TY(s[1]),'#a08050',14,80,-20);ftext(wx(n),wy(n)-22,'squeak!','#e8d0a0',.8,.8);SFX.tick()}}
+    const r=spawn('rat',s[0],s[1],false);r.awake=true;r.nt=clock+70;r.temp=1;r.pack=n.pack;r.aggro=5;burst(TX(s[0]),TY(s[1]),'#a08050',14,80,-20);ftext(wx(n),wy(n)-22,'squeak!','#e8d0a0',.8,.8);SFX.tick();tutWind('nest')}}
 
 // ---------- after a fight: draft a boon. After the Keeper: the reward and the Echo ----------
 function windBattleEnd(){if(!WND||WND.over)return;WND.stoneUsed=0;for(const h of party)h._wUsed=0;
-  if(cur.fl>cur.wind.floors&&!mons.some(m=>m.k===cur.wind.keeper)&&!WND.cleared){windClear();return}
+  if(cur.fl>wFl(cur.wind)&&!mons.some(m=>m.k===cur.wind.keeper)&&!WND.cleared){windClear();return}
   if(battleKills>0&&!WND.cleared){WND.fights++;windDraft()}}
 function windDraft(){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||2)),out=[];
   for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c.flatMap(b=>jobLean(b)?[b,b]:[b])))}
   if(!out.length)return;
-  perkQ.push({t:'A BOON OF THE WINDING',s:'For the whole party, until you leave the cellar',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
+  perkQ.push({t:'A BOON OF THE WINDING',s:WND.fights<=1?'The Winding offers you power. It lasts only while you are in here. Pick one.':'For the whole party, until you leave',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
   if(!modal)later(1.3,nextPerk)}
 function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.clears++;const X=wx(P),Y=wy(P);
   later(1.6,()=>{if(LOOT[w.id])LOOT[w.id](X,Y);
@@ -3201,7 +3193,7 @@ function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.cl
     if(cards.length){perkQ.push({t:'WHAT LINGERS',s:'The Winding leaves an Echo in you. Keep one, for good.',hero:leader(),cards,pick:c=>windKeepEcho(c.b)});later(2.6,nextPerk)}})}
 const ECHO_SLOTS=2;
 function windKeepEcho(b){inv.echoes.push(b.id);
-  if(inv.echoOn.length<ECHO_SLOTS){windEquipEcho(b.id);later(.8,()=>tockSay('An Echo! That one stays with you, even out in the world. The way back up is open: climb out when you are ready.'));return}
+  if(inv.echoOn.length<ECHO_SLOTS){windEquipEcho(b.id);later(.8,()=>tockSay('An Echo. That one is yours for good, even out in the world. Climb out when you are ready.'));return}
   later(.6,()=>ask('Two Echoes at once','You can carry two Echoes at a time. Which one should '+b.n+' replace? (The others stay in your collection.)',
    inv.echoOn.map(id=>['Replace Echo of '+boonOf(id).n+' ('+boonOf(id).ed+')',()=>{windEquipEcho(id,-1);windEquipEcho(b.id)}]).concat([['Keep it in the collection for now',null]])))}
 function windEquipEcho(id,s){const b=boonOf(id);if(s===-1){inv.echoOn=inv.echoOn.filter(q=>q!==id);for(const h of windHeroes())windMod(h,b.echo,-1)}else{inv.echoOn.push(id);for(const h of windHeroes())windMod(h,b.echo,1)}hud()}
@@ -3213,14 +3205,14 @@ function windExit(){if(combat){log('No time to climb out: you are in a battle!',
 function windEnd(how){if(!WND||WND.over)return;WND.over=1;const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
   fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();
     later(.9,()=>bigText(how==='clear'?'THE WINDING IS UNWOUND':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
-     how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,w.floors)+'. '+n+' boon'+(n===1?'':'s')+' fade.'))};SFX.stairs()}
+     how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};SFX.stairs()}
 function windFall(){state='play';combat=false;$('order').style.display='none';targeting=null;travel=null;perkQ=perkQ.filter(q=>!q.cards);
   for(const h of party){h.down=false;h.hp=h.max;h.poison=0;h.burn=0;h.blind=0;h.tele=null}setActor(party[0]);windEnd('fall')}
 
 // ---------- the run on screen: floor and boons ----------
 function windHud(){let e=$('windHud');if(!e){e=document.createElement('div');e.id='windHud';e.style.cssText='position:fixed;left:14px;top:84px;z-index:30;pointer-events:none;padding:3px 10px;background:rgba(18,14,24,.82);border:1px solid #6a5a8a;border-radius:4px;color:#e8dcc0;font:12px/1.4 inherit;white-space:nowrap;display:none';document.body.appendChild(e)}
   if(!WND||state!=='play'){e.style.display='none';return}const w=WINDINGS[WND.id];
-  e.style.display='block';e.innerHTML='<b style="color:#c8a0ff">'+esc(w.name)+'</b> · '+(WND.fl>w.floors?'the Keeper':'floor '+WND.fl+' of '+w.floors)+(WND.boons.length?' · '+WND.boons.map(id=>'<span title="'+esc(boonOf(id).n)+'">'+boonOf(id).i+'</span>').join(''):' · no boons yet');
+  e.style.display='block';e.innerHTML='<b style="color:#c8a0ff">'+esc(w.name)+'</b> · '+(WND.fl>wFl(w)?'the Keeper':'floor '+WND.fl+' of '+wFl(w))+(WND.boons.length?' · '+WND.boons.map(id=>'<span title="'+esc(boonOf(id).n)+'">'+boonOf(id).i+'</span>').join(''):' · no boons yet');
   if(typeof icoSwap==='function')icoSwap(e)}
 
 // ================= jobs: the hero's permanent build (SYSTEMS.md section 3) =================
@@ -3362,6 +3354,59 @@ function jobsBind(){const B=$('pbox'),re=()=>{drawPanel();partySig='';abSig='';h
  '.jka.eq{border-color:#6a8ab0}.jka:disabled{cursor:default}.jka small{color:var(--dim)}.jka .i .ico{--s:32px}.jtag{display:inline-block;border:1px solid #6a8ab0;border-radius:10px;padding:1px 8px;margin:2px 0;color:#9cf}'+
  '.pslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pslot{border:2px solid #3a2a1e;border-radius:8px;padding:8px;background:#1c130c}.pslot>small{letter-spacing:1px;color:var(--gold)}'+
  '@media (max-width:700px){.jobg,.jkn,.pslots{grid-template-columns:1fr}}';document.head.appendChild(st)})();
+
+// ================= the opening on rails: wake, learn the world, then the first Winding =================
+// Rules of thumb: controls are taught by the objective line and a toast; lore is one short spoken line at a time.
+// No fight happens until the player is inside the Mill Cellar. The road north stays shut until it is unwound.
+// flags.tut = step, flags.tut_done = the rails are off. Saves from before this existed load with the rails off.
+const TUT_CART=[15,24];
+const TUT=[
+ {t:'Walk up the road. Arrow keys, WASD, or click the ground.',goal:()=>({map:'road',x:14,y:26,label:'This way'})},
+ {t:'Let a moment pass: press Space.',goal:()=>null},
+ {t:'Something glints in the broken cart. Go and look.',goal:()=>({map:'road',x:TUT_CART[0],y:TUT_CART[1],label:'Broken cart'})},
+ {t:'Take a step, then take it back: press U.',goal:()=>null},
+ {t:'Someone is shouting, east of the road. Find him.',goal:()=>({map:'road',npc:'dunnet',label:'Shouting'})},
+ {t:'Go down into the crack under the mill.',goal:()=>({map:'road',hole:'cellar',label:'The crack'})},
+ {t:'Unwind the Mill Cellar: reach the bottom and beat its Keeper.',goal:()=>({map:'road',hole:'cellar',label:'The crack'})}];
+const tutOn=()=>!!flags&&flags.tut!=null&&!flags.tut_done;
+const tutText=()=>tutOn()&&TUT[flags.tut]?TUT[flags.tut].t:null;
+const tutGoal=()=>tutOn()&&TUT[flags.tut]?TUT[flags.tut].goal():null;
+const tockTip=(t,life)=>{toast('TOCK',t,'',life||8);log('Tock: '+t,'#9cf')};
+function tutSet(n){if(!tutOn()||flags.tut>=n)return;flags.tut=n;SFX.perk&&SFX.perk(1);toast('NEXT',TUT[n].t,'gold',4);renderQuestHud()}
+function tutStone(){if(inv.stoneMax<1){inv.stoneMax=1;inv.stones=1;hud()}}
+// runs once per turn on the road
+function tutTick(){if(!tutOn()||dlg||combat||cur.id!=='road')return;const L=leader(),s=flags.tut;
+  if(s===0&&cheb(L.x,L.y,12,30)>=4){tutSet(1);tockSay('See? You step, the world steps. You stop, it stops. That is the curse.')}
+  else if(s===1&&L.still){tutSet(2);tockTip('The sun only moves when you do. Waiting lets them come to you.')}
+  else if(s===2&&cheb(L.x,L.y,TUT_CART[0],TUT_CART[1])<=1){tutStone();
+    story([['narr','In the wreck, something hums. A shard of Turn-Stone.'],['tock','That bends the hour backwards. Just a little. Take a step, then press U.']],()=>{bigText('TURN-STONE','#9cf','U takes back your last action. One charge. It refills when you sleep.');SFX.level();tutSet(3)})}
+  if(flags.met_dunnet&&flags.tut<5&&flags.tut>=4)tutSet(5)}
+function tutUndo(){if(tutOn()&&flags.tut===3){inv.stones=inv.stoneMax;hud();tutSet(4);later(.6,()=>tockSay('Hear that? Somebody is shouting. East, by the mill.'))}}
+// ---- the first time at the crack: what a Winding is, told to the hero and the player at once ----
+function tutCrack(w,it){tutStone();flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);
+  story([['narr','A crack in the ground under the mill. The air above it does not move at all.'],
+   ['tock','That is a Winding. The stopped Hour, wound tight in one place.'],
+   ['tock','Things grow fast and strange in there. So will you: every fight you win, it offers you a boon.'],
+   ['tock','Boons fade when you climb out. Beat its Keeper, and one piece stays with you for good.'],
+   ['tock','And if you fall, the Hour just lets you go. You wake up here. Nothing lost but time.']],
+  ()=>ask(w.name,'Out here nothing will move until you come back. Go down?',[['Go in',()=>{if(tutOn())flags.tut=6;windStart(w,it)}],['Not yet',null]]))}
+// ---- inside: one line each, the first time it matters ----
+const TWIND={enter:()=>tockSay('Wound tight. Feel it? Find the way down. Whatever is breathing at the bottom keeps this place.'),
+ fight:()=>tockTip('You act, then they act. Walk into an enemy to hit it. 1, 2, 3 are your abilities.',11),
+ nest:()=>tockTip('That nest breeds a rat every few turns. Break it first.',8),
+ land:()=>tockTip('A landing. Go deeper for more boons, or walk out and keep what you have.',9)};
+function tutWind(k){if(!WND||!flags||flags['tw_'+k])return;flags['tw_'+k]=1;later(k==="enter"?1.2:.5,TWIND[k])}
+// ---- back outside ----
+function tutAfterWind(how){if(!tutOn()||dlg)return;
+  if(how!=='clear'){flags.tut=6;tockSay('The Hour let you go, and you kept what you learned. It has rearranged itself in there. Go again when you are ready.');return}
+  story([['narr','Above you the mill wheel creaks. Then, slowly, it turns.'],
+   ['tock','You unwound it! Feel that? Out here, the hour just moved. A little.'],
+   ['tock','There are more. Windings wind tighter every day they are left, and the land around them goes Still. Unwind one, and the world gets a piece of its time back.'],
+   ['narr','You think of the hooded figure. The light. Whatever stopped the Hour, this is how it starts again: one Winding at a time.']],
+  ()=>{flags.tut_done=1;bigText('THE STOPPED HOUR','#ffd23a','Tumbledown is north. Follow the petals.','CHAPTER ONE');SFX.level();questTick();autoSave()})}
+// ---- wiring into the road and the inn ----
+(function(){const R=MAPS.road,ol=R.onLoad;R.onLoad=function(){ol&&ol.call(this);if(!flags.tut_done)mons=mons.filter(m=>m.obj)};R.onTick=tutTick;
+  const I=MAPS.inn,fv=I&&I.firstVisit;if(I)I.firstVisit=function(){fv&&fv.call(this);later(1.6,()=>tockTip('Marigold can train you here: jobs and loadout. Press K to see yours.',9))}})();
 
 // ================= talents (each hero levels on their own) =================
 let perkCur=null;
@@ -3513,7 +3558,7 @@ function saveData(){return JSON.stringify({v:1,party,inv,flags,qs,mstates,clock,
 function autoSave(loud){if(!cur||cur.hole||state!=='play')return;try{localStorage.setItem(SAVE_KEY,saveData());lastSave=Date.now();if(loud){log('Game saved.','#9aff9a');SFX.click()}else{const e=$('saved');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}}catch(e){console.warn(e)}}
 function loadGame(){const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const s=JSON.parse(raw);
   party=s.party;inv=s.inv;flags=s.flags;qs=s.qs;mstates=s.mstates;clock=s.clock;nextTick=s.nextTick;stats=s.stats;kills=s.kills||{};playT=s.playT||0;turn=s.turn||0;
-  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}setActor(party[0]);jobHero();
+  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}setActor(party[0]);jobHero();if(flags.tut==null)flags.tut_done=1;
   showHud(true);loadMap(s.cur,s.at);partySig='';abSig='';hud();questTick();return true}
 function showHud(on){for(const id of ['hud','abil','quest'])$(id).style.display=on?'':'none';$('abil').style.display=on?'flex':'none'}
 
@@ -3867,7 +3912,7 @@ function drawMarks(){if(state!=='play')return;const L=leader();
 function buildGraph(){mapGraph={};for(const id in MAPS){const d=MAPS[id];if(!d.rows)continue;const e=[],seenTo=new Set();
   d.rows.forEach((row,y)=>{for(let x=0;x<row.length;x++){const g=d.legend&&d.legend[row[x]];if(g&&g.exit&&!seenTo.has(g.exit.to)){seenTo.add(g.exit.to);e.push({to:g.exit.to,x,y})}}});
   for(const b of d.bld||[])if(b.door&&b.door.to&&!seenTo.has(b.door.to)){seenTo.add(b.door.to);e.push({to:b.door.to,x:b.x,y:b.y+1})}mapGraph[id]=e}}
-function mainGoal(){const m=Q('main');if(m<0||!QUESTS.main.st[m])return null;
+function mainGoal(){const tg=tutGoal();if(tg)return tg;if(tutOn())return null;const m=Q('main');if(m<0||!QUESTS.main.st[m])return null;
   switch(m){case 0:return{map:'town',label:'Tumbledown'};case 1:case 3:return{map:'hall',npc:'nettle',label:'Nettle'};
     case 2:{const c=[];if(!flags.pip_done)c.push({map:'town',npc:'pip',label:'Pip'});if(!flags.stew_done)c.push({map:'town',npc:'bramble',label:'Bramble'});if(Q('mill')<2)c.push(flags.cellar_done?{map:'road',npc:'dunnet',label:'Old Dunnet'}:{map:'road',hole:'cellar',label:'Mill Cellar'});return c.find(g=>g.map===cur.id)||c[0]||null}
     case 4:return{map:'grove',npc:'ashlow',label:'Sister Ashlow'};case 5:return{map:'grove',x:23,y:24,label:'Sleeping Stones'};case 6:return{map:'grove',hole:'dial',label:'Sunken Dial'};

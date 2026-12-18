@@ -29,15 +29,15 @@ town:{id:'town',name:'Tumbledown',sub:'A goblin town, stuck at the Hour',bio:'vi
 // ---------------- The Petal Road: where the story starts ----------------
 road:{id:'road',name:'The Petal Road',sub:'South of Tumbledown',bio:'blossom',tier:1,key:1,rows:ROWS.road,
  legend:{N:exitTo('town','south'),Q:exitTo('keep','west'),M:pr(MILLB,'mill',{big:1}),H:{hole:{to:'cellar'}},C:pr(CART,'cart'),s:{item:{k:'mat',m:'scrap'}},
-  '1':mon('bandit',{unique:1,pack:'amb'}),'2':mon('bandit',{unique:1,pack:'amb'}),'3':mon('snag',{unique:1,pack:'toll'}),'4':mon('bandit',{unique:1,pack:'toll'}),'5':mon('slinger',{unique:1,pack:'toll'}),
+  '1':{},'2':{},'3':mon('snag',{unique:1,pack:'toll'}),'4':mon('bandit',{unique:1,pack:'toll'}),'5':mon('slinger',{unique:1,pack:'toll'}),
   '6':mon('bandit',{elite:1,unique:1}),'7':mon('wolf',{pack:'rw'}),'8':mon('wolf',{pack:'rw'}),'9':mon('wolf',{pack:'rw'}),
   c:{chest:{small:1}},p:{item:{k:'mat',m:'petal'}},o:{},r:fl(REEDS,'reeds'),g:pr(SIGN,'sign'),v:pr(paleBush,'bush'),
   Z:pr(BARRI,'barricade'),X:pr(GATE[0],'tollgate')},
  spawns:{start:[12,30],north:[22,2],east:[47,12]},wisps:4,
  sync(){const g=props.find(p=>p.kind==='tollgate');if(g&&flags.snag_down){g.img=GATE[1];map[g.ty][g.tx]=0}},
  onLoad(){this.sync()},
- firstVisit(){prologue()},
- onBattleEnd(){if(flags.prologue===1&&!mons.some(m=>m.pack==='amb')){flags.prologue=2;later(1.2,afterAmbush)}}},
+ firstVisit(){prologue()}
+},
 
 // ---------------- Petalfall Grove ----------------
 grove:{id:'grove',name:'Petalfall Grove',sub:'West of Tumbledown',bio:'blossom',tier:2,key:2,rows:ROWS.grove,

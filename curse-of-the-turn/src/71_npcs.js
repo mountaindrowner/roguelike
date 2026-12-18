@@ -111,9 +111,10 @@ const NPCS=[
 
 // ---------------- the Petal Road ----------------
 {id:'dunnet',name:'Old Dunnet',map:'road',x:32,y:18,spr:()=>S.gob[2],wander:1,talk(){
-  if(!flags.cellar_done)return{start:'a',a:{t:'Rats. Every night, RATS. From the crack under my mill. Not normal rats. Rats that move between turns. I haven\'t slept in a week, and my turns are getting... heavy.',o:[['I\'ll clear the cellar.','y'],['Heavy?','h'],['Goodbye',null]]},
+  flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);
+  if(!flags.cellar_done)return{start:'a',a:{t:'You MOVE! Then listen. Rats, from the crack under my mill. They come out wrong. And my turns are getting... heavy.',o:[['I\'ll go down.','y'],['Heavy?','h'],['Goodbye',null]]},
    h:{t:'Slow. Grey round the edges. That\'s how it starts, they say. You stop wanting the next thing. You stop.',go:'a'},
-   y:{t:'The crack\'s just by the mill. Mind yourself: the caves inside are different every time you go down. Cracks in the hour do that.',do:()=>qset('mill',0)}};
+   y:{t:'It is right by the mill. Mind yourself. It is never the same twice.'}};
   if(Q('mill')<2)return{start:'a',a:{t:'It\'s QUIET. Do you hear that? Nothing! I could kiss you. I won\'t. Take this, it was my father\'s, and this, it was my gold.',do:()=>{inv.gear.push('padded');dropGold(P.x,P.y,40);qset('mill',2);log('Dunnet gives you a Padded Jacket and 40 gold.','#9cf')}}};
   return{start:'a',a:{t:pick(['The sails turn on their own, you know. Wind never had to wait.','Slept nine hours last night. NINE.','Watch the toll road. Snag\'s lot have been getting bolder.'])}}}},
 

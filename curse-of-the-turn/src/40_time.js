@@ -25,7 +25,7 @@ function snap(){undoSnap=JSON.stringify({party,pi:party.indexOf(P),mons,items,te
 function undo(){if(state!=='play'||modal||dlg||!undoSnap||inv.stones<1){SFX.deny();log(inv.stones<1?'Your Turn-Stone is dim. It drinks from your rest: sleep to refill it.':'Nothing to take back.','#ff8a7a');return}
   const s=JSON.parse(undoSnap),u=inv.stones-1;party=s.party;mons=s.mons;items=s.items;ter=s.ter;fireG=s.fireG;smoke=s.smoke;thorn=s.thorn;traps=s.traps;turn=s.turn;clock=s.clock;nextTick=s.nextTick;stats=s.stats;inv=s.inv;inv.stones=u;combat=s.combat;flags=s.flags;
   npcs.forEach((n,i)=>{if(s.np[i]){n.x=n.rx=s.np[i][0];n.y=n.ry=s.np[i][1]}});props.forEach((p,i)=>p.used=!!s.used[i]);fprops.forEach((p,i)=>p.used=!!s.fused[i]);
-  setActor(party[s.pi]||leader());undoSnap=null;fxq=[];dying=[];arrows=[];lobs=[];perkQ=[];
+  setActor(party[s.pi]||leader());undoSnap=null;fxq=[];dying=[];arrows=[];lobs=[];perkQ=[];later(.1,tutUndo);
   for(const e of [...party,...mons]){e.rx=e.x;e.ry=e.y;e.lx=e.ly=0}
   SFX.undo();flash('#8af',.35);ring(wx(P),wy(P),'#8af',40,3);for(let i=0;i<3;i++)later(i*.08,()=>ring(wx(P),wy(P),'#cdf',20+i*14,2));if(cur.sync)cur.sync();bigText('UNDONE','#9cf','The Turn-Stone bends the hour back... '+inv.stones+' charge'+(inv.stones===1?'':'s')+' left');fov();hud()}
 // a hero just acted: cost is the time it took
@@ -55,10 +55,10 @@ function wake(){let woke=false;
     if(m.boss||m.k==='snag')bossIntro(m);else ftext(wx(m),wy(m)-22,'!','#ffd23a',1.2,.5);
     if(m.pack)for(const o of mons)if(o.pack===m.pack&&!o.awake&&!o.dead){o.awake=true;o.nt=clock+rr(20,90)}}
   if(woke&&!combat)startCombat()}
-function startCombat(){combat=true;stats.battles++;battleKills=0;
+function startCombat(){combat=true;tutWind('fight');stats.battles++;battleKills=0;
   for(const h of alive())if(h!==P)h.nt=clock+rr(5,45);
   SFX.warn();bigText('BATTLE','#ff5a3a','Every hero takes their own turn. Watch the red tiles.');
-  if(!flags.tut_battle){flags.tut_battle=1;later(1.4,()=>tockSay('Red tiles are a promise: whatever stands there gets hit next turn. Friend or foe. Push them into each other!'))}
+  if(!flags.tut_battle){flags.tut_battle=1;later(1.4,()=>tockSay('Red tiles: that is where they strike next. Step off. Or shove THEM onto one.'))}
   $('order').style.display='flex'}
 let battleKills=0;
 function checkCombat(){if(!combat||state!=='play')return;

@@ -2,7 +2,7 @@
 const townDone=()=>(flags.pip_done?1:0)+(flags.stew_done?1:0)+(Q('mill')>=2?1:0);
 const QUESTS={
  main:{n:'The Stopped Hour',main:1,st:[
-  {t:'Follow the Petal Road north to Tumbledown.',auto:()=>cur.id==='town'||flags.met_nettle},
+  {t:'Follow the Petal Road north to Tumbledown.',auto:()=>flags.tut_done&&(cur.id==='town'||flags.met_nettle)},
   {t:'Find whoever is in charge of Tumbledown. Try the King\'s Hall, north of the plaza.',auto:()=>flags.met_nettle},
   {t:()=>'Help Tumbledown with two of its troubles: Pip\'s pump, Bramble\'s stew, the Mill Cellar. ('+townDone()+'/2)',auto:()=>townDone()>=2},
   {t:'Tell Nettle that Tumbledown is back on its feet (King\'s Hall).',auto:()=>flags.nettle_ok},
@@ -31,27 +31,17 @@ function questTick(){if(questBusy||!inv)return;questBusy=true;try{
   if(flags.hour_home&&!flags.feast_done&&cur&&cur.id==='town'&&isNight()&&!dlg&&!combat&&state==='play')later(1,lanternNight);
   }finally{questBusy=false}renderQuestHud()}
 const stepText=s=>typeof s.t==='function'?s.t():s.t;
-function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=q.st[Q('main')];e.innerHTML=s?'<b>'+q.n+'</b>'+esc(stepText(s)):''}
+function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=q.st[Q('main')],tt=tutText();if(tt){e.innerHTML='<b>Waking</b>'+esc(tt);return}e.innerHTML=s?'<b>'+q.n+'</b>'+esc(stepText(s)):''}
 
 // ================= the prologue on the Petal Road =================
-function prologue(){flags.prologue=1;qs.main=0;
+function prologue(){flags.prologue=2;flags.tut=0;qs.main=0;
   later(4.1,()=>story([['narr','Stone. Then a crack of light. Then breath.'],
-   ['narr','You wake on a road you don\'t know. Petals are falling. You cannot say how long you stood here.'],
-   ['narr','The world has changed. Nothing moves unless someone acts: take a step, and the world takes one too. Stand still, and so does everything else.'],
-   ['narr','Folk here say a dragon called Cindermaw broke the Sun-Clock, long ago. You remember it differently. A hooded figure. A light.'],
-   ['tock','Oh! Oh oh oh. You MOVED! You were STONE a second ago, and now you MOVED! Nobody moves on their own out here anymore!'],
-   ['tock','I\'m Tock. I\'m a wisp, so I\'m Unbound: wind and water and wisps never learned to wait their turn. You do, though. Every step you take, the world takes one too.'],
-   ['tock','Some folk stop taking turns altogether. They go Still, and the stone creeps over them. You\'re the first I\'ve ever seen come BACK.'],
-   ['tock','The road goes north to Tumbledown. Walk with the arrow keys or WASD, or click where you want to go. Click on anything to look at it.'],
-   ['tock','And {name}? Watch the cart up ahead. The bandits on this road have been very, very bored.']]))}
-function afterAmbush(){inv.stoneMax=Math.max(1,inv.stoneMax);inv.stones=inv.stoneMax;hud();
-  story([['tock','You fought in TURNS! Every hero, every bandit, one after the other. That\'s the Curse of the Turn. It\'s how the whole world works now.'],
-   ['tock','Something fell out of that cart... a shard of Turn-Stone! Feel it hum? A Turn-Stone can bend the hour BACKWARDS. Just a little.'],
-   ['tock','Press U (or the hourglass button) to take back your last action. It has one charge, and it fills again while you sleep. Save it for when a turn goes badly wrong.'],
-   ['tock','Now: Tumbledown is north. Follow the petals.']],()=>{bigText('TURN-STONE','#9cf','U: undo your last action. Refills when you sleep.');SFX.level()})}
+   ['narr','A road you do not know. Petals falling. How long did you stand here?'],
+   ['tock','You MOVED! You were stone, and you MOVED! Nobody comes back from Still!'],
+   ['tock','I am Tock. Go on, {name}. Walk. I want to see it again.']],()=>renderQuestHud()))}
 
 // ================= bosses =================
-function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Every nest standing hardens his hide');later(1.4,()=>tockSay('He is too big to push, and the swarm shields him! Smash the nests and his hide softens. Watch for the grey plague burst: it reaches two tiles.'));return}
+function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Keeper of the Mill Cellar');later(1.4,()=>tockSay('The Keeper! Every nest standing hardens his hide. Break the nests, then him.'));return}
   if(m.k==='snag'){ftext(wx(m),wy(m)-30,'TOLL\'S FIFTY GOLD. OR YOUR TEETH.','#c8d842',.9,2.2);SFX.roar();return}
   if(m.k==='rotmother'){SFX.roar();shake(6);bigText('THE ROT MOTHER','#b8b8a4','Fire hurts her. Spores do not.');later(1.4,()=>tockSay('She\'s too big to push! Watch the grey burst: it hits everything two tiles around her. Burn her if you can.'));return}
   if(m.k==='baron'){flags.baron_met=1;SFX.roar();shake(8);m.gc=0;questTick();

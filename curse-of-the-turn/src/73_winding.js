@@ -35,11 +35,12 @@ Object.assign(FL,{
 
 // ---------- the Windings ----------
 const WINDINGS={
- cellar:{id:'cellar',name:'The Mill Cellar',bio:'cave',floors:3,keeper:'ratking',keeperName:'The Rat King\'s Court',
+ cellar:{id:'cellar',name:'The Mill Cellar',bio:'cave',floors:3 ,keeper:'ratking',keeperName:'The Rat King\'s Court',
   rule:'Nests breed. While a fight goes on, every nest in the room lets out a rat every few turns. Smash the nests.',
   desc:'A crack in the hour has opened under the mill, and the cellar below it is wound tight. It is never the same twice.',
   // what a fight may spend its points on, and from which floor
   mobs:[['rat',1,1,5],['spitrat',2,1,3],['spider',2,1,3],['roach',2,2,3],['ratpiper',3,3,2]]}};
+const wFl=w=>(WND&&WND.floors)||w.floors;
 let WND=null;   // the run in progress: {id,layout,fl,boons:[ids],fights,cleared}
 
 // ---------- boons: they change how the run plays, and end when you leave. Each has a fainter, permanent Echo ----------
@@ -73,41 +74,41 @@ function windKill(){if(WND&&P.wStone>0&&!WND.stoneUsed&&inv.stones<inv.stoneMax)
 
 // ---------- entering ----------
 function windPrompt(it){const w=WINDINGS[it.to];if(it.fl&&it.fl>1){windLanding(w,it.fl);return}
-  const st=flags['wind_'+w.id]||{runs:0,clears:0};
-  ask(w.name,w.desc+' Three floors, then its Keeper. After every fight you choose a boon; boons end when you leave. If you fall, you wake up here unhurt and keep your experience and gold. The rule down there: '+w.rule+(st.runs?' (Runs: '+st.runs+', cleared: '+st.clears+'.)':''),
+  const st=flags['wind_'+w.id]||{runs:0,clears:0};if(!st.runs){tutCrack(w,it);return}
+  ask(w.name,(st.clears?'Three floors, then its Keeper. ':'Two floors, then its Keeper. ')+'It has rearranged itself. The rule down there: '+w.rule+(st.runs?' (Runs: '+st.runs+', cleared: '+st.clears+'.)':''),
    [['Go in',()=>windStart(w,it)],['Not yet',null]])}
 function windStart(w,it){holeRet={map:cur.id,x:it.x,y:it.y+1};
   const st=flags['wind_'+w.id]=flags['wind_'+w.id]||{runs:0,clears:0,hist:[]},n=WROWS[w.id].normal.length;
   // never a layout from the last two runs
   const ok=[];for(let i=0;i<n;i++)if(!st.hist.slice(-2).includes(i))ok.push(i);const layout=ok[Math.floor(Math.random()*ok.length)];st.hist.push(layout);st.hist=st.hist.slice(-2);st.runs++;
-  WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0};goMap(windFloor(w,1),'start')}
-function windLanding(w,fl){const last=fl>w.floors;
-  ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing, and a great many small things are breathing with it. ':'A dry ledge between floors. Nothing down here will follow you onto it. ')+'You catch your breath (everyone heals a third). Go on, or walk out with what you have?',
-   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+w.floors+')',()=>{for(const h of party){if(h.down){h.down=false;h.hp=1}withP(h,()=>heal(Math.ceil(P.max/3),true))}WND.fl=fl;goMap(last?windKeeper(w):windFloor(w,fl),'start')}],
+  WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0};if(!st.clears){WND.floors=2;WND.easy=1}goMap(windFloor(w,1),'start')}
+function windLanding(w,fl){const last=fl>wFl(w);
+  tutWind('land');ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing. ':'A dry ledge between floors. ')+'Everyone heals a third. Go on, or walk out with what you have?',
+   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party){if(h.down){h.down=false;h.hp=1}withP(h,()=>heal(Math.ceil(P.max/3),true))}WND.fl=fl;goMap(last?windKeeper(w):windFloor(w,fl),'start')}],
     ['Walk out',()=>windEnd('left')]])}
 
 // ---------- building a floor from its pre-made layout ----------
 function windFloor(w,fl){const id=w.id+'#'+fl,L=WROWS[w.id].normal[WND.layout][fl-1],tiles=L.rows.map(r=>r.split(''));mstates[id]=null;
-  const legend={'<':{exit:{to:'@back',label:'Climb back out'}},'>':{hole:{to:w.id,fl:fl+1,label:fl>=w.floors?'Down to the Keeper':'Go deeper'}},
+  const legend={'<':{exit:{to:'@back',label:'Climb back out'}},'>':{hole:{to:w.id,fl:fl+1,label:fl>=wFl(w)?'Down to the Keeper':'Go deeper'}},
    k:pr(WP.sacks,'sacks'),M:pr(WP.millstone,'millstone',{big:1}),g:pr(WP.gears,'gears'),b:fl_(WP.bones,'wbones'),l:{prop:{img:candlePillar,kind:'candle',lamp:'w',lh:28,solid:1,r:4}}};
   let gi=0;const put=(x,y,def)=>{const ch=String.fromCharCode(0x2500+gi++);legend[ch]=def;tiles[y][x]=ch};
   tiles[L.start[1]][L.start[0]]='<';tiles[L.stairs[1]][L.stairs[0]]='>';
   const size=1+.35*(alive().length-1),pool=w.mobs.filter(m=>m[2]<=fl);
   L.rooms.forEach((r,ri)=>{const pack='r'+ri,slots=r.slots.slice().sort(()=>Math.random()-.5);
-    let pts=Math.round(({fight:3+2*fl,trap:2+fl,stairs:4+2*fl,loop:1+fl,start:0}[r.kind])*size);
+    let pts=Math.round(({fight:3+2*fl,trap:2+fl,stairs:4+2*fl,loop:1+fl,start:0}[r.kind])*size*(WND.easy?.7:1));
     if(r.elite){put(r.elite[0],r.elite[1],{mon:fl>=2?'roach':'spider',elite:1,pack})}
     if(r.chest)put(r.chest[0],r.chest[1],{chest:{small:1}});
     for(const s of slots){const can=pool.filter(m=>m[1]<=pts);if(!can.length)break;const m=wpick(can.map(m=>[m,m[3]]))[0];pts-=m[1];put(s[0],s[1],{mon:m[0],pack})}
     if(r.kind!=='start')for(const nst of r.nests)put(nst[0],nst[1],{mon:'nest',pack})});
-  MAPS[id]={id,name:w.name+' · '+fl+'/'+w.floors,sub:fl===1?'A Winding. '+w.rule:'',bio:w.bio,tier:fl,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:1,hole:HOLES[w.id]||w,wind:w,fl,decor:[],
-   onLoad(){for(const m of mons)if(!m.obj)m.aggro=5;windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
+  MAPS[id]={id,name:w.name+' · '+fl+'/'+wFl(w),sub:fl===1?'A Winding. '+w.rule:'',bio:w.bio,tier:fl,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:1,hole:HOLES[w.id]||w,wind:w,fl,decor:[],
+   onLoad(){for(const m of mons)if(!m.obj)m.aggro=5;windHud();tutWind('enter')},onBattleEnd:windBattleEnd,onTick:windTick};
   return id}
 const fl_=(img,kind)=>({prop:{img,kind,flat:1}});
 function windKeeper(w){const id=w.id+'#K',rows=WROWS[w.id].keeper;mstates[id]=null;let sx=1,sy=1;rows.forEach((r,y)=>{const x=r.indexOf('<');if(x>=0){sx=x;sy=y}});
-  MAPS[id]={id,name:w.keeperName,sub:'The Keeper of this Winding',bio:w.bio,tier:w.floors,dark:1,key:38,rows,spawns:{start:[sx,sy]},wisps:0,hole:HOLES[w.id]||w,wind:w,fl:w.floors+1,decor:[],
+  MAPS[id]={id,name:w.keeperName,sub:'The Keeper of this Winding',bio:w.bio,tier:wFl(w),dark:1,key:38,rows,spawns:{start:[sx,sy]},wisps:0,hole:HOLES[w.id]||w,wind:w,fl:wFl(w)+1,decor:[],
    legend:{'<':{exit:{to:'@back',label:'Climb back out'}},K:{mon:w.keeper,unique:1,pack:'court'},N:{mon:'nest',pack:'court'},T:pr(WP.throne,'wthrone',{big:1}),b:fl_(WP.bones,'wbones'),
     l:{prop:{img:candlePillar,kind:'candle',lamp:'w',lh:28,solid:1,r:5}}},
-   onLoad(){for(const m of mons)if(!m.obj)m.aggro=6;windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
+   onLoad(){for(const m of mons){if(!m.obj)m.aggro=6;if(m.boss&&WND.easy)m.hp=m.max=Math.round(m.max*.75)}windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
   return id}
 
 // ---------- the standing rule: nests breed while a fight goes on. The Keeper's hide hardens with every nest standing ----------
@@ -116,16 +117,16 @@ function windTick(){if(!WND)return;const nests=mons.filter(m=>m.k==='nest'&&!m.d
   if(!combat)return;
   for(const n of nests){if(!n.awake)continue;n.breed=(n.breed==null?3:n.breed)-1;if(n.breed>0)continue;n.breed=4;
     if(mons.filter(o=>o.temp&&!o.dead).length>=(king?6:4))continue;const s=freeNear(n.x,n.y);if(!s||cheb(s[0],s[1],n.x,n.y)>1)continue;
-    const r=spawn('rat',s[0],s[1],false);r.awake=true;r.nt=clock+70;r.temp=1;r.pack=n.pack;r.aggro=5;burst(TX(s[0]),TY(s[1]),'#a08050',14,80,-20);ftext(wx(n),wy(n)-22,'squeak!','#e8d0a0',.8,.8);SFX.tick()}}
+    const r=spawn('rat',s[0],s[1],false);r.awake=true;r.nt=clock+70;r.temp=1;r.pack=n.pack;r.aggro=5;burst(TX(s[0]),TY(s[1]),'#a08050',14,80,-20);ftext(wx(n),wy(n)-22,'squeak!','#e8d0a0',.8,.8);SFX.tick();tutWind('nest')}}
 
 // ---------- after a fight: draft a boon. After the Keeper: the reward and the Echo ----------
 function windBattleEnd(){if(!WND||WND.over)return;WND.stoneUsed=0;for(const h of party)h._wUsed=0;
-  if(cur.fl>cur.wind.floors&&!mons.some(m=>m.k===cur.wind.keeper)&&!WND.cleared){windClear();return}
+  if(cur.fl>wFl(cur.wind)&&!mons.some(m=>m.k===cur.wind.keeper)&&!WND.cleared){windClear();return}
   if(battleKills>0&&!WND.cleared){WND.fights++;windDraft()}}
 function windDraft(){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||2)),out=[];
   for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c.flatMap(b=>jobLean(b)?[b,b]:[b])))}
   if(!out.length)return;
-  perkQ.push({t:'A BOON OF THE WINDING',s:'For the whole party, until you leave the cellar',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
+  perkQ.push({t:'A BOON OF THE WINDING',s:WND.fights<=1?'The Winding offers you power. It lasts only while you are in here. Pick one.':'For the whole party, until you leave',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
   if(!modal)later(1.3,nextPerk)}
 function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.clears++;const X=wx(P),Y=wy(P);
   later(1.6,()=>{if(LOOT[w.id])LOOT[w.id](X,Y);
@@ -136,7 +137,7 @@ function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.cl
     if(cards.length){perkQ.push({t:'WHAT LINGERS',s:'The Winding leaves an Echo in you. Keep one, for good.',hero:leader(),cards,pick:c=>windKeepEcho(c.b)});later(2.6,nextPerk)}})}
 const ECHO_SLOTS=2;
 function windKeepEcho(b){inv.echoes.push(b.id);
-  if(inv.echoOn.length<ECHO_SLOTS){windEquipEcho(b.id);later(.8,()=>tockSay('An Echo! That one stays with you, even out in the world. The way back up is open: climb out when you are ready.'));return}
+  if(inv.echoOn.length<ECHO_SLOTS){windEquipEcho(b.id);later(.8,()=>tockSay('An Echo. That one is yours for good, even out in the world. Climb out when you are ready.'));return}
   later(.6,()=>ask('Two Echoes at once','You can carry two Echoes at a time. Which one should '+b.n+' replace? (The others stay in your collection.)',
    inv.echoOn.map(id=>['Replace Echo of '+boonOf(id).n+' ('+boonOf(id).ed+')',()=>{windEquipEcho(id,-1);windEquipEcho(b.id)}]).concat([['Keep it in the collection for now',null]])))}
 function windEquipEcho(id,s){const b=boonOf(id);if(s===-1){inv.echoOn=inv.echoOn.filter(q=>q!==id);for(const h of windHeroes())windMod(h,b.echo,-1)}else{inv.echoOn.push(id);for(const h of windHeroes())windMod(h,b.echo,1)}hud()}
@@ -148,12 +149,12 @@ function windExit(){if(combat){log('No time to climb out: you are in a battle!',
 function windEnd(how){if(!WND||WND.over)return;WND.over=1;const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
   fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();
     later(.9,()=>bigText(how==='clear'?'THE WINDING IS UNWOUND':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
-     how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,w.floors)+'. '+n+' boon'+(n===1?'':'s')+' fade.'))};SFX.stairs()}
+     how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};SFX.stairs()}
 function windFall(){state='play';combat=false;$('order').style.display='none';targeting=null;travel=null;perkQ=perkQ.filter(q=>!q.cards);
   for(const h of party){h.down=false;h.hp=h.max;h.poison=0;h.burn=0;h.blind=0;h.tele=null}setActor(party[0]);windEnd('fall')}
 
 // ---------- the run on screen: floor and boons ----------
 function windHud(){let e=$('windHud');if(!e){e=document.createElement('div');e.id='windHud';e.style.cssText='position:fixed;left:14px;top:84px;z-index:30;pointer-events:none;padding:3px 10px;background:rgba(18,14,24,.82);border:1px solid #6a5a8a;border-radius:4px;color:#e8dcc0;font:12px/1.4 inherit;white-space:nowrap;display:none';document.body.appendChild(e)}
   if(!WND||state!=='play'){e.style.display='none';return}const w=WINDINGS[WND.id];
-  e.style.display='block';e.innerHTML='<b style="color:#c8a0ff">'+esc(w.name)+'</b> · '+(WND.fl>w.floors?'the Keeper':'floor '+WND.fl+' of '+w.floors)+(WND.boons.length?' · '+WND.boons.map(id=>'<span title="'+esc(boonOf(id).n)+'">'+boonOf(id).i+'</span>').join(''):' · no boons yet');
+  e.style.display='block';e.innerHTML='<b style="color:#c8a0ff">'+esc(w.name)+'</b> · '+(WND.fl>wFl(w)?'the Keeper':'floor '+WND.fl+' of '+wFl(w))+(WND.boons.length?' · '+WND.boons.map(id=>'<span title="'+esc(boonOf(id).n)+'">'+boonOf(id).i+'</span>').join(''):' · no boons yet');
   if(typeof icoSwap==='function')icoSwap(e)}
