@@ -6,6 +6,22 @@ Our plan is **Tier 3 (Pixel Architect)**: 10,000 generations a month. About 774 
 
 ---
 
+## Decisions (2026-12-18)
+
+| Tool | Decision |
+|---|---|
+| VFX | **Adopt.** Ability effects, hits, the curse. |
+| Objects (and object animations, states) | **Adopt**, for specific items and props. |
+| Sound effects | **Adopt.** |
+| Character states | **Adopt.** Still (stone) versions, variants. |
+| Edit animation | **Adopt.** Status effects across whole animations. |
+| Transfer outfit | **Adopt.** Reskins and elite variants. |
+| Interpolation | **Adopt.** In-between frames for signature moves. |
+| Music extras (loops, style helper) | **Probably**, with the soundtrack. |
+| Equipment (paperdoll) | **Adopt, after the test.** |
+| Skeleton posing | **Later.** Try it when a move can't be prompted right. |
+| Tilesets | Not discussed yet. |
+
 ## Plan: equipment you can see (paperdoll) **[to test]**
 
 PixelLab has an **experimental equipment system**, so the hero can wear different armour and weapons that actually show in every direction and animation.
