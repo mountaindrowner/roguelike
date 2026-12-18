@@ -2,7 +2,8 @@
 // A Winding is a place where the stopped Hour is wound tight. A run is three floors and a Keeper.
 //  - Layouts are pre-made and pre-checked by tools/windings.py (72a_wrows.js); the game never builds a map while you play.
 //  - The same layout never comes up within three runs.
-//  - After each fight you draft one boon of three. Boons last until you leave.
+//  - Boons: draft one of three after the first fight, then one more each floor you go down. They last until you leave.
+//  - The first run is gentle; later runs are tougher (windHeat), and a little more with each clear.
 //  - Between floors there is a landing: heal a little, then go deeper or walk out.
 //  - Falling costs time, not progress: you wake at the entrance, unhurt, with your experience and gold.
 //  - Clearing it offers three Echoes: weaker, permanent versions of the boons you ended with. Keep one.
@@ -18,8 +19,8 @@ Object.assign(MD,{
  ratpiper:{n:'Rat Piper',hp:10,atk:2,def:0,xp:7,spd:90,col:'#b89a5a',d:'Plays the swarm in. Every few turns it pipes two more rats out of the walls. Kill it first.',
   ai(m,adj){if(--m.summonT<=0){m.summonT=5;if(mons.filter(o=>o.temp&&!o.dead).length<5){summon(m,['rat']);return true}}
    if(adj)return false;return cheb(m.x,m.y,P.x,P.y)<=4}},
- nest:{n:'Rat Nest',hp:8,atk:0,def:0,xp:0,spd:0,obj:1,col:'#a08050',d:'While a fight goes on, a rat crawls out every few turns. Smash it.'},
- ratking:{n:'The Rat King',hp:84,atk:6,def:1,xp:50,spd:95,boss:1,col:'#c8a040',tele:'pound',d:'Keeper of the mill cellar. Every nest still standing hardens his hide. Too big to push.',
+ nest:{n:'Rat Nest',hp:8,atk:0,def:0,xp:0,spd:0,obj:1,col:'#a08050',d:'While a fight goes on, a rat crawls out every few turns, up to three. Smash it first.'},
+ ratking:{n:'The Rat King',lv:5,hp:84,atk:6,def:1,xp:50,spd:95,boss:1,col:'#c8a040',tele:'pound',d:'Keeper of the mill cellar. Every nest still standing hardens his hide. Too big to push.',
   ai(m,adj){if(--m.summonT<=0){m.summonT=m.hp<m.max/2?4:6;if(mons.filter(o=>o.temp&&!o.dead).length<6){summon(m,['rat','rat','spitrat']);return true}}
    if(!adj&&cheb(m.x,m.y,P.x,P.y)<=2&&chance(.5)){setTele(m,'bigburst');return true}return false}}});
 for(const k of['spitrat','spider','roach','ratpiper','ratking'])MS[k]=MS.rat;
@@ -33,32 +34,36 @@ Object.assign(FL,{
 // ---------- the Windings ----------
 const WINDINGS={
  cellar:{id:'cellar',name:'The Mill Cellar',bio:'cave',floors:3 ,keeper:'ratking',keeperName:'The Rat King\'s Court',
-  rule:'Nests breed. While a fight goes on, every nest in the room lets out a rat every few turns. Smash the nests.',
+  rule:'Nests breed. While a fight goes on, every nest in the room lets out a rat every few turns, up to three. Smash the nests.',
   desc:'A crack in the hour has opened under the mill, and the cellar below it is wound tight. It is never the same twice.',
   // what a fight may spend its points on, and from which floor
   mobs:[['rat',1,1,5],['spitrat',2,1,3],['spider',2,1,3],['roach',2,2,3],['ratpiper',3,3,2]]}};
 const wFl=w=>(WND&&WND.floors)||w.floors;
+// how hard a run is: the first (teaching) run is gentle; after that, tougher, and a little more with every clear
+function windHeat(){if(!WND||WND.easy)return{pts:.85,hp:1,atk:0,lv:0};const c=Math.min(5,(flags['wind_'+WND.id]||{}).clears||0);
+  return{pts:1.15+.05*c,hp:1.3+.1*c,atk:1+Math.floor(c/2),lv:1+Math.floor(c/2)}}
+function windToughen(){const k=windHeat();for(const m of mons){if(m.obj||m.ally||m._wh)continue;m._wh=1;m.hp=m.max=Math.round(m.max*(m.boss&&WND.easy?.85:k.hp));m.atk+=k.atk;m.lv=(m.lv||1)+k.lv}}
 let WND=null;   // the run in progress: {id,layout,fl,boons:[ids],fights,cleared}
 
 // ---------- boons: they change how the run plays, and end when you leave. Each has a fainter, permanent Echo ----------
 // mod: what every hero in the party gains. tags tie boons to the rest of the game's vocabulary.
 const BOONS=[
- {id:'ratcatcher',n:'Rat-Catcher',i:'🍷',r:0,tags:['sustain'],d:'Every kill heals 4 HP',mod:{lust:4},ed:'Every kill heals 1 HP',echo:{lust:1}},
- {id:'whetstone',n:'Miller\'s Whetstone',i:'🗡',r:0,tags:['melee'],d:'+3 attack',mod:{atk:3},ed:'+1 attack',echo:{atk:1}},
- {id:'hide',n:'Cellar Hide',i:'🛡',r:0,tags:['guard'],d:'+2 defense and +10 max HP',mod:{def:2,max:10},ed:'+4 max HP',echo:{max:4}},
- {id:'whisker',n:'Lucky Whisker',i:'💨',r:0,tags:['dodge'],d:'+18% chance to dodge',mod:{dodge:.18},ed:'+5% chance to dodge',echo:{dodge:.05}},
- {id:'keen',n:'Keen Whiskers',i:'🎯',r:0,tags:['crit'],d:'+20% crit chance',mod:{crit:.2},ed:'+5% crit chance',echo:{crit:.05}},
- {id:'quickwind',n:'Quick Wind',i:'🥾',r:1,tags:['speed'],d:'Moving costs 25 less time',mod:{move:-25},ed:'Moving costs 8 less time',echo:{move:-8}},
- {id:'woundtight',n:'Wound Tight',i:'✋',r:1,tags:['time'],d:'Abilities cost 30% less time',mod:{abTime:-.3},ed:'Abilities cost 10% less time',echo:{abTime:-.1}},
- {id:'mainspring',n:'Mainspring',i:'🧿',r:1,tags:['time'],d:'Cooldowns tick 50% faster',mod:{cdRate:.5},ed:'Cooldowns tick 15% faster',echo:{cdRate:.15}},
- {id:'swarmbreaker',n:'Swarm Breaker',i:'🌀',r:1,tags:['area'],d:'Bump attacks splash 60% damage to every enemy around you',mod:{cleave:.6},ed:'Bump attacks splash 20% damage around you',echo:{cleave:.2}},
- {id:'millarms',n:'Millstone Arms',i:'🦴',r:1,tags:['push'],d:'Pushes fly 1 tile further; slams and crashes deal +5',mod:{force:1,slam:5},ed:'Slams and crashes deal +2',echo:{slam:2}},
- {id:'bristle',n:'Bristle',i:'🌵',r:1,tags:['guard'],d:'Enemies that hit you take 4 damage',mod:{thorns:4},ed:'Enemies that hit you take 1 damage',echo:{thorns:1}},
- {id:'bloodprice',n:'Blood Price',i:'🩸',r:1,tags:['sustain'],d:'Heal 2 HP on every hit',mod:{vamp:2},ed:'+3 max HP',echo:{max:3}},
- {id:'twinbite',n:'Twin Bite',i:'⚔',r:2,tags:['melee'],d:'40% chance to strike twice',mod:{double:.4},ed:'10% chance to strike twice',echo:{double:.1}},
- {id:'gearstorm',n:'Storm in the Gears',i:'⚡',r:2,tags:['area'],d:'30% chance on hit: lightning jumps to 3 enemies',mod:{zap:.3},ed:'8% chance on hit: lightning jumps',echo:{zap:.08}},
- {id:'plagueblood',n:'Plague Blood',i:'💥',r:2,tags:['area'],d:'Kills explode and hurt everything nearby',mod:{bomb:1},ed:'Crits deal +40% damage',echo:{critMult:.4},max:1},
- {id:'secondwind',n:'Second Winding',i:'🔁',r:2,tags:['time'],d:'35% chance an ability skips its cooldown',mod:{echo:.35},ed:'10% chance an ability skips its cooldown',echo:{echo:.1}},
+ {id:'ratcatcher',n:'Rat-Catcher',i:'🍷',r:0,tags:['sustain'],d:'Every kill heals 2 HP',mod:{lust:2},ed:'Every kill heals 1 HP',echo:{lust:1}},
+ {id:'whetstone',n:'Miller\'s Whetstone',i:'🗡',r:0,tags:['melee'],d:'+2 attack',mod:{atk:2},ed:'+1 attack',echo:{atk:1}},
+ {id:'hide',n:'Cellar Hide',i:'🛡',r:0,tags:['guard'],d:'+1 defense and +6 max HP',mod:{def:1,max:6},ed:'+4 max HP',echo:{max:4}},
+ {id:'whisker',n:'Lucky Whisker',i:'💨',r:0,tags:['dodge'],d:'+10% chance to dodge',mod:{dodge:.1},ed:'+5% chance to dodge',echo:{dodge:.05}},
+ {id:'keen',n:'Keen Whiskers',i:'🎯',r:0,tags:['crit'],d:'+12% crit chance',mod:{crit:.12},ed:'+5% crit chance',echo:{crit:.05}},
+ {id:'quickwind',n:'Quick Wind',i:'🥾',r:1,tags:['speed'],d:'Moving costs 15 less time',mod:{move:-15},ed:'Moving costs 8 less time',echo:{move:-8}},
+ {id:'woundtight',n:'Wound Tight',i:'✋',r:1,tags:['time'],d:'Abilities cost 20% less time',mod:{abTime:-.2},ed:'Abilities cost 10% less time',echo:{abTime:-.1}},
+ {id:'mainspring',n:'Mainspring',i:'🧿',r:1,tags:['time'],d:'Cooldowns tick 30% faster',mod:{cdRate:.3},ed:'Cooldowns tick 15% faster',echo:{cdRate:.15}},
+ {id:'swarmbreaker',n:'Swarm Breaker',i:'🌀',r:1,tags:['area'],d:'Bump attacks splash 35% damage to every enemy around you',mod:{cleave:.35},ed:'Bump attacks splash 20% damage around you',echo:{cleave:.2}},
+ {id:'millarms',n:'Millstone Arms',i:'🦴',r:1,tags:['push'],d:'Pushes fly 1 tile further; slams and crashes deal +3',mod:{force:1,slam:3},ed:'Slams and crashes deal +2',echo:{slam:2}},
+ {id:'bristle',n:'Bristle',i:'🌵',r:1,tags:['guard'],d:'Enemies that hit you take 2 damage',mod:{thorns:2},ed:'Enemies that hit you take 1 damage',echo:{thorns:1}},
+ {id:'bloodprice',n:'Blood Price',i:'🩸',r:1,tags:['sustain'],d:'Heal 1 HP on every hit',mod:{vamp:1},ed:'+3 max HP',echo:{max:3}},
+ {id:'twinbite',n:'Twin Bite',i:'⚔',r:2,tags:['melee'],d:'25% chance to strike twice',mod:{double:.25},ed:'10% chance to strike twice',echo:{double:.1}},
+ {id:'gearstorm',n:'Storm in the Gears',i:'⚡',r:2,tags:['area'],d:'15% chance on hit: lightning jumps to 2 enemies',mod:{zap:.15},ed:'8% chance on hit: lightning jumps',echo:{zap:.08}},
+ {id:'plagueblood',n:'Plague Blood',i:'💥',r:2,tags:['area'],d:'Kills explode for a third of the victim\'s max HP',mod:{bomb:1},ed:'Crits deal +40% damage',echo:{critMult:.4},max:1},
+ {id:'secondwind',n:'Second Winding',i:'🔁',r:2,tags:['time'],d:'20% chance an ability skips its cooldown',mod:{echo:.2},ed:'10% chance an ability skips its cooldown',echo:{echo:.1}},
  {id:'opening',n:'Opening Move',i:'⌛',r:2,tags:['time'],d:'Each hero\'s first ability in every fight costs no time',mod:{wFirst:1},ed:'Cooldowns tick 10% faster',echo:{cdRate:.1},max:1},
  {id:'borrowed',n:'Borrowed Turn',i:'👑',r:2,tags:['time'],d:'The first kill of every fight refills one Turn-Stone charge',mod:{wStone:1},ed:'+25% gold',echo:{goldMult:.25},max:1}];
 const boonOf=id=>BOONS.find(b=>b.id===id);
@@ -81,7 +86,7 @@ function windStart(w,it){holeRet={map:cur.id,x:it.x,y:it.y+1};
   WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0};if(!st.clears){WND.floors=2;WND.easy=1}goMap(windFloor(w,1),'start')}
 function windLanding(w,fl){const last=fl>wFl(w);
   tutWind('land');ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing. ':'A dry ledge between floors. ')+'Everyone heals a third. Go on, or walk out with what you have?',
-   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party){if(h.down){h.down=false;h.hp=1}withP(h,()=>heal(Math.ceil(P.max/3),true))}WND.fl=fl;goMap(last?windKeeper(w):windFloor(w,fl),'start')}],
+   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party){if(h.down){h.down=false;h.hp=1}withP(h,()=>heal(Math.ceil(P.max/3),true))}WND.fl=fl;goMap(last?windKeeper(w):windFloor(w,fl),'start');later(1.4,()=>windDraft(1))}],
     ['Walk out',()=>windEnd('left')]])}
 
 // ---------- building a floor from its pre-made layout ----------
@@ -92,38 +97,38 @@ function windFloor(w,fl){const id=w.id+'#'+fl,L=WROWS[w.id].normal[WND.layout][f
   tiles[L.start[1]][L.start[0]]='<';tiles[L.stairs[1]][L.stairs[0]]='>';
   const size=1+.35*(alive().length-1),pool=w.mobs.filter(m=>m[2]<=fl);
   L.rooms.forEach((r,ri)=>{const pack='r'+ri,slots=r.slots.slice().sort(()=>Math.random()-.5);
-    let pts=Math.round(({fight:3+2*fl,trap:2+fl,stairs:4+2*fl,loop:1+fl,start:0}[r.kind])*size*(WND.easy?.7:1));
+    let pts=Math.round(({fight:3+2*fl,trap:2+fl,stairs:4+2*fl,loop:1+fl,start:0}[r.kind])*size*windHeat().pts);
     if(r.elite){put(r.elite[0],r.elite[1],{mon:fl>=2?'roach':'spider',elite:1,pack})}
     if(r.chest)put(r.chest[0],r.chest[1],{chest:{small:1}});
     for(const s of slots){const can=pool.filter(m=>m[1]<=pts);if(!can.length)break;const m=wpick(can.map(m=>[m,m[3]]))[0];pts-=m[1];put(s[0],s[1],{mon:m[0],pack})}
     if(r.kind!=='start')for(const nst of r.nests)put(nst[0],nst[1],{mon:'nest',pack})});
   MAPS[id]={id,name:w.name+' · '+fl+'/'+wFl(w),sub:fl===1?'A Winding. '+w.rule:'',bio:w.bio,tier:fl,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:1,hole:HOLES[w.id]||w,wind:w,fl,decor:[],
-   onLoad(){for(const m of mons)if(!m.obj)m.aggro=5;windHud();tutWind('enter')},onBattleEnd:windBattleEnd,onTick:windTick};
+   onLoad(){for(const m of mons)if(!m.obj)m.aggro=5;windToughen();windHud();tutWind('enter')},onBattleEnd:windBattleEnd,onTick:windTick};
   return id}
 const fl_=(img,kind)=>({prop:{img,kind,flat:1}});
 function windKeeper(w){const id=w.id+'#K',rows=WROWS[w.id].keeper;mstates[id]=null;let sx=1,sy=1;rows.forEach((r,y)=>{const x=r.indexOf('<');if(x>=0){sx=x;sy=y}});
   MAPS[id]={id,name:w.keeperName,sub:'The Keeper of this Winding',bio:w.bio,tier:wFl(w),dark:1,key:38,rows,spawns:{start:[sx,sy]},wisps:0,hole:HOLES[w.id]||w,wind:w,fl:wFl(w)+1,decor:[],
    legend:{'<':{exit:{to:'@back',label:'Climb back out'}},K:{mon:w.keeper,unique:1,pack:'court'},N:{mon:'nest',pack:'court'},T:pr(WP.throne,'wthrone',{big:1}),b:fl_(WP.bones,'wbones'),
     l:{prop:{img:candlePillar,kind:'candle',lamp:'w',lh:28,solid:1,r:5}}},
-   onLoad(){for(const m of mons){if(!m.obj)m.aggro=6;if(m.boss&&WND.easy)m.hp=m.max=Math.round(m.max*.75)}windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
+   onLoad(){for(const m of mons){if(!m.obj)m.aggro=6}windToughen();windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
   return id}
 
 // ---------- the standing rule: nests breed while a fight goes on. The Keeper's hide hardens with every nest standing ----------
 function windTick(){if(!WND)return;const nests=mons.filter(m=>m.k==='nest'&&!m.dead);
   const king=mons.find(m=>m.k==='ratking'&&!m.dead);if(king){const d=1+nests.length;if(king.def!==d){if(d<king.def)ftext(wx(king),wy(king)-40,'HIS HIDE SOFTENS','#ffd23a',.9,1.2);king.def=d}}
   if(!combat)return;
-  for(const n of nests){if(!n.awake)continue;n.breed=(n.breed==null?3:n.breed)-1;if(n.breed>0)continue;n.breed=4;
+  for(const n of nests){if(!n.awake||n.brood===0)continue;n.breed=(n.breed==null?3:n.breed)-1;if(n.breed>0)continue;n.breed=4;
     if(mons.filter(o=>o.temp&&!o.dead).length>=(king?6:4))continue;const s=freeNear(n.x,n.y);if(!s||cheb(s[0],s[1],n.x,n.y)>1)continue;
-    const r=spawn('rat',s[0],s[1],false);r.awake=true;r.nt=clock+70;r.temp=1;r.pack=n.pack;r.aggro=5;burst(TX(s[0]),TY(s[1]),'#a08050',14,80,-20);ftext(wx(n),wy(n)-22,'squeak!','#e8d0a0',.8,.8);SFX.tick();tutWind('nest')}}
+    const r=spawn('rat',s[0],s[1],false);r.awake=true;r.nt=clock+70;r.temp=1;r.pack=n.pack;r.aggro=5;r.lv=n.lv||1;n.brood=(n.brood==null?3:n.brood)-1;if(!n.brood)later(.5,()=>ftext(wx(n),wy(n)-22,'empty','#b8a888',.8,1));burst(TX(s[0]),TY(s[1]),'#a08050',14,80,-20);ftext(wx(n),wy(n)-22,'squeak!','#e8d0a0',.8,.8);SFX.tick();tutWind('nest')}}
 
 // ---------- after a fight: draft a boon. After the Keeper: the reward and the Echo ----------
 function windBattleEnd(){if(!WND||WND.over)return;WND.stoneUsed=0;for(const h of party)h._wUsed=0;
   if(cur.fl>wFl(cur.wind)&&!mons.some(m=>m.k===cur.wind.keeper)&&!WND.cleared){windClear();return}
-  if(battleKills>0&&!WND.cleared){WND.fights++;windDraft()}}
-function windDraft(){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||2)),out=[];
+  if(battleKills>0&&!WND.cleared){WND.fights++;if(WND.fights===1)windDraft()}}
+function windDraft(deeper){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||1)),out=[];
   for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c.flatMap(b=>jobLean(b)?[b,b]:[b])))}
   if(!out.length)return;
-  perkQ.push({t:'A BOON OF THE WINDING',s:WND.fights<=1?'The Winding offers you power. It lasts only while you are in here. Pick one.':'For the whole party, until you leave',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
+  perkQ.push({t:'A BOON OF THE WINDING',s:deeper?'Deeper, and the Winding gives a little more. For the whole party, until you leave.':'The Winding offers you power. It lasts only while you are in here. One now, and one more each floor you go down.',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
   if(!modal)later(1.3,nextPerk)}
 function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.clears++;const X=wx(P),Y=wy(P);
   later(1.6,()=>{if(LOOT[w.id])LOOT[w.id](X,Y);

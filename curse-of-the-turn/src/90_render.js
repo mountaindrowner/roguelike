@@ -84,6 +84,7 @@ function drawEnt(e,img,kind){const pxa=!!img.px||!!img.fp,lk=pxa?.45:1,cx=(e.rx+
   if(e.hex){ctx.globalAlpha=.3+.2*Math.sin(T*5);blit(sil(img,'#c070ff'),cx,y,flip);ctx.globalAlpha=1}
   if(e.flash>0){ctx.globalAlpha=Math.min(1,e.flash*9);blit(sil(img,'#ffffff'),cx,y,flip);ctx.globalAlpha=1}
   if(e.burn>0&&Math.floor(T*10+(e.ph||0))%2){ctx.fillStyle=K.f1;ctx.fillRect(cx-3+Math.round(Math.sin(T*9)*3),y-img.height+4,2,2)}
+  if(kind==='mon'&&e.lv&&e.awake&&!e.ally&&e.hp>0){ctx.font='bold 7px monospace';ctx.textAlign='center';const ly=Math.round(y-img.height-(e.hp<e.max?7:3)),tx='Lv'+e.lv;ctx.fillStyle='#000';ctx.fillText(tx,cx+1,ly+1);ctx.fillStyle=lvCol(e);ctx.fillText(tx,cx,ly)}
   if(kind==='mon'&&e.hp<e.max&&e.hp>0){const bw=e.boss?40:16,bx=Math.round(cx-bw/2),bt=Math.round(y-img.height-4);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt-1,bw+2,4);ctx.fillStyle='#401010';ctx.fillRect(bx,bt,bw,2);ctx.fillStyle=e.ally?'#6ac8e8':e.boss?'#ff7a20':'#e0503a';ctx.fillRect(bx,bt,Math.ceil(bw*e.hp/e.max),2)}
   if(isH&&party.length>1&&(combat||e.hp<e.max)){const bw=14,bx=Math.round(cx-bw/2),bt=Math.round(by+2);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt,bw+2,3);ctx.fillStyle=e.hp<e.max*.3?'#e0503a':'#4ac04a';ctx.fillRect(bx,bt+1,Math.ceil(bw*Math.max(0,e.hp)/e.max),1)}
   hits.push({x:cx-img.width/2,y:y-img.height,w:img.width,h:img.height,ref:isH?{t:'hero',h:e}:kind==='npc'?{t:'npc',n:e}:{t:'mon',m:e}})}

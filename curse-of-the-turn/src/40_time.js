@@ -140,7 +140,7 @@ function strike(m,mult,tag,o={}){if(!m||m.dead)return 0;const crit=P.riposte||ch
   if(!o.splash&&d>0){if(P.vamp)heal(P.vamp,true);if(P.zap&&chance(P.zap))zapChain(m);if(P.flameHand>0&&!m.dead){P.flameHand--;setBurn(m,3)}}
   if(!o.quiet&&tagMult(m,tag)>1&&!m.obj)later((o.delay||0)+.05,()=>ftext(wx(m),wy(m)-28,'WEAK!','#ffd23a',.7));
   return d}
-function zapChain(from){let cur0=from;const hitL=new Set([from]);for(let i=0;i<3;i++){let best=null,bd=99;for(const o of mons)if(!o.dead&&!o.obj&&!o.ally&&!hitL.has(o)){const d=manh(o.x,o.y,cur0.x,cur0.y);if(d<bd&&d<=5){bd=d;best=o}}
+function zapChain(from){let cur0=from;const hitL=new Set([from]);for(let i=0;i<2;i++){let best=null,bd=99;for(const o of mons)if(!o.dead&&!o.obj&&!o.ally&&!hitL.has(o)){const d=manh(o.x,o.y,cur0.x,cur0.y);if(d<bd&&d<=5){bd=d;best=o}}
   if(!best)break;hitL.add(best);const a={x:cur0.x,y:cur0.y},b=best,dl=.08*(i+1);later(dl,()=>{bolts.push({x1:wx(a),y1:wy(a),x2:wx(b),y2:wy(b),t:0});SFX.zap();flash('#aef',.12)});hurtMon(best,Math.max(2,P.atk-best.def+1),false,dl);cur0=best}}
 function hurtMon(m,d,crit,delay=0,o={}){if(m.dead)return;if(m.ally&&o.src==='mon'&&m.k!=='turret')return;m.hp-=d;if(!m.obj&&!m.awake){m.awake=true;m.nt=clock+20;if(!combat&&!m.ally)startCombat()}const dl=delay+chain*.11;
   later(dl,()=>{m.flash=.12;ftext(wx(m),wy(m)-16,crit?d+'!':''+d,crit?'#ffd23a':o.src==='mon'?'#ff9a6a':'#fff',crit?1.7:1.05);burst(wx(m),wy(m),m.col,crit?18:8,crit?140:90);
@@ -158,7 +158,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(m.ally)return;
   if(o.src==='mon')stats.ff++;
   stats.kills++;battleKills++;windKill();P.combo++;P.comboT=4;stats.maxCombo=Math.max(stats.maxCombo,P.combo);const c=P.combo;
-  const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1)));
+  const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1))*xpLvMult(m)*(WND?.6:1));
   later(dl,()=>{burst(wx(m),wy(m),m.col,26,140,240,2.2,.7);burst(wx(m),wy(m),'#fff',6,60);SFX.kill(c);shake(m.boss?12:m.elite?6:3);hitstop(m.boss?.7:m.elite?.14:.06);
     if(o.src==='mon')ftext(wx(m),wy(m)-36,'FRIENDLY FIRE!','#ff9a6a',.8,1);
     if(xp)ftext(wx(m),wy(m)-26,'+'+xp+' XP','#8ac8ff',.75,.9);if(c>=2)SFX.combo(c)});
@@ -173,7 +173,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(m.elite){stats.elites++;later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'chest',x:m.x,y:m.y,small:1});bigText('CHAMPION BEATEN','#ffd23a','It dropped a chest');SFX.chest()});flags['champ_'+cur.id]=(flags['champ_'+cur.id]||0)+1}
   if(m.split){let made=0;for(const[dx,dy]of D4.slice().sort(()=>rnd()-.5)){const x=m.x+dx,y=m.y+dy;if(made<2&&!solid(x,y)&&!entAt(x,y)&&!itemAt(x,y)&&mons.filter(q=>q.k==='mslime').length<12){const s=spawn('mslime',x,y,false);s.awake=true;s.nt=clock+50;s.temp=1;s.rx=m.x;s.ry=m.y;made++}}}
   if(P.lust)heal(P.lust,true);
-  if(P.bomb){const dmg=Math.max(3,Math.ceil(m.max*.5))*P.bomb,x=m.x,y=m.y;chain++;
+  if(P.bomb){const dmg=Math.max(2,Math.ceil(m.max/3))*P.bomb,x=m.x,y=m.y;chain++;
     later(dl+.1,()=>{SFX.boom();shake(6);ring(TX(x),TY(y),'#ffb040',34,3);burst(TX(x),TY(y),'#ffb040',30,190,120,2.6,.6);flash('#ff8020',.12)});
     for(const q of mons.slice())if(!q.dead&&!q.ally&&cheb(q.x,q.y,x,y)<=1)hurtMon(q,q.k==='barrel'?1:dmg,false,.1);chain--}
   kills[m.k]=(kills[m.k]||0)+1;
@@ -195,6 +195,8 @@ function hurtP(d,m,o={}){if(state!=='play'||P.down)return;
 function heal(h,quiet){const a=Math.min(P.max-P.hp,h);if(a<=0)return;P.hp+=a;if(!quiet)ftext(wx(P),wy(P)-14,'+'+a,'#7aff8a',1.1);else if(fr()<.6)ftext(wx(P)+6,wy(P)-10,'+'+a,'#7aff8a',.7,.5)}
 function dropGold(x,y,v,dl=0){v=Math.max(1,Math.round(v*P.goldMult));inv.gold+=v;stats.gold+=v;later(dl,()=>{ftext(TX(x),TY(y)-10,'+'+v,'#ffd23a',.9);coinBurst(TX(x),TY(y),v)})}
 function coinBurst(x,y,v){const n=Math.min(14,3+Math.ceil(v/4));for(let i=0;i<n;i++){const a=fr()*6.283,s=50+fr()*80;flyers.push({x,y,vx:Math.cos(a)*s,vy:-70-fr()*90,t:0,v:v/n,c:i})}}
+// experience by level: a foe below you is worth a quarter less per level (never under a tenth); one above, a little more
+function xpLvMult(m){if(!m.lv)return 1;const d=((leader()||P).lv||1)-m.lv;return d>0?Math.max(.1,1-.25*d):Math.min(1.5,1-.1*d)}
 function shareXP(x){if(!x)return;jobXP(x);for(const h of alive())withP(h,()=>gainXP(Math.round(x*P.xpMult)))}
 function gainXP(x){P.xp+=x;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.38+4);P.max+=3;P.hp=Math.min(P.max,P.hp+3+Math.ceil(P.max*.25));if(P.lv%2===0)P.atk++;const lv=P.lv,h=P;
   later(.25,()=>{bigText('LEVEL UP!','#ffd23a',h.name+' is now level '+lv);SFX.level();flash('#ffd23a',.2);for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#ffd23a',30+i*14,2));burst(wx(h),wy(h),'#ffd23a',44,200,80,2.2,.9)});

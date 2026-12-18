@@ -136,3 +136,12 @@ In the game now (`src/75_tutor.js`):
 - Every way out of a Winding is a ladder with daylight falling from above and a "Climb back out" label when near.
 - Ser Thorne stands at (27,21) on the road, in view, not behind the windmill.
 - Playtest priorities, in order: these fixes; rebalance the Windings (harder, fewer and weaker boons, enemy levels); one hero with many jobs; Winding audio; then plan a steeper 45-degree camera and a scale pass.
+
+## Playtest round 1: Winding rebalance
+- **Boons are rarer**: one draft after the first fight of a run, then one each time you go a floor deeper (about 3 a run, was about 8). Each boon at most once a run unless it says otherwise.
+- **Boons are weaker**: roughly half strength. Explosions now deal a third of the victim's max HP; lightning jumps to 2 foes at 15%.
+- **Later runs are harder** (`windHeat`): the first (teaching) run is gentle (85% of the enemies, Rat King at 85% HP). From the second run on: 15% more enemies, +30% HP, +1 attack, +1 level, and a little more with each clear (up to 5).
+- **Nests run dry** after three rats.
+- **Enemy levels** are shown over awake enemies and in the hover panel, coloured against your level (grey easy, white even, orange risky, red deadly).
+- **Experience by level**: a foe below you gives 25% less per level (never under a tenth); one above gives up to 50% more. Windings give 60% experience, since boons and Echoes are their real reward.
+- Bot check (melee only, no abilities or potions): levels 1 to 4 after the first run (was 1 to 7), 4 to 6 after the second (was 7 to 10); the second run took it to 22 of 54 HP (was 51 of 69).
