@@ -9,10 +9,10 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='p
   if($('end').classList.contains('on')){if(k==='enter'){const b=$('endBox').querySelector('button');if(b)b.click();e.preventDefault()}return}
   if(dlg){e.preventDefault();if(k===' '||k==='enter'){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0)}else if(/^[1-9]$/.test(k))choose(+k-1);else if(k==='escape'&&dlgDone&&(!dlg.opts||dlg.opts.length===1))choose(0);return}
   if($('perks').classList.contains('on')){if(k&&'1234'.includes(k))pickPerk(+k-1);e.preventDefault();return}
-  if(panelTab){if(k==='escape'||(k==='j'&&panelTab==='journal')||(k==='i'&&panelTab==='party')||(k==='m'&&panelTab==='map'))closePanel();else if(k==='j'){panelTab='journal';drawPanel()}else if(k==='i'){panelTab='party';drawPanel()}else if(k==='m'){panelTab='map';drawPanel()}e.preventDefault();return}
+  if(panelTab){if(k==='escape'||(k==='j'&&panelTab==='journal')||(k==='i'&&panelTab==='party')||(k==='m'&&panelTab==='map')||(k==='k'&&panelTab==='jobs'))closePanel();else if(k==='k'){panelTab='jobs';drawPanel()}else if(k==='j'){panelTab='journal';drawPanel()}else if(k==='i'){panelTab='party';drawPanel()}else if(k==='m'){panelTab='map';drawPanel()}e.preventDefault();return}
   if(state!=='play'||modal)return;
   if(k==='escape'){if(targeting)cancelTarget();else if(pinned||travel){hideInfo();travel=null}else openPanel('menu');return}
-  if(k==='j'){openPanel('journal');return}if(k==='i'){openPanel('party');return}if(k==='m'){openPanel('map');return}
+  if(k==='j'){openPanel('journal');return}if(k==='i'){openPanel('party');return}if(k==='m'){openPanel('map');return}if(k==='k'){openPanel('jobs');return}
   if(k==='tab'){e.preventDefault();if(targeting){const f=targeting.valid.filter(v=>foe(v[0],v[1]));if(f.length){const i=(f.findIndex(v=>v[0]===targeting.cx&&v[1]===targeting.cy)+1)%f.length;targeting.cx=f[i][0];targeting.cy=f[i][1];SFX.tick()}return}
     if(!combat&&canAct()&&alive().length>1){const a=alive();const nx=a[1];party=[nx,...party.filter(h=>h!==nx)];setActor(nx);SFX.sel();log(nx.name+' leads the way.','#9cf');partySig='';hud()}return}
   if(targeting&&(k==='enter'||k===' ')){e.preventDefault();confirmTarget();return}

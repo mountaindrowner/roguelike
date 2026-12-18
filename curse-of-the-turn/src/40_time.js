@@ -194,7 +194,7 @@ function hurtP(d,m,o={}){if(state!=='play'||P.down)return;
 function heal(h,quiet){const a=Math.min(P.max-P.hp,h);if(a<=0)return;P.hp+=a;if(!quiet)ftext(wx(P),wy(P)-14,'+'+a,'#7aff8a',1.1);else if(fr()<.6)ftext(wx(P)+6,wy(P)-10,'+'+a,'#7aff8a',.7,.5)}
 function dropGold(x,y,v,dl=0){v=Math.max(1,Math.round(v*P.goldMult));inv.gold+=v;stats.gold+=v;later(dl,()=>{ftext(TX(x),TY(y)-10,'+'+v,'#ffd23a',.9);coinBurst(TX(x),TY(y),v)})}
 function coinBurst(x,y,v){const n=Math.min(14,3+Math.ceil(v/4));for(let i=0;i<n;i++){const a=fr()*6.283,s=50+fr()*80;flyers.push({x,y,vx:Math.cos(a)*s,vy:-70-fr()*90,t:0,v:v/n,c:i})}}
-function shareXP(x){if(!x)return;for(const h of alive())withP(h,()=>gainXP(Math.round(x*P.xpMult)))}
+function shareXP(x){if(!x)return;jobXP(x);for(const h of alive())withP(h,()=>gainXP(Math.round(x*P.xpMult)))}
 function gainXP(x){P.xp+=x;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.38+4);P.max+=3;P.hp=Math.min(P.max,P.hp+3+Math.ceil(P.max*.25));if(P.lv%2===0)P.atk++;const lv=P.lv,h=P;
   later(.25,()=>{bigText('LEVEL UP!','#ffd23a',h.name+' is now level '+lv);SFX.level();flash('#ffd23a',.2);for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#ffd23a',30+i*14,2));burst(wx(h),wy(h),'#ffd23a',44,200,80,2.2,.9)});
   queuePerk(P.name+' · LEVEL '+lv,'Choose a talent',0,P)}}

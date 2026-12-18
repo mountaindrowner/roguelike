@@ -44,6 +44,17 @@ In the game now (`src/73_winding.js`, layouts from `tools/windings.py`):
 
 Left out on purpose, to do later: hard mode and its 8 layouts, jobs, the boon slot that leans toward how you played, losing found gear on a fall, an inn screen to swap Echoes, day-by-day tightening. Balance has only been checked by automated runs, not by a person.
 
+## Built so far: jobs and loadout (first slice)
+
+In the game now (`src/74_jobs.js`):
+- Only the player's own hero has jobs. Companions keep fixed kits.
+- Four jobs: Warrior, Archer, Thief, Mage. The hero starts in the job matching the class picked. Others cost 40 gold each at the inn (Marigold: "Train").
+- Fighting earns Job Points for the main job. Job levels 1 to 5 for now: levels 2, 3 and 5 give a passive, level 4 gives a new ability (Ground Slam, Volley, Fan of Knives, Chain Spark). Anything learned is kept.
+- Loadout: 3 abilities from everything known, 1 passive. Changed only at the inn. Jobs tab (K) shows it anywhere.
+- Abilities carry build tags; boons that match the loadout's tags are offered twice as often in a Winding.
+
+Left out on purpose: job levels 6 to 10, weapon limits (a Warrior can cast Mage spells with a sword in hand), stat growth by job, the look changing with the job, trainer characters, reaction slot, more slots later in the game.
+
 ## Characters and animation
 
 - Sprites are made with PixelLab, 8 directions each.

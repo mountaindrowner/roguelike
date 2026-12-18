@@ -92,10 +92,11 @@ const NPCS=[
 // ---------------- the inn ----------------
 {id:'marigold',name:'Marigold',map:'inn',x:13,y:4,spr:()=>S.gob[4],wander:1,talk(){
   return{start:'a',a:{t:pick(['Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.','Sit by the fire, love. Watch it move. It\'s good for you.','Stew\'s Bramble\'s. Complaints are also Bramble\'s.']),
-   o:[['Sleep until morning','sl'],['Rest until evening','ev',()=>{const h=(minuteOf()%1440)/60;return h>=6&&h<19}],['Change who travels with you','sw',()=>inv.bench.length||party.length>2],['Any news?','n'],['Goodbye',null]]},
+   o:[['Sleep until morning','sl'],['Rest until evening','ev',()=>{const h=(minuteOf()%1440)/60;return h>=6&&h<19}],['Change who travels with you','sw',()=>inv.bench.length||party.length>2],['Train: jobs and loadout','jb'],['Any news?','n'],['Goodbye',null]]},
    sl:{t:'Sleep well. The Turn-Stone drinks from your rest, they say. Mine\'s just a pebble, but it\'s a very well-rested pebble.',do:()=>{dlg.after=()=>sleep()}},
    ev:{t:'Put your feet up. I\'ll wake you when the lanterns are lit.',do:()=>{dlg.after=()=>restUntil(20)}},
    n:{t:()=>newsLine(),go:'a'},
+   jb:{t:'Half the guests here used to be somebody. Pull up a chair and learn a thing or two. Forty gold buys you a new trade.',do:()=>{dlg.after=()=>openPanel('jobs')}},
    sw:swapNode('a')}}},
 {id:'tin',name:'Professor Tinwhistle',map:'inn',x:4,y:6,when:()=>!flags.joined_tin,spr:()=>look('gnome'),still:1,talk(){
   const lore=[['What is the Turn?','t1'],['Who are the Unbound?','t2'],['Why do people go Still?','t3']];

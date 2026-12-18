@@ -123,7 +123,7 @@ function windBattleEnd(){if(!WND||WND.over)return;WND.stoneUsed=0;for(const h of
   if(cur.fl>cur.wind.floors&&!mons.some(m=>m.k===cur.wind.keeper)&&!WND.cleared){windClear();return}
   if(battleKills>0&&!WND.cleared){WND.fights++;windDraft()}}
 function windDraft(){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||2)),out=[];
-  for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c))}
+  for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c.flatMap(b=>jobLean(b)?[b,b]:[b])))}
   if(!out.length)return;
   perkQ.push({t:'A BOON OF THE WINDING',s:'For the whole party, until you leave the cellar',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
   if(!modal)later(1.3,nextPerk)}
