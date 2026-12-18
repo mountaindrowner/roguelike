@@ -34,6 +34,10 @@ const WP={};
  WP.hatch=[mk(24,17,({R,P})=>{R(0,0,24,17,K.s1);R(0,0,24,1,K.s3);R(0,16,24,1,K.s0);for(const x of[6,12,18]){P(x,0,K.s0);P(x-3,16,K.s2)}leaf(R,P,2,2,10,13,[K.w0,K.w2,K.w4]);leaf(R,P,12,2,10,13,[K.w0,K.w2,K.w4]);R(11,2,1,13,K.w0);
    R(9,7,2,3,K.s3);P(9,8,K.s0);R(13,7,2,3,K.s3);P(14,8,K.s0)}),
   mk(24,30,({R,P})=>{leaf(R,P,2,0,20,14,[K.w0,K.w1,K.w3]);R(11,0,2,14,K.w0);R(0,13,24,17,K.s1);R(0,13,24,1,K.s3);R(0,29,24,1,K.s0);R(2,15,20,13,'#0a0708');steps(R,2,16,20,4,ST)})];
+ // the ladder back up to where you came in: rails, rungs, and a rope tied at the top
+ WP.ladder=mk(18,70,({R,P})=>{for(const x of[2,14]){R(x,0,2,70,K.w2);R(x,0,1,70,K.w3);R(x+1,0,1,70,K.w1)}
+  for(let y=4;y<68;y+=6){R(3,y,12,2,K.w3);R(3,y+1,12,1,K.w1);P(2,y,K.w0);P(15,y,K.w0)}R(0,68,18,2,K.s1);R(0,68,18,1,K.s2);
+  R(4,1,8,1,K.t1);P(5,2,K.t0);P(10,2,K.t0)});
  // stone stairs going down (the way deeper inside a Winding)
  WP.stairs=mk(24,19,({R,P})=>{bricks(R,P,0,0,24,19,[K.s0,K.s1,K.s2],6,4);R(0,0,24,1,K.s3);R(2,2,20,15,'#08060c');steps(R,2,2,20,5,ST);P(8,3,'#5a3a8e');P(14,2,'#8a5ac8');P(11,3,'#5a3a8e')});
 }

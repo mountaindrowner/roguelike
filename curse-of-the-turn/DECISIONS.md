@@ -129,3 +129,10 @@ In the game now (`src/75_tutor.js`):
 - **No lanterns on poles indoors**: rooms use wall candles (`INDOOR[map].sconces`) and the hearth.
 - **Way down is a door or stairs, not a black hole**: hole items take `look:'hatch'` (cellar door that opens when the hero is near) or `look:'stairs'` (inside a Winding). Other clockholes keep the crack look.
 - **Buildings to the hero's scale**: miller's house is 5 tiles wide (118x90 px), windmill 3 tiles wide and 134 px tall with 46 px sails; both are `bld` entries on the road (`ov` hook draws the sails).
+
+## Playtest round 1 (with the user's brother): quick fixes
+- Dunnet's gift is real gear now: a weapon and an armour per starting job (`TUT_KIT`, items `son*` in `GEAR`), equipped on the spot.
+- Ranger and Rogue have straight south and north idle, walk and attack clips (the Warrior already had them).
+- Every way out of a Winding is a ladder with daylight falling from above and a "Climb back out" label when near.
+- Ser Thorne stands at (27,21) on the road, in view, not behind the windmill.
+- Playtest priorities, in order: these fixes; rebalance the Windings (harder, fewer and weaker boons, enemy levels); one hero with many jobs; Winding audio; then plan a steeper 45-degree camera and a scale pass.

@@ -101,6 +101,13 @@ const GEAR={
  luckycap:{n:'Lucky Cap',slot:'charm',ic:'🍄',mod:{dodge:.06},price:35,d:'+6% dodge.'},
  petalcharm:{n:'Petal Charm',slot:'charm',ic:'🌸',mod:{max:6},price:0,d:'+6 max HP.'},
  tockbell:{n:'Tick-Tock Bell',slot:'charm',ic:'🔔',mod:{cdRate:.15},price:0,d:'Cooldowns tick 15% faster.'},
+ // the miller's son's things, given by Dunnet in the opening (one set per starting job)
+ sonsword:{n:'Miller\'s Son\'s Sword',slot:'weapon',ic:'🗡',mod:{atk:1},price:10,d:'+1 attack. Notched, oiled, loved.'},
+ sonmail:{n:'Patched Mail Coat',slot:'armor',ic:'🛡',mod:{def:1},price:10,d:'+1 defense. Mended at the elbows, twice.'},
+ sonbow:{n:'Hunting Bow',slot:'weapon',ic:'🏹',mod:{atk:1},price:10,d:'+1 attack. The string still smells of beeswax.'},
+ soncloak:{n:'Green Cloak',slot:'armor',ic:'🧥',mod:{def:1,dodge:.03},price:10,d:'+1 defense, +3% dodge.'},
+ sonknives:{n:'Two Kitchen Knives',slot:'weapon',ic:'🔪',mod:{atk:1,crit:.04},price:10,d:'+1 attack, +4% crit. Very sharp. Very borrowed.'},
+ sonhood:{n:'Dark Hood',slot:'armor',ic:'🧥',mod:{def:1,dodge:.03},price:10,d:'+1 defense, +3% dodge.'},
  gauntlet:{n:'Hour Gauntlet',slot:'charm',ic:'🧤',mod:{crit:.1,atk:1},price:0,d:'+1 attack, +10% crit. Knuckles\' gauntlet, with its stone taken out.'}};
 // Pip's workbench
 const RECIPES=[

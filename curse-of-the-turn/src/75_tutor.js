@@ -13,7 +13,8 @@ const TUT=[
  {t:'Unwind the Mill Cellar: reach the bottom and beat its Keeper.',goal:()=>({map:'millhouse',hole:'cellar',label:'Cellar hatch'})}];
 const tutHero=()=>party.find(h=>!h.cid)||leader();
 const TUT_GEAR={fighter:'A sword, a shield and a mail coat',ranger:'A bow, a quiver and a green cloak',rogue:'Two knives and a dark hood'};
-function tutDress(){const h=tutHero();if(!h.rags)return;h.rags=0;partySig='';SFX.level();flash('#fff',.25);burst(wx(h),wy(h)-8,'#ffd23a',24,90,-30);bigText('ARMED','#ffd23a',(TUT_GEAR[h.hid]||'Arms and armour')+', from the miller\'s son');renderQuestHud()}
+const TUT_KIT={fighter:['sonsword','sonmail'],ranger:['sonbow','soncloak'],rogue:['sonknives','sonhood']};
+function tutDress(){const h=tutHero();if(!h.rags)return;h.rags=0;for(const id of TUT_KIT[h.hid]||['sonsword','sonmail']){inv.gear.push(id);equip(h,id)}log('Equipped: '+(TUT_KIT[h.hid]||['sonsword','sonmail']).map(id=>GEAR[id].n).join(', ')+'. See your gear in the party panel.','#9cf');partySig='';SFX.level();flash('#fff',.25);burst(wx(h),wy(h)-8,'#ffd23a',24,90,-30);bigText('ARMED','#ffd23a',(TUT_GEAR[h.hid]||'Arms and armour')+', from the miller\'s son');renderQuestHud()}
 const tutOn=()=>!!flags&&flags.tut!=null&&!flags.tut_done;
 const tutText=()=>{if(!tutOn()||!TUT[flags.tut])return null;const t=TUT[flags.tut].t;return typeof t==='function'?t():t};
 const tutGoal=()=>tutOn()&&TUT[flags.tut]?TUT[flags.tut].goal():null;
