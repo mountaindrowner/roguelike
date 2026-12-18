@@ -13,7 +13,7 @@
 //  G7  Context: things belong where they are (no hay in caves, no glowcaps in town, no cobwebs in the King's Hall).
 //  G8  Composition: tall things against the wall or corner, small things in front, staggered, mirrored for variety.
 
-const TONE={town:.6,road:.45,grove:.5,capwood:.3,keep:.2,hall:.95,inn:.7};// tidiness 0..1
+const TONE={town:.6,road:.45,grove:.5,capwood:.3,keep:.2,hall:.95,inn:.7,millhouse:.95};// tidiness 0..1
 const tidy=()=>TONE[cur.id]!=null?TONE[cur.id]:cur.id.includes('#')?.1:.5;
 // ground footprint [width, depth] and height in px
 const DFOOT={barrel:[9,4,11],keg:[11,4,7],wood:[16,4,9],bucket:[6,3,6],sacks:[12,4,9],sackw:[6,3,8],broom:[4,2,15],fork:[4,2,16],basket:[9,3,6],crate:[10,4,9],

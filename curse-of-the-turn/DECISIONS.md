@@ -81,6 +81,13 @@ In the game now (`src/75_tutor.js`):
 - Outside after the clear: the mill wheel turns; Tock says Windings wind tighter and turn the land Still, and unwinding one gives the world time back. Then the main quest opens.
 - Old saves load with the rails off.
 
+## The hero wakes in rags; the cellar is under the miller's house (built)
+
+- The statue on the road wears the legendary gear from the prologue. When it cracks, the armour falls away as dust and the hero steps out in rags, with no weapon. Ragged sprites for Warrior, Archer and Thief are in `art/px/<class>_rags` (PixelLab ids in `art/pixellab_batch6_rags/ids.json`; 54 generations, about 330 left).
+- Old Dunnet arms the hero ("my boy's things") before the cellar. The hatch refuses a hero in rags. The user also suggested a branch as a first weapon; not done, since nothing is fought before the cellar.
+- The miller's house is a building beside the mill on the Petal Road, with a furnished interior (`millhouse`): beds, shelves, hearth, tables, rug, stores. The cellar hatch is in its corner; Dunnet lives inside. The crack is no longer out on the road.
+- Tutorial order is now: wake > walk > wait > Turn-Stone in the cart > undo > into the house > Dunnet arms you > the hatch > the Mill Cellar > back in the house.
+
 ## Characters and animation
 
 - Sprites are made with PixelLab, 8 directions each.

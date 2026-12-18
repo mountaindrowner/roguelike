@@ -36,7 +36,7 @@ function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=
 // ================= the prologue on the Petal Road =================
 function prologue(){flags.prologue=2;flags.tut=0;qs.main=0;
   later(4.1,()=>story([['narr','Stone. Then a crack of light. Then breath.'],
-   ['narr','A road you do not know. Petals falling. How long did you stand here?'],
+   ['narr','A road you do not know. Your armour is dust at your feet. Only rags are left.'],
    ['tock','You MOVED! You were stone, and you MOVED! Nobody comes back from Still!'],
    ['tock','I am Tock. Go on, {name}. Walk. I want to see it again.']],()=>renderQuestHud()))}
 

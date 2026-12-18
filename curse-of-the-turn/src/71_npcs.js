@@ -110,11 +110,11 @@ const NPCS=[
   return{start:'a',a:{t:'...'}}}},
 
 // ---------------- the Petal Road ----------------
-{id:'dunnet',name:'Old Dunnet',map:'road',x:32,y:18,spr:()=>S.gob[2],wander:1,talk(){
-  flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);
-  if(!flags.cellar_done)return{start:'a',a:{t:'You MOVE! Then listen. Rats, from the crack under my mill. They come out wrong. And my turns are getting... heavy.',o:[['I\'ll go down.','y'],['Heavy?','h'],['Goodbye',null]]},
+{id:'dunnet',name:'Old Dunnet',map:'millhouse',x:6,y:4,spr:()=>S.gob[2],wander:1,talk(){
+  flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);if(tutOn()&&flags.tut<5){tutStone();tutSet(5)}const rg=tutHero().rags;
+  if(!flags.cellar_done)return{start:'a',a:{t:'You MOVE! Then listen. Rats, from under my floor. They come out wrong. And my turns are getting... heavy.',o:[['I\'ll go down.','y'],['Heavy?','h'],['Goodbye',null]]},
    h:{t:'Slow. Grey round the edges. That\'s how it starts, they say. You stop wanting the next thing. You stop.',go:'a'},
-   y:{t:'It is right by the mill. Mind yourself. It is never the same twice.'}};
+   y:rg?{t:'Not in rags and bare hands, you won\'t. My boy\'s things. He went Still on the road. Take them.',do:()=>{dlg.after=tutDress}}:{t:'The hatch is in the corner. Mind yourself. It is never the same twice.'}};
   if(Q('mill')<2)return{start:'a',a:{t:'It\'s QUIET. Do you hear that? Nothing! I could kiss you. I won\'t. Take this, it was my father\'s, and this, it was my gold.',do:()=>{inv.gear.push('padded');dropGold(P.x,P.y,40);qset('mill',2);log('Dunnet gives you a Padded Jacket and 40 gold.','#9cf')}}};
   return{start:'a',a:{t:pick(['The sails turn on their own, you know. Wind never had to wait.','Slept nine hours last night. NINE.','Watch the toll road. Snag\'s lot have been getting bolder.'])}}}},
 

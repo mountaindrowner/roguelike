@@ -62,7 +62,8 @@ function assetsInit(){smokers=[];mice=[];shafts=[];glowAt=[];owls=[];decorPlace(
     if(p.kind==='shroomP'||p.kind==='lamp'&&B.biome==='shroom')glowAt.push([p.x,p.y-2,'120,220,240',.35,1])}
   const IN=INDOOR[cur.id];if(IN)for(const[x,y]of IN.windows||[]){addC(LVA.window,TX(x),y*TH+1,y*TH-1,{win:1,dp:'R7 window'});shafts.push({x:TX(x),y:y*TH-3})}}
 let camp=null;
-const INDOOR={hall:{rugs:[[7,3,2,7,'#8e2e2a','#d8a030']],windows:[[5,2],[10,2]],lanes:[[7.5,10,7.5,3],[7.5,6,2.5,5],[7.5,6,13,5]],
+const INDOOR={millhouse:{rugs:[[4,4,5,2,'#6a3a2a','#d8a030']],windows:[[2,2],[8,2]],lanes:[[5.5,7,5.5,4]]},
+  hall:{rugs:[[7,3,2,7,'#8e2e2a','#d8a030']],windows:[[5,2],[10,2]],lanes:[[7.5,10,7.5,3],[7.5,6,2.5,5],[7.5,6,13,5]],
     stuff:[[2,5,'dog',4,-1],[13,9,'barrel',-4,2],[13,9,'keg',6,3],[1,9,'barrel',6,2]]},
   inn:{rugs:[[13,4,4,3,'#3a5a3a','#c8a060']],windows:[[3,2],[9,2]],lanes:[[8.5,10,8.5,6],[8.5,6,16,3],[8.5,6,3,4]],
     stuff:[[10,2,'keg',0,-7],[10,2,'keg',2,-12],[11,2,'barrel',0,-7],[11,2,'sacks',8,-6]],mice:[8,2]}};
