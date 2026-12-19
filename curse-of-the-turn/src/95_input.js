@@ -19,6 +19,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='p
   if(k==='1'||k==='2'||k==='3'){e.preventDefault();useSlot(+k-1);return}
   if(k==='4'||k==='5'||k==='6'){const s=['flask','blink','thunder'][+k-4];if(inv[s]>0)useSlot('c:'+s);else say('You have no '+STRAT[s].n+'.');return}
   if(k==='u'){undo();return}
+  if(k==='f'){e.preventDefault();wpnAuto();return}
   if(KM[k]){e.preventDefault();travel=null;if(pinned)hideInfo();act(...KM[k])}});
 $('mute').onclick=e=>{e.stopPropagation();audio();toggleMute()};
 const PADK={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0],z:[0,0],w:['q',0]};let padIv=null;
@@ -52,6 +53,8 @@ cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[
   const ref=pickRef(e.clientX,e.clientY);
   if(ref&&ref.t==='wisp'&&flags.jar){catchWisp(ref.w);return}
   if(ref&&ref.t==='mon'&&!ref.m.ally&&manh(ref.m.x,ref.m.y,P.x,P.y)===1){hideInfo();lastAct=0;act(ref.m.x-P.x,ref.m.y-P.y);return}
+  // a bow or a staff: tapping a foe in reach is the attack
+  if(ref&&ref.t==='mon'&&!ref.m.ally&&wpnRanged(P)&&wpnCan(ref.m)&&canAct()){lastAct=0;wpnShoot(ref.m);return}
   if(ref&&ref.t==='npc'&&cheb(ref.n.x,ref.n.y,P.x,P.y)<=1&&manh(ref.n.x,ref.n.y,P.x,P.y)<=2){hideInfo();if(canAct())talkTo(ref.n);return}
   if(ref&&ref.t==='hero'&&ref.h!==P&&ref.h.down&&manh(ref.h.x,ref.h.y,P.x,P.y)===1){lastAct=0;act(ref.h.x-P.x,ref.h.y-P.y);return}
   if(ref&&(ref.t==='prop'||ref.t==='mon'||ref.t==='wisp'||ref.t==='npc'||ref.t==='tock'||ref.t==='hero'&&ref.h===P||ref.t==='bld'&&(manh(tx,ty,P.x,P.y)>1)||(ref.t==='item'&&!vis[ref.it.y][ref.it.x])||ref.t==='ter'&&!(inb(tx,ty)&&!solid(tx,ty)))){

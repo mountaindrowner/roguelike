@@ -250,23 +250,23 @@ The Petal Road; named mountain passes (some blocked by avalanches hanging Still 
 
 - **One hero**, the player's own, who starts as a **Warrior, Archer, Mage or Thief** and can learn other jobs from **trainers** found in the world: **Berserker, Artificer (taught by Pip), Druid, Chronomancer**, and more to come. Trainers are characters, so each one is a story opportunity.
 - **Companions:** the other heroes and allies join with fixed kits. Up to two travel with you.
-- **Windings** *(working name)*: places where the stopped Hour is wound tight, entered like dungeons. Each one is a short run with a different layout every visit. Its boss is its **Keeper**. Beat the Keeper and the Winding **runs down** and grows calm, but can be replayed harder (**turns of the key**). A Winding left alone **winds tighter** each day and eventually **strikes**, making nearby roads dangerous and Stilling a town service until cleared. The cracks in the hour (the mill cellar, the Rot Below, the Sunken Dial) are the first Windings. **The rat cellar under the mill is the first one we're building.**
-- **Echoes** *(working name)*: when you clear a Winding, some of its power stays in you as a permanent Echo.
-- **Inside a Winding, time does not pass outside.** The hour is stopped in there.
-- **Day and night matter.** Some enemies only walk at night; some Windings only open at certain hours.
+- **Knots**: places where the stopped Hour is pulled into a knot, entered like dungeons. Each one is a short run with a different layout every visit. Its boss is its **Keeper**. Beat the Keeper and the Knot **comes untied** and grows calm, but can be replayed harder (**turns of the key**). A Knot left alone **winds tighter** each day and eventually **strikes**, making nearby roads dangerous and Stilling a town service until cleared. The cracks in the hour (the mill cellar, the Rot Below, the Sunken Dial) are the first Knots. **The rat cellar under the mill is the first one we're building.**
+- **Echoes** *(working name)*: when you clear a Knot, some of its power stays in you as a permanent Echo.
+- **Inside a Knot, time does not pass outside.** The hour is stopped in there.
+- **Day and night matter.** Some enemies only walk at night; some Knots only open at certain hours.
 - **Overworld fights:** touching an enemy on the map "shatters the glass" into a tactical battle grid.
 
-**Story needs this creates [OPEN]:** what Windings *are* in-world (wounds where a shard's hour is caught? knots in time? something ??? made?), why they wind tighter, why the hero alone can enter and unwind them, and what Echoes are (memories? scraps of the old flowing time?). It would be lovely if Echoes connected to the heroes' lost memories.
+**Story needs this creates [OPEN]:** what Knots *are* in-world (wounds where a shard's hour is caught? knots in time? something ??? made?), why they wind tighter, why the hero alone can enter and untie them, and what Echoes are (memories? scraps of the old flowing time?). It would be lovely if Echoes connected to the heroes' lost memories.
 
 ---
 
 ## 10. Creatures already made (need lore) [LOCKED art, OPEN lore]
 
-We have animated sprites for these monster families. Each family is meant to belong to a region or a kind of Winding. Give them a place in the world, a reason to exist under the curse, and a Keeper or Twice-Turned to lead them.
+We have animated sprites for these monster families. Each family is meant to belong to a region or a kind of Knot. Give them a place in the world, a reason to exist under the curse, and a Keeper or Twice-Turned to lead them.
 
 | Family | Creatures |
 |---|---|
-| **Cellar vermin** (the first Winding, under the mill) | spitting rat, rat piper, cellar spider, roach, **the Rat King** (a knot of rats under a crown) |
+| **Cellar vermin** (the first Knot, under the mill) | spitting rat, rat piper, cellar spider, roach, **the Rat King** (a knot of rats under a crown) |
 | **Clockwork** | gearmite, wind-up soldier, pendulum, cuckoo, bell golem, escapement *(note: also the name of the gnome guild-city; one of the two may need a new name)* |
 | **Capwood fungal** | shambler, puffball, creeper, fungal stag |
 | **The Unbound, at night** | wisp, lantern moth, shade, wraith |
@@ -300,7 +300,7 @@ We have animated sprites for these monster families. Each family is meant to bel
 
 **The world**
 7. The true names and natures of the Twelve. Who built the Gnomon itself, if the gnomes only built the clock?
-8. What the Windings, Keepers and Echoes are in-world.
+8. What the Knots, Keepers and Echoes are in-world.
 9. Where the four statues landed (the four Unmeasured corners are the obvious answer), and if only three companions are awake, what's in the fourth corner.
 10. The Abeyance's relationship to ???.
 11. Tock's past and the Wisp Court.

@@ -8,19 +8,19 @@ Names marked *(working name)* are placeholders.
 An open-world, turn-based RPG with roguelike runs inside it.
 
 - **The overworld gives options.** Towns, trainers, shops, recruits, story, puzzles and small set-piece fights. Time passes with every step.
-- **Windings give power.** *(working name)* A Winding is a place where the stopped Hour is wound tight. Each visit is a 20 to 40 minute roguelike run on a map that is different every time. Clearing it is where levels, gear and permanent upgrades mostly come from.
-- **The hero has two layers.** A permanent build you grow for the whole game, and a temporary run build that burns bright inside a Winding and is gone when you leave.
+- **Knots give power.** A Knot is a place where the stopped Hour is pulled tight. Each visit is a 20 to 40 minute roguelike run on a map that is different every time. Clearing it is where levels, gear and permanent upgrades mostly come from.
+- **The hero has two layers.** A permanent build you grow for the whole game, and a temporary run build that burns bright inside a Knot and is gone when you leave.
 - **Tags are the glue.** Every ability, piece of gear, boon and permanent upgrade speaks the same small vocabulary of tags (`area`, `push`, `ranged`, `fire`, `time` and so on). That is what lets your permanent build steer what you draft in a run.
 
 The two loops feed each other: what you unlock in the world changes what can appear in your runs, and what you win in runs changes what you can do in the world.
 
-### Why "Windings"
+### Why "Knots"
 
 The curse is a clock problem, so the instances use clock words:
 
-- A Winding **winds tighter** each day it is left alone.
+- A Knot **winds tighter** each day it is left alone.
 - Left too long it **strikes** and spills into the world around it.
-- Its boss is the **Keeper**. Beat the Keeper and the Winding **runs down**: calm, contained, and replayable at harder settings called **turns of the key**.
+- Its boss is the **Keeper**. Beat the Keeper and the Knot **comes untied**: calm, contained, and replayable at harder settings called **turns of the key**.
 
 Alternatives if this does not land: *Complications* (the watchmaker's word for anything a clock does beyond telling time), *Snags*, *Knots*.
 
@@ -28,14 +28,14 @@ Alternatives if this does not land: *Complications* (the watchmaker's word for a
 
 | | Permanent (the hero) | Temporary (the run) |
 |---|---|---|
-| Where it grows | Everywhere, mostly from clearing Windings | Only inside one Winding |
+| Where it grows | Everywhere, mostly from clearing Knots | Only inside one Knot |
 | What it holds | Level and stats, jobs and learned abilities, loadout, gear, Echoes | Boons, found consumables, loot not yet carried out |
 | How fast | Slowly, over 40 hours | From nothing to overpowered in 30 minutes |
 | When it ends | Never | When you leave, win or fall |
 
-You enter a Winding with your whole permanent hero: your abilities, your stats, your gear. Nothing is taken away at the door. The run adds a second layer on top.
+You enter a Knot with your whole permanent hero: your abilities, your stats, your gear. Nothing is taken away at the door. The run adds a second layer on top.
 
-Example, from the conversation that led here. A Warrior with Whirlwind, Shield Bash and Charge and high defence enters a mountain-top Winding. Defence is already covered, so the player drafts attack. The mountain's own boon pool offers *Swift of the Wind*: `area` abilities reach one tile further. Whirlwind now hits two rings. The permanent build decided which boon was worth taking; the run made it spectacular.
+Example, from the conversation that led here. A Warrior with Whirlwind, Shield Bash and Charge and high defence enters a mountain-top Knot. Defence is already covered, so the player drafts attack. The mountain's own boon pool offers *Swift of the Wind*: `area` abilities reach one tile further. Whirlwind now hits two rings. The permanent build decided which boon was worth taking; the run made it spectacular.
 
 ## 3. The hero and jobs
 
@@ -46,7 +46,7 @@ One hero, the player's own. At the start they pick one of four jobs: **Warrior, 
 - **Main job.** Sets which weapons you can use, how your stats grow on level-up, and one innate passive.
 - **Job levels 1 to 10.** Fighting with a job as your main earns Job Points. Each job level unlocks an ability or a passive. **Anything learned is kept for good**, whatever job you switch to.
 - **Trainers teach new jobs.** The other three starting jobs can be learned early, in the first towns. Later jobs come from trainers hidden in the world, and some need levels in two jobs first.
-- **Changing main job** is free, at any inn or camp. Never mid-Winding.
+- **Changing main job** is free, at any inn or camp. Never mid-Knot.
 
 ### The loadout
 
@@ -95,7 +95,7 @@ Few stats, and each one changes how the grid plays.
 | Crit, Dodge, Sight | As now |
 
 - **Level-up** is the big moment: the stat bars tick up according to the main job, and every fifth level you pick one Trait from three.
-- **Level cap per chapter.** Each region raises the cap. This keeps Windings tunable and stops over-levelling from flattening the tactics.
+- **Level cap per chapter.** Each region raises the cap. This keeps Knots tunable and stops over-levelling from flattening the tactics.
 - **Experience falls off** against enemies well below your level, so old content cannot be ground.
 
 ## 5. Gear
@@ -107,16 +107,16 @@ Gear should change what you do on the grid, not only the numbers.
 - **Slots:** weapon, armour, two charms.
 - **Weapon type sets the basic attack.** Sword: adjacent. Spear: two tiles in a line. Bow: ranged. Staff: an Arcana bolt. Daggers: adjacent, at lower time cost. Hammer: adjacent with a push.
 - **Rarity:** common, fine, rare, relic. Higher rarity adds affixes written in tags: "`push` abilities shove one tile further", "`fire` abilities leave burning ground".
-- **Keeper relics.** Each Winding's Keeper has its own signature pieces. Wanting a specific relic is a reason to return to a specific Winding, and harder turns of the key drop better versions.
+- **Keeper relics.** Each Knot's Keeper has its own signature pieces. Wanting a specific relic is a reason to return to a specific Knot, and harder turns of the key drop better versions.
 
 | Source | What it gives |
 |---|---|
 | Shops | Common and fine gear for the region; consumables |
 | Pip's bench | Crafting and upgrades (+1 to +3) from materials |
 | Overworld fights and chests | Materials, gold, the odd fine piece |
-| Windings | Rare gear along the way; relics from the Keeper |
+| Knots | Rare gear along the way; relics from the Keeper |
 
-## 6. Windings: the run
+## 6. Knots: the run
 
 ### Shape of a run
 
@@ -133,14 +133,14 @@ Each offer of three is drawn from four pools:
 
 - **The common pool.** Always available.
 - **Your job pools.** One pool per job you have learned. Learn Chronomancer from a trainer and `time` boons can start appearing. This is how exploring the world makes runs richer.
-- **The Winding's own pool.** Its theme. The mountain offers wind and `area` boons; the Sunken Dial offers clockwork and `time`.
+- **The Knot's own pool.** Its theme. The mountain offers wind and `area` boons; the Sunken Dial offers clockwork and `time`.
 - **One slot leans toward how you have played this run.** Dodged a lot: a dodge boon is more likely. It is a lean, never a guarantee, so it cannot be farmed.
 
 Boons should change rules, not add five percent. "Whirlwind pulls instead of pushes." "Your first ability each fight costs no time." "Kills refund a Turn-Stone."
 
-### Winding rules and turns of the key
+### Knot rules and turns of the key
 
-Each Winding has a standing rule that makes it play differently: "the floor floods one row each round", "everything acts twice at night", "healing is halved, kills heal".
+Each Knot has a standing rule that makes it play differently: "the floor floods one row each round", "everything acts twice at night", "healing is halved, kills heal".
 
 Harder turns of the key add rules and enemy behaviours first, and only a little health:
 
@@ -148,19 +148,19 @@ Harder turns of the key add rules and enemy behaviours first, and only a little 
 
 | Difficulty | What changes |
 |---|---|
-| Normal | The base Winding and its 8 layouts |
+| Normal | The base Knot and its 8 layouts |
 | Hard | Its own 8 layouts; a second standing rule; elites gain a new move; the Keeper gains a phase; fewer Turn-Stones |
 
 Further turns of the key, and opt-in curses for more reward, can come later.
 
 ### Falling
 
-Falling in a Winding costs time, not progress.
+Falling in a Knot costs time, not progress.
 
 - **Kept:** all experience and Job Points earned, all gold, all materials.
 - **Lost:** the run's boons (they end anyway) and gear found but not yet carried out.
 - **Not earned:** the Echo and the Keeper's reward, which only come from a clear.
-- You wake at the entrance, unhurt. The Winding has rearranged itself.
+- You wake at the entrance, unhurt. The Knot has rearranged itself.
 
 Walking out at a landing keeps the found gear as well. So the choice at each landing is a real one, and nothing you walked in with is ever at risk.
 
@@ -168,7 +168,7 @@ Walking out at a landing keeps the found gear as well. So the choice at each lan
 
 ## 7. What lingers: Echoes *(working name)*
 
-When you clear a Winding, some of its power stays in you.
+When you clear a Knot, some of its power stays in you.
 
 - You are offered **three Echoes** and keep one. They are built from the run you just had: weaker, permanent versions of boons you ended with, plus one that reflects how you played.
 - Every Echo you keep goes into your **collection**. You never lose one.
@@ -177,7 +177,7 @@ When you clear a Winding, some of its power stays in you.
 
 This gives the two things a long RPG needs at once. Collecting never stops, and total power stays bounded, because slots are the limit.
 
-## 8. Building Windings that are never dead-ended or dull
+## 8. Building Knots that are never dead-ended or dull
 
 How other developers solve this, and what fits here:
 
@@ -189,12 +189,12 @@ How other developers solve this, and what fits here:
 
 **Decided: layouts are made ahead of time, not generated while you play.** The game never builds a map at run time; it loads one of a fixed set.
 
-- Each Winding ships with a set of finished layouts: **8 for normal and 8 of its own for hard** to begin with (the rat cellar is the first).
+- Each Knot ships with a set of finished layouts: **8 for normal and 8 of its own for hard** to begin with (the rat cellar is the first).
 - A layout is hand-made rooms joined by paths. Rooms are interchangeable pieces, so the same room pool can be woven into many layouts.
-- **No repeats within three runs:** the game never picks a layout you saw in your last two visits to that Winding.
+- **No repeats within three runs:** the game never picks a layout you saw in your last two visits to that Knot.
 - Every layout follows the same rules: the critical path from entrance to stairs comes first (Spelunky); one loop closes back onto it and holds the optional elite or the treasure (Unexplored); arenas are about 9×9 with no sealed corners and enemies starting away from the edges (Into the Breach).
 - **Every layout is checked before it ships.** A build tool walks each one and fails it if any room, the landing or the Keeper cannot be reached.
-- Layouts are assembled with the build tool and then adjusted by hand, so making 16 per Winding is practical.
+- Layouts are assembled with the build tool and then adjusted by hand, so making 16 per Knot is practical.
 
 What still varies inside a fixed layout:
 
@@ -202,7 +202,7 @@ What still varies inside a fixed layout:
 - Boon offers, treasure and which rooms hold the trap or the puzzle.
 - **Pacing rules:** never two rooms of the same kind in a row; a landing before every Keeper.
 
-A new Winding is then a recipe: biome + room pool + its layouts + mob family + standing rule + Keeper. Keepers and each region's landmark Winding are fully hand-made.
+A new Knot is then a recipe: biome + room pool + its layouts + mob family + standing rule + Keeper. Keepers and each region's landmark Knot are fully hand-made.
 
 ## 9. The overworld
 
@@ -210,18 +210,18 @@ Still turn-based. Every step costs time, so the day and night cycle matters.
 
 - **Towns** are pockets the curse never caught: shops, trainers, inns, story, recruits.
 - **Set-piece fights.** Enemies are visible on the map. Touch one and the screen shatters into a small hand-made battle grid cut from the terrain you are standing in. These are fixed tactical puzzles with no boon draft. They pay gold, materials and a little experience. Story ones happen once; roaming ones return after a few days.
-- **Time of day.** Some enemies only walk at night. Some Windings only open at certain hours.
+- **Time of day.** Some enemies only walk at night. Some Knots only open at certain hours.
 - **Puzzles and secrets** that use the clock: a door that opens at dusk, a statue's shadow that points somewhere at noon.
 
-The opening changes to fit: the goblin ambush becomes the first deliberate set-piece fight, and the rat cellar under the inn becomes the first Winding.
+The opening changes to fit: the goblin ambush becomes the first deliberate set-piece fight, and the rat cellar under the inn becomes the first Knot.
 
 ### Days as a budget
 
-- Time does not pass outside while you are inside a Winding. The Hour is stopped in there. Runs are never rushed by the world clock.
-- On the overworld, each active Winding winds one notch tighter per day, shown on the map.
-- At full wind it **strikes**: nearby roads get more dangerous and one town service is Stilled until you clear it. A struck Winding is harder and pays more.
+- Time does not pass outside while you are inside a Knot. The Hour is stopped in there. Runs are never rushed by the world clock.
+- On the overworld, each active Knot winds one notch tighter per day, shown on the map.
+- At full wind it **strikes**: nearby roads get more dangerous and one town service is Stilled until you clear it. A struck Knot is harder and pays more.
 
-So neglect is never a game over. It turns into a harder, richer run. Only one or two Windings per region wind at a time, so the map never becomes a list of fires.
+So neglect is never a game over. It turns into a harder, richer run. Only one or two Knots per region wind at a time, so the map never becomes a list of fires.
 
 *Held in reserve:* a whole-world reset on a cycle, in the manner of Majora's Mask or Outer Wilds. Not part of this plan, but the clock structure leaves room for it.
 
@@ -243,18 +243,18 @@ So neglect is never a game over. It turns into a harder, richer run. Only one or
 | Jobs | Each known job as a ladder of ten levels, with what the next level unlocks |
 | Gear | Four slots with comparison against what is in the pack |
 | Pack | Belt (four slots), consumables, materials, key items |
-| Journal and Map | Quests; the map marks each Winding with its wind level and best turn cleared |
+| Journal and Map | Quests; the map marks each Knot with its wind level and best turn cleared |
 
 Loadout, job and Echoes can only be changed at an inn or camp. That makes preparation a decision.
 
-### Inside a Winding
+### Inside a Knot
 
 The same HUD, plus a run strip:
 
 - Floor pips: where you are, where the Keeper is.
 - The boons you hold, as a row of icons.
 - The loot bag: gear found but not yet carried out.
-- The Winding's standing rule, always visible.
+- The Knot's standing rule, always visible.
 
 ### The landing, between floors
 
@@ -276,36 +276,36 @@ Targets to tune against, for a game of about 40 hours.
 | Quantity | Target |
 |---|---|
 | Length of one run | 20 to 40 minutes |
-| Share of play time in Windings | About half |
+| Share of play time in Knots | About half |
 | Runs in a full playthrough | About 45 to 50 |
-| Distinct Windings | About 30, each with normal and hard |
+| Distinct Knots | About 30, each with normal and hard |
 | Hero level cap | 50, about one level per 45 minutes |
 | Echo slots | 2 at the start, 8 at the end: a new slot roughly every 7 levels |
 | Echoes to collect | About 60 |
 | Jobs | 8 at first, 12 in the full game; a player masters 5 or 6 |
 | Mob families | 8 to 12, four or five mobs each |
 
-On "80 or more instances": 30 distinct Windings at two difficulties, each with 8 layouts, is 480 distinct maps, and is a more honest target than 80 distinct places. More can be added as recipes once the first ones are fun.
+On "80 or more instances": 30 distinct Knots at two difficulties, each with 8 layouts, is 480 distinct maps, and is a more honest target than 80 distinct places. More can be added as recipes once the first ones are fun.
 
 ## 12. Pitfalls and answers
 
 | Risk | Answer |
 |---|---|
-| Permanent power plus run power makes late runs trivial | Level cap per chapter; Echo slots are limited; boons change rules, not raw stats; Windings scale by turn of the key |
+| Permanent power plus run power makes late runs trivial | Level cap per chapter; Echo slots are limited; boons change rules, not raw stats; Knots scale by turn of the key |
 | The hero is already strong, so boons feel pointless | Boons must transform an ability, never add a few percent |
-| One best build, used everywhere | Each Winding's rule and boon pool reward different tags; Keeper relics pull builds in new directions; changing loadout is free |
+| One best build, used everywhere | Each Knot's rule and boon pool reward different tags; Keeper relics pull builds in new directions; changing loadout is free |
 | Grinding | Experience falls off below your level; first-clear rewards carry most of the value; set-piece fights do not respawn fast |
-| Generated floors feel the same | Hand-made rooms, standing rules and mob families do the varying; fewer, better Windings first |
-| The overworld becomes a corridor between Windings | Jobs, recruits, gear shops and boon pools are only unlocked out there |
-| The clock makes players anxious | Time stops inside Windings; striking is a harder run, not a loss |
+| Generated floors feel the same | Hand-made rooms, standing rules and mob families do the varying; fewer, better Knots first |
+| The overworld becomes a corridor between Knots | Jobs, recruits, gear shops and boon pools are only unlocked out there |
+| The clock makes players anxious | Time stops inside Knots; striking is a harder run, not a loss |
 | One hero alone is thin for push-and-position tactics | Companions with fixed kits; the Artificer's turret and Druid's forms add bodies |
-| Too many systems at once for a new player | Chapter One teaches one layer at a time: a fight, a set-piece, a Winding, an Echo, a second job |
+| Too many systems at once for a new player | Chapter One teaches one layer at a time: a fight, a set-piece, a Knot, an Echo, a second job |
 | Scope | The talent cards become the boon draft; the 24 abilities seed 8 jobs; gear, crafting and the generated-floor code already exist |
 
 ## 13. Open decisions
 
 1. ~~Party~~ Decided: hero plus up to two fixed-kit companions.
-2. **Names.** Windings, Keepers, Echoes, turns of the key.
+2. **Names.** Knots, Keepers, Echoes, turns of the key.
 3. **Falling.** Lose found gear on a fall (recommended, it makes the landing choice real), or keep everything?
 4. **Where fights happen on the overworld.** Shatter into a separate battle grid (as described), or fight in place on the map as now?
 
@@ -315,17 +315,17 @@ On "80 or more instances": 30 distinct Windings at two difficulties, each with 8
 
 1. Tags on the existing abilities.
 2. The hero with four jobs, job levels and the loadout screen.
-3. **One Winding, end to end: the rat cellar.** Three floors, boon draft, landing, the Rat King, falling, the Echo choice, normal and hard, 8 layouts each.
+3. **One Knot, end to end: the rat cellar.** Three floors, boon draft, landing, the Rat King, falling, the Echo choice, normal and hard, 8 layouts each.
 4. One set-piece fight with the shatter transition.
 5. Play it. Change what is not fun before building more.
 
 ### After that
 
-6. The Sunken Dial as the second Winding, with the clockwork family.
+6. The Sunken Dial as the second Knot, with the clockwork family.
 7. Trainers and the four trainer jobs.
 8. Gear rarity, affixes and Keeper relics.
-9. Winding and striking on the world clock.
-10. More Windings as recipes, region by region.
+9. Knot and striking on the world clock.
+10. More Knots as recipes, region by region.
 
 ## Sources
 

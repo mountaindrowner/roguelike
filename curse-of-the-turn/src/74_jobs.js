@@ -118,7 +118,7 @@ function jobsHtml(){const h=jobHero(),inn=jobAtInn(),subOpen=jobSubOpen(h),pool=
   o+='<h3>Passives <small>from every job you have learned</small></h3><div class="pslots">'+Object.keys(PTYPE).map(t=>{const cur_=h.ps[t],opts=kp.filter(p=>PASV[p].t===t);
     return'<div class="pslot"><small>'+PTYPE[t][0].toUpperCase()+'</small><div class="dim">'+PTYPE[t][1]+'</div>'+(opts.length?opts.map(p=>{const q=PASV[p],eq=cur_===p;return'<button class="jka'+(eq?' eq':'')+'" data-kp="'+p+'"'+(inn?'':' disabled')+'><span class="i">'+q.i+'</span><span><b>'+q.n+'</b>'+(eq?' <small>equipped</small>':'')+'<br><small>'+q.d+'</small></span></button>'}).join(''):'<div class="dim">None learned yet.</div>')+'</div>'}).join('')+'</div>';
   const tg=Object.entries(jobTags()).sort((a,b)=>b[1]-a[1]);
-  o+='<h3>Your build leans toward</h3><div class="dim">'+(tg.length?tg.map(([t,n])=>'<span class="jtag">'+t+(n>1?' ×'+n:'')+'</span>').join(' ')+'<br>Boons with these tags turn up more often in a Winding.':'Nothing in particular yet.')+'</div>';
+  o+='<h3>Your build leans toward</h3><div class="dim">'+(tg.length?tg.map(([t,n])=>'<span class="jtag">'+t+(n>1?' ×'+n:'')+'</span>').join(' ')+'<br>Boons with these tags turn up more often in a Knot.':'Nothing in particular yet.')+'</div>';
   return o}
 function jobsBind(){const B=$('pbox'),re=()=>{drawPanel();partySig='';abSig='';hud()};
   B.querySelectorAll('[data-jl]').forEach(b=>b.onclick=()=>{jobLearn(b.dataset.jl);re()});

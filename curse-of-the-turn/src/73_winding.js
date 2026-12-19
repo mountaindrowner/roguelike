@@ -35,7 +35,7 @@ Object.assign(FL,{
 const WINDINGS={
  cellar:{id:'cellar',name:'The Mill Cellar',bio:'cave',floors:3 ,keeper:'ratking',keeperName:'The Rat King\'s Court',
   rule:'Nests breed. While a fight goes on, every nest in the room lets out a rat every few turns, up to three. Smash the nests.',
-  desc:'A crack in the hour has opened under the mill, and the cellar below it is wound tight. It is never the same twice.',
+  desc:'A crack in the hour has opened under the mill, and the cellar below it is pulled into a knot. It is never the same twice.',
   // what a fight may spend its points on, and from which floor
   mobs:[['rat',1,1,5],['spitrat',2,1,3],['spider',2,1,3],['roach',2,2,3],['ratpiper',3,3,2]]}};
 const wFl=w=>(WND&&WND.floors)||w.floors;
@@ -54,7 +54,7 @@ const BOONS=[
  {id:'whisker',n:'Lucky Whisker',i:'💨',r:0,tags:['dodge'],d:'+10% chance to dodge',mod:{dodge:.1},ed:'+5% chance to dodge',echo:{dodge:.05}},
  {id:'keen',n:'Keen Whiskers',i:'🎯',r:0,tags:['crit'],d:'+12% crit chance',mod:{crit:.12},ed:'+5% crit chance',echo:{crit:.05}},
  {id:'quickwind',n:'Quick Wind',i:'🥾',r:1,tags:['speed'],d:'Moving costs 15 less time',mod:{move:-15},ed:'Moving costs 8 less time',echo:{move:-8}},
- {id:'woundtight',n:'Wound Tight',i:'✋',r:1,tags:['time'],d:'Abilities cost 20% less time',mod:{abTime:-.2},ed:'Abilities cost 10% less time',echo:{abTime:-.1}},
+ {id:'woundtight',n:'Tied Tight',i:'✋',r:1,tags:['time'],d:'Abilities cost 20% less time',mod:{abTime:-.2},ed:'Abilities cost 10% less time',echo:{abTime:-.1}},
  {id:'mainspring',n:'Mainspring',i:'🧿',r:1,tags:['time'],d:'Cooldowns tick 30% faster',mod:{cdRate:.3},ed:'Cooldowns tick 15% faster',echo:{cdRate:.15}},
  {id:'swarmbreaker',n:'Swarm Breaker',i:'🌀',r:1,tags:['area'],d:'Bump attacks splash 35% damage to every enemy around you',mod:{cleave:.35},ed:'Bump attacks splash 20% damage around you',echo:{cleave:.2}},
  {id:'millarms',n:'Millstone Arms',i:'🦴',r:1,tags:['push'],d:'Pushes fly 1 tile further; slams and crashes deal +3',mod:{force:1,slam:3},ed:'Slams and crashes deal +2',echo:{slam:2}},
@@ -63,7 +63,7 @@ const BOONS=[
  {id:'twinbite',n:'Twin Bite',i:'⚔',r:2,tags:['melee'],d:'25% chance to strike twice',mod:{double:.25},ed:'10% chance to strike twice',echo:{double:.1}},
  {id:'gearstorm',n:'Storm in the Gears',i:'⚡',r:2,tags:['area'],d:'15% chance on hit: lightning jumps to 2 enemies',mod:{zap:.15},ed:'8% chance on hit: lightning jumps',echo:{zap:.08}},
  {id:'plagueblood',n:'Plague Blood',i:'💥',r:2,tags:['area'],d:'Kills explode for a third of the victim\'s max HP',mod:{bomb:1},ed:'Crits deal +40% damage',echo:{critMult:.4},max:1},
- {id:'secondwind',n:'Second Winding',i:'🔁',r:2,tags:['time'],d:'20% chance an ability skips its cooldown',mod:{echo:.2},ed:'10% chance an ability skips its cooldown',echo:{echo:.1}},
+ {id:'secondwind',n:'Second Wind',i:'🔁',r:2,tags:['time'],d:'20% chance an ability skips its cooldown',mod:{echo:.2},ed:'10% chance an ability skips its cooldown',echo:{echo:.1}},
  {id:'opening',n:'Opening Move',i:'⌛',r:2,tags:['time'],d:'Each hero\'s first ability in every fight costs no time',mod:{wFirst:1},ed:'Cooldowns tick 10% faster',echo:{cdRate:.1},max:1},
  {id:'borrowed',n:'Borrowed Turn',i:'👑',r:2,tags:['time'],d:'The first kill of every fight refills one Turn-Stone charge',mod:{wStone:1},ed:'+25% gold',echo:{goldMult:.25},max:1}];
 const boonOf=id=>BOONS.find(b=>b.id===id);
@@ -72,7 +72,7 @@ const windHeroes=()=>party.concat((inv&&inv.bench)||[]);
 // ---------- the Winding's own level: starts at 1 every run, grows from kills in here, and is gone when you leave ----------
 function windXP(x){if(!WND||!x)return;WND.wxp+=x;while(WND.wxp>=WND.wnext){WND.wxp-=WND.wnext;WND.wl++;WND.wnext=Math.round(WND.wnext*1.45+3);
     const atk=WND.wl%2===1?1:0;WND.wg.max+=3;WND.wg.atk+=atk;for(const h of windHeroes()){h.max+=3;h.hp=Math.min(h.max,h.hp+3);h.atk+=atk}
-    const lv=WND.wl,h=leader();later(.25,()=>{bigText('WINDING LEVEL '+lv,'#c8a8ff','+3 max HP'+(atk?', +1 attack':'')+' · gone when you leave');SFX.level();flash('#b088ff',.2);
+    const lv=WND.wl,h=leader();later(.25,()=>{bigText('KNOT LEVEL '+lv,'#c8a8ff','+3 max HP'+(atk?', +1 attack':'')+' · gone when you leave');SFX.level();flash('#b088ff',.2);
       for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#c8a8ff',30+i*14,2));burst(wx(h),wy(h),'#c8a8ff',44,200,80,2.2,.9)})}hud()}
 function windStrip(){if(!WND)return;if(WND.wg){for(const h of windHeroes()){h.max-=WND.wg.max;h.hp=Math.max(1,Math.min(h.max,h.hp));h.atk-=WND.wg.atk}WND.wg={max:0,atk:0}}for(const id of WND.boons){const b=boonOf(id);for(const h of windHeroes())windMod(h,b.mod,-1)}WND.boons=[]}
 // rule-changing boons hook in here
@@ -108,12 +108,12 @@ function windFloor(w,fl){const id=w.id+'#'+fl,L=WROWS[w.id].normal[WND.layout][f
     if(r.chest)put(r.chest[0],r.chest[1],{chest:{small:1}});
     for(const s of slots){const can=pool.filter(m=>m[1]<=pts);if(!can.length)break;const m=wpick(can.map(m=>[m,m[3]]))[0];pts-=m[1];put(s[0],s[1],{mon:m[0],pack})}
     if(r.kind!=='start')for(const nst of r.nests)put(nst[0],nst[1],{mon:'nest',pack})});
-  MAPS[id]={id,name:w.name+' · '+fl+'/'+wFl(w),sub:fl===1?'A Winding. '+w.rule:'',bio:w.bio,tier:fl,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:1,hole:HOLES[w.id]||w,wind:w,fl,decor:[],
+  MAPS[id]={id,name:w.name+' · '+fl+'/'+wFl(w),sub:fl===1?'A Knot. '+w.rule:'',bio:w.bio,tier:fl,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:1,hole:HOLES[w.id]||w,wind:w,fl,decor:[],
    onLoad(){for(const m of mons)if(!m.obj)m.aggro=5;windToughen();windHud();tutWind('enter')},onBattleEnd:windBattleEnd,onTick:windTick};
   return id}
 const fl_=(img,kind)=>({prop:{img,kind,flat:1}});
 function windKeeper(w){const id=w.id+'#K',rows=WROWS[w.id].keeper;mstates[id]=null;let sx=1,sy=1;rows.forEach((r,y)=>{const x=r.indexOf('<');if(x>=0){sx=x;sy=y}});
-  MAPS[id]={id,name:w.keeperName,sub:'The Keeper of this Winding',bio:w.bio,tier:wFl(w),dark:1,key:38,rows,spawns:{start:[sx,sy]},wisps:0,hole:HOLES[w.id]||w,wind:w,fl:wFl(w)+1,decor:[],
+  MAPS[id]={id,name:w.keeperName,sub:'The Keeper of this Knot',bio:w.bio,tier:wFl(w),dark:1,key:38,rows,spawns:{start:[sx,sy]},wisps:0,hole:HOLES[w.id]||w,wind:w,fl:wFl(w)+1,decor:[],
    legend:{'<':{exit:{to:'@back',label:'Climb back out'}},K:{mon:w.keeper,unique:1,pack:'court'},N:{mon:'nest',pack:'court'},T:pr(WP.throne,'wthrone',{big:1}),b:fl_(WP.bones,'wbones'),
     l:{prop:{img:candlePillar,kind:'candle',lamp:'w',lh:28,solid:1,r:5}}},
    onLoad(){for(const m of mons){if(!m.obj)m.aggro=6}windToughen();windHud()},onBattleEnd:windBattleEnd,onTick:windTick};
@@ -134,7 +134,7 @@ function windBattleEnd(){if(!WND||WND.over)return;WND.stoneUsed=0;for(const h of
 function windDraft(deeper){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||1)),out=[];
   for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c.flatMap(b=>jobLean(b)?[b,b]:[b])))}
   if(!out.length)return;
-  perkQ.push({t:'A BOON OF THE WINDING',s:deeper?'Deeper, and the Winding gives a little more. For the whole party, until you leave.':'The Winding offers you power. It lasts only while you are in here. One now, and one more each floor you go down.',hero:leader(),cards:out,pick:b=>{if(!WND||WND.over)return;WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
+  perkQ.push({t:'A BOON OF THE KNOT',s:deeper?'Deeper, and the Knot gives a little more. For the whole party, until you leave.':'The Knot offers you power. It lasts only while you are in here. One now, and one more each floor you go down.',hero:leader(),cards:out,pick:b=>{if(!WND||WND.over)return;WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
   if(!modal)later(1.3,nextPerk)}
 function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.clears++;const X=wx(P),Y=wy(P);
   later(1.6,()=>{if(LOOT[w.id])LOOT[w.id](X,Y);
@@ -142,7 +142,7 @@ function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.cl
     inv.echoes=inv.echoes||[];inv.echoOn=inv.echoOn||[];
     const held=[...new Set(WND.boons)].map(boonOf).filter(b=>!inv.echoes.includes(b.id)).sort(()=>Math.random()-.5),rest=BOONS.filter(b=>!inv.echoes.includes(b.id)&&!held.includes(b)).sort(()=>Math.random()-.5);
     const cards=held.concat(rest).slice(0,3).map(b=>({id:'echo_'+b.id,b,n:'Echo of '+b.n,i:b.i,r:b.r,d:b.ed+'. Permanent.'}));
-    if(cards.length){perkQ.push({t:'WHAT LINGERS',s:'The Winding leaves an Echo in you. Keep one, for good.',hero:leader(),cards,pick:c=>windKeepEcho(c.b)});later(2.6,nextPerk)}})}
+    if(cards.length){perkQ.push({t:'WHAT LINGERS',s:'The Knot leaves an Echo in you. Keep one, for good.',hero:leader(),cards,pick:c=>windKeepEcho(c.b)});later(2.6,nextPerk)}})}
 const ECHO_SLOTS=2;
 function windKeepEcho(b){inv.echoes.push(b.id);
   if(inv.echoOn.length<ECHO_SLOTS){windEquipEcho(b.id);later(.8,()=>tockSay('An Echo. That one is yours for good, even out in the world. Climb out when you are ready.'));return}
@@ -156,7 +156,7 @@ function windExit(){if(combat){log('No time to climb out: you are in a battle!',
   ask('Climb out?','Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.',[['Climb out',()=>windEnd('left')],['Stay',null]])}
 function windEnd(how){if(!WND||WND.over)return;WND.over=1;sfxf('thresh',.55,1.2);const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
   fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();THR.rip=performance.now()/1000+.3;
-    later(.9,()=>bigText(how==='clear'?'THE WINDING IS UNWOUND':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
+    later(.9,()=>bigText(how==='clear'?'THE KNOT IS UNTIED':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
      how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};SFX.stairs()}
 function windFall(){state='play';combat=false;$('order').style.display='none';targeting=null;travel=null;perkQ=perkQ.filter(q=>!q.cards);
   for(const h of party){h.down=false;h.hp=h.max;h.poison=0;h.burn=0;h.blind=0;h.tele=null}setActor(party[0]);windEnd('fall')}

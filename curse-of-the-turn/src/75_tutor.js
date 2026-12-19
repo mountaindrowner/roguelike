@@ -1,6 +1,6 @@
 // ================= the opening on rails: wake, learn the world, then the first Winding =================
 // Rules of thumb: controls are taught by the objective line and a toast; lore is one short spoken line at a time.
-// No fight happens until the player is inside the Mill Cellar. The road north stays shut until it is unwound.
+// No fight happens until the player is inside the Mill Cellar. The road north stays shut until it is untied.
 // flags.tut = step, flags.tut_done = the rails are off. Saves from before this existed load with the rails off.
 const TUT_CART=[15,24];
 const TUT=[
@@ -10,7 +10,7 @@ const TUT=[
  {t:'Take a step, then take it back: press U.',goal:()=>null},
  {t:'Someone is shouting in the house by the mill. Go in.',goal:()=>({map:'millhouse',npc:'dunnet',label:'Shouting'})},
  {t:()=>tutHero().rags?'You cannot fight in rags. Ask the miller for help.':'Open the cellar hatch in the corner of the house.',goal:()=>tutHero().rags?{map:'millhouse',npc:'dunnet',label:'Old Dunnet'}:{map:'millhouse',hole:'cellar',label:'Cellar hatch'}},
- {t:'Unwind the Mill Cellar: reach the bottom and beat its Keeper.',goal:()=>({map:'millhouse',hole:'cellar',label:'Cellar hatch'})}];
+ {t:'Untie the Mill Cellar: reach the bottom and beat its Keeper.',goal:()=>({map:'millhouse',hole:'cellar',label:'Cellar hatch'})}];
 const tutHero=()=>party.find(h=>!h.cid)||leader();
 const TUT_GEAR={fighter:'A sword, a shield and a mail coat',ranger:'A bow, a quiver and a green cloak',rogue:'Two knives and a dark hood',tiefling:'A walking staff and a winter robe'};
 const TUT_KIT={fighter:['sonsword','sonmail'],ranger:['sonbow','soncloak'],rogue:['sonknives','sonhood'],tiefling:['sonstaff','sonrobe']};
@@ -32,13 +32,13 @@ function tutUndo(){if(tutOn()&&flags.tut===3){inv.stones=inv.stoneMax;hud();tutS
 // ---- the first time at the crack: what a Winding is, told to the hero and the player at once ----
 function tutCrack(w,it){if(tutHero().rags){tockSay('Not in rags and bare hands! Ask the miller first.');return}tutStone();flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);
   story([['narr','Under the hatch, the cellar floor is split open. The air above the crack does not move at all.'],
-   ['tock','That is a Winding. The stopped Hour, wound tight in one place.'],
+   ['tock','That is a Knot. The stopped Hour, pulled tight in one place.'],
    ['tock','Things grow fast and strange in there. So will you: every fight you win, it offers you a boon.'],
    ['tock','Boons fade when you climb out. Beat its Keeper, and one piece stays with you for good.'],
    ['tock','And if you fall, the Hour just lets you go. You wake up here. Nothing lost but time.']],
   ()=>ask(w.name,'Out here nothing will move until you come back. Go down?',[['Go in',()=>{if(tutOn())flags.tut=6;windStart(w,it)}],['Not yet',null]]))}
 // ---- inside: one line each, the first time it matters ----
-const TWIND={enter:()=>tockSay('Wound tight. Feel it? Find the way down. Whatever is breathing at the bottom keeps this place.'),
+const TWIND={enter:()=>tockSay('Pulled tight. Feel it? Find the way down. Whatever is breathing at the bottom keeps this place.'),
  fight:()=>tockTip('You act, then they act. Walk into an enemy to hit it. 1, 2, 3 are your abilities.',11),
  nest:()=>tockTip('That nest breeds a rat every few turns. Break it first.',8),
  land:()=>tockTip('A landing. Go deeper for more boons, or walk out and keep what you have.',9)};
@@ -47,9 +47,9 @@ function tutWind(k){if(!WND||!flags||flags['tw_'+k])return;flags['tw_'+k]=1;late
 function tutAfterWind(how){if(!tutOn()||WND)return;if(dlg||modal||perkQ.length){later(1,()=>tutAfterWind(how));return}if(flags.cellar_done)how='clear';
   if(how!=='clear'){flags.tut=6;tockSay('The Hour let you go, and you kept what you learned. It has rearranged itself in there. Go again when you are ready.');return}
   story([['narr',(cur.id==='millhouse'?'Through the window, the':'The')+' mill wheel creaks. Then, slowly, it turns.'],
-   ['tock','You unwound it! Feel that? Out here, the hour just moved. A little.'],
-   ['tock','There are more. Windings wind tighter every day they are left, and the land around them goes Still. Unwind one, and the world gets a piece of its time back.'],
-   ['narr','You think of the hooded figure. The light. Whatever stopped the Hour, this is how it starts again: one Winding at a time.']],
+   ['tock','You untied it! Feel that? Out here, the hour just moved. A little.'],
+   ['tock','There are more. Knots pull tighter every day they are left, and the land around them goes Still. Untie one, and the world gets a piece of its time back.'],
+   ['narr','You think of the hooded figure. The light. Whatever stopped the Hour, this is how it starts again: one Knot at a time.']],
   ()=>{flags.tut_done=1;bigText('THE STOPPED HOUR','#ffd23a','Tumbledown is north. Follow the petals.','CHAPTER ONE');SFX.level();questTick();autoSave()})}
 // ---- the miller's house: a furnished interior beside the mill, with the cellar hatch inside ----
 MAPS.millhouse={id:'millhouse',name:'The Miller\'s House',sub:'Old Dunnet keeps it tidy',bio:'inside',indoor:1,tier:1,key:5,wisps:0,

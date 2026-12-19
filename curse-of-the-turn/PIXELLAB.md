@@ -95,8 +95,8 @@ PixelLab has an **experimental equipment system**, so the hero can wear differen
 ### Objects (props, items, buildings)
 | Tool | What it does | Used? | For us |
 |---|---|---|---|
-| 1-direction / 8-direction object (`create-1-direction-object`, `create-8-direction-object`) | A prop from a description. 10–25 generations. | No | **The cellar Winding's props**: millstones, sacks, rat nests, the Rat King's junk throne. Chests, doors, levers, traps. |
-| Object animation (`objects/{id}/animations`) | Animate a prop ("v3" mode is cheaper and usually better). | No | Chests opening, levers, torches, the clock tower's hands, a Winding's portal swirling. |
+| 1-direction / 8-direction object (`create-1-direction-object`, `create-8-direction-object`) | A prop from a description. 10–25 generations. | No | **The cellar Knot's props**: millstones, sacks, rat nests, the Rat King's junk throne. Chests, doors, levers, traps. |
+| Object animation (`objects/{id}/animations`) | Animate a prop ("v3" mode is cheaper and usually better). | No | Chests opening, levers, torches, the clock tower's hands, a Knot's portal swirling. |
 | Object state (`objects/{id}/states`) | A text edit of a prop, saved as a variant. | No | Broken, burnt, Still or overgrown versions of the same prop. |
 | Expand rotations (`objects/{id}/expand-rotations`) | Draw the other 7 directions of a 1-direction object. | No | — |
 
@@ -113,7 +113,7 @@ PixelLab has an **experimental equipment system**, so the hero can wear differen
 ### Worlds
 | Tool | What it does | Used? | For us |
 |---|---|---|---|
-| Tilesets (`create-tileset`) | A full set of seamless top-down tiles joining two terrains (16 or 25 tiles), from descriptions. | No | **Windings' floors and walls**: damp brick to dirt for the cellar, moss to rot, ash to glass. Our current ground is painted in code. |
+| Tilesets (`create-tileset`) | A full set of seamless top-down tiles joining two terrains (16 or 25 tiles), from descriptions. | No | **Knots' floors and walls**: damp brick to dirt for the cellar, moss to rot, ash to glass. Our current ground is painted in code. |
 
 ### Effects and sound
 | Tool | What it does | Used? | For us |
@@ -126,7 +126,7 @@ PixelLab has an **experimental equipment system**, so the hero can wear differen
 
 ## Suggested uses, in order of value
 1. **Equipment test** (above), because gear you can see is a big part of the RPG layer in SYSTEMS.md.
-2. **Cellar Winding**: a tileset (damp brick and dirt), objects (millstones, sacks, nests, the Rat King's throne), and VFX for the Rat King's attacks.
+2. **Cellar Knot**: a tileset (damp brick and dirt), objects (millstones, sacks, nests, the Rat King's throne), and VFX for the Rat King's attacks.
 3. **Still versions** of NPCs via character states, replacing the grey-tint filter.
 4. **Ability VFX** for the 24 existing abilities.
 5. **Sound effects** pass.

@@ -12,13 +12,15 @@ const JOB_GEAR={
  tiefling:{wpn:['staff'],arm:['robe','light'],w:['sonstaff','ashstaff','oakstaff','emberstaff'],a:['sonrobe','padded','wardedrobe']}};
 const WPN_KIND={sword:'Sword',bow:'Bow',dagger:'Daggers',staff:'Staff'},ARM_WT={heavy:'Heavy',medium:'Medium',light:'Light',robe:'Robe'};
 const HERO_BASE={hp:32,atk:5,def:1,move:100,atkc:100,sight:6};
+// a job's drawback, if it has one
+const JOB_CON={ranger:'Point blank: arrows at a foe right next to you deal 70%'};
 const isMe=h=>!!(h&&h.hero&&!h.cid);
 const myJob=h=>(h&&(h.job||h.startJob))||'fighter';
 // the hero as the rest of the game sees him: an entry shaped like HEROES, built from his main job
 const HDC={};
 function hdOf(h){if(!isMe(h))return HD(h.hid);const j=JOBS[myJob(h)]?myJob(h):'fighter';if(HDC[j])return HDC[j];
   const b=HD(j)||HD('fighter'),J=JOBS[j];
-  return HDC[j]={id:j,race:'Human',cls:J.n,spr:JOB_LOOK[j],...HERO_BASE,pas:b.pas,ab:J.ab,pro:'As main job: '+J.main[0],con:j==='ranger'?b.con:null}}
+  return HDC[j]={id:j,race:'Human',cls:J.n,spr:JOB_LOOK[j],...HERO_BASE,pas:b.pas,ab:J.ab,pro:'As main job: '+J.main[0],con:JOB_CON[j]||null}}
 const hsprOf=h=>(HSPR[hdOf(h).spr]||HSPR.fighter)[0];
 // gear limits
 function gearOk(h,id){const g=GEAR[id];if(!g||!isMe(h)||g.slot==='charm')return true;const G=JOB_GEAR[myJob(h)]||JOB_GEAR.fighter;

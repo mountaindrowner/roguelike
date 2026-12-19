@@ -16,8 +16,8 @@ const AB={
   area:(x,y,d)=>{const o=[];for(let i=1;i<=5;i++){const tx=P.x+d[0]*i,ty=P.y+d[1]*i;if(solid(tx,ty))break;o.push([tx,ty]);if(entAt(tx,ty)||hazard(tx,ty))break}return o},
   run(x,y,d){let dest=null,hit=null;for(let i=1;i<=5;i++){const tx=P.x+d[0]*i,ty=P.y+d[1]*i;if(solid(tx,ty)||hazard(tx,ty))break;const e=monAt(tx,ty);if(e){if(!e.ally)hit=e;break}dest=[tx,ty]}
    if(!dest&&!hit)return say('No room to charge.');if(dest){for(let i=0;i<4;i++)later(i*.03,()=>burst(wx(P),wy(P)+6,'#b8a888',4,40,60));P.x=dest[0];P.y=dest[1];enterTile(P)}SFX.whoosh();if(hit){P.lx=d[0]*.5;P.ly=d[1]*.5;strike(hit,1.5,'slash',{delay:.08});if(!hit.dead)push(hit,d[0],d[1],1)}return true}},
- shoot:{n:'Shoot',ic:'🏹',cd:0,t:100,tgt:'tile',rng:6,los:1,need:'foe',tag:'pierce',mult:1,d:'Fire an arrow at an enemy up to 6 tiles away for 100% pierce damage (+2 if you did not move last action).',
-  add:()=>P.still?2:0,run(x,y){const m=foe(x,y);SFX.shoot();arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,col:'#e8d8b0'});strike(m,1,'pierce',{add:P.still?2:0,delay:.1});return true}},
+ shoot:{n:'Aimed Shot',ic:'🏹',cd:3,t:100,tgt:'tile',rng:7,los:1,need:'foe',tag:'pierce',mult:1.6,d:'A slow, careful arrow at an enemy up to 7 tiles away: 160% pierce damage (+2 if you did not move last action).',
+  add:()=>P.still?2:0,run(x,y){const m=foe(x,y);SFX.shoot();if(x!==P.x)P.face=Math.sign(x-P.x);arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,col:'#fff2c0'});strike(m,1.6,'pierce',{add:P.still?2:0,delay:.1});return true}},
  pierce:{n:'Piercing Arrow',ic:'➶',cd:4,t:100,tgt:'dir',tag:'pierce',mult:1.2,push:1,d:'An arrow that flies 8 tiles and goes through everything in the line: 120% pierce damage to each, and the last one is knocked back.',
   area:(x,y,d)=>lineTiles(d,8),run(x,y,d){const L=lineTiles(d,8),hs=L.map(([a,b])=>foe(a,b)).filter(Boolean);const e=L[L.length-1]||[P.x+d[0],P.y+d[1]];SFX.shoot();SFX.whoosh();arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(e[0]),y2:TY(e[1]),t:0,col:'#fff',big:1});
    hs.forEach((m,i)=>strike(m,1.2,'pierce',{add:P.still?2:0,delay:.04*i+.06,splash:i>0}));const l=hs[hs.length-1];if(l&&!l.dead)push(l,d[0],d[1],1);return true}},
@@ -39,7 +39,7 @@ const AB={
   run(x,y,d){let k=0,e=null;for(let i=1;i<=6;i++){const tx=P.x+d[0]*i,ty=P.y+d[1]*i;k=i;if(solid(tx,ty))break;e=entAt(tx,ty);if(e)break}const end=[P.x+d[0]*k,P.y+d[1]*k];SFX.hook();bolts.push({x1:wx(P),y1:wy(P)-4,x2:TX(end[0]),y2:TY(end[1]),t:0,c:'#c8c8d0',rope:1});
    if(e&&pushable(e)){pull(e,P.x,P.y);ftext(wx(e),wy(e)-20,'GET OVER HERE','#c8c8d0',.8);return true}
    const stop=e?k-1:(solid(end[0],end[1])?k-1:0);if(stop<1)return say(e?'Too big to pull, and too close to zip to.':'Nothing to hook within 6 tiles.');P.x+=d[0]*stop;P.y+=d[1]*stop;enterTile(P);SFX.whoosh();return true}},
- blast:{n:'Eldritch Blast',ic:'🔮',cd:0,t:100,tgt:'tile',rng:5,los:1,need:'foe',tag:'arcane',mult:1,push:1,d:'A bolt of force at an enemy up to 5 tiles away: 100% arcane damage and it is knocked 1 tile away from you.',
+ blast:{n:'Eldritch Blast',ic:'🔮',cd:2,t:100,tgt:'tile',rng:5,los:1,need:'foe',tag:'arcane',mult:1,push:1,d:'A bolt of force at an enemy up to 5 tiles away: 100% arcane damage and it is knocked 1 tile away from you.',
   run(x,y){const m=foe(x,y);bolts.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,c:'#c070ff'});SFX.zap();strike(m,1,'arcane',{delay:.05});if(!m.dead)push(m,Math.sign(x-P.x),Math.sign(y-P.y),1);return true}},
  hex:{n:'Hex',ic:'🧿',cd:5,t:50,tgt:'tile',rng:5,los:1,need:'foe',d:'Curse an enemy: it takes 50% more damage from everything. When it dies the hex jumps to the nearest enemy and you heal 4. Costs half a turn.',
   run(x,y){const m=foe(x,y);if(m.hex)return say('Already hexed.');m.hex=1;bolts.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,c:'#c070ff'});SFX.zap();ring(TX(x),TY(y),'#c070ff',22,2);ftext(TX(x),TY(y)-22,'HEXED','#c070ff',.9);return true}},

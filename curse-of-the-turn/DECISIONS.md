@@ -228,3 +228,29 @@ the **path** he starts on: Warrior, Archer, Thief or Mage. The other three are l
   (`heroMigrate`), keeping stats and first job. The title's HEROES page is now PATHS: the hero carved four times.
 - **Still to do:** legendary-gear versions of the Archer, Thief and Mage outfits for the prologue (it shows his plain
   outfit for now), side-view fidgets for the new outfits, and weapon kinds changing the basic attack (SYSTEMS.md 5).
+
+## The Windings are now Knots
+
+The user's pick from four names (Lost Hours, Hollows, Eddies, Knots). In the game's words: "That is a Knot. The
+stopped Hour, pulled tight in one place." You **untie** a Knot by beating its Keeper ("THE KNOT IS UNTIED"), and the
+level shown inside is "Knot Lv". The boon "Second Winding" became "Second Wind", "Wound Tight" became "Tied Tight".
+Design docs say Knot throughout; this log keeps the old word where it records what was decided at the time. Code
+names (`WND`, `windStart`, `73_winding.js`) are internal and unchanged.
+
+## Weapons set the basic attack
+
+Walking into a foe, tapping a foe, or pressing **F** (also a button at the head of the ability bar) is the basic
+attack, and the weapon in hand decides what it is (`src/56_weapons.js`):
+
+| Weapon | Basic attack |
+|---|---|
+| Sword | Adjacent, as before |
+| Daggers | Adjacent, costs 30% less time |
+| Bow | An arrow at a foe up to 6 tiles away in sight. 70% at point blank. Archer's Steady Aim +2 when standing still |
+| Staff | An amber bolt at a foe up to 4 tiles away in sight, 90% arcane |
+
+It goes by the weapon, not the job, so a companion given a bow shoots too. The attack clip turns toward the target
+and the arrow leaves at the bow's release. F picks the last foe hit if it is still in reach, else the nearest.
+Because a plain shot is now free, the Archer's **Shoot** became **Aimed Shot** (cooldown 3, range 7, 160%) and the
+Mage's **Eldritch Blast** got a cooldown of 2. The Archer's drawback is now "Point blank" instead of "Frail".
+Not tuned by a bot run yet: watch whether the Archer kiting from range is too safe.

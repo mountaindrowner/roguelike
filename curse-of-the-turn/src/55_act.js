@@ -8,7 +8,7 @@ function act(dx,dy){
   if(!dx&&!dy){snap();ftext(wx(P),wy(P)-20,'wait','#aaa',.6,.4);P.still=1;waited();spend(100);return true}
   const nx=P.x+dx,ny=P.y+dy;if(dx)P.face=dx;
   const m=monAt(nx,ny),it=itemAt(nx,ny),h=party.find(q=>q!==P&&q.x===nx&&q.y===ny),n=npcAt(nx,ny);
-  if(m&&!m.ally){snap();bump(m,dx,dy);P.still=1;spend(P.atkc*(P.rage>0?.6:1));return true}
+  if(m&&!m.ally){snap();if(wpnRanged(P))wpnFire(m);else bump(m,dx,dy);P.still=1;spend(P.atkc*wpnTime(P)*(P.rage>0?.6:1));return true}
   if(h&&h.down){snap();h.down=false;h.hp=Math.max(1,Math.ceil(h.max*.25));ftext(wx(h),wy(h)-20,'ON YOUR FEET!','#9aff9a',.9);SFX.heal();burst(wx(h),wy(h),'#9aff9a',16,70,-40);if(!combat)h.nt=P.nt;spend(100);return true}
   if((m&&m.ally)||h){const o=m||h;snap();const ox=P.x,oy=P.y;P.x=o.x;P.y=o.y;o.x=ox;o.y=oy;P.still=0;spend(P.move);return true}
   if(n){talkTo(n);return false}
