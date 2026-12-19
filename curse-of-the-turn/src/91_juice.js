@@ -55,16 +55,17 @@ function jHurt(h,m,d,heavy){if(!h)return;const ang=m?Math.atan2(wy(h)-wy(m),wx(h
   if(m)JX.sl.push({x:wx(h),y:wy(h)-8,a:ang,t:0,kind:'claw',dir:1,big:heavy});
   JX.hurtV=Math.min(1.4,JX.hurtV+.55+(heavy?.5:0)+Math.min(.5,d/Math.max(1,h.max)*2));
   if(GOPT.shake){JX.kx+=Math.cos(ang)*(heavy?5:2.6);JX.ky+=Math.sin(ang)*(heavy?4:2);JX.zoom=Math.max(JX.zoom,heavy?.07:.035)}
-  SFX.thud&&SFX.thud(heavy)}
+  if(m&&!m.dead&&cheb(m.x,m.y,h.x,h.y)<=1)SFX.claw();SFX.thud(heavy)}
 // a kill: the body is flung by the blow, bounces once and bursts; the last kill of a fight slows time
 function jKill(m,dl){const img=monImg(m);if(!img)return;const from=P&&!P.down?P:null,dir=from?(Math.sign(m.x-from.x)||Math.sign(fr()-.5)):1,up=from?Math.sign(m.y-from.y):0;
   const by=m.ry*TH+TH-2;
   later(dl,()=>{JX.cp.push({img,x:TX(m.rx),y:by+(img.fp||0),gy:by+(img.fp||0),vx:dir*(70+fr()*50)*(m.boss?.35:1),vy:-150-fr()*60+(up>0?30:0),vz:up*30,r:0,vr:dir*(7+fr()*6)*(m.boss?.3:1),t:0,b:0,flip:m.face<0,col:jBlood(m),big:m.boss,tx:m.x,ty:m.y});
     jSpray(TX(m.rx),by-10,dir>0?0:Math.PI,jBlood(m),m.boss?40:16,210);jStain(m.x,m.y,jBlood(m),m.boss?3:1.6,dir>0?0:Math.PI);
     const left=mons.filter(q=>!q.dead&&!q.obj&&!q.ally&&q.awake).length;
-    if(combat&&!left){JX.slowT=m.boss?1.3:.55;JX.zoom=Math.max(JX.zoom,m.boss?.16:.1);flash('#fff',m.boss?.35:.16);SFX.finisher&&SFX.finisher(m.boss)}
+    const fin=combat&&!left;
+    if(fin){JX.slowT=m.boss?1.3:.55;JX.zoom=Math.max(JX.zoom,m.boss?.16:.1);flash('#fff',m.boss?.35:.16);SFX.finisher(m.boss)}
     else if(GOPT.shake)JX.zoom=Math.max(JX.zoom,.05);
-    SFX.splat&&SFX.splat(m.boss)})}
+    SFX.splat(m.boss,fin?.82:1);if(isRat(m))SFX.shriek(m,fin?.85:1)})}
 // time: the last kill plays in slow motion (the rules have already moved on; only the picture slows)
 function jTime(dt,real){if(JX.slowT>0){JX.slowT-=real;return dt*.28}return dt}
 function jUpdate(dt,real){jSprings(dt);
@@ -102,11 +103,30 @@ function jDrawFx(){ctx.lineCap='round';
 // screen space: red edges when hurt or close to death
 function jScreen(){if(!P||state!=='play')return;const low=P.hp<=P.max*.3&&!P.down?(P.hp<=P.max*.15?.75:.5)*(.75+.25*Math.sin(T*(P.hp<=P.max*.15?10:7))):0,v=Math.min(1,low+JX.hurtV*.6);if(v<.02)return;
   const r=Math.max(cw,ch)*.75,g=ctx.createRadialGradient(cw/2,ch/2,r*.45,cw/2,ch/2,r);g.addColorStop(0,'rgba(120,0,0,0)');g.addColorStop(1,'rgba(160,0,0,'+(.92*v).toFixed(3)+')');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch)}
-// ---- heavier sound: a low thump under every hit, a wet splat on a kill, a deep boom on the last one ----
-{const h0=SFX.hit,c0=SFX.crit,u0=SFX.hurt;
- SFX.hit=function(){h0();tone(100,.11,'sine',.26,42);noise(.05,.18,600)};
- SFX.crit=function(){c0();tone(70,.22,'sine',.34,32);noise(.16,.3,900,.02)};
- SFX.hurt=function(){u0();tone(80,.16,'sine',.28,38)};
- Object.assign(SFX,{thud(heavy){tone(heavy?48:62,heavy?.3:.18,'sine',heavy?.38:.26,30);noise(heavy?.2:.1,heavy?.32:.2,380)},
-  splat(big){noise(big?.4:.18,big?.42:.3,big?700:1100);tone(big?70:120,big?.3:.12,'square',.07,40);noise(.08,.18,2600,.05)},
-  finisher(big){tone(big?40:52,big?1.1:.6,'sine',.4,24);noise(big?.8:.45,.26,320);tone(1760,big?.7:.4,'sine',.05,880,.04)}})}
+// ---- recorded combat sounds: sfx/<name><1-4>.mp3, four takes each so no two blows in a row sound the same.
+// Each plays through the effects fader with a little pitch spread; the synth versions stay as the fallback
+// (offline file:// play, or before the files arrive). ----
+const SFXF={slash:4,crit:4,claw:4,squelch:4,shriek:4,boom:4,beat:4,whoosh:4,thud:4},SFXF_BUF={},SFXF_LAST={};
+function sfxfLoad(){if(!AC||location.protocol==='file:')return;for(const k in SFXF)for(let i=1;i<=SFXF[k];i++){const n=k+i;if(SFXF_BUF[n])continue;SFXF_BUF[n]={};
+  fetch('sfx/'+n+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{SFXF_BUF[n].buf=b}).catch(()=>{SFXF_BUF[n].bad=1})}}
+// returns false when the clip isn't ready, so the caller plays its synth sound instead
+function sfxf(k,v=1,rate=1,delay=0){if(!AC)return false;if(muted)return true;
+  const ok=[];for(let i=1;i<=SFXF[k];i++){const b=SFXF_BUF[k+i];if(b&&b.buf&&i!==SFXF_LAST[k])ok.push(i)}
+  if(!ok.length){const b=SFXF_BUF[k+SFXF_LAST[k]];if(!(b&&b.buf)){sfxfLoad();return false}ok.push(SFXF_LAST[k])}
+  const i=ok[(Math.random()*ok.length)|0];SFXF_LAST[k]=i;
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SFXF_BUF[k+i].buf;s.playbackRate.value=rate*(1+(Math.random()-.5)*.12);g.gain.value=v;
+  s.connect(g);g.connect(OUT||master);s.start(AC.currentTime+delay);return true}
+const isRat=m=>m&&/rat/.test(m.k||'')&&!/crate/.test(m.k||'');
+// a low sub-bass thump sits under each recorded blow so it lands in the chest as well as the ears
+{const h0=SFX.hit,c0=SFX.crit,u0=SFX.hurt,w0=SFX.whiff,b0=SFX.beat;
+ SFX.hitSynth=h0;
+ SFX.hit=function(){if(!sfxf('slash',.85)){h0();noise(.05,.18,600)}tone(100,.11,'sine',.22,42)};
+ SFX.crit=function(){if(sfxf('crit',1))sfxf('slash',.45,.85);else{c0();noise(.16,.3,900,.02)}tone(70,.22,'sine',.32,32)};
+ SFX.hurt=function(){if(!sfxf('thud',.85))u0();tone(80,.16,'sine',.22,38)};
+ SFX.whiff=function(){if(!sfxf('whoosh',.75))w0()};
+ SFX.beat=function(){if(sfxf('beat',.95))sfxf('beat',.6,1.1,.19);else b0()};
+ Object.assign(SFX,{thud(heavy){tone(heavy?48:62,heavy?.3:.18,'sine',heavy?.34:.2,30);if(heavy&&!sfxf('thud',.7,.75))noise(.2,.32,380)},
+  claw(){if(!sfxf('claw',.7))noise(.12,.22,3200)},
+  shriek(m,rate=1){sfxf('shriek',m.boss?.75:.5,rate*(m.boss?.72:m.k==='spitrat'?1.18:1))},
+  splat(big,rate=1){if(!sfxf('squelch',big?1:.8,rate*(big?.8:1))){noise(big?.4:.18,big?.42:.3,big?700:1100);tone(big?70:120,big?.3:.12,'square',.07,40);noise(.08,.18,2600,.05)}},
+  finisher(big){if(!sfxf('boom',big?1:.7,big?.82:1.05)){tone(big?40:52,big?1.1:.6,'sine',.4,24);noise(big?.8:.45,.26,320);tone(1760,big?.7:.4,'sine',.05,880,.04)}}})}

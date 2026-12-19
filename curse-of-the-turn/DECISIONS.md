@@ -156,3 +156,13 @@ In the game now (`src/75_tutor.js`):
 - **Dread**: red screen edges on every wound; at 30% HP or less the edges pulse and a heartbeat plays in fights.
 - **Sound**: a low thump under every hit, a heavier one under crits and hurts, a wet splat on kills, a deep boom on the last kill. Longer hitstops (hit .05 s, crit .11 s).
 - Jobs (user, same message): one hero; **armour sets the look**, and **each job limits which armour and weapons can be worn**. To build after the combat pass.
+
+## Combat sounds (recorded)
+- Nine recorded sounds replace the thin synth blips in fights: sword slash, crit crunch, claw rake, body punch, gory squelch, rat death shriek, slow-motion boom, heartbeat, swing whoosh. Made with ElevenLabs sound effects, four takes each (36 clips, about 290 credits).
+- Each clip is trimmed to its useful part with a short fade, levelled against the others, and saved as a small mono mp3 in `sfx/` (388 KB in all). They load in the background once sound starts, the same way the voice lines do.
+- A random take plays each time, never the same take twice in a row, with a slight pitch spread, so repeated blows don't sound copied.
+- A low synth thump still plays under each recorded hit, so blows land in the chest as well as the ears.
+- Layering: a monster's attack is whoosh, then claw rake (only when it is next to you), then punch. A crit is the crunch plus a quieter slash. Rats shriek when they die; the Rat King's shriek is pitched down.
+- The last kill of a fight plays its squelch and shriek slowed down, to match the slow-motion picture, and the boom rings out under it.
+- The heartbeat is two thumps (lub-dub) from two different takes. An older duplicate heartbeat in the renderer was removed.
+- If the files can't load (offline file:// play, or before they arrive), the old synth sounds play instead.

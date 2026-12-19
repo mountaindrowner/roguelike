@@ -25,7 +25,6 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   const ct=camTarget();
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
   {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh+padM>vh2*2?clamp(camY,vh2-WH,Hh-vh2+padM):(Hh+padM)/2}
-  if(state==='play'&&combat&&P.hp<P.max*.3){beatT-=real;if(beatT<=0){beatT=1;SFX.beat()}}
   if(travel){tStep-=real;if(tStep<=0){tStep=.1;travelStep()}}
   if(targeting)tPrompt();
   // drifting motes, wisps on their own time, and Tock bobbing at your shoulder
@@ -68,7 +67,7 @@ function wakeImg(h,img){const k=T-h.wake;if(k<0||k>WAKE_STONE+WAKE_CRACK+.2){del
   // the fracture line: bright where it is breaking
   if(f<1){g.globalCompositeOperation='source-atop';g.fillStyle='rgba(255,240,200,.85)';for(let x=0;x<W;x++){const y=cut+((x*7)%3)-1;g.fillRect(x,y,1,1)}g.globalCompositeOperation='source-over'}
   wakeC.fp=st.fp;wakeC.px=img.px;wakeC.port=img.port;return wakeC}
-function wakeBurst(h){SFX.hit();shake(4);flashA=.25;flashC='#e8e2d4';const x=wx(h),y=wy(h);burst(x,y-10,'#9a9890',22,70,160,2,.9);burst(x,y-4,'#c8c4b8',12,40,120,1,.7);burst(x,y-12,'#d8c070',14,90,180,2,.9);burst(x,y-8,'#6a86d8',10,80,170,2,.8);
+function wakeBurst(h){(SFX.hitSynth||SFX.hit)();shake(4);flashA=.25;flashC='#e8e2d4';const x=wx(h),y=wy(h);burst(x,y-10,'#9a9890',22,70,160,2,.9);burst(x,y-4,'#c8c4b8',12,40,120,1,.7);burst(x,y-12,'#d8c070',14,90,180,2,.9);burst(x,y-8,'#6a86d8',10,80,170,2,.8);
   for(let i=0;i<8;i++)later(.12+i*.12,()=>burst(x+(fr()-.5)*10,y-18+i*2,'#8a8880',3,30,200,1,.5))}
 function heroImgBase(h){const pk=pxHero(h);if(pk&&PX[pk])return pxFrame(h,pk);return h.bear>0?BEAR[(h.step+(T-(h.mt||0)<.2?1:0))%2]:HSPR[HD(h.hid).spr][h.step]}
 function npcImg(n){{const pk=PX_NPC[n.def.id];if(pk&&PX[pk]){if(n.def.stone&&n.def.stone()&&!n.def.puzzle)return stoneOf(PX[pk].idle.se[0]);return pxFrame(n,pk)}}const s=n.def.spr();let img=Array.isArray(s)?(n.def.still?s[0]:s[Math.floor(T*2+n.ph)%s.length]):s;if(n.def.stone&&n.def.stone()&&!n.def.puzzle)img=stoneOf(Array.isArray(s)?s[0]:s);return img}
