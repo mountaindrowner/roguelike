@@ -2,7 +2,8 @@
 // Every character is cut from its atlas into frames that share one canvas size per character, with the feet at
 // the canvas's bottom-centre plus `fp` pixels of room below (for a lunging foot or a swung axe), so frames never
 // jitter. Each has idle, walk and attack for the front (se) and back (ne) views, the game flipping them for left;
-// a character with straight north and south (n, s) clips shows those after moving up or down.
+// a character with straight north and south (n, s) clips shows those after moving up or down, and one with side
+// (e) clips shows those after moving left or right.
 const PX={};
 // which painted character plays each game sprite, monster kind and named person
 const PX_MON={slinger:'slinger',snag:'snag',knight:'knight'};
@@ -27,8 +28,9 @@ function pxFrame(e,id){const C=PX[id];if(!C)return null;
   if(e._py!==undefined&&e.y!==e._py){e._fy=e.y<e._py?-1:1;e._ax='v'}else if(e._px!==undefined&&e.x!==e._px)e._ax='h';e._py=e.y;e._px=e.x;
   const lz=Math.abs(e.lx||0)+Math.abs(e.ly||0);if(lz>.28&&!(e._lz>.28)){e._atk=T;const ly=e.ly||0,lx=e.lx||0;if(ly<-.2)e._fy=-1;else if(ly>.2)e._fy=1;e._ax=Math.abs(ly)>Math.abs(lx)?'v':'h'}e._lz=lz;
   const dd=e._prx===undefined?0:Math.abs(e.rx-e._prx)+Math.abs(e.ry-e._pry);e._prx=e.rx;e._pry=e.ry;if(dd>.001){e._wd=(e._wd||0)+dd;e._wt=T}
-  // straight south or north (n, s) when it last moved up or down and has those clips, else the diagonal (se, ne)
-  const d=e._fy<0?'ne':'se',w=e._ax==='v'?(e._fy<0?'n':'s'):null,V=A=>w&&A[w]||A[d]||A.se;let s,i;
+  // straight south or north (n, s) when it last moved up or down, the side view (e, flipped for west) when it last
+  // moved sideways, if it has those clips; else the diagonal (se, ne)
+  const d=e._fy<0?'ne':'se',w=e._ax==='v'?(e._fy<0?'n':'s'):e._ax==='h'&&C.idle.e?'e':null,V=A=>w&&A[w]||A[d]||A.se;let s,i;
   e._ns=!!(w&&C.idle[w]&&C.idle[w].length>1);
   if(C.attack&&e._atk!=null&&T-e._atk<V(C.attack).length/16){s=V(C.attack);i=Math.floor((T-e._atk)*16)}
   else if(e._wt!=null&&T-e._wt<.14){s=V(C.walk);i=Math.floor((e._wd||0)*4)}

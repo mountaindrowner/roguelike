@@ -184,3 +184,18 @@ In the game now (`src/75_tutor.js`):
   - As you arrive, the whole picture ripples like disturbed water and settles within about 1.7 seconds. The same ripple plays when you walk back out into the world.
   - Going deeper shows just "Floor 2"; the Keeper's room shows "The Rat King's Court" in red.
   - While you are inside, the screen keeps a faint violet edge; it goes away when you leave, with the same sound pitched up.
+
+## Side view for the heroes (east, mirrored for west)
+
+The heroes only had diagonal (south-east, north-east) and straight (south, north) clips, so walking left or right
+showed a three-quarter body sliding sideways. Each starter now has a true side view, generated from its PixelLab
+character facing east and mirrored for west by the renderer (the same way the diagonals are mirrored):
+
+- Fighter: idle, walk, attack and all four fidgets (wait1-4).
+- Ranger and Rogue: idle, walk, attack (they had no fidgets before).
+- The rags versions of all three: idle and walk (rags never had an attack clip).
+
+The rule in `pxFrame`: after a step up or down the straight view, after a step sideways the side view, and a
+lunge that is mostly sideways plays the side attack. The view is kept while standing, so a hero who walked left
+keeps facing left. Characters without side clips fall back to the diagonal as before; the side still
+(`rot|e`) is only packed for characters that have side clips, so nobody else grows. Cost: 22 PixelLab generations.

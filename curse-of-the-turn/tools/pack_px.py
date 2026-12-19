@@ -11,22 +11,23 @@ import os,sys,json,base64,io,glob,re
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=os.path.join(ROOT,'art','px');OUT=os.path.join(ROOT,'src','03a_pxdata.js')
-DIRS={'south-east':'se','north-east':'ne','south':'s','north':'n'}  # s and n are kept as stills (and as clips when a character has them)
+DIRS={'south-east':'se','north-east':'ne','south':'s','north':'n','east':'e'}  # s and n are kept as stills (and as clips when a character has them)
 # portraits that the head-and-shoulders rule gets wrong (big winged creatures): a box on the south view
 PORT={'cindermaw':(44,28,104,92)}
 def load(p):
     im=Image.open(p).convert('RGBA');a=im.split()[3].point(lambda v:255 if v>=128 else 0);im.putalpha(a);return im
 def pack_char(cid):
     d=os.path.join(SRC,cid);rot={}
-    for dn in['south','south-east','north-east','north']:
+    for dn in['south','south-east','north-east','north','east']:
         p=os.path.join(d,'rotations',dn+'.png')
         if os.path.exists(p):rot[dn]=load(p)
     N=rot['south-east'].width
     frames={}   # key -> list of (image, offset of its canvas from the rotation canvas)
     for dn,k in DIRS.items():
-        if dn in rot:frames['rot|'+k]=[(rot[dn],(0,0))]
+        # the side still only for characters that have side clips
+        if dn in rot and(k!='e' or glob.glob(os.path.join(d,'anim','*_east_*.png'))):frames['rot|'+k]=[(rot[dn],(0,0))]
     for f in glob.glob(os.path.join(d,'anim','*.png')):
-        m=re.match(r'(idle|walk|attack|revoke|wait\d)_(south-east|north-east|south|north)_(\d+)\.png',os.path.basename(f))
+        m=re.match(r'(idle|walk|attack|revoke|wait\d)_(south-east|north-east|south|north|east)_(\d+)\.png',os.path.basename(f))
         if not m:continue
         frames.setdefault(m[1]+'|'+DIRS[m[2]],[]).append((int(m[3]),f))
     for k,v in list(frames.items()):
