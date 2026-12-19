@@ -296,7 +296,7 @@ A bot (`tools/balance_bot.js`) played full cellar Knot runs from a fresh level-1
 
 ## The soundtrack plan, built
 From the research in `MUSIC_RESEARCH.md`, recommendations 1 to 5, plus the missing place tracks.
-- **New tracks:** field (the road, grove and mill), Capwood, keep and night, all in the same style as the title theme (each generated with the title as a style reference). Town failed twice on ElevenLabs' side; see the line below for where it stands. Until a track exists, that place plays the harpsichord consort, as before.
+- **New tracks:** field (the road, grove and mill), Capwood, keep and night, all in the same style as the title theme (each generated with the title as a style reference). Town failed twice on ElevenLabs' side with the first prompt and came through on a third try with a reworded one (flute, oboe and violin in place of tin whistle, lute and tambourine). If a track can't load, its place plays the harpsichord consort, as before.
 - **Stingers:** a battle-start hit (timpani, brass and a bell, 2.8 s), a victory fanfare (horns and snare, 4.6 s) and a "Knot untied" cue (a clock that catches and starts ticking, then a warm swell, 7.4 s). They play on the music bus, so the music volume and mute apply to them.
 - **Small fights keep the place music.** Battle music comes in only for a real fight: three or more foes (a foe with more than 8 HP counts twice), an elite, a boss, or a nest in sight. Once it comes in, it stays until the fight ends, so it doesn't flip back and forth as foes die. One or two rats on the road play over the road music, with the old warning blip.
 - **Battle start:** the hit plays under the BATTLE banner, the place music drops out under it, and the battle music comes in 0.55 s later.
