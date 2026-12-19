@@ -154,7 +154,7 @@ function windEquipEcho(id,s){const b=boonOf(id);if(s===-1){inv.echoOn=inv.echoOn
 function windExit(){if(combat){log('No time to climb out: you are in a battle!','#ff8a7a');return}
   if(WND.cleared){windEnd('clear');return}
   ask('Climb out?','Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.',[['Climb out',()=>windEnd('left')],['Stay',null]])}
-function windEnd(how){if(!WND||WND.over)return;WND.over=1;sfxf('thresh',.55,1.2);const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
+function windEnd(how){if(!WND||WND.over)return;WND.over=1;sfxf('thresh',.55,1.2);if(how==='clear')ostKnotUntied();const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
   fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();THR.rip=performance.now()/1000+.3;
     later(.9,()=>bigText(how==='clear'?'THE KNOT IS UNTIED':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
      how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};moveSnd(how==='fall'?null:'ladder')}

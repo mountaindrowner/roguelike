@@ -293,3 +293,16 @@ A bot (`tools/balance_bot.js`) played full cellar Knot runs from a fresh level-1
   - Mage: amber sparks swirl up from his open hand; leans on his staff and rolls his shoulders.
 - **Cost:** 54 PixelLab generations (30 clips of 12 frames, about 2 each, plus a pilot). The Warrior has four fidgets. Doing four for each outfit would have cost about 110, so two each is the trade-off. More can be added later with the same script.
 - Every clip starts exactly on the idle pose. Its last frame is replaced with the idle frame, so there is no pop when it hands back to breathing.
+
+## The soundtrack plan, built
+From the research in `MUSIC_RESEARCH.md`, recommendations 1 to 5, plus the missing place tracks.
+- **New tracks:** field (the road, grove and mill), Capwood, keep and night, all in the same style as the title theme (each generated with the title as a style reference). Town failed twice on ElevenLabs' side; see the line below for where it stands. Until a track exists, that place plays the harpsichord consort, as before.
+- **Stingers:** a battle-start hit (timpani, brass and a bell, 2.8 s), a victory fanfare (horns and snare, 4.6 s) and a "Knot untied" cue (a clock that catches and starts ticking, then a warm swell, 7.4 s). They play on the music bus, so the music volume and mute apply to them.
+- **Small fights keep the place music.** Battle music comes in only for a real fight: three or more foes (a foe with more than 8 HP counts twice), an elite, a boss, or a nest in sight. Once it comes in, it stays until the fight ends, so it doesn't flip back and forth as foes die. One or two rats on the road play over the road music, with the old warning blip.
+- **Battle start:** the hit plays under the BATTLE banner, the place music drops out under it, and the battle music comes in 0.55 s later.
+- **Victory:** after the last kill the battle music holds on 0.9 s, then VICTORY shows with the fanfare, and the battle music fades out under it. Small fights keep the old synth chime and show VICTORY right away.
+- **The place music resumes where it stopped** after a fight (Knot, night and place tracks alike), fading back in over 2.5 s as the fanfare ends. If it was within 8 s of its end, it starts again from the top.
+- **Room to breathe:** field, town, Capwood and night play to their end, then wait (20–60 s on the field and in town, 15–40 s in Capwood, 20–50 s at night) with only the ambience before playing again. The keep and the Knot loop without a gap, to keep the tension up.
+- **Knot untied:** the cue plays as you climb out of a cleared Knot, and the outside music waits for it.
+- **One shared night track** for now, as recommended. Day and night versions per place can come later, town first.
+- **Levels:** place tracks sit at about −16.5 LUFS, night at −18.5, battle at −14, so fights stand out. Raw takes are in `/home/user/out/music3/`.

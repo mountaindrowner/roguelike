@@ -57,7 +57,7 @@ function wake(){let woke=false;
   if(woke&&!combat)startCombat()}
 function startCombat(){combat=true;tutWind('fight');stats.battles++;battleKills=0;
   for(const h of alive())if(h!==P)h.nt=clock+rr(5,45);
-  SFX.warn();bigText('BATTLE','#ff5a3a','Every hero takes their own turn. Watch the red tiles.');
+  if(!ostBattleSting())SFX.warn();bigText('BATTLE','#ff5a3a','Every hero takes their own turn. Watch the red tiles.');
   if(!flags.tut_battle){flags.tut_battle=1;later(1.4,()=>tockSay('Red tiles: that is where they strike next. Step off. Or shove THEM onto one.'))}
   $('order').style.display='flex'}
 let battleKills=0;
@@ -67,7 +67,8 @@ function checkCombat(){if(!combat||state!=='play')return;
 function endCombat(){combat=false;$('order').style.display='none';
   for(const h of party){if(h.down){h.down=false;h.hp=Math.max(1,Math.ceil(h.max*.15));const s=freeNear(leader().x,leader().y);if(s){h.x=h.rx=s[0];h.y=h.ry=s[1]}ftext(wx(h),wy(h)-20,'back up','#9aff9a',.8)}
     if(h.hid==='orc')h.relent=1;h.riposte=0;h.nt=clock}
-  setActor(leader());if(battleKills){bigText('VICTORY','#9aff9a',battleKills+' foe'+(battleKills>1?'s':'')+' beaten');SFX.win()}
+  setActor(leader());if(battleKills){const n=battleKills,big=ostVictory(n),show=()=>{bigText('VICTORY','#9aff9a',n+' foe'+(n>1?'s':'')+' beaten');if(!big||!ostSting('sting_win'))SFX.win()};
+    if(big)later(.9,show);else show()}
   if(cur.onBattleEnd)cur.onBattleEnd();questTick()}
 function roundTick(){
   for(const h of alive())withP(h,()=>{
