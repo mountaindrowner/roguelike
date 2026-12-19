@@ -227,7 +227,7 @@ the **path** he starts on: Warrior, Archer, Thief or Mage. The other three are l
   rest of the game reads (class, look, passive), `hsprOf(h)` his portrait. Old saves are converted on load
   (`heroMigrate`), keeping stats and first job. The title's HEROES page is now PATHS: the hero carved four times.
 - **Still to do:** legendary-gear versions of the Archer, Thief and Mage outfits for the prologue (it shows his plain
-  outfit for now), side-view fidgets for the new outfits, and weapon kinds changing the basic attack (SYSTEMS.md 5).
+  outfit for now), and weapon kinds changing the basic attack (SYSTEMS.md 5). Fidgets: done, see below.
 
 ## The Windings are now Knots
 
@@ -285,3 +285,11 @@ A bot (`tools/balance_bot.js`) played full cellar Knot runs from a fresh level-1
 - **The Thief lives or dies by Smoke Bomb.** With smoke on the pack, the rats are blinded and Assassinate doubles every stab, and it is as safe as any job. Without that it dies on floor 2, worn down by Iron Roaches. Left as it is: it is the skill path. Worth a tutorial line later.
 - **Daggers stab: pierce, not slash.** The basic attack and Shadowstep now deal pierce. Iron Roaches resist slash, so the Thief did about 2 damage a stab to them. Pierce gets through shells and bats but bounces off skeletons and Bone Archers, the same matchup as the Archer.
 - The old per-hero modifiers keyed on hero ids (Thief 12% dodge, Warrior XP and potion modifiers, Mage potion modifier) stay off for the one hero, as the one-hero decision says. Only companions still use them.
+
+## Fidgets for the Archer, Thief and Mage outfits
+- Each outfit gets **two fidgets in all five directions** (west is east, mirrored), played the same way as the Warrior's: after a few quiet seconds, now and then.
+  - Archer: tests the bowstring; shades his eyes and scans the distance.
+  - Thief: flips a knife and catches it; glances back over his shoulder.
+  - Mage: amber sparks swirl up from his open hand; leans on his staff and rolls his shoulders.
+- **Cost:** 54 PixelLab generations (30 clips of 12 frames, about 2 each, plus a pilot). The Warrior has four fidgets. Doing four for each outfit would have cost about 110, so two each is the trade-off. More can be added later with the same script.
+- Every clip starts exactly on the idle pose. Its last frame is replaced with the idle frame, so there is no pop when it hands back to breathing.
