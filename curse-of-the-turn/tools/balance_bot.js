@@ -1,0 +1,44 @@
+// balance bot: plays full cellar Knot runs as one job and prints one JSON line per run.
+// Serve the game on :8771 (python3 -m http.server 8771), then: node tools/balance_bot.js <job 0-3: Warrior Archer Thief Mage> <kite 0|1> <first|full> <runs>
+const {chromium}=require('playwright');const [J,KITE,MODE,RUNS]=[+process.argv[2],+process.argv[3],process.argv[4],+process.argv[5]];
+(async()=>{const b=await chromium.launch();const out=[];
+for(let run=1;run<=RUNS;run++){const p=await b.newPage({viewport:{width:1100,height:700}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8771/index.html');await p.waitForTimeout(1500);
+await p.evaluate(j=>{muted=true;hideTitle();selH=j;startChapter('Bot')},J);await p.waitForTimeout(5000);
+await p.evaluate(([kite,mode])=>{for(let i=0;i<12&&dlg;i++){finishType();choose(0)}cutscene=null;loadMap('millhouse','start');for(let i=0;i<12&&dlg;i++){finishType();choose(0)}
+  tutDress();flags.tut=6;if(mode==='full')flags.wind_cellar={runs:1,clears:1,hist:[]};
+  window.BOT={done:false};const R={job:myJob(P),wpn:wpnOf(P),hp0:P.max,lost:0,min:P.hp,dealt:0,shots:0,bumps:0,abils:0,kites:0,steps:0,pots:0,floors:[],t0:performance.now()};BOT.R=R;
+  const os=strike;window.strike=function(m,...a){const h0=m.hp;const r=os.call(this,m,...a);if(!m.ally)R.dealt+=Math.max(0,h0-Math.max(0,m.hp));return r};
+  windExit=()=>{};const of=windFall;windFall=function(){R.end='fell on floor '+WND.fl;return of.apply(this,arguments)};
+  let last=P.hp,lastFl=0;windStart(WINDINGS.cellar,{x:12,y:4});
+  const foesL=()=>mons.filter(m=>!m.dead&&!m.ally&&!m.obj);
+  const step=(tx,ty)=>{const d=bfs(tx,ty,false);let best=null,bd=d[P.y][P.x];for(const[dx,dy]of D4){const v=d[P.y+dy]&&d[P.y+dy][P.x+dx];if(v!==undefined&&v<bd&&!monAt(P.x+dx,P.y+dy)){bd=v;best=[dx,dy]}}if(best){act(...best);return true}return false};
+  BOT.iv=setInterval(()=>{try{R.steps++;if(R.steps>9000&&!R.stall){R.stall='step cap fl'+(WND&&WND.fl);R.end='stall';clearInterval(BOT.iv);BOT.done=true;return}const TR=(R.tr=R.tr||[]);const tr=x=>{TR.push(x);if(TR.length>40)TR.shift()};
+   if(!WND){clearInterval(BOT.iv);R.end=R.end||'out';R.lv=P.lv;R.secs=Math.round((performance.now()-R.t0)/1000);BOT.done=true;return}
+   if(WND.fl!==lastFl){lastFl=WND.fl;R.floors.push(WND.fl+':'+P.hp+'/'+P.max)}
+   if(P.hp<last)R.lost+=last-P.hp;last=P.hp;R.min=Math.min(R.min,P.hp);R.boons=WND.boons.length;R.wl=WND.wl;
+   if(modal&&typeof choices!=='undefined'&&choices&&choices.length){pickPerk(0);return}
+   if(dlg){finishType();choose(0);return}
+   if(WND.cleared&&!foesL().length&&!perkQ.length&&!modal){R.end='clear';windEnd('clear');return}
+   if(!canAct())return;{const k=P.x+','+P.y+','+WND.fl;if(k===R.lp)R.same=(R.same||0)+1;else{R.lp=k;R.same=0}if(R.same>250&&!R.stall){const t=foesL().sort((a,c)=>manh(a.x,a.y,P.x,P.y)-manh(c.x,c.y,P.x,P.y))[0];R.stall=(t?t.k+' at '+t.x+','+t.y+' d'+manh(t.x,t.y,P.x,P.y)+' vis'+vis[t.y][t.x]+' tile'+map[t.y][t.x]:'none')+' me '+P.x+','+P.y+' fl'+WND.fl+' lay'+WND.layout+' combat'+combat;clearInterval(BOT.iv);R.end='stall';BOT.done=true;return}}
+   if(combat&&P.hp<P.max*.35&&inv.pot>0){const p0=inv.pot;tr('POT');act('q',0);if(inv.pot<p0)R.pots++;return;act('q',0);return}
+   const all=mons.filter(m=>!m.dead&&!m.ally&&(m.k!=='nest'||combat)),foes=all.filter(m=>!m.obj);
+   if(combat){
+    // abilities when ready and a foe is in sight
+    if(foes.some(m=>vis[m.y][m.x]))for(let i=0;i<P.abs.length;i++){const a=P.abs[i];if(a.cd>0||locked(i))continue;const ab=slotAb(i);if(!ab||['vault','swap'].includes(a.id)||ab.tgt==='self'&&/heal|mend|potion/i.test(ab.n)&&P.hp>P.max*.6)continue;
+      useSlot(i);if(targeting&&targeting.ab.tgt==='tile'){const nf=foes.filter(m=>vis[m.y][m.x]).sort((a,c)=>cheb(a.x,a.y,P.x,P.y)-cheb(c.x,c.y,P.x,P.y))[0];const want=[[nf&&nf.x,nf&&nf.y],[P.x,P.y]].find(([x,y])=>targeting.set.has(x+','+y))||(nf&&targeting.valid.slice().sort((a,c)=>cheb(a[0],a[1],nf.x,nf.y)-cheb(c[0],c[1],nf.x,nf.y))[0]);if(want){targeting.cx=want[0];targeting.cy=want[1]}}if(targeting)confirmTarget();if(targeting)cancelTarget();if(a.cd>0){R.abils++;tr('AB'+ab.n+' hp'+P.hp);return}}
+    const ranged=wpnRanged(P),adj=all.filter(m=>cheb(m.x,m.y,P.x,P.y)<=1);
+    if(ranged&&kite&&adj.some(m=>!m.obj)){ // step to a free tile next to no foe
+      let best=null,bs=-1;for(const[dx,dy]of D4){const x=P.x+dx,y=P.y+dy;if(solid(x,y)||monAt(x,y)||itemAt(x,y)||hazard(x,y))continue;const near=foes.filter(m=>cheb(m.x,m.y,x,y)<=1).length;if(near)continue;const s=Math.min(...foes.map(m=>cheb(m.x,m.y,x,y)));if(s>bs){bs=s;best=[dx,dy]}}
+      if(best){R.kites++;tr('K hp'+P.hp);act(...best);return}}
+    const nests=all.filter(m=>m.k==='nest'&&m.brood!==0);
+    if(ranged){const c=all.filter(wpnCan).sort((a,c)=>(c.k==='nest')-(a.k==='nest')||cheb(a.x,a.y,P.x,P.y)-cheb(c.x,c.y,P.x,P.y));if(c.length){if(wpnShoot(c[0])){R.shots++;tr('S'+c[0].k+' d'+cheb(c[0].x,c[0].y,P.x,P.y)+' hp'+P.hp);return}else tr('Sfail')}}
+    const ad=adj.sort((a,c)=>(c.k==='nest')-(a.k==='nest')||a.hp-c.hp);if(ad.length){R.bumps++;tr('B'+ad[0].k+' hp'+P.hp);act(ad[0].x-P.x,ad[0].y-P.y);return}
+    const pool=nests.length?nests:foes.length?foes:all;const dm=bfs(P.x,P.y,false),pd=m=>{let b=1e9;for(const[dx,dy]of D4){const r=dm[m.y+dy];const v=r&&r[m.x+dx];if(v!==undefined&&v<b)b=v}return b};
+    const vp=pool.filter(m=>vis[m.y][m.x]),pp=(vp.length?vp:pool).slice().sort((a,c)=>pd(a)-pd(c));const t=pp[0];
+    tr('M foes'+foes.length+' adj'+adj.length+' vis'+foes.filter(m=>vis[m.y][m.x]).length+' hp'+P.hp);if(t&&step(t.x,t.y))return;if(t){R.stuck=(R.stuck||0)+1;if(R.stuck%200===1)R.stuckOn=t.k+' at '+t.x+','+t.y+' me '+P.x+','+P.y+' tile '+map[t.y][t.x]+' ter '+ter[t.y][t.x]+' fl'+WND.fl+' lay'+WND.layout+' aw'+t.awake;}const n2=foes.sort((a,c)=>manh(a.x,a.y,P.x,P.y)-manh(c.x,c.y,P.x,P.y))[0];if(n2&&step(n2.x,n2.y))return;act(0,0);return}
+   let t=foes.sort((a,c)=>manh(a.x,a.y,P.x,P.y)-manh(c.x,c.y,P.x,P.y))[0];if(!t)t=items.find(i=>i.k==='hole');if(!t){act(0,0);return}
+   if(manh(t.x,t.y,P.x,P.y)===1){act(t.x-P.x,t.y-P.y);return}if(!step(t.x,t.y))act(0,0)}catch(e){BOT.err=String(e).slice(0,200)}},40)},[KITE,MODE]);
+for(let t=0;t<300;t++){await p.waitForTimeout(1000);if(await p.evaluate(()=>BOT.done))break}
+const r=await p.evaluate(()=>Object.assign({err:BOT.err,stillIn:!BOT.done&&WND?('fl'+WND.fl+' hp'+P.hp):undefined},BOT.R));r.errs=errs.slice(0,2);delete r.t0;if(r.end==="clear")delete r.tr;else r.tr=(r.tr||[]).slice(-12);delete r.dealt;out.push(r);console.log(JSON.stringify(r));await p.close()}
+await b.close()})();

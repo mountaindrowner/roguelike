@@ -268,3 +268,20 @@ Not tuned by a bot run yet: watch whether the Archer kiting from range is too sa
 - **Battle** (`music/battle.mp3`, 80 s): the take opened with 18 s of near-silent ticking, too slow for fights that often last a few turns. It now starts about a second before the build and is at full strength by 6 s. When it repeats, it restarts at 6 s (`ls:6`).
 - **Boss** (`music/boss.mp3`, 103 s): keeps 15 s of its bell-and-tick intro as a reveal for the Rat King, then repeats from the full section (`ls:16`).
 - Both are 2 dB under the raw takes, so hits and shrieks stay on top. Both are preloaded once the first track is in, so a fight never waits on a download.
+
+## Balance check: the four jobs in the cellar Knot
+A bot (`tools/balance_bot.js`) played full cellar Knot runs from a fresh level-1 hero: 4 floors and the Rat King, with abilities used when ready and potions drunk under 35% HP. It ran about 90 runs over five batches. Runs where the bot's own pathing looped were thrown out.
+
+| Job | Clears | Lowest HP in a clear | Potions |
+|---|---|---|---|
+| Warrior | 4 of 5 | 12-18 | 1-2 |
+| Mage | 5 of 6 | 2-25 | 0-2 |
+| Thief (smoke aimed at the pack) | 12 of 12 | 7-24 | 0-2 |
+| Thief (smoke wasted on empty floor) | 2 of 11 | 6-11 | 2-3 |
+| Archer, before | 10 of 10 | 14-32 | 0 (never) |
+| Archer, after the change below | 3 of 3 | 15-24 | 0-1 |
+
+- **The Archer was too safe.** It killed most rats before they arrived and never needed a potion. **Arrows now deal 85%** (was 100%), and **60% point blank** (was 70%). Aimed Shot and Piercing Arrow are unchanged. Afterwards it is still the safest path, but within range of the others. Stepping back when a rat reaches you ("kiting") made no real difference for the Archer or the Mage.
+- **The Thief lives or dies by Smoke Bomb.** With smoke on the pack, the rats are blinded and Assassinate doubles every stab, and it is as safe as any job. Without that it dies on floor 2, worn down by Iron Roaches. Left as it is: it is the skill path. Worth a tutorial line later.
+- **Daggers stab: pierce, not slash.** The basic attack and Shadowstep now deal pierce. Iron Roaches resist slash, so the Thief did about 2 damage a stab to them. Pierce gets through shells and bats but bounces off skeletons and Bone Archers, the same matchup as the Archer.
+- The old per-hero modifiers keyed on hero ids (Thief 12% dodge, Warrior XP and potion modifiers, Mage potion modifier) stay off for the one hero, as the one-hero decision says. Only companions still use them.

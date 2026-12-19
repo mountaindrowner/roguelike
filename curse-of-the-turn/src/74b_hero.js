@@ -13,7 +13,7 @@ const JOB_GEAR={
 const WPN_KIND={sword:'Sword',bow:'Bow',dagger:'Daggers',staff:'Staff'},ARM_WT={heavy:'Heavy',medium:'Medium',light:'Light',robe:'Robe'};
 const HERO_BASE={hp:32,atk:5,def:1,move:100,atkc:100,sight:6};
 // a job's drawback, if it has one
-const JOB_CON={ranger:'Point blank: arrows at a foe right next to you deal 70%'};
+const JOB_CON={ranger:'Point blank: arrows at a foe right next to you deal 60%'};
 const isMe=h=>!!(h&&h.hero&&!h.cid);
 const myJob=h=>(h&&(h.job||h.startJob))||'fighter';
 // the hero as the rest of the game sees him: an entry shaped like HEROES, built from his main job

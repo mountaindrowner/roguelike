@@ -2124,9 +2124,9 @@ const AB={
    hs.forEach((m,i)=>strike(m,1.2,'pierce',{add:P.still?2:0,delay:.04*i+.06,splash:i>0}));const l=hs[hs.length-1];if(l&&!l.dead)push(l,d[0],d[1],1);return true}},
  vault:{n:'Vault',ic:'🦘',cd:4,t:50,tgt:'tile',rng:3,min:2,need:'empty',d:'Leap up to 3 tiles, over anything. You leave a snare behind: the first enemy to step there is rooted for 3 turns. Costs half a turn.',
   run(x,y){const ox=P.x,oy=P.y;traps.push({k:'snare',x:ox,y:oy,life:30});P.x=x;P.y=y;SFX.whoosh();burst(TX(ox),TY(oy),'#b8a888',10,60,80);enterTile(P);return true}},
- step:{n:'Shadowstep',ic:'👤',cd:4,t:50,tgt:'tile',rng:4,los:1,need:'foe',tag:'slash',mult:1,d:'Vanish and reappear BEHIND an enemy up to 4 tiles away, then stab it for 100%. Costs half a turn.',
+ step:{n:'Shadowstep',ic:'👤',cd:4,t:50,tgt:'tile',rng:4,los:1,need:'foe',tag:'pierce',mult:1,d:'Vanish and reappear BEHIND an enemy up to 4 tiles away, then stab it for 100%. Costs half a turn.',
   run(x,y){const m=foe(x,y),sx=Math.sign(x-P.x),sy=Math.sign(y-P.y);let c=[[x+sx,y+sy]].concat(D8.map(([a,b])=>[x+a,y+b]).sort((a,b)=>manh(a[0],a[1],x+sx,y+sy)-manh(b[0],b[1],x+sx,y+sy)));
-   const dst=c.find(([a,b])=>!solid(a,b)&&!entAt(a,b)&&!hazard(a,b));if(!dst)return say('No shadow to step into.');burst(wx(P),wy(P),'#2e1e3a',16,60,-20,3,.8);P.x=dst[0];P.y=dst[1];P.face=Math.sign(x-P.x)||P.face;SFX.whoosh();burst(wx(P),wy(P),'#4a3058',16,60,-20,3,.8);strike(m,1,'slash',{delay:.05});return true}},
+   const dst=c.find(([a,b])=>!solid(a,b)&&!entAt(a,b)&&!hazard(a,b));if(!dst)return say('No shadow to step into.');burst(wx(P),wy(P),'#2e1e3a',16,60,-20,3,.8);P.x=dst[0];P.y=dst[1];P.face=Math.sign(x-P.x)||P.face;SFX.whoosh();burst(wx(P),wy(P),'#4a3058',16,60,-20,3,.8);strike(m,1,'pierce',{delay:.05});return true}},
  smoke:{n:'Smoke Bomb',ic:'💨',cd:6,t:100,tgt:'tile',rng:3,d:'Fill a 3x3 area with smoke for 4 turns. Monsters inside are blinded and forget their attacks. Monsters outside cannot target you while you stand in it, and you dodge 50% more.',
   area:(x,y)=>sq(x,y),run(x,y){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:BOMBI});for(const[a,b]of sq(x,y)){smoke[b][a]=4;const m=monAt(a,b);if(m&&m.tele){m.tele=null;later(.3,()=>ftext(TX(a),TY(b)-20,'LOST YOU','#aaa',.8))}}later(.25,()=>{SFX.whiff();burst(TX(x),TY(y),'#aaa',40,90,-30,4,1.4)});return true}},
  caltrops:{n:'Caltrops',ic:'✳',cd:3,t:50,tgt:'tile',rng:3,d:'Scatter caltrops on 5 tiles in a plus shape for 12 turns. Monsters that step on them take 3 damage and are slowed. Costs half a turn.',
@@ -2241,7 +2241,7 @@ function follow(ox,oy){let prev=[ox,oy];for(const f of party){if(f===P||f.down)c
 function bump(m,dx,dy){P.lx=dx*.45;P.ly=dy*.45;jAttack(P,m,dx,dy);
   const frail=H.id==='ranger'?.7:1;
   if(P.bear>0){strike(m,1,'slash');for(const o of mons.slice())if(o!==m&&!o.dead&&!o.ally&&!o.obj&&cheb(o.x,o.y,P.x,P.y)<=1){strike(o,.7,'slash',{delay:.05,splash:1});later(.05,()=>burst(wx(o),wy(o),'#c8a070',5,60))}return}
-  strike(m,frail,'slash');
+  strike(m,frail,WPN[wpnOf(P)].tag||'slash');
   if(P.double&&!m.dead&&chance(P.double)){later(.09,()=>ftext(wx(P),wy(P)-24,'TWIN!','#ffd23a',.8));strike(m,frail,'slash',{delay:.09})}
   if(P.cleave)for(const o of mons.slice())if(o!==m&&!o.dead&&!o.ally&&o.k!=='barrel'&&cheb(o.x,o.y,P.x,P.y)<=1){strike(o,P.cleave,'slash',{delay:.05,splash:1});later(.05,()=>burst(wx(o),wy(o),'#fff',4,50))}}
 function pickup(){const it=itemAt(P.x,P.y);if(!it)return;
@@ -2286,12 +2286,12 @@ function goMap(id,at,snd,sd){if(fadeT>0)return;fadeT=1;fadeFn=()=>{loadMap(id,at
 // ================= weapons set the basic attack (SYSTEMS.md section 5) =================
 // Walking into a foe, tapping a foe, or pressing F is the basic attack, and the weapon in hand decides what it is:
 //  sword  - adjacent, as always
-//  daggers- adjacent, and the attack costs 30% less time
-//  bow    - an arrow at a foe up to 6 tiles away in sight; 70% at point blank (+2 from Steady Aim when the Archer stood still)
+//  daggers- adjacent, the attack costs 30% less time, and they stab (pierce: iron shells can't turn them)
+//  bow    - an arrow at a foe up to 6 tiles away in sight, 85%; 60% at point blank (+2 from Steady Aim when the Archer stood still)
 //  staff  - an amber bolt at a foe up to 4 tiles away in sight
 // It goes by the weapon, not the job, so a companion handed a bow shoots too.
-const WPN={sword:{rng:1,time:1},dagger:{rng:1,time:.7},
- bow:{rng:6,time:1,mult:1,near:.7,tag:'pierce',col:'#e8d8b0',sfx:'shoot',verb:'Shoot',ic:'🏹'},
+const WPN={sword:{rng:1,time:1,tag:'slash'},dagger:{rng:1,time:.7,tag:'pierce'},
+ bow:{rng:6,time:1,mult:.85,near:.6,tag:'pierce',col:'#e8d8b0',sfx:'shoot',verb:'Shoot',ic:'🏹'},
  staff:{rng:4,time:1,mult:.9,near:.9,tag:'arcane',col:'#ffb84a',sfx:'zap',verb:'Bolt',ic:'🔮',bolt:1}};
 const wpnOf=h=>{const id=h&&h.gear&&h.gear.weapon,k=id&&GEAR[id]&&GEAR[id].kind;return WPN[k]?k:'sword'};
 const wpnRanged=h=>h&&!(h.bear>0)&&WPN[wpnOf(h)].rng>1;
@@ -2314,7 +2314,7 @@ function wpnShoot(m){if(!canAct()||!wpnCan(m))return false;const now=performance
 function wpnAuto(){if(!canAct())return;if(!wpnRanged(P)){say('Walk into a foe to attack it.');return}
   const c=mons.filter(wpnCan).filter(m=>!m.obj||m.k==='barrel').sort((a,b)=>cheb(a.x,a.y,P.x,P.y)-cheb(b.x,b.y,P.x,P.y));
   const m=c.includes(wpnLast)?wpnLast:c.find(m=>!m.obj)||c[0];if(!m){say('No foe within '+WPN[wpnOf(P)].rng+' tiles in sight.');SFX.bump&&SFX.bump();return}wpnShoot(m)}
-const wpnInfoK=k=>k==='bow'?'Basic attack: an arrow, up to 6 tiles (70% point blank)':k==='staff'?'Basic attack: a bolt, up to 4 tiles':k==='dagger'?'Basic attack: quick stabs (30% less time)':'Basic attack: a sword blow, next to you';
+const wpnInfoK=k=>k==='bow'?'Basic attack: an arrow, up to 6 tiles (85%, 60% point blank)':k==='staff'?'Basic attack: a bolt, up to 4 tiles':k==='dagger'?'Basic attack: quick stabs, pierce (30% less time)':'Basic attack: a sword blow, next to you';
 const wpnInfo=h=>wpnInfoK(wpnOf(h));
 
 
@@ -3532,7 +3532,7 @@ const JOB_GEAR={
 const WPN_KIND={sword:'Sword',bow:'Bow',dagger:'Daggers',staff:'Staff'},ARM_WT={heavy:'Heavy',medium:'Medium',light:'Light',robe:'Robe'};
 const HERO_BASE={hp:32,atk:5,def:1,move:100,atkc:100,sight:6};
 // a job's drawback, if it has one
-const JOB_CON={ranger:'Point blank: arrows at a foe right next to you deal 70%'};
+const JOB_CON={ranger:'Point blank: arrows at a foe right next to you deal 60%'};
 const isMe=h=>!!(h&&h.hero&&!h.cid);
 const myJob=h=>(h&&(h.job||h.startJob))||'fighter';
 // the hero as the rest of the game sees him: an entry shaped like HEROES, built from his main job

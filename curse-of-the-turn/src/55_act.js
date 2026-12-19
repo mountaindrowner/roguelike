@@ -31,7 +31,7 @@ function follow(ox,oy){let prev=[ox,oy];for(const f of party){if(f===P||f.down)c
 function bump(m,dx,dy){P.lx=dx*.45;P.ly=dy*.45;jAttack(P,m,dx,dy);
   const frail=H.id==='ranger'?.7:1;
   if(P.bear>0){strike(m,1,'slash');for(const o of mons.slice())if(o!==m&&!o.dead&&!o.ally&&!o.obj&&cheb(o.x,o.y,P.x,P.y)<=1){strike(o,.7,'slash',{delay:.05,splash:1});later(.05,()=>burst(wx(o),wy(o),'#c8a070',5,60))}return}
-  strike(m,frail,'slash');
+  strike(m,frail,WPN[wpnOf(P)].tag||'slash');
   if(P.double&&!m.dead&&chance(P.double)){later(.09,()=>ftext(wx(P),wy(P)-24,'TWIN!','#ffd23a',.8));strike(m,frail,'slash',{delay:.09})}
   if(P.cleave)for(const o of mons.slice())if(o!==m&&!o.dead&&!o.ally&&o.k!=='barrel'&&cheb(o.x,o.y,P.x,P.y)<=1){strike(o,P.cleave,'slash',{delay:.05,splash:1});later(.05,()=>burst(wx(o),wy(o),'#fff',4,50))}}
 function pickup(){const it=itemAt(P.x,P.y);if(!it)return;
