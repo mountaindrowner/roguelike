@@ -66,7 +66,7 @@ const HEROES=[
  {id:'tiefling',race:'Tiefling',cls:'Warlock',spr:'tiefling',rar:1,hp:30,atk:5,def:1,move:100,atkc:100,sight:6,unlock:['kills',60,'Slay 60 monsters (all runs)'],
   pro:'Hellborn: immune to fire, burning and lava',con:'Cursed blood: potions heal 30% less',pas:['Soul Siphon','Every kill heals 2 HP.'],ab:['blast','hex','swap']},
  {id:'orc',race:'Half-Orc',cls:'Berserker',spr:'orc',rar:1,hp:42,atk:6,def:0,move:100,atkc:100,sight:5,unlock:['maxCombo',8,'Reach an x8 combo'],
-  pro:'Relentless: once per battle, survive a killing blow at 1 HP',con:'Reckless: no armour, -1 sight',pas:['Blood Frenzy','+1 attack for every 20% of HP you are missing.'],ab:['leap','rage','cleave']},
+  pro:'Relentless: once per battle, survive a killing blow at 1 HP',con:'Reckless: no armor, -1 sight',pas:['Blood Frenzy','+1 attack for every 20% of HP you are missing.'],ab:['leap','rage','cleave']},
  {id:'firbolg',race:'Firbolg',cls:'Druid',spr:'firbolg',rar:2,hp:40,atk:4,def:1,move:110,atkc:100,sight:6,unlock:['chests',8,'Open 8 chests (all runs)'],
   pro:'Hearty: +8 max HP',con:'Lumbering: moving costs 110 time',pas:['Overgrowth','Your spells grow tall grass. Standing in grass heals 1 HP a turn.'],ab:['thornwall','entangle','bear']},
  {id:'gnome',race:'Gnome',cls:'Chronomancer',spr:'gnome',rar:2,hp:24,atk:4,def:1,move:100,atkc:100,sight:6,unlock:['wins',1,'Win a run'],

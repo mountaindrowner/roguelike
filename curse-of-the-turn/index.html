@@ -460,6 +460,109 @@ h3{color:var(--gold);border-bottom-color:rgba(176,138,76,.3)}
  --plateoff:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAAZ0lEQVR42mNkgAJWJo7/DBSA3/9+MDIwMDAwwgxb3eFCiXkMoRV7GH7/+8HICDOspO/BNzEhBS5yDHv17sG3niIFrtCKPQwsMEExIQWuV+8efGOgEDAxUBmMGkhFA6kRw7RJ2NTOegBwhinSQcwjFgAAAABJRU5ErkJggg==);--plateoff-s:5;
 }
 /* frames:end */
+/* menus:2dhd — the menus as lit pixel art: the world behind goes out of focus, light motes drift up through the gap,
+   a lamp glows inside the glass where the pointer is, gold words are struck in relief, and one gold cursor marks your choice */
+.ov:not(#title),#panel{backdrop-filter:blur(6px) saturate(1.2) brightness(.72);-webkit-backdrop-filter:blur(6px) saturate(1.2) brightness(.72);
+ background:radial-gradient(ellipse at 50% 46%,rgba(255,190,110,.10),rgba(8,4,12,.25) 38%,rgba(8,4,12,.78) 100%)}
+.ov.on>.box,.ov.on>div{position:relative;z-index:1}
+canvas.hdfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mix-blend-mode:screen}
+/* the lamp in the glass, and a glint that runs along the frame as a window opens */
+.box,#dlg,.card{--lx:50%;--ly:0%}
+.box::after,#dlg::after{content:"";position:absolute;inset:8px;pointer-events:none;z-index:-1;mix-blend-mode:screen;
+ background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,214,150,.13),rgba(255,214,150,.04) 28%,transparent 55%)}
+.box{position:relative}#titleBox::before,#titleBox::after{display:none}
+.box::before,#dlg::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:3px;pointer-events:none;z-index:2;
+ background:linear-gradient(90deg,transparent,rgba(255,244,210,.95),transparent);background-size:30% 100%;background-repeat:no-repeat;
+ background-position:-40% 0;animation:glint 1.3s .15s cubic-bezier(.4,0,.2,1) both;filter:blur(.5px)}
+@keyframes glint{to{background-position:140% 0}}
+/* gold struck in relief */
+h2,#create h2,.hdet h2,.pdet h2,#perkT,#endBox h2,.card .nm,#panel h3,.mgrid h3{background:linear-gradient(180deg,#fff4cf 0%,#f2cf82 42%,#c48a38 72%,#8e5a20 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;
+ filter:drop-shadow(0 1px 0 #1a0a04) drop-shadow(0 0 10px rgba(255,196,96,.22))}
+#endBox h2{background:linear-gradient(180deg,#ffd6c8 0%,#ff7a5a 45%,#b8281a 80%,#5a0a06 100%);-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(0 1px 0 #1a0402) drop-shadow(0 0 18px rgba(255,70,40,.45));font-size:34px;letter-spacing:.06em;animation:endPulse 3s ease-in-out infinite alternate}
+@keyframes endPulse{to{filter:drop-shadow(0 1px 0 #1a0402) drop-shadow(0 0 28px rgba(255,70,40,.65))}}
+#panel h3,.mgrid h3{display:block;width:max-content;border:0;padding:0;margin:16px 0 8px;font-size:15px}
+#panel h3::after,.mgrid h3::after{content:"";display:block;height:1px;margin-top:3px;width:200%;background:linear-gradient(90deg,rgba(232,196,122,.55),transparent)}
+/* one gold cursor */
+.dopt,.mrow,.card,#endBox .btn{transition:transform .14s cubic-bezier(.2,.9,.3,1.3),filter .14s,box-shadow .14s}
+.dopt.nav{border-image-source:var(--sockon);transform:translateX(6px);box-shadow:0 0 18px rgba(255,216,119,.18);color:var(--goldhi)}
+.dopt.nav::before,.mrow.nav::before,#endBox .btn.nav::before{content:"";position:absolute;left:-14px;top:50%;width:7px;height:7px;margin-top:-4px;background:var(--goldhi);
+ transform:rotate(45deg);box-shadow:0 0 8px #ffd877,0 0 0 1px #3a2008;animation:navBob .7s ease-in-out infinite alternate}
+@keyframes navBob{to{left:-11px}}
+.dopt{position:relative}
+.card.nav{transform:translateY(-10px) scale(1.04);filter:brightness(1.12);box-shadow:0 14px 28px rgba(0,0,0,.5),0 0 26px rgba(255,216,119,.25)}
+#endBox .btn{position:relative}#endBox .btn.nav{filter:brightness(1.15);box-shadow:0 0 22px rgba(255,216,119,.35),0 4px 10px rgba(0,0,0,.4)}
+/* level-up cards tilt toward the pointer and catch the light */
+#cards{perspective:900px}
+.card{transform-style:preserve-3d;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:0;transition:opacity .2s;
+ background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,240,200,.28),transparent 45%)}
+.card.nav::before,.card:hover::before{opacity:1}
+.card .ic{filter:drop-shadow(0 6px 6px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(255,216,140,.2))}
+/* the panel: tabs lit like lanterns, a quiet hint along the foot */
+.tab.on{box-shadow:0 -6px 18px -6px rgba(255,216,119,.35);text-shadow:0 0 10px rgba(255,216,119,.4)}
+.tab .ico{transition:transform .15s}.tab.on .ico,.tab:hover .ico{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 0 6px rgba(255,216,119,.5))}
+.phint{flex:0 0 auto;text-align:center;font:600 10.5px var(--sans);letter-spacing:.18em;color:rgba(232,196,122,.55);padding:2px 0 2px;text-transform:uppercase}
+@media (pointer:coarse){.phint{display:none}}
+.pbody{scrollbar-width:thin;scrollbar-color:#6a5030 transparent}
+/* the pause menu: two columns of plates and switches */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 30px;max-width:720px;margin:0 auto}
+.mgrid section{display:flex;flex-direction:column;gap:6px}
+.mgrid h3{margin:6px 0 4px}
+.mrow{position:relative;font:inherit;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);cursor:pointer;
+ padding:9px 14px;background:none;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;text-align:left}
+.mrow i{font:600 11px var(--sans);font-style:normal;letter-spacing:.06em;color:var(--dim)}
+.mrow.go{border-image-source:var(--plate);color:#1e1008}.mrow.go i{color:#5a3a10}
+.mrow.nav{border-image-source:var(--sockon);color:var(--goldhi);transform:translateX(5px);box-shadow:0 0 16px rgba(255,216,119,.16)}
+.mrow.go.nav{border-image-source:var(--plate);color:#1e1008;filter:brightness(1.12)}
+.mrow[disabled]{opacity:.42;cursor:default}
+.mrow.sw i{min-width:42px;text-align:center;padding:2px 0;font-weight:800;color:#6a5a70;background:#0c0612;box-shadow:inset 0 0 0 1px #3a2a4c}
+.mrow.sw.on i{color:#1e1008;background:linear-gradient(#ffe39a,#d8a040);box-shadow:inset 0 0 0 1px #6a4210,0 0 10px rgba(255,216,119,.35)}
+.mgrid .vol{position:relative;width:100%;margin:0;grid-template-columns:96px 1fr 34px;padding:7px 12px;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated}
+.mgrid .vol span{text-align:left;color:var(--ink);font-weight:600;font-size:14px}
+.mgrid .vol.nav{border-image-source:var(--sockon)}
+.mgrid .vol input{-webkit-appearance:none;appearance:none;height:6px;background:linear-gradient(90deg,#d8a040 var(--p,50%),#1a0e24 var(--p,50%));box-shadow:0 0 0 1px #050208,inset 0 1px 0 rgba(0,0,0,.6);cursor:pointer}
+.mgrid .vol input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:16px;background:linear-gradient(#fff2c4,#d8a040);box-shadow:0 0 0 1px #3a2008,0 0 8px rgba(255,216,119,.5)}
+.mgrid .vol input::-moz-range-thumb{width:10px;height:16px;border:0;border-radius:0;background:linear-gradient(#fff2c4,#d8a040);box-shadow:0 0 0 1px #3a2008}
+#helpT{margin:14px auto 0;max-width:720px;font-size:13px;line-height:1.6;color:var(--dim);padding:10px 14px;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round}
+#helpT b{color:var(--ink)}
+/* choosing a path: the heroes stand in pools of light */
+#create .hc{position:relative;overflow:hidden;transition:transform .15s,filter .15s}
+#create .hc canvas{width:80px;height:80px;background:radial-gradient(ellipse at 50% 88%,rgba(255,214,140,.0),transparent 60%);transition:filter .2s}
+#create .hc.on canvas{background:radial-gradient(ellipse at 50% 92%,rgba(255,214,140,.35),rgba(255,214,140,.08) 45%,transparent 70%);filter:drop-shadow(0 0 8px rgba(255,216,119,.45));animation:heroBob 1.6s ease-in-out infinite alternate}
+#create .hc:not(.on){filter:saturate(.55) brightness(.78)}#create .hc:hover{filter:none;transform:translateY(-2px)}
+@keyframes heroBob{to{transform:translateY(-3px)}}
+.hgrid{grid-template-columns:repeat(2,118px)}
+#create h2{font-size:30px}
+/* falling: the world goes grey behind the words */
+body:has(#end.on) #cv{filter:grayscale(.9) brightness(.55) contrast(1.15);transition:filter 1.6s}
+#cv{transition:filter .4s}
+/* the map: an old chart under glass */
+#bigmap{border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.world{justify-content:center}
+@media (prefers-reduced-motion:reduce){.box::before,#dlg::before,.dopt.nav::before,.mrow.nav::before,#create .hc.on canvas,#endBox h2{animation:none}}
+/* the world chart */
+.wchart{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;grid-template-rows:auto 22px auto;align-items:center;justify-items:stretch;max-width:600px;margin:6px auto 8px}
+.wchart .wn{text-align:center;font:600 13px var(--serif);font-variant:small-caps;letter-spacing:.06em;padding:8px 6px;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;color:var(--ink)}
+.wchart .wn.unk{color:#5a4a66;letter-spacing:.2em}
+.wchart .wn.here{border-image-source:var(--sockon);color:var(--goldhi);box-shadow:0 0 18px rgba(255,216,119,.25);animation:herePulse 1.6s ease-in-out infinite alternate}
+@keyframes herePulse{to{box-shadow:0 0 26px rgba(255,216,119,.4)}}
+.wchart .wh{height:2px;background:repeating-linear-gradient(90deg,#b08a4c 0 4px,transparent 4px 8px)}
+.wchart .wv{width:2px;height:100%;justify-self:center;background:repeating-linear-gradient(180deg,#b08a4c 0 4px,transparent 4px 8px)}
+/* jobs: the level reads small and quiet, the role is a struck plate on the right */
+.jobc h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.jobc h3 small{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#bfa98a!important;-webkit-text-fill-color:#bfa98a}
+.jrole{margin-left:auto;align-self:center;font:800 10px var(--sans);letter-spacing:.12em;padding:3px 7px;color:#2a1606!important;-webkit-text-fill-color:#2a1606;
+ background:linear-gradient(#ffe7a6,#e0a73e);border:1px solid #7a4e18;box-shadow:0 0 10px rgba(255,200,100,.35)}
+.jobc.sub .jrole{background:linear-gradient(#d8ecff,#7fa6d6);border-color:#3c5a80;box-shadow:0 0 10px rgba(140,190,255,.3)}
+/* phones: the tabs stay on one line (they scroll if they must), and the place name gives way (it was clipped to a stub; the banner on entry and the Map tab carry it) */
+@media (max-width:480px){
+ #panel .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-left:6px;padding-right:6px}#panel .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:7px 7px 8px;font-size:12px;white-space:nowrap;flex:0 0 auto}.tab.x{padding:6px 6px}
+ #mid{display:none}
+}
+/* menus:2dhd end */
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud" style="display:none">
@@ -474,7 +577,7 @@ h3{color:var(--gold);border-bottom-color:rgba(176,138,76,.3)}
 <div id="saved">✔ saved</div>
 <div id="pad"><button data-k="w">🧪</button><button data-k="u">▲</button><button data-k="j">📜</button><button data-k="l">◀</button><button data-k="z">⏳</button><button data-k="r">▶</button><span></span><button data-k="d">▼</button><span></span></div>
 <button id="mute">sound: on</button>
-<div id="dock"><button data-d="journal" title="Journal (J)">📜<i>J</i></button><button data-d="party" title="Party (I)">🎒<i>I</i></button><button data-d="map" title="Map (M)">🗺<i>M</i></button><button data-d="sound" title="Sound">🔊</button><button data-d="menu" title="Menu (Esc)">☰</button></div>
+<div id="dock"><button data-d="journal" title="Journal (J)">📜<i>J</i></button><button data-d="party" title="Party (I)">🎒<i>I</i></button><button data-d="jobs" title="Jobs (K)">⚔<i>K</i></button><button data-d="map" title="Map (M)">🗺<i>M</i></button><button data-d="sound" title="Sound">🔊</button><button data-d="menu" title="Menu (Esc)">☰</button></div>
 <div id="abil" style="display:none"></div><div id="tip"></div><div id="info"></div><div id="tprompt"></div>
 <div id="dlg"><canvas id="dlgP" width="96" height="96"></canvas><div style="flex:1;min-width:0"><div id="dlgN"></div><div id="dlgT"></div><div id="dlgO"></div></div></div>
 <div class="ov" id="panel"><div class="box" id="pbox"></div></div>
@@ -1651,7 +1754,7 @@ const HEROES=[
  {id:'tiefling',race:'Tiefling',cls:'Warlock',spr:'tiefling',rar:1,hp:30,atk:5,def:1,move:100,atkc:100,sight:6,unlock:['kills',60,'Slay 60 monsters (all runs)'],
   pro:'Hellborn: immune to fire, burning and lava',con:'Cursed blood: potions heal 30% less',pas:['Soul Siphon','Every kill heals 2 HP.'],ab:['blast','hex','swap']},
  {id:'orc',race:'Half-Orc',cls:'Berserker',spr:'orc',rar:1,hp:42,atk:6,def:0,move:100,atkc:100,sight:5,unlock:['maxCombo',8,'Reach an x8 combo'],
-  pro:'Relentless: once per battle, survive a killing blow at 1 HP',con:'Reckless: no armour, -1 sight',pas:['Blood Frenzy','+1 attack for every 20% of HP you are missing.'],ab:['leap','rage','cleave']},
+  pro:'Relentless: once per battle, survive a killing blow at 1 HP',con:'Reckless: no armor, -1 sight',pas:['Blood Frenzy','+1 attack for every 20% of HP you are missing.'],ab:['leap','rage','cleave']},
  {id:'firbolg',race:'Firbolg',cls:'Druid',spr:'firbolg',rar:2,hp:40,atk:4,def:1,move:110,atkc:100,sight:6,unlock:['chests',8,'Open 8 chests (all runs)'],
   pro:'Hearty: +8 max HP',con:'Lumbering: moving costs 110 time',pas:['Overgrowth','Your spells grow tall grass. Standing in grass heals 1 HP a turn.'],ab:['thornwall','entangle','bear']},
  {id:'gnome',race:'Gnome',cls:'Chronomancer',spr:'gnome',rar:2,hp:24,atk:4,def:1,move:100,atkc:100,sight:6,unlock:['wins',1,'Win a run'],
@@ -2464,7 +2567,7 @@ function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=t
 function fill(t){return t.replace(/\{name\}/g,party[0]?party[0].name:'Traveller').replace(/\{cls\}/g,party[0]?hdOf(party[0]).cls:'')}
 function dlgOpts(){$('dlgP').classList.remove('speak');const node=dlgNode;if(!node)return;let opts=(node.o||[]).filter(o=>!o[2]||o[2]());if(!opts.length)opts=[[node.go!=null?'Continue':'Goodbye',node.go!=null?node.go:null]];
   $('dlgO').innerHTML=opts.map((o,i)=>'<button class="dopt" data-i="'+i+'"><span class="k">'+(i+1)+'</span>'+fill(typeof o[0]==='function'?o[0]():o[0])+'</button>').join('');
-  $('dlgO').querySelectorAll('.dopt').forEach(b=>b.onclick=e=>{e.stopPropagation();choose(+b.dataset.i)});dlgDone=true;dlg.opts=opts}
+  $('dlgO').querySelectorAll('.dopt').forEach(b=>b.onclick=e=>{e.stopPropagation();choose(+b.dataset.i)});dlgDone=true;dlg.opts=opts;navFresh()}
 function choose(i){if(!dlg)return;if(!dlgDone){finishType();return}const o=dlg.opts&&dlg.opts[i];if(!o)return;SFX.click();const nx=o[1];
   if(typeof nx==='function'){const r=nx();if(!dlg)return;if(r===undefined||r===null){closeDlg();return}showNode(r);return}showNode(nx)}
 function finishType(){dlgShown=dlgTxt.length;$('dlgT').innerHTML=fmt(dlgTxt);dlgOpts()}
@@ -2485,8 +2588,8 @@ function drawPortrait(c,img,tint){const g=c.getContext('2d');g.clearRect(0,0,c.w
   if(!img)return;img=Array.isArray(img)?img[0]:img;if(img.port)img=img.port;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}
 
 // ================= shops, the workbench, beds =================
-function shopNode(back,list,greet){return{t:greet||'Take a look.',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
-function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k].d+')':k==='pot'?'⚱ Potion':STRAT[k]?STRAT[k].i+' '+STRAT[k].n:MAT[k]?MAT[k][0]:k;return name+' · '+p+' gold'+(inv.gold<p?' (you have '+inv.gold+')':'')}
+function shopNode(back,list,greet){return{t:()=>(greet||'Take a look.')+' *You have '+inv.gold+' gold.*',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
+function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k].d.replace(/\.$/,'')+')':k==='pot'?'⚱ Potion':STRAT[k]?STRAT[k].i+' '+STRAT[k].n:MAT[k]?MAT[k][0]:k;return name+' · '+p+' gold'+(inv.gold<p?' (you have '+inv.gold+')':'')}
 function ownsGear(k){return inv.gear.includes(k)||party.some(h=>Object.values(h.gear).includes(k))||inv.bench.some(h=>Object.values(h.gear).includes(k))}
 function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return}inv.gold-=p;dispGold=inv.gold;SFX.buy();
   if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud()}
@@ -3103,7 +3206,7 @@ function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=
 // ================= the prologue on the Petal Road =================
 function prologue(){flags.prologue=2;flags.tut=0;qs.main=0;
   later(4.1,()=>story([['narr','Stone. Then a crack of light. Then breath.'],
-   ['narr','A road you do not know. Your armour is dust at your feet. Only rags are left.'],
+   ['narr','A road you do not know. Your armor is dust at your feet. Only rags are left.'],
    ['tock','You MOVED! You were stone, and you MOVED! Nobody comes back from Still!'],
    ['tock','I am Tock. Go on, {name}. Walk. I want to see it again.']],()=>renderQuestHud()))}
 
@@ -3580,7 +3683,7 @@ const hsprOf=h=>(HSPR[hdOf(h).spr]||HSPR.fighter)[0];
 // gear limits
 function gearOk(h,id){const g=GEAR[id];if(!g||!isMe(h)||g.slot==='charm')return true;const G=JOB_GEAR[myJob(h)]||JOB_GEAR.fighter;
   return g.slot==='weapon'?G.wpn.includes(g.kind):G.arm.includes(g.wt)}
-const gearKind=id=>{const g=GEAR[id];return g.slot==='weapon'?WPN_KIND[g.kind]||'':g.slot==='armor'?(ARM_WT[g.wt]||'')+' armour':'Charm'};
+const gearKind=id=>{const g=GEAR[id];return g.slot==='weapon'?WPN_KIND[g.kind]||'':g.slot==='armor'?(ARM_WT[g.wt]||'')+' armor':'Charm'};
 const gearWho=id=>Object.keys(JOB_GEAR).filter(j=>{const g=GEAR[id],G=JOB_GEAR[j];return g.slot==='weapon'?G.wpn.includes(g.kind):G.arm.includes(g.wt)}).map(j=>JOBS[j].n).join(', ');
 // the job's own gear of a tier: 'w' weapon or 'a' armour
 const gearPick=(s,t)=>{const h=[...party,...(inv.bench||[])].find(isMe),G=JOB_GEAR[myJob(h)]||JOB_GEAR.fighter,L=G[s];return L[Math.min(t,L.length-1)]};
@@ -3608,7 +3711,7 @@ const TUT=[
 const tutHero=()=>party.find(h=>!h.cid)||leader();
 const TUT_GEAR={fighter:'A sword, a shield and a mail coat',ranger:'A bow, a quiver and a green cloak',rogue:'Two knives and a dark hood',tiefling:'A walking staff and a winter robe'};
 const TUT_KIT={fighter:['sonsword','sonmail'],ranger:['sonbow','soncloak'],rogue:['sonknives','sonhood'],tiefling:['sonstaff','sonrobe']};
-function tutDress(){const h=tutHero();if(!h.rags)return;h.rags=0;for(const id of TUT_KIT[myJob(h)]||['sonsword','sonmail']){inv.gear.push(id);equip(h,id)}log('Equipped: '+(TUT_KIT[myJob(h)]||['sonsword','sonmail']).map(id=>GEAR[id].n).join(', ')+'. See your gear in the party panel.','#9cf');partySig='';SFX.level();flash('#fff',.25);burst(wx(h),wy(h)-8,'#ffd23a',24,90,-30);bigText('ARMED','#ffd23a',(TUT_GEAR[myJob(h)]||'Arms and armour')+', from the miller\'s son');renderQuestHud()}
+function tutDress(){const h=tutHero();if(!h.rags)return;h.rags=0;for(const id of TUT_KIT[myJob(h)]||['sonsword','sonmail']){inv.gear.push(id);equip(h,id)}log('Equipped: '+(TUT_KIT[myJob(h)]||['sonsword','sonmail']).map(id=>GEAR[id].n).join(', ')+'. See your gear in the party panel.','#9cf');partySig='';SFX.level();flash('#fff',.25);burst(wx(h),wy(h)-8,'#ffd23a',24,90,-30);bigText('ARMED','#ffd23a',(TUT_GEAR[myJob(h)]||'Arms and armor')+', from the miller\'s son');renderQuestHud()}
 const tutOn=()=>!!flags&&flags.tut!=null&&!flags.tut_done;
 const tutText=()=>{if(!tutOn()||!TUT[flags.tut])return null;const t=TUT[flags.tut].t;return typeof t==='function'?t():t};
 const tutGoal=()=>tutOn()&&TUT[flags.tut]?TUT[flags.tut].goal():null;
@@ -3673,7 +3776,7 @@ function rollPerks(minR){const out=[],luck=(P.lv>6?.04:0),n=3;
     for(;r>=0;r--){const pool=PERKS.filter(p=>p.r===r&&!out.includes(p)&&!(p.max&&(P.perks[p.id]||0)>=p.max));if(pool.length){out.push(pick(pool));break}}}
   return out}
 function drawCards(){const h=perkHero;$('cards').innerHTML=choices.map((p,i)=>'<button class="card r'+p.r+'" data-i="'+i+'"><span class="key">'+(i+1)+'</span>'+(h.perks[p.id]?'<span class="st">owned x'+h.perks[p.id]+'</span>':'')+'<div class="ic">'+p.i+'</div><div class="nm">'+p.n+'</div><div class="rar">'+RAR[p.r][0]+'</div><div class="ds">'+p.d+'</div></button>').join('');
-  $('cards').querySelectorAll('.card').forEach(b=>b.onclick=()=>pickPerk(+b.dataset.i));$('reroll').style.display='none';SFX.perk(Math.max(...choices.map(c=>c.r)))}
+  $('cards').querySelectorAll('.card').forEach(b=>b.onclick=()=>pickPerk(+b.dataset.i));requestAnimationFrame(()=>navFresh());$('reroll').style.display='none';SFX.perk(Math.max(...choices.map(c=>c.r)))}
 function pickPerk(i){const p=choices[i];if(!modal||!p||!perkHero)return;const h=perkHero,q=perkCur;withP(h,()=>{if(q&&q.pick)q.pick(p);else{p.f();P.perks[p.id]=(P.perks[p.id]||0)+1}});modal=false;perkHero=null;$('perks').classList.remove('on');undoSnap=null;perkCur=null;
   SFX.perk(p.r);const c=RAR[p.r][1];burst(wx(h),wy(h),c,34+p.r*20,160,50,2.2,.9);ring(wx(h),wy(h),c,36,3);ftext(wx(h),wy(h)-34,p.n.toUpperCase(),c,1.1,1.2);
   log((q&&q.pick?'The party gains ':h.name+' learns ')+p.n+' ('+p.d+')',c);hud();if(perkQ.length)later(.25,nextPerk)}
@@ -3781,37 +3884,50 @@ function drawPanel(){const tabs=[['journal','📜 Journal<kbd>J</kbd>'],['party'
     h+=(act.length?act.sort((a,b)=>(QUESTS[b].main?1:0)-(QUESTS[a].main?1:0)).map(k=>row(k,0)).join(''):'<div class="dim">No quests yet.</div>')+(done.length?'<h3>Done</h3>'+done.map(k=>row(k,1)).join(''):'');
     const open=BOUNTY.filter(b=>!flags[b.id+'_paid']&&flags.board_read);if(open.length)h+='<h3>Bounties</h3>'+open.map(b=>'<div class="qrow"><b>'+b.n+'</b><div>'+(flags['champ_'+b.map]?'Beaten! Claim it at the board.':b.t)+'</div></div>').join('')}
   else if(panelTab==='party'){const all=[...party,...inv.bench];panelHero=Math.min(panelHero,all.length-1);const q=all[panelHero],hd=hdOf(q);
-    h+='<div class="plist">'+all.map((x,i)=>'<button class="pbtn'+(i===panelHero?' on':'')+'" data-h="'+i+'"><canvas width="40" height="40"></canvas><span>'+esc(x.name)+(i>=party.length?'<small>at the inn</small>':'')+'</span></button>').join('')+'</div>';
-    h+='<div class="pdet"><h2>'+esc(q.name)+'</h2><div class="dim">'+hd.race+' '+hd.cls+' · Level '+q.lv+' · XP '+q.xp+'/'+q.next+'</div><div class="statg">'+[['HEALTH',Math.max(0,q.hp)+'/'+q.max],['ATTACK',q.atk],['DEFENCE',q.def],['CRIT',Math.round(q.crit*100)+'%'],['DODGE',Math.round(q.dodge*100)+'%'],['MOVE ⏱',q.move],['SIGHT',q.sight],['LEVEL',q.lv]].map(z=>'<div><small>'+z[0]+'</small><b>'+z[1]+'</b></div>').join('')+'</div>'+
-     '<div class="pro">+ '+hd.pro+'</div>'+(hd.con?'<div class="con">− '+hd.con+'</div>':'')+'<div class="pas"><b>'+hd.pas[0]+':</b> '+hd.pas[1]+'</div>'+(isMe(q)?'<div class="dim">As a '+hd.cls+': '+JOB_GEAR[myJob(q)].wpn.map(k=>WPN_KIND[k]).join(', ')+' · '+JOB_GEAR[myJob(q)].arm.map(k=>ARM_WT[k]).join(', ')+' armour · '+wpnInfo(q)+'</div>':'')+
+    if(all.length>1)h+='<div class="plist">'+all.map((x,i)=>'<button class="pbtn'+(i===panelHero?' on':'')+'" data-h="'+i+'"><canvas width="40" height="40"></canvas><span>'+esc(x.name)+(i>=party.length?'<small>at the inn</small>':'')+'</span></button>').join('')+'</div>';
+    h+='<div class="pdet"><h2>'+esc(q.name)+'</h2><div class="dim">'+hd.race+' '+hd.cls+' · Level '+q.lv+' · XP '+q.xp+'/'+q.next+'</div><div class="statg">'+[['HEALTH',Math.max(0,q.hp)+'/'+q.max],['ATTACK',q.atk],['DEFENSE',q.def],['CRIT',Math.round(q.crit*100)+'%'],['DODGE',Math.round(q.dodge*100)+'%'],['STEP TIME',q.move],['SIGHT',q.sight],['XP',q.xp+'/'+q.next]].map(z=>'<div><small>'+z[0]+'</small><b>'+z[1]+'</b></div>').join('')+'</div>'+
+     '<div class="pro">+ '+hd.pro+'</div>'+(hd.con?'<div class="con">− '+hd.con+'</div>':'')+'<div class="pas"><b>'+hd.pas[0]+':</b> '+hd.pas[1]+'</div>'+(isMe(q)?'<div class="dim">As a '+hd.cls+': '+JOB_GEAR[myJob(q)].wpn.map(k=>WPN_KIND[k]).join(', ')+' · '+JOB_GEAR[myJob(q)].arm.map(k=>ARM_WT[k]).join(', ')+' armor · '+wpnInfo(q)+'</div>':'')+
      '<h3>Gear</h3><div class="gearg">'+[['weapon','⚔'],['armor','🛡'],['charm','✦']].map(([sl,ic])=>{const g=q.gear[sl],opts=inv.gear.filter(id=>GEAR[id].slot===sl);return'<div class="gslot'+(g?' full':'')+'"><small>'+sl.toUpperCase()+'</small>'+(g?'<div class="gi">'+GEAR[g].ic+'</div><b>'+GEAR[g].n+'</b><div class="dim">'+gearKind(g)+'. '+GEAR[g].d+'</div><button class="mini" data-un="'+sl+'">Remove</button>':'<div class="gi empty">'+ic+'</div><div class="dim">Empty</div>')+opts.map(id=>gearOk(q,id)?'<button class="mini eq" data-eq="'+id+'" title="'+esc(gearKind(id)+'. '+GEAR[id].d)+'">Equip '+GEAR[id].ic+' '+GEAR[id].n+'</button>':'<button class="mini eq" disabled title="'+esc(gearKind(id)+'. '+GEAR[id].d)+'">'+GEAR[id].ic+' '+GEAR[id].n+' <small>'+gearWho(id)+'</small></button>').join('')+'</div>'}).join('')+'</div>'+
      '<h3>Abilities</h3>'+q.abs.map(a=>{const ab=AB[a.id];return'<div class="abd"><span class="i">'+ab.ic+'</span><div><b>'+ab.n+'</b> <small>'+tgtTxt(ab)+(ab.cd?' · CD '+ab.cd:'')+'</small><br>'+ab.d+'</div></div>'}).join('')+
      (Object.keys(q.perks).length?'<h3>Talents</h3>'+Object.entries(q.perks).map(([id,n])=>{const p=PERKS.find(z=>z.id===id);return'<span class="pk r'+p.r+'" title="'+esc(p.d)+'">'+p.i+' '+p.n+(n>1?' x'+n:'')+'</span>'}).join(' '):'')+
      (panelHero>0&&panelHero<party.length&&!combat?'<div style="margin-top:8px"><button class="mini" data-lead="1">Make leader</button></div>':'')+'</div>';
     h+='<h3>Pack</h3><div class="pack">⚱ Potions <b>'+inv.pot+'</b> · '+Object.keys(STRAT).map(k=>STRAT[k].i+' '+STRAT[k].n+' <b>'+inv[k]+'</b>').join(' · ')+'<br>'+Object.keys(MAT).map(k=>'<span title="'+esc(MAT[k][1])+'">'+MAT[k][0]+' <b>'+(inv.mat[k]||0)+'</b></span>').join(' · ')+'<br>Gold <b>'+inv.gold+'</b> · Turn-Stone <b>'+inv.stones+'/'+inv.stoneMax+'</b>'+(inv.gear.length?'<br>Spare gear: '+inv.gear.map(id=>GEAR[id].ic+' '+GEAR[id].n).join(', '):'')+'</div>'}
   else if(panelTab==='jobs')h+=jobsHtml();
-  else if(panelTab==='map'){h+='<div class="dim" style="text-align:center">'+esc(cur.name)+(cur.sub?' · '+esc(cur.sub):'')+'</div><canvas id="bigmap"></canvas><div class="legend"><span style="color:#7aff8a">■</span> party <span style="color:#f0c040">■</span> people <span style="color:#e0503a">■</span> foes <span style="color:#c8a0ff">■</span> ways out <span style="color:#ffd23a">■</span> chests</div>'+
-    '<h3>The world so far</h3><div class="world">'+['town','road','grove','capwood','keep'].map(id=>'<span class="'+(mstates[id]&&mstates[id].seen?'':'unk')+(cur.id===id?' here':'')+'">'+(mstates[id]&&mstates[id].seen?MAPS[id].name:'???')+'</span>').join('')+'</div><div class="dim">Tumbledown sits in the middle: the Grove to the west, the Capwood to the east, the Petal Road to the south. The road east is the Toll Gate.</div>'}
-  else if(panelTab==='menu'){h+='<div class="menu"><button class="btn" data-m="resume">Resume</button><button class="btn alt" data-m="save">Save game</button><button class="btn alt" data-m="load"'+(localStorage.getItem(SAVE_KEY)?'':' disabled')+'>Load last save</button><button class="btn alt" data-m="mute">Sound: '+(muted?'off':'on')+'</button>'+[['mus','Music'],['amb','World sound'],['sfx','Effects']].map(v=>'<label class="vol"><span>'+v[1]+'</span><input type="range" min="0" max="100" value="'+Math.round(SND[v[0]]*100)+'" data-v="'+v[0]+'"><output>'+Math.round(SND[v[0]]*100)+'</output></label>').join('')+'<button class="btn alt" data-m="tilt">Tilt-shift: '+(tiltOn?'on':'off')+'</button>'+[['shake','Screen shake'],['nums','Combat text'],['log','Messages']].map(o=>'<button class="btn alt" data-m="opt_'+o[0]+'">'+o[1]+': '+(GOPT[o[0]]?'on':'off')+'</button>').join('')+'<button class="btn alt" data-m="help">Controls</button><button class="btn alt" data-m="title">Quit to title</button></div><div id="helpT" class="dim" style="display:none;text-align:left;margin-top:10px">'+HELP+'</div>'}
-  $('pbox').innerHTML=h+'</div>';
+  else if(panelTab==='map'){h+='<div class="dim" style="text-align:center">'+esc(cur.name)+(cur.sub?' · '+esc(cur.sub):'')+'</div><canvas id="bigmap"></canvas><div class="legend"><span style="color:#7aff8a">■</span> party <span style="color:#f0c040">■</span> people <span style="color:#e0503a">■</span> foes <span style="color:#c8a0ff">■</span> ways out <span style="color:#5ae0ff">■</span> chests</div>'+
+    '<h3>The world so far</h3>'+worldChart()}
+  else if(panelTab==='menu'){const sv=localStorage.getItem(SAVE_KEY),ago=lastSave?Math.round((Date.now()-lastSave)/60000):null,sw=(k,n,on)=>'<button class="mrow sw'+(on?' on':'')+'" data-m="'+k+'"><span>'+n+'</span><i>'+(on?'ON':'OFF')+'</i></button>';
+    h+='<div class="mgrid"><section><h3>Game</h3><button class="mrow go" data-m="resume"><span>Resume</span><i>Esc</i></button><button class="mrow" data-m="save"><span>Save game</span><i>'+(ago==null?'':ago<1?'saved just now':'saved '+ago+' min ago')+'</i></button>'+
+     '<button class="mrow" data-m="load"'+(sv?'':' disabled')+'><span>Load last save</span><i>'+(sv?'':'none yet')+'</i></button><button class="mrow" data-m="help"><span>Controls</span><i>▾</i></button><button class="mrow" data-m="title"><span>Quit to title</span><i></i></button></section>'+
+     '<section><h3>Sound</h3>'+sw('mute','Sound',!muted)+[['mus','Music'],['amb','Ambience'],['sfx','Effects']].map(v=>'<label class="vol"><span>'+v[1]+'</span><input type="range" min="0" max="100" step="10" value="'+Math.round(SND[v[0]]*100)+'" data-v="'+v[0]+'" style="--p:'+Math.round(SND[v[0]]*100)+'%"><output>'+Math.round(SND[v[0]]*100)+'</output></label>').join('')+
+     '<h3>Display</h3>'+sw('tilt','Tilt-shift',tiltOn)+[['shake','Screen shake'],['nums','Combat text'],['log','Messages']].map(o=>sw('opt_'+o[0],o[1],GOPT[o[0]])).join('')+'</section></div><div id="helpT" style="display:none">'+HELP+'</div>'}
+  $('pbox').innerHTML=h+'</div><div class="phint">◂ ▸ tabs'+(panelTab==='menu'?' · ▴ ▾ choose · ⏎ select':' · ▴ ▾ scroll')+' · Esc close</div>';
   $('pbox').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='x')closePanel();else{panelTab=t;drawPanel()}});
   $('pbox').querySelectorAll('.pbtn').forEach(b=>{const all=[...party,...inv.bench],q=all[+b.dataset.h];drawPortrait(b.querySelector('canvas'),hsprOf(q));b.onclick=()=>{panelHero=+b.dataset.h;drawPanel()}});
   const cq=()=>[...party,...inv.bench][panelHero];
   $('pbox').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{equip(cq(),b.dataset.eq);SFX.buy();drawPanel();partySig=''});
   $('pbox').querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{unequip(cq(),b.dataset.un);SFX.click();drawPanel();partySig=''});
   $('pbox').querySelectorAll('[data-lead]').forEach(b=>b.onclick=()=>{const q=cq();party=[q,...party.filter(x=>x!==q)];setActor(q);SFX.sel();panelHero=0;drawPanel();partySig='';fov()});
-  $('pbox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m.startsWith('opt_')){const k=m.slice(4);GOPT[k]=GOPT[k]?0:1;try{localStorage.setItem('cott_opt',JSON.stringify(GOPT))}catch(e){}SFX.click();drawPanel();return}if(m==='resume')closePanel();if(m==='save'){autoSave(true);closePanel()}if(m==='load'){closePanel();loadGame()}if(m==='mute'){toggleMute();drawPanel()}if(m==='tilt'){toggleTilt();drawPanel()}if(m==='help')$('helpT').style.display='block';if(m==='title'){closePanel();toTitle()}});
-  $('pbox').querySelectorAll('[data-v]').forEach(r=>r.oninput=()=>{SND[r.dataset.v]=r.value/100;r.nextElementSibling.textContent=r.value;applyVol();if(r.dataset.v==='sfx')SFX.click()});
+  $('pbox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m.startsWith('opt_')){const k=m.slice(4);GOPT[k]=GOPT[k]?0:1;try{localStorage.setItem('cott_opt',JSON.stringify(GOPT))}catch(e){}SFX.click();drawPanel();return}if(m==='resume')closePanel();if(m==='save'){autoSave(true);closePanel()}if(m==='load'){closePanel();loadGame()}if(m==='mute'){toggleMute();drawPanel()}if(m==='tilt'){toggleTilt();drawPanel()}if(m==='help'){const e=$('helpT');e.style.display=e.style.display==='block'?'none':'block'}if(m==='title'){closePanel();ask('Quit to the title?',lastSave?'Anything since your last save is lost. The game saves itself when you rest and when you change places.':'Anything since your last save is lost.',[['Quit to title',()=>toTitle()],['Keep playing',null]])}});
+  $('pbox').querySelectorAll('[data-v]').forEach(r=>r.oninput=()=>{SND[r.dataset.v]=r.value/100;r.style.setProperty('--p',r.value+'%');r.nextElementSibling.textContent=r.value;applyVol();if(r.dataset.v==='sfx')SFX.click()});
+  if(panelTab==='menu')navFresh(true);
   if(panelTab==='jobs')jobsBind();
   if(panelTab==='map')drawBigMap()}
+// the places of Chapter One as they lie: Grove, Tumbledown and the Capwood across the top, the Petal Road and the Keep below
+function worldChart(){const here=(cur&&cur.id||'').split('#')[0],n=id=>{const s=mstates[id]&&mstates[id].seen;return'<span class="wn'+(s?'':' unk')+(here===id||(id==='town'&&['hall','inn','millhouse'].includes(here))?' here':'')+'">'+(s?esc(MAPS[id].name):'?  ?  ?')+'</span>'},h='<i class="wh"></i>',v='<i class="wv"></i>',o='<i></i>';
+  return'<div class="wchart">'+n('grove')+h+n('town')+h+n('capwood')+o+o+v+o+v+o+o+n('road')+h+n('keep')+'</div><div class="dim" style="text-align:center">The Petal Road runs east to the Keep, past the Tolling Gate. The Capwood\'s south path comes out there too.</div>'}
 function drawBigMap(){const c=$('bigmap');const s=Math.max(3,Math.min(12,Math.floor(Math.min((innerWidth-80)/MW,(innerHeight*.55)/MH))));c.width=MW*s;c.height=MH*s;const g=c.getContext('2d');g.fillStyle='#0a0705';g.fillRect(0,0,c.width,c.height);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!seen[y][x])continue;const m=map[y][x];g.fillStyle=m===1?'#4a3a2a':m===2?'#2e4a24':m===3?'#2a5a8a':m===4?'#8a5a3a':m===5?'#5a4a3a':pathTiles.some(p=>p[0]===x&&p[1]===y)?'#9a8060':'#4e5e3a';g.fillRect(x*s,y*s,s,s)}
-  for(const e of exits){g.fillStyle='#c8a0ff';g.fillRect(e.x*s,e.y*s,s,s)}
-  for(const it of items)if(seen[it.y][it.x]&&(it.k==='chest'||it.k==='hole')){g.fillStyle=it.k==='hole'?'#c8a0ff':'#ffd23a';g.fillRect(it.x*s,it.y*s,s,s)}
-  for(const n of npcs)if(!n.gone&&seen[n.y][n.x]){g.fillStyle='#f0c040';g.fillRect(n.x*s+1,n.y*s+1,s-2,s-2)}
-  for(const m of mons)if(!m.dead&&!m.obj&&vis[m.y][m.x]){g.fillStyle='#e0503a';g.fillRect(m.x*s+1,m.y*s+1,s-2,s-2)}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!seen[y][x])continue;const n=hash(x*7+3,y*13+5);if(n>.62){g.fillStyle='rgba(255,240,200,'+((n-.62)*.16).toFixed(3)+')';g.fillRect(x*s,y*s,s,s)}else if(n<.3){g.fillStyle='rgba(0,0,0,'+((.3-n)*.3).toFixed(3)+')';g.fillRect(x*s,y*s,s,s)}
+    if(s>=6&&map[y][x]!==3&&y+1<MH&&seen[y+1][x]&&map[y+1][x]===3){g.fillStyle='rgba(190,230,255,.35)';g.fillRect(x*s,(y+1)*s,s,1)}}
+  {const L=g.createLinearGradient(0,0,c.width,c.height);L.addColorStop(0,'rgba(255,220,160,.16)');L.addColorStop(.5,'rgba(255,220,160,0)');L.addColorStop(1,'rgba(10,6,20,.22)');g.fillStyle=L;g.fillRect(0,0,c.width,c.height);
+   const V=g.createRadialGradient(c.width/2,c.height/2,Math.min(c.width,c.height)*.35,c.width/2,c.height/2,Math.max(c.width,c.height)*.7);V.addColorStop(0,'rgba(0,0,0,0)');V.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=V;g.fillRect(0,0,c.width,c.height)}
+  g.shadowBlur=s*1.6;
+  for(const e of exits){g.fillStyle=g.shadowColor='#c8a0ff';g.fillRect(e.x*s,e.y*s,s,s)}
+  for(const it of items)if(seen[it.y][it.x]&&(it.k==='chest'||it.k==='hole')){g.fillStyle=g.shadowColor=it.k==='hole'?'#c8a0ff':'#5ae0ff';g.fillRect(it.x*s,it.y*s,s,s)}
+  for(const n of npcs)if(!n.gone&&seen[n.y][n.x]){g.fillStyle=g.shadowColor='#f0c040';g.fillRect(n.x*s+1,n.y*s+1,s-2,s-2)}
+  for(const m of mons)if(!m.dead&&!m.obj&&vis[m.y][m.x]){g.fillStyle=g.shadowColor='#e0503a';g.fillRect(m.x*s+1,m.y*s+1,s-2,s-2)}
   g.font='bold '+Math.max(9,s*1.4)+'px monospace';g.textAlign='center';for(const e of exits){if(!seen[e.y][e.x])continue}
-  for(const h of alive()){g.fillStyle='#7aff8a';g.fillRect(h.x*s,h.y*s,s,s)}}
+  for(const h of alive()){g.fillStyle=g.shadowColor='#7aff8a';g.shadowBlur=s*2.4;g.fillRect(h.x*s,h.y*s,s,s)}g.shadowBlur=0}
 const HELP='<b>Move</b>: arrows / WASD, or click a tile (you walk there one turn at a time).<br><b>Attack</b>: walk into a foe. <b>Abilities</b>: 1 2 3. <b>Potion</b>: Q. <b>Bombs, scrolls, stones</b>: 4 5 6.<br><b>Wait</b>: Space. <b>Undo</b>: U (uses a Turn-Stone charge). <b>Switch leader</b>: Tab (out of battle).<br><b>Look</b>: hover or click anything. <b>Talk</b>: walk into people.<br><b>Journal</b>: J. <b>Party and gear</b>: I. <b>Map</b>: M. <b>Menu</b>: Esc.<br><br>Every action costs time. In battle every hero and every monster has their own turn on one shared clock: the bar at the top shows who moves next. Red tiles show where a big attack will land next turn.';
 
 // ================= saving =================
@@ -3838,10 +3954,10 @@ function hideTitle(){$('title').classList.remove('on');$('create').classList.rem
 function showCreate(){$('title').classList.remove('on');$('create').classList.add('on');renderCreate()}
 function renderCreate(){const id=STARTERS[selH],J=JOBS[id],h=HD(id),G=JOB_GEAR[id];const nm=$('heroName')?$('heroName').value:'';
   $('createBox').innerHTML='<h2>Choose your path</h2><div class="dim" style="text-align:center;margin:-4px 0 8px">One hero. The path you start on is only the first: the others are taught at the inn.</div><div class="hwrap"><div class="hgrid">'+STARTERS.map((q,i)=>'<button class="hc'+(i===selH?' on':'')+'" data-i="'+i+'" style="--rc:#f0c040"><canvas width="64" height="64"></canvas><b>'+JOBS[q].n+'</b><small>'+JOB_GEAR[q].wpn.map(k=>WPN_KIND[k]).join('')+'</small></button>').join('')+'</div>'+
-   '<div class="hdet"><h2>The '+J.n+'</h2><div class="dim">'+J.d+'</div><div class="sts">HP <b>'+HERO_BASE.hp+'</b> · ATK <b>'+HERO_BASE.atk+'</b> · DEF <b>'+HERO_BASE.def+'</b> · Weapon <b>'+G.wpn.map(k=>WPN_KIND[k]).join(', ')+'</b> · Armour <b>'+G.arm.map(k=>ARM_WT[k]).join(', ')+'</b></div><div class="pro">+ As main job: '+J.main[0]+'</div>'+'<div class="dim">'+wpnInfoK(GEAR[G.w[0]].kind)+'.</div>'+(JOB_CON[id]?'<div class="con">− '+JOB_CON[id]+'</div>':'')+'<div class="pas" title="'+esc(h.pas[1])+'"><b>'+h.pas[0]+'</b> <small class="dim">'+esc(h.pas[1])+'</small></div>'+
+   '<div class="hdet"><h2>The '+J.n+'</h2><div class="dim">'+J.d+'</div><div class="sts">HP <b>'+HERO_BASE.hp+'</b> · ATK <b>'+HERO_BASE.atk+'</b> · DEF <b>'+HERO_BASE.def+'</b> · Weapon <b>'+G.wpn.map(k=>WPN_KIND[k]).join(', ')+'</b> · Armor <b>'+G.arm.map(k=>ARM_WT[k]).join(', ')+'</b></div><div class="pro">+ As main job: '+J.main[0]+'</div>'+'<div class="dim">'+wpnInfoK(GEAR[G.w[0]].kind)+'.</div>'+(JOB_CON[id]?'<div class="con">− '+JOB_CON[id]+'</div>':'')+'<div class="pas" title="'+esc(h.pas[1])+'"><b>'+h.pas[0]+'</b> <small class="dim">'+esc(h.pas[1])+'</small></div>'+
    '<div class="abchips">'+J.ab.map(a=>'<span class="abchip" title="'+esc(AB[a].n+': '+AB[a].d)+'"><span class="i">'+AB[a].ic+'</span>'+AB[a].n+(AB[a].cd?'<small>'+AB[a].cd+'</small>':'')+'</span>').join('')+'</div>'+
    '</div></div>'+
-   '<div style="text-align:center;margin-top:12px"><label class="dim">Name </label><input id="heroName" maxlength="14" value="'+esc(nm||pick(['Wren','Tamsin','Rook','Ash','Briar','Sable','Fen','Corin']))+'"><br><button class="btn" id="goB">Begin [Enter]</button><button class="btn alt" id="backB">Back</button></div>';
+   '<div style="text-align:center;margin-top:12px"><label class="dim">Name </label><input id="heroName" maxlength="14" value="'+esc(nm||pick(['Wren','Tamsin','Rook','Ash','Briar','Sable','Fen','Corin']))+'"><br><button class="btn" id="goB">Begin [Enter]</button><button class="btn alt" id="backB">Back [Esc]</button></div>';
   $('createBox').querySelectorAll('.hc').forEach(b=>{const q=STARTERS[+b.dataset.i];drawPortrait(b.querySelector('canvas'),(HSPR[JOB_LOOK[q]]||HSPR.fighter)[0]);b.onclick=()=>{selH=+b.dataset.i;SFX.tick();renderCreate()}});
   $('goB').onclick=()=>newGame();$('backB').onclick=()=>{$('create').classList.remove('on');renderTitle();$('title').classList.add('on')}}
 const newStats=()=>({turns:0,battles:0,kills:0,chests:0,gold:0,elites:0,slams:0,ff:0,maxCombo:0,crafted:0,nights:0});
@@ -3851,8 +3967,8 @@ function startChapter(name){
   clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];WND=null;state='play';showHud(true);partySig='';abSig='';
   for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];loadMap('road','start');party[0].wake=T;cutscene='wake';later(4,()=>{if(cutscene==='wake')cutscene=null});hud()}
 function gameOver(){if(state==='title')return;if(WND){windFall();return}state='over';targeting=null;travel=null;hideInfo();tPrompt();const has=!!localStorage.getItem(SAVE_KEY);
-  $('endBox').innerHTML='<h2 style="color:#ff6a5a">THE HOUR TAKES YOU</h2><div class="sub">Your whole party has fallen, the last to '+esc(killer)+'. Stone creeps in at the edges of the world...</div><div class="sub">...but the Turn-Stone remembers where you last rested.</div>'+(has?'<button class="btn" id="ldB">Wake at your last save</button>':'')+'<button class="btn alt" id="ttB">Title</button>';
-  $('end').classList.add('on');if(has)$('ldB').onclick=()=>{$('end').classList.remove('on');loadGame()};$('ttB').onclick=()=>toTitle()}
+  $('endBox').innerHTML='<h2 style="color:#ff6a5a">THE HOUR TAKES YOU</h2><div class="sub">'+(party.length>1?'Your whole party has fallen, the last to ':'You have fallen to ')+esc(killer)+'. Stone creeps in at the edges of the world...</div><div class="sub">'+(has?'...but the Turn-Stone remembers where you last rested.':'...and nothing remembers where you rested. Begin again.')+'</div>'+(has?'<button class="btn" id="ldB">Wake at your last save</button>':'<button class="btn" id="nwB">Begin again</button>')+'<button class="btn alt" id="ttB">Title</button>';
+  $('end').classList.add('on');navFresh();if(has)$('ldB').onclick=()=>{$('end').classList.remove('on');loadGame()};else $('nwB').onclick=()=>{toTitle();showCreate()};$('ttB').onclick=()=>toTitle()}
 
 // the hour as a little arc: the sun climbs it by day, the moon by night
 function dialSvg(){const m=minuteOf()%1440,day=m>=360&&m<1260,f=day?(m-360)/900:((m-1260+1440)%1440)/540,x=4+f*38,y=12-Math.sin(f*Math.PI)*9;
@@ -3895,6 +4011,60 @@ function icoSwap(root){if(root.nodeType===3){icoNode(root);return}if(root.nodeTy
   icoSwap(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')icoNode(m.target);else m.addedNodes.forEach(icoSwap)}})
     .observe(document.body,{childList:true,subtree:true,characterData:true})})();
+
+// ================= menus: one cursor for every list =================
+// Whatever list is on top (dialogue answers, level-up cards, the pause menu, the fallen screen) has one gold cursor.
+// Arrow keys or WASD move it, Enter or Space picks, and the mouse moves the same cursor, so keys and mouse never disagree.
+const NAV={list:null,i:0,t:0};
+const navOn=id=>$(id).classList.contains('on');
+function navList(){
+  if(navOn('end'))return[...$('endBox').querySelectorAll('button')];
+  if(navOn('perks'))return[...$('cards').querySelectorAll('.card')];
+  if(dlg)return dlgDone?[...$('dlgO').querySelectorAll('.dopt')]:null;
+  if(panelTab==='menu')return[...$('pbox').querySelectorAll('.mrow:not([disabled]),.vol')];
+  return null}
+// mark item i of the list on top; keep the place when the same list is redrawn
+function navSet(list,i,keep,still){if(!list||!list.length){NAV.list=null;return}
+  if(keep&&NAV.list&&NAV.list.length===list.length)i=NAV.i;NAV.list=list;NAV.i=(i+list.length)%list.length;NAV.t=performance.now();
+  list.forEach((b,j)=>b.classList.toggle('nav',j===NAV.i));const b=list[NAV.i];if(b&&b.scrollIntoView&&!keep&&!still)b.scrollIntoView({block:'nearest'})}
+function navFresh(keep){const L=navList();if(L)navSet(L,0,keep)}
+function navMove(d){const L=navList();if(!L||!L.length)return false;const same=NAV.list&&NAV.list.length===L.length&&NAV.list.every((b,j)=>b===L[j]);
+  navSet(L,same?NAV.i+d:0);try{SFX.tick()}catch(e){}return true}
+function navPick(){const L=navList();if(!L||!L.length)return false;const same=NAV.list&&NAV.list.length===L.length&&NAV.list[0]===L[0];const b=L[same?NAV.i:0];
+  if(!b||b.classList.contains('vol'))return false;b.click();return true}
+// a volume row under the cursor: left and right change it by a tenth
+function navSlide(d){const b=NAV.list&&NAV.list[NAV.i];if(!b||!b.classList.contains('vol')||!b.isConnected)return false;const r=b.querySelector('input');
+  r.value=Math.max(0,Math.min(100,+r.value+d*10));r.dispatchEvent(new Event('input'));return true}
+// the mouse moves the same cursor
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('.dopt,.card,#endBox button,.mrow,.vol');if(!t)return;const L=navList();if(!L)return;const i=L.indexOf(t);if(i>=0&&!(NAV.list&&NAV.list[NAV.i]===t))navSet(L,i,false,true)});
+// the panel's tabs, in order, for left and right
+const PANEL_TABS=['journal','party','jobs','map','menu'];
+function panelStep(d){const i=PANEL_TABS.indexOf(panelTab);panelTab=PANEL_TABS[(i+d+PANEL_TABS.length)%PANEL_TABS.length];try{SFX.tick()}catch(e){}drawPanel()}
+
+// ================= the 2D-HD light on the menus =================
+// While a window is open, soft motes of light drift up through the blurred world behind it (drawn on a canvas set
+// into that window's backdrop), and the glass of the window is lit by a lamp that follows the pointer.
+const HDFX={cv:null,g:null,host:null,p:[],last:0,raf:0};
+function hdfxHost(){for(const id of['end','perks','create','panel'])if(navOn(id))return $(id);return null}
+function hdfxTick(t){HDFX.raf=0;const host=hdfxHost();if(!host){if(HDFX.cv&&HDFX.cv.parentNode)HDFX.cv.remove();HDFX.host=null;return}
+  if(!HDFX.cv){HDFX.cv=document.createElement('canvas');HDFX.cv.className='hdfx';HDFX.g=HDFX.cv.getContext('2d')}
+  if(HDFX.host!==host){host.insertBefore(HDFX.cv,host.firstChild);HDFX.host=host;HDFX.p=[]}
+  const c=HDFX.cv,W=Math.ceil(innerWidth/2),H=Math.ceil(innerHeight/2);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+  const dt=Math.min(.05,(t-(HDFX.last||t))/1000);HDFX.last=t;const g=HDFX.g,P=HDFX.p,grey=host.id==='end';
+  while(P.length<46)P.push({x:Math.random()*W,y:Math.random()*H,v:6+Math.random()*16,r:.6+Math.random()*1.8,ph:Math.random()*6.3,a:.25+Math.random()*.6});
+  g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  for(const m of P){m.y-=m.v*dt;m.ph+=dt*1.3;m.x+=Math.sin(m.ph)*6*dt;if(m.y<-8){m.y=H+8;m.x=Math.random()*W}
+    const tw=.55+.45*Math.sin(m.ph*2.1),a=m.a*tw*Math.min(1,(H-m.y)/60),r=m.r*3;
+    const gr=g.createRadialGradient(m.x,m.y,0,m.x,m.y,r);gr.addColorStop(0,grey?'rgba(220,210,230,'+a+')':'rgba(255,226,160,'+a+')');gr.addColorStop(1,'rgba(255,200,120,0)');
+    g.fillStyle=gr;g.fillRect(m.x-r,m.y-r,r*2,r*2)}
+  g.globalCompositeOperation='source-over';HDFX.raf=requestAnimationFrame(hdfxTick)}
+function hdfxWake(){if(!HDFX.raf)HDFX.raf=requestAnimationFrame(hdfxTick)}
+new MutationObserver(hdfxWake).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+// the lamp: the pointer's place inside a window, as --lx/--ly on that window
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.box,#dlg,.card');if(!b)return;const r=b.getBoundingClientRect();
+  b.style.setProperty('--lx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');b.style.setProperty('--ly',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  if(b.classList.contains('card')){const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform='translateY(-10px) scale(1.04) rotateY('+(x*14).toFixed(1)+'deg) rotateX('+(-y*12).toFixed(1)+'deg)'}},{passive:true});
+document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.card');if(b&&!b.contains(e.relatedTarget))b.style.transform=''},{passive:true});
 
 // ================= terrain: nothing in nature is drawn with a ruler =================
 // Paths fray into the grass and the grass creeps back over them. Walls crumble at the edges, cliffs show
@@ -5570,12 +5740,17 @@ const KM={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1
 function toggleMute(){muted=!muted;$('mute').textContent='sound: '+(muted?'off':'on');if(typeof dockSync==='function')dockSync()}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='prologue'){ltKey(k,e);return}
   if(e.target&&e.target.tagName==='INPUT'){if(k==='enter'){newGame();e.preventDefault()}return}
-  if($('create').classList.contains('on')){if(k==='arrowright'||k==='d'){selH=(selH+1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='arrowleft'||k==='a'){selH=(selH+STARTERS.length-1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='enter'){newGame();e.preventDefault()}return}
+  if($('create').classList.contains('on')){if(k==='escape'){$('backB').click();e.preventDefault();return}if(k==='arrowdown'||k==='s'||k==='arrowup'||k==='w'){selH=(selH+2)%STARTERS.length;SFX.tick();renderCreate();e.preventDefault()}if(k==='arrowright'||k==='d'){selH=(selH+1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='arrowleft'||k==='a'){selH=(selH+STARTERS.length-1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='enter'){newGame();e.preventDefault()}return}
   if(state==='title'){if(!$('create').classList.contains('on')){introKey(k,e);return}if(k==='enter'){if(localStorage.getItem(SAVE_KEY))loadGame();else showCreate();e.preventDefault()}return}
-  if($('end').classList.contains('on')){if(k==='enter'){const b=$('endBox').querySelector('button');if(b)b.click();e.preventDefault()}return}
-  if(dlg){e.preventDefault();if(k===' '||k==='enter'){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0)}else if(/^[1-9]$/.test(k))choose(+k-1);else if(k==='escape'&&dlgDone&&(!dlg.opts||dlg.opts.length===1))choose(0);return}
-  if($('perks').classList.contains('on')){if(k&&'1234'.includes(k))pickPerk(+k-1);e.preventDefault();return}
-  if(panelTab){if(k==='escape'||(k==='j'&&panelTab==='journal')||(k==='i'&&panelTab==='party')||(k==='m'&&panelTab==='map')||(k==='k'&&panelTab==='jobs'))closePanel();else if(k==='k'){panelTab='jobs';drawPanel()}else if(k==='j'){panelTab='journal';drawPanel()}else if(k==='i'){panelTab='party';drawPanel()}else if(k==='m'){panelTab='map';drawPanel()}e.preventDefault();return}
+  const nUp=k==='arrowup'||k==='w',nDn=k==='arrowdown'||k==='s',nLf=k==='arrowleft'||k==='a',nRt=k==='arrowright'||k==='d',nGo=k==='enter'||k===' ';
+  if($('end').classList.contains('on')){if(nUp||nLf)navMove(-1);else if(nDn||nRt)navMove(1);else if(nGo)navPick();e.preventDefault();return}
+  if(dlg){e.preventDefault();if(dlgDone&&(nUp||nDn)){navMove(nUp?-1:1);return}if(k===' '||k==='enter'){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);else if(performance.now()-NAV.t>250)navPick()}else if(/^[1-9]$/.test(k))choose(+k-1);else if(k==='escape'&&dlgDone&&(!dlg.opts||dlg.opts.length===1))choose(0);return}
+  if($('perks').classList.contains('on')){if(k&&'1234'.includes(k))pickPerk(+k-1);else if(nLf||nUp)navMove(-1);else if(nRt||nDn)navMove(1);else if(nGo&&performance.now()-NAV.t>250)navPick();e.preventDefault();return}
+  if(panelTab){if(panelTab==='menu'&&(nUp||nDn)){navMove(nUp?-1:1);e.preventDefault();return}if(panelTab==='menu'&&(nLf||nRt)&&navSlide(nRt?1:-1)){e.preventDefault();return}
+    if(panelTab==='menu'&&nGo){navPick();e.preventDefault();return}
+    if(nLf||nRt||k==='q'||k==='e'||k==='tab'){panelStep(nRt||k==='e'||(k==='tab'&&!e.shiftKey)?1:-1);e.preventDefault();return}
+    if(nUp||nDn){const b=$('pbox').querySelector('.pbody');if(b)b.scrollBy(0,nUp?-60:60);e.preventDefault();return}
+    if(k==='escape'||(k==='j'&&panelTab==='journal')||(k==='i'&&panelTab==='party')||(k==='m'&&panelTab==='map')||(k==='k'&&panelTab==='jobs'))closePanel();else if(k==='k'){panelTab='jobs';drawPanel()}else if(k==='j'){panelTab='journal';drawPanel()}else if(k==='i'){panelTab='party';drawPanel()}else if(k==='m'){panelTab='map';drawPanel()}e.preventDefault();return}
   if(state!=='play'||modal)return;
   if(k==='escape'){if(targeting)cancelTarget();else if(pinned||travel){hideInfo();travel=null}else openPanel('menu');return}
   if(k==='j'){openPanel('journal');return}if(k==='i'){openPanel('party');return}if(k==='m'){openPanel('map');return}if(k==='k'){openPanel('jobs');return}
@@ -5675,7 +5850,7 @@ function introBuild(){const S=Math.max(2,Math.round(Math.min(innerHeight,innerWi
   const I=Object.assign(INTRO,{S,W,H,N,HT:new Float32Array(N),MT:new Uint8Array(N),MI:new Int8Array(N).fill(-1),NX:new Float32Array(N),NY:new Float32Array(N),NZ:new Float32Array(N),AO:new Float32Array(N),MS:new Uint8Array(N),BA:new Float32Array(N),BM:new Float32Array(N),VG:new Float32Array(N),vgOK:0,layers:[],page:'main',pending:null,dirty:null,info:[],infoK:-1,lastMin:-1});
   const{HT,MT}=I;
   // layout: the clock, two title lines and the choices packed into as few rows as fit
-  const GR=16,MF=11;I.has=!!localStorage.getItem(SAVE_KEY);const labels=I.has?['CONTINUE','NEW GAME','PATHS','OPTIONS']:['NEW GAME','PATHS','OPTIONS'];
+  const GR=16,MF=11;I.has=!!localStorage.getItem(SAVE_KEY);const labels=I.has?['CONTINUE','NEW GAME','OPTIONS']:['NEW GAME','OPTIONS'];
   const mw=labels.map(s=>{const T=inText(s,MF,1.5);return T.x1-T.x0+1}),rows=[];{let cur=[],cw=0;labels.forEach((s,k)=>{if(cur.length&&cw+16+mw[k]>W*.9){rows.push(cur);cur=[];cw=0}cw+=(cur.length?16:0)+mw[k];cur.push(k)});rows.push(cur)}
   const menuH=rows.length*(MF+8);let R=74,TF,ccy,t1y,t2y,my;
   for(;R>30;R--){TF=Math.max(15,Math.min(26,Math.round(R*.36)));ccy=Math.round(Math.max(10,H*.04)+R+18);t1y=ccy+R*.66;t2y=t1y+TF*1.02;my=t2y+TF*.62+14;

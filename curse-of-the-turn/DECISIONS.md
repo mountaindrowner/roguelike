@@ -306,3 +306,32 @@ From the research in `MUSIC_RESEARCH.md`, recommendations 1 to 5, plus the missi
 - **Knot untied:** the cue plays as you climb out of a cleared Knot, and the outside music waits for it.
 - **One shared night track** for now, as recommended. Day and night versions per place can come later, town first.
 - **Levels:** place tracks sit at about −16.5 LUFS, night at −18.5, battle at −14, so fights stand out. Raw takes are in `/home/user/out/music3/`.
+
+## Menus: logic and the 2D-HD pass
+
+An audit of every menu with screenshots (desktop and phone) found these problems, now fixed:
+
+**Logic**
+- **One way to start.** The title had both NEW GAME and PATHS, which led to the same choice of path. PATHS is gone: the title reads CONTINUE / NEW GAME / OPTIONS (CONTINUE only with a save).
+- **The Menu tab is a real menu**, in three sections. *Game*: Resume, Save, Load last save (shows how long ago, or "none yet"), Controls, Quit to title (asks first). *Sound*: on/off plus Music, Ambience and Effects sliders. *Display*: Tilt-shift, Screen shake, Combat text and Messages as ON/OFF switches.
+- **Every menu works from the keyboard** with one gold cursor: dialogue options, talent cards, the game-over buttons and the Menu tab (arrows or WASD to move, Enter or Space to choose, left and right on a slider). Left/right, Q/E and Tab/Shift+Tab step through the panel tabs. Up and down scroll the other tabs. Esc backs out of the create screen. A short hint at the foot of the panel lists the keys (hidden on touch screens).
+- **Dialogue:** Space finishes the typing first. Once the text is done, Space or Enter takes a lone option ("Continue") at once. With several options it chooses the one under the cursor, but only 250 ms after the cursor last moved, so mashing Space through text cannot buy something by accident.
+- **Jobs on the dock** (K), next to Party.
+- **Party tab:** the companion roster shows only when there is more than one hero. LEVEL was listed twice; it now appears once, with XP. "MOVE ⏱" is now STEP TIME.
+- **One spelling:** armor and defense throughout the player-facing text.
+- **The shop says how much gold you have.**
+- **Game over** speaks to one hero as "you". With no save it says so and offers "Begin again" (straight to the create screen) instead of a dead Load button.
+- **Map:** chests are cyan, so they no longer match the yellow people. "The world so far" is a small chart of how the places join: Grove, Tumbledown and Capwood on top, the Petal Road under Tumbledown, the Keep under Capwood. Places you haven't found show as "? ? ?", and the place you're in pulses.
+
+**The 2D-HD look** (`/* menus:2dhd */` in `shell.html`, `src/81b_menus.js`)
+- When a menu opens, the world behind goes soft (blur, a little more colour, darker), with a warm vignette. The title screen is excluded: it is its own lit scene.
+- Light motes drift up through every open menu on their own canvas (grey on the game-over screen).
+- A lamp glows inside each window where the pointer is, and a glint runs along the top of the frame as it opens.
+- Headings are struck in gold relief. The game-over heading is red and pulses.
+- Talent cards tilt toward the pointer and catch a glare.
+- The gold cursor is a bobbing diamond plus a lit border; it follows the mouse too, so mouse and keys never disagree.
+- The hero you're choosing stands in a pool of light and breathes; the others are dimmed.
+- The map has per-tile texture, a water edge, light from the top left, and glowing markers.
+- Everything that moves respects reduced motion.
+
+**Phones:** the panel tabs stay on one line. The place name and clock at the top of the HUD are hidden on screens under 480 px: they were clipped to "Tu…", and the banner on entry and the Map tab carry the name.

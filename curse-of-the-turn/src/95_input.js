@@ -4,12 +4,17 @@ const KM={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1
 function toggleMute(){muted=!muted;$('mute').textContent='sound: '+(muted?'off':'on');if(typeof dockSync==='function')dockSync()}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='prologue'){ltKey(k,e);return}
   if(e.target&&e.target.tagName==='INPUT'){if(k==='enter'){newGame();e.preventDefault()}return}
-  if($('create').classList.contains('on')){if(k==='arrowright'||k==='d'){selH=(selH+1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='arrowleft'||k==='a'){selH=(selH+STARTERS.length-1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='enter'){newGame();e.preventDefault()}return}
+  if($('create').classList.contains('on')){if(k==='escape'){$('backB').click();e.preventDefault();return}if(k==='arrowdown'||k==='s'||k==='arrowup'||k==='w'){selH=(selH+2)%STARTERS.length;SFX.tick();renderCreate();e.preventDefault()}if(k==='arrowright'||k==='d'){selH=(selH+1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='arrowleft'||k==='a'){selH=(selH+STARTERS.length-1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='enter'){newGame();e.preventDefault()}return}
   if(state==='title'){if(!$('create').classList.contains('on')){introKey(k,e);return}if(k==='enter'){if(localStorage.getItem(SAVE_KEY))loadGame();else showCreate();e.preventDefault()}return}
-  if($('end').classList.contains('on')){if(k==='enter'){const b=$('endBox').querySelector('button');if(b)b.click();e.preventDefault()}return}
-  if(dlg){e.preventDefault();if(k===' '||k==='enter'){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0)}else if(/^[1-9]$/.test(k))choose(+k-1);else if(k==='escape'&&dlgDone&&(!dlg.opts||dlg.opts.length===1))choose(0);return}
-  if($('perks').classList.contains('on')){if(k&&'1234'.includes(k))pickPerk(+k-1);e.preventDefault();return}
-  if(panelTab){if(k==='escape'||(k==='j'&&panelTab==='journal')||(k==='i'&&panelTab==='party')||(k==='m'&&panelTab==='map')||(k==='k'&&panelTab==='jobs'))closePanel();else if(k==='k'){panelTab='jobs';drawPanel()}else if(k==='j'){panelTab='journal';drawPanel()}else if(k==='i'){panelTab='party';drawPanel()}else if(k==='m'){panelTab='map';drawPanel()}e.preventDefault();return}
+  const nUp=k==='arrowup'||k==='w',nDn=k==='arrowdown'||k==='s',nLf=k==='arrowleft'||k==='a',nRt=k==='arrowright'||k==='d',nGo=k==='enter'||k===' ';
+  if($('end').classList.contains('on')){if(nUp||nLf)navMove(-1);else if(nDn||nRt)navMove(1);else if(nGo)navPick();e.preventDefault();return}
+  if(dlg){e.preventDefault();if(dlgDone&&(nUp||nDn)){navMove(nUp?-1:1);return}if(k===' '||k==='enter'){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);else if(performance.now()-NAV.t>250)navPick()}else if(/^[1-9]$/.test(k))choose(+k-1);else if(k==='escape'&&dlgDone&&(!dlg.opts||dlg.opts.length===1))choose(0);return}
+  if($('perks').classList.contains('on')){if(k&&'1234'.includes(k))pickPerk(+k-1);else if(nLf||nUp)navMove(-1);else if(nRt||nDn)navMove(1);else if(nGo&&performance.now()-NAV.t>250)navPick();e.preventDefault();return}
+  if(panelTab){if(panelTab==='menu'&&(nUp||nDn)){navMove(nUp?-1:1);e.preventDefault();return}if(panelTab==='menu'&&(nLf||nRt)&&navSlide(nRt?1:-1)){e.preventDefault();return}
+    if(panelTab==='menu'&&nGo){navPick();e.preventDefault();return}
+    if(nLf||nRt||k==='q'||k==='e'||k==='tab'){panelStep(nRt||k==='e'||(k==='tab'&&!e.shiftKey)?1:-1);e.preventDefault();return}
+    if(nUp||nDn){const b=$('pbox').querySelector('.pbody');if(b)b.scrollBy(0,nUp?-60:60);e.preventDefault();return}
+    if(k==='escape'||(k==='j'&&panelTab==='journal')||(k==='i'&&panelTab==='party')||(k==='m'&&panelTab==='map')||(k==='k'&&panelTab==='jobs'))closePanel();else if(k==='k'){panelTab='jobs';drawPanel()}else if(k==='j'){panelTab='journal';drawPanel()}else if(k==='i'){panelTab='party';drawPanel()}else if(k==='m'){panelTab='map';drawPanel()}e.preventDefault();return}
   if(state!=='play'||modal)return;
   if(k==='escape'){if(targeting)cancelTarget();else if(pinned||travel){hideInfo();travel=null}else openPanel('menu');return}
   if(k==='j'){openPanel('journal');return}if(k==='i'){openPanel('party');return}if(k==='m'){openPanel('map');return}if(k==='k'){openPanel('jobs');return}

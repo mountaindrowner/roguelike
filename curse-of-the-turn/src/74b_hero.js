@@ -25,7 +25,7 @@ const hsprOf=h=>(HSPR[hdOf(h).spr]||HSPR.fighter)[0];
 // gear limits
 function gearOk(h,id){const g=GEAR[id];if(!g||!isMe(h)||g.slot==='charm')return true;const G=JOB_GEAR[myJob(h)]||JOB_GEAR.fighter;
   return g.slot==='weapon'?G.wpn.includes(g.kind):G.arm.includes(g.wt)}
-const gearKind=id=>{const g=GEAR[id];return g.slot==='weapon'?WPN_KIND[g.kind]||'':g.slot==='armor'?(ARM_WT[g.wt]||'')+' armour':'Charm'};
+const gearKind=id=>{const g=GEAR[id];return g.slot==='weapon'?WPN_KIND[g.kind]||'':g.slot==='armor'?(ARM_WT[g.wt]||'')+' armor':'Charm'};
 const gearWho=id=>Object.keys(JOB_GEAR).filter(j=>{const g=GEAR[id],G=JOB_GEAR[j];return g.slot==='weapon'?G.wpn.includes(g.kind):G.arm.includes(g.wt)}).map(j=>JOBS[j].n).join(', ');
 // the job's own gear of a tier: 'w' weapon or 'a' armour
 const gearPick=(s,t)=>{const h=[...party,...(inv.bench||[])].find(isMe),G=JOB_GEAR[myJob(h)]||JOB_GEAR.fighter,L=G[s];return L[Math.min(t,L.length-1)]};

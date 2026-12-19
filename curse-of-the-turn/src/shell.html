@@ -460,6 +460,109 @@ h3{color:var(--gold);border-bottom-color:rgba(176,138,76,.3)}
  --plateoff:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAAZ0lEQVR42mNkgAJWJo7/DBSA3/9+MDIwMDAwwgxb3eFCiXkMoRV7GH7/+8HICDOspO/BNzEhBS5yDHv17sG3niIFrtCKPQwsMEExIQWuV+8efGOgEDAxUBmMGkhFA6kRw7RJ2NTOegBwhinSQcwjFgAAAABJRU5ErkJggg==);--plateoff-s:5;
 }
 /* frames:end */
+/* menus:2dhd — the menus as lit pixel art: the world behind goes out of focus, light motes drift up through the gap,
+   a lamp glows inside the glass where the pointer is, gold words are struck in relief, and one gold cursor marks your choice */
+.ov:not(#title),#panel{backdrop-filter:blur(6px) saturate(1.2) brightness(.72);-webkit-backdrop-filter:blur(6px) saturate(1.2) brightness(.72);
+ background:radial-gradient(ellipse at 50% 46%,rgba(255,190,110,.10),rgba(8,4,12,.25) 38%,rgba(8,4,12,.78) 100%)}
+.ov.on>.box,.ov.on>div{position:relative;z-index:1}
+canvas.hdfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mix-blend-mode:screen}
+/* the lamp in the glass, and a glint that runs along the frame as a window opens */
+.box,#dlg,.card{--lx:50%;--ly:0%}
+.box::after,#dlg::after{content:"";position:absolute;inset:8px;pointer-events:none;z-index:-1;mix-blend-mode:screen;
+ background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,214,150,.13),rgba(255,214,150,.04) 28%,transparent 55%)}
+.box{position:relative}#titleBox::before,#titleBox::after{display:none}
+.box::before,#dlg::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:3px;pointer-events:none;z-index:2;
+ background:linear-gradient(90deg,transparent,rgba(255,244,210,.95),transparent);background-size:30% 100%;background-repeat:no-repeat;
+ background-position:-40% 0;animation:glint 1.3s .15s cubic-bezier(.4,0,.2,1) both;filter:blur(.5px)}
+@keyframes glint{to{background-position:140% 0}}
+/* gold struck in relief */
+h2,#create h2,.hdet h2,.pdet h2,#perkT,#endBox h2,.card .nm,#panel h3,.mgrid h3{background:linear-gradient(180deg,#fff4cf 0%,#f2cf82 42%,#c48a38 72%,#8e5a20 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;
+ filter:drop-shadow(0 1px 0 #1a0a04) drop-shadow(0 0 10px rgba(255,196,96,.22))}
+#endBox h2{background:linear-gradient(180deg,#ffd6c8 0%,#ff7a5a 45%,#b8281a 80%,#5a0a06 100%);-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(0 1px 0 #1a0402) drop-shadow(0 0 18px rgba(255,70,40,.45));font-size:34px;letter-spacing:.06em;animation:endPulse 3s ease-in-out infinite alternate}
+@keyframes endPulse{to{filter:drop-shadow(0 1px 0 #1a0402) drop-shadow(0 0 28px rgba(255,70,40,.65))}}
+#panel h3,.mgrid h3{display:block;width:max-content;border:0;padding:0;margin:16px 0 8px;font-size:15px}
+#panel h3::after,.mgrid h3::after{content:"";display:block;height:1px;margin-top:3px;width:200%;background:linear-gradient(90deg,rgba(232,196,122,.55),transparent)}
+/* one gold cursor */
+.dopt,.mrow,.card,#endBox .btn{transition:transform .14s cubic-bezier(.2,.9,.3,1.3),filter .14s,box-shadow .14s}
+.dopt.nav{border-image-source:var(--sockon);transform:translateX(6px);box-shadow:0 0 18px rgba(255,216,119,.18);color:var(--goldhi)}
+.dopt.nav::before,.mrow.nav::before,#endBox .btn.nav::before{content:"";position:absolute;left:-14px;top:50%;width:7px;height:7px;margin-top:-4px;background:var(--goldhi);
+ transform:rotate(45deg);box-shadow:0 0 8px #ffd877,0 0 0 1px #3a2008;animation:navBob .7s ease-in-out infinite alternate}
+@keyframes navBob{to{left:-11px}}
+.dopt{position:relative}
+.card.nav{transform:translateY(-10px) scale(1.04);filter:brightness(1.12);box-shadow:0 14px 28px rgba(0,0,0,.5),0 0 26px rgba(255,216,119,.25)}
+#endBox .btn{position:relative}#endBox .btn.nav{filter:brightness(1.15);box-shadow:0 0 22px rgba(255,216,119,.35),0 4px 10px rgba(0,0,0,.4)}
+/* level-up cards tilt toward the pointer and catch the light */
+#cards{perspective:900px}
+.card{transform-style:preserve-3d;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:0;transition:opacity .2s;
+ background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,240,200,.28),transparent 45%)}
+.card.nav::before,.card:hover::before{opacity:1}
+.card .ic{filter:drop-shadow(0 6px 6px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(255,216,140,.2))}
+/* the panel: tabs lit like lanterns, a quiet hint along the foot */
+.tab.on{box-shadow:0 -6px 18px -6px rgba(255,216,119,.35);text-shadow:0 0 10px rgba(255,216,119,.4)}
+.tab .ico{transition:transform .15s}.tab.on .ico,.tab:hover .ico{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 0 6px rgba(255,216,119,.5))}
+.phint{flex:0 0 auto;text-align:center;font:600 10.5px var(--sans);letter-spacing:.18em;color:rgba(232,196,122,.55);padding:2px 0 2px;text-transform:uppercase}
+@media (pointer:coarse){.phint{display:none}}
+.pbody{scrollbar-width:thin;scrollbar-color:#6a5030 transparent}
+/* the pause menu: two columns of plates and switches */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 30px;max-width:720px;margin:0 auto}
+.mgrid section{display:flex;flex-direction:column;gap:6px}
+.mgrid h3{margin:6px 0 4px}
+.mrow{position:relative;font:inherit;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);cursor:pointer;
+ padding:9px 14px;background:none;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;text-align:left}
+.mrow i{font:600 11px var(--sans);font-style:normal;letter-spacing:.06em;color:var(--dim)}
+.mrow.go{border-image-source:var(--plate);color:#1e1008}.mrow.go i{color:#5a3a10}
+.mrow.nav{border-image-source:var(--sockon);color:var(--goldhi);transform:translateX(5px);box-shadow:0 0 16px rgba(255,216,119,.16)}
+.mrow.go.nav{border-image-source:var(--plate);color:#1e1008;filter:brightness(1.12)}
+.mrow[disabled]{opacity:.42;cursor:default}
+.mrow.sw i{min-width:42px;text-align:center;padding:2px 0;font-weight:800;color:#6a5a70;background:#0c0612;box-shadow:inset 0 0 0 1px #3a2a4c}
+.mrow.sw.on i{color:#1e1008;background:linear-gradient(#ffe39a,#d8a040);box-shadow:inset 0 0 0 1px #6a4210,0 0 10px rgba(255,216,119,.35)}
+.mgrid .vol{position:relative;width:100%;margin:0;grid-template-columns:96px 1fr 34px;padding:7px 12px;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated}
+.mgrid .vol span{text-align:left;color:var(--ink);font-weight:600;font-size:14px}
+.mgrid .vol.nav{border-image-source:var(--sockon)}
+.mgrid .vol input{-webkit-appearance:none;appearance:none;height:6px;background:linear-gradient(90deg,#d8a040 var(--p,50%),#1a0e24 var(--p,50%));box-shadow:0 0 0 1px #050208,inset 0 1px 0 rgba(0,0,0,.6);cursor:pointer}
+.mgrid .vol input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:16px;background:linear-gradient(#fff2c4,#d8a040);box-shadow:0 0 0 1px #3a2008,0 0 8px rgba(255,216,119,.5)}
+.mgrid .vol input::-moz-range-thumb{width:10px;height:16px;border:0;border-radius:0;background:linear-gradient(#fff2c4,#d8a040);box-shadow:0 0 0 1px #3a2008}
+#helpT{margin:14px auto 0;max-width:720px;font-size:13px;line-height:1.6;color:var(--dim);padding:10px 14px;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round}
+#helpT b{color:var(--ink)}
+/* choosing a path: the heroes stand in pools of light */
+#create .hc{position:relative;overflow:hidden;transition:transform .15s,filter .15s}
+#create .hc canvas{width:80px;height:80px;background:radial-gradient(ellipse at 50% 88%,rgba(255,214,140,.0),transparent 60%);transition:filter .2s}
+#create .hc.on canvas{background:radial-gradient(ellipse at 50% 92%,rgba(255,214,140,.35),rgba(255,214,140,.08) 45%,transparent 70%);filter:drop-shadow(0 0 8px rgba(255,216,119,.45));animation:heroBob 1.6s ease-in-out infinite alternate}
+#create .hc:not(.on){filter:saturate(.55) brightness(.78)}#create .hc:hover{filter:none;transform:translateY(-2px)}
+@keyframes heroBob{to{transform:translateY(-3px)}}
+.hgrid{grid-template-columns:repeat(2,118px)}
+#create h2{font-size:30px}
+/* falling: the world goes grey behind the words */
+body:has(#end.on) #cv{filter:grayscale(.9) brightness(.55) contrast(1.15);transition:filter 1.6s}
+#cv{transition:filter .4s}
+/* the map: an old chart under glass */
+#bigmap{border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.world{justify-content:center}
+@media (prefers-reduced-motion:reduce){.box::before,#dlg::before,.dopt.nav::before,.mrow.nav::before,#create .hc.on canvas,#endBox h2{animation:none}}
+/* the world chart */
+.wchart{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;grid-template-rows:auto 22px auto;align-items:center;justify-items:stretch;max-width:600px;margin:6px auto 8px}
+.wchart .wn{text-align:center;font:600 13px var(--serif);font-variant:small-caps;letter-spacing:.06em;padding:8px 6px;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated;color:var(--ink)}
+.wchart .wn.unk{color:#5a4a66;letter-spacing:.2em}
+.wchart .wn.here{border-image-source:var(--sockon);color:var(--goldhi);box-shadow:0 0 18px rgba(255,216,119,.25);animation:herePulse 1.6s ease-in-out infinite alternate}
+@keyframes herePulse{to{box-shadow:0 0 26px rgba(255,216,119,.4)}}
+.wchart .wh{height:2px;background:repeating-linear-gradient(90deg,#b08a4c 0 4px,transparent 4px 8px)}
+.wchart .wv{width:2px;height:100%;justify-self:center;background:repeating-linear-gradient(180deg,#b08a4c 0 4px,transparent 4px 8px)}
+/* jobs: the level reads small and quiet, the role is a struck plate on the right */
+.jobc h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.jobc h3 small{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#bfa98a!important;-webkit-text-fill-color:#bfa98a}
+.jrole{margin-left:auto;align-self:center;font:800 10px var(--sans);letter-spacing:.12em;padding:3px 7px;color:#2a1606!important;-webkit-text-fill-color:#2a1606;
+ background:linear-gradient(#ffe7a6,#e0a73e);border:1px solid #7a4e18;box-shadow:0 0 10px rgba(255,200,100,.35)}
+.jobc.sub .jrole{background:linear-gradient(#d8ecff,#7fa6d6);border-color:#3c5a80;box-shadow:0 0 10px rgba(140,190,255,.3)}
+/* phones: the tabs stay on one line (they scroll if they must), and the place name gives way (it was clipped to a stub; the banner on entry and the Map tab carry it) */
+@media (max-width:480px){
+ #panel .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-left:6px;padding-right:6px}#panel .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:7px 7px 8px;font-size:12px;white-space:nowrap;flex:0 0 auto}.tab.x{padding:6px 6px}
+ #mid{display:none}
+}
+/* menus:2dhd end */
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud" style="display:none">
@@ -474,7 +577,7 @@ h3{color:var(--gold);border-bottom-color:rgba(176,138,76,.3)}
 <div id="saved">✔ saved</div>
 <div id="pad"><button data-k="w">🧪</button><button data-k="u">▲</button><button data-k="j">📜</button><button data-k="l">◀</button><button data-k="z">⏳</button><button data-k="r">▶</button><span></span><button data-k="d">▼</button><span></span></div>
 <button id="mute">sound: on</button>
-<div id="dock"><button data-d="journal" title="Journal (J)">📜<i>J</i></button><button data-d="party" title="Party (I)">🎒<i>I</i></button><button data-d="map" title="Map (M)">🗺<i>M</i></button><button data-d="sound" title="Sound">🔊</button><button data-d="menu" title="Menu (Esc)">☰</button></div>
+<div id="dock"><button data-d="journal" title="Journal (J)">📜<i>J</i></button><button data-d="party" title="Party (I)">🎒<i>I</i></button><button data-d="jobs" title="Jobs (K)">⚔<i>K</i></button><button data-d="map" title="Map (M)">🗺<i>M</i></button><button data-d="sound" title="Sound">🔊</button><button data-d="menu" title="Menu (Esc)">☰</button></div>
 <div id="abil" style="display:none"></div><div id="tip"></div><div id="info"></div><div id="tprompt"></div>
 <div id="dlg"><canvas id="dlgP" width="96" height="96"></canvas><div style="flex:1;min-width:0"><div id="dlgN"></div><div id="dlgT"></div><div id="dlgO"></div></div></div>
 <div class="ov" id="panel"><div class="box" id="pbox"></div></div>

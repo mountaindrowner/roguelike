@@ -13,7 +13,7 @@ function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=t
 function fill(t){return t.replace(/\{name\}/g,party[0]?party[0].name:'Traveller').replace(/\{cls\}/g,party[0]?hdOf(party[0]).cls:'')}
 function dlgOpts(){$('dlgP').classList.remove('speak');const node=dlgNode;if(!node)return;let opts=(node.o||[]).filter(o=>!o[2]||o[2]());if(!opts.length)opts=[[node.go!=null?'Continue':'Goodbye',node.go!=null?node.go:null]];
   $('dlgO').innerHTML=opts.map((o,i)=>'<button class="dopt" data-i="'+i+'"><span class="k">'+(i+1)+'</span>'+fill(typeof o[0]==='function'?o[0]():o[0])+'</button>').join('');
-  $('dlgO').querySelectorAll('.dopt').forEach(b=>b.onclick=e=>{e.stopPropagation();choose(+b.dataset.i)});dlgDone=true;dlg.opts=opts}
+  $('dlgO').querySelectorAll('.dopt').forEach(b=>b.onclick=e=>{e.stopPropagation();choose(+b.dataset.i)});dlgDone=true;dlg.opts=opts;navFresh()}
 function choose(i){if(!dlg)return;if(!dlgDone){finishType();return}const o=dlg.opts&&dlg.opts[i];if(!o)return;SFX.click();const nx=o[1];
   if(typeof nx==='function'){const r=nx();if(!dlg)return;if(r===undefined||r===null){closeDlg();return}showNode(r);return}showNode(nx)}
 function finishType(){dlgShown=dlgTxt.length;$('dlgT').innerHTML=fmt(dlgTxt);dlgOpts()}
@@ -34,8 +34,8 @@ function drawPortrait(c,img,tint){const g=c.getContext('2d');g.clearRect(0,0,c.w
   if(!img)return;img=Array.isArray(img)?img[0]:img;if(img.port)img=img.port;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}
 
 // ================= shops, the workbench, beds =================
-function shopNode(back,list,greet){return{t:greet||'Take a look.',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
-function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k].d+')':k==='pot'?'⚱ Potion':STRAT[k]?STRAT[k].i+' '+STRAT[k].n:MAT[k]?MAT[k][0]:k;return name+' · '+p+' gold'+(inv.gold<p?' (you have '+inv.gold+')':'')}
+function shopNode(back,list,greet){return{t:()=>(greet||'Take a look.')+' *You have '+inv.gold+' gold.*',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
+function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k].d.replace(/\.$/,'')+')':k==='pot'?'⚱ Potion':STRAT[k]?STRAT[k].i+' '+STRAT[k].n:MAT[k]?MAT[k][0]:k;return name+' · '+p+' gold'+(inv.gold<p?' (you have '+inv.gold+')':'')}
 function ownsGear(k){return inv.gear.includes(k)||party.some(h=>Object.values(h.gear).includes(k))||inv.bench.some(h=>Object.values(h.gear).includes(k))}
 function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return}inv.gold-=p;dispGold=inv.gold;SFX.buy();
   if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud()}

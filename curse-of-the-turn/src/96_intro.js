@@ -35,7 +35,7 @@ function introBuild(){const S=Math.max(2,Math.round(Math.min(innerHeight,innerWi
   const I=Object.assign(INTRO,{S,W,H,N,HT:new Float32Array(N),MT:new Uint8Array(N),MI:new Int8Array(N).fill(-1),NX:new Float32Array(N),NY:new Float32Array(N),NZ:new Float32Array(N),AO:new Float32Array(N),MS:new Uint8Array(N),BA:new Float32Array(N),BM:new Float32Array(N),VG:new Float32Array(N),vgOK:0,layers:[],page:'main',pending:null,dirty:null,info:[],infoK:-1,lastMin:-1});
   const{HT,MT}=I;
   // layout: the clock, two title lines and the choices packed into as few rows as fit
-  const GR=16,MF=11;I.has=!!localStorage.getItem(SAVE_KEY);const labels=I.has?['CONTINUE','NEW GAME','PATHS','OPTIONS']:['NEW GAME','PATHS','OPTIONS'];
+  const GR=16,MF=11;I.has=!!localStorage.getItem(SAVE_KEY);const labels=I.has?['CONTINUE','NEW GAME','OPTIONS']:['NEW GAME','OPTIONS'];
   const mw=labels.map(s=>{const T=inText(s,MF,1.5);return T.x1-T.x0+1}),rows=[];{let cur=[],cw=0;labels.forEach((s,k)=>{if(cur.length&&cw+16+mw[k]>W*.9){rows.push(cur);cur=[];cw=0}cw+=(cur.length?16:0)+mw[k];cur.push(k)});rows.push(cur)}
   const menuH=rows.length*(MF+8);let R=74,TF,ccy,t1y,t2y,my;
   for(;R>30;R--){TF=Math.max(15,Math.min(26,Math.round(R*.36)));ccy=Math.round(Math.max(10,H*.04)+R+18);t1y=ccy+R*.66;t2y=t1y+TF*1.02;my=t2y+TF*.62+14;
