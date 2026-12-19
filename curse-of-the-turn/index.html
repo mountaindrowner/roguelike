@@ -1174,7 +1174,7 @@ function music(){if(!MUS.iv)MUS.iv=setInterval(musTick,60)}
 // (offline, or opened from disk), the harpsichord consort above plays instead. ls/le are loop points in seconds: the
 // intro plays once, then ls..le repeats seamlessly. A track without loop points crossfades back to its start.
 const OST={title:{f:'title.mp3'},prologue:{f:'prologue.mp3'},field:{f:'field.mp3'},town:{f:'town.mp3'},capwood:{f:'capwood.mp3'},
-  keep:{f:'keep.mp3'},night:{f:'night.mp3'},knot:{f:'knot.mp3'},battle:{f:'battle.mp3'},boss:{f:'boss.mp3'}};
+  keep:{f:'keep.mp3'},night:{f:'night.mp3'},knot:{f:'knot.mp3'},battle:{f:'battle.mp3',ls:6},boss:{f:'boss.mp3',ls:16}};
 const OST_PLACE={road:'field',grove:'field',town:'town',hall:'town',inn:'town',capwood:'capwood',keep:'keep'};
 const OST_GAIN=.62;let ostCur=null,ostReq=null;
 function ostLoad(k){const t=OST[k];if(!t||t.buf||t.p||t.bad||!AC)return;if(location.protocol==='file:'){t.bad=1;return}
@@ -1192,7 +1192,7 @@ function ostStop(c,fade){if(!c)return;const now=AC.currentTime;c.g.gain.cancelSc
 function ostTick(){const k=ostWant(),now=AC.currentTime;if(k)ostLoad(k);
   if(ostCur&&ostCur.k===k){if(now>ostCur.end-4){const old=ostCur;ostCur=ostStart(k,now,OST[k].ls||0,3);ostStop(old,3.5)}
     // once the current track is in, fetch the likely next ones quietly
-    if(!ostReq){ostReq=1;for(const n of['battle','night','field','town','knot'])ostLoad(n)}return true}
+    if(!ostReq){ostReq=1;for(const n of['battle','knot','boss','night','field','town'])ostLoad(n)}return true}
   const ready=k&&OST[k].buf;if(!ready){if(ostCur){ostStop(ostCur,k===null&&state==='prologue'?(LST.musFade||1.5):1.5);ostCur=null}return !!(k&&!OST[k].bad&&ostCur)}
   const fight=k==='battle'||k==='boss'||(ostCur&&(ostCur.k==='battle'||ostCur.k==='boss'));ostStop(ostCur,fight?.6:1.8);ostCur=ostStart(k,now+.05,0,fight?.3:1.2);return true}
 

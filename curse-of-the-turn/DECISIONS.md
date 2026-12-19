@@ -262,3 +262,9 @@ Not tuned by a bot run yet: watch whether the Archer kiting from range is too sa
 - **Stairs** (`sfx/stairs1-4`): boots on worn stone steps. They play when you go deeper (the Landing's "Go deeper", and cave floors), a moment after the threshold boom.
 - **Ladder** (`sfx/ladder1-4`): hands and boots on wooden rungs. They play when you go into a Knot or cave and when you climb out. Falling (a wipe) keeps the old synth chime, because you don't climb anywhere.
 - `goMap(id,at,snd,delay)` takes the clip name. Doors and ordinary exits pass none and keep the synth chime. If a clip isn't loaded (offline, or opened from disk), `moveSnd` plays the synth instead.
+
+## Battle and boss music
+- Both are recorded in the soundtrack flow from title take A, using the prompts written for them earlier. Battle is fast (about 160 BPM), with a string ostinato over the clock pulse, brass, taiko and celesta flashes. Boss adds choir, a church bell and low brass.
+- **Battle** (`music/battle.mp3`, 80 s): the take opened with 18 s of near-silent ticking, too slow for fights that often last a few turns. It now starts about a second before the build and is at full strength by 6 s. When it repeats, it restarts at 6 s (`ls:6`).
+- **Boss** (`music/boss.mp3`, 103 s): keeps 15 s of its bell-and-tick intro as a reveal for the Rat King, then repeats from the full section (`ls:16`).
+- Both are 2 dB under the raw takes, so hits and shrieks stay on top. Both are preloaded once the first track is in, so a fight never waits on a download.
