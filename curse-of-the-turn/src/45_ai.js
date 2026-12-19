@@ -25,7 +25,7 @@ function monAct(m,dm){
   if(m.boss&&turn%2)return;
   if(m.erratic&&chance(.45)){randomStep(m);return}
   stepToward(m,dm)}
-function monHit(m){m.lx=Math.sign(P.x-m.x)*.45;m.ly=Math.sign(P.y-m.y)*.45;hurtP(m.atk,m)}
+function monHit(m){m.lx=Math.sign(P.x-m.x)*.45;m.ly=Math.sign(P.y-m.y)*.45;jAttack(m,P,Math.sign(P.x-m.x),Math.sign(P.y-m.y),'claw');hurtP(m.atk,m)}
 function setTele(m,k,d){m.tele={k,d};SFX.warn();ftext(wx(m),wy(m)-26,'!!','#ff3a2a',1.3,.6)}
 // the tiles an announced attack will hit, worked out from wherever the monster stands NOW (push it and the attack moves with it)
 function teleTiles(m){const t=m.tele,out=[];if(!t)return out;const add=(x,y)=>{if(inb(x,y)&&!opaque(x,y)&&!isWater(x,y))out.push([x,y])};

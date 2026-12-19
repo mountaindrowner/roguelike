@@ -28,7 +28,7 @@ function act(dx,dy){
   spend(P.move);return true}
 // exploring, the party walks in a line: each hero steps into the tile the one ahead just left
 function follow(ox,oy){let prev=[ox,oy];for(const f of party){if(f===P||f.down)continue;const fp=[f.x,f.y];if(cheb(f.x,f.y,prev[0],prev[1])>6){f.x=prev[0];f.y=prev[1];f.rx=f.x;f.ry=f.y}else if(f.x!==prev[0]||f.y!==prev[1]){f.face=Math.sign(prev[0]-f.x)||f.face;f.x=prev[0];f.y=prev[1];f.step^=1;enterTile(f)}prev=fp}}
-function bump(m,dx,dy){P.lx=dx*.45;P.ly=dy*.45;
+function bump(m,dx,dy){P.lx=dx*.45;P.ly=dy*.45;jAttack(P,m,dx,dy);
   const frail=H.id==='ranger'?.7:1;
   if(P.bear>0){strike(m,1,'slash');for(const o of mons.slice())if(o!==m&&!o.dead&&!o.ally&&!o.obj&&cheb(o.x,o.y,P.x,P.y)<=1){strike(o,.7,'slash',{delay:.05,splash:1});later(.05,()=>burst(wx(o),wy(o),'#c8a070',5,60))}return}
   strike(m,frail,'slash');

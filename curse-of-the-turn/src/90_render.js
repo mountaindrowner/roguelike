@@ -4,11 +4,12 @@ function resize(){dpr=Math.min(window.devicePixelRatio||1,2);cw=cv.width=Math.ro
 addEventListener('resize',resize);resize();
 let tStep=0,tock={x:0,y:0};
 const camTarget=()=>combat?P:leader();
-function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}
+function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime(dt,real);
   for(let i=fxq.length-1;i>=0;i--){if(!fxq[i])continue;fxq[i].t-=real;if(fxq[i].t<=0){const f=fxq.splice(i,1)[0];f.fn()}}
   if(!P||!map)return;if(state==='play'&&!modal)playT+=real;
   typeTick(real);
   const k=Math.min(1,dt*18);for(const e of [...party,...mons,...npcs]){e.rx+=(e.x-e.rx)*k;e.ry+=(e.y-e.ry)*k;e.lx-=e.lx*Math.min(1,dt*14);e.ly-=e.ly*Math.min(1,dt*14);if(e.flash>0)e.flash-=dt}
+  jUpdate(dt,real);
   for(let i=dying.length-1;i>=0;i--){dying[i].t-=real;if(dying[i].t<=0)dying.splice(i,1)}
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2;if(p.t>p.life)parts.splice(i,1)}
   for(let i=floats.length-1;i>=0;i--){const f=floats[i];f.t+=dt;f.y+=f.vy*dt;f.vy*=1-dt*3;if(f.t>f.dur)floats.splice(i,1)}
@@ -76,6 +77,7 @@ function drawEnt(e,img,kind){const pxa=!!img.px||!!img.fp,lk=pxa?.45:1,cx=(e.rx+
   const hop=(pxa||e.fly||e.obj||(e.def&&(e.def.puzzle||e.def.still)))?0:Math.round(Math.sin(Math.min(1,Math.abs(e.x-e.rx)+Math.abs(e.y-e.ry))*Math.PI)*3),y=by-(isH?0:bob)+(isH?bob:0)-hop+(img.fp||0);
   if(isH&&e.down){ctx.save();ctx.translate(cx,by-2);ctx.rotate(-1.4);ctx.globalAlpha=.7;ctx.drawImage(sil(img,'#777'),-img.width/2,-img.height/2);ctx.restore();ctx.globalAlpha=1;hits.push({x:cx-10,y:by-10,w:20,h:12,ref:{t:'hero',h:e}});return}
   if(isH&&combat&&e===P&&state==='play'){const a=.5+.4*Math.sin(T*8);ctx.strokeStyle='rgba(255,220,80,'+a+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,by,11,4,0,0,6.283);ctx.stroke();ctx.fillStyle='#ffd23a';const ay=y-img.height-6+Math.round(Math.sin(T*6)*1.5);ctx.fillRect(cx-2,ay,5,2);ctx.fillRect(cx-1,ay+2,3,1);ctx.fillRect(cx,ay+3,1,1)}
+  const _J=jPush(e,cx,by);
   if(e.elite||e.boss){const c=e.boss?'#ff5010':'#ffd23a',s=sil(img,c);ctx.globalAlpha=.55+.4*Math.sin(T*6);for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])blit(s,cx+ox,y+oy,flip);ctx.globalAlpha=1}
   if(e.glow){const s=sil(img,'#7ae8ff');ctx.globalAlpha=.6+.4*Math.sin(T*10);for(const[ox,oy]of[[2,0],[-2,0],[0,2],[0,-2]])blit(s,cx+ox,y+oy,flip);ctx.globalAlpha=1}
   if(e.frozen>0){blit(sil(img,'#9cf'),cx,y,flip);ctx.globalAlpha=.5;blit(img,cx,y,flip);ctx.globalAlpha=1}else blit(img,cx,y,flip);
@@ -84,6 +86,7 @@ function drawEnt(e,img,kind){const pxa=!!img.px||!!img.fp,lk=pxa?.45:1,cx=(e.rx+
   if(e.hex){ctx.globalAlpha=.3+.2*Math.sin(T*5);blit(sil(img,'#c070ff'),cx,y,flip);ctx.globalAlpha=1}
   if(e.flash>0){ctx.globalAlpha=Math.min(1,e.flash*9);blit(sil(img,'#ffffff'),cx,y,flip);ctx.globalAlpha=1}
   if(e.burn>0&&Math.floor(T*10+(e.ph||0))%2){ctx.fillStyle=K.f1;ctx.fillRect(cx-3+Math.round(Math.sin(T*9)*3),y-img.height+4,2,2)}
+  if(_J)ctx.restore();
   if(kind==='mon'&&e.lv&&e.awake&&!e.ally&&e.hp>0){ctx.font='bold 7px monospace';ctx.textAlign='center';const ly=Math.round(y-img.height-(e.hp<e.max?7:3)),tx='Lv'+e.lv;ctx.fillStyle='#000';ctx.fillText(tx,cx+1,ly+1);ctx.fillStyle=lvCol(e);ctx.fillText(tx,cx,ly)}
   if(kind==='mon'&&e.hp<e.max&&e.hp>0){const bw=e.boss?40:16,bx=Math.round(cx-bw/2),bt=Math.round(y-img.height-4);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt-1,bw+2,4);ctx.fillStyle='#401010';ctx.fillRect(bx,bt,bw,2);ctx.fillStyle=e.ally?'#6ac8e8':e.boss?'#ff7a20':'#e0503a';ctx.fillRect(bx,bt,Math.ceil(bw*e.hp/e.max),2)}
   if(isH&&party.length>1&&(combat||e.hp<e.max)){const bw=14,bx=Math.round(cx-bw/2),bt=Math.round(by+2);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt,bw+2,3);ctx.fillStyle=e.hp<e.max*.3?'#e0503a':'#4ac04a';ctx.fillRect(bx,bt+1,Math.ceil(bw*Math.max(0,e.hp)/e.max),1)}
@@ -93,10 +96,11 @@ function drawWater(x,y,X,Y){ctx.fillStyle='#1e4a6a';ctx.fillRect(X,Y,TW,TH);ctx.
   for(let i=0;i<3;i++){const h=hash(x*7+i,y*11),s=(T*(6+h*6)+h*40)%(TW+8)-4;ctx.fillStyle='rgba(180,220,255,.45)';ctx.fillRect(X+Math.round(s),Y+3+i*5,4,1)}
   if(y>0&&map[y-1][x]!==3){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X,Y,TW,3);ctx.fillStyle='#4a3a28';ctx.fillRect(X,Y,TW,1)}}
 function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
-  const sx=(fr()-.5)*2*shakeAmt,sy=(fr()-.5)*2*shakeAmt;offX=Math.round(cw/2-(camX+sx)*SC);offY=Math.round(ch/2-(camY+sy)*SC);ctx.setTransform(SC,0,0,SC,offX,offY);ctx.imageSmoothingEnabled=false;
+  const sx=(fr()-.5)*2*shakeAmt+JX.kx,sy=(fr()-.5)*2*shakeAmt+JX.ky,ZS=SC*(1+JX.zoom);offX=Math.round(cw/2-(camX+sx)*ZS);offY=Math.round(ch/2-(camY+sy)*ZS);ctx.setTransform(ZS,0,0,ZS,offX,offY);ctx.imageSmoothingEnabled=false;
   const x0=Math.max(0,Math.floor(-offX/SC/TW)-1),y0=Math.max(0,Math.floor(-offY/SC/TH)-1),x1=Math.min(MW-1,x0+Math.ceil(cw/SC/TW)+2),y1=Math.min(MH-1,y0+Math.ceil(ch/SC/TH)+4);
   const vx=x0*TW,vy=y0*TH-WH,vw=(x1-x0+1)*TW,vh=(y1-y0+1)*TH+WH;
   ctx.drawImage(layer,vx,Math.max(0,vy),vw,Math.min(vh,layer.height-Math.max(0,vy)),vx,Math.max(0,vy),vw,Math.min(vh,layer.height-Math.max(0,vy)));
+  jStains();
   // flat ground: water and bridges, lava, ice, spikes
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!seen[y][x])continue;const t=ter[y][x],X=x*TW,Y=y*TH;
     if(map[y][x]===3){drawWaterFx(x,y,X,Y);continue}if(waterFoam&&waterFoam[y][x])drawFoam(x,y,X,Y);if(map[y][x])continue;
@@ -138,7 +142,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   for(const m of mons)if(vis[m.y][m.x])L.push([FY(m.ry),()=>drawEnt(m,monImg(m),'mon')]);
   for(const d of dying){d.m.flash=.2;L.push([FY(d.m.ry),()=>drawEnt(d.m,monImg(d.m),'mon')])}
   if(state!=='title')for(const h of party)L.push([FY(h.ry)+(h===P?.3:.2),()=>drawEnt(h,heroImg(h),'hero')]);
-  L.sort((a,b)=>a[0]-b[0]);for(const d of L)d[1]();drawLife();drawMice();drawPuffs();
+  L.sort((a,b)=>a[0]-b[0]);for(const d of L)d[1]();drawLife();drawMice();drawPuffs();jDraw();
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(smoke[y][x]>0&&seen[y][x]){for(let i=0;i<3;i++){const h=hash(x*3+i,y*7),px=TX(x)+Math.sin(T*.8+h*6)*6,py=TY(y)-4+Math.cos(T*.6+h*5)*4;ctx.globalAlpha=.32*Math.min(1,smoke[y][x]/2);ctx.fillStyle='#c8c8c8';ctx.beginPath();ctx.ellipse(px,py,10+h*4,7,0,0,6.283);ctx.fill()}ctx.globalAlpha=1}
   for(const p of parts){ctx.globalAlpha=Math.min(1,(1-p.t/p.life)*1.6);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.globalAlpha=1;
   for(const r of rings){const k=r.t/.45;ctx.strokeStyle=r.c;ctx.globalAlpha=1-k;ctx.lineWidth=r.w*(1-k)+.5;ctx.beginPath();ctx.ellipse(r.x,r.y,r.r*(.2+k*.8),r.r*(.2+k*.8)*.75,0,0,6.283);ctx.stroke()}ctx.globalAlpha=1;
@@ -164,6 +168,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=false;
   for(const a of amb){if(a.glow)continue;const tx=Math.floor(a.x/TW),ty=Math.floor(a.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;const lv=vis[ty][tx]?.3+.7*light[ty][tx]:.3;ctx.globalAlpha=Math.min(1,a.t*2,(a.life-a.t))*lv*.9;ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,a.s+(a.c==='#f8cad6'||a.c==='#e8a4b8'?1:0),a.s)}ctx.globalAlpha=1;
 
+  jDrawFx();
   drawMoths();drawOwls();decorDebugDraw();drawMarks();
   // x-ray: heroes behind something tall show as an outline
   if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,e.face<0&&!e._ns);ctx.globalAlpha=1}}
@@ -184,6 +189,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   // screen space
   ctx.setTransform(1,0,0,1,0,0);tiltShift();ctx.textAlign='center';ctx.lineJoin='round';
   const txt=(t,X,Y,fs,col)=>{ctx.font='bold '+fs+'px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=Math.max(3,fs/5);ctx.strokeStyle='#000';ctx.strokeText(t,X,Y);ctx.fillStyle=col;ctx.fillText(t,X,Y)};
+  jScreen();
   for(const p of pvs)txt(p[2],p[0]*SC+offX,p[1]*SC+offY,Math.max(12*dpr,SC*5),p[3]);
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;txt(f.text,f.x*SC+offX,f.y*SC+offY,fs,f.col)}ctx.globalAlpha=1;
   for(const f of flyers){const X=f.sx==null?f.x*SC+offX:f.px,Y=f.sx==null?f.y*SC+offY:f.py,s=Math.max(5,SC*3);ctx.fillStyle='#7a5010';ctx.fillRect(X-s/2-1,Y-s/2-1,s+2,s+2);ctx.fillStyle='#d8a030';ctx.fillRect(X-s/2,Y-s/2,s,s);ctx.fillStyle='#fff4a0';ctx.fillRect(X-s/2,Y-s/2,s/2,s/2)}

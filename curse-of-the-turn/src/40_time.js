@@ -143,8 +143,8 @@ function strike(m,mult,tag,o={}){if(!m||m.dead)return 0;const crit=P.riposte||ch
 function zapChain(from){let cur0=from;const hitL=new Set([from]);for(let i=0;i<2;i++){let best=null,bd=99;for(const o of mons)if(!o.dead&&!o.obj&&!o.ally&&!hitL.has(o)){const d=manh(o.x,o.y,cur0.x,cur0.y);if(d<bd&&d<=5){bd=d;best=o}}
   if(!best)break;hitL.add(best);const a={x:cur0.x,y:cur0.y},b=best,dl=.08*(i+1);later(dl,()=>{bolts.push({x1:wx(a),y1:wy(a),x2:wx(b),y2:wy(b),t:0});SFX.zap();flash('#aef',.12)});hurtMon(best,Math.max(2,P.atk-best.def+1),false,dl);cur0=best}}
 function hurtMon(m,d,crit,delay=0,o={}){if(m.dead)return;if(m.ally&&o.src==='mon'&&m.k!=='turret')return;m.hp-=d;if(!m.obj&&!m.awake){m.awake=true;m.nt=clock+20;if(!combat&&!m.ally)startCombat()}const dl=delay+chain*.11;
-  later(dl,()=>{m.flash=.12;ftext(wx(m),wy(m)-16,crit?d+'!':''+d,crit?'#ffd23a':o.src==='mon'?'#ff9a6a':'#fff',crit?1.7:1.05);burst(wx(m),wy(m),m.col,crit?18:8,crit?140:90);
-    if(crit){SFX.crit();shake(4);hitstop(.08);flash('#fff',.14)}else{SFX.hit();shake(1.6);hitstop(.035)}});
+  later(dl,()=>{m.flash=.12;jHit(m,o.src==='mon'||o.src==='boom'?null:P,crit,d);ftext(wx(m),wy(m)-16,crit?d+'!':''+d,crit?'#ffd23a':o.src==='mon'?'#ff9a6a':'#fff',crit?1.7:1.05);burst(wx(m),wy(m),m.col,crit?18:8,crit?140:90);
+    if(crit){SFX.crit();shake(5);hitstop(.11);flash('#fff',.16)}else{SFX.hit();shake(2);hitstop(.05)}});
   if(crit)stats.crits++;if(m.hp<=0)killMon(m,dl,o)}
 function explode(x,y,dmg,dl=0){chain++;const d0=dl+chain*.11;
   later(d0,()=>{SFX.boom();shake(7);hitstop(.05);ring(TX(x),TY(y),'#ffb040',36,3);burst(TX(x),TY(y),'#ffb040',34,190,120,2.6,.6);burst(TX(x),TY(y),'#555',14,50,-50,4,1.1);flash('#ff8020',.14)});
@@ -156,6 +156,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(m.mid&&!m.temp)ms(cur.id).dead[m.mid]=m.unique?2:1;
   if(m.obj){if(m.k==='barrel')explode(m.x,m.y,6+floor*2,dl);else later(dl,()=>{burst(wx(m),wy(m),K.t2,20,110);SFX.crash()});return}
   if(m.ally)return;
+  jKill(m,dl);
   if(o.src==='mon')stats.ff++;
   stats.kills++;battleKills++;windKill();P.combo++;P.comboT=4;stats.maxCombo=Math.max(stats.maxCombo,P.combo);const c=P.combo;
   const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1))*xpLvMult(m)*(WND?.6:1));
@@ -184,7 +185,7 @@ function hurtP(d,m,o={}){if(state!=='play'||P.down)return;
   if(!o.raw){if(chance(P.dodge+P.buffDodge+(smoke[P.y][P.x]>0?.5:0))){ftext(wx(P),wy(P)-20,'DODGE','#8affff',.9);SFX.dodge();return}
     d=Math.max(1,d-P.def-P.buffDef-terDef(P.x,P.y)-(H.id==='dwarf'?2:0)+(P.rage>0?1:0)+rr(-1,1))}
   if(P.temp>0){const a=Math.min(P.temp,d);P.temp-=a;d-=a;ftext(wx(P),wy(P)-24,'-'+a,'#c8a070',.9);if(d<=0)return}
-  P.hp-=d;P.flash=.15;ftext(wx(P),wy(P)-14,'-'+d,'#ff4a3a',o.heavy?1.6:1.15);SFX.hurt();shake(o.heavy?8:3);flash('#f00',o.heavy?.3:.16);hitstop(o.heavy?.1:.05);burst(wx(P),wy(P),'#e0503a',o.heavy?18:9,100);
+  P.hp-=d;P.flash=.15;jHurt(P,m,d,o.heavy);ftext(wx(P),wy(P)-14,'-'+d,'#ff4a3a',o.heavy?1.6:1.15);SFX.hurt();shake(o.heavy?8:3);flash('#f00',o.heavy?.3:.16);hitstop(o.heavy?.1:.05);burst(wx(P),wy(P),'#e0503a',o.heavy?18:9,100);
   if(m&&!m.dead)jobReact(P,m);
   if(m&&P.thorns&&!o.ranged&&!m.dead){const mm=m;later(.08,()=>burst(wx(mm),wy(mm),'#9aff6a',7,70));hurtMon(m,P.thorns,false,.08)}
   travel=null;

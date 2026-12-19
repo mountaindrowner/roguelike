@@ -145,3 +145,14 @@ In the game now (`src/75_tutor.js`):
 - **Enemy levels** are shown over awake enemies and in the hover panel, coloured against your level (grey easy, white even, orange risky, red deadly).
 - **Experience by level**: a foe below you gives 25% less per level (never under a tenth); one above gives up to 50% more. Windings give 60% experience, since boons and Echoes are their real reward.
 - Bot check (melee only, no abilities or potions): levels 1 to 4 after the first run (was 1 to 7), 4 to 6 after the second (was 7 to 10); the second run took it to 22 of 54 HP (was 51 of 69).
+
+## Combat feel pass (user: "more aggressive, life or death, visceral")
+- New `src/91_juice.js`, purely visual and audio; the rules never read it.
+- **Squash and stretch on springs** for every body: stretch along a swing, squash and lean away when hit, a little hop on every step, a coil and tremble while an enemy telegraphs; badly hurt enemies shake.
+- **Blows you can see**: the hero's swing draws a fat crescent on the target; enemy hits rake three claw marks across the hero; a white impact star on every hit; a faint afterimage of the attacker.
+- **Blood**: sprays away from the blow in the creature's own colour (green spiders, brown roaches, red rats and heroes) and stays on the floor until you leave the map.
+- **Deaths**: the body is flung by the killing blow, spins, bounces once and bursts. The last kill of a fight plays in slow motion with a zoom punch and a white flash.
+- **Camera**: kicks in the direction of each blow; crits and hits on the hero punch in a little. (Off when screen shake is off.)
+- **Dread**: red screen edges on every wound; at 30% HP or less the edges pulse and a heartbeat plays in fights.
+- **Sound**: a low thump under every hit, a heavier one under crits and hurts, a wet splat on kills, a deep boom on the last kill. Longer hitstops (hit .05 s, crit .11 s).
+- Jobs (user, same message): one hero; **armour sets the look**, and **each job limits which armour and weapons can be worn**. To build after the combat pass.
