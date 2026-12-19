@@ -18,9 +18,9 @@ function reroll(){}
 // ================= HUD: the party on the left, the hour in the middle, your pockets on the right =================
 let lastG=-1,partySig='';
 function hud(){if(!P||!inv||state==='title')return;
-  const sig=JSON.stringify(party.map(h=>[h.name,h.hp,h.max,h.down,h===P,h.lv,h.xp,h.burn,h.poison,h.rage,h.bear,h.temp,h.blind,h.buffAtk,h.buffDef]))+combat;
+  const sig=JSON.stringify(party.map(h=>[h.name,h.hp,h.max,h.down,h===P,h.lv,h.xp,h.burn,h.poison,h.rage,h.bear,h.temp,h.blind,h.buffAtk,h.buffDef,rallyNow(h)]))+combat+(WND&&!WND.over?'W'+WND.wl+':'+WND.wxp:'');
   if(sig!==partySig){partySig=sig;$('party').innerHTML=party.map((h,i)=>{const hd=HD(h.hid),hp=Math.max(0,h.hp),st=[];if(h.burn>0)st.push('🔥');if(h.poison>0)st.push('☠');if(h.rage>0)st.push('💢');if(h.bear>0)st.push('🐻');if(h.blind>0)st.push('🌫');if(h.buffAtk)st.push('⚔'+(h.buffAtk>0?'+':'')+h.buffAtk);if(h.buffDef)st.push('🛡'+(h.buffDef>0?'+':'')+h.buffDef);
-    return'<div class="pm'+(h===P&&combat?' turn':'')+(h.down?' down':'')+(!h.down&&hp<h.max*.3?' low':'')+'" data-i="'+i+'"><canvas width="34" height="34"></canvas><div class="pmi"><b>'+esc(h.name)+'</b><small>'+hd.cls+' · Lv'+h.lv+' '+st.join('')+'</small><div class="bar"><i style="width:'+(100*hp/h.max)+'%"></i><span>'+(h.down?'DOWN':hp+'/'+h.max)+'</span></div><div class="xpb"><i style="width:'+(100*h.xp/h.next)+'%"></i></div></div></div>'}).join('');
+    return'<div class="pm'+(h===P&&combat?' turn':'')+(h.down?' down':'')+(!h.down&&hp<h.max*.3?' low':'')+'" data-i="'+i+'"><canvas width="34" height="34"></canvas><div class="pmi"><b>'+esc(h.name)+'</b><small>'+(WND&&!WND.over?'<span class="wlv">Winding Lv'+WND.wl+'</span>':hd.cls+' · Lv'+h.lv)+' '+st.join('')+'</small><div class="bar"><i style="width:'+(100*hp/h.max)+'%"></i>'+(rallyNow(h)?'<b class="rly" style="left:'+(100*hp/h.max)+'%;width:'+(100*rallyNow(h)/h.max)+'%"></b>':'')+'<span>'+(h.down?'DOWN':hp+'/'+h.max)+'</span></div><div class="xpb'+(WND&&!WND.over?' wxp':'')+'"><i style="width:'+(WND&&!WND.over?100*WND.wxp/WND.wnext:100*h.xp/h.next)+'%"></i></div></div></div>'}).join('');
     $('party').querySelectorAll('.pm').forEach(el=>{const h=party[+el.dataset.i];drawPortrait(el.querySelector('canvas'),HSPR[HD(h.hid).spr][0]);el.onclick=e=>{e.stopPropagation();openPanel('party',+el.dataset.i)}})}
   $('loc').textContent=cur?cur.name:'';$('clk').innerHTML='<span>Day '+dayNum()+'</span>'+dialSvg()+'<span>'+hhmm()+'</span>';
   $('pot').textContent=inv.pot;$('stn').textContent=inv.stones+'/'+inv.stoneMax;$('stnW').style.display=inv.stoneMax?'':'none';
@@ -43,8 +43,15 @@ function renderAbil(){if(!P||state==='title'||!inv)return;const sig=JSON.stringi
   if(inv.stoneMax)h+='<button class="ab mini'+(inv.stones<1||!undoSnap?' cd':'')+'" data-s="u"><span class="ct">'+inv.stones+'</span><span class="k">U</span><span class="i">⌛</span><span class="nm">Turn-Stone ('+inv.stones+')<small>take back your last action</small></span></button>';
   h+='<button class="ab mini" data-s="z"><span class="k">␣</span><span class="i">⏳</span><span class="nm">Wait<small>⏱100 · the Sleeping Stones move</small></span></button>';
   $('abil').innerHTML=h;drawPortrait($('abPort'),HSPR[H.spr][0]);
-  $('abil').querySelectorAll('.ab').forEach(b=>{const s=b.dataset.s;b.onclick=e=>{e.stopPropagation();audio();if(s==='q')act('q',0);else if(s==='u')undo();else if(s==='z'){lastAct=0;act(0,0)}else useSlot(/^\d$/.test(s)?+s:s)};
-    b.onmouseenter=()=>{const ab=s==='q'||s==='u'||s==='z'?null:slotAb(/^\d$/.test(s)?+s:s);if(!ab){const tt={q:['⚱ Potion','Heals '+Math.round((12+floor*3)*P.potMult)+' HP · Time 100 · you have '+inv.pot],u:['⌛ Turn-Stone','Take back your last action. '+inv.stones+' charge'+(inv.stones===1?'':'s')+' left; they refill when you rest.'],z:['⏳ Wait','Let 100 time pass. Enemies and the Sleeping Stones take their turns.']}[s];if(tt)tip(b,'<b>'+tt[0]+'</b><div>'+tt[1]+'</div>');return}tip(b,'<b>'+ab.ic+' '+ab.n+'</b><div class="dim">'+tgtTxt(ab)+' · Time '+Math.round((ab.t||0)*(ab.t?P.abTime:1))+(ab.cd!=null?' · Cooldown '+ab.cd:'')+(ab.tag?' · '+TAGS[ab.tag]:'')+'</div><div>'+ab.d+'</div>')};b.onmouseleave=()=>tip(null)})}
+  $('abil').querySelectorAll('.ab').forEach(b=>{const s=b.dataset.s;b.onclick=e=>{e.stopPropagation();tip(null);if(b._lp){b._lp=0;return}audio();if(s==='q')act('q',0);else if(s==='u')undo();else if(s==='z'){lastAct=0;act(0,0)}else useSlot(/^\d$/.test(s)?+s:s)};
+    const show=()=>{const ab=s==='q'||s==='u'||s==='z'?null:slotAb(/^\d$/.test(s)?+s:s);if(!ab){const tt={q:['⚱ Potion','Heals '+Math.round((12+floor*3)*P.potMult)+' HP · Time 100 · you have '+inv.pot],u:['⌛ Turn-Stone','Take back your last action. '+inv.stones+' charge'+(inv.stones===1?'':'s')+' left; they refill when you rest.'],z:['⏳ Wait','Let 100 time pass. Enemies and the Sleeping Stones take their turns.']}[s];if(tt)tip(b,'<b>'+tt[0]+'</b><div>'+tt[1]+'</div>');return}tip(b,'<b>'+ab.ic+' '+ab.n+'</b><div class="dim">'+tgtTxt(ab)+' · Time '+Math.round((ab.t||0)*(ab.t?P.abTime:1))+(ab.cd!=null?' · Cooldown '+ab.cd:'')+(ab.tag?' · '+TAGS[ab.tag]:'')+'</div><div>'+ab.d+'</div>')};
+    b.onpointerenter=e=>{if(e.pointerType==='mouse')show()};b.onpointerleave=e=>{if(e.pointerType==='mouse')tip(null)};
+    b.onpointerdown=e=>{if(e.pointerType==='mouse')return;b._lp=0;clearTimeout(tipT);tipT=setTimeout(()=>{if(!b.isConnected)return;b._lp=1;show();tipT=setTimeout(()=>tip(null),4000)},450)};
+    b.onpointerup=b.onpointercancel=e=>{if(e.pointerType==='mouse')return;clearTimeout(tipT);if(b._lp)setTimeout(()=>tip(null),900)};
+    b.oncontextmenu=e=>e.preventDefault()})}
+let tipT=0;
+// any touch anywhere (outside the card) puts the card away, so it can never stay stuck over the board
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!$('tip').contains(e.target))tip(null)},true);
 function tip(el,html){const t=$('tip');if(!el){t.style.display='none';return}t.innerHTML=html;t.style.display='block';const r=el.getBoundingClientRect();t.style.top=Math.max(8,Math.min(innerHeight-t.offsetHeight-8,r.top))+'px';t.style.left=Math.max(8,r.left-t.offsetWidth-10)+'px'}
 function tPrompt(){const e=$('tprompt');if(!targeting){e.style.display='none';return}const ab=targeting.ab;e.style.display='block';
   e.innerHTML='<b>'+ab.ic+' '+ab.n+'</b> · '+(ab.tgt==='dir'?'pick a direction (arrow keys, or click a side)':'pick a target (arrows/mouse, Enter or click)')+' · <span class="dim">Esc to cancel</span>'}
@@ -191,4 +198,4 @@ function dockSync(){const b=document.querySelector('#dock [data-d=sound]');if(b)
 dockInit();
 
 // an enemy's level against your leader's: grey is easy, white even, orange risky, red deadly
-function lvCol(m){const d=(m.lv||1)-((leader()||{}).lv||1);return d<=-2?'#9a9aa8':d<=0?'#f0e8d8':d===1?'#ffb040':'#ff5a40'}
+function lvCol(m){const d=(m.lv||1)-myLv();return d<=-2?'#9a9aa8':d<=0?'#f0e8d8':d===1?'#ffb040':'#ff5a40'}

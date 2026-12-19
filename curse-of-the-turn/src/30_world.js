@@ -51,7 +51,7 @@ function loadMap(id,at,keepParty){
   livedInit();assetsInit();buildLayer();amb=[];life=[];placeReverb();
   if(def.onLoad)def.onLoad();
   combat=false;for(const h of party)h.nt=clock;fov();
-  if(state==='title'){}else if(!st.seen){st.seen=1;later(.35,()=>bigText(def.name,'#ffd877',def.sub||'','A NEW PLACE'));if(def.firstVisit)later(.8,def.firstVisit)}
+  if(state==='title'){}else if(!st.seen){st.seen=1;if(THR.cross===2)THR.sub=def.sub||'';else later(.35,()=>bigText(def.name,'#ffd877',def.sub||'','A NEW PLACE'));if(def.firstVisit)later(.8,def.firstVisit)}
   else later(.2,()=>bigText(def.name,'#ffd877',def.sub||''));
   camX=TX(leader().x);camY=TY(leader().y);later(.1,()=>{questTick();hud()})}
 // trees are painted procedurally and each painting is slow (~20ms), so every kind keeps a pool of variations
@@ -95,7 +95,7 @@ function buildLayerNow(){const W=MW*TW,Hh=MH*TH;layer=document.createElement('ca
 
 // ================= creatures =================
 function spawn(k,x,y,elite,o){const d=MD[k],tm=d.obj||d.boss?1:1+.12*(floor-1);
-  const hp=Math.round(d.hp*tm*(elite?2.2:1));
+  const hp=Math.round(d.hp*tm*(elite?2.2:1)*(d.obj||d.boss?1:DIFF.hp));
   const m={k,n:(elite?'Champion ':'')+d.n,hp,max:hp,atk:d.atk+(d.obj||d.boss?0:Math.floor((floor-1)*.5))+(elite?2:0),def:d.def+(elite?1:0),xp:d.xp*(elite?3:1),lv:d.obj?0:(d.lv||(d.boss?Math.ceil(d.xp/10)+1:Math.max(1,Math.ceil(d.xp/2.5))))+(d.obj||d.boss?0:floor-1)+(elite?2:0),col:d.col,
     erratic:d.erratic,split:d.split,boss:d.boss,fly:d.fly,obj:d.obj,ally:d.ally,elite,x,y,rx:x,ry:y,lx:0,ly:0,flash:0,ph:fr()*6,awake:false,nt:0,tele:null,summonT:5,face:1,moved:0,
     stun:0,root:0,slow:0,burn:0,poison:0,frozen:0,blind:0,hex:0};

@@ -167,7 +167,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=false;
   for(const a of amb){if(a.glow)continue;const tx=Math.floor(a.x/TW),ty=Math.floor(a.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;const lv=vis[ty][tx]?.3+.7*light[ty][tx]:.3;ctx.globalAlpha=Math.min(1,a.t*2,(a.life-a.t))*lv*.9;ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,a.s+(a.c==='#f8cad6'||a.c==='#e8a4b8'?1:0),a.s)}ctx.globalAlpha=1;
 
-  jDrawFx();
+  jDrawFx();thVeil();
   drawMoths();drawOwls();decorDebugDraw();drawMarks();
   // x-ray: heroes behind something tall show as an outline
   if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,e.face<0&&!e._ns);ctx.globalAlpha=1}}
@@ -188,7 +188,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   // screen space
   ctx.setTransform(1,0,0,1,0,0);tiltShift();ctx.textAlign='center';ctx.lineJoin='round';
   const txt=(t,X,Y,fs,col)=>{ctx.font='bold '+fs+'px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=Math.max(3,fs/5);ctx.strokeStyle='#000';ctx.strokeText(t,X,Y);ctx.fillStyle=col;ctx.fillText(t,X,Y)};
-  jScreen();
+  jScreen();thScreen();
   for(const p of pvs)txt(p[2],p[0]*SC+offX,p[1]*SC+offY,Math.max(12*dpr,SC*5),p[3]);
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;txt(f.text,f.x*SC+offX,f.y*SC+offY,fs,f.col)}ctx.globalAlpha=1;
   for(const f of flyers){const X=f.sx==null?f.x*SC+offX:f.px,Y=f.sx==null?f.y*SC+offY:f.py,s=Math.max(5,SC*3);ctx.fillStyle='#7a5010';ctx.fillRect(X-s/2-1,Y-s/2-1,s+2,s+2);ctx.fillStyle='#d8a030';ctx.fillRect(X-s/2,Y-s/2,s,s);ctx.fillStyle='#fff4a0';ctx.fillRect(X-s/2,Y-s/2,s/2,s/2)}

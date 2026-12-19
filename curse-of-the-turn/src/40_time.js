@@ -133,11 +133,17 @@ function alone(m){return !mons.some(o=>o!==m&&!o.dead&&!o.obj&&cheb(o.x,o.y,m.x,
 function assassin(m){return H.id==='rogue'&&!m.obj&&(!m.awake||m.stun>0||m.root>0||m.blind>0||smoke[m.y][m.x]>0||m.frozen>0||alone(m))}
 function tagMult(m,tag){const d=MD[m.k];if((d.imm||[]).includes(tag))return 0;return((d.weak||[]).includes(tag)?1.5:1)*((d.res||[]).includes(tag)?.5:1)}
 function calcDmg(m,base,tag){if(m.obj)return m.hp;const tm=tagMult(m,tag);if(!tm)return 0;let d=Math.max(1,base-m.def-terDef(m.x,m.y));return Math.max(1,Math.round(d*tm*(m.hex?1.5:1)*(assassin(m)?2:1)))}
-function strike(m,mult,tag,o={}){if(!m||m.dead)return 0;const crit=P.riposte||chance(P.crit),base=atkNow()*mult+(o.add||0);let d=calcDmg(m,base,tag);if(d>0&&!m.obj)d=Math.max(1,d+rr(-1,1));if(crit&&d>0)d=Math.round(d*P.critMult);
+// difficulty knobs (playtest 2: "enemies don't hit hard enough, I hit too hard")
+const DIFF={mon:1.15,hero:.85,hp:1.15,armor:.07,armorCap:.55,rally:.6,rallyTime:320,rallyBack:.6};
+// rally (playtest 2, the Soulsborne idea): a hit leaves part of its damage on the bar; strike back before it fades to win it back
+const rallyNow=h=>h&&h.rally>0&&clock<=(h.rallyT||0)?h.rally:0;
+function rallyHit(d){const r=rallyNow(P);if(!r||d<=0||P.down)return;const g=Math.min(r,Math.max(1,Math.ceil(d*DIFF.rallyBack)),P.max-P.hp);if(g<=0)return;P.rally-=g;P.hp+=g;
+  later(.12,()=>{ftext(wx(P),wy(P)-22,'+'+g+' RALLY','#ffd8b8',.95);burst(wx(P),wy(P)-6,'#ffd0a0',8,60,-40,1.4,.6)})}
+function strike(m,mult,tag,o={}){if(!m||m.dead)return 0;const crit=P.riposte||chance(P.crit),base=atkNow()*mult*DIFF.hero+(o.add||0);let d=calcDmg(m,base,tag);if(d>0&&!m.obj)d=Math.max(1,d+rr(-1,1));if(crit&&d>0)d=Math.round(d*P.critMult);
   if(P.riposte&&!o.splash)P.riposte=0;
   if(m.k==='baron'&&baronUndo(m,d))return 0;
   if(d>0)hurtMon(m,d,crit,o.delay||0,o);else later(o.delay||0,()=>ftext(wx(m),wy(m)-16,'IMMUNE','#aaa',.8));
-  if(!o.splash&&d>0){if(P.vamp)heal(P.vamp,true);if(P.zap&&chance(P.zap))zapChain(m);if(P.flameHand>0&&!m.dead){P.flameHand--;setBurn(m,3)}}
+  if(d>0&&!m.obj)rallyHit(d);if(!o.splash&&d>0){if(P.vamp)heal(P.vamp,true);if(P.zap&&chance(P.zap))zapChain(m);if(P.flameHand>0&&!m.dead){P.flameHand--;setBurn(m,3)}}
   if(!o.quiet&&tagMult(m,tag)>1&&!m.obj)later((o.delay||0)+.05,()=>ftext(wx(m),wy(m)-28,'WEAK!','#ffd23a',.7));
   return d}
 function zapChain(from){let cur0=from;const hitL=new Set([from]);for(let i=0;i<2;i++){let best=null,bd=99;for(const o of mons)if(!o.dead&&!o.obj&&!o.ally&&!hitL.has(o)){const d=manh(o.x,o.y,cur0.x,cur0.y);if(d<bd&&d<=5){bd=d;best=o}}
@@ -159,11 +165,11 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   jKill(m,dl);
   if(o.src==='mon')stats.ff++;
   stats.kills++;battleKills++;windKill();P.combo++;P.comboT=4;stats.maxCombo=Math.max(stats.maxCombo,P.combo);const c=P.combo;
-  const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1))*xpLvMult(m)*(WND?.6:1));
+  const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1))*xpLvMult(m));
   later(dl,()=>{burst(wx(m),wy(m),m.col,26,140,240,2.2,.7);burst(wx(m),wy(m),'#fff',6,60);SFX.kill(c);shake(m.boss?12:m.elite?6:3);hitstop(m.boss?.7:m.elite?.14:.06);
     if(o.src==='mon')ftext(wx(m),wy(m)-36,'FRIENDLY FIRE!','#ff9a6a',.8,1);
     if(xp)ftext(wx(m),wy(m)-26,'+'+xp+' XP','#8ac8ff',.75,.9);if(c>=2)SFX.combo(c)});
-  shareXP(xp);
+  if(WND&&!WND.over){jobXP(xp);windXP(xp)}else shareXP(xp);
   if(H.id==='tiefling')heal(2,true);
   if(H.id==='dwarf'&&++P.kc>=6){P.kc=0;for(const a of P.abs)a.cd=0;later(dl+.1,()=>{ftext(wx(P),wy(P)-34,'OVERCLOCK!','#6ac8e8',1.1);SFX.tick();ring(wx(P),wy(P),'#6ac8e8',30,3)})}
   if(m.hex){let best=null,bd=99;for(const q of mons)if(!q.dead&&!q.obj&&!q.hex&&!q.ally){const d=cheb(q.x,q.y,m.x,m.y);if(d<=4&&d<bd){bd=d;best=q}}heal(4,true);
@@ -183,9 +189,9 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
 let kills={};
 function hurtP(d,m,o={}){if(state!=='play'||P.down)return;
   if(!o.raw){if(chance(P.dodge+P.buffDodge+(smoke[P.y][P.x]>0?.5:0))){ftext(wx(P),wy(P)-20,'DODGE','#8affff',.9);SFX.dodge();return}
-    d=Math.max(1,d-P.def-P.buffDef-terDef(P.x,P.y)-(H.id==='dwarf'?2:0)+(P.rage>0?1:0)+rr(-1,1))}
+    const ar=P.def+P.buffDef+terDef(P.x,P.y)+(H.id==='dwarf'?2:0);d=Math.max(1,Math.round(d*DIFF.mon*(1-Math.min(DIFF.armorCap,ar*DIFF.armor)))+(P.rage>0?1:0)+rr(-1,1))}
   if(P.temp>0){const a=Math.min(P.temp,d);P.temp-=a;d-=a;ftext(wx(P),wy(P)-24,'-'+a,'#c8a070',.9);if(d<=0)return}
-  P.hp-=d;P.flash=.15;jHurt(P,m,d,o.heavy);ftext(wx(P),wy(P)-14,'-'+d,'#ff4a3a',o.heavy?1.6:1.15);SFX.hurt();shake(o.heavy?8:3);flash('#f00',o.heavy?.3:.16);hitstop(o.heavy?.1:.05);burst(wx(P),wy(P),'#e0503a',o.heavy?18:9,100);
+  P.hp-=d;P.rally=Math.min(Math.max(0,P.max-P.hp),(clock<=(P.rallyT||0)?P.rally||0:0)+Math.ceil(d*DIFF.rally));P.rallyT=clock+DIFF.rallyTime;P.flash=.15;jHurt(P,m,d,o.heavy);ftext(wx(P),wy(P)-14,'-'+d,'#ff4a3a',o.heavy?1.6:1.15);SFX.hurt();shake(o.heavy?8:3);flash('#f00',o.heavy?.3:.16);hitstop(o.heavy?.1:.05);burst(wx(P),wy(P),'#e0503a',o.heavy?18:9,100);
   if(m&&!m.dead)jobReact(P,m);
   if(m&&P.thorns&&!o.ranged&&!m.dead){const mm=m;later(.08,()=>burst(wx(mm),wy(mm),'#9aff6a',7,70));hurtMon(m,P.thorns,false,.08)}
   travel=null;
@@ -197,8 +203,10 @@ function heal(h,quiet){const a=Math.min(P.max-P.hp,h);if(a<=0)return;P.hp+=a;if(
 function dropGold(x,y,v,dl=0){v=Math.max(1,Math.round(v*P.goldMult));inv.gold+=v;stats.gold+=v;later(dl,()=>{ftext(TX(x),TY(y)-10,'+'+v,'#ffd23a',.9);coinBurst(TX(x),TY(y),v)})}
 function coinBurst(x,y,v){const n=Math.min(14,3+Math.ceil(v/4));for(let i=0;i<n;i++){const a=fr()*6.283,s=50+fr()*80;flyers.push({x,y,vx:Math.cos(a)*s,vy:-70-fr()*90,t:0,v:v/n,c:i})}}
 // experience by level: a foe below you is worth a quarter less per level (never under a tenth); one above, a little more
-function xpLvMult(m){if(!m.lv)return 1;const d=((leader()||P).lv||1)-m.lv;return d>0?Math.max(.1,1-.25*d):Math.min(1.5,1-.1*d)}
+// the level enemies are measured against: the Winding level while inside one, else the leader's world level
+const myLv=()=>WND&&!WND.over?WND.wl:((leader()||P).lv||1);
+function xpLvMult(m){if(!m.lv)return 1;const d=myLv()-m.lv;return d>0?Math.max(.1,1-.25*d):Math.min(1.5,1-.1*d)}
 function shareXP(x){if(!x)return;jobXP(x);for(const h of alive())withP(h,()=>gainXP(Math.round(x*P.xpMult)))}
-function gainXP(x){P.xp+=x;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.38+4);P.max+=3;P.hp=Math.min(P.max,P.hp+3+Math.ceil(P.max*.25));if(P.lv%2===0)P.atk++;const lv=P.lv,h=P;
+function gainXP(x){P.xp+=x;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.38+4);P.max+=3;P.hp=Math.min(P.max,P.hp+3);if(P.lv%2===0)P.atk++;const lv=P.lv,h=P;
   later(.25,()=>{bigText('LEVEL UP!','#ffd23a',h.name+' is now level '+lv);SFX.level();flash('#ffd23a',.2);for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#ffd23a',30+i*14,2));burst(wx(h),wy(h),'#ffd23a',44,200,80,2.2,.9)});
   queuePerk(P.name+' · LEVEL '+lv,'Choose a talent',0,P)}}

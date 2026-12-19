@@ -166,3 +166,20 @@ In the game now (`src/75_tutor.js`):
 - The last kill of a fight plays its squelch and shriek slowed down, to match the slow-motion picture, and the boom rings out under it.
 - The heartbeat is two thumps (lub-dub) from two different takes. An older duplicate heartbeat in the renderer was removed.
 - If the files can't load (offline file:// play, or before they arrive), the old synth sounds play instead.
+
+## Playtest round 2: mobile, difficulty, the Winding as its own space
+- **Stuck card on phones fixed.** On touch, tapping an ability uses it and shows nothing; holding it for half a second shows its card until you let go, and that hold does not fire the ability. Any touch elsewhere puts the card away, and it also hides by itself after 4 seconds. (A tap used to count as the mouse "entering" the button with no "leave", so the card stayed over the board.)
+- **Harder fights, everywhere.** Armour now takes off a percentage (7% per point, at most 55%) instead of a flat amount, so it can no longer shrink every hit to 1; that alone roughly doubles what you take. On top of that, enemies hit 1.15× harder, the hero's blows do 0.85×, and ordinary enemies have 1.15× HP (bosses and objects unchanged). The prologue has its own combat and is not affected. All knobs are in `DIFF` in `src/40_time.js`. (First tries at 1.5×/0.8×/1.3× and 1.4×/0.85×/1.15× made the bot die in the first fight of the easy first run.)
+- **Rally (the Soulsborne idea), so fights are won by pushing back, not by resting.** When you're hit, 60% of the damage stays on your HP bar as a pale segment for about three turns. Each hit you land in that window wins back 60% of the damage you dealt, up to what's left of the segment ("+N RALLY"). Being aggressive heals you; backing off doesn't.
+- **Bot check after all this** (a bot that never uses abilities and drinks a potion below 35%): it cleared the easy first run (Winding Lv 6, lowest HP 15, took 146 damage). On the two tougher repeat runs it reached the Rat King and died to him.
+- **No free healing.**
+  - Levelling up no longer heals; only the new +3 max HP arrives filled.
+  - Boons that raise max HP no longer heal either.
+  - Going down to the next floor no longer heals a third ("No rest here: your wounds come down with you"). Potions are the way to heal in there.
+- **The Winding has its own level.** Every run starts at Winding Lv 1. Kills inside raise only the Winding level, never your world level. Each Winding level gives +3 max HP, and every other one +1 attack; all of it is gone when you leave. Inside, the party panel shows "Winding Lv N" with a violet XP bar, and enemy level colours and XP are measured against the Winding level. Job practice still counts inside. (The name "Winding" itself is still open.)
+- **Entering is a moment, like walking through the fog in a Soulsborne.**
+  - The way in now has a standing veil: a column of violet light with strands, rising motes and a turning ring of runes, brighter as you get close.
+  - Going through, a recorded sound swells (ElevenLabs, 4 takes, about 33 credits), rings close in on the hero and the screen floods violet. On the boom the map changes.
+  - Then a big letter-spaced title comes up: "YOU ENTER A WINDING / THE MILL CELLAR", a line, "The Hour is wound tight here. What you gain inside stays inside", and the floor's rules.
+  - Going deeper does the same with "Floor 2 of 3"; the Keeper's room gets "The Keeper / The Rat King's Court" in red.
+  - While you are inside, the screen keeps a faint violet edge; it goes away when you leave, with the same sound pitched up.

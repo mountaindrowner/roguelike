@@ -67,9 +67,14 @@ const BOONS=[
  {id:'opening',n:'Opening Move',i:'⌛',r:2,tags:['time'],d:'Each hero\'s first ability in every fight costs no time',mod:{wFirst:1},ed:'Cooldowns tick 10% faster',echo:{cdRate:.1},max:1},
  {id:'borrowed',n:'Borrowed Turn',i:'👑',r:2,tags:['time'],d:'The first kill of every fight refills one Turn-Stone charge',mod:{wStone:1},ed:'+25% gold',echo:{goldMult:.25},max:1}];
 const boonOf=id=>BOONS.find(b=>b.id===id);
-function windMod(h,mod,s){for(const k in mod){if(k==='max'){h.max+=mod[k]*s;h.hp=Math.max(1,Math.min(h.max,h.hp+(s>0?mod[k]:0)))}else h[k]=+((h[k]||0)+mod[k]*s).toFixed(3)}}
+function windMod(h,mod,s){for(const k in mod){if(k==='max'){h.max+=mod[k]*s;h.hp=Math.max(1,Math.min(h.max,h.hp))}else h[k]=+((h[k]||0)+mod[k]*s).toFixed(3)}}
 const windHeroes=()=>party.concat((inv&&inv.bench)||[]);
-function windStrip(){if(!WND)return;for(const id of WND.boons){const b=boonOf(id);for(const h of windHeroes())windMod(h,b.mod,-1)}WND.boons=[]}
+// ---------- the Winding's own level: starts at 1 every run, grows from kills in here, and is gone when you leave ----------
+function windXP(x){if(!WND||!x)return;WND.wxp+=x;while(WND.wxp>=WND.wnext){WND.wxp-=WND.wnext;WND.wl++;WND.wnext=Math.round(WND.wnext*1.45+3);
+    const atk=WND.wl%2===1?1:0;WND.wg.max+=3;WND.wg.atk+=atk;for(const h of windHeroes()){h.max+=3;h.hp=Math.min(h.max,h.hp+3);h.atk+=atk}
+    const lv=WND.wl,h=leader();later(.25,()=>{bigText('WINDING LEVEL '+lv,'#c8a8ff','+3 max HP'+(atk?', +1 attack':'')+' · gone when you leave');SFX.level();flash('#b088ff',.2);
+      for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#c8a8ff',30+i*14,2));burst(wx(h),wy(h),'#c8a8ff',44,200,80,2.2,.9)})}hud()}
+function windStrip(){if(!WND)return;if(WND.wg){for(const h of windHeroes()){h.max-=WND.wg.max;h.hp=Math.max(1,Math.min(h.max,h.hp));h.atk-=WND.wg.atk}WND.wg={max:0,atk:0}}for(const id of WND.boons){const b=boonOf(id);for(const h of windHeroes())windMod(h,b.mod,-1)}WND.boons=[]}
 // rule-changing boons hook in here
 function windAbCost(t){if(WND&&combat&&P.wFirst>0&&!P._wUsed&&t>0){P._wUsed=1;ftext(wx(P),wy(P)-34,'OPENING MOVE','#ffd23a',.9,1);return 0}return t}
 function windKill(){if(WND&&P.wStone>0&&!WND.stoneUsed&&inv.stones<inv.stoneMax){WND.stoneUsed=1;inv.stones++;ftext(wx(P),wy(P)-38,'BORROWED TURN','#9cf',.9,1.1)}}
@@ -83,10 +88,11 @@ function windStart(w,it){holeRet={map:cur.id,x:it.x,y:it.y+1};
   const st=flags['wind_'+w.id]=flags['wind_'+w.id]||{runs:0,clears:0,hist:[]},n=WROWS[w.id].normal.length;
   // never a layout from the last two runs
   const ok=[];for(let i=0;i<n;i++)if(!st.hist.slice(-2).includes(i))ok.push(i);const layout=ok[Math.floor(Math.random()*ok.length)];st.hist.push(layout);st.hist=st.hist.slice(-2);st.runs++;
-  WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0};if(!st.clears){WND.floors=2;WND.easy=1}goMap(windFloor(w,1),'start')}
+  WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0,wl:1,wxp:0,wnext:8,wg:{max:0,atk:0}};if(!st.clears){WND.floors=2;WND.easy=1}
+  thCross(()=>goMap(windFloor(w,1),'start'),{k:'You enter a Winding',t:w.name,s:'The Hour is wound tight here. What you gain inside stays inside.'})}
 function windLanding(w,fl){const last=fl>wFl(w);
-  tutWind('land');ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing. ':'A dry ledge between floors. ')+'Everyone heals a third. Go on, or walk out with what you have?',
-   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party){if(h.down){h.down=false;h.hp=1}withP(h,()=>heal(Math.ceil(P.max/3),true))}WND.fl=fl;goMap(last?windKeeper(w):windFloor(w,fl),'start');later(1.4,()=>windDraft(1))}],
+  tutWind('land');ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing. ':'A dry ledge between floors. ')+'No rest here: your wounds come down with you. Go on, or walk out with what you have?',
+   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party)if(h.down){h.down=false;h.hp=1}WND.fl=fl;thCross(()=>{goMap(last?windKeeper(w):windFloor(w,fl),'start');later(1.4,()=>windDraft(1))},last?{k:'The Keeper',t:w.keeperName,s:'Something large is breathing.',col:'#ffb8a8'}:{k:'Floor '+fl+' of '+wFl(w),t:w.name,s:'Deeper, and the Hour winds tighter.'})}],
     ['Walk out',()=>windEnd('left')]])}
 
 // ---------- building a floor from its pre-made layout ----------
@@ -128,7 +134,7 @@ function windBattleEnd(){if(!WND||WND.over)return;WND.stoneUsed=0;for(const h of
 function windDraft(deeper){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||1)),out=[];
   for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c.flatMap(b=>jobLean(b)?[b,b]:[b])))}
   if(!out.length)return;
-  perkQ.push({t:'A BOON OF THE WINDING',s:deeper?'Deeper, and the Winding gives a little more. For the whole party, until you leave.':'The Winding offers you power. It lasts only while you are in here. One now, and one more each floor you go down.',hero:leader(),cards:out,pick:b=>{WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
+  perkQ.push({t:'A BOON OF THE WINDING',s:deeper?'Deeper, and the Winding gives a little more. For the whole party, until you leave.':'The Winding offers you power. It lasts only while you are in here. One now, and one more each floor you go down.',hero:leader(),cards:out,pick:b=>{if(!WND||WND.over)return;WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});
   if(!modal)later(1.3,nextPerk)}
 function windClear(){WND.cleared=1;const w=cur.wind,st=flags['wind_'+w.id];st.clears++;const X=wx(P),Y=wy(P);
   later(1.6,()=>{if(LOOT[w.id])LOOT[w.id](X,Y);
@@ -148,7 +154,7 @@ function windEquipEcho(id,s){const b=boonOf(id);if(s===-1){inv.echoOn=inv.echoOn
 function windExit(){if(combat){log('No time to climb out: you are in a battle!','#ff8a7a');return}
   if(WND.cleared){windEnd('clear');return}
   ask('Climb out?','Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.',[['Climb out',()=>windEnd('left')],['Stay',null]])}
-function windEnd(how){if(!WND||WND.over)return;WND.over=1;const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
+function windEnd(how){if(!WND||WND.over)return;WND.over=1;sfxf('thresh',.55,1.2);const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
   fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();
     later(.9,()=>bigText(how==='clear'?'THE WINDING IS UNWOUND':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
      how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};SFX.stairs()}
