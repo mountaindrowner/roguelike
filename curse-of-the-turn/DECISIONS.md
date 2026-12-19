@@ -180,6 +180,7 @@ In the game now (`src/75_tutor.js`):
 - **Entering is a moment, like walking through the fog in a Soulsborne.**
   - The way in now has a standing veil: a column of violet light with strands, rising motes and a turning ring of runes, brighter as you get close.
   - Going through, a recorded sound swells (ElevenLabs, 4 takes, about 33 credits), rings close in on the hero and the screen floods violet. On the boom the map changes.
-  - Then a big letter-spaced title comes up: "YOU ENTER A WINDING / THE MILL CELLAR", a line, "The Hour is wound tight here. What you gain inside stays inside", and the floor's rules.
-  - Going deeper does the same with "Floor 2 of 3"; the Keeper's room gets "The Keeper / The Rat King's Court" in red.
+  - Then only the place's name comes up ("THE MILL CELLAR"): each letter surfaces out of a blur in a wave, one soft ring spreads behind it like a drop in water, and it fades after about 3 seconds. No tagline and no rules text (playtest feedback: "definitely less text"; the rules are already in the prompt before you go in).
+  - As you arrive, the whole picture ripples like disturbed water and settles within about 1.7 seconds. The same ripple plays when you walk back out into the world.
+  - Going deeper shows just "Floor 2"; the Keeper's room shows "The Rat King's Court" in red.
   - While you are inside, the screen keeps a faint violet edge; it goes away when you leave, with the same sound pitched up.

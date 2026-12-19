@@ -89,10 +89,10 @@ function windStart(w,it){holeRet={map:cur.id,x:it.x,y:it.y+1};
   // never a layout from the last two runs
   const ok=[];for(let i=0;i<n;i++)if(!st.hist.slice(-2).includes(i))ok.push(i);const layout=ok[Math.floor(Math.random()*ok.length)];st.hist.push(layout);st.hist=st.hist.slice(-2);st.runs++;
   WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0,wl:1,wxp:0,wnext:8,wg:{max:0,atk:0}};if(!st.clears){WND.floors=2;WND.easy=1}
-  thCross(()=>goMap(windFloor(w,1),'start'),{k:'You enter a Winding',t:w.name,s:'The Hour is wound tight here. What you gain inside stays inside.'})}
+  thCross(()=>goMap(windFloor(w,1),'start'),{t:w.name})}
 function windLanding(w,fl){const last=fl>wFl(w);
   tutWind('land');ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing. ':'A dry ledge between floors. ')+'No rest here: your wounds come down with you. Go on, or walk out with what you have?',
-   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party)if(h.down){h.down=false;h.hp=1}WND.fl=fl;thCross(()=>{goMap(last?windKeeper(w):windFloor(w,fl),'start');later(1.4,()=>windDraft(1))},last?{k:'The Keeper',t:w.keeperName,s:'Something large is breathing.',col:'#ffb8a8'}:{k:'Floor '+fl+' of '+wFl(w),t:w.name,s:'Deeper, and the Hour winds tighter.'})}],
+   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party)if(h.down){h.down=false;h.hp=1}WND.fl=fl;thCross(()=>{goMap(last?windKeeper(w):windFloor(w,fl),'start');later(1.4,()=>windDraft(1))},last?{t:w.keeperName,col:'#ffb8a8'}:{t:'Floor '+fl})}],
     ['Walk out',()=>windEnd('left')]])}
 
 // ---------- building a floor from its pre-made layout ----------
@@ -155,7 +155,7 @@ function windExit(){if(combat){log('No time to climb out: you are in a battle!',
   if(WND.cleared){windEnd('clear');return}
   ask('Climb out?','Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.',[['Climb out',()=>windEnd('left')],['Stay',null]])}
 function windEnd(how){if(!WND||WND.over)return;WND.over=1;sfxf('thresh',.55,1.2);const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
-  fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();
+  fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();THR.rip=performance.now()/1000+.3;
     later(.9,()=>bigText(how==='clear'?'THE WINDING IS UNWOUND':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
      how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};SFX.stairs()}
 function windFall(){state='play';combat=false;$('order').style.display='none';targeting=null;travel=null;perkQ=perkQ.filter(q=>!q.cards);
