@@ -254,3 +254,11 @@ and the arrow leaves at the bow's release. F picks the last foe hit if it is sti
 Because a plain shot is now free, the Archer's **Shoot** became **Aimed Shot** (cooldown 3, range 7, 160%) and the
 Mage's **Eldritch Blast** got a cooldown of 2. The Archer's drawback is now "Point blank" instead of "Frail".
 Not tuned by a bot run yet: watch whether the Archer kiting from range is too safe.
+
+## Knot audio: the Knot theme, stairs and ladder
+- **Knot theme** (`music/knot.mp3`, about 113 s): recorded in the soundtrack flow with title take A as the style reference, like every track. It is slow and suspended, with a pizzicato clock tick that falters and holds its breath, celesta, harp, low strings and a contrabass drone. It is quieter than the overworld tracks so drips and footsteps read over it. The clip's fade-out tail is cut off, and the track crossfades back to its start.
+- **When it plays:** anywhere below ground in a Knot or a cave (`cur.hole`, a `#` floor id, or an open Knot). Battle and boss music still take over in a fight, then the Knot theme comes back. Night music never plays underground.
+- **Ambience:** unchanged. Knot floors already count as underground in `ambCtx`, so they get the room tone, drips, squeaks and rumble.
+- **Stairs** (`sfx/stairs1-4`): boots on worn stone steps. They play when you go deeper (the Landing's "Go deeper", and cave floors), a moment after the threshold boom.
+- **Ladder** (`sfx/ladder1-4`): hands and boots on wooden rungs. They play when you go into a Knot or cave and when you climb out. Falling (a wipe) keeps the old synth chime, because you don't climb anywhere.
+- `goMap(id,at,snd,delay)` takes the clip name. Doors and ordinary exits pass none and keep the synth chime. If a clip isn't loaded (offline, or opened from disk), `moveSnd` plays the synth instead.

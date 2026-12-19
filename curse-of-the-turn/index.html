@@ -1174,7 +1174,7 @@ function music(){if(!MUS.iv)MUS.iv=setInterval(musTick,60)}
 // (offline, or opened from disk), the harpsichord consort above plays instead. ls/le are loop points in seconds: the
 // intro plays once, then ls..le repeats seamlessly. A track without loop points crossfades back to its start.
 const OST={title:{f:'title.mp3'},prologue:{f:'prologue.mp3'},field:{f:'field.mp3'},town:{f:'town.mp3'},capwood:{f:'capwood.mp3'},
-  keep:{f:'keep.mp3'},night:{f:'night.mp3'},battle:{f:'battle.mp3'},boss:{f:'boss.mp3'}};
+  keep:{f:'keep.mp3'},night:{f:'night.mp3'},knot:{f:'knot.mp3'},battle:{f:'battle.mp3'},boss:{f:'boss.mp3'}};
 const OST_PLACE={road:'field',grove:'field',town:'town',hall:'town',inn:'town',capwood:'capwood',keep:'keep'};
 const OST_GAIN=.62;let ostCur=null,ostReq=null;
 function ostLoad(k){const t=OST[k];if(!t||t.buf||t.p||t.bad||!AC)return;if(location.protocol==='file:'){t.bad=1;return}
@@ -1182,6 +1182,7 @@ function ostLoad(k){const t=OST[k];if(!t||t.buf||t.p||t.bad||!AC)return;if(locat
 function ostWant(){if(muted||typeof state==='undefined')return null;
   if(state==='prologue')return typeof LST!=='undefined'&&LST.on?LST.musK||null:null;if(state==='title')return'title';if(state!=='play')return null;
   if(typeof combat!=='undefined'&&combat)return typeof mons!=='undefined'&&mons.some(m=>m.boss&&m.awake&&m.hp>0)?'boss':'battle';
+  if(typeof cur!=='undefined'&&cur&&(cur.hole||String(cur.id).includes('#')||(typeof WND!=='undefined'&&WND&&!WND.over)))return'knot';
   if(typeof dayLight==='function'&&dayLight()<.45)return'night';return OST_PLACE[(typeof cur!=='undefined'&&cur&&cur.id)||'town']||'field'}
 function ostStart(k,at,off,fadeIn){const t=OST[k],src=AC.createBufferSource(),g=AC.createGain();src.buffer=t.buf;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(OST_GAIN,at+fadeIn);
   src.connect(g);g.connect(musBus);const lp=t.le!=null;if(lp){src.loop=true;src.loopStart=t.ls||0;src.loopEnd=t.le}src.start(at,off||0);
@@ -1191,7 +1192,7 @@ function ostStop(c,fade){if(!c)return;const now=AC.currentTime;c.g.gain.cancelSc
 function ostTick(){const k=ostWant(),now=AC.currentTime;if(k)ostLoad(k);
   if(ostCur&&ostCur.k===k){if(now>ostCur.end-4){const old=ostCur;ostCur=ostStart(k,now,OST[k].ls||0,3);ostStop(old,3.5)}
     // once the current track is in, fetch the likely next ones quietly
-    if(!ostReq){ostReq=1;for(const n of['battle','night','field','town'])ostLoad(n)}return true}
+    if(!ostReq){ostReq=1;for(const n of['battle','night','field','town','knot'])ostLoad(n)}return true}
   const ready=k&&OST[k].buf;if(!ready){if(ostCur){ostStop(ostCur,k===null&&state==='prologue'?(LST.musFade||1.5):1.5);ostCur=null}return !!(k&&!OST[k].bad&&ostCur)}
   const fight=k==='battle'||k==='boss'||(ostCur&&(ostCur.k==='battle'||ostCur.k==='boss'));ostStop(ostCur,fight?.6:1.8);ostCur=ostStart(k,now+.05,0,fight?.3:1.2);return true}
 
@@ -2272,13 +2273,15 @@ function waited(){if(cur.onWait)cur.onWait()}
 function doorAt(x,y){for(const b of bldgs)if(b.door&&b.x===x&&b.y===y)return b;return null}
 function useDoor(b){const d=b.door;if(d.when&&!d.when()){showLine(d.no||'The door is barred.');SFX.deny();return}
   if(d.to){goMap(d.to,d.at);return}if(d.talk){const n=NPCS.find(q=>q.id===d.talk);if(n)openDlg(n,null);return}if(d.say)showLine(d.say)}
-function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(flags.tut<5?'Not yet. I want to see what you can do first.':'Not yet. The mill first: that crack is the reason this road is so quiet.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y]);holeRet=null;return}goMap(ex.to,ex.at)}
+function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(flags.tut<5?'Not yet. I want to see what you can do first.':'Not yet. The mill first: that crack is the reason this road is so quiet.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y],'ladder');holeRet=null;return}goMap(ex.to,ex.at)}
 let holeRet=null;
 function enterHolePrompt(it){if(WINDINGS[it.to]){windPrompt(it);return}const h=HOLES[it.to]||null;if(!h)return;
-  if(it.fl&&it.fl>1){goMap(genHole(h,it.fl),'start');return}
+  if(it.fl&&it.fl>1){goMap(genHole(h,it.fl),'start','stairs');return}
   if(h.lock&&h.lock()){showLine(h.lock());return}
-  ask(h.name,(h.desc||'A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.')+(flags['loot_'+h.reward]?' (You have already found its treasure. The caves inside change every time.)':''),[['Go in',()=>{holeRet={map:cur.id,x:it.x,y:it.y+1};mstates[h.id+'#1']=null;for(let f=2;f<=h.floors;f++)mstates[h.id+'#'+f]=null;goMap(genHole(h,1),'start')}],['Not yet',null]])}
-function goMap(id,at){if(fadeT>0)return;fadeT=1;fadeFn=()=>{loadMap(id,at);if(!MAPS[id].hole)autoSave()};SFX.stairs()}
+  ask(h.name,(h.desc||'A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.')+(flags['loot_'+h.reward]?' (You have already found its treasure. The caves inside change every time.)':''),[['Go in',()=>{holeRet={map:cur.id,x:it.x,y:it.y+1};mstates[h.id+'#1']=null;for(let f=2;f<=h.floors;f++)mstates[h.id+'#'+f]=null;goMap(genHole(h,1),'start','ladder')}],['Not yet',null]])}
+// snd: 'stairs' (going deeper) or 'ladder' (in or out of a Knot or cave); the recorded clip, else the old synth chime
+function moveSnd(k,d){if(!k||!sfxf(k,k==='ladder'?.75:.7,1,d||0))SFX.stairs()}
+function goMap(id,at,snd,sd){if(fadeT>0)return;fadeT=1;fadeFn=()=>{loadMap(id,at);if(!MAPS[id].hole)autoSave()};moveSnd(snd,sd)}
 
 // ================= weapons set the basic attack (SYSTEMS.md section 5) =================
 // Walking into a foe, tapping a foe, or pressing F is the basic attack, and the weapon in hand decides what it is:
@@ -3294,10 +3297,10 @@ function windStart(w,it){holeRet={map:cur.id,x:it.x,y:it.y+1};
   // never a layout from the last two runs
   const ok=[];for(let i=0;i<n;i++)if(!st.hist.slice(-2).includes(i))ok.push(i);const layout=ok[Math.floor(Math.random()*ok.length)];st.hist.push(layout);st.hist=st.hist.slice(-2);st.runs++;
   WND={id:w.id,layout,fl:1,boons:[],fights:0,cleared:0,wl:1,wxp:0,wnext:8,wg:{max:0,atk:0}};if(!st.clears){WND.floors=2;WND.easy=1}
-  thCross(()=>goMap(windFloor(w,1),'start'),{t:w.name})}
+  thCross(()=>goMap(windFloor(w,1),'start','ladder',.2),{t:w.name})}
 function windLanding(w,fl){const last=fl>wFl(w);
   tutWind('land');ask('The Landing',(last?'A dry ledge above the deepest room. Below, something large is breathing. ':'A dry ledge between floors. ')+'No rest here: your wounds come down with you. Go on, or walk out with what you have?',
-   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party)if(h.down){h.down=false;h.hp=1}WND.fl=fl;thCross(()=>{goMap(last?windKeeper(w):windFloor(w,fl),'start');later(1.4,()=>windDraft(1))},last?{t:w.keeperName,col:'#ffb8a8'}:{t:'Floor '+fl})}],
+   [[last?'Go down to the Rat King':'Go deeper (floor '+fl+' of '+wFl(w)+')',()=>{for(const h of party)if(h.down){h.down=false;h.hp=1}WND.fl=fl;thCross(()=>{goMap(last?windKeeper(w):windFloor(w,fl),'start','stairs',.15);later(1.4,()=>windDraft(1))},last?{t:w.keeperName,col:'#ffb8a8'}:{t:'Floor '+fl})}],
     ['Walk out',()=>windEnd('left')]])}
 
 // ---------- building a floor from its pre-made layout ----------
@@ -3362,7 +3365,7 @@ function windExit(){if(combat){log('No time to climb out: you are in a battle!',
 function windEnd(how){if(!WND||WND.over)return;WND.over=1;sfxf('thresh',.55,1.2);const n=WND.boons.length,fl=WND.fl,w=WINDINGS[WND.id];windStrip();const r=holeRet||{map:'road',x:12,y:30};holeRet=null;
   fadeT=1;fadeFn=()=>{WND=null;windHud();loadMap(r.map,[r.x,r.y]);autoSave();THR.rip=performance.now()/1000+.3;
     later(.9,()=>bigText(how==='clear'?'THE KNOT IS UNTIED':how==='fall'?'THE HOUR LETS YOU GO':'YOU WALK OUT',how==='fall'?'#b8b8c8':'#ffd877',
-     how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};SFX.stairs()}
+     how==='fall'?'You wake at the entrance, unhurt. Experience and gold kept; '+n+' boon'+(n===1?'':'s')+' gone.':how==='clear'?w.name+' cleared. '+n+' boon'+(n===1?'':'s')+' fade; the Echo stays.':'Reached floor '+Math.min(fl,wFl(w))+'. '+n+' boon'+(n===1?'':'s')+' fade.'));later(4.2,()=>tutAfterWind(how))};moveSnd(how==='fall'?null:'ladder')}
 function windFall(){state='play';combat=false;$('order').style.display='none';targeting=null;travel=null;perkQ=perkQ.filter(q=>!q.cards);
   for(const h of party){h.down=false;h.hp=h.max;h.poison=0;h.burn=0;h.blind=0;h.tele=null}setActor(party[0]);windEnd('fall')}
 
@@ -5440,7 +5443,7 @@ function jScreen(){if(!P||state!=='play')return;const low=P.hp<=P.max*.3&&!P.dow
 // ---- recorded combat sounds: sfx/<name><1-4>.mp3, four takes each so no two blows in a row sound the same.
 // Each plays through the effects fader with a little pitch spread; the synth versions stay as the fallback
 // (offline file:// play, or before the files arrive). ----
-const SFXF={slash:4,crit:4,claw:4,squelch:4,shriek:4,boom:4,beat:4,whoosh:4,thud:4},SFXF_BUF={},SFXF_LAST={};
+const SFXF={slash:4,crit:4,claw:4,squelch:4,shriek:4,boom:4,beat:4,whoosh:4,thud:4,stairs:4,ladder:4},SFXF_BUF={},SFXF_LAST={};
 function sfxfLoad(){if(!AC||location.protocol==='file:')return;for(const k in SFXF)for(let i=1;i<=SFXF[k];i++){const n=k+i;if(SFXF_BUF[n])continue;SFXF_BUF[n]={};
   fetch('sfx/'+n+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{SFXF_BUF[n].buf=b}).catch(()=>{SFXF_BUF[n].bad=1})}}
 // returns false when the clip isn't ready, so the caller plays its synth sound instead

@@ -106,7 +106,7 @@ function jScreen(){if(!P||state!=='play')return;const low=P.hp<=P.max*.3&&!P.dow
 // ---- recorded combat sounds: sfx/<name><1-4>.mp3, four takes each so no two blows in a row sound the same.
 // Each plays through the effects fader with a little pitch spread; the synth versions stay as the fallback
 // (offline file:// play, or before the files arrive). ----
-const SFXF={slash:4,crit:4,claw:4,squelch:4,shriek:4,boom:4,beat:4,whoosh:4,thud:4},SFXF_BUF={},SFXF_LAST={};
+const SFXF={slash:4,crit:4,claw:4,squelch:4,shriek:4,boom:4,beat:4,whoosh:4,thud:4,stairs:4,ladder:4},SFXF_BUF={},SFXF_LAST={};
 function sfxfLoad(){if(!AC||location.protocol==='file:')return;for(const k in SFXF)for(let i=1;i<=SFXF[k];i++){const n=k+i;if(SFXF_BUF[n])continue;SFXF_BUF[n]={};
   fetch('sfx/'+n+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{SFXF_BUF[n].buf=b}).catch(()=>{SFXF_BUF[n].bad=1})}}
 // returns false when the clip isn't ready, so the caller plays its synth sound instead
