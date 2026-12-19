@@ -39,7 +39,7 @@ Example, from the conversation that led here. A Warrior with Whirlwind, Shield B
 
 ## 3. The hero and jobs
 
-One hero, the player's own. At the start they pick one of four jobs: **Warrior, Archer, Mage, Thief**. The job is a starting point, not a cage.
+One hero, the player's own. At the start they pick one of four jobs: **Warrior, Archer, Mage, Thief**. The job is a starting point, not a cage. **Built:** the hero is one person whose outfit follows his main job, and each job limits weapon kinds and armour weights (DECISIONS.md, "One hero, many jobs").
 
 ### How jobs work
 

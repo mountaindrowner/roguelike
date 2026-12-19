@@ -63,7 +63,7 @@ const jobAbs=(h,id)=>{const k=h.jobs[id];return k?JOBS[id].ab.concat(JOBS[id].la
 const jobPas=h=>Object.keys(h.jobs).flatMap(id=>JOBS[id].lad.slice(0,h.jobs[id].lv-1).filter(u=>u.pas).map(u=>u.pas));
 const jobPool=h=>jobAbs(h,h.job).concat(h.sub?jobAbs(h,h.sub):[]);
 function jobInit(h){if(!h||h.cid)return;
-  if(!h.jobs){const id=JOBS[h.hid]?h.hid:'fighter';h.job=id;h.jobs={[id]:{lv:1,jp:0}}}
+  if(!h.jobs){const id=h.startJob||(JOBS[h.hid]?h.hid:'fighter');h.job=id;h.jobs={[id]:{lv:1,jp:0}}}
   if(!h.ps){if(h.pas&&PASV[h.pas])jobMod(h,PASV[h.pas].mod,-1);delete h.pas;delete h.kpas;delete h.known;h.ps={support:null,reaction:null,movement:null};h.sub=h.sub||null;
     for(const p of jobPas(h))if(!h.ps[PASV[p].t])jobSetPas(h,p)}
   jobFix(h)}
@@ -85,7 +85,9 @@ function jobGain(h,id,x){const k=h.jobs[id],J=JOBS[id];if(!k||k.lv>=JOB_MAX||x<=
 function jobXP(x){const h=party.find(q=>!q.cid);if(!h||h.down||!x)return;jobInit(h);const mainDone=h.jobs[h.job].lv>=JOB_MAX;
   jobGain(h,h.job,x);if(h.sub)jobGain(h,h.sub,mainDone?x:Math.ceil(x*JOB_SUBSHARE))}
 function jobLearn(id){const h=jobHero();if(h.jobs[id]||inv.gold<JOB_COST||!jobAtInn())return;inv.gold-=JOB_COST;h.jobs[id]={lv:1,jp:0};if(!h.sub&&jobSubOpen(h))h.sub=id;SFX.buy();log('You learn the ways of the '+JOBS[id].n+'.','#9cf')}
-function jobSetMain(id){const h=jobHero();if(!jobAtInn()||!h.jobs[id]||h.job===id)return;if(h.sub===id)h.sub=h.job;h.job=id;jobFix(h);abSig='';SFX.sel();log('Main job: '+JOBS[id].n+'.','#9cf')}
+function jobSetMain(id){const h=jobHero();if(!jobAtInn()||!h.jobs[id]||h.job===id)return;if(h.sub===id)h.sub=h.job;h.job=id;jobFix(h);gearFit(h);if(P===h)setActor(h);partySig='';abSig='';SFX.sel();log('Main job: '+JOBS[id].n+'.','#9cf');
+  // his outfit changes with the job: a little flash where he stands
+  if(cur&&!h.bench){flash('#fff',.18);burst(wx(h),wy(h)-8,'#9cf',20,80,-30)}}
 function jobSetSub(id){const h=jobHero();if(!jobAtInn()||!jobSubOpen(h)||h.job===id)return;h.sub=h.sub===id?null:id;jobFix(h);abSig='';SFX.sel()}
 let jobSlot=0;
 function jobPlace(id){const h=jobHero();if(!jobAtInn()||!jobPool(h).includes(id))return;const at=h.abs.findIndex(a=>a.id===id);if(at===jobSlot)return;if(at>=0)h.abs[at]={id:h.abs[jobSlot].id,cd:0};h.abs[jobSlot]={id,cd:0};abSig='';SFX.click()}

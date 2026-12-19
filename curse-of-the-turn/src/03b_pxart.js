@@ -42,6 +42,10 @@ function pxFrame(e,id){const C=PX[id];if(!C)return null;
       if(e._wa){const wf=V(C[e._wa.k]),j=Math.floor((T-e._wa.t0)*8);if(j<wf.length)return wf[j];e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
     s=V(C.idle);i=Math.floor((T-(e._ip||0))*(s.length>4?7:3)+(e._ip?0:(e.ph||0)*3))}
   return s[((i%s.length)+s.length)%s.length]}
-const pxHero=h=>{if(h.bear>0)return PX.bear?'bear':null;if(typeof HD!=='function')return null;const s=HD(h.hid).spr;return h.rags&&PX[s+'_rags']?s+'_rags':s};
+// the player's hero wears his main job's outfit, and the plain shirt he woke in when he has no armour on
+const pxHero=h=>{if(h.bear>0)return PX.bear?'bear':null;if(typeof HD!=='function')return null;const s=hdOf(h).spr;
+  if(isMe(h)&&(h.rags||!h.gear||!h.gear.armor)&&PX.fighter_rags)return'fighter_rags';return h.rags&&PX[s+'_rags']?s+'_rags':s};
 const pxMon=m=>PX_MON[m.k]||(typeof MD!=='undefined'&&MD[m.k]&&MD[m.k].spr)||m.k;
+// the hero's job looks have no old drawn sprite: they borrow the Fighter's until their painted frames load
+for(const k of['hero_archer','hero_thief','hero_mage'])if(typeof HSPR!=='undefined'&&!HSPR[k]&&HSPR.fighter)HSPR[k]=HSPR.fighter.slice();
 pxLoad();

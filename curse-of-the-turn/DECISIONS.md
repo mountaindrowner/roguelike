@@ -199,3 +199,32 @@ The rule in `pxFrame`: after a step up or down the straight view, after a step s
 lunge that is mostly sideways plays the side attack. The view is kept while standing, so a hero who walked left
 keeps facing left. Characters without side clips fall back to the diagonal as before; the side still
 (`rot|e`) is only packed for characters that have side clips, so nobody else grows. Cost: 22 PixelLab generations.
+
+## One hero, many jobs (built)
+
+The start screen no longer offers three different people. There is **one hero**, a young human, and you choose
+the **path** he starts on: Warrior, Archer, Thief or Mage. The other three are learned at the inn, as before.
+
+- **The look follows the main job.** Four outfits of the same person: the Fighter sprite is the Warrior, and three
+  PixelLab character states of him (`hero_archer`, `hero_thief`, `hero_mage`) are the others, each with idle, walk and
+  attack in five views. Changing main job at the inn changes his outfit on the spot. With no armour on he shows the
+  plain shirt he woke in (`fighter_rags`). Cost: 30 for the three outfits + 45 for their clips.
+- **Why outfits and not a paperdoll:** PixelLab's equipment system fits each item to each animation, direction by
+  direction: about 160 generations per armour piece across our clips. An outfit per job costs about 25. A true
+  paperdoll can come later for a few special pieces.
+- **Jobs limit gear.** Weapons have a kind, armour a weight (`kind`, `wt` in GEAR). Warrior: swords; heavy, medium or
+  light armour. Archer: bows; medium or light. Thief: daggers; light. Mage: staffs; robes or light. Charms: anyone.
+  Equipping something the main job cannot use is refused with a note saying who can. Changing main job takes off
+  what no longer fits and puts on the best fitting thing in the pack.
+- **Rewards fit the hero.** Each job has the same four weapon tiers (the miller's son's, shop, King Grubnose's reward,
+  the bandit armory) and armour tiers, so the loot drop, the shop, the king and the armory hand out the version for
+  the hero's main job (`gearPick`). New items: 3 bows, 3 daggers, 4 staffs, a hide coat, night leathers, a winter
+  robe and a warded robe. The Mage's starting kit from the miller is a walking staff and a winter robe.
+- **Stats:** one baseline (HP 32, ATK 5, DEF 1, normal speed). What differs is the job: its trait as main job
+  (JOBS[].main) and an innate passive kept from the old heroes (Riposte, Steady Aim, Assassinate, Soul Siphon). The
+  Archer keeps Frail (melee bumps at 70%). Racial traits (the Tiefling's fire immunity) stay with companions.
+- **Code:** `src/74b_hero.js`. The hero is `hid:'hero'` with `startJob`; `hdOf(h)` gives the HEROES-shaped entry the
+  rest of the game reads (class, look, passive), `hsprOf(h)` his portrait. Old saves are converted on load
+  (`heroMigrate`), keeping stats and first job. The title's HEROES page is now PATHS: the hero carved four times.
+- **Still to do:** legendary-gear versions of the Archer, Thief and Mage outfits for the prologue (it shows his plain
+  outfit for now), side-view fidgets for the new outfits, and weapon kinds changing the basic attack (SYSTEMS.md 5).

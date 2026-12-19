@@ -1,12 +1,12 @@
 // ================= heroes =================
-function mkHero(hid,name,cid){const h=HD(hid),hp=h.hp+(hid==='firbolg'?8:0);
-  return{hero:1,hid,cid:cid||null,name,x:0,y:0,rx:0,ry:0,lx:0,ly:0,flash:0,face:1,step:0,hp,max:hp,atk:h.atk,def:h.def,crit:.08,critMult:2,dodge:hid==='rogue'?.12:0,
+function mkHero(hid,name,cid,job){const h=hid==='hero'?{...HERO_BASE,ab:JOBS[job||'fighter'].ab}:HD(hid),hp=h.hp+(hid==='firbolg'?8:0);
+  return{hero:1,hid,cid:cid||null,startJob:hid==='hero'?job||'fighter':null,name,x:0,y:0,rx:0,ry:0,lx:0,ly:0,flash:0,face:1,step:0,hp,max:hp,atk:h.atk,def:h.def,crit:.08,critMult:2,dodge:hid==='rogue'?.12:0,
     vamp:0,cleave:0,thorns:0,lust:0,magnet:0,fury:0,bomb:0,double:0,zap:0,phoenix:0,midas:0,slam:0,force:0,hazard:0,echo:0,
     move:h.move,atkc:h.atkc,abTime:1,cdRate:hid==='gnome'?1.25:1,goldMult:1,xpMult:hid==='fighter'?1.2:1,potMult:hid==='fighter'?.8:hid==='tiefling'?.7:1,
     lv:1,xp:0,next:12,perks:{},sight:h.sight,combo:0,comboT:0,abs:h.ab.map(id=>({id,cd:0})),relent:hid==='orc'?1:0,still:0,riposte:0,borrow:0,kc:0,rage:0,bear:0,temp:0,burn:0,poison:0,blind:0,hist:[],
     buffAtk:0,buffDef:0,buffDodge:0,flameHand:0,gear:{weapon:null,armor:null,charm:null},nt:0,down:false,trail:[]}}
 const hidOf=e=>e&&e.hero?e.hid:null;
-function equip(h,id){const g=GEAR[id];if(!g)return;const old=h.gear[g.slot];if(old)unequip(h,g.slot);h.gear[g.slot]=id;inv.gear.splice(inv.gear.indexOf(id),1);modGear(h,g.mod,1)}
+function equip(h,id){const g=GEAR[id];if(!g)return false;if(!gearOk(h,id)){log(JOBS[myJob(h)].n+'s cannot use '+gearKind(id).toLowerCase()+'. '+GEAR[id].n+' suits: '+gearWho(id)+'.','#c8b090');return false}const old=h.gear[g.slot];if(old)unequip(h,g.slot);h.gear[g.slot]=id;inv.gear.splice(inv.gear.indexOf(id),1);modGear(h,g.mod,1)}
 function unequip(h,slot){const id=h.gear[slot];if(!id)return;modGear(h,GEAR[id].mod,-1);h.gear[slot]=null;inv.gear.push(id)}
 function modGear(h,m,s){for(const k in m){if(k==='max'){h.max+=m[k]*s;h.hp=Math.max(1,Math.min(h.max,h.hp+m[k]*s))}else h[k]=+(h[k]+m[k]*s).toFixed(3)}}
 function joinParty(cid){const c=COMP[cid];if(party.some(h=>h.cid===cid))return;const h=mkHero(c.hid,c.name,cid);const lv=Math.max(1,leader().lv-1);for(let i=1;i<lv;i++){h.lv++;h.max+=3;h.hp+=3;if(i%2===0)h.atk++}
@@ -75,7 +75,7 @@ function roundTick(){
     if(P.rage>0&&--P.rage===0)log(P.name+'\'s rage fades.','#ffb090');
     if(P.bear>0&&--P.bear===0){P.temp=0;log(P.name+' returns to their own shape.','#9aff9a');burst(wx(P),wy(P),'#8a5a34',20,90)}
     if(P.blind>0)P.blind--;
-    if(P.burn>0){P.burn--;if(H.id!=='tiefling')hurtP(2,null,{raw:1,src:'Burning'})}
+    if(P.burn>0){P.burn--;if(H.race!=='Tiefling')hurtP(2,null,{raw:1,src:'Burning'})}
     if(P.poison>0){P.poison--;hurtP(1,null,{raw:1,src:'Poison'})}
     if(H.id==='firbolg'&&ter[P.y][P.x]==='grass')heal(1,true);
     if(!combat&&P.hp<P.max&&minuteOf()%6===0)heal(1,true)});

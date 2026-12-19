@@ -39,7 +39,7 @@ const NPCS=[
     y:{t:'Three DAYS? Then We remember it as if it were a moment ago. Which, for Us, it was. A goblin in a great iron glove stood right there, by the well. And Our Hour-Stone, the heart of Our clock tower, flew down into his fist.',go:'z'},
     z:{t:'Knuckles Mudgrin. Every time he uses that stone, he takes back a turn. But a turn must come from SOMEWHERE, traveller. It comes from Us. From Tumbledown. That is why We go Still.',go:'z2'},
     z2:{t:'His keep is east, past the Toll Gate on the Petal Road. Bring Our Hour-Stone home, and We shall throw a Lantern Night such as Tumbledown has not seen in a hundred years! Here: the royal blade. We were never any good with it.',
-     do:()=>{inv.gear.push('goodsteel');log('King Grubnose gives you the Goodsteel Edge.','#9cf');shareXP(30);questTick()}}}}
+     do:()=>{const g=gearPick('w',2);inv.gear.push(g);log('King Grubnose gives you the '+GEAR[g].n+'.','#9cf');shareXP(30);questTick()}}}}
   if(!flags.hourstone)return{start:'a',a:{t:pick(['Knuckles is east. Mind that glove: when it glows, he can take back the next blow. Make him waste it!','We have been Still for three days and We are STARVING. Has anyone seen Our turnip?','Our people are still going grey. Hurry, traveller. But not TOO much. Sleep. Eat. Hurry after.'])}};
   if(!flags.hour_home)return{start:'a',a:{t:'Is that... THE HOUR-STONE? Oh, you magnificent walker. Come. Come! It belongs at the top of Our tower.',o:[['Give him the Hour-Stone','g']]},
    g:{who:'narr',t:'Grubnose climbs the clock tower with the stone held over his head like a turnip at harvest. There is a click, very small. Then a TOCK, very large.',do:()=>{flags.hour_home=1;SFX.level();shake(10);flash('#ffd23a',.5);bigText('THE CLOCK STRIKES','#ffd23a','For the first time in a hundred years');for(const n of npcs)if(n.def.villager){burst(wx(n),wy(n)-8,'#ccc',24,90)}},go:'h'},
@@ -68,7 +68,7 @@ const NPCS=[
    shop:shopNode('a',[['pot',15],['capcap',4]],'My potions. Capcap base, petal finish. Better than Fennel\'s. Don\'t tell Fennel.')}}},
 
 {id:'fennel',name:'Fennel the Trader',map:'town',x:19,y:18,spr:()=>S.gob[4],still:1,talk(){
-  const wares=[['pot',20],['flask',25],['blink',30],['thunder',30],['rustblade',18],['padded',22],['luckycap',35]];if(Q('main')>=4)wares.push(['goodsteel',65]);if(flags.baron_met||flags.grub_awake)wares.push(['mail',70]);
+  const wares=[['pot',20],['flask',25],['blink',30],['thunder',30],[gearPick('w',1),18],['padded',22],['luckycap',35]];if(Q('main')>=4)wares.push([gearPick('w',2),65]);if(flags.baron_met||flags.grub_awake)wares.push([gearPick('a',2),70]);
   return{start:'a',a:{t:pick(['Fennel\'s Far-Flung Goods! Cursed or not, coin is coin.','Ah, a walker! Walkers buy things. Statues never do.','Everything is fragile. Everything is a bargain.']),o:[['Buy','shop'],['Sell materials','sell'],['Heard any rumours?','r'],['Goodbye',null]]},
    shop:shopNode('a',wares,'Take a look. Equip gear from the party screen (press I).'),
    sell:{t:'Petals, scrap, ore, capcaps. I buy it all, at a fair price for me.',o:[...Object.keys(MAT).map(k=>[()=>'Sell 1 '+MAT[k][0]+' (have '+(inv.mat[k]||0)+') · '+(k==='wisp'?8:k==='ore'?5:3)+' gold',()=>{if(!has(k,1)){SFX.deny();return'sell'}inv.mat[k]--;const g=k==='wisp'?8:k==='ore'?5:3;inv.gold+=g;SFX.coin(1);return'sell'},()=>has(k,1)]),['Done','a']]},

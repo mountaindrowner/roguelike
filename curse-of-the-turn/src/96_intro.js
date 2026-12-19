@@ -35,7 +35,7 @@ function introBuild(){const S=Math.max(2,Math.round(Math.min(innerHeight,innerWi
   const I=Object.assign(INTRO,{S,W,H,N,HT:new Float32Array(N),MT:new Uint8Array(N),MI:new Int8Array(N).fill(-1),NX:new Float32Array(N),NY:new Float32Array(N),NZ:new Float32Array(N),AO:new Float32Array(N),MS:new Uint8Array(N),BA:new Float32Array(N),BM:new Float32Array(N),VG:new Float32Array(N),vgOK:0,layers:[],page:'main',pending:null,dirty:null,info:[],infoK:-1,lastMin:-1});
   const{HT,MT}=I;
   // layout: the clock, two title lines and the choices packed into as few rows as fit
-  const GR=16,MF=11;I.has=!!localStorage.getItem(SAVE_KEY);const labels=I.has?['CONTINUE','NEW GAME','HEROES','OPTIONS']:['NEW GAME','HEROES','OPTIONS'];
+  const GR=16,MF=11;I.has=!!localStorage.getItem(SAVE_KEY);const labels=I.has?['CONTINUE','NEW GAME','PATHS','OPTIONS']:['NEW GAME','PATHS','OPTIONS'];
   const mw=labels.map(s=>{const T=inText(s,MF,1.5);return T.x1-T.x0+1}),rows=[];{let cur=[],cw=0;labels.forEach((s,k)=>{if(cur.length&&cw+16+mw[k]>W*.9){rows.push(cur);cur=[];cw=0}cw+=(cur.length?16:0)+mw[k];cur.push(k)});rows.push(cur)}
   const menuH=rows.length*(MF+8);let R=74,TF,ccy,t1y,t2y,my;
   for(;R>30;R--){TF=Math.max(15,Math.min(26,Math.round(R*.36)));ccy=Math.round(Math.max(10,H*.04)+R+18);t1y=ccy+R*.66;t2y=t1y+TF*1.02;my=t2y+TF*.62+14;
@@ -122,20 +122,22 @@ function inOptSet(q,dir){const I=INTRO,it=I.items[q];if(!it)return;const k=it.k;
 const inTrim=img=>{const w=img.width,h=img.height,d=img.getContext?img.getContext('2d').getImageData(0,0,w,h).data:null;if(!d)return img;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)return img;const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(img,-x0,-y0);return c};
 const inUp=(img,k)=>{if(k===1)return img;const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(img,0,0,c.width,c.height);return c};
 // heroes carved either side of the clock, large; on narrow screens, a small row beneath it
-function inPageHeroes(){const I=INTRO,t0=I.t,n=HEROES.length,raw=HEROES.map(h=>inTrim(HSPR[h.spr][0])),{ccx,ccy,R,MF}=I;
-  let nameF=Math.max(9,Math.round(I.TF*.5));const longest=HEROES.map(h=>(h.race+' '+h.cls).toUpperCase()).sort((a,b)=>b.length-a.length)[0];while(nameF>8&&inText(longest,nameF,1.2).w>I.safeW)nameF--;
+// one hero, carved four times: the paths he can start on
+const inPaths=()=>STARTERS.map(j=>({id:j,race:'The',cls:JOBS[j].n,spr:JOB_LOOK[j],hp:HERO_BASE.hp,atk:HERO_BASE.atk,def:HERO_BASE.def,job:1}));
+function inPageHeroes(){const I=INTRO,t0=I.t,HL=inPaths(),n=HL.length,raw=HL.map(h=>inTrim((HSPR[h.spr]||HSPR.fighter)[0])),{ccx,ccy,R,MF}=I;
+  let nameF=Math.max(9,Math.round(I.TF*.5));const longest=HL.map(h=>(h.race+' '+h.cls).toUpperCase()).sort((a,b)=>b.length-a.length)[0];while(nameF>8&&inText(longest,nameF,1.2).w>I.safeW)nameF--;
   const side=ccx-R-24,mw=Math.max(...raw.map(c=>c.width)),mh=Math.max(...raw.map(c=>c.height)),half=Math.ceil(n/2),fit=k=>side>=2*(mw*k+10)&&Math.ceil(half/2)*(mh*k+12)<I.H-I.GR-120&&ccy+mh*k+8<I.H-I.GR-60,sc=fit(3)?3:fit(2)?2:side>=2*(mw+8)?1:0;
   let pos;if(sc){const cw=mw*sc+10,rh=mh*sc+12,rows=Math.ceil(half/2),y0=Math.round(ccy-rows*rh/2+mh*sc);
       pos=k=>{const s=k<half?-1:1,q=k<half?k:k-half,c=q%2,r=Math.floor(q/2),bx=s<0?Math.round(side/2):Math.round(I.W-side/2);return[Math.round(bx+(c-.5)*cw),y0+r*rh]};
       I.infoY=Math.min(I.H-I.GR-4-(nameF+MF+6)-MF-12,ccy+R+8)}
   else{const cw=mw+8,ch=mh,cols0=Math.min(n,Math.max(1,Math.floor(I.safeW/cw))),rows=Math.ceil(n/cols0),cols=Math.ceil(n/rows),y0=Math.max(I.cTop,ccy+R+4);
       pos=k=>{const r=Math.floor(k/cols),c=k%cols,rowN=Math.min(cols,n-r*cols);return[Math.round(ccx-rowN*cw/2+cw*(c+.5)),y0+r*(ch+6)+ch]};I.infoY=y0+rows*(ch+6)+3}
-  I.items=HEROES.map((h,k)=>{const[cx,by]=pos(k),starter=STARTERS.includes(h.id),l=inRelief(inUp(raw[k],sc||1),cx,by,k,!starter,{start:t0+k*.05});I.layers.push(l);return{k:'hero',h,starter,box:l.box,relief:1}});
+  I.items=HL.map((h,k)=>{const[cx,by]=pos(k),starter=STARTERS.includes(h.id),l=inRelief(inUp(raw[k],sc||1),cx,by,k,!starter,{start:t0+k*.05});I.layers.push(l);return{k:'hero',h,starter,box:l.box,relief:1}});
   I.nameF=nameF;const bk=inWord('BACK',ccx,I.infoY+nameF+MF+10+MF/2,MF,1.5,6,5,2,n,'c',{start:t0+.4});I.layers.push(bk);I.items.push({k:'back',box:bk.box})}
 function inHeroInfo(){const I=INTRO;if(I.page!=='heroes'||I.pending)return;const it=I.items[I.sel],key=it&&it.k==='hero'?I.sel:-1;if(key===I.infoK)return;I.infoK=key;
   for(const l of I.info)inDrop(l);I.info=[];if(key<0)return;const h=it.h;
   const a=inWord((h.race+' '+h.cls).toUpperCase(),I.ccx,I.infoY+I.nameF/2,I.nameF,1.2,2,6,2,null,'c',{start:I.t,spd:7});
-  let st='HP '+h.hp+'   ATK '+h.atk+'   DEF '+h.def+(it.starter?'':'   · ON THE ROAD');let sf=I.MF-2;while(sf>8&&inText(st,sf,1.4).w>I.W*.94)sf--;if(inText(st,sf,1.4).w>I.W*.94)st='HP '+h.hp+'  ATK '+h.atk+'  DEF '+h.def;
+  let st=h.job?('AS MAIN JOB: '+JOBS[h.id].main[0]).toUpperCase():'HP '+h.hp+'   ATK '+h.atk+'   DEF '+h.def+(it.starter?'':'   · ON THE ROAD');let sf=I.MF-2;while(sf>8&&inText(st,sf,1.4).w>I.W*.94)sf--;if(!h.job&&inText(st,sf,1.4).w>I.W*.94)st='HP '+h.hp+'  ATK '+h.atk+'  DEF '+h.def;
   const b=inWord(st,I.ccx,I.infoY+I.nameF+3+I.MF/2,sf,1.4,6,4,1,null,'c',{start:I.t+.04,spd:7});
   I.info=[a,b];I.layers.push(a,b)}
 function inPage(name){const I=INTRO;if(I.pending)return;if(I.page==='main')I.lastMainSel=I.sel;for(const L of I.layers){L.tgt=0;L.start=I.t;L.spd=5}I.pending=name;I.pageT=I.t+.22;I.items=[];I.hover=null;try{SFX.sel()}catch(e){}inLayoutHTML()}
@@ -258,7 +260,7 @@ function inLayoutHTML(){const I=INTRO,S=I.S,r=I.root;I.cv.style.width=I.W*S+'px'
     Object.assign(e.style,{left:(b.x0-6)*S+'px',top:(b.y0-3)*S+'px',width:(b.x1-b.x0+13)*S+'px',height:(b.y1-b.y0+7)*S+'px'});e.onfocus=()=>{I.sel=k;I.kbT=I.t};e.onclick=ev=>{ev.stopPropagation();introGo(k)};r.appendChild(e)})}
 function introSkip(){const I=INTRO;if(I.t<4.4){I.t=4.4;if(I.wisp){I.wisp.x=I.ccx-I.R-12;I.wisp.y=I.ccy-I.R*.15}}}
 function introGo(k){const I=INTRO,it=I.items[k];if(!it||I.pending)return;audio();
-  if(I.page==='main'){I.lastMainSel=k;if(it.k==='CONTINUE'||it.k==='NEW GAME'){try{SFX.sel()}catch(e){}if(it.k==='CONTINUE')loadGame();else showCreate()}else inPage(it.k==='HEROES'?'heroes':'options')}
+  if(I.page==='main'){I.lastMainSel=k;if(it.k==='CONTINUE'||it.k==='NEW GAME'){try{SFX.sel()}catch(e){}if(it.k==='CONTINUE')loadGame();else showCreate()}else inPage(it.k==='PATHS'?'heroes':'options')}
   else if(I.page==='options')inOptSet(k,0);
   else if(it.k==='back')inPage('main');
   else if(it.starter){selH=STARTERS.indexOf(it.h.id);try{SFX.sel()}catch(e){}showCreate()}

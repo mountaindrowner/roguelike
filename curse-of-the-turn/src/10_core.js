@@ -41,7 +41,7 @@ const isHero=e=>!!(e&&e.hero);
 const alive=()=>party.filter(h=>!h.down);
 const leader=()=>alive()[0]||party[0];
 const HD=id=>HEROES.find(h=>h.id===id);
-function setActor(h){P=h;H=HD(h.hid)}
+function setActor(h){P=h;H=hdOf(h)}
 function withP(h,fn){const oP=P,oH=H;setActor(h);try{return fn()}finally{P=oP;H=oH}}
 const heroAt=(x,y)=>party.find(h=>!h.down&&h.x===x&&h.y===y);
 const monAt=(x,y)=>mons.find(m=>m.x===x&&m.y===y&&!m.dead);

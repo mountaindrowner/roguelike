@@ -151,13 +151,13 @@ h3{margin:12px 0 4px;font-size:14px;color:var(--gold);letter-spacing:1px}
 .world{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.world span{background:#120c08;border:1px solid #3a2a1e;border-radius:4px;padding:3px 8px;font-size:12.5px}.world .unk{color:#555}.world .here{border-color:var(--gold);color:var(--gold)}
 .menu{display:flex;flex-direction:column;align-items:center;gap:4px}.menu .btn{min-width:240px}
 #create .box{max-width:900px;text-align:left}#heroName{font:inherit;font-size:16px;background:#120c08;color:var(--ink);border:2px solid #5a4028;border-radius:6px;padding:6px 10px;margin:6px;width:200px;text-align:center;user-select:text;-webkit-user-select:text}
-.hgrid{grid-template-columns:repeat(3,110px)}
+.hgrid{grid-template-columns:repeat(2,110px)}
 #saved{position:fixed;right:12px;top:auto;bottom:120px;color:#9aff9a;font-size:12px;opacity:0;pointer-events:none;text-shadow:1px 1px 0 #000}#saved.go{animation:sv 2s}
 @keyframes sv{0%,100%{opacity:0}15%,70%{opacity:1}}
 body.talking #abil,body.talking #quest,body.fighting #quest{display:none!important}
 #end{z-index:20}#title,#create{z-index:15}#panel{z-index:12}#perks{z-index:13}
 @media (pointer:coarse),(max-width:760px){.pm{width:150px}.pm canvas{width:26px;height:26px}#quest{display:none}#dlg{bottom:8px;padding:8px}#dlgP{width:64px;height:64px}#dlgT{font-size:14px}#order{top:auto;bottom:200px}
- #abil{bottom:max(10px,env(safe-area-inset-bottom))}#mid b{font-size:13px}.hgrid{grid-template-columns:repeat(3,1fr)}}
+ #abil{bottom:max(10px,env(safe-area-inset-bottom))}#mid b{font-size:13px}.hgrid{grid-template-columns:repeat(4,1fr)}}
 
 /* ---- polish pass: dialogue motion, toasts, title ---- */
 #dlg.on{animation:dlgIn .22s cubic-bezier(.2,.9,.3,1.2)}

@@ -10,7 +10,7 @@ const LST={on:false,t:0,W:400,H:250,s:3,cv:null,ctx:null,lo:null,g:null,cb:null,
 const LT_STAGE={w:400,h:250},LT_PY=186;
 const ltRng=seed=>()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 const LT_CMDS={fighter:[['Attack',0],['Oathbreaker',30],['Sunder the Hour',99]],ranger:[['Attack',0],['Starfall Volley',42],['Sunder the Hour',99]],
-  rogue:[['Attack',0],['Thousand Cuts',38],['Sunder the Hour',99]]};
+  rogue:[['Attack',0],['Thousand Cuts',38],['Sunder the Hour',99]],tiefling:[['Attack',0],['Hourfire',36],['Sunder the Hour',99]]};
 const LT_MONO=['You have mistaken motion for progress.','Every kingdom you crossed. Every life you spared. Every power you acquired.','And still, you arrive here.',
   'Tell me...','What is freedom, when every road is permitted to end in the same place?','I have heard the prayers of dying gods. I have watched eternity consume itself.',
   'Time is not your birthright.\nIt is my permission.','And I have permitted you enough.'];
@@ -24,7 +24,7 @@ function ltStart(name,hid,cb){audio();voxLoad();state='prologue';showHud(false);
   if(!LST.font){LST.font=new Image();LST.font.src=LTF.src}
   LST.cv.style.display='block';ltResize();
   Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,skipArm:null,musK:null,musFade:0,seen:localStorage.getItem('cott_lt')==='1'});
-  const hspr=HD(hid).spr;
+  const hspr=JOB_LOOK[hid]||'fighter';
   LST.party=[{id:'grell',px:'orc',name:'Grell',hp:4120,mp:96,cmds:[['Attack',0],['Worldbreaker',40],['Roar of Iron',24]],dx:-57},
     {id:'hero',px:hspr,name:(name||'Traveller').slice(0,9),hp:3280,mp:412,cmds:LT_CMDS[hid]||LT_CMDS.fighter,dx:-19,hero:1},
     {id:'pip',px:'dwarf',name:'Pip',hp:2960,mp:288,cmds:[['Attack',0],['Brass Thunder',36],['Overclock',50]],dx:19},

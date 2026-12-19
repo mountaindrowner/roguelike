@@ -59,7 +59,7 @@ function wakeImg(h,img){const k=T-h.wake;if(k<0||k>WAKE_STONE+WAKE_CRACK+.2){del
   if(k>1.5&&!h.wk1){h.wk1=1;SFX.bump();shake(1.5)}
   if(k>WAKE_STONE&&!h.wk2){h.wk2=1;wakeBurst(h)}
   // the statue wears the legendary gear of the prologue; what steps out of it is in rags
-  const lk=HD(h.hid).spr+'_legend',lf=PX[lk]?pxFrame(h,lk):img,st=stoneOf(lf);if(k<WAKE_STONE)return st;
+  const lk=hdOf(h).spr+'_legend',lf=PX[lk]?pxFrame(h,lk):img,st=stoneOf(lf);if(k<WAKE_STONE)return st;
   const f=Math.min(1,(k-WAKE_STONE)/WAKE_CRACK),W=st.width,H=st.height,ox=Math.round((W-img.width)/2),oy=(H-(st.fp||0))-(img.height-(img.fp||0));
   if(!wakeC||wakeC.width!==W||wakeC.height!==H){wakeC=document.createElement('canvas');wakeC.width=W;wakeC.height=H}
   const g=wakeC.getContext('2d'),cut=Math.round(H*f);g.clearRect(0,0,W,H);g.save();g.beginPath();g.rect(0,0,W,cut);g.clip();g.drawImage(img,ox,oy);g.restore();
@@ -69,7 +69,7 @@ function wakeImg(h,img){const k=T-h.wake;if(k<0||k>WAKE_STONE+WAKE_CRACK+.2){del
   wakeC.fp=st.fp;wakeC.px=img.px;wakeC.port=img.port;return wakeC}
 function wakeBurst(h){(SFX.hitSynth||SFX.hit)();shake(4);flashA=.25;flashC='#e8e2d4';const x=wx(h),y=wy(h);burst(x,y-10,'#9a9890',22,70,160,2,.9);burst(x,y-4,'#c8c4b8',12,40,120,1,.7);burst(x,y-12,'#d8c070',14,90,180,2,.9);burst(x,y-8,'#6a86d8',10,80,170,2,.8);
   for(let i=0;i<8;i++)later(.12+i*.12,()=>burst(x+(fr()-.5)*10,y-18+i*2,'#8a8880',3,30,200,1,.5))}
-function heroImgBase(h){const pk=pxHero(h);if(pk&&PX[pk])return pxFrame(h,pk);return h.bear>0?BEAR[(h.step+(T-(h.mt||0)<.2?1:0))%2]:HSPR[HD(h.hid).spr][h.step]}
+function heroImgBase(h){const pk=pxHero(h);if(pk&&PX[pk])return pxFrame(h,pk);return h.bear>0?BEAR[(h.step+(T-(h.mt||0)<.2?1:0))%2]:(HSPR[hdOf(h).spr]||HSPR.fighter)[h.step]}
 function npcImg(n){{const pk=PX_NPC[n.def.id];if(pk&&PX[pk]){if(n.def.stone&&n.def.stone()&&!n.def.puzzle)return stoneOf(PX[pk].idle.se[0]);return pxFrame(n,pk)}}const s=n.def.spr();let img=Array.isArray(s)?(n.def.still?s[0]:s[Math.floor(T*2+n.ph)%s.length]):s;if(n.def.stone&&n.def.stone()&&!n.def.puzzle)img=stoneOf(Array.isArray(s)?s[0]:s);return img}
 function drawEnt(e,img,kind){const pxa=!!img.px||!!img.fp,lk=pxa?.45:1,cx=(e.rx+e.lx*lk)*TW+12,by=(e.ry+e.ly*lk)*TH+TH-2,flip=e.face<0&&!e._ns,isH=kind==='hero',bob=pxa?(e.fly?-5:0):isH?(Math.sin(T*2.6+(e.ph||0))>.75?1:0):e.obj||kind==='npc'?0:(e.fly?Math.round(Math.sin(T*6+e.ph)*2)-5:(Math.sin(T*5+e.ph)>0?1:0)),sw=Math.min(img.width,e.boss?50:26);
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(cx,by-(pxa&&!e.fly?(e.boss?3:1.5):0),sw/2.6,e.boss?6:2.5,0,0,6.283);ctx.fill();

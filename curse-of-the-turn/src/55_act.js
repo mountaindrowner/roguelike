@@ -19,7 +19,7 @@ function act(dx,dy){
     P.lx=dx*.12;P.ly=dy*.12;SFX.bump();return false}
   const ex=exits.find(e=>e.x===nx&&e.y===ny);if(ex&&combat){log('You cannot leave in the middle of a battle!','#ff8a7a');SFX.deny();return false}
   if(ex&&ex.lock){const why=ex.lock();if(why){showLine(why);SFX.deny();return false}}
-  const danger=(ter[ny][nx]==='lava'&&H.id!=='tiefling')||(ter[ny][nx]==='spikes'&&!P.hazard)||(ter[ny][nx]==='pod'&&!P.hazard)||(fireG[ny][nx]>0&&H.id!=='tiefling');
+  const danger=(ter[ny][nx]==='lava'&&H.race!=='Tiefling')||(ter[ny][nx]==='spikes'&&!P.hazard)||(ter[ny][nx]==='pod'&&!P.hazard)||(fireG[ny][nx]>0&&H.race!=='Tiefling');
   if(danger&&!(confirmT&&confirmT[0]===nx&&confirmT[1]===ny&&now-confirmT[2]<2500)){confirmT=[nx,ny,now];SFX.warn();ftext(TX(nx),TY(ny)-10,'DANGER! again to step','#ff7a5a',.8,1.2);log('That tile will hurt. Press the same direction again to step on it anyway.','#ff8a7a');return false}
   confirmT=null;snap();const ox=P.x,oy=P.y;P.x=nx;P.y=ny;P.step^=1;P.mt=T;SFX.step(surfAt(nx,ny),P.step);enterTile(P);if(state!=='play')return true;
   if(!combat&&!P.down)follow(ox,oy);
@@ -54,7 +54,7 @@ function openChest(it){items=items.filter(t=>t!==it);if(it.cid)ms(cur.id).open[i
   if(it.loot&&!flags['loot_'+it.loot]){flags['loot_'+it.loot]=1;LOOT[it.loot](X,Y);questTick();return}
   dropGold(it.x,it.y,rr(6,12)*floor);
   const r=rnd();if(r<.3){inv.pot++;ftext(X,Y-26,'+1 POTION','#ff8a7a',.9)}else if(r<.55){const s=pick(Object.keys(STRAT));inv[s]++;ftext(X,Y-26,STRAT[s].n.toUpperCase(),'#c8a0ff',.9)}else{const k=pick(Object.keys(MAT));gainMat(k,rr(1,2),X,Y-14)}
-  if(!it.small&&chance(.25)){const g=pick(['rustblade','padded','luckycap']);inv.gear.push(g);later(.3,()=>ftext(X,Y-40,GEAR[g].n.toUpperCase(),'#9cf',.9,1.4))}
+  if(!it.small&&chance(.25)){const g=pick([gearPick('w',1),'padded','luckycap']);inv.gear.push(g);later(.3,()=>ftext(X,Y-40,GEAR[g].n.toUpperCase(),'#9cf',.9,1.4))}
   bigText('TREASURE!','#ffd23a')}
 // waiting is how you talk to the Sleeping Stones (they only move while you stand still)
 function waited(){if(cur.onWait)cur.onWait()}
