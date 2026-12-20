@@ -1,0 +1,100 @@
+// ================= the 3D camera (HD-2D): a real perspective lens over the 2D world =================
+// The world is still drawn by the 2D code, but the lens is a pinhole camera pitched down at the same angle the ground art
+// was drawn for (sin = TH/TW, 30°). Flat things (terrain, shadows, darkness, light, markers) are drawn into world-space
+// layers and laid onto the ground plane row by row, so it converges into the distance. Things that stand up stay flat
+// pixel sprites, as in HD-2D: each is set on the ground at its feet and scaled by its distance from the lens.
+// Only Tumbledown uses it for now, and it can be switched off (Menu > Display > 3D camera).
+const C3={on:true,fov:24,cyK:.56,cv:{},bx:0,by:0,bw:1,bh:1,active:false};
+try{C3.on=localStorage.getItem('cott_3d')!=='0'}catch(e){}
+const C3MAPS=new Set(['town']);
+function c3On(){return C3.on&&!!cur&&C3MAPS.has(cur.id)&&state!=='title'}
+function toggle3d(){C3.on=!C3.on;try{localStorage.setItem('cott_3d',C3.on?'1':'0')}catch(e){}}
+// lens set-up: the same 30° pitch as the art at the centre, and a narrow lens so the perspective is gentle
+function c3Set(ZS,sx,sy){const fv=C3.fov*Math.PI/180;C3.ZS=ZS;C3.F=(ch/2)/Math.tan(fv/2);C3.D=C3.F/ZS;C3.sp=TH/TW;C3.cp=Math.sqrt(1-C3.sp*C3.sp);C3.k=TW/TH;
+  C3.tx=camX+sx;C3.ty=camY+sy;C3.cx=cw/2;C3.cy=ch*C3.cyK}
+// world point (x, y on the ground) -> how far it is toward the lens, its scale, and where it lands on screen
+const c3Rel=y=>(y-C3.ty)*C3.k,c3S=y=>C3.F/(C3.D-c3Rel(y)*C3.cp);
+function c3Y(y){const r=c3Rel(y);return C3.cy+C3.F*r*C3.sp/(C3.D-r*C3.cp)}
+const c3X=(x,y)=>C3.cx+(x-C3.tx)*c3S(y);
+// screen -> the ground point under it
+function c3Inv(X,Y){const d=Y-C3.cy,r=d*C3.D/(C3.F*C3.sp+d*C3.cp),s=C3.F/(C3.D-r*C3.cp);return[C3.tx+(X-C3.cx)/s,C3.ty+r/C3.k]}
+// world -> screen for anything (labels, numbers, coins): treated as lying on the ground where it is
+function w2s(x,y){return C3.active?[c3X(x,y),c3Y(y)]:[x*SC+offX,y*SC+offY]}
+// how much world the lens sees around its target: the camera clamp and the layer size come from this
+function c3Extent(){const[xl,yt]=c3Inv(0,0),[xb,yb]=c3Inv(0,ch);return{hwT:C3.tx-xl,hwB:C3.tx-xb,dyT:C3.ty-yt,dyB:yb-C3.ty}}
+
+// ---- a frame: the main canvas is used as a scratch pad for each world layer, then everything is composed onto it ----
+let c3SC=0,c3OX=0,c3OY=0;
+function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
+  const[xl,yt]=c3Inv(0,0),[xr]=c3Inv(cw,0),[,yb]=c3Inv(0,ch),m=TW*2;
+  C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);C3.bw=Math.min(cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(ch,Math.ceil(yb-yt+WH+m*2));
+  // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
+  c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
+  ctx.setTransform(1,0,0,1,-C3.bx,-C3.by);ctx.clearRect(C3.bx,C3.by,cw,ch);ctx.fillStyle='#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
+  const x0=Math.max(0,Math.floor(C3.bx/TW)-1),y0=Math.max(0,Math.floor(C3.by/TH)-1),x1=Math.min(MW-1,Math.ceil((C3.bx+C3.bw)/TW)+1),y1=Math.min(MH-1,Math.ceil((C3.by+C3.bh)/TH)+4);
+  return[x0,y0,x1,y1]}
+function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement('canvas')}if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c}
+// lift what was drawn into a layer, and wipe the pad
+function c3Cut(k){const c=c3Canvas(k,C3.bw,C3.bh),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(cv,0,0,C3.bw,C3.bh,0,0,C3.bw,C3.bh);
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);ctx.restore()}
+// everything that stands: drawn straight to the screen, each at its feet, at its own scale
+function c3Uprights(L){ctx.save();
+  for(const d of L){const fy=d[2]!=null?d[2]:d[0],s=c3S(fy),ox=C3.cx-C3.tx*s,oy=c3Y(fy)-fy*s;if(s<=0)continue;
+    if(d[3])c3Side(d[3]);
+    ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;d[1]();
+    for(let i=n0;i<hits.length;i++){const h=hits[i];h.sx=h.x*s+ox;h.sy=h.y*s+oy;h.sw=h.w*s;h.sh=h.h*s}}
+  ctx.restore();const U=c3Canvas('U',cw,ch),g=U.getContext('2d');g.clearRect(0,0,cw,ch);g.drawImage(cv,0,0);
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);ctx.restore()}
+// ---- buildings are boxes: the side wall facing the lens shows, in perspective, and turns as you walk past ----
+// The sprite is the front of the box. Its lower part is the wall that stands up; the rest is roof seen from above, which
+// already stands for the building's depth. The side wall is that standing part, made from the sprite's own outermost wall
+// pixels (darkened, as it faces away from the light), drawn in thin slices from the front corner back to the rear one.
+const sideCache=new WeakMap();
+function sideOf(im){let c=sideCache.get(im);if(c)return c;const w=im.width,h=im.height,g0=document.createElement('canvas');g0.width=w;g0.height=h;const g=g0.getContext('2d');g.drawImage(im,0,0);
+  const D=g.getImageData(0,0,w,h).data,hv=Math.max(6,Math.round(h*.42)),y0=h-hv,mk=()=>{const k=document.createElement('canvas');k.width=1;k.height=hv;return k};
+  const out={hv,L:mk(),R:mk(),xl:null,xr:null},xs={L:[],R:[]};
+  for(const side of['L','R']){const k=out[side].getContext('2d'),id=k.createImageData(1,hv);
+    for(let y=0;y<hv;y++){let x=side==='L'?0:w-1;const dx=side==='L'?1:-1;while(x>=0&&x<w&&D[((y0+y)*w+x)*4+3]<128)x+=dx;
+      if(x>=0&&x<w){const xi=Math.max(0,Math.min(w-1,x+dx*2)),i=((y0+y)*w+xi)*4,sh=.62+.1*(y/hv);id.data[y*4]=D[i]*sh;id.data[y*4+1]=D[i+1]*sh;id.data[y*4+2]=Math.min(255,D[i+2]*sh*1.05);id.data[y*4+3]=255;xs[side].push(x)}}
+    k.putImageData(id,0,0)}
+  const med=a=>{if(!a.length)return null;const b=[...a].sort((p,q)=>p-q);return b[b.length>>1]};
+  out.xl=med(xs.L);out.xr=med(xs.R);sideCache.set(im,out);return out}
+function c3Side(b){const im=b._im||frameOf(b.img,b.x);if(!im)return;const S=sideOf(im);if(S.xl==null)return;
+  const left=b.px-im.width/2,eR=left+S.xr+1,eL=left+S.xl,fy=b.py;
+  // only the low part of the wall shows: past that the eaves would cover it, and the painted roof cannot turn with it
+  const full=Math.max(1,b.dep||2)*TH,rise=c3Y(fy)-c3Y(fy-full),lim=S.hv*c3S(fy)*.45,yb=fy-full*Math.min(1,lim/Math.max(1,rise));
+  let ex,tex;if(eR<C3.tx){ex=eR;tex=S.R}else if(eL>C3.tx){ex=eL;tex=S.L}else return;
+  const N=8;ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;
+  for(let i=N-1;i>=0;i--){const ya=fy+(yb-fy)*i/N,yc=fy+(yb-fy)*(i+1)/N,ym=(ya+yc)/2,s=c3S(ym),Xa=c3X(ex,ya),Xb=c3X(ex,yc),x0=Math.min(Xa,Xb),wd=Math.abs(Xb-Xa);if(wd<.3)continue;
+    ctx.drawImage(tex,0,0,1,S.hv,Math.floor(x0),c3Y(ym)-S.hv*s,Math.ceil(wd)+1,S.hv*s)}}
+// lay a world layer onto the ground plane, one band of rows at a time: each band keeps its own width scale
+function c3Proj(k,smooth,step){const src=C3.cv[k];if(!src)return;step=step||1;ctx.imageSmoothingEnabled=!!smooth;
+  const by=C3.by,bx=C3.bx,bw=C3.bw;let r0=0,Y0=Math.round(c3Y(by));
+  for(let r=0;r<C3.bh;r+=step){const r1=Math.min(C3.bh,r+step),Y1=Math.round(c3Y(by+r1));if(Y1<=Y0&&r1<C3.bh)continue;
+    if(Y1>0&&Y0<ch&&Y1>Y0){const s=c3S(by+(r0+r1)/2);let xl=C3.tx-C3.cx/s,xr=C3.tx+(cw-C3.cx)/s;xl=Math.max(xl,bx);xr=Math.min(xr,bx+bw);
+      if(xr>xl)ctx.drawImage(src,xl-bx,r0,xr-xl,r1-r0,C3.cx+(xl-C3.tx)*s,Y0,(xr-xl)*s,Y1-Y0)}
+    r0=r1;Y0=Y1}
+  ctx.imageSmoothingEnabled=false}
+// the finished frame: ground, the standing world, air, colour grade, darkness, light, then the tactics on top
+function c3Compose(gradeFn){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);
+  c3Proj('G');ctx.drawImage(C3.cv.U,0,0);c3Proj('A');
+  gradeFn(0,0,cw,ch);
+  c3Proj('D',true,2);
+  ctx.globalCompositeOperation='lighter';c3Proj('L',true,2);ctx.globalCompositeOperation='source-over';
+  c3Proj('A2');ctx.restore();c3Foreground();
+  // hits drawn in world layers stand where the ground under their feet lands
+  for(const h of hits)if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}
+  SC=c3SC;offX=c3OX;offY=c3OY}
+function c3End(){C3.active=false}
+// ---- the foreground: dark, soft foliage right in front of the lens, sliding past faster than the world ----
+// It sits closer to the camera than the nearest ground, so it gets a bigger scale and moves more as the camera pans.
+const fgCache=new WeakMap();
+function fgOf(im){let c=fgCache.get(im);if(c)return c;c=document.createElement('canvas');const p=6;c.width=im.width+p*2;c.height=im.height+p*2;const g=c.getContext('2d');
+  g.filter='blur(1.1px) brightness(.5) contrast(1.2)';g.drawImage(im,p,p);g.filter='none';g.globalCompositeOperation='source-atop';g.fillStyle='rgba(16,34,12,.72)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';fgCache.set(im,c);return c}
+function c3Foreground(){if(!trees.length||cur.indoor||cur.dark)return;const sB=c3S(c3Inv(0,ch)[1]),sF=sB*1.7,span=210;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.globalAlpha=.92;
+  const a=Math.floor((C3.tx-C3.cx/sF)/span)-1,b=Math.ceil((C3.tx+(cw-C3.cx)/sF)/span)+1;
+  for(let i=a;i<=b;i++){const h=hash(i*13+7,cur.id.length*5+3);if(h<.35)continue;const t=trees[Math.floor(h*977)%trees.length],im=fgOf(t.img),wx=i*span+(h-.5)*120;
+    const X=C3.cx+(wx-C3.tx)*sF,w=im.width*sF,hh=im.height*sF,Y=ch+hh*(.42+.2*hash(i,9));if(X+w/2<0||X-w/2>cw)continue;ctx.drawImage(im,X-w/2,Y-hh,w,hh)}
+  ctx.restore();ctx.imageSmoothingEnabled=false}

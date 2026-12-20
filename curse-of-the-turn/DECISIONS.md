@@ -349,3 +349,33 @@ An audit of every menu with screenshots (desktop and phone) found these problems
 - **Possible next steps:**
   - Redraw the house and stall art for the lower view: less roof top, more front wall.
   - A true perspective pass, where far rows draw slightly smaller than near ones.
+
+## The 3D camera (HD-2D), tried in Tumbledown
+
+Why: at 30° the camera was lower, but the world was still a flat painting seen through a flat lens. We agreed on five reasons it felt wrong: things are the wrong size, objects are drawn from different angles, there was no perspective, the ground is flat with no foreground, and the ground detail was made for looking straight down. This pass fixes the lens (the third reason) and starts on the fourth. It follows the HD-2D method: characters and props stay flat pixel sprites, standing in a world seen through a real camera.
+
+**How it works** (`src/90b_cam3d.js`)
+- **A real pinhole camera.** It is pitched down at the same 30° the ground art is drawn for, so the middle of the screen matches the art exactly. A narrow lens (24° vertical field of view) keeps the perspective gentle.
+- **Flat things** are drawn by the existing 2D code into world-space layers, then laid onto the ground plane one band of rows at a time, so the ground converges into the distance. There are five layers: ground, air (particles), darkness, light, and tactics (attack warnings, targeting, paths).
+- **Standing things** are drawn straight to the screen, each set on the ground at its feet and scaled by its distance from the camera. That covers characters, trees, buildings, props, walls and clutter. Each upright carries its true foot point, so walls, fences and floor props sit where they stand.
+- **Buildings get a side wall** that shows in perspective and turns as you walk past. It is built from the sprite's own wall colours, darkened. Only the low part of the wall shows: the roofs are painted from one fixed angle and cannot turn with it, and full-height walls stuck up past the roofline like fins.
+- **A foreground:** dark green, out-of-focus foliage in front of the lens at the bottom of the screen. It is scaled as if it were closer than the nearest ground, so it slides past faster when the camera pans.
+- **Past the map's edge** is dark forest floor, so the camera can look past the north edge and the hero stays near the middle.
+- **Clicks** are traced back through the camera to the ground. In 3D, hit boxes are kept in screen pixels, since each thing has its own scale. Floating numbers, coins and the goal arrow are placed through the same projection.
+
+**Scope and switch**
+- Only Tumbledown uses it (`C3MAPS`). It is on by default there, and Menu > Display > "3D camera (Tumbledown)" turns it off. The rest of the game draws exactly as before.
+
+**Checks**
+- Ground clicks land on the right tile at the top, middle and bottom of the screen. Clicking an NPC's sprite opens their card.
+- Fights work: attack warnings, level tags, the selection ring and damage numbers. Night works: lamps and darkness.
+- The phone portrait layout works.
+- In headless software rendering a 3D frame costs about 1.8× a flat one. On a real graphics card the banded drawing is cheap. Watch for slowdown on old phones.
+
+**Not yet addressed** (the other agreed problems)
+1. Size: houses barely taller than the hero.
+2. Mixed drawing angles on props.
+3. No rises or steps in the ground.
+4. Ground detail drawn for a top-down view.
+
+The lens makes these more visible, not less. Size is the next biggest win.

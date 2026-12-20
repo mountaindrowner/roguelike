@@ -176,7 +176,7 @@ function goalPoint(){if(!cur||cur.hole||String(cur.id).includes('#'))return null
   const ex=exits.find(e=>e.to===hop);if(ex)return{x:ex.x,y:ex.y,label:g.label,via:MAPS[hop].name};const b=bldgs.find(b=>b.door&&b.door.to===hop);if(b)return{x:b.x,y:b.y+1,label:g.label,via:MAPS[hop].name};return null}
 let goalNow=null,goalT=0;
 function drawGoal(){if(state!=='play'||modal||dlg||combat){return}goalT-=1/60;if(goalT<=0){goalT=.25;goalNow=goalPoint()}const g=goalNow;if(!g)return;
-  const ab=$('abil'),abw=ab&&ab.offsetWidth&&ab.getBoundingClientRect().left>innerWidth/2?ab.offsetWidth+30:60,wxp=g.x*TW+12,wyp=g.y*TH+(g.npc?-22:2),sx=wxp*SC+offX,sy=wyp*SC+offY,m=70*dpr,mr=abw*dpr,pe=$('pad'),top=(Math.max($('party').getBoundingClientRect().bottom,$('res').getBoundingClientRect().bottom)+22)*dpr,bot=pe&&pe.offsetHeight?(pe.offsetHeight+40)*dpr:m,inside=sx>m&&sx<cw-mr&&sy>top&&sy<ch-bot;
+  const ab=$('abil'),abw=ab&&ab.offsetWidth&&ab.getBoundingClientRect().left>innerWidth/2?ab.offsetWidth+30:60,wxp=g.x*TW+12,wyp=g.y*TH+(g.npc?-22:2),[sx,sy]=w2s(wxp,wyp),m=70*dpr,mr=abw*dpr,pe=$('pad'),top=(Math.max($('party').getBoundingClientRect().bottom,$('res').getBoundingClientRect().bottom)+22)*dpr,bot=pe&&pe.offsetHeight?(pe.offsetHeight+40)*dpr:m,inside=sx>m&&sx<cw-mr&&sy>top&&sy<ch-bot;
   const pulse=.75+.25*Math.sin(T*4),sz=Math.max(7,SC*3.2);ctx.save();
   if(inside){if(g.npc){ctx.restore();return}const y=sy-sz*2-Math.abs(Math.sin(T*3))*sz;ctx.translate(sx,y);ctx.fillStyle='rgba(0,0,0,.6)';tri(0,2,sz*1.15);ctx.fillStyle='rgba(255,210,58,'+pulse+')';tri(0,0,sz);ctx.restore();return}
   const cx=cw/2,cy=ch/2,dx=sx-cx,dy=sy-cy,k=Math.min((dx>0?cw/2-mr:cw/2-m)/Math.abs(dx||1e-6),(dy>0?ch/2-bot:ch/2-m)/Math.abs(dy||1e-6),1),px=cx+dx*k,py=clamp(cy+dy*k,top,ch-bot),ang=Math.atan2(dy,dx);
@@ -225,7 +225,7 @@ function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Ma
   if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
   const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
   // only the two bands that will be softened are read back: the top 30% and the bottom 36%
-  const ft=state!=='title'&&leader()?clamp(((leader().ry*TH+TH/2)*SC+offY)/h,.25,.85):.47,t1=clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));
+  const ft=state!=='title'&&leader()?clamp(w2s(0,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,t1=clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));
   d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh);
   // laid back in strips whose opacity falls toward the sharp middle
   const N=8;for(let i=0;i<N;i++){const k=1-i/N,a0=t1*i/N,a1=t1*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}

@@ -32,12 +32,14 @@ document.querySelectorAll('#pad button').forEach(b=>{b.addEventListener('pointer
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(padIv)))});
 $('dlg').addEventListener('pointerdown',e=>{if(e.target.closest('.dopt'))return;e.stopPropagation();if(!dlg)return;if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0)});
 // screen pixel -> world tile. Wall caps stand up, so a click on a cap belongs to the wall below it.
-function screenTile(cx,cy){const wxp=(cx*dpr-offX)/SC,wyp=(cy*dpr-offY)/SC;let tx=Math.floor(wxp/TW),ty=Math.floor(wyp/TH);if(ty+1<MH&&tx>=0&&tx<MW&&ty>=0&&map[ty+1][tx]===1&&wyp>(ty+1)*TH-WH)ty++;return[tx,ty,wxp,wyp]}
-function pickRef(cx,cy){const[tx,ty,wxp,wyp]=screenTile(cx,cy);
-  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(wxp>=h.x&&wxp<=h.x+h.w&&wyp>=h.y&&wyp<=h.y+h.h&&h.ref.t==='wisp')return h.ref}
+function screenTile(cx,cy){const[wxp,wyp]=C3.active?c3Inv(cx*dpr,cy*dpr):[(cx*dpr-offX)/SC,(cy*dpr-offY)/SC];let tx=Math.floor(wxp/TW),ty=Math.floor(wyp/TH);if(ty+1<MH&&tx>=0&&tx<MW&&ty>=0&&map[ty+1][tx]===1&&wyp>(ty+1)*TH-WH)ty++;return[tx,ty,wxp,wyp]}
+// a hit box: in the 3D view boxes are kept in screen pixels, since each thing has its own scale
+function hitIn(h,wxp,wyp,mx,my){return h.sx!=null&&C3.active?mx>=h.sx&&mx<=h.sx+h.sw&&my>=h.sy&&my<=h.sy+h.sh:wxp>=h.x&&wxp<=h.x+h.w&&wyp>=h.y&&wyp<=h.y+h.h}
+function pickRef(cx,cy){const[tx,ty,wxp,wyp]=screenTile(cx,cy),mx=cx*dpr,my=cy*dpr;
+  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(hitIn(h,wxp,wyp,mx,my)&&h.ref.t==='wisp')return h.ref}
   if(!inb(tx,ty))return null;
   const m=monAt(tx,ty);if(m&&vis[ty][tx])return{t:'mon',m};const hh=heroAt(tx,ty);if(hh)return{t:'hero',h:hh};const n=npcAt(tx,ty);if(n)return{t:'npc',n};
-  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(wxp>=h.x&&wxp<=h.x+h.w&&wyp>=h.y&&wyp<=h.y+h.h&&(h.ref.t!=='prop'||FL[h.ref.o.kind])&&h.ref.t!=='bld')return h.ref}
+  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(hitIn(h,wxp,wyp,mx,my)&&(h.ref.t!=='prop'||FL[h.ref.o.kind])&&h.ref.t!=='bld')return h.ref}
   return thingAt(tx,ty)}
 function catchWisp(w){const tx=Math.floor(w.x/TW),ty=Math.floor((w.y+6)/TH);if(cheb(tx,ty,P.x,P.y)>2){log('Too far. Wait for it to drift within 2 tiles.','#ffd080');SFX.deny();return}
   wisps=wisps.filter(q=>q!==w);gainMat('wisp',1,w.x,w.y);burst(w.x,w.y,'#fff8c0',24,80,-30);ring(w.x,w.y,'#fff8c0',20);SFX.perk(1);if(!flags.tut_wisp){flags.tut_wisp=1;tockSay('Got one! Poor thing. It\'s fine, Tinwhistle will let it go after. Probably.')}}
