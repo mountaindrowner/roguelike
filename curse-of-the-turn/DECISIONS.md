@@ -335,3 +335,17 @@ An audit of every menu with screenshots (desktop and phone) found these problems
 - Everything that moves respects reduced motion.
 
 **Phones:** the panel tabs stay on one line. The place name and clock at the top of the HUD are hidden on screens under 480 px: they were clipped to "Tu…", and the banner on entry and the Map tab carry the name.
+
+## Camera: lowered to 30°
+
+- **The camera now sits about 30° above the ground, down from about 49°.** A ground tile is still 24 px wide but now 12 px deep instead of 18 (`TH` in `src/10_core.js`). That is the classic 2:1 low view.
+- **Walls stand taller** (`WH` 12 → 16 px), because a lower camera sees more of their faces.
+- **Sprites keep their size.** The PixelLab characters were made with the "low top-down" view, so they already suit the lower camera.
+- **What changes in play:**
+  - You see about half again as many rows north and south as before. East-west view is unchanged.
+  - Furniture on neighbouring rows overlaps more, and small rooms read as wide, shallow strips.
+  - On a phone, small maps leave dark space below them, behind the touch controls.
+- **What it supersedes:** the playtest note to "plan a steeper 45-degree camera" (task #40). The direction is now lower, not steeper.
+- **Possible next steps:**
+  - Redraw the house and stall art for the lower view: less roof top, more front wall.
+  - A true perspective pass, where far rows draw slightly smaller than near ones.
