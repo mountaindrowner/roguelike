@@ -379,3 +379,13 @@ Why: at 30° the camera was lower, but the world was still a flat painting seen 
 4. Ground detail drawn for a top-down view.
 
 The lens makes these more visible, not less. Size is the next biggest win.
+
+## 3D buildings, and bigger ones, in Tumbledown
+The user asked for real 3D buildings and said the buildings were too small next to the hero.
+- Each Tumbledown house is now a small model drawn with WebGL (`src/90c_bld3d.js`): boxes for walls, gable and hip roofs with overhangs and thickness, corner posts and beams, chimneys, porches, doors, windows with shutters and flower boxes, banners, a hanging inn sign, and a striped tent. No library; one tiny shader.
+- Every material is painted in code as pixel art at one texel per world pixel (stone, dark stone, plaster, planks, wattle, red tile, slate, wood shingle, thatch, canvas), with nearest filtering, flat light per face and a dark line one texel in from every face edge, so the models read as pixel art beside the sprites.
+- In the 3D camera the models go through the same lens as everything else, so their sides turn as you walk past. They are drawn into the stack of standing things at their front edge, so people still walk in front of and behind them. Every house in view is drawn first, in as few GL passes as possible (houses whose screen boxes overlap get separate passes), and each pass is read back once; reading back per house was too slow.
+- The flat camera gets a picture of the same model, drawn once at load, straight on. So both cameras, the collision tiles, decoration rules, shadows, chimney smoke and the yard wear all use one size. Without WebGL the old sprites are blown up to the new footprints.
+- Sizes: the King's Hall is 7 by 4 tiles with 66 px walls (about one and a half heroes) and a porch; the inn 6 by 3, two storeys; the workshop, both cottages and the Mudfoot house 4 by 3; Fennel's tent 3 by 3. The clock tower moved to (29,6) and Tess to (26,8) to make room. Doors stay on the same tiles.
+- Lit windows add a small warm glow after dark. Fennel's skull now hangs on the front of the new tent.
+- Cost: in software rendering a 3D frame takes about 2.1 times a flat one (it was 1.8 before the models). On a real GPU the extra work is small.

@@ -157,7 +157,7 @@ const NPCS=[
    p:{who:'narr',t:'Lark plays. It is lovely, right up until the end, which never comes.'}}}},
 {id:'quill',name:'Quill',map:'inn',x:14,y:7,spr:()=>look('ranger'),still:1,talk(){
   return{start:'a',a:{t:pick(['I\'ve mapped the Petal Road nine times. Every map is right. They just don\'t agree.','Mark anything odd you find. Odd is how maps start.','Somebody hid something in this valley long before the Hour stopped. I\'d stake my compass on it.'])}}}},
-{id:'tess',name:'Tess Ratchet',map:'town',x:24,y:6,spr:()=>look('ranger'),wander:1,talk(){
+{id:'tess',name:'Tess Ratchet',map:'town',x:26,y:8,spr:()=>look('ranger'),wander:1,talk(){
   return{start:'a',a:{t:flags.hour_home?'Tick. Tock. Tick. I could listen to that all day. I might.':pick(['Every gear in that tower is perfect. Oiled, true, fine. It\'s the HOUR that\'s stuck, not the clock.','Hear that? Neither do I. Worst sound a clock can make.'])}}}},
 {id:'thorne',name:'Ser Thorne',map:'road',x:27,y:21,spr:()=>look('ranger'),still:1,talk(){
   return{start:'a',a:{t:pick(['I swore to reach the Sun-Clock by dawn. Dawn has been... uncooperative.','Forty years a knight. Never once had a morning refuse me.','Rest your feet. The road isn\'t going anywhere. Nor is anything else.'])}}}},

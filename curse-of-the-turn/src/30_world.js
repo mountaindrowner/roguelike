@@ -38,7 +38,7 @@ function loadMap(id,at,keepParty){
     if(g.hole)items.push(Object.assign({k:'hole',x,y},g.hole));
     if(g.lamp)lamps.push({x:TX(x),y:TY(y)-10,k:g.lamp,tx:x,ty:y,r:g.r||4})}
   for(const b of def.bld||[]){const img=typeof b.s==='string'?S[b.s]:b.s,im=Array.isArray(img)?img[0]:img,wt=b.w||Math.max(1,Math.round((im.width-6)/TW)),dep=b.dep||2,x0=b.x-Math.floor((wt-1)/2);
-    const o=Object.assign({img,x0,y0:b.y-dep+1,wt,dep,px:TX(b.x)+(wt%2?0:12)+(b.dx||0),py:FY(b.y)+3+(b.dy||0)},b);bldgs.push(o);
+    const o=Object.assign({img,x0,y0:b.y-dep+1,wt,dep,px:TX(b.x)+(wt%2?0:12)+(b.dx||0),py:FY(b.y)+3+(b.dy||0)},b);if(b.m3&&typeof bld3Sprite==='function'){const sp=bld3Sprite(o);if(sp)o.img=sp}bldgs.push(o);
     for(let y=o.y0;y<=b.y;y++)for(let x=x0;x<x0+wt;x++)if(inb(x,y))map[y][x]=4;
     if(b.lit)lamps.push({x:o.px,y:o.py-20,k:'w',tx:b.x,ty:b.y+1,r:3})}
   for(const n of NPCS)if(n.map===id&&(!n.when||n.when()))placeNpc(n);

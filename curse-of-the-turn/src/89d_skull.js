@@ -46,8 +46,8 @@ const SK_DY=14;// the tent row the skull's fangs reach down to
 SKULLX.shadow=(()=>{const t=S.tentg,c=document.createElement('canvas');c.width=t.width;c.height=t.height;const g=c.getContext('2d'),s=SKULLX.img;
   g.drawImage(s,t.width/2-SKULLX.cx+2,SK_DY-SKULLX.jaw+3);g.globalCompositeOperation='source-in';g.fillStyle='rgba(12,20,16,.42)';g.fillRect(0,0,c.width,c.height);
   g.globalCompositeOperation='destination-in';g.drawImage(t,0,0);return c})();
-function drawTentSkull(b,im){const tx=b.px-im.width/2,ty=b.py-im.height,x0=Math.round(b.px-SKULLX.cx),y0=ty+SK_DY-SKULLX.jaw;
-  ctx.drawImage(SKULLX.shadow,tx,ty);ctx.drawImage(SKULLX.img,x0,y0);
+function drawTentSkull(b,im){const tx=b.px-im.width/2,ty=b.py-im.height,x0=Math.round(b.px-SKULLX.cx),y0=b.skullY!=null?Math.round(b.skullY-SKULLX.jaw):ty+SK_DY-SKULLX.jaw;
+  if(b.skullY==null)ctx.drawImage(SKULLX.shadow,tx,ty);ctx.drawImage(SKULLX.img,x0,y0);
   // charms under the horns: on the left a red cord, a gold bead and a feather tipped in teal; on the right a cord and a teal bead
   const sw=Math.sin(T*1.6+b.st*6)*wind()*1.4,P=(x,y,c,k)=>{ctx.fillStyle=c;ctx.fillRect(x0+x+Math.round(sw*k),y0+y,1,1)};
   const[l,r]=SKULLX.horns;if(l){const[x,y]=l;P(x,y+1,'#a83224',0);P(x,y+2,'#7a2016',.2);P(x,y+3,'#a83224',.35);P(x-1,y+4,K.o,.5);P(x+1,y+4,K.o,.5);P(x,y+4,'#f0b040',.5);P(x,y+5,'#8a5018',.6);

@@ -38,9 +38,11 @@ function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement
 function c3Cut(k){const c=c3Canvas(k,C3.bw,C3.bh),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(cv,0,0,C3.bw,C3.bh,0,0,C3.bw,C3.bh);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);ctx.restore()}
 // everything that stands: drawn straight to the screen, each at its feet, at its own scale
-function c3Uprights(L){ctx.save();
+function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);ctx.save();
   for(const d of L){const fy=d[2]!=null?d[2]:d[0],s=c3S(fy),ox=C3.cx-C3.tx*s,oy=c3Y(fy)-fy*s;if(s<=0)continue;
-    if(d[3])c3Side(d[3]);
+    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){const r=b3Draw(b);ctx.setTransform(s,0,0,s,ox,oy);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,b.img);b3Glow(b);
+      if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
+      c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;d[1]();
     for(let i=n0;i<hits.length;i++){const h=hits[i];h.sx=h.x*s+ox;h.sy=h.y*s+oy;h.sw=h.w*s;h.sh=h.h*s}}
   ctx.restore();const U=c3Canvas('U',cw,ch),g=U.getContext('2d');g.clearRect(0,0,cw,ch);g.drawImage(cv,0,0);
