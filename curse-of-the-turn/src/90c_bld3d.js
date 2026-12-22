@@ -248,12 +248,15 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,(b.y+1)*TH*B3.k,sp,B3.cp);gl.uniform2f(B3.L.uV,W,Hh);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(M);
   const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);
   // where the chimney's smoke rises from, and where the roof stops, in the picture's own pixels
-  b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1]}
+  b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1];b.m3wo.cfy=cz*sp}
   if(M.skull)b.skullY=M.skull[2]*sp-M.skull[1];if(M.hub)b.hub=[M.hub[0],M.hub[2]*sp-M.hub[1]];
   if(bot>b.py)b.py=bot;b.m3M=M;return out}
 // lit windows throw a little warm light once it gets dark
-function b3Glow(b){const M=b.m3M;if(!M||!M.wins)return;const dk=1-ambient();if(dk<.25)return;const a=Math.min(.6,(dk-.25)*.9),sp=B3.sp;
-  for(const[x,h,z]of M.wins)glowAt.push([x,z*sp-h,'255,190,110',a])}
+// (firelight flickers in them; in a lived-in house somebody sometimes walks past one; the 3D camera puts the light at the window itself)
+function b3Glow(b){const M=b.m3M;if(!M||!M.wins||M.cen)return;const dk=1-ambient();if(dk<.25)return;const a0=Math.min(.6,(dk-.25)*.9),sp=B3.sp,n=M.wins.length,
+    cyc=19+(b.x%5),pass=b.lit&&(T%cyc)<1.3?Math.floor(T/cyc)%n:-1;
+  M.wins.forEach(([x,h,z],i)=>{let a=a0*(.84+.1*Math.sin(T*6.3+x*.7)+.06*Math.sin(T*15.1+z));if(i===pass)a*=.25+.75*Math.abs(Math.cos((T%cyc)/1.3*Math.PI));
+    if(C3.active){const P=b3Proj([x,h,z]);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(z-C3.ty*B3.k)*B3.cp-(h/B3.cp)*B3.sp)])}else glowAt.push([x,z*sp-h,'255,190,110',a])})}
 // no WebGL: the old picture, blown up to the new footprint
 function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)return null;const f=Math.max(1,(b.wt*TW+8)/im0.width),c=document.createElement('canvas');
   c.width=Math.round(im0.width*f);c.height=Math.round(im0.height*f);const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im0,0,0,c.width,c.height);return c}

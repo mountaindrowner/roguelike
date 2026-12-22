@@ -94,7 +94,7 @@ function treeCols(img){let o=TCOLS.get(img);if(o)return o;const w=img.width,h=im
   const pick=[];for(let k=0;k<8&&cs.length;k++)pick.push(cs[(hash(k*13+w,h)*cs.length)|0]);o={leaf:pick.length?pick:[[74,122,48]],trunk};TCOLS.set(img,o);return o}
 
 // ---------- per place: where the clutter goes, washing lines, hens ----------
-const LIVED={town:{lines:[[3,19,5],[19,21,21]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
+const LIVED={road:{hens:[[40,23,3]]},town:{lines:[[3,19,5],[19,21,21]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
 let clutter=[],hens=[],puffs=[],lines=[];
 function lvSpr(k){return k.startsWith('pot')?LVS.pots[+k[3]]:LVS[k]}
 function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id]||{},nat=!cur.indoor&&B.floor!=='planks';
@@ -162,7 +162,7 @@ function bakeLived(g){const W=MW*TW,H=MH*TH,bio=B.biome,BI=BIOME[bio],pc=BI.path
 function livedUpdate(dt){if(!cur||state==='title'&&!bldgs.length)return;const vw=cw/SC,vh=ch/SC,lx=camX-vw/2,ly=camY-vh/2,wd=wind();
   for(const b of bldgs){const o=b.wo;if(!o||!(o.chim||o.hole))continue;const im=Array.isArray(b.img)?b.img[0]:b.img,c=o.chim||o.hole,x=b.px-im.width/2+c[0],y=b.py-im.height+c[1];
     if(x<lx-40||x>lx+vw+40||y<ly-60||y>ly+vh+80)continue;b.st-=dt;if(b.st>0)continue;b.st=(o.hole?.7:o.soot?.16:.3)+fr()*.25;
-    if(puffs.length<160)puffs.push({x:x+(fr()-.5)*2,y,vx:(fr()-.5)*2,vy:-(o.soot?9:6)-fr()*3,t:0,life:(o.hole?2.4:3.6)+fr()*1.4,r:o.hole?1:1.4,dark:!!o.soot,ph:fr()*6});
+    if(puffs.length<160)puffs.push({x:x+(fr()-.5)*2,y,vx:(fr()-.5)*2,vy:-(o.soot?9:6)-fr()*3,t:0,life:(o.hole?2.4:3.6)+fr()*1.4,r:o.hole?1:1.4,dark:!!o.soot,ph:fr()*6,fy:o.cfy});
     if(o.sparks&&fr()<.5)amb.push({x:x+(fr()-.5)*3,y:y-1,t:0,ph:fr()*6,s:1,vx:(fr()-.5)*8+wd*3,vy:-18-fr()*16,life:.8+fr()*.7,c:fr()<.5?'#ffb040':'#ff6a20',glow:1})}
   for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.t+=dt;const k=p.t/p.life;p.x+=(p.vx+wd*(4+k*10)+Math.sin(T*1.3+p.ph)*1.5)*dt;p.y+=p.vy*dt*(1-k*.5);p.r=1.6+k*6;if(p.t>p.life)puffs.splice(i,1)}
   const day=!cur.indoor&&!cur.dark&&ambient()>.5;
@@ -181,7 +181,7 @@ function drawLine(l){blit(LVS.post,l.x0,l.y);blit(LVS.post,l.x1,l.y);const top=l
   const R=rng(l.seed),n=Math.max(2,Math.floor(w/10));for(let k=0;k<n;k++){const fx=(k+.6)/(n+.2),cx=Math.round(l.x0+fx*w-3),cy=Math.round(top+Math.sin(Math.PI*fx)*3)+1,cw2=4+((R()*3)|0),chh=5+((R()*4)|0),col=WASH[(R()*WASH.length)|0],sw=Math.sin(T*2.2+k*1.7)*wd*1.6+wd*1.2;
     for(let r=0;r<chh;r++){const o=Math.round(sw*r/chh);ctx.fillStyle=r===chh-1?'rgba(0,0,0,.25)':col;ctx.fillRect(cx+o,cy+r,cw2,1);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(cx+o+cw2-1,cy+r,1,1)}
     ctx.fillStyle='#8a7e64';ctx.fillRect(cx,cy-1,1,2);ctx.fillRect(cx+cw2-1,cy-1,1,2)}}
-function drawPuffs(){for(const p of puffs){const k=p.t/p.life,a=Math.min(1,p.t*3)*(1-k)*(p.dark?.6:.42);if(a<.01)continue;const tx=Math.floor(p.x/TW),ty=Math.floor(p.y/TH);if(inb(tx,ty)&&!seen[ty][tx])continue;
+function drawPuffs(){for(const p of puffs){if(p.fy&&C3.active)continue;const k=p.t/p.life,a=Math.min(1,p.t*3)*(1-k)*(p.dark?.6:.42);if(a<.01)continue;const tx=Math.floor(p.x/TW),ty=Math.floor(p.y/TH);if(inb(tx,ty)&&!seen[ty][tx])continue;
     ctx.globalAlpha=a;ctx.fillStyle=p.dark?'#6e6864':'#d8d4cc';ctx.beginPath();ctx.ellipse(Math.round(p.x),Math.round(p.y),p.r,p.r*.8,0,0,6.283);ctx.fill()}ctx.globalAlpha=1}
 function drawMoths(){if(cur.indoor||cur.dark||state==='title')return;const nk=1-ambient();if(nk<.3)return;ctx.fillStyle='#efe6cc';
   for(const l of lamps){const tx=l.tx,ty=l.ty;if(!inb(tx,ty)||!vis[ty][tx])continue;for(let i=0;i<3;i++){const a=T*(2.2+i*.9)+l.tx*1.7+i*2.1,r=4+3*Math.sin(T*1.3+i+l.ty),x=l.x+Math.cos(a)*r+Math.sin(T*9+i)*1,y=l.y-2+Math.sin(a*1.3)*r*.7;

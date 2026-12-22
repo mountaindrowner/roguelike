@@ -132,6 +132,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   for(const c of clutter)if(inView(Math.floor(c.x/TW),Math.floor(c.y/TH))&&seen[Math.min(MH-1,Math.floor(c.y/TH))][Math.floor(c.x/TW)])L.push([c.z,()=>drawClutter(c),c.y]);
   for(const l of lines)if(inView(Math.floor(l.x0/TW),Math.floor(l.y/TH),6))L.push([l.z,()=>drawLine(l)]);
   for(const h of hens)if(h.vis&&inView(Math.floor(h.x/TW),Math.floor(h.y/TH)))L.push([h.y+.5,()=>drawHen(h)]);
+  if(typeof mlLife==='function')mlLife(L,on3);
   for(const e of exits)if(e.to==='@back'&&seen[e.y][e.x])L.push([FY(e.y)-.6,()=>{const X=TX(e.x),Y=FY(e.y);
     // daylight falling down the shaft from the way in, and the ladder up to it
     const g=ctx.createLinearGradient(0,Y-90,0,Y);g.addColorStop(0,'rgba(255,240,200,.32)');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.fillRect(X-13,Y-90,26,90);

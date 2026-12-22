@@ -103,7 +103,7 @@ const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(
 const BFLY_COLS=['#f8e070','#f8f4e8','#f0a0d0','#8ac8f8','#f09040'];
 const BIRD=[0,1,2].map(f=>mk(7,3,({P})=>{const c='#2a2420';P(3,1,c);if(f===0){P(0,0,c);P(1,0,c);P(2,1,c);P(4,1,c);P(5,0,c);P(6,0,c)}else if(f===1){P(1,1,c);P(2,1,c);P(4,1,c);P(5,1,c)}else{P(1,2,c);P(2,1,c);P(4,1,c);P(5,2,c)}},false));
 const tintSpr=(()=>{const cache=new WeakMap();return(img,col)=>{const k=col;let m=cache.get(img);if(!m){m=new Map();cache.set(img,m)}if(!m.has(k)){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(img,0,0);m.set(k,c)}return m.get(k)}})();
-function lifeUpdate(dt){if(!map||!cur)return;livedUpdate(dt);assetsUpdate(dt);
+function lifeUpdate(dt){if(!map||!cur)return;livedUpdate(dt);if(typeof mlUpdate==='function')mlUpdate(dt);assetsUpdate(dt);
   // footsteps: a hop is drawn from how far each body still has to travel; here we only kick up dust
   if(state==='play')for(const e of [...party,...mons,...npcs]){if(e._ox!=null&&(e._ox!==e.x||e._oy!==e.y)){const dd=Math.abs(e._ox-e.x)+Math.abs(e._oy-e.y);if(dd<=2&&!e.fly&&!e.obj&&!(e.def&&e.def.puzzle)){const X=TX(e._ox),Y=FY(e._oy);if(!cur.indoor&&!(map[e._oy]&&map[e._oy][e._ox]===3)){const c=cur.dark?'#8a7a6a':B.biome==='shroom'?'#6a5a7a':'#c8b890';for(let i=0;i<3;i++)parts.push({x:X+(fr()-.5)*8,y:Y-1,vx:(fr()-.5)*14-(e.x-e._ox)*10,vy:-6-fr()*8,g:22,t:0,life:.32+fr()*.2,c,s:1})}}}e._ox=e.x;e._oy=e.y}
   if(!pressT||pressT.length!==MH||pressT[0].length!==MW)pressT=grid(-9);
@@ -213,6 +213,7 @@ function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;
   for(const t of trees)if(iv(t.tx,t.ty))cast(t.img,t.x,t.y-2);
   for(const b of bldgs)if(iv(b.x,b.y,8))cast(frameOf(b.img,b.x),b.px,b.py-3,.9);
   for(const p of props)if(!p.flat&&iv(p.tx,p.ty)&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1);
+  if(typeof mlShadow==='function')mlShadow(g,sun);
   const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2);
   for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
   for(const m of mons)if(vis[m.y][m.x]&&!m.fly)ent(m,monImg(m));

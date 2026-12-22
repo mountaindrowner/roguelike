@@ -3761,7 +3761,7 @@ function tutCatchUp(){if(tutOn()&&flags.cellar_done&&!WND)later(1.6,()=>tutAfter
 // ---- wiring into the road and the inn ----
 (function(){const R=MAPS.road,ol=R.onLoad;R.onLoad=function(){ol&&ol.call(this);if(!flags.tut_done)mons=mons.filter(m=>m.obj);tutCatchUp()};R.onTick=tutTick;
   R.legend.H={};R.legend.M={};R.spawns.mill=[37,21];
-  R.bld=[{s:MILLBIG,m3:'windmill',x:30,y:19,w:4,dep:3,n:'The Windmill',door:{say:'The mill door is barred from inside. The sails turn anyway: the wind keeps no turns at all.'},ov:b=>{if(C3.active&&b.m3M)return;if(b.hub){ctx.save();ctx.translate(b.hub[0],b.hub[1]);ctx.scale(1.3,1.3);millSailsBig(ctx,0,0,T*.7);ctx.restore()}else millSailsBig(ctx,b.px,b.py-109,T*.7)}},
+  R.bld=[{s:MILLBIG,m3:'windmill',x:30,y:19,w:4,dep:3,n:'The Windmill',door:{say:'The mill door is barred from inside. The sails turn anyway: the wind keeps no turns at all.'},ov:b=>{if(C3.active&&b.m3M)return;if(b.hub){ctx.save();ctx.translate(b.hub[0],b.hub[1]);ctx.scale(1.3,1.3);millSailsBig(ctx,0,0,mlA);ctx.restore()}else millSailsBig(ctx,b.px,b.py-109,mlA)}},
    {s:MHOUSE,m3:'mhouse',x:37,y:20,w:7,dep:4,lit:1,n:'The Miller\'s House',door:{to:'millhouse',at:'start'}}];
   const I=MAPS.inn,fv=I&&I.firstVisit;if(I)I.firstVisit=function(){fv&&fv.call(this);later(1.6,()=>tockTip('Marigold can train you here: jobs and loadout. Press K to see yours.',9))}})();
 
@@ -4291,7 +4291,7 @@ const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(
 const BFLY_COLS=['#f8e070','#f8f4e8','#f0a0d0','#8ac8f8','#f09040'];
 const BIRD=[0,1,2].map(f=>mk(7,3,({P})=>{const c='#2a2420';P(3,1,c);if(f===0){P(0,0,c);P(1,0,c);P(2,1,c);P(4,1,c);P(5,0,c);P(6,0,c)}else if(f===1){P(1,1,c);P(2,1,c);P(4,1,c);P(5,1,c)}else{P(1,2,c);P(2,1,c);P(4,1,c);P(5,2,c)}},false));
 const tintSpr=(()=>{const cache=new WeakMap();return(img,col)=>{const k=col;let m=cache.get(img);if(!m){m=new Map();cache.set(img,m)}if(!m.has(k)){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(img,0,0);m.set(k,c)}return m.get(k)}})();
-function lifeUpdate(dt){if(!map||!cur)return;livedUpdate(dt);assetsUpdate(dt);
+function lifeUpdate(dt){if(!map||!cur)return;livedUpdate(dt);if(typeof mlUpdate==='function')mlUpdate(dt);assetsUpdate(dt);
   // footsteps: a hop is drawn from how far each body still has to travel; here we only kick up dust
   if(state==='play')for(const e of [...party,...mons,...npcs]){if(e._ox!=null&&(e._ox!==e.x||e._oy!==e.y)){const dd=Math.abs(e._ox-e.x)+Math.abs(e._oy-e.y);if(dd<=2&&!e.fly&&!e.obj&&!(e.def&&e.def.puzzle)){const X=TX(e._ox),Y=FY(e._oy);if(!cur.indoor&&!(map[e._oy]&&map[e._oy][e._ox]===3)){const c=cur.dark?'#8a7a6a':B.biome==='shroom'?'#6a5a7a':'#c8b890';for(let i=0;i<3;i++)parts.push({x:X+(fr()-.5)*8,y:Y-1,vx:(fr()-.5)*14-(e.x-e._ox)*10,vy:-6-fr()*8,g:22,t:0,life:.32+fr()*.2,c,s:1})}}}e._ox=e.x;e._oy=e.y}
   if(!pressT||pressT.length!==MH||pressT[0].length!==MW)pressT=grid(-9);
@@ -4401,6 +4401,7 @@ function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;
   for(const t of trees)if(iv(t.tx,t.ty))cast(t.img,t.x,t.y-2);
   for(const b of bldgs)if(iv(b.x,b.y,8))cast(frameOf(b.img,b.x),b.px,b.py-3,.9);
   for(const p of props)if(!p.flat&&iv(p.tx,p.ty)&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1);
+  if(typeof mlShadow==='function')mlShadow(g,sun);
   const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2);
   for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
   for(const m of mons)if(vis[m.y][m.x]&&!m.fly)ent(m,monImg(m));
@@ -4519,7 +4520,7 @@ function treeCols(img){let o=TCOLS.get(img);if(o)return o;const w=img.width,h=im
   const pick=[];for(let k=0;k<8&&cs.length;k++)pick.push(cs[(hash(k*13+w,h)*cs.length)|0]);o={leaf:pick.length?pick:[[74,122,48]],trunk};TCOLS.set(img,o);return o}
 
 // ---------- per place: where the clutter goes, washing lines, hens ----------
-const LIVED={town:{lines:[[3,19,5],[19,21,21]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
+const LIVED={road:{hens:[[40,23,3]]},town:{lines:[[3,19,5],[19,21,21]],hens:[[9,22,3],[33,25,3],[27,20,2]],stuff:[[5,21,'block'],[32,27,'scare'],[4,21,'wood']]}};
 let clutter=[],hens=[],puffs=[],lines=[];
 function lvSpr(k){return k.startsWith('pot')?LVS.pots[+k[3]]:LVS[k]}
 function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id]||{},nat=!cur.indoor&&B.floor!=='planks';
@@ -4587,7 +4588,7 @@ function bakeLived(g){const W=MW*TW,H=MH*TH,bio=B.biome,BI=BIOME[bio],pc=BI.path
 function livedUpdate(dt){if(!cur||state==='title'&&!bldgs.length)return;const vw=cw/SC,vh=ch/SC,lx=camX-vw/2,ly=camY-vh/2,wd=wind();
   for(const b of bldgs){const o=b.wo;if(!o||!(o.chim||o.hole))continue;const im=Array.isArray(b.img)?b.img[0]:b.img,c=o.chim||o.hole,x=b.px-im.width/2+c[0],y=b.py-im.height+c[1];
     if(x<lx-40||x>lx+vw+40||y<ly-60||y>ly+vh+80)continue;b.st-=dt;if(b.st>0)continue;b.st=(o.hole?.7:o.soot?.16:.3)+fr()*.25;
-    if(puffs.length<160)puffs.push({x:x+(fr()-.5)*2,y,vx:(fr()-.5)*2,vy:-(o.soot?9:6)-fr()*3,t:0,life:(o.hole?2.4:3.6)+fr()*1.4,r:o.hole?1:1.4,dark:!!o.soot,ph:fr()*6});
+    if(puffs.length<160)puffs.push({x:x+(fr()-.5)*2,y,vx:(fr()-.5)*2,vy:-(o.soot?9:6)-fr()*3,t:0,life:(o.hole?2.4:3.6)+fr()*1.4,r:o.hole?1:1.4,dark:!!o.soot,ph:fr()*6,fy:o.cfy});
     if(o.sparks&&fr()<.5)amb.push({x:x+(fr()-.5)*3,y:y-1,t:0,ph:fr()*6,s:1,vx:(fr()-.5)*8+wd*3,vy:-18-fr()*16,life:.8+fr()*.7,c:fr()<.5?'#ffb040':'#ff6a20',glow:1})}
   for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.t+=dt;const k=p.t/p.life;p.x+=(p.vx+wd*(4+k*10)+Math.sin(T*1.3+p.ph)*1.5)*dt;p.y+=p.vy*dt*(1-k*.5);p.r=1.6+k*6;if(p.t>p.life)puffs.splice(i,1)}
   const day=!cur.indoor&&!cur.dark&&ambient()>.5;
@@ -4606,7 +4607,7 @@ function drawLine(l){blit(LVS.post,l.x0,l.y);blit(LVS.post,l.x1,l.y);const top=l
   const R=rng(l.seed),n=Math.max(2,Math.floor(w/10));for(let k=0;k<n;k++){const fx=(k+.6)/(n+.2),cx=Math.round(l.x0+fx*w-3),cy=Math.round(top+Math.sin(Math.PI*fx)*3)+1,cw2=4+((R()*3)|0),chh=5+((R()*4)|0),col=WASH[(R()*WASH.length)|0],sw=Math.sin(T*2.2+k*1.7)*wd*1.6+wd*1.2;
     for(let r=0;r<chh;r++){const o=Math.round(sw*r/chh);ctx.fillStyle=r===chh-1?'rgba(0,0,0,.25)':col;ctx.fillRect(cx+o,cy+r,cw2,1);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(cx+o+cw2-1,cy+r,1,1)}
     ctx.fillStyle='#8a7e64';ctx.fillRect(cx,cy-1,1,2);ctx.fillRect(cx+cw2-1,cy-1,1,2)}}
-function drawPuffs(){for(const p of puffs){const k=p.t/p.life,a=Math.min(1,p.t*3)*(1-k)*(p.dark?.6:.42);if(a<.01)continue;const tx=Math.floor(p.x/TW),ty=Math.floor(p.y/TH);if(inb(tx,ty)&&!seen[ty][tx])continue;
+function drawPuffs(){for(const p of puffs){if(p.fy&&C3.active)continue;const k=p.t/p.life,a=Math.min(1,p.t*3)*(1-k)*(p.dark?.6:.42);if(a<.01)continue;const tx=Math.floor(p.x/TW),ty=Math.floor(p.y/TH);if(inb(tx,ty)&&!seen[ty][tx])continue;
     ctx.globalAlpha=a;ctx.fillStyle=p.dark?'#6e6864':'#d8d4cc';ctx.beginPath();ctx.ellipse(Math.round(p.x),Math.round(p.y),p.r,p.r*.8,0,0,6.283);ctx.fill()}ctx.globalAlpha=1}
 function drawMoths(){if(cur.indoor||cur.dark||state==='title')return;const nk=1-ambient();if(nk<.3)return;ctx.fillStyle='#efe6cc';
   for(const l of lamps){const tx=l.tx,ty=l.ty;if(!inb(tx,ty)||!vis[ty][tx])continue;for(let i=0;i<3;i++){const a=T*(2.2+i*.9)+l.tx*1.7+i*2.1,r=4+3*Math.sin(T*1.3+i+l.ty),x=l.x+Math.cos(a)*r+Math.sin(T*9+i)*1,y=l.y-2+Math.sin(a*1.3)*r*.7;
@@ -5454,6 +5455,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   for(const c of clutter)if(inView(Math.floor(c.x/TW),Math.floor(c.y/TH))&&seen[Math.min(MH-1,Math.floor(c.y/TH))][Math.floor(c.x/TW)])L.push([c.z,()=>drawClutter(c),c.y]);
   for(const l of lines)if(inView(Math.floor(l.x0/TW),Math.floor(l.y/TH),6))L.push([l.z,()=>drawLine(l)]);
   for(const h of hens)if(h.vis&&inView(Math.floor(h.x/TW),Math.floor(h.y/TH)))L.push([h.y+.5,()=>drawHen(h)]);
+  if(typeof mlLife==='function')mlLife(L,on3);
   for(const e of exits)if(e.to==='@back'&&seen[e.y][e.x])L.push([FY(e.y)-.6,()=>{const X=TX(e.x),Y=FY(e.y);
     // daylight falling down the shaft from the way in, and the ladder up to it
     const g=ctx.createLinearGradient(0,Y-90,0,Y);g.addColorStop(0,'rgba(255,240,200,.32)');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.fillRect(X-13,Y-90,26,90);
@@ -5652,7 +5654,9 @@ function c3Compose(gradeFn){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalC
   c3Proj('G');ctx.drawImage(C3.cv.U,0,0);c3Proj('A');
   gradeFn(0,0,cw,ch);
   c3Proj('D',true,2);
-  ctx.globalCompositeOperation='lighter';c3Proj('L',true,2);ctx.globalCompositeOperation='source-over';
+  ctx.globalCompositeOperation='lighter';c3Proj('L',true,2);
+  if(C3.sg&&C3.sg.length){const im=glowOf('255,190,110');for(const[X,Y,a,s]of C3.sg){const w=16*s;ctx.globalAlpha=a;ctx.drawImage(im,X-w/2,Y-w/2,w,w)}ctx.globalAlpha=1;C3.sg.length=0}
+  ctx.globalCompositeOperation='source-over';
   c3Proj('A2');ctx.restore();c3Foreground();
   // hits drawn in world layers stand where the ground under their feet lands
   for(const h of hits)if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}
@@ -5920,12 +5924,15 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,(b.y+1)*TH*B3.k,sp,B3.cp);gl.uniform2f(B3.L.uV,W,Hh);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(M);
   const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);
   // where the chimney's smoke rises from, and where the roof stops, in the picture's own pixels
-  b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1]}
+  b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1];b.m3wo.cfy=cz*sp}
   if(M.skull)b.skullY=M.skull[2]*sp-M.skull[1];if(M.hub)b.hub=[M.hub[0],M.hub[2]*sp-M.hub[1]];
   if(bot>b.py)b.py=bot;b.m3M=M;return out}
 // lit windows throw a little warm light once it gets dark
-function b3Glow(b){const M=b.m3M;if(!M||!M.wins)return;const dk=1-ambient();if(dk<.25)return;const a=Math.min(.6,(dk-.25)*.9),sp=B3.sp;
-  for(const[x,h,z]of M.wins)glowAt.push([x,z*sp-h,'255,190,110',a])}
+// (firelight flickers in them; in a lived-in house somebody sometimes walks past one; the 3D camera puts the light at the window itself)
+function b3Glow(b){const M=b.m3M;if(!M||!M.wins||M.cen)return;const dk=1-ambient();if(dk<.25)return;const a0=Math.min(.6,(dk-.25)*.9),sp=B3.sp,n=M.wins.length,
+    cyc=19+(b.x%5),pass=b.lit&&(T%cyc)<1.3?Math.floor(T/cyc)%n:-1;
+  M.wins.forEach(([x,h,z],i)=>{let a=a0*(.84+.1*Math.sin(T*6.3+x*.7)+.06*Math.sin(T*15.1+z));if(i===pass)a*=.25+.75*Math.abs(Math.cos((T%cyc)/1.3*Math.PI));
+    if(C3.active){const P=b3Proj([x,h,z]);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(z-C3.ty*B3.k)*B3.cp-(h/B3.cp)*B3.sp)])}else glowAt.push([x,z*sp-h,'255,190,110',a])})}
 // no WebGL: the old picture, blown up to the new footprint
 function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)return null;const f=Math.max(1,(b.wt*TW+8)/im0.width),c=document.createElement('canvas');
   c.width=Math.round(im0.width*f);c.height=Math.round(im0.height*f);const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im0,0,0,c.width,c.height);return c}
@@ -6010,7 +6017,7 @@ B3KIND.windmill=function(M,f){const cx=f.cx,zc=(f.z0+f.z1)/2,hb=10,ht=118,rB=33,
   // the windshaft out of the cap's face, and the hub the sails hang on
   const hh=ht+14,zs=zc+36;b3Box(M,'wood',cx-3,cx+3,hh-3,hh+3,zc+12,zs,{});b3Box(M,'wood',cx-6,cx+6,hh-6,hh+6,zs-2,zs+3,{top:'woodL'});
   M.hub=[cx,hh,zs+3];const Ls=60;M.vx=[];for(let k=0;k<16;k++){const a=k*Math.PI/8;M.vx.push([cx+Math.cos(a)*(Ls+8),hh+Math.sin(a)*(Ls+8),zs+4])}
-  M.dyn=D=>{const a0=-T*.7;for(let i=0;i<4;i++){const ph=a0+i*Math.PI/2+Math.PI/4,d=[Math.cos(ph),Math.sin(ph)],n=[-d[1],d[0]],P=(r,s,z)=>[cx+d[0]*r+n[0]*s,hh+d[1]*r+n[1]*s,zs+z],ref=[cx,hh,zs-40];
+  M.cen=[cx,zc,ht];M.sailL=Ls;M.dyn=D=>{const a0=-mlA;for(let i=0;i<4;i++){const ph=a0+i*Math.PI/2+Math.PI/4,d=[Math.cos(ph),Math.sin(ph)],n=[-d[1],d[0]],P=(r,s,z)=>[cx+d[0]*r+n[0]*s,hh+d[1]*r+n[1]*s,zs+z],ref=[cx,hh,zs-40];
     b3Face(D,'wood',[P(-4,-1.6,1.4),P(Ls,-1.6,1.4),P(Ls,1.6,1.4),P(-4,1.6,1.4)],[[0,0],[Ls+4,0],[Ls+4,3.2],[0,3.2]],Ls+4,3.2,{ref,sh:.8});
     b3Face(D,'sail',[P(12,1.6,.8),P(Ls,1.6,.8),P(Ls,15,.8),P(12,15,.8)],[[0,0],[Ls-12,0],[Ls-12,16],[0,16]],Ls-12,16,{ref,sh:.92,ol:false});
     b3Face(D,'woodL',[P(12,-4.5,.8),P(Ls,-4.5,.8),P(Ls,-1.6,.8),P(12,-1.6,.8)],[[0,0],[Ls-12,0],[Ls-12,2.9],[0,2.9]],Ls-12,2.9,{ref,sh:.8})}}};
@@ -6040,6 +6047,66 @@ B3KIND.mhouse=function(M,f){const{z0,z1}=f,x0=f.x0,x1=f.x1-28,dx=(x0+x1)/2,H=50,
   b3Box(M,'logs',x1+2,lx-2,0,20,lz0+3,lz1-4,{top:'woodL'});
   // a rain barrel at the front corner
   b3Prism(M,'woodL',x0-7,z1-6,6.5,6,0,15);b3OctLid(M,'soot',x0-7,z1-6,6,15);b3Prism(M,'wood',x0-7,z1-6,6.7,6.7,4,5.5,{sh:.5});b3Prism(M,'wood',x0-7,z1-6,6.4,6.4,11,12.5,{sh:.5})};
+
+// ================= the mill and the miller's house, alive =================
+// The sails run with the wind (faster in a gust, lazier in a lull) and their shadows sweep the grass. Swallows wheel round
+// the cap by day and bats by night; flour dust drifts out under the mill door in the sun. In the house the fire shows through
+// the windows, and now and then somebody walks past one. Close by you hear the sails go round, the mill's wood complain,
+// the fire through the wall, a pot set down, and the hens.
+let mlA=0,mlMotes=[],mlBeat=null;
+const MLB=[0,1,2].map(i=>({ph:i*2.1,r:46+i*13,w:1.05+i*.3,h:120+i*13,dir:i===1?-1:1}));
+const mlFind=k=>cur&&cur.id==='road'?bldgs.find(b=>b.m3===k):null;
+// the mill's middle on the ground (x, and depth in ground units) and the height of its cap
+function mlGeo(b){const M=b.m3M;if(M&&M.cen)return M.cen;return[b.px,(b.py-TH*1.5)*TW/TH,118]}
+// a point h px above the ground at world (x,y): on screen in the 3D camera (with its scale), or in the world in the flat one
+function mlPt(x,h,y){if(!C3.active)return[x,y-h,1,1];const rel=(y-C3.ty)*C3.k,d=C3.D-rel*C3.cp-(h/C3.cp)*C3.sp;if(d<20)return null;
+  return[C3.cx+C3.F*(x-C3.tx)/d,C3.cy-C3.F*(h-rel*C3.sp)/d,C3.F/d,0]}
+function mlAt(x,h,y,fn){const P=mlPt(x,h,y);if(!P)return;ctx.save();if(P[3])ctx.translate(P[0],P[1]);else ctx.setTransform(P[2],0,0,P[2],P[0],P[1]);fn();ctx.restore()}
+const mlSeen=(x,y)=>{const tx=Math.floor(x/TW),ty=Math.floor(y/TH);return inb(tx,ty)&&seen[ty][tx]};
+
+function mlUpdate(dt){if(!cur)return;mlA+=dt*(.42+.32*wind());const m=mlFind('windmill');if(!m){mlMotes.length=0;return}
+  const[cx,zc]=mlGeo(m),fy=(zc+40)*TH/TW,sun=ambient()>.6;
+  if(sun&&mlMotes.length<16&&Math.random()<dt*3)mlMotes.push({x:cx+(Math.random()-.5)*20,y:fy+(Math.random()-.5)*4,h:1+Math.random()*5,vx:(Math.random()-.3)*3,vh:2+Math.random()*4,t:0,life:3+Math.random()*3,ph:Math.random()*6});
+  for(let i=mlMotes.length-1;i>=0;i--){const p=mlMotes[i];p.t+=dt;p.x+=(p.vx+wind()*2.5+Math.sin(T*1.7+p.ph)*2)*dt;p.h+=p.vh*dt;if(p.t>p.life)mlMotes.splice(i,1)}}
+
+// the standing things: smoke that rises in the 3D camera, swallows or bats round the cap, dust at the door
+function mlLife(L,on3){
+  if(on3)for(const p of puffs)if(p.fy)L.push([p.fy,()=>mlPuff(p),p.fy]);
+  const m=mlFind('windmill');if(!m)return;const[cx,zc,ht]=mlGeo(m),k=TW/TH,amb=ambient(),night=amb<.45;
+  if(amb<.45||amb>.6)for(let i=0;i<(night?2:3);i++){const o=MLB[i],a=T*o.w*o.dir*(night?1.4:1)+o.ph,R=o.r+8*Math.sin(T*.5+o.ph),x=cx+Math.cos(a)*R,y=(zc+Math.sin(a)*R)/k,
+      h=o.h+10*Math.sin(T*.9+o.ph*2)+(night?7*Math.sin(T*5.3+o.ph):0),fy=Math.sin(a)>0?Math.max(y,m.py+1):y,fx=-Math.sin(a)*o.dir;
+    L.push([fy,()=>mlAt(x,h,y,()=>mlBird(night,fx,o.ph)),fy])}
+  for(const p of mlMotes)L.push([p.y,()=>{if(!mlSeen(p.x,p.y))return;const a=Math.sin(Math.PI*p.t/p.life)*.75;mlAt(p.x,p.h,p.y,()=>{ctx.fillStyle='rgba(255,244,214,'+a.toFixed(3)+')';ctx.fillRect(0,0,.8,.8)})},p.y])}
+function mlBird(night,fx,ph){const f=night?Math.sin(T*24+ph):Math.sin(T*.8+ph)>.35?.3:Math.sin(T*13+ph),s=fx<0?-1:1;ctx.scale(s,1);
+  ctx.fillStyle=night?'#1c1418':'#262230';ctx.fillRect(-2,0,4,1);
+  const span=night?5:4;for(let j=1;j<=span;j++){const dy=Math.round(-f*j*.55)-(night&&j===span?1:0);ctx.fillRect(-j*.6,dy,1,1);ctx.fillRect(j*.6-.4,dy,1,1)}
+  if(!night){ctx.fillRect(-3,1,1,1);ctx.fillRect(-3,-1,1,1);ctx.fillStyle='#e8e0d0';ctx.fillRect(0,1,1,.6)}}
+function mlPuff(p){const k=p.t/p.life,a=Math.min(1,p.t*3)*(1-k)*(p.dark?.7:.62);if(a<.01||!mlSeen(p.x,p.fy))return;
+  mlAt(p.x,p.fy-p.y,p.fy,()=>{ctx.globalAlpha=a;ctx.fillStyle=p.dark?'#6e6864':'#d8d4cc';ctx.beginPath();ctx.ellipse(0,0,p.r*1.3,p.r*1.05,0,0,6.283);ctx.fill();ctx.globalAlpha=a*.5;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-p.r*.3,-p.r*.35,p.r*.6,p.r*.45,0,0,6.283);ctx.fill();ctx.globalAlpha=1})}
+
+// the sails' shadows run round on the grass with them (into the sun-shadow layer, in world space)
+function mlShadow(g,sun){const m=mlFind('windmill'),M=m&&m.m3M;if(!M||!M.hub||!M.sailL)return;const[cx,hh,zs]=M.hub,Ls=M.sailL,fy=zs*TH/TW,K=.9;
+  g.fillStyle='#000';for(let i=0;i<4;i++){const ph=-mlA+i*Math.PI/2+Math.PI/4,d0=Math.cos(ph),d1=Math.sin(ph),
+    P=(r,s)=>{const X=cx+d0*r-d1*s,H=hh+d1*r+d0*s;return[X+sun.sx*K*H,fy+sun.sy*K*H]};
+    for(const q of[[P(-4,-1.6),P(Ls,-1.6),P(Ls,1.6),P(-4,1.6)],[P(12,-4.5),P(Ls,-4.5),P(Ls,15),P(12,15)]]){g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let j=1;j<4;j++)g.lineTo(q[j][0],q[j][1]);g.closePath();g.fill()}}}
+
+// ---- sound: the sails going round, the mill's timbers, the fire through the house wall, a pot, the hens ----
+function mlNz(d,v,f0,f1,q,pan,pk){if(!AC||muted)return;if(!noiseBuf)noise(.001,.0001);const t=AC.currentTime,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;
+  fl.type='bandpass';fl.Q.value=q;fl.frequency.setValueAtTime(f0,t);fl.frequency.linearRampToValueAtTime(f1,t+d*pk);fl.frequency.linearRampToValueAtTime(f0*.9,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*pk);g.gain.linearRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);
+  if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(ambBus)}else g.connect(ambBus);s.start(t,Math.random()*.4);s.stop(t+d+.05)}
+function mlTick(){setTimeout(mlTick,120);if(!AC||muted||state!=='play'||document.hidden||!cur||cur.id!=='road'||combat&&Math.random()<.5)return;const L=typeof leader==='function'&&P?leader():null;if(!L)return;
+  const near=(b,r)=>{const dx=b.px/TW-.5-L.rx,dy=b.y-1-L.ry,d=Math.hypot(dx,dy*1.25);return[Math.pow(Math.max(0,1-d/r),1.5),clamp(dx/9,-.85,.85)]},roll=r=>Math.random()<r*.12;
+  const m=mlFind('windmill');if(m){const[v,pan]=near(m,16),bt=Math.floor((mlA-Math.PI*.75+.35)/(Math.PI/2)),sp=.42+.32*wind();
+    if(mlBeat!==null&&bt!==mlBeat&&v>.02){mlNz(.95,.05*v*Math.min(1.3,sp/.6),300,620+sp*220,1.1,pan,.42);av(150,.1,{type:'triangle',v:.016*v,q:600,delay:.45,pan:pan*.6})}mlBeat=bt;
+    if(v>.05&&roll(.22)){const f=64+Math.random()*12;av(f,.8,{type:'sawtooth',f2:f*.86,v:.011*v,at:.25,q:360,pan});if(Math.random()<.4)av(f*2.1,.5,{type:'triangle',f2:f*1.8,v:.006*v,at:.15,q:900,delay:.5,pan})}}
+  const h=mlFind('mhouse');if(h){const[v,pan]=near(h,9);
+    if(v>.03){if(roll(5*v))anz(.03+Math.random()*.03,.035*v,'bandpass',700+Math.random()*700,{q:.9,pan});
+      if(roll(.05))av(1900+Math.random()*900,.5,{type:'triangle',v:.005*v,q:2600,pan});
+      if(roll(.03))anz(.35,.02*v,'lowpass',380,{f2:260,q:.6,pan})}}
+  if(ambient()>.5)for(const n of hens){const dx=n.x/TW-L.rx,dy=n.y/TH-L.ry;if(dx*dx+dy*dy>36||!roll(.07))continue;const f=480+Math.random()*120,pn=clamp(dx/9,-.8,.8),c=1+(Math.random()*3|0);
+    for(let i=0;i<c;i++)av(f*(i===c-1?1.25:1),.07,{type:'square',f2:f*.85,v:.006,q:1400,delay:i*.13,pan:pn})}}
+setTimeout(mlTick,1500);
 
 // ================= combat feel: every hit should land in the hands =================
 // Squash and stretch on springs, slash arcs and claw marks, blood that sprays away from the blow and stays on the floor,

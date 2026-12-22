@@ -98,7 +98,9 @@ function c3Compose(gradeFn){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalC
   c3Proj('G');ctx.drawImage(C3.cv.U,0,0);c3Proj('A');
   gradeFn(0,0,cw,ch);
   c3Proj('D',true,2);
-  ctx.globalCompositeOperation='lighter';c3Proj('L',true,2);ctx.globalCompositeOperation='source-over';
+  ctx.globalCompositeOperation='lighter';c3Proj('L',true,2);
+  if(C3.sg&&C3.sg.length){const im=glowOf('255,190,110');for(const[X,Y,a,s]of C3.sg){const w=16*s;ctx.globalAlpha=a;ctx.drawImage(im,X-w/2,Y-w/2,w,w)}ctx.globalAlpha=1;C3.sg.length=0}
+  ctx.globalCompositeOperation='source-over';
   c3Proj('A2');ctx.restore();c3Foreground();
   // hits drawn in world layers stand where the ground under their feet lands
   for(const h of hits)if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}

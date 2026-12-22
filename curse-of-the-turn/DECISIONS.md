@@ -397,3 +397,15 @@ The user asked for the buildings in the starting area to be full 3D too, "fully 
 - The Miller's House is timber-framed on every side: corner posts, a beam at each floor, studs, diagonal braces in the panels on the front and both sides, and a king post and braces in each gable. It has a dormer that rises out of the front wall with its own little gable and window, a chimney, a lantern by the door, shutters and flower boxes, a back window, a lean-to woodshed full of logs on the right, and a rain barrel.
 - Sizes: the mill is 4 by 3 tiles and about 160 px to the finial; the house body is 6 by 4 tiles, plus the woodshed. The house's door moved one tile right, to (37,20), so the woodshed fits.
 - Two fixes the low lens needed here, where the road starts at the forest edge: trees right in front of the lens are drawn darker and softer, as foreground foliage; and anything big that stands in front of the hero and covers them gets a soft see-through window over the hero.
+
+## Qualia at the mill and the Miller's House
+The user asked to "give it qualia". The two buildings at the start should feel lived in and weathered, not just modelled (`src/90e_millife.js`).
+- The sails run with the wind: faster in a gust, lazier in a lull, in both cameras. Their shadows go round on the grass with them.
+- Swallows wheel round the cap by day and bats by night. In the sun, flour dust drifts out from the mill door.
+- The house chimney smokes. In the 3D camera the smoke now rises from the chimney top (before, it was laid flat on the ground behind the house). This also fixes the smoke on Tumbledown's 3D buildings.
+- Window light in the 3D camera now sits at the window itself, not on the ground (this also fixes it in Tumbledown). It flickers with the fire inside. In a house where someone lives, a window dims now and then as somebody walks past it. The mill's windows stay dark: its door is barred and nobody is inside.
+- Three hens peck in the yard in front of the house.
+- Sound, by distance and side:
+  - The mill: a sail whooshes past each time one goes by the bottom, louder in a gust; gears knock softly inside; the timbers groan now and then.
+  - The house: the fire crackles through the wall, a pot is set down, and something shifts in the hearth.
+  - The hens cluck when you walk near them.

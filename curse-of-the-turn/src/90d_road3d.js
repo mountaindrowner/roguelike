@@ -59,7 +59,7 @@ B3KIND.windmill=function(M,f){const cx=f.cx,zc=(f.z0+f.z1)/2,hb=10,ht=118,rB=33,
   // the windshaft out of the cap's face, and the hub the sails hang on
   const hh=ht+14,zs=zc+36;b3Box(M,'wood',cx-3,cx+3,hh-3,hh+3,zc+12,zs,{});b3Box(M,'wood',cx-6,cx+6,hh-6,hh+6,zs-2,zs+3,{top:'woodL'});
   M.hub=[cx,hh,zs+3];const Ls=60;M.vx=[];for(let k=0;k<16;k++){const a=k*Math.PI/8;M.vx.push([cx+Math.cos(a)*(Ls+8),hh+Math.sin(a)*(Ls+8),zs+4])}
-  M.dyn=D=>{const a0=-T*.7;for(let i=0;i<4;i++){const ph=a0+i*Math.PI/2+Math.PI/4,d=[Math.cos(ph),Math.sin(ph)],n=[-d[1],d[0]],P=(r,s,z)=>[cx+d[0]*r+n[0]*s,hh+d[1]*r+n[1]*s,zs+z],ref=[cx,hh,zs-40];
+  M.cen=[cx,zc,ht];M.sailL=Ls;M.dyn=D=>{const a0=-mlA;for(let i=0;i<4;i++){const ph=a0+i*Math.PI/2+Math.PI/4,d=[Math.cos(ph),Math.sin(ph)],n=[-d[1],d[0]],P=(r,s,z)=>[cx+d[0]*r+n[0]*s,hh+d[1]*r+n[1]*s,zs+z],ref=[cx,hh,zs-40];
     b3Face(D,'wood',[P(-4,-1.6,1.4),P(Ls,-1.6,1.4),P(Ls,1.6,1.4),P(-4,1.6,1.4)],[[0,0],[Ls+4,0],[Ls+4,3.2],[0,3.2]],Ls+4,3.2,{ref,sh:.8});
     b3Face(D,'sail',[P(12,1.6,.8),P(Ls,1.6,.8),P(Ls,15,.8),P(12,15,.8)],[[0,0],[Ls-12,0],[Ls-12,16],[0,16]],Ls-12,16,{ref,sh:.92,ol:false});
     b3Face(D,'woodL',[P(12,-4.5,.8),P(Ls,-4.5,.8),P(Ls,-1.6,.8),P(12,-1.6,.8)],[[0,0],[Ls-12,0],[Ls-12,2.9],[0,2.9]],Ls-12,2.9,{ref,sh:.8})}}};
