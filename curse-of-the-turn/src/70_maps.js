@@ -19,7 +19,7 @@ town:{id:'town',name:'Tumbledown',sub:'A goblin town, stuck at the Hour',bio:'vi
   {s:S.smelter,m3:'smelter',x:35,y:11,w:4,dep:3,n:'Pip\'s Workshop',door:{say:'Pip\'s workshop. It smells of burnt sugar and lightning. Pip is usually out front, swearing at something.'}},
   {s:'cottage',m3:'cottage',x:31,y:18,w:4,dep:3,n:'Bramble\'s Kitchen',door:{say:'A sign on the door: COOK IS OUTSIDE. STEW IS NOT READY. DO NOT ASK ABOUT THE STEW.'}},
   {s:'thatch',m3:'thatch',x:7,y:20,w:4,dep:3,n:'The Mudfoot House',door:{say:'Locked. Through the window you see a family of goblins at dinner, every one of them grey and Still, forks halfway to their mouths.'}},
-  {s:'cottage',m3:'cottage',x:15,y:24,w:4,dep:3,n:'Pebble\'s House',door:{say:'"MUM SAYS NO HEROES INDOORS," says a note pinned at goblin height.'}},
+  {s:'cottage',m3:'cottage',x:15,y:25,w:4,dep:3,n:'Pebble\'s House',door:{say:'"MUM SAYS NO HEROES INDOORS," says a note pinned at goblin height.'}},
   {s:'tentg',m3:'tentg',x:38,y:24,w:3,dep:3,n:'Fennel\'s Tent',door:{say:'Fennel\'s tent. Crates of things from far away, all labelled FRAGILE in five languages.'}}],
  spawns:{start:[22,16],south:[22,29],west:[2,13],east:[43,13],hall:[22,7],inn:[10,13]},
  decor:[],wisps:5,

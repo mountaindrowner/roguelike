@@ -9,9 +9,9 @@ const B3={ok:null,gl:null,cv:null,pr:null,L:{},tex:{},sp:TH/TW,cp:Math.sqrt(1-(T
 const B3SUN=(()=>{const x=-.4,y=.75,z=.6,l=Math.hypot(x,y,z);return[x/l,y/l,z/l]})();
 // what each paint is made of: 1 iron, 2 water, 3 glass, 4 glazed (tile, slate), 5 masonry and plaster (moss, rain streaks), 6 wood (less so)
 // 7 thatch and straw, 8 cloth (fades and stains), 9 clay and bone (lichen)
-const B3MAT={p_iron:1,p_bars:1,p_water:2,win:3,winS:3,tile:4,slate:4,ridge:4,stone:5,stoneD:5,plaster:5,boardW:5,wattle:5,forge:5,
-  planks:6,wood:6,woodL:6,shingle:6,door:6,doorH:6,doorO:6,shut:6,sign:6,logs:6,p_crate:6,p_barrel:6,p_kegs:6,p_wheel:6,p_bark:6,p_logE:6,
-  thatch:7,p_hay:7,p_straw:7,p_wicker:7,canvas:8,banner:8,flap:8,sail:8,p_awn:8,p_val:8,p_cloth:8,p_sack:8,p_pot:9,p_skull:9,p_bone:9};
+const B3MAT={p_iron:1,p_bars:1,p_water:2,win:3,winS:3,winA:3,winB:3,tile:4,slate:4,ridge:4,stone:5,stoneD:5,plaster:5,boardW:5,wattle:5,forge:5,
+  planks:6,wood:6,woodL:6,shingle:6,door:6,doorA:6,doorG:6,shut:6,shutA:6,sign:6,signA:6,logs:6,p_crate:6,p_barrel:6,p_kegs:6,p_wheel:6,p_bark:6,p_logE:6,
+  thatch:7,p_hay:7,p_straw:7,p_wicker:7,canvas:8,banner:8,flap:8,flapA:8,sail:8,p_awn:8,p_val:8,p_cloth:8,p_sack:8,p_pot:9,p_skull:9,p_bone:9};
 const b3n=v=>{const l=Math.hypot(v[0],v[1],v[2]);return v.map(x=>x/l)},b3mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
 // the light of the hour: the sun swings from east to west and is low, long and gold at either end; by night a cool moon.
 // Overall brightness stays near what it was, because the scene's own grade and darkness already do the dimming.
@@ -169,6 +169,31 @@ function b3Textures(){const T=(n,c,r)=>b3Tex(n,c,r);
   T('forge',b3Paint(16,12,38,({F,P})=>{F(0,0,16,12,'#2e2a26');F(2,2,12,9,'#e8862a');F(3,3,10,4,'#ffd060');F(5,4,6,2,'#fff0b0');F(2,9,12,2,'#a8401c');F(7,2,2,9,'#2e2a26')}));
   T('flowers',b3Paint(16,6,39,({F,P,R})=>{F(0,2,16,4,'#5c3a22');F(0,2,16,1,'#7a5232');for(let x=0;x<16;x++){P(x,1,R()<.5?'#3e7a3a':'#4e9a44');if(R()<.45)P(x,0,['#e84a6a','#f0d040','#f4f0f0','#a060d0'][(R()*4)|0]);else if(R()<.5)P(x,0,'#3e7a3a')}}));
   T('emblem',b3Paint(16,10,40,({F,P})=>{F(0,0,16,10,'#5a2a7a');F(0,9,16,1,'#c8a040');F(6,2,4,1,'#e8c860');F(7,3,2,2,'#e8c860');F(6,5,4,1,'#e8c860');F(7,6,2,2,'#e8c860');F(5,8,6,1,'#e8c860')}));
+  // the same things at the scale of the people who use them: a door is a head taller than the hero
+  T('doorA',b3Paint(26,46,60,({R,F,P})=>{F(0,0,26,46,'#2e1c10');for(let b=0;b<5;b++){const x=1+b*5,c=['#7a4c2c','#6e4428','#845432','#704628','#7c4e2e'][b];F(x,1,4,45,c);F(x,1,1,45,b3C(c,1.14));for(let k=0;k<4;k++){const y=(R()*38)|0;for(let q=0;q<5;q++)P(x+1+((R()*3)|0),y+q,b3C(c,.84))}}
+    for(const y of[8,35]){F(1,y,20,3,'#24201e');F(1,y,20,1,'#4a4642');F(21,y+1,2,1,'#24201e');for(let x=3;x<20;x+=5)P(x,y+1,'#8a867e')}
+    F(9,13,8,8,'#24160c');F(10,14,6,6,'#e8b450');F(10,14,3,3,'#ffe0a0');F(12,14,1,6,'#3a2414');F(10,17,6,1,'#3a2414');
+    F(20,24,3,5,'#3a342e');F(21,25,1,3,'#d8ac48');P(21,25,'#ffe090');F(0,0,26,1,'#1c1008')}));
+  T('doorG',b3Paint(40,54,61,({g,R,F,P})=>{const arch=(r,cy,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(20,cy,r,r*.72,0,Math.PI,0);g.fill();g.fillRect(20-r,cy,r*2,54-cy)};
+    arch(20,15,'#4a463e');for(let y=15;y<54;y+=7)for(const x of[0,35]){F(x,y,5,6,'#7c7466');F(x,y,5,1,'#968e7e')}for(let i=0;i<9;i++){const a=Math.PI+Math.PI*(i+.5)/9,x=20+Math.cos(a)*17.5,y=15+Math.sin(a)*12.4;F(Math.round(x)-2,Math.round(y)-2,4,4,i===4?'#a89a7c':'#7c7466');F(Math.round(x)-2,Math.round(y)-2,4,1,i===4?'#c8ba98':'#968e7e')}
+    arch(15,16,'#22140a');g.save();g.beginPath();g.ellipse(20,17,14,10,0,Math.PI,0);g.rect(6,17,28,37);g.clip();
+    for(let b=0;b<7;b++){const x=6+b*4,c=['#8a5632','#7a4c2c','#6e4428','#845432','#704628','#7a4c2c','#8a5632'][b];F(x,4,4,50,c);F(x,4,1,50,b3C(c,.7));F(x+1,4,1,50,b3C(c,1.12))}
+    F(19,4,2,50,'#1c1008');for(const y of[19,41]){F(6,y,28,3,'#24201e');F(6,y,28,1,'#524e48');for(let x=8;x<34;x+=4)if(x!==20)P(x,y+1,'#9a968c')}g.restore();
+    for(const x of[16,22]){F(x,29,3,5,'#8a6420');F(x,29,3,1,'#f0cc68');P(x+1,31,'#22140a')}}));
+  T('doorF',b3Paint(32,46,62,({R,F,P})=>{F(0,0,32,46,'#120a08');// the smithy: a dark room, the hearth against its back wall, light spilling over the floor
+    F(3,4,26,27,'#1e1210');for(let y=6;y<30;y+=5)for(let x=3+(y%2)*3;x<28;x+=7){F(x,y,6,4,'#2a1a16')}F(8,8,16,3,'#3a2a22');F(9,11,14,18,'#0c0606');
+    F(10,18,12,10,'#a8401c');F(11,16,10,9,'#d8662a');F(12,17,8,7,'#f0962e');F(14,18,4,5,'#ffd868');P(13,14,'#f0962e');P(18,13,'#d8662a');P(15,12,'#d8662a');F(8,28,16,3,'#4a3a32');F(8,28,16,1,'#c86a34');
+    for(let y=31;y<46;y++)for(let x=1;x<31;x++){const d=Math.abs(x-15.5)/(9+(y-31)*.5),k=(1-d)*(1-(y-31)/18);F(x,y,1,1,k>R()*.6+.5?'#7a3c22':k>R()*.5+.12?'#4e281a':'#2a1814')}
+    F(22,30,7,2,'#4a4a52');F(23,29,8,2,'#7a7a84');F(24,32,3,5,'#33333a');F(22,37,7,2,'#4a4a52')}));
+  T('forgeA',b3Paint(22,18,63,({F})=>{F(0,0,22,18,'#1c1412');F(1,1,20,16,'#c85a24');F(2,4,18,11,'#e8862a');F(4,6,14,7,'#ffc050');F(7,8,8,4,'#fff0b0');for(const x of[4,8,12,16])F(x,0,2,18,'#241c1a');F(0,8,22,1,'#241c1a')}));
+  T('winA',b3Paint(18,22,64,({F,P})=>{F(0,0,18,22,'#3a2414');F(2,2,14,18,'#e8b04c');F(2,2,14,8,'#f4c868');F(3,3,4,4,'#ffe8b0');F(11,3,3,3,'#ffe0a0');F(9,12,7,7,'#c8842e');F(3,12,3,4,'#f0c060');
+    F(8,2,2,18,'#4a2e1a');F(2,10,14,2,'#4a2e1a');F(0,0,18,2,'#54341e');F(0,0,2,22,'#4e301c')}));
+  T('winB',b3Paint(12,16,65,({F})=>{F(0,0,12,16,'#3a2414');F(2,2,8,12,'#e8b04c');F(2,2,8,5,'#f4c868');F(2,2,3,3,'#ffe8b0');F(7,9,3,4,'#c8842e');F(5,2,2,12,'#4a2e1a');F(2,7,8,1,'#4a2e1a');F(0,0,12,2,'#54341e')}));
+  T('shutA',b3Paint(7,22,66,({F})=>{F(0,0,7,22,'#264c30');F(1,1,5,20,'#3e7a4a');F(1,1,1,20,'#549a60');for(let y=3;y<20;y+=3)F(2,y,3,1,'#2e5e3a');F(1,10,5,2,'#3e7a4a');F(3,5,1,1,'#264c30')}));
+  T('flowA',b3Paint(22,7,67,({F,P,R})=>{F(0,3,22,4,'#5c3a22');F(0,3,22,1,'#7a5232');for(let x=0;x<22;x++){P(x,2,R()<.5?'#3e7a3a':'#4e9a44');P(x,1,R()<.5?'#3e7a3a':'#5eaa50');if(R()<.5){const c=['#e84a6a','#f0d040','#f4f0f0','#b070e0'][(R()*4)|0];P(x,0,c);P(x,1,b3C(c,.85))}}}));
+  T('signA',b3Paint(18,15,68,({F,P})=>{F(0,0,18,15,'#2e1c10');F(1,1,16,13,'#8a5a34');F(1,1,16,1,'#b07c48');F(1,13,16,1,'#6a4226');F(5,4,6,8,'#f0dca0');F(5,3,6,2,'#fffaf0');P(4,4,'#fffaf0');F(5,11,6,1,'#c8a868');F(7,6,1,5,'#d0b070');F(9,6,1,5,'#d0b070');F(11,5,3,1,'#f0dca0');F(13,6,1,3,'#f0dca0');F(11,9,3,1,'#f0dca0')}));
+  T('flapA',b3Paint(24,44,69,({g,F,P})=>{g.clearRect(0,0,24,44);g.fillStyle='#160e08';g.beginPath();g.moveTo(12,3);g.lineTo(22,44);g.lineTo(2,44);g.fill();g.fillStyle='#2e1e12';g.beginPath();g.moveTo(12,14);g.lineTo(18,44);g.lineTo(6,44);g.fill();
+    g.fillStyle='#246664';g.beginPath();g.moveTo(12,2);g.lineTo(5,22);g.lineTo(1,44);g.lineTo(6,44);g.lineTo(9,24);g.fill();g.beginPath();g.moveTo(12,2);g.lineTo(19,22);g.lineTo(23,44);g.lineTo(18,44);g.lineTo(15,24);g.fill();F(5,23,5,1,'#d8ac48');F(15,23,4,1,'#d8ac48')}));
   T('flap',b3Paint(16,28,41,({g,F})=>{F(0,0,16,28,'#e4d8b4');g.fillStyle='#1c140c';g.beginPath();g.moveTo(8,4);g.lineTo(14,28);g.lineTo(2,28);g.fill();F(7,4,2,24,'#2e7c7a')}));
 }
 
@@ -227,78 +252,98 @@ function b3On(M,tex,face,at,c,h0,w,h,o){const e=.6;o=Object.assign({ref:M.ref},o
   if(face==='f'){const z=at+e;b3Q(M,tex,[c-w/2,h0,z],[c+w/2,h0,z],[c+w/2,h0+h,z],[c-w/2,h0+h,z],w,h,o)}
   else if(face==='l'){const x=at-e;b3Q(M,tex,[x,h0,c-w/2],[x,h0,c+w/2],[x,h0+h,c+w/2],[x,h0+h,c-w/2],w,h,o)}
   else{const x=at+e;b3Q(M,tex,[x,h0,c+w/2],[x,h0,c-w/2],[x,h0+h,c-w/2],[x,h0+h,c+w/2],w,h,o)}}
-function b3Window(M,face,at,c,h0,o){o=o||{};const t=o.small?'winS':'win',w=o.small?10:14,h=o.small?14:16;b3On(M,t,face,at,c,h0,w,h);
+function b3Window(M,face,at,c,h0,o){o=o||{};const t=o.small?'winB':'winA',w=o.small?12:18,h=o.small?16:22;b3On(M,t,face,at,c,h0,w,h);
   (M.wins||(M.wins=[])).push(face==='f'?[c,h0+h*.5,at]:[at,h0+h*.5,c]);
-  if(o.shut){b3On(M,'shut',face,at,c-w/2-3.5,h0+1,6,15,{k:.96});b3On(M,'shut',face,at,c+w/2+3.5,h0+1,6,15,{k:.96})}
-  if(o.box&&face==='f')b3Box(M,'flowers',c-9,c+9,h0-4,h0+1,at,at+4,{top:'flowers',noBack:true,sh:.9})}
+  const bar=(h0,h1,e,d)=>{const a=c-w/2-e,b=c+w/2+e;if(face==='f')b3Box(M,'wood',a,b,h0,h1,at,at+d,{noBack:true,top:'woodL'});else b3Box(M,'wood',face==='l'?at-d:at,face==='l'?at:at+d,h0,h1,a,b,{top:'woodL'})};
+  bar(h0-2,h0,2,3);bar(h0+h,h0+h+2.4,1.6,1.8);
+  if(o.shut)for(const s of[-1,1])b3On(M,'shutA',face,at+(face==='l'?-.4:.4),c+s*(w/2+3.7),h0,7,h,{k:.96});
+  if(o.box&&face==='f')b3Box(M,'flowA',c-11,c+11,h0-8,h0-2,at,at+5,{top:'flowA',noBack:true,k:1.05})}
 // the building's frame: corner posts, a beam at each floor and under the eaves
-function b3Frame(M,x0,x1,z0,z1,hs,o){o=o||{};const t=o.tex||'wood',r=o.r||2.2;hs=hs.slice();hs[hs.length-1]-=2.5;// the top beam stays under the eaves
-  for(const[x,z]of[[x0,z1],[x1,z1],[x0,z0],[x1,z0]])b3Box(M,t,x-r,x+r,hs[0],hs[hs.length-1],z-r,z+r,{noBack:true});
-  for(const h of hs.slice(1)){b3Box(M,t,x0-1.2,x1+1.2,h-3,h,z1-.4,z1+1.2,{noBack:true});b3Box(M,t,x0-1.2,x0+.4,h-3,h,z0-1.2,z1+1.2,{noBack:true});b3Box(M,t,x1-.4,x1+1.2,h-3,h,z0-1.2,z1+1.2,{noBack:true})}
+function b3Frame(M,x0,x1,z0,z1,hs,o){o=o||{};const t=o.tex||'wood',r=o.r||2.2;hs=hs.slice();hs[hs.length-1]-=2.5;const pt=hs[hs.length-1]-r*1.2;// the top beam and the posts stay under the slope of the roof
+  for(const[x,z]of[[x0,z1],[x1,z1],[x0,z0],[x1,z0]])b3Box(M,t,x-r,x+r,hs[0],pt,z-r,z+r,{noBack:true});
+  for(const h of hs.slice(1)){if(!o.noFront||h===hs[hs.length-1])b3Box(M,t,x0-1.2,x1+1.2,h-3,h,z1-.4,z1+1.2,{noBack:true});b3Box(M,t,x0-1.2,x0+.4,h-3,h,z0-1.2,z1+1.2,{noBack:true});b3Box(M,t,x1-.4,x1+1.2,h-3,h,z0-1.2,z1+1.2,{noBack:true})}
   if(o.studs)for(const[ha,hb]of o.studs)for(let x=x0+o.sx;x<x1-6;x+=o.sx)if(!o.skip||!o.skip(x,ha))b3Box(M,t,x-1.4,x+1.4,ha,hb,z1-.3,z1+.9,{noBack:true,top:false})}
 
 // ---------- the houses ----------
-// each model is built from its footprint: b.px is its middle, the front wall stands on the near edge of row b.y
+// each model is built from its footprint: b.px is its middle, the front wall stands on the near edge of row b.y, and the
+// door stands on the tile you enter by (f.dx), which on an even-width house is half a tile off the middle.
+// One scale for all of them: people are 39 to 44 px tall, so a door is 46 (the King's is 54), its step is 2, and a wall is
+// tall enough that the eaves, which hang nearer the lens and so hide the top of the wall, still clear the lintel.
+// What shows of a wall H tall under eaves reaching ov past it on a slope sl: H - ov*(sl+.5) - th. It must be 51 or more.
+// door, frame, lintel and step on the front wall at z = at
+function b3Door(M,at,dx,o){o=Object.assign({tex:'doorA',w:26,h:46,h0:2,wood:'wood',step:'stone',sd:7},o||{});const{w,h,h0}=o,a=dx-w/2,b=dx+w/2;
+  b3Box(M,o.step,a-5,b+5,0,h0,at,at+o.sd,{top:o.step,noBack:true});b3On(M,o.tex,'f',at,dx,h0,w,h,o.face);
+  for(const[p,q]of[[a-3,a],[b,b+3]])b3Box(M,o.wood,p,q,h0,h0+h,at,at+2.4,{noBack:true});b3Box(M,o.wood,a-5,b+5,h0+h,h0+h+3.5,at,at+3.2,{noBack:true});M.door=[dx,at,h0,w,h]}
+// the timber of a front: a sill rail that stops at the door, studs either side of each window, and a beam over it all
+function b3Front(M,x0,x1,at,base,dx,wins,o){o=Object.assign({rail:25,head:52,dw:26},o||{});const L=dx-o.dw/2-3,R=dx+o.dw/2+3,B=(a,b,h0,h1)=>{if(b-a>1)b3Box(M,'wood',a,b,h0,h1,at-.3,at+1,{noBack:true})};
+  for(const[a,b]of[[x0,L],[R,x1]])B(a,b,o.rail-3,o.rail);B(x0,x1,o.head,o.head+3);
+  const ed=[];for(const w of wins)for(const s of[-1,1])ed.push(w[0]+s*(w[1]+1.6));
+  for(const e of ed)if(e>x0+4&&e<x1-4&&(e<L-2||e>R+2)){B(e-1.4,e+1.4,base,o.rail-3);B(e-1.4,e+1.4,o.rail,o.head)}
+  // a brace in every bare panel below the rail wide enough to hold one
+  if(o.brace!==false){const xs=[x0,L,R,x1,...ed.filter(e=>e<L-2||e>R+2)].sort((a,b)=>a-b);for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],m=(a+b)/2;if(b-a<13||m>L&&m<R)continue;const f=m<dx;b3Brace(M,'f',at,f?a+2:b-2,base+1,f?b-2:a+2,o.rail-4,2.6)}}}
 const B3KIND={
-  hall(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=66;M.ref=[cx,30,(z0+z1)/2];
-    b3Box(M,'stone',x0-2,x1+2,0,14,z0-2,z1+2,{top:'stone'});b3Walls(M,'planks',x0,x1,14,H,z0,z1);
+  hall(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=84;M.ref=[cx,38,(z0+z1)/2];
+    b3Box(M,'stone',x0-2,x1+2,0,18,z0-2,z1+2,{top:'stone'});b3Walls(M,'planks',x0,x1,18,H,z0,z1);
     b3Frame(M,x0,x1,z0,z1,[0,H],{r:3});
-    const g=b3Gable(M,{x0,x1,z0,z1,H,rise:52,ov:10,tex:'tile',gtex:'planks',th:4,ridge:'ridge'});
+    const g=b3Gable(M,{x0,x1,z0,z1,H,rise:42,ov:8,tex:'tile',gtex:'planks',th:4,ridge:'ridge'});
     b3Chimney(M,'stone',x1-30,z0+22,14,14,H,g.Hr+14);
-    // the porch: two posts and a little roof of its own, ridge running out toward the square
-    const pw=27,pz=z1+22;for(const x of[dx-pw,dx+pw])b3Box(M,'wood',x-2.5,x+2.5,0,42,pz-2.5,pz+2.5);b3Box(M,'wood',dx-pw-3,dx+pw+3,38,43,pz-2,pz+2,{noBack:true});
-    b3GableZ(M,{x0:dx-pw-3,x1:dx+pw+3,z0:z1,z1:pz,H:43,rise:20,ov:5,ovz:5,noBackOv:1,tex:'tile',gtex:'plaster',th:3});
-    b3On(M,'emblem','f',pz+.2,dx,45,16,10,{ref:[dx,45,z1]});
-    b3Box(M,'stone',dx-pw-4,dx+pw+4,0,3,z1,pz+4,{top:'stone',noBack:true});
-    b3On(M,'doorH','f',z1,dx,3,34,48);
-    for(const s of[-1,1]){b3On(M,'banner','f',z1,dx+s*44,22,12,32);for(const c of[dx+s*68])if(c>x0+12&&c<x1-12)b3Window(M,'f',z1,c,22,{shut:0})}
-    for(const side of['l','r'])for(const c of[z0+26,z1-24])b3Window(M,side,side==='l'?x0:x1,c,24)},
-  long(M,f){const{x0,x1,z0,z1,cx,dx}=f,H1=30,H=62,j=4;M.ref=[cx,30,(z0+z1)/2];
+    // the porch: two posts and a roof of its own, high enough that the whole door shows under it from the square
+    const pw=30,pz=z1+16;for(const s of[-1,1]){const x=dx+s*pw;b3Box(M,'stone',x-4,x+4,0,7,pz-4,pz+4,{top:'stone'});b3Box(M,'wood',x-2.6,x+2.6,7,66,pz-2.6,pz+2.6);
+      b3Q(M,'wood',[x-s*2,52,pz],[x-s*2,56,pz],[x-s*13,66,pz],[x-s*17,66,pz],18,3,{ref:[x,60,pz-20]})}
+    b3Box(M,'wood',dx-pw-4,dx+pw+4,65,70,pz-2,pz+2,{noBack:true});
+    b3GableZ(M,{x0:dx-pw-4,x1:dx+pw+4,z0:z1-16,z1:pz,H:70,rise:21,ov:5,ovz:4,noBackOv:1,tex:'tile',gtex:'plaster',th:3});
+    b3On(M,'emblem','f',pz+.2,dx,72,16,10,{ref:[dx,72,z1]});
+    b3Box(M,'stone',dx-pw-6,dx+pw+6,0,2,z1,pz+5,{top:'stone',noBack:true});
+    b3Door(M,z1+1.5,dx,{tex:'doorG',w:40,h:54,h0:3});
+    for(const s of[-1,1]){b3On(M,'banner','f',z1,dx+s*45,28,12,32);b3Window(M,'f',z1,dx+s*64,28,{})}
+    for(const side of['l','r'])for(const c of[z0+24,z1-24])b3Window(M,side,side==='l'?x0:x1,c,30)},
+  long(M,f){const{x0,x1,z0,z1,cx,dx}=f,H1=54,H=88,j=4;M.ref=[cx,40,(z0+z1)/2];
     b3Walls(M,'stone',x0,x1,0,H1,z0,z1);b3Walls(M,'plaster',x0-1,x1+1,H1,H,z0,z1+j);
-    b3Box(M,'wood',x0-2,x1+2,H1-2,H1+2,z0-1,z1+j+1,{noBack:true,top:'woodL'});
-    b3Frame(M,x0-1,x1+1,z0,z1+j,[H1,H],{studs:[[H1+2,H-3]],sx:23,skip:(x)=>false});
-    const g=b3Gable(M,{x0:x0-1,x1:x1+1,z0,z1:z1+j,H,rise:42,ov:8,tex:'shingle',gtex:'plaster',th:4});
+    b3Box(M,'wood',x0-2,x1+2,H1-1,H1+3,z0-1,z1+j+1,{noBack:true,top:'woodL'});
+    for(let x=x0+6;x<x1;x+=18)if(Math.abs(x-dx)>20)b3Box(M,'wood',x-1.5,x+1.5,H1-5,H1-1,z1,z1+j+2.5,{noBack:true});// the joist ends the upper floor rests on
+    b3Frame(M,x0-1,x1+1,z0,z1+j,[H1,H],{studs:[[H1+3,H-3]],sx:23.2,skip:()=>false});
+    const g=b3Gable(M,{x0:x0-1,x1:x1+1,z0,z1:z1+j,H,rise:30,ov:6,tex:'shingle',gtex:'plaster',th:3});
     b3Chimney(M,'stone',x0+20,z0+16,14,12,H,g.Hr+10);
-    b3On(M,'door','f',z1,dx,0,22,36);b3Box(M,'stone',dx-14,dx+14,0,3,z1,z1+6,{top:'stone',noBack:true});
-    for(let c=x0+10.5;c<x1-6;c+=23){if(Math.abs(c-dx)>20)b3Window(M,'f',z1,c,10,{});b3Window(M,'f',z1+j,c,40,{small:1})}
-    for(const side of['l','r'])b3Window(M,side,side==='l'?x0-1:x1+1,(z0+z1)/2,40,{small:1});
-    // the hanging sign, sticking out from the wall on an iron arm
-    const sx=dx+18;b3Box(M,'wood',sx-1,sx+1,46,48,z1+j,z1+j+16,{noBack:true});
-    b3Q(M,'sign',[sx,30,z1+j+16],[sx,30,z1+j+2],[sx,44,z1+j+2],[sx,44,z1+j+16],20,14,{ref:[sx-20,37,z1+j+9],k:1.1})},
-  smelter(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=46;M.ref=[cx,24,(z0+z1)/2];
-    b3Walls(M,'stoneD',x0,x1,0,H,z0,z1);b3Box(M,'wood',x0-1,x1+1,H-4,H,z0-1,z1+1,{noBack:true,top:false});
+    b3Door(M,z1,dx,{});
+    for(const c of[dx-42,dx+32,dx+61])b3Window(M,'f',z1,c,22,{});
+    for(let i=0;i<6;i++)b3Window(M,'f',z1+j,x0-1+23.2*(i+.5),H1+7,{small:1});
+    for(const side of['l','r']){const X=side==='l'?x0:x1,s=side==='l'?-1:1;b3Window(M,side,X,(z0+z1)/2,22,{});b3Window(M,side,X+s,(z0+z1)/2-14,H1+7,{small:1});b3Window(M,side,X+s,(z0+z1)/2+16,H1+7,{small:1})}
+    // the sign hangs on an iron arm and faces the square, so it can be read from the road
+    const sx=dx-24.5;b3Box(M,'p_iron',sx-8,sx+8,46,47.4,z1+8,z1+9.4,{noBack:true});b3Box(M,'p_iron',sx-.7,sx+.7,46,47.4,z1,z1+9,{noBack:true});
+    for(const s of[-6,6])b3Box(M,'p_iron',sx+s-.5,sx+s+.5,43,46,z1+8.2,z1+9.2,{noBack:true});b3Box(M,'woodL',sx-9,sx+9,28,43,z1+7.8,z1+9,{});b3On(M,'signA','f',z1+9,sx,28,18,15,{k:1.12})},
+  smelter(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=64;M.ref=[cx,30,(z0+z1)/2];
+    b3Walls(M,'stoneD',x0,x1,0,H,z0,z1);b3Box(M,'wood',x0-1,x1+1,H-5,H-1.5,z0-1,z1+1,{noBack:true,top:false});
     const g=b3Gable(M,{x0,x1,z0,z1,H,rise:24,ov:6,tex:'slate',gtex:'stoneD',th:3});
     // the forge stack, rising from the ground at the left end
-    b3Box(M,'stoneD',x0-8,x0+16,0,g.Hr+30,z0+16,z0+40,{top:'soot'});b3Box(M,'stoneD',x0-10,x0+18,g.Hr+27,g.Hr+32,z0+14,z0+42,{top:'soot'});M.chim=[x0+4,g.Hr+33,z0+28];
-    b3On(M,'doorO','f',z1,dx,0,26,36,{sh:2});b3On(M,'forge','f',z1,x0+16,16,16,12,{sh:2});b3On(M,'forge','f',z1,x1-16,16,16,12,{sh:2});
-    b3Box(M,'stoneD',dx-16,dx+16,0,3,z1,z1+6,{top:'stoneD',noBack:true});
-    b3Window(M,'r',x1,(z0+z1)/2,18,{small:1})},
-  cottage(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=44,ri=f.flip;M.ref=[cx,24,(z0+z1)/2];
-    b3Box(M,'stone',x0-1.5,x1+1.5,0,6,z0-1.5,z1+1.5,{top:'stone'});b3Walls(M,'plaster',x0,x1,6,H,z0,z1);
-    b3Frame(M,x0,x1,z0,z1,[0,24,H],{studs:[[6,21],[27,H-3]],sx:22,skip:(x,h)=>Math.abs(x-dx)<14&&h<20});
-    const g=b3Gable(M,{x0,x1,z0,z1,H,rise:36,ov:8,tex:'tile',gtex:'plaster',th:3,ridge:'ridge'});
+    b3Box(M,'stoneD',x0-10,x0+12,0,g.Hr+20,z0+16,z0+40,{top:'soot'});b3Box(M,'stoneD',x0-12,x0+14,g.Hr+17,g.Hr+22,z0+14,z0+42,{top:'soot'});M.chim=[x0+1,g.Hr+23,z0+28];
+    // a wide open doorway with the forge burning at the back of the room, and one barred vent
+    b3Door(M,z1,dx,{tex:'doorF',w:32,h:46,step:'stoneD',face:{sh:2}});
+    b3Box(M,'stoneD',dx+24,dx+50,18,20.5,z1,z1+3,{top:'stoneD',noBack:true});b3On(M,'forgeA','f',z1,dx+37,20.5,22,18,{sh:2});b3Box(M,'wood',dx+24,dx+50,38.5,41.5,z1,z1+2.4,{noBack:true});M.fire=[[dx,16,z1+10],[dx+37,28,z1+10]];
+    b3Window(M,'r',x1,(z0+z1)/2,24,{small:1})},
+  cottage(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=64,ri=f.flip;M.ref=[cx,30,(z0+z1)/2];
+    b3Box(M,'stone',x0-1.5,x1+1.5,0,7,z0-1.5,z1+1.5,{top:'stone'});b3Walls(M,'plaster',x0,x1,7,H,z0,z1);
+    b3Frame(M,x0,x1,z0,z1,[0,25,H],{noFront:1});b3Front(M,x0,x1,z1,7,dx,[[dx-24,6],[dx+36,16]]);
+    const g=b3Gable(M,{x0,x1,z0,z1,H,rise:28,ov:6,tex:'tile',gtex:'plaster',th:3,ridge:'ridge'});
     b3Chimney(M,'stone',ri?x0+18:x1-18,z0+18,12,12,H,g.Hr+10);
-    b3On(M,'door','f',z1,dx,0,22,36);b3Box(M,'stone',dx-13,dx+13,0,3,z1,z1+6,{top:'stone',noBack:true});
-    for(const c of[dx-28,dx+28])if(c>x0+10&&c<x1-10)b3Window(M,'f',z1,c,12,{shut:1,box:1});
-    for(const side of['l','r'])b3Window(M,side,side==='l'?x0:x1,(z0+z1)/2,14,{shut:1})},
-  thatch(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=36;M.ref=[cx,20,(z0+z1)/2];
-    b3Box(M,'stone',x0-1.5,x1+1.5,0,5,z0-1.5,z1+1.5,{top:'stone'});b3Walls(M,'wattle',x0,x1,5,H,z0,z1);
+    b3Door(M,z1+1,dx,{});b3Window(M,'f',z1,dx-24.5,27.5,{small:1});b3Window(M,'f',z1,dx+36,27.5,{shut:1,box:1});
+    for(const side of['l','r'])b3Window(M,side,side==='l'?x0:x1,(z0+z1)/2,27.5,{shut:1})},
+  thatch(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=68;M.ref=[cx,32,(z0+z1)/2];
+    b3Box(M,'stone',x0-1.5,x1+1.5,0,6,z0-1.5,z1+1.5,{top:'stone'});b3Walls(M,'wattle',x0,x1,6,H,z0,z1);
     b3Frame(M,x0,x1,z0,z1,[0,H],{r:2.6});
-    b3Chimney(M,'stone',x1-(z1-z0)/2-6,(z0+z1)/2,10,10,H,H+52);
-    b3Hip(M,{x0,x1,z0,z1,H,rise:42,ov:12,tex:'thatch',edge:'thatch',th:7,ek:.7});
-    b3On(M,'door','f',z1,dx,0,22,34);b3Box(M,'stone',dx-13,dx+13,0,3,z1,z1+5,{top:'stone',noBack:true});
-    for(const c of[dx-30,dx+30])if(c>x0+8&&c<x1-8)b3Window(M,'f',z1,c,10,{small:1});
-    b3Window(M,'l',x0,(z0+z1)/2,10,{small:1});b3Window(M,'r',x1,(z0+z1)/2+10,10,{small:1})}};
-B3KIND.tentg=function(M,f){const{x0,x1,z0,z1,cx}=f,H=12;M.ref=[cx,14,(z0+z1)/2];
-  b3Walls(M,'canvas',x0,x1,0,H,z0,z1);const g=b3GableZ(M,{x0,x1,z0,z1,H,rise:44,ov:3,ovz:3,tex:'canvas',gtex:'canvas',back:1,edge:'woodL',th:2});
-  b3On(M,'flap','f',z1,cx,0,18,32,{ref:[cx,10,z0]});for(const z of[z0-3,z1+3])b3Box(M,'wood',cx-1.2,cx+1.2,g.Hr-2,g.Hr+9,z-1.2,z+1.2);
+    b3Chimney(M,'stone',x1-(z1-z0)/2-6,(z0+z1)/2,10,10,H,H+42);
+    b3Hip(M,{x0,x1,z0,z1,H,rise:32,ov:6,tex:'thatch',edge:'thatch',th:5,ek:.7});
+    b3Door(M,z1+1,dx,{sd:6});b3Window(M,'f',z1,dx-24.5,26,{small:1});b3Window(M,'f',z1,dx+36,24,{});
+    b3Window(M,'l',x0,(z0+z1)/2,24,{});b3Window(M,'r',x1,(z0+z1)/2+6,24,{})}};
+B3KIND.tentg=function(M,f){const{x0,x1,z0,z1,cx}=f,H=16;M.ref=[cx,18,(z0+z1)/2];
+  b3Walls(M,'canvas',x0,x1,0,H,z0,z1);const g=b3GableZ(M,{x0,x1,z0,z1,H,rise:54,ov:3,ovz:3,tex:'canvas',gtex:'canvas',back:1,edge:'woodL',th:2});
+  b3On(M,'flapA','f',z1,cx,0,24,44,{ref:[cx,10,z0]});M.door=[cx,z1,0,22,44];for(const z of[z0-3,z1+3])b3Box(M,'wood',cx-1.2,cx+1.2,g.Hr-2,g.Hr+9,z-1.2,z+1.2);
   b3Q(M,'banner',[cx,g.Hr+2,z1+4],[cx,g.Hr+2,z1+16],[cx,g.Hr+9,z1+16],[cx,g.Hr+9,z1+4],12,7,{ref:[cx-20,g.Hr,z1],ol:false});
   for(const s of[-1,1])b3Box(M,'woodL',cx+s*(x1-x0)/2+s*6-1,cx+s*(x1-x0)/2+s*6+1,0,8,z1-1,z1+1,{});
-  M.skull=[cx,(H+g.Hr)/2+4,z1]};
+  M.skull=[cx,g.Hr-14,z1]};
 function b3Kind(b){return typeof b.m3==='string'?b.m3:typeof b.s==='string'?b.s:''}
 function b3Model(b){const kind=b3Kind(b),fn=B3KIND[kind];if(!fn)return null;
   const key=kind+'|'+b.px+'|'+b.py+'|'+b.wt+'|'+b.dep+'|'+b.x;let M=B3.mesh.get(key);if(M)return M;
-  const k=B3.k,f={cx:b.px,dx:b.px+(b.ddx||0),x0:b.px-b.wt*TW/2+3,x1:b.px+b.wt*TW/2-3,z1:(b.y+1)*TH*k-3,z0:b.y0*TH*k+4,flip:(b.x+b.y)%2};
+  const k=B3.k,f={cx:b.px,dx:TX(b.x)+(b.ddx||0),x0:b.px-b.wt*TW/2+3,x1:b.px+b.wt*TW/2-3,z1:(b.y+1)*TH*k-3,z0:b.y0*TH*k+4,flip:(b.x+b.y)%2};
   M={g:{},vs:[],ref:[f.cx,20,(f.z0+f.z1)/2],chim:null,bufs:[]};fn(M,f);
   const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/14})}
   M.g=null;B3.mesh.set(key,M);return M}
@@ -361,3 +406,22 @@ function b3Read(b){const gl=B3.gl,r=b._r,n=r.sw*r.sh*4,g=c3Canvas('B'+b._p,cw,ch
   for(let y=0;y<r.sh;y++)im.data.set(B3.px.subarray((r.sh-1-y)*row,(r.sh-y)*row),y*row);g.putImageData(im,r.sx,r.sy)}
 function b3Draw(b){const r=b._r;if(!r)return null;const k=C3.cv['B'+b._p];if(!k)return null;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,r.sx,r.sy,r.sw,r.sh,r.sx,r.sy,r.sw,r.sh);ctx.restore();return r}
+
+// ---------- walking behind a building ----------
+// A house that stands between the lens and the hero turns to glass while they are behind it: the whole house, so it is
+// plain that they are behind it and not on it. It clears and fills in again over a third of a second.
+const B3GLASS=.42;
+function b3Fade(b,H,fy){const r=b._r;let on=false;if(H&&r&&fy>H.fy+3&&H.x<r.sx+r.sw&&r.sx<H.x+H.w&&H.y<r.sy+r.sh&&r.sy<H.y+H.h)
+    on=[.2,.5,.85].some(k=>b3Over(b,H.cx,H.y+H.h*k));
+  const now=performance.now(),dt=Math.min(.1,(now-(b._ft||now))/1000);b._ft=now;let f=b._fa==null?1:b._fa;f=on?Math.max(B3GLASS,f-dt*2.4):Math.min(1,f+dt*2.4);return b._fa=f}
+
+// ---------- pointing at a building ----------
+// A wall stands up from the ground, so the ground under the pointer is not what the player is pointing at: the front door
+// covers tiles that lie inside the house, and a roof covers the meadow behind it. Ask the model itself instead.
+function b3Over(b,mx,my){const r=b._r,V=b.m3M&&b.m3M.vs;if(!r||!V||mx<r.sx||my<r.sy||mx>r.sx+r.sw||my>r.sy+r.sh)return false;
+  for(let i=0;i+2<V.length;i+=3){const p=b3Proj(V[i]),q=b3Proj(V[i+1]),s=b3Proj(V[i+2]);if(!p||!q||!s)continue;
+    const a=(q[0]-p[0])*(my-p[1])-(q[1]-p[1])*(mx-p[0]),c=(s[0]-q[0])*(my-q[1])-(s[1]-q[1])*(mx-q[0]),e=(p[0]-s[0])*(my-s[1])-(p[1]-s[1])*(mx-s[0]);
+    if(a>=0&&c>=0&&e>=0||a<=0&&c<=0&&e<=0)return true}return false}
+function b3DoorHit(b,wx,wy,mx,my){const D=b.m3M&&b.m3M.door;if(!D||!b.door)return false;const[x,z,h0,w,h]=D,g=3;
+  if(C3.active){const p=b3Proj([x-w/2-g,h0+h+g,z]),q=b3Proj([x+w/2+g,0,z]);return!!p&&!!q&&mx>=p[0]&&mx<=q[0]&&my>=p[1]&&my<=q[1]}
+  const y=z*B3.sp;return wx>=x-w/2-g&&wx<=x+w/2+g&&wy>=y-h0-h-g&&wy<=y}

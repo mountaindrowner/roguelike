@@ -39,7 +39,10 @@ function pickRef(cx,cy){const[tx,ty,wxp,wyp]=screenTile(cx,cy),mx=cx*dpr,my=cy*d
   for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(hitIn(h,wxp,wyp,mx,my)&&h.ref.t==='wisp')return h.ref}
   if(!inb(tx,ty))return null;
   const m=monAt(tx,ty);if(m&&vis[ty][tx])return{t:'mon',m};const hh=heroAt(tx,ty);if(hh)return{t:'hero',h:hh};const n=npcAt(tx,ty);if(n)return{t:'npc',n};
-  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(hitIn(h,wxp,wyp,mx,my)&&(h.ref.t!=='prop'||FL[h.ref.o.kind])&&h.ref.t!=='bld')return h.ref}
+  // topmost first; a building counts where its walls or roof really are, and its door is a thing of its own
+  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(!hitIn(h,wxp,wyp,mx,my))continue;const b=h.ref.t==='bld'&&h.ref.b;
+    if(b){if(b.m3M){if(b3DoorHit(b,wxp,wyp,mx,my))return{t:'bld',b,on:1,door:1};if(C3.active&&b3Over(b,mx,my))return{t:'bld',b,on:1}}continue}
+    if(h.ref.t!=='prop'||FL[h.ref.o.kind])return h.ref}
   return thingAt(tx,ty)}
 function catchWisp(w){const tx=Math.floor(w.x/TW),ty=Math.floor((w.y+6)/TH);if(cheb(tx,ty,P.x,P.y)>2){log('Too far. Wait for it to drift within 2 tiles.','#ffd080');SFX.deny();return}
   wisps=wisps.filter(q=>q!==w);gainMat('wisp',1,w.x,w.y);burst(w.x,w.y,'#fff8c0',24,80,-30);ring(w.x,w.y,'#fff8c0',20);SFX.perk(1);if(!flags.tut_wisp){flags.tut_wisp=1;tockSay('Got one! Poor thing. It\'s fine, Tinwhistle will let it go after. Probably.')}}
@@ -64,7 +67,8 @@ cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[
   if(ref&&ref.t==='mon'&&!ref.m.ally&&wpnRanged(P)&&wpnCan(ref.m)&&canAct()){lastAct=0;wpnShoot(ref.m);return}
   if(ref&&ref.t==='npc'&&cheb(ref.n.x,ref.n.y,P.x,P.y)<=1&&manh(ref.n.x,ref.n.y,P.x,P.y)<=2){hideInfo();if(canAct())talkTo(ref.n);return}
   if(ref&&ref.t==='hero'&&ref.h!==P&&ref.h.down&&manh(ref.h.x,ref.h.y,P.x,P.y)===1){lastAct=0;act(ref.h.x-P.x,ref.h.y-P.y);return}
-  if(ref&&(ref.t==='prop'||ref.t==='mon'||ref.t==='wisp'||ref.t==='npc'||ref.t==='tock'||ref.t==='hero'&&ref.h===P||ref.t==='bld'&&(manh(tx,ty,P.x,P.y)>1)||(ref.t==='item'&&!vis[ref.it.y][ref.it.x])||ref.t==='ter'&&!(inb(tx,ty)&&!solid(tx,ty)))){
+  if(ref&&ref.door){hideInfo();const b=ref.b;if(P.x===b.x&&P.y===b.y+1){lastAct=0;act(0,-1);return}startTravel(b.x,b.y+1,null);travel.door=b;tStep=0;return}
+  if(ref&&(ref.t==='prop'||ref.t==='mon'||ref.t==='wisp'||ref.t==='npc'||ref.t==='tock'||ref.t==='hero'&&ref.h===P||ref.t==='bld'&&(ref.on||manh(tx,ty,P.x,P.y)>1)||(ref.t==='item'&&!vis[ref.it.y][ref.it.x])||ref.t==='ter'&&!(inb(tx,ty)&&!solid(tx,ty)))){
     if(ref.t==='hero'&&ref.h===P){hideInfo();showInfo(ref,true,e.clientX,e.clientY);return}
     if(pinned&&pinned.t===ref.t&&pinned.o===ref.o&&pinned.m===ref.m&&pinned.n===ref.n){hideInfo();return}showInfo(ref,true,e.clientX,e.clientY);return}
   hideInfo();if(!inb(tx,ty)||!seen[ty][tx])return;

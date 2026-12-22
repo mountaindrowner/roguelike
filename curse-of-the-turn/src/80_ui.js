@@ -101,7 +101,7 @@ function showInfo(ref,pin,sx,sy){const e=$('info');pinned=pin?ref:null;e.innerHT
 function hideInfo(){$('info').style.display='none';pinned=null}
 // click-to-travel: one normal turn per step, stopping the moment something shows up
 function startTravel(x,y,o,npc){travel={x,y,o,npc,seen:mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length,t:0}}
-function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o)showInfo({t:'prop',o:tr.o},true);if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);return}
+function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o)showInfo({t:'prop',o:tr.o},true);if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);if(tr.door){lastAct=0;act(0,-1)}return}
   const nowSeen=mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length;if(nowSeen>tr.seen||combat&&!tr.combat){travel=null;if(combat)log('You stop: battle!','#ffd080');return}
   const d=bfs(tr.x,tr.y);let best=null,bv=d[P.y][P.x];for(const[dx,dy]of D4){const x=P.x+dx,y=P.y+dy;const it=itemAt(x,y);if(inb(x,y)&&d[y][x]<bv&&!monAt(x,y)&&!npcAt(x,y)&&!(it&&it.k==='hole'&&(x!==tr.x||y!==tr.y))){bv=d[y][x];best=[dx,dy]}}
   if(!best){travel=null;return}lastAct=0;const ex=exits.find(e=>e.x===P.x+best[0]&&e.y===P.y+best[1]);if(ex&&!(tr.x===ex.x&&tr.y===ex.y)){travel=null;return}if(!act(best[0],best[1]))travel=null}

@@ -458,3 +458,15 @@ The user asked for an outer layer of finishing detail: moss, wear, weathering.
   - **Cloth:** faded by the sun on top and water-marked low down.
 - The fragment shader now asks for high precision where the device has it, and uses a hash that does not rely on `sin`, so the patterns hold on phones.
 - Frame time in the software test browser: 64 ms in 3D (39 ms flat), about the same as before.
+
+## Buildings that make sense: scale, doors, fronts and what they hide
+The user asked for a logic pass on the buildings: perspective, views, fronts, doors, and things being visible. I looked at every building from its door, from both sides and from behind, and found real errors.
+- **One human scale.** People are 39 to 44 px tall. Doors were 36, and the inn's ground floor was 30. Now a door is 46 (the King's is 54, the tent flap 44), and windows, shutters and flower boxes match. The people did not change.
+- **Eaves clear the doors.** Eaves hang nearer the lens than the wall, so they hide its top. What shows of a wall H tall is `H - ov*(sl+.5) - th` (overhang, slope, thickness), and it must be at least 51. Walls went from about 44 to 64-68 and roofs got shallower, so a house is now a front with a roof on it, not a roof with a strip of wall.
+- **Doors stand on their own tile.** On an even-width house the middle of the wall is half a tile off the door tile, so the door was drawn beside the place you enter (seven of nine buildings). `f.dx` is now the tile. The windmill's footprint is 3 wide instead of 4, which is what its tower really covers. Worn ground, grass strips and the clutter rules follow the door (`b.doorX`). Doorsteps have no tall grass.
+- **Fronts are built like fronts.** `b3Door` (frame, lintel, step) and `b3Front` (a sill rail that stops at the door, studs beside each window, a beam over all, braces in bare panels). Before, a beam ran straight across the cottage doors and windows.
+  - The hall has a stone arch under a porch tall enough to show it. The inn's sign faces the square. The smithy's doorway shows the hearth inside.
+  - Corner posts no longer poke through the roofs.
+- **Behind a house, the house turns to glass** (`b3Fade`, 42%). The old soft hole made the hero look pasted on the front wall.
+- **Pointing at a building asks the model** (`b3Over`, `b3DoorHit`), not the ground tile under the pointer. Clicking a door walks you to it and in; clicking a wall or roof describes the building. Before, clicking a door opened a description and clicking a roof sent you to the meadow behind it.
+- **Nothing that matters is hidden.** Moved out from behind houses: the skull totem, Old Wick, four lamps, the three stalls, and one crate. Pebble's House is one row further south. `tools/maps.py` and `src/69_rows.js` were changed together.

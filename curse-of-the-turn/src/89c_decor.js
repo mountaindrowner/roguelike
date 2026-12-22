@@ -79,11 +79,11 @@ const BRES={long:[[-20,-9],[10,18]],cottage:[[-25,-18]]};// px ranges along the 
 const BPET={long:'cat'};
 const BDOOR={tentg:5,smelter:6,hall:12};const BOUT={tentg:1,smelter:1};
 function ruleBuildings(){for(const b of bldgs){const im=Array.isArray(b.img)?b.img[0]:b.img,hw=im.width/2,set=BSET[b.kind];if(!set)continue;
-    const skip=(BRES[b.kind]||[]).map(r=>[b.px+r[0],b.px+r[1]]),o={rule:'R1 building corner',own:b,lean:1,lane:1,allow:[1,3],door:{x:b.px,half:BDOOR[b.kind]||9},skip,z:FY(b.y)-.1},out=BOUT[b.kind];
+    const skip=(b.m3M?[]:BRES[b.kind]||[]).map(r=>[b.px+r[0],b.px+r[1]]),o={rule:'R1 building corner',own:b,lean:1,lane:1,allow:[1,3],door:{x:b.doorX,half:b.m3M?b.kind==='hall'?38:18:BDOOR[b.kind]||9},skip,z:FY(b.y)-.1},out=BOUT[b.kind];
     // tallest thing tucked into the corner, smaller ones stepping toward the door; if the front is taken (door, painted pumpkins), out along the side instead
     for(const[k,side]of[[0,-1],[1,1]]){if(!set[k])continue;const edge=b.px+side*(hw-1),inw=-side;
       if(out||!dcluster(set[k],edge,b.py+1,inw,o))dcluster(set[k],edge+side,b.py+1,side,o)}
-    const pet=BPET[b.kind];if(pet)for(const dx of[13,-13,17,-17,22]){if(dput(pet,b.px+dx,b.py+4,Object.assign({},o,{rule:'R1 pet by the door',door:null,z:null})))break}}}
+    const pet=BPET[b.kind];if(pet)for(const dx of b.m3M?[22,-22,26,-26,30]:[13,-13,17,-17,22]){if(dput(pet,b.doorX+dx,b.py+4,Object.assign({},o,{rule:'R1 pet by the door',door:null,z:null})))break}}}
 // R2 prop kits: what a thing is used for leaves its traces at its foot (offerings at a shrine, sacks at a mill, stools at a table)
 const KIT2={shrine:[[-12,1,'flowers'],[11,1,'candles'],[0,3,'bowl']],bell:[[-8,1,'flowers']],sealdoor:[[-12,1,'rubble'],[11,1,'rubble']],mill:[[-15,1,'sacks'],[14,1,'sackw'],[19,1,'sackw']],
   cart:[[19,1,'sacks']],shroomP:[[-11,1,'glowcaps'],[10,1,'glowcaps']],hearth:[[-16,1,'logbasket']],table:[[-7,6,'stool'],[7,6,'stool']],bed:[[8,4,'boots']],shelf:[[14,1,'broom']],

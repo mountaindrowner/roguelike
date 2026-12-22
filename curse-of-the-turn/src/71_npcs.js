@@ -86,7 +86,7 @@ const NPCS=[
   if(Q('goat')<2)return{start:'a',a:{t:'TURNIP! You found her! She\'s eating the fence! She\'s PERFECT. Here. This is my best treasure. It was in Mum\'s drawer.',do:()=>{inv.blink++;dropGold(P.x,P.y,25);qset('goat',2);log('Pebble gives you a Blink Scroll and 25 gold.','#c8a0ff')}}};
   return{start:'a',a:{t:pick(['Turnip says thank you. She said it with her teeth.','When I grow up I\'m going to move EVERY turn.','Is it true you can take back a move? Can you take back bedtime?'])}}}},
 
-{id:'wick',name:'Old Wick',map:'town',x:13,y:16,spr:()=>S.gob[2],still:1,villager:1,stone:()=>!flags.hour_home,stoneTxt:'Old Wick, Still, broom in hand. He was sweeping the same patch of road when the grey took him. The patch is very clean.',talk(){return{start:'a',a:{t:'I was sweeping. Then I was grey. Then I was sweeping again. You know what? The road is FILTHY. Thank you, hero.'}}}},
+{id:'wick',name:'Old Wick',map:'town',x:12,y:15,spr:()=>S.gob[2],still:1,villager:1,stone:()=>!flags.hour_home,stoneTxt:'Old Wick, Still, broom in hand. He was sweeping the same patch of road when the grey took him. The patch is very clean.',talk(){return{start:'a',a:{t:'I was sweeping. Then I was grey. Then I was sweeping again. You know what? The road is FILTHY. Thank you, hero.'}}}},
 {id:'dimble',name:'Dimble',map:'town',x:27,y:21,spr:()=>S.gob[1],still:1,villager:1,stone:()=>!flags.hour_home,stoneTxt:'Dimble, Still. A small goblin caught mid-laugh. Whatever the joke was, nobody remembers it.',talk(){return{start:'a',a:{t:'—and then the TURNIP said... wait. Where did everyone go? Why is it Tuesday?'}}}},
 
 // ---------------- the inn ----------------

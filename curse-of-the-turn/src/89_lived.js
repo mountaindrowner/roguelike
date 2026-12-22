@@ -101,7 +101,7 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
   for(const b of bldgs){b.kind=typeof b.s==='string'?b.s:(Object.keys(S).find(k=>S[k]===b.s)||'');const im=Array.isArray(b.img)?b.img[0]:b.img;
     b.seed=((hash(b.x*3+1,b.y*5+2)*997)|0)+1;b.wo=Object.assign({},b.m3wo||WKIND[b.kind]||{eave:im.height*.5,str:.7});
     const near=[];for(const t of trees)if(Math.abs(t.tx-b.x)<=4&&Math.abs(t.ty-b.y)<=4)near.push(...treeCols(t.img).leaf.slice(0,3));if(near.length)b.wo.leaf=near;
-    b.foot=footStrip(im.width,b.seed,b.kind);b.st=fr();b.over=b.kind==='tentg'?drawTentSkull:(b.ov||null);
+    b.foot=footStrip(im.width,b.seed,b.kind,b.doorX-b.px,b.m3M?b.kind==='hall'?36:15:8);b.st=fr();b.over=b.kind==='tentg'?drawTentSkull:(b.ov||null);
 }
   for(const t of trees){t.raw=t.img;t.img=treeAged(t.img)}
   if(!nat)return;
@@ -109,9 +109,9 @@ function livedInit(){clutter=[];hens=[];puffs=[];lines=[];const cfg=LIVED[cur.id
 // clutter, washing lines, stumps and logs are no longer put down here: every one goes through the rules in 89c_decor.js
 // weeds, grass and stones along a building's foot (drawn just after it so they hide its hard bottom edge)
 const FOOTC=new Map();
-function footStrip(w,seed,kind){const key=w+'|'+seed+'|'+B.biome+'|'+kind;if(FOOTC.has(key))return FOOTC.get(key);const c=document.createElement('canvas');c.width=w;c.height=8;const g=c.getContext('2d'),R=rng(seed+5),bio=B.biome;
+function footStrip(w,seed,kind,dx,half){dx=dx||0;half=half||8;const key=w+'|'+seed+'|'+B.biome+'|'+kind+'|'+dx+'|'+half;if(FOOTC.has(key))return FOOTC.get(key);const c=document.createElement('canvas');c.width=w;c.height=8;const g=c.getContext('2d'),R=rng(seed+5),bio=B.biome;
   const G=bio==='shroom'?['#4a3a6a','#6a5a9a','#2e2448']:bio==='snow'?['#e8eef8','#b8c4d8','#8a98b0']:['#3a6a2a','#5e9a3e','#2c5424','#7ab84a'];
-  for(let x=1;x<w-1;x++){if(kind!=='nogap'&&kind!=='smelter'&&Math.abs(x-w/2)<8)continue;const r=R();if(r<.32){const bh=2+((R()*4)|0),lean=R()<.5?-1:1;g.fillStyle=G[(R()*G.length)|0];for(let k=0;k<bh;k++)g.fillRect(x+(k>bh*.6?lean:0),7-k,1,1)}
+  for(let x=1;x<w-1;x++){if(kind!=='nogap'&&(kind!=='smelter'||half>8)&&Math.abs(x-w/2-dx)<half)continue;const r=R();if(r<.32){const bh=2+((R()*4)|0),lean=R()<.5?-1:1;g.fillStyle=G[(R()*G.length)|0];for(let k=0;k<bh;k++)g.fillRect(x+(k>bh*.6?lean:0),7-k,1,1)}
     else if(r<.36){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(x,7,3,1);g.fillStyle=K.s2;g.fillRect(x,6,2,1);g.fillStyle=K.s3;g.fillRect(x,6,1,1)}
     else if(r<.38&&bio!=='snow'){const fc=FLOWER_COLS[(R()*FLOWER_COLS.length)|0];g.fillStyle='#2e5a22';g.fillRect(x,5,1,2);g.fillStyle=fc[0];g.fillRect(x,4,1,1)}}
   FOOTC.set(key,c);return c}
@@ -124,12 +124,12 @@ function bakeLived(g){const W=MW*TW,H=MH*TH,bio=B.biome,BI=BIOME[bio],pc=BI.path
   const isP=new Set(pathTiles.map(p=>p[0]+','+p[1])),walk=(x,y)=>inb(x,y)&&map[y][x]===0;
   const shade=(x,y,k)=>{if(!okT(x,y))return;const i=(y*W+x)*4;d[i]*=k;d[i+1]*=k;d[i+2]*=k};
   // yards before doors, and the track each door has worn to the nearest road
-  for(const b of bldgs){const im=Array.isArray(b.img)?b.img[0]:b.img,hw=im.width/2;stamp(b.px,b.py+6,Math.min(im.width*.36,22),8,.95);
+  for(const b of bldgs){const im=Array.isArray(b.img)?b.img[0]:b.img,hw=im.width/2;stamp(b.doorX,b.py+6,Math.min(im.width*.36,22),8,.95);
     for(let x=Math.round(b.px-hw+2);x<b.px+hw-2;x++){const n=nzf(x,b.py);shade(x,b.py,.7+n*.1);if(n>.35)shade(x,b.py+1,.82);if(n>.6)shade(x,b.py+2,.9)}
     const sx=b.x,sy=b.y+1;if(!inb(sx,sy)||isP.has(sx+','+sy))continue;const prev=new Map([[sx+','+sy,null]]);let q=[[sx,sy]],end=null;
     for(let step=0;step<10&&q.length&&!end;step++){const nq=[];for(const[x,y]of q){for(const[dx,dy]of[[0,1],[1,0],[-1,0],[0,-1]]){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(prev.has(k)||!walk(nx,ny))continue;prev.set(k,[x,y]);if(isP.has(k)){end=[nx,ny];break}nq.push([nx,ny])}if(end)break}q=nq}
     if(!end)continue;const tiles=[];for(let c=end;c;c=prev.get(c[0]+','+c[1]))tiles.unshift(c);
-    let pts=[[b.px,b.py+4],...tiles.slice(1).map(([x,y])=>[TX(x),y*TH+9])];for(let it=0;it<2;it++){const np=[pts[0]];for(let k=0;k<pts.length-1;k++){const a=pts[k],c=pts[k+1];np.push([a[0]*.75+c[0]*.25,a[1]*.75+c[1]*.25],[a[0]*.25+c[0]*.75,a[1]*.25+c[1]*.75])}np.push(pts[pts.length-1]);pts=np}
+    let pts=[[b.doorX,b.py+4],...tiles.slice(1).map(([x,y])=>[TX(x),y*TH+9])];for(let it=0;it<2;it++){const np=[pts[0]];for(let k=0;k<pts.length-1;k++){const a=pts[k],c=pts[k+1];np.push([a[0]*.75+c[0]*.25,a[1]*.75+c[1]*.25],[a[0]*.25+c[0]*.75,a[1]*.25+c[1]*.75])}np.push(pts[pts.length-1]);pts=np}
     for(let k=0;k<pts.length-1;k++){const a=pts[k],c=pts[k+1],L=Math.hypot(c[0]-a[0],c[1]-a[1]);for(let s=0;s<L;s+=1.5){const x=a[0]+(c[0]-a[0])*s/L,y=a[1]+(c[1]-a[1])*s/L,j=(nz(x*3,y*3)-.5)*3;stamp(x+j*(c[1]-a[1])/L,y-j*(c[0]-a[0])/L,2.4,1.7,.75)}}}
   // feet gather where people stop: before stalls, boards, benches, the well, the tower
   const PW={stall:[0,7,18,7,.9],board:[0,7,14,6,.9],bench:[0,5,12,5,.75],well:[2,5,20,9,.95],clocktower:[0,4,16,7,.75],sign:[0,3,7,4,.65],cauldron:[0,3,16,7,.95],totem:[0,3,9,4,.65],mill:[0,6,24,9,.85],cart:[0,4,18,6,.65],lamp:[0,2,6,3,.55],hay:[0,2,13,5,.6]};
