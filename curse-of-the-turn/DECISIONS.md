@@ -389,3 +389,11 @@ The user asked for real 3D buildings and said the buildings were too small next 
 - Sizes: the King's Hall is 7 by 4 tiles with 66 px walls (about one and a half heroes) and a porch; the inn 6 by 3, two storeys; the workshop, both cottages and the Mudfoot house 4 by 3; Fennel's tent 3 by 3. The clock tower moved to (29,6) and Tess to (26,8) to make room. Doors stay on the same tiles.
 - Lit windows add a small warm glow after dark. Fennel's skull now hangs on the front of the new tent.
 - Cost: in software rendering a 3D frame takes about 2.1 times a flat one (it was 1.8 before the models). On a real GPU the extra work is small.
+
+## The Petal Road in 3D: the Windmill and the Miller's House
+The user asked for the buildings in the starting area to be full 3D too, "fully fleshed out, full 3D frames".
+- The 3D camera now covers the Petal Road as well as Tumbledown (Menu > Display > 3D camera).
+- The Windmill (`src/90d_road3d.js`) is a whole model: an eight-sided smock tower that narrows as it rises, on a stone foot, with a post down every edge, a wooden gallery all the way round (deck, railings, posts and struts under it), a wooden curb, a tiled cap that bends in to a finial, a door up two stone steps and windows on every side and storey. Its four sails turn in 3D: they are rebuilt every frame and drawn through the same lens. The flat camera still draws its sails as a sprite, scaled to match.
+- The Miller's House is timber-framed on every side: corner posts, a beam at each floor, studs, diagonal braces in the panels on the front and both sides, and a king post and braces in each gable. It has a dormer that rises out of the front wall with its own little gable and window, a chimney, a lantern by the door, shutters and flower boxes, a back window, a lean-to woodshed full of logs on the right, and a rain barrel.
+- Sizes: the mill is 4 by 3 tiles and about 160 px to the finial; the house body is 6 by 4 tiles, plus the woodshed. The house's door moved one tile right, to (37,20), so the woodshed fits.
+- Two fixes the low lens needed here, where the road starts at the forest edge: trees right in front of the lens are drawn darker and softer, as foreground foliage; and anything big that stands in front of the hero and covers them gets a soft see-through window over the hero.

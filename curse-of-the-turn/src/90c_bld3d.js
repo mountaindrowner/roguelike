@@ -28,7 +28,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;float W=abs(vE.z),e=min(mi
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
     for(const n of['aP','aT','aE','aS'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uC','uC2','uV','uO','uM','uT'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
-    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();B3.ok=true}
+    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
   return B3.ok}
 function b3Tex(name,c,rep){const gl=B3.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
@@ -233,7 +233,11 @@ function b3Bind(){const gl=B3.gl,L=B3.L,st=40;
   gl.enableVertexAttribArray(L.aP);gl.enableVertexAttribArray(L.aT);gl.enableVertexAttribArray(L.aE);gl.enableVertexAttribArray(L.aS);
   return buf=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.FLOAT,false,st,12);gl.vertexAttribPointer(L.aE,4,gl.FLOAT,false,st,20);gl.vertexAttribPointer(L.aS,1,gl.FLOAT,false,st,36)}}
 function b3Run(M){const gl=B3.gl,bind=b3Bind();gl.activeTexture(gl.TEXTURE0);gl.uniform1i(B3.L.uT,0);
-  for(const p of M.bufs){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}}
+  for(const p of M.bufs){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}
+  if(M.dbufs)for(const p of M.dbufs)if(p.n){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}}
+// parts that move (the mill's sails): rebuilt every frame from the model's own recipe
+function b3Dyn(M){if(!M.dyn)return;const D={g:{},vs:[],ref:M.ref};M.dyn(D);const gl=B3.gl;M.dbufs=M.dbufs||[];
+  for(const t in D.g){let p=M.dbufs.find(q=>q.t===t);if(!p){p={t,buf:gl.createBuffer(),n:0};M.dbufs.push(p)}const a=new Float32Array(D.g[t]);gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);p.n=a.length/10}}
 
 // ---------- the flat camera's picture of a model: drawn once, straight on ----------
 function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
@@ -245,7 +249,7 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);
   // where the chimney's smoke rises from, and where the roof stops, in the picture's own pixels
   b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1]}
-  if(M.skull)b.skullY=M.skull[2]*sp-M.skull[1];
+  if(M.skull)b.skullY=M.skull[2]*sp-M.skull[1];if(M.hub)b.hub=[M.hub[0],M.hub[2]*sp-M.hub[1]];
   if(bot>b.py)b.py=bot;b.m3M=M;return out}
 // lit windows throw a little warm light once it gets dark
 function b3Glow(b){const M=b.m3M;if(!M||!M.wins)return;const dk=1-ambient();if(dk<.25)return;const a=Math.min(.6,(dk-.25)*.9),sp=B3.sp;
@@ -260,11 +264,11 @@ function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)retur
 // standing things then lays each house down from its pass at its own turn, so people still walk in front and behind.
 function b3Proj(p){const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
 function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
-  for(const p of M.vs){const q=b3Proj(p);if(!q)return null;if(q[0]<X0)X0=q[0];if(q[0]>X1)X1=q[0];if(q[1]<Y0)Y0=q[1];if(q[1]>Y1)Y1=q[1]}
+  for(const p of M.vx?M.vs.concat(M.vx):M.vs){const q=b3Proj(p);if(!q)return null;if(q[0]<X0)X0=q[0];if(q[0]>X1)X1=q[0];if(q[1]<Y0)Y0=q[1];if(q[1]>Y1)Y1=q[1]}
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
 const b3Hit=(a,b)=>a.sx<b.sx+b.sw&&b.sx<a.sx+a.sw&&a.sy<b.sy+b.sh&&b.sy<a.sy+a.sh;
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
-  const passes=[];for(const b of todo){let P=passes.find(P=>!P.some(o=>b3Hit(o._r,b._r)));if(!P)passes.push(P=[]);P.push(b)}
+  for(const b of todo)b3Dyn(b.m3M);const passes=[];for(const b of todo){let P=passes.find(P=>!P.some(o=>b3Hit(o._r,b._r)));if(!P)passes.push(P=[]);P.push(b)}
   const gl=B3.gl,c=B3.cv;if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}gl.viewport(0,0,cw,ch);gl.enable(gl.SCISSOR_TEST);
   gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uC,C3.F,C3.D,C3.cx,C3.cy);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,cw,ch);
   passes.forEach((P,i)=>{for(const b of P){const r=b._r;gl.scissor(r.sx,ch-r.sy-r.sh,r.sw,r.sh);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);b3Run(b.m3M);b._p=i}

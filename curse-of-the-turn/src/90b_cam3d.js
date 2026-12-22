@@ -3,7 +3,7 @@
 // was drawn for (sin = TH/TW, 30°). Flat things (terrain, shadows, darkness, light, markers) are drawn into world-space
 // layers and laid onto the ground plane row by row, so it converges into the distance. Things that stand up stay flat
 // pixel sprites, as in HD-2D: each is set on the ground at its feet and scaled by its distance from the lens.
-// Only Tumbledown uses it for now, and it can be switched off (Menu > Display > 3D camera).
+// Tumbledown and the Petal Road use it for now, and it can be switched off (Menu > Display > 3D camera).
 const C3={on:true,fov:24,cyK:.56,cv:{},bx:0,by:0,bw:1,bh:1,active:false};
 try{C3.on=localStorage.getItem('cott_3d')!=='0'}catch(e){}
 const C3MAPS=new Set(['town']);
@@ -38,15 +38,30 @@ function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement
 function c3Cut(k){const c=c3Canvas(k,C3.bw,C3.bh),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(cv,0,0,C3.bw,C3.bh,0,0,C3.bw,C3.bh);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);ctx.restore()}
 // everything that stands: drawn straight to the screen, each at its feet, at its own scale
-function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);ctx.save();
+// Close to the lens, trees and houses are big enough to hide the hero. Anything big that stands in front of the hero and
+// covers them is drawn as usual, then what was under the hero's spot is laid back over it, soft-edged, so you see through.
+function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leader();if(!h)return null;const fy=FY(h.ry),s=c3S(fy);if(s<=0)return null;
+  const X=c3X(TX(h.rx),fy),Y=c3Y(fy),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
+function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]&&rect[1]<H.y+H.h&&H.y<rect[1]+rect[3];if(!ov){draw();return}
+  const x=Math.max(0,H.cx-H.r),y=Math.max(0,H.cy-H.r),w=Math.min(cw,H.cx+H.r)-x,h=Math.min(ch,H.cy+H.r)-y;if(w<=0||h<=0){draw();return}
+  const k=c3Canvas('peek',H.r*2,H.r*2),g=k.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(cv,x,y,w,h,0,0,w,h);
+  g.globalCompositeOperation='destination-in';const gr=g.createRadialGradient(H.cx-x,H.cy-y,H.r*.25,H.cx-x,H.cy-y,H.r);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';draw();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,0,0,w,h,x,y,w,h);ctx.restore()}
+function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);ctx.save();const H=c3HeroSpot();
   for(const d of L){const fy=d[2]!=null?d[2]:d[0],s=c3S(fy),ox=C3.cx-C3.tx*s,oy=c3Y(fy)-fy*s;if(s<=0)continue;
-    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){const r=b3Draw(b);ctx.setTransform(s,0,0,s,ox,oy);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,b.img);b3Glow(b);
+    const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
+    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const go=()=>{r=b3Draw(b)};if(near&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,b.img);b3Glow(b);
       if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
       c3Side(b)}
-    ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;d[1]();
+    ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
     for(let i=n0;i<hits.length;i++){const h=hits[i];h.sx=h.x*s+ox;h.sy=h.y*s+oy;h.sw=h.w*s;h.sh=h.h*s}}
-  ctx.restore();const U=c3Canvas('U',cw,ch),g=U.getContext('2d');g.clearRect(0,0,cw,ch);g.drawImage(cv,0,0);
+  C3.fgL=0;ctx.restore();const U=c3Canvas('U',cw,ch),g=U.getContext('2d');g.clearRect(0,0,cw,ch);g.drawImage(cv,0,0);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);ctx.restore()}
+// trees right in front of the lens go dark and soft, as foreground foliage does in a photograph, so the eye passes over them
+const shadeCache=new WeakMap();
+function c3Shade(im,l){let a=shadeCache.get(im);if(!a)shadeCache.set(im,a=[]);if(a[l])return a[l];const c=document.createElement('canvas'),p=2;c.width=im.width+p*2;c.height=im.height+p*2;
+  const g=c.getContext('2d');if(l>1)g.filter='blur('+(l-1)*.6+'px)';g.drawImage(im,p,p);g.filter='none';g.globalCompositeOperation='source-atop';g.fillStyle='rgba(18,32,16,'+[0,.3,.5,.66][l]+')';g.fillRect(0,0,c.width,c.height);
+  const o=document.createElement('canvas');o.width=im.width;o.height=im.height;o.getContext('2d').drawImage(c,-p,-p);return a[l]=o}
 // ---- buildings are boxes: the side wall facing the lens shows, in perspective, and turns as you walk past ----
 // The sprite is the front of the box. Its lower part is the wall that stands up; the rest is roof seen from above, which
 // already stands for the building's depth. The side wall is that standing part, made from the sprite's own outermost wall
