@@ -7,28 +7,59 @@
 // Units: x is world x; z is world y on the ground (z = y * TW/TH, so a tile is 24 x 24); h is height in sprite pixels.
 const B3={ok:null,gl:null,cv:null,pr:null,L:{},tex:{},sp:TH/TW,cp:Math.sqrt(1-(TH/TW)*(TH/TW)),k:TW/TH,mesh:new Map(),ids:0,key:''};
 const B3SUN=(()=>{const x=-.4,y=.75,z=.6,l=Math.hypot(x,y,z);return[x/l,y/l,z/l]})();
+// what each paint is made of: 1 iron, 2 water, 3 glass, 4 glazed (tile, slate), 5 masonry and plaster (moss, rain streaks), 6 wood (less so)
+const B3MAT={p_iron:1,p_bars:1,p_water:2,win:3,winS:3,tile:4,slate:4,stone:5,stoneD:5,plaster:5,boardW:5,wattle:5,planks:6,wood:6,woodL:6,shingle:6,boardW2:5};
+const b3n=v=>{const l=Math.hypot(v[0],v[1],v[2]);return v.map(x=>x/l)},b3mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+// the light of the hour: the sun swings from east to west and is low, long and gold at either end; by night a cool moon.
+// Overall brightness stays near what it was, because the scene's own grade and darkness already do the dimming.
+function b3LightNow(){const m=(typeof minuteOf==='function'?minuteOf():720)%1440,f=(m-360)/840,fc=Math.max(0,Math.min(1,f)),e=Math.sin(Math.PI*fc),az=Math.cos(Math.PI*fc),gold=Math.pow(1-e,1.7);
+  const D={sun:b3n([az*.95,.2+.95*e,.36]),c:b3mix([.57,.55,.47],[1,.55,.22],gold),a:b3mix([.46,.49,.58],[.34,.35,.54],gold),day:1};
+  const N={sun:b3n([-.35,.75,.45]),c:[.17,.21,.34],a:[.5,.54,.68],day:0},w=Math.max(0,Math.min(1,(Math.min(f,1-f)+.035)/.06));
+  return{sun:b3n(b3mix(N.sun,D.sun,w)),c:b3mix(N.c,D.c,w),a:b3mix(N.a,D.a,w),day:w,gold:gold*w,key:Math.round(m/3)}}
+B3.noon={sun:B3SUN,c:[.57,.55,.47],a:[.46,.49,.58],day:1,gold:0,key:-1};
+function b3SetLight(Lt,lights){const gl=B3.gl,U=B3.L;gl.uniform3fv(U.uSun,Lt.sun);gl.uniform3fv(U.uSunC,Lt.c);gl.uniform3fv(U.uAmb,Lt.a);gl.uniform3fv(U.uFix,Lt.a.map((v,i)=>(v+Lt.c[i]*.45)/.75));gl.uniform1f(U.uDay,Lt.day);
+  const n=Math.min(12,lights.length),P=new Float32Array(48),C=new Float32Array(36);for(let i=0;i<n;i++){P.set(lights[i].p,i*4);C.set(lights[i].c,i*3)}gl.uniform1f(U.uNL,n);if(n){gl.uniform4fv(U.uL,P);gl.uniform3fv(U.uLC,C)}}
+// lamps, lit windows and fires that throw light on the models near them, after dark: the twelve nearest the middle of the view, lamps and fires first
+function b3Lamps(todo){const dk=typeof ambient==='function'?1-ambient():0;if(dk<.22)return[];const k=Math.min(1,(dk-.22)*1.6)*2.8,out=[],cx=C3.tx,cz=C3.ty*B3.k;
+  for(const b of todo){const M=b.m3M;if(M.wins&&!M.cen){const lamp=b.p3==='prop';for(const w of M.wins)out.push({p:lamp?[w[0],w[1],w[2],46]:[w[0],w[1]-4,w[2]+10,30],c:lamp?[1.05*k,.7*k,.36*k]:[.8*k,.52*k,.26*k],w:lamp?.45:1})}
+    if(M.fire)for(const w of M.fire)out.push({p:[w[0],w[1],w[2],38],c:[1.1*k,.55*k,.2*k],w:.45})}
+  for(const o of out)o.d=Math.hypot(o.p[0]-cx,o.p[2]-cz)*o.w;out.sort((a,b)=>a.d-b.d);return out.slice(0,12)}
+
 
 // ---------- the GL side ----------
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{const c=document.createElement('canvas');c.width=8;c.height=8;
     const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return false;
-    const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;
+    const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;attribute vec3 aN;attribute float aMt;
 uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
-varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;
-void main(){vT=aT;vE=aE;vS=aS;vH=aP.y*uC2.w;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
+varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
+void main(){vT=aT;vE=aE;vS=aS;vH=aP.y;vN=aN;vW=aP;vMt=aMt;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
  if(uM>.5){float X=aP.x-uO.x,Y=aP.z*sp-aP.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
  else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(aP.x-uC2.x)/d,Y=uC.w-uC.x*(aP.y-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
     // flat light per face, and a dark line one texel in from every edge: the outline pixel art has, in 3D
-    const fs=`precision mediump float;uniform sampler2D uT;varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;
-void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));
- float k=vS>1.9?1.12:vS;if(vE.z>0.&&e<1.)k*=.5;vec3 col=c.rgb*k;
- if(vS<1.9){col*=.66+.34*smoothstep(0.,14.,vH);col*=mix(vec3(.86,.9,1.07),vec3(1.06,1.,.9),clamp((vS-.55)/.5,0.,1.));}
+    // light: the hour's sun (its angle and colour) over a sky fill; lamps and lit windows near by; a glint off iron, water and glass;
+    // masonry and wood greened at the foot and streaked by rain; and the dark line one texel in from every edge
+    const fs=`precision mediump float;uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform vec4 uL[12];uniform vec3 uLC[12];
+varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
+float hs(float x){return fract(sin(x*12.9898)*43758.5453);}
+void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
+ if(vS>1.9){gl_FragColor=vec4(c.rgb*1.12,1.);return;}
+ float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));vec3 n=normalize(vN);
+ vec3 lit=vS<0.?(uAmb+uSunC*max(0.,dot(n,uSun)))*(-vS):uFix*vS;vec3 col=c.rgb*lit;
+ if(vE.z>0.&&e<1.)col*=.5;
+ col*=.66+.34*smoothstep(0.,14.,vH);
+ if(vMt>4.5){float g=(1.-smoothstep(0.,11.,vH))*(.3+.5*hs(floor(vE.x*.5)+floor(vE.y)*7.31));col=mix(col,col*vec3(.7,.84,.56),g*(vMt>5.5?.55:.9));
+  float st=step(.78,hs(floor(vE.x*.34)+3.7))*smoothstep(vE.w*.25,vE.w,vE.y)*(vMt>5.5?.6:1.);col*=1.-.13*st;}
+ if(vMt>.5&&vMt<4.5){vec3 h=normalize(uSun+vec3(0.,.5,.86));float sp=vMt<1.5?14.:vMt<2.5?50.:vMt<3.5?36.:7.,ks=vMt<1.5?.7:vMt<2.5?1.:vMt<3.5?.55:.16;
+  float pane=vMt>2.5&&vMt<3.5?smoothstep(.3,.55,dot(c.rgb,vec3(.333))):1.;col+=uSunC*pow(max(0.,dot(n,h)),sp)*ks*1.7*uDay*pane;
+  if(vMt>2.5&&vMt<3.5)col=mix(col,vec3(.72,.84,.96)*(uAmb+uSunC*.4),.24*uDay*pane);}
+ for(int i=0;i<12;i++){if(float(i)>=uNL)break;vec3 d=uL[i].xyz-vW;float r2=dot(d,d),f=uL[i].w*uL[i].w;col+=c.rgb*uLC[i]*(f/(f+r2))*max(.2,dot(n,normalize(d)));}
  gl_FragColor=vec4(col,1.);}`;
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
     const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aS'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uC','uC2','uV','uO','uM','uT'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aS','aN','aMt'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
@@ -107,8 +138,8 @@ function b3Face(M,tex,pts,loc,W,H,o){o=o||{};const T=B3.tex[tex];if(!T)return;co
   const a=P[0],e1=b3sub(P[1],a),e2=b3sub(P[P.length-1],a);let n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);
   const cen=[0,0,0];for(const p of P){cen[0]+=p[0]/P.length;cen[1]+=p[1]/P.length;cen[2]+=p[2]/P.length}const rf=o.ref||M.ref,ref=[rf[0],rf[1]/cp,rf[2]];
   if(Math.abs(n[1])>.2){if(n[1]<0)n=n.map(v=>-v)}else if(b3dot(n,b3sub(cen,ref))<0)n=n.map(v=>-v);
-  const sh=o.sh!=null?o.sh:(.5+.55*Math.max(0,b3dot(n,B3SUN)))*(o.k||1),arr=M.g[tex]||(M.g[tex]=[]),ol=o.ol===false?-1:1;
-  const v=i=>{const p=pts[i],u=loc[i][0],w=loc[i][1];arr.push(p[0],p[1],p[2],(u+(o.u0||0))/T.w,(H-w+(o.v0||0))/T.h,u,w,ol*Math.max(W,.01),H,sh);M.vs.push(p)};
+  const sh=o.sh!=null?o.sh:-(o.k||1),mt=B3MAT[tex]||0,arr=M.g[tex]||(M.g[tex]=[]),ol=o.ol===false?-1:1;
+  const v=i=>{const p=pts[i],u=loc[i][0],w=loc[i][1];arr.push(p[0],p[1],p[2],(u+(o.u0||0))/T.w,(H-w+(o.v0||0))/T.h,u,w,ol*Math.max(W,.01),H,sh,n[0],n[1],n[2],mt);M.vs.push(p)};
   for(let i=1;i<pts.length-1;i++){v(0);v(i);v(i+1)}}
 function b3Q(M,tex,a,b,c,d,W,H,o){b3Face(M,tex,[a,b,c,d],[[0,0],[W,0],[W,H],[0,H]],W,H,o)}
 // a slope's length on screen, so roof texels stay square to the eye
@@ -229,17 +260,17 @@ function b3Model(b){const kind=b3Kind(b),fn=B3KIND[kind];if(!fn)return null;
   const key=kind+'|'+b.px+'|'+b.py+'|'+b.wt+'|'+b.dep+'|'+b.x;let M=B3.mesh.get(key);if(M)return M;
   const k=B3.k,f={cx:b.px,dx:b.px+(b.ddx||0),x0:b.px-b.wt*TW/2+3,x1:b.px+b.wt*TW/2-3,z1:(b.y+1)*TH*k-3,z0:b.y0*TH*k+4,flip:(b.x+b.y)%2};
   M={g:{},vs:[],ref:[f.cx,20,(f.z0+f.z1)/2],chim:null,bufs:[]};fn(M,f);
-  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/10})}
+  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/14})}
   M.g=null;B3.mesh.set(key,M);return M}
-function b3Bind(){const gl=B3.gl,L=B3.L,st=40;
-  gl.enableVertexAttribArray(L.aP);gl.enableVertexAttribArray(L.aT);gl.enableVertexAttribArray(L.aE);gl.enableVertexAttribArray(L.aS);
-  return buf=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.FLOAT,false,st,12);gl.vertexAttribPointer(L.aE,4,gl.FLOAT,false,st,20);gl.vertexAttribPointer(L.aS,1,gl.FLOAT,false,st,36)}}
+function b3Bind(){const gl=B3.gl,L=B3.L,st=56;
+  gl.enableVertexAttribArray(L.aP);gl.enableVertexAttribArray(L.aT);gl.enableVertexAttribArray(L.aE);gl.enableVertexAttribArray(L.aS);gl.enableVertexAttribArray(L.aN);gl.enableVertexAttribArray(L.aMt);
+  return buf=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.FLOAT,false,st,12);gl.vertexAttribPointer(L.aE,4,gl.FLOAT,false,st,20);gl.vertexAttribPointer(L.aS,1,gl.FLOAT,false,st,36);gl.vertexAttribPointer(L.aN,3,gl.FLOAT,false,st,40);gl.vertexAttribPointer(L.aMt,1,gl.FLOAT,false,st,52)}}
 function b3Run(M){const gl=B3.gl,bind=b3Bind();gl.activeTexture(gl.TEXTURE0);gl.uniform1i(B3.L.uT,0);
   for(const p of M.bufs){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}
   if(M.dbufs)for(const p of M.dbufs)if(p.n){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}}
 // parts that move (the mill's sails): rebuilt every frame from the model's own recipe
 function b3Dyn(M){if(!M.dyn)return;const D={g:{},vs:[],ref:M.ref};M.dyn(D);const gl=B3.gl;M.dbufs=M.dbufs||[];
-  for(const t in D.g){let p=M.dbufs.find(q=>q.t===t);if(!p){p={t,buf:gl.createBuffer(),n:0};M.dbufs.push(p)}const a=new Float32Array(D.g[t]);gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);p.n=a.length/10}}
+  for(const t in D.g){let p=M.dbufs.find(q=>q.t===t);if(!p){p={t,buf:gl.createBuffer(),n:0};M.dbufs.push(p)}const a=new Float32Array(D.g[t]);gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);p.n=a.length/14}}
 
 // ---------- the flat camera's picture of a model: drawn once, straight on ----------
 function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
@@ -247,7 +278,7 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   for(const p of M.vs){const X=p[0],Y=p[2]*sp-p[1];x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
   const hw=Math.ceil(Math.max(b.px-x0,x1-b.px))+2,W=hw*2,bot=Math.max(b.py,Math.ceil(y1)+1),Hh=Math.ceil(bot-y0)+2,ox=b.px-hw,oy=bot-Hh;
   const gl=B3.gl,c=B3.cv;c.width=W;c.height=Hh;gl.viewport(0,0,W,Hh);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,(b.y+1)*TH*B3.k,sp,B3.cp);gl.uniform2f(B3.L.uV,W,Hh);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(M);
+  b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,(b.y+1)*TH*B3.k,sp,B3.cp);gl.uniform2f(B3.L.uV,W,Hh);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(M);
   const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);
   // where the chimney's smoke rises from, and where the roof stops, in the picture's own pixels
   b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1];b.m3wo.cfy=cz*sp}
@@ -273,9 +304,9 @@ function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
 const b3Hit=(a,b)=>a.sx<b.sx+b.sw&&b.sx<a.sx+a.sw&&a.sy<b.sy+b.sh&&b.sy<a.sy+a.sh;
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
-  for(const b of todo)b3Dyn(b.m3M);const gl0=B3.gl;
+  for(const b of todo)b3Dyn(b.m3M);const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
-  const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,cw,ch].join(',')+'|'+todo.map(b=>b._id||(b._id=++B3.ids)).join(',');
+  const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,cw,ch,Lt.key,lamps.length].join(',')+'|'+todo.map(b=>b._id||(b._id=++B3.ids)).join(',');
   if(key===B3.key){gl0.viewport(0,0,cw,ch);gl0.uniform1f(B3.L.uM,0);gl0.uniform4f(B3.L.uC,C3.F,C3.D,C3.cx,C3.cy);gl0.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl0.uniform2f(B3.L.uV,cw,ch);
     for(const b of todo)if(b.m3M.dyn){b._p=b._pk;gl0.clear(gl0.COLOR_BUFFER_BIT|gl0.DEPTH_BUFFER_BIT);b3Run(b.m3M);b3Read(b)}else b._p=b._pk;return}
   B3.key=key;const passes=[];for(const b of todo){let P=passes.find(P=>!P.some(o=>b3Hit(o._r,b._r)));if(!P)passes.push(P=[]);P.push(b)}

@@ -423,3 +423,20 @@ The user: qualia means the visual qualities that make the 3D version stand out, 
   - Reading the models back from WebGL was the slow part. Copying the WebGL canvas costs a whole-canvas snapshot every time, so each model's own box is now read with readPixels instead.
   - While the camera stands still, last frame's model pictures are kept and only the mill's sails are redrawn.
   - In the software-rendering test browser, a standing frame went from 104 ms (81 before props) down to 66 ms; a walking frame is about 95 ms.
+
+## Light and material on the 3D models
+I said qualia comes in three kinds: life (things that move on their own), form (shape and weight) and light and material. The first two were done; the user said "make it happen" to the third. Mostly in `src/90c_bld3d.js`; the sunbeams are in `src/90g_shafts.js`.
+- **The sun moves.** Each vertex now carries its normal, and the GPU lights it each frame instead of using light baked in when the model was built.
+  - The sun rises in the east, climbs, and sets in the west, so which side of a building is lit changes through the day.
+  - At either end of the day the light is low, orange-gold and long, and the shade turns violet.
+  - At night a dim blue moon takes over.
+  - Overall brightness stays close to before, because the scene's own night darkness and colour grade already do the dimming.
+  - The Petal Road holds its clock at 17:00 during the opening, so it always has warm late-afternoon light.
+- **Lamps throw light.** After dark, the twelve light sources nearest the middle of the view (lamp posts, the totem lantern, lit windows, the cauldron fire and the camp spit) light the faces of nearby models, falling off with distance. Lamps and fires get first claim over windows.
+- **Materials.** Each texture is tagged with what it is made of:
+  - iron gets a tight sun glint; water a sharp one; tile and slate a soft sheen
+  - window glass catches the sun and a little sky
+  - stone and plaster go mossy-green at the foot and have faint rain streaks down from the top; wood less so
+- **Sunbeams.** Soft slanted shafts of light hang in the air on the sun's side. They are faint at noon and strong and gold when the sun is low, drift slowly, and fade before the bottom of the screen where the player is.
+- The still-camera cache now also redraws when the hour moves on (every three game minutes) or the number of lights changes.
+- Frame time in the software test browser: 72 ms in 3D, up from 59 ms, against 30 ms flat.

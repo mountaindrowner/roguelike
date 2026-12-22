@@ -96,7 +96,7 @@ function c3Proj(k,smooth,step){const src=C3.cv[k];if(!src)return;step=step||1;ct
 function c3Compose(gradeFn){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
   ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);
   c3Proj('G');ctx.drawImage(C3.cv.U,0,0);c3Proj('A');
-  gradeFn(0,0,cw,ch);
+  gradeFn(0,0,cw,ch);if(typeof c3Shafts==='function')c3Shafts();
   c3Proj('D',true,2);
   ctx.globalCompositeOperation='lighter';c3Proj('L',true,2);
   if(C3.sg&&C3.sg.length){const im=glowOf('255,190,110');for(const[X,Y,a,s]of C3.sg){const w=16*s;ctx.globalAlpha=a;ctx.drawImage(im,X-w/2,Y-w/2,w,w)}ctx.globalAlpha=1;C3.sg.length=0}

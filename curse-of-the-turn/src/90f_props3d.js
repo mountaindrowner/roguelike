@@ -107,7 +107,7 @@ const P3KIND={
   cauldron(M,{x,z}){const zc=z-9;for(const[a,b]of[[-1,1],[1,1],[0,-1]])p3Beam(M,'p_iron',[x+a*11,0,zc+b*9],[x+a*3,22,zc+b*2],1.4);
     p3LogX(M,'p_bark','p_logE',x-7,x+7,1.6,zc+2,1.6);p3LogZ(M,'p_bark','p_logE',x,1.6,zc-5,zc+6,1.5);
     p3Q(M,'p_fire',[x-7,1,zc],[x+7,1,zc],[x+7,9,zc],[x-7,9,zc],{sh:2});p3Q(M,'p_fire',[x,1,zc-7],[x,1,zc+7],[x,9,zc+7],[x,9,zc-7],{sh:2});
-    p3Drum(M,'p_iron',null,x,zc,6.5,9.5,6,11);p3Drum(M,'p_iron',null,x,zc,9.5,8.4,11,16);b3OctLid(M,'p_brew',x,zc,7.6,15.6);M.brew=[x,16,zc]},
+    p3Drum(M,'p_iron',null,x,zc,6.5,9.5,6,11);p3Drum(M,'p_iron',null,x,zc,9.5,8.4,11,16);b3OctLid(M,'p_brew',x,zc,7.6,15.6);M.brew=[x,16,zc];M.fire=[[x,5,zc+4]]},
   hay(M,{x,z}){b3Box(M,'p_hay',x-9,x+9,0,10,z-15,z-1,{});for(const bx of[x-4.5,x+4.5])b3Box(M,'p_rope',bx-.6,bx+.6,-.1,10.3,z-15.3,z-.7,{})},
   sign(M,{x,z,s}){const zc=z-3;p3Post(M,'wood',x,zc,2.4,0,19);
     const arrow=(h,dir,len)=>{const x0=x-dir*3,x1=x+dir*len;b3Box(M,'woodL',Math.min(x0,x1),Math.max(x0,x1),h,h+4,zc+1,zc+2.6,{});b3Face(M,'woodL',[[x1,h,zc+2.6],[x1+dir*3,h+2,zc+2.6],[x1,h+4,zc+2.6]],[[0,0],[3,2],[0,4]],3,4,{ref:[x,h,zc-4]});
@@ -141,12 +141,12 @@ const P3KIND={
     for(const sx of[-1,1])b3Box(M,'p_cloth',x+sx*4.5,x+sx*8.5,15.5,18.8,zc-1.4,zc+1.4,{});for(const sx of[-1,1])b3Box(M,'p_straw',x+sx*8.5-(sx>0?0:1.5),x+sx*8.5+(sx>0?1.5:0),14,17,zc-1,zc+1,{});
     p3BoxF(M,'p_sack','p_sack',x-2.5,x+2.5,18.5,23.5,zc-2.4,zc+2.4,{});b3Box(M,'p_straw',x-5,x+5,23.5,24.3,zc-4,zc+4,{});b3Box(M,'p_straw',x-2.8,x+2.8,24.3,27,zc-2.6,zc+2.6,{})},
   spit(M,{x,z}){const zc=z-5;for(const sx of[-1,1]){p3Beam(M,'wood',[x+sx*7,0,zc+1],[x+sx*6,11,zc],1.4);p3Beam(M,'wood',[x+sx*6,9,zc],[x+sx*4.8,12,zc],1)}p3LogX(M,'woodL',null,x-8,x+8,10.5,zc,.7);
-    p3LogX(M,'p_bark','p_logE',x-4,x+4,1.4,zc+1,1.4);p3Q(M,'p_fire',[x-4,1,zc],[x+4,1,zc],[x+4,7,zc],[x-4,7,zc],{sh:2})}};
+    p3LogX(M,'p_bark','p_logE',x-4,x+4,1.4,zc+1,1.4);p3Q(M,'p_fire',[x-4,1,zc],[x+4,1,zc],[x+4,7,zc],[x-4,7,zc],{sh:2});M.fire=[[x,4,zc+3]]}};
 const P3CLUT={barrel:1,keg:1,bucket:1,basket:1,sacks:1,wood:1,log:1,block:1,pot0:1,pot2:1,crate:'crateS',scare:1,spit:1};
 
 // ---- making, keeping and drawing them ----
 function p3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M)return M;M={g:{},vs:[],ref:[f.x,10,f.z-8],chim:null,bufs:[]};fn(M,f);if(!M.vs.length)return null;
-  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/10})}
+  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/14})}
   M.g=null;B3.mesh.set(key,M);return M}
 // the model for a prop or a piece of clutter, or null; made once, the first time the 3D camera needs it
 function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.has(cur.id)||!b3Init())return null;
