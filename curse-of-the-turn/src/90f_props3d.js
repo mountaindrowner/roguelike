@@ -158,10 +158,9 @@ function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.h
 function p3After(o,r){if(o.p3==='prop'){const im=frameOf(o.img,o.tx);if(o.foot)blit(o.foot,o.x,o.y+1);if(r&&im)hits.push({x:o.x-im.width/2,y:o.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
   const M=o.m3M;if(M.wins&&1-ambient()>.25){const a=Math.min(.75,(1-ambient()-.25)*1.1)*(.9+.1*Math.sin(T*7+o.x));for(const w of M.wins){const P=b3Proj(w);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(w[2]-C3.ty*B3.k)*B3.cp-(w[1]/B3.cp)*B3.sp)*.7])}}}
 // soft contact shade on the ground under every model, so nothing floats (into the ground layer, before it is laid down)
-function p3AO(x0,y0,x1,y1){const iv=(tx,ty)=>tx>=x0-3&&tx<=x1+3&&ty>=y0-2&&ty<=y1+4;
-  const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(10,8,14,1)');g.addColorStop(.55,'rgba(10,8,14,.55)');g.addColorStop(1,'rgba(10,8,14,0)');ctx.save();ctx.fillStyle=g;
+function p3AO(ctx){const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(10,8,14,1)');g.addColorStop(.55,'rgba(10,8,14,.55)');g.addColorStop(1,'rgba(10,8,14,0)');ctx.save();ctx.fillStyle=g;
   const blob=(cx,cy,rx,ry,a)=>{ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);ctx.globalAlpha=a;ctx.fillRect(-1,-1,2,2);ctx.restore()};
-  for(const p of props){if(!p.m3M||!iv(p.tx,p.ty)||!seen[p.ty][p.tx])continue;const im=frameOf(p.img,p.tx);if(im)blob(p.x,p.y-4,im.width*.62,7,.34)}
+  for(const p of props){if(!p.m3M||!seen[p.ty][p.tx])continue;const im=frameOf(p.img,p.tx);if(im)blob(p.x,p.y-4,im.width*.62,7,.34)}
   for(const c of clutter)if(c.m3M){const im=Array.isArray(c.img)?c.img[0]:c.img;if(im)blob(c.x,c.y-3,im.width*.6+2,4.5,.32)}
-  for(const b of bldgs)if(b.m3M&&iv(b.x,b.y))blob(b.px,b.py-TH*.8,b.wt*TW*.62,TH*1.6,.3);
+  for(const b of bldgs)if(b.m3M)blob(b.px,b.py-TH*.8,b.wt*TW*.62,TH*1.6,.3);
   ctx.restore()}

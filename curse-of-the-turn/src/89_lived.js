@@ -177,7 +177,7 @@ function drawHen(h){const tx=Math.floor(h.x/TW),ty=Math.floor((h.y+2)/TH);if(!in
 function drawClutter(c){if(c.win){blit(c.img[dayLight()>.35?0:1],c.x,c.y);return}if(Array.isArray(c.img)&&!c.cat){blit(c.img[Math.floor(T*(c.fps||2)+c.x*.37)%c.img.length],c.x,c.y,c.flip);return}if(c.cat){const f=(Math.floor(T*1.6+c.x)%9===0)?1:0;blit(LVS.cat[f],c.x,c.y);return}if(c.sway)blitSway(c.img,c.x,c.y,c.sway,c.ph);else blit(c.img,c.x,c.y,c.flip)}
 const WASH=['#ece4d0','#8ac8f8','#e85a6a','#c8a060','#a0c060','#b894e6'];
 function drawLine(l){blit(LVS.post,l.x0,l.y);blit(LVS.post,l.x1,l.y);const top=l.y-15,w=l.x1-l.x0,wd=wind();ctx.fillStyle='#d8ccb0';
-  for(let x=0;x<=w;x++){const s=Math.sin(Math.PI*x/w)*3;ctx.fillRect(l.x0+x,Math.round(top+s),1,1)}
+  for(let x=0,x1;x<=w;x=x1){const ry=q=>Math.round(top+Math.sin(Math.PI*q/w)*3),r=ry(x);x1=x+1;while(x1<=w&&ry(x1)===r)x1++;ctx.fillRect(l.x0+x,r,x1-x,1)}
   const R=rng(l.seed),n=Math.max(2,Math.floor(w/10));for(let k=0;k<n;k++){const fx=(k+.6)/(n+.2),cx=Math.round(l.x0+fx*w-3),cy=Math.round(top+Math.sin(Math.PI*fx)*3)+1,cw2=4+((R()*3)|0),chh=5+((R()*4)|0),col=WASH[(R()*WASH.length)|0],sw=Math.sin(T*2.2+k*1.7)*wd*1.6+wd*1.2;
     for(let r=0;r<chh;r++){const o=Math.round(sw*r/chh);ctx.fillStyle=r===chh-1?'rgba(0,0,0,.25)':col;ctx.fillRect(cx+o,cy+r,cw2,1);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(cx+o+cw2-1,cy+r,1,1)}
     ctx.fillStyle='#8a7e64';ctx.fillRect(cx,cy-1,1,2);ctx.fillRect(cx+cw2-1,cy-1,1,2)}}

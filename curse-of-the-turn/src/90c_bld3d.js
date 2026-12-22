@@ -414,7 +414,7 @@ function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3]
   g.globalCompositeOperation='source-over'}
 // Where each model goes in the shared picture: shelves, tallest first. On a double-density screen the models are drawn at
 // half the screen's resolution, which is still two or more dots to one art pixel, and a quarter of the work.
-function b3Cells(todo){const q=B3.q=(dpr>=2||B3.low)&&c3SC>=4?.5:1,W=c3Up(cw*q);
+function b3Cells(todo){const q=B3.q=((window.devicePixelRatio||1)>=2||B3.low)&&c3SC>=4?.5:1,W=c3Up(cw*q);
   for(const b of todo){const r=b._r;if(q<1){const x=r.sx&~1,y=r.sy&~1;r.sw=r.sx+r.sw-x+1&~1;r.sh=r.sy+r.sh-y+1&~1;r.sx=x;r.sy=y}b._a=[0,0,r.sw*q,r.sh*q]}
   let x=0,y=0,h=0;for(const b of todo.slice().sort((a,b)=>b._a[3]-a._a[3])){const a=b._a;if(x+a[2]>W){x=0;y+=h+1;h=0}a[0]=x;a[1]=y;x+=a[2]+1;h=Math.max(h,a[3])}
   const H=c3Up(y+h);B3.aw=Math.max(B3.aw||0,W);B3.ah=Math.max(B3.ah||0,H)}

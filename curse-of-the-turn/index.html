@@ -1891,7 +1891,8 @@ function treeOf(gen,x,y){if(!gen)return null;let pool=TREEPOOL.get(gen);if(!pool
 function warmTrees(){const gens=[];for(const id of['road','town']){const t=MAPS[id]&&BIO[MAPS[id].bio].tree;if(typeof t==='function'&&!gens.includes(t))gens.push(t)}// the first places anyone sees come first
   for(const k in BIO)if(typeof BIO[k].tree==='function'&&!gens.includes(BIO[k].tree))gens.push(BIO[k].tree);for(const id in MAPS){const L=MAPS[id].legend||{};for(const c in L)if(L[c]&&typeof L[c].tree==='function')gens.push(L[c].tree)}
   const jobs=[];for(const g of gens)for(let i=0;i<TREE_VARS;i++)jobs.push([g,i]);const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),30));
-  const step=dl=>{while(jobs.length&&dl.timeRemaining()>4){const[g,i]=jobs.shift();let pool=TREEPOOL.get(g);if(!pool){pool=[];TREEPOOL.set(g,pool)}if(!pool[i])pool[i]=g(i)}if(jobs.length)idle(step)};idle(step)}
+  // only behind the title: each one is long enough to be felt as a stutter in play, and a place paints what it lacks as it loads
+  const step=dl=>{if(state!=='title')return;while(jobs.length&&dl.timeRemaining()>4){const[g,i]=jobs.shift();let pool=TREEPOOL.get(g);if(!pool){pool=[];TREEPOOL.set(g,pool)}if(!pool[i])pool[i]=g(i)}if(jobs.length)idle(step)};idle(step)}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function placeParty(x,y){const L=alive();if(!L.length)return;const taken=new Set();const free=(a,b)=>inb(a,b)&&!solid(a,b)&&!monAt(a,b)&&!npcAt(a,b)&&!taken.has(a+','+b);
   const spots=[[x,y]];const d=bfs(x,y,true);const cand=[];for(let yy=0;yy<MH;yy++)for(let xx=0;xx<MW;xx++)if(d[yy][xx]<6&&(xx!==x||yy!==y))cand.push([xx,yy,d[yy][xx]]);cand.sort((a,b)=>a[2]-b[2]);
@@ -3910,7 +3911,7 @@ function drawPanel(){const tabs=[['journal','📜 Journal<kbd>J</kbd>'],['party'
     h+='<div class="mgrid"><section><h3>Game</h3><button class="mrow go" data-m="resume"><span>Resume</span><i>Esc</i></button><button class="mrow" data-m="save"><span>Save game</span><i>'+(ago==null?'':ago<1?'saved just now':'saved '+ago+' min ago')+'</i></button>'+
      '<button class="mrow" data-m="load"'+(sv?'':' disabled')+'><span>Load last save</span><i>'+(sv?'':'none yet')+'</i></button><button class="mrow" data-m="help"><span>Controls</span><i>▾</i></button><button class="mrow" data-m="title"><span>Quit to title</span><i></i></button></section>'+
      '<section><h3>Sound</h3>'+sw('mute','Sound',!muted)+[['mus','Music'],['amb','Ambience'],['sfx','Effects']].map(v=>'<label class="vol"><span>'+v[1]+'</span><input type="range" min="0" max="100" step="10" value="'+Math.round(SND[v[0]]*100)+'" data-v="'+v[0]+'" style="--p:'+Math.round(SND[v[0]]*100)+'%"><output>'+Math.round(SND[v[0]]*100)+'</output></label>').join('')+
-     '<h3>Display</h3>'+sw('cam3d','3D camera',C3.on)+sw('tilt','Tilt-shift',tiltOn)+[['shake','Screen shake'],['nums','Combat text'],['log','Messages']].map(o=>sw('opt_'+o[0],o[1],GOPT[o[0]])).join('')+'</section></div><div id="helpT" style="display:none">'+HELP+'</div>'}
+     '<h3>Display</h3>'+sw('cam3d','3D camera',C3.on)+sw('tilt','Tilt-shift',tiltOn)+sw('fast','Fast graphics',QFAST)+sw('fps','Show speed',QFPS)+[['shake','Screen shake'],['nums','Combat text'],['log','Messages']].map(o=>sw('opt_'+o[0],o[1],GOPT[o[0]])).join('')+'</section></div><div id="helpT" style="display:none">'+HELP+'</div>'}
   $('pbox').innerHTML=h+'</div><div class="phint">◂ ▸ tabs'+(panelTab==='menu'?' · ▴ ▾ choose · ⏎ select':' · ▴ ▾ scroll')+' · Esc close</div>';
   $('pbox').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='x')closePanel();else{panelTab=t;drawPanel()}});
   $('pbox').querySelectorAll('.pbtn').forEach(b=>{const all=[...party,...inv.bench],q=all[+b.dataset.h];drawPortrait(b.querySelector('canvas'),hsprOf(q));b.onclick=()=>{panelHero=+b.dataset.h;drawPanel()}});
@@ -3918,7 +3919,7 @@ function drawPanel(){const tabs=[['journal','📜 Journal<kbd>J</kbd>'],['party'
   $('pbox').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{equip(cq(),b.dataset.eq);SFX.buy();drawPanel();partySig=''});
   $('pbox').querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{unequip(cq(),b.dataset.un);SFX.click();drawPanel();partySig=''});
   $('pbox').querySelectorAll('[data-lead]').forEach(b=>b.onclick=()=>{const q=cq();party=[q,...party.filter(x=>x!==q)];setActor(q);SFX.sel();panelHero=0;drawPanel();partySig='';fov()});
-  $('pbox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m.startsWith('opt_')){const k=m.slice(4);GOPT[k]=GOPT[k]?0:1;try{localStorage.setItem('cott_opt',JSON.stringify(GOPT))}catch(e){}SFX.click();drawPanel();return}if(m==='resume')closePanel();if(m==='save'){autoSave(true);closePanel()}if(m==='load'){closePanel();loadGame()}if(m==='mute'){toggleMute();drawPanel()}if(m==='tilt'){toggleTilt();drawPanel()}if(m==='cam3d'){toggle3d();SFX.click();drawPanel()}if(m==='help'){const e=$('helpT');e.style.display=e.style.display==='block'?'none':'block'}if(m==='title'){closePanel();ask('Quit to the title?',lastSave?'Anything since your last save is lost. The game saves itself when you rest and when you change places.':'Anything since your last save is lost.',[['Quit to title',()=>toTitle()],['Keep playing',null]])}});
+  $('pbox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m.startsWith('opt_')){const k=m.slice(4);GOPT[k]=GOPT[k]?0:1;try{localStorage.setItem('cott_opt',JSON.stringify(GOPT))}catch(e){}SFX.click();drawPanel();return}if(m==='resume')closePanel();if(m==='save'){autoSave(true);closePanel()}if(m==='load'){closePanel();loadGame()}if(m==='mute'){toggleMute();drawPanel()}if(m==='tilt'){toggleTilt();drawPanel()}if(m==='fast'){QFAST=!QFAST;QSTEP=0;try{localStorage.setItem('cott_fast',QFAST?'1':'0')}catch(e){}resize();SFX.click();drawPanel()}if(m==='fps'){QFPS=!QFPS;try{localStorage.setItem('cott_fps',QFPS?'1':'0')}catch(e){}SFX.click();drawPanel()}if(m==='cam3d'){toggle3d();SFX.click();drawPanel()}if(m==='help'){const e=$('helpT');e.style.display=e.style.display==='block'?'none':'block'}if(m==='title'){closePanel();ask('Quit to the title?',lastSave?'Anything since your last save is lost. The game saves itself when you rest and when you change places.':'Anything since your last save is lost.',[['Quit to title',()=>toTitle()],['Keep playing',null]])}});
   $('pbox').querySelectorAll('[data-v]').forEach(r=>r.oninput=()=>{SND[r.dataset.v]=r.value/100;r.style.setProperty('--p',r.value+'%');r.nextElementSibling.textContent=r.value;applyVol();if(r.dataset.v==='sfx')SFX.click()});
   if(panelTab==='menu')navFresh(true);
   if(panelTab==='jobs')jobsBind();
@@ -4255,8 +4256,8 @@ function drawWaterFx(x,y,X,Y){const L=isLand(x-1,y),R=isLand(x+1,y),U=isLand(x,y
     const a=Math.max(X+m0,X+pos),b=Math.min(X+TW-m1,X+pos+len);if(b>a&&yy>=Y+t0&&yy<Y+t1){ctx.fillStyle='rgba(200,235,255,'+(.18+.16*Math.sin(T*1.7+h*9)+(wd>1?0:.08)).toFixed(2)+')';ctx.fillRect(a,yy,b-a,1)}}
   const gh=hash(x*13+1,y*17+2),ph=(T*.45+gh*9)%1;if(ph<.08){const gx=X+5+((gh*97)|0)%14,gy=Y+t0+((gh*311)|0)%Math.max(1,t1-t0-2);ctx.fillStyle='rgba(255,255,255,'+(1-ph/.08).toFixed(2)+')';ctx.fillRect(gx,gy,1,1);if(ph<.04){ctx.fillRect(gx-1,gy,3,1);ctx.fillRect(gx,gy-1,1,3)}}
   drawFoam(x,y,X,Y)}
-function drawFoam(x,y,X,Y){const fm=waterFoam&&waterFoam[y]&&waterFoam[y][x];if(fm){const w=Math.sin(T*2+x*.9+y*.7);ctx.fillStyle='rgba(225,245,255,'+(.24+.18*w).toFixed(2)+')';
-    const sh=((T*1.6+x*3+y*5)|0)&1;for(let i=sh;i<fm.length;i+=2){const v=fm[i];ctx.fillRect(X+(v&31),Y+(v>>5),1,1)}}}
+function drawFoam(x,y,X,Y){const fm=waterFoam&&waterFoam[y]&&waterFoam[y][x];if(fm){const w=Math.sin(T*2+x*.9+y*.7);
+    const sh=((T*1.6+x*3+y*5)|0)&1,al=ctx.globalAlpha;ctx.globalAlpha=al*(.24+.18*w);ctx.drawImage(foamPic(sh),X,Y,TW,TH,X,Y,TW,TH);ctx.globalAlpha=al}}
 
 // ---------- the ground, baked: flowers, pebbles, clover, petals, moss and soft tone, plus contact shadows ----------
 const FLOWER_COLS=[['#f8f4e8','#f0c040'],['#e85a6a','#ffd0a0'],['#8a9af8','#e8eaff'],['#f0c848','#b07020'],['#f0a0d0','#fff4f8'],['#c890f0','#fff']];
@@ -4285,17 +4286,21 @@ function bakeDetail(g){
 
 // ---------- soft light: one pixel per tile, smoothed up to the screen ----------
 let darkB=null,darkBX=null;
-function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==MH){darkC=document.createElement('canvas');darkC.width=MW;darkC.height=MH;darkX=darkC.getContext('2d');darkD=darkX.createImageData(MW,MH)}
-  const d=darkD.data,dk=cur.dark,ax=Math.max(0,x0-3),ay=Math.max(0,y0-3),bx=Math.min(MW-1,x1+3),by=Math.min(MH-1,y1+3);
-  for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const a=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(dk?.97:1):outA,i=(y*MW+x)*4;d[i]=6;d[i+1]=4;d[i+2]=14;d[i+3]=Math.round(Math.max(0,Math.min(1,a))*255)}
-  darkX.putImageData(darkD,0,0,ax,ay,bx-ax+1,by-ay+1);
-  ctx.imageSmoothingEnabled=true;{const U=4,w=bx-ax+1,h=by-ay+1;if(!darkB||darkB.width!==MW*U||darkB.height!==MH*U){darkB=document.createElement('canvas');darkB.width=MW*U;darkB.height=MH*U;darkBX=darkB.getContext('2d')}
-    darkBX.clearRect(ax*U-8,ay*U-8,w*U+16,h*U+16);darkBX.imageSmoothingEnabled=true;darkBX.filter='blur(2.4px)';darkBX.drawImage(darkC,ax,ay,w,h,ax*U,ay*U,w*U,h*U);darkBX.filter='none';
-    ctx.drawImage(darkB,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,(ax+1)*TW,(ay+1)*TH-4,(w-2)*TW,(h-2)*TH)}
-  // the deep unknown: a second, softer veil where nothing near has been seen (no hard black squares)
-  let any=false;const u=(xx,yy)=>!inb(xx,yy)||!seen[yy][xx];
-  for(let y=ay;y<=by;y++)for(let x=ax;x<=bx;x++){const i=(y*MW+x)*4;d[i]=0;d[i+1]=0;d[i+2]=4;if(u(x,y)){any=true;d[i+3]=u(x-1,y)&&u(x+1,y)&&u(x,y-1)&&u(x,y+1)?255:150}else d[i+3]=0}
-  if(any){darkX.putImageData(darkD,0,0,ax,ay,bx-ax+1,by-ay+1);const sx=Math.max(0,ax),sy=Math.max(0,ay);ctx.drawImage(darkC,sx,sy,bx-sx+1,by-sy+1,sx*TW,sy*TH-4,(bx-sx+1)*TW,(by-sy+1)*TH)}ctx.imageSmoothingEnabled=false}
+let darkV=null,darkSig=null,darkAny=false,darkO=-1;
+function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==MH){const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};darkC=mkc(MW,MH);darkX=darkC.getContext('2d');darkD=darkX.createImageData(MW,MH);darkV=mkc(MW,MH);darkSig=null}
+  const U=4,n=MW*MH;if(!darkB||darkB.width!==MW*U||darkB.height!==MH*U){darkB=document.createElement('canvas');darkB.width=MW*U;darkB.height=MH*U;darkBX=darkB.getContext('2d');darkSig=null}
+  // what is dark only changes when somebody moves or the hour does, so the veil is kept until it does
+  const d=darkD.data,dk=cur.dark;let same=!!darkSig&&darkSig.length===n;if(!same)darkSig=new Uint8Array(n).fill(0);
+  for(let y=0,k=0;y<MH;y++)for(let x=0;x<MW;x++,k++){const a=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(dk?.97:1):outA,v=Math.round(Math.max(0,Math.min(1,a))*254)+(seen[y][x]?0:1);if(darkSig[k]!==v){darkSig[k]=v;same=false}}
+  if(!same){for(let k=0;k<n;k++){const i=k*4;d[i]=6;d[i+1]=4;d[i+2]=14;d[i+3]=darkSig[k]}darkX.putImageData(darkD,0,0);
+    darkBX.clearRect(0,0,MW*U,MH*U);darkBX.imageSmoothingEnabled=true;darkBX.filter='blur(2.4px)';darkBX.drawImage(darkC,0,0,MW*U,MH*U);darkBX.filter='none';
+    // the deep unknown: a second, softer veil where nothing near has been seen (no hard black squares)
+    darkAny=false;const u=(xx,yy)=>!inb(xx,yy)||!seen[yy][xx];
+    for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=(y*MW+x)*4;d[i]=0;d[i+1]=0;d[i+2]=4;if(u(x,y)){darkAny=true;d[i+3]=u(x-1,y)&&u(x+1,y)&&u(x,y-1)&&u(x,y+1)?255:150}else d[i+3]=0}
+    if(darkAny)darkV.getContext('2d').putImageData(darkD,0,0)}
+  const ax=Math.max(0,x0-3),ay=Math.max(0,y0-3),w=Math.min(MW-1,x1+3)-ax+1,h=Math.min(MH-1,y1+3)-ay+1;ctx.imageSmoothingEnabled=true;
+  if(C3.active)ctx.globalAlpha=.97;ctx.drawImage(darkB,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,(ax+1)*TW,(ay+1)*TH-4,(w-2)*TW,(h-2)*TH);ctx.globalAlpha=1;
+  if(darkAny)ctx.drawImage(darkV,ax,ay,w,h,ax*TW,ay*TH-4,w*TW,h*TH);ctx.imageSmoothingEnabled=false}
 
 // ---------- little lives: butterflies by day, fireflies by night, birds overhead, dust under feet ----------
 const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(3,1,c);P(4,0,c)}else{P(1,0,c);P(3,0,c);P(1,1,c);P(3,1,c)}P(2,1,'#2a1a10');P(2,2,'#2a1a10')},false));
@@ -4375,7 +4380,7 @@ function goalPoint(){if(!cur||cur.hole||String(cur.id).includes('#'))return null
   const ex=exits.find(e=>e.to===hop);if(ex)return{x:ex.x,y:ex.y,label:g.label,via:MAPS[hop].name};const b=bldgs.find(b=>b.door&&b.door.to===hop);if(b)return{x:b.x,y:b.y+1,label:g.label,via:MAPS[hop].name};return null}
 let goalNow=null,goalT=0;
 function drawGoal(){if(state!=='play'||modal||dlg||combat){return}goalT-=1/60;if(goalT<=0){goalT=.25;goalNow=goalPoint()}const g=goalNow;if(!g)return;
-  const ab=$('abil'),abw=ab&&ab.offsetWidth&&ab.getBoundingClientRect().left>innerWidth/2?ab.offsetWidth+30:60,wxp=g.x*TW+12,wyp=g.y*TH+(g.npc?-22:2),[sx,sy]=w2s(wxp,wyp),m=70*dpr,mr=abw*dpr,pe=$('pad'),top=(Math.max($('party').getBoundingClientRect().bottom,$('res').getBoundingClientRect().bottom)+22)*dpr,bot=pe&&pe.offsetHeight?(pe.offsetHeight+40)*dpr:m,inside=sx>m&&sx<cw-mr&&sy>top&&sy<ch-bot;
+  const ab=$('abil'),abw=ab&&ab.offsetWidth&&pfRect('abil').left>innerWidth/2?ab.offsetWidth+30:60,wxp=g.x*TW+12,wyp=g.y*TH+(g.npc?-22:2),[sx,sy]=w2s(wxp,wyp),m=70*dpr,mr=abw*dpr,pe=$('pad'),top=(Math.max(pfRect('party').bottom,pfRect('res').bottom)+22)*dpr,bot=pe&&pe.offsetHeight?(pe.offsetHeight+40)*dpr:m,inside=sx>m&&sx<cw-mr&&sy>top&&sy<ch-bot;
   const pulse=.75+.25*Math.sin(T*4),sz=Math.max(7,SC*3.2);ctx.save();
   if(inside){if(g.npc){ctx.restore();return}const y=sy-sz*2-Math.abs(Math.sin(T*3))*sz;ctx.translate(sx,y);ctx.fillStyle='rgba(0,0,0,.6)';tri(0,2,sz*1.15);ctx.fillStyle='rgba(255,210,58,'+pulse+')';tri(0,0,sz);ctx.restore();return}
   const cx=cw/2,cy=ch/2,dx=sx-cx,dy=sy-cy,k=Math.min((dx>0?cw/2-mr:cw/2-m)/Math.abs(dx||1e-6),(dy>0?ch/2-bot:ch/2-m)/Math.abs(dy||1e-6),1),px=cx+dx*k,py=clamp(cy+dy*k,top,ch-bot),ang=Math.atan2(dy,dx);
@@ -4400,18 +4405,16 @@ function toast(k,t,cls,life){const box=$('toasts');if(!box)return;const d=docume
 
 // ---------- the sun: every standing thing throws a long shadow that turns with the hour ----------
 // a shadow is the sprite's silhouette sheared onto the ground: height becomes a lean of sx and a length of sy
-function sunNow(){if(!cur||cur.indoor||cur.dark)return null;const m=minuteOf()%1440,f=(m-360)/840;
-  if(f<0||f>1)return{sx:.35,sy:.22,a:.12};const c=Math.cos(Math.PI*f),edge=Math.min(1,Math.min(f,1-f)*7);
-  return{sx:-c*1.25,sy:.2+.22*Math.abs(c),a:.4*(.35+.65*edge)}}
+function sunNow(){if(!cur||cur.indoor||cur.dark)return null;const m=Math.floor(minuteOf()%1440/6)*6,f=(m-360)/840;
+  if(f<0||f>1)return{sx:.35,sy:.22,a:.12,k:-1};const c=Math.cos(Math.PI*f),edge=Math.min(1,Math.min(f,1-f)*7);
+  return{sx:-c*1.25,sy:.2+.22*Math.abs(c),a:.4*(.35+.65*edge),k:m}}
 let shC=null,shX=null;
-function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;
+function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;const SB=sunBake(sun);
   const sw=Math.max(1,cw>>1),sh=Math.max(1,ch>>1);if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
   const g=shX;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sw,sh);g.setTransform(SC/2,0,0,SC/2,offX/2,offY/2);g.imageSmoothingEnabled=false;
   const cast=(img,cx,by,k)=>{if(!img)return;const s=sil(img,'#000');g.save();g.translate(Math.round(cx),Math.round(by));g.transform(1,0,-sun.sx*(k||1),-sun.sy*(k||1),0,0);g.drawImage(s,-Math.round(img.width/2),-img.height);g.restore()};
   const iv=(tx,ty,m=6)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m;
-  for(const t of trees)if(iv(t.tx,t.ty))cast(t.img,t.x,t.y-2);
-  for(const b of bldgs)if(iv(b.x,b.y,8))cast(frameOf(b.img,b.x),b.px,b.py-3,.9);
-  for(const p of props)if(!p.flat&&iv(p.tx,p.ty)&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1);
+  g.imageSmoothingEnabled=true;{const q=SB.q,wx=Math.max(0,-offX/SC|0),wy=Math.max(0,-offY/SC|0),ww=Math.min(MW*TW-wx,cw/SC+2|0),wh=Math.min(MH*TH-wy,ch/SC+2|0);if(ww>0&&wh>0)g.drawImage(SB.c,wx*q,wy*q,ww*q,wh*q,wx,wy,ww,wh)}g.imageSmoothingEnabled=false;
   if(typeof mlShadow==='function')mlShadow(g,sun);
   const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2);
   for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
@@ -4434,6 +4437,56 @@ function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Ma
   // a breath of distance haze at the far (top) edge, outdoors by day
   if(state==='title'||(!cur.indoor&&!cur.dark)){const am=ambient();if(am>.6){const hz=ctx.createLinearGradient(0,0,0,h*.4);hz.addColorStop(0,'rgba(220,230,255,'+(.1*(am-.6)/.4).toFixed(3)+')');hz.addColorStop(1,'rgba(220,230,255,0)');ctx.fillStyle=hz;ctx.fillRect(0,0,w,h*.4)}}}
 function toggleTilt(){tiltOn=!tiltOn;try{localStorage.setItem('cott_tilt',tiltOn?'1':'0')}catch(e){}}
+
+// ================= pictures kept instead of redrawn =================
+// A frame should ask the canvas for hundreds of things, not thousands. Anything made of many small strokes that barely
+// changes (tall grass, foam, the shadows of what stands still, the corner map) is drawn once into a picture and reused.
+
+// ---------- tall grass: 16 tufts, each at 12 steps of the wind and 3 strengths of it ----------
+const GRS={},GRSW=40,GRSH=18;
+function grassAtlas(){const k=B.biome==='shroom'?'s':'g';if(GRS[k])return GRS[k];const c=document.createElement('canvas');c.width=GRSW*36;c.height=GRSH*16;const g=c.getContext('2d');
+  for(let v=0;v<16;v++)for(let f=0;f<36;f++){const ox=f*GRSW+8,oy=v*GRSH+16,ph=(f%12)/12*6.2832,amp=[.35,.95,1.6][f/12|0];
+    for(let i=0;i<6;i++)grassBlade(g,ox,oy,i,hash(v*11+i,v*7+3),Math.round(Math.sin(ph+i)*amp),k)}
+  return GRS[k]=c}
+function grassBlade(g,X,Y,i,h,s,k){const gx=X+2+((h*20)|0),gy=Y-((i%3)*4);g.fillStyle=i%2?(k==='s'?'#4a3a6a':'#3a6a2a'):(k==='s'?'#6a5a9a':'#5e9a3e');
+  g.fillRect(gx,gy-5,1,5);g.fillRect(gx+s,gy-8,1,3);g.fillRect(gx+2,gy-4,1,4);g.fillRect(gx+2+s,gy-6,1,2)}
+function grassRow(y,xs){const im=grassAtlas(),w=wind()*1.4,lv=w<.65?0:w<1.27?1:2,Y=FY(y)+1,k=B.biome==='shroom'?'s':'g';
+  for(const x of xs){if(C3.active&&(x*TW+36<C3.vx0||x*TW-10>C3.vx1))continue;const v=(hash(x*11,y*7)*16)|0,pr=grassPress(x,y);
+    // grass somebody is standing in, or has just left, still bends blade by blade
+    if(pr>0){for(let i=0;i<6;i++){const h=hash(v*11+i,v*7+3),gx=2+((h*20)|0);grassBlade(ctx,x*TW,Y,i,h,Math.round(Math.sin(T*1.6+x*.7+y*.3+i)*w+(gx-12)/9*pr*2.4),k)}continue}
+    const f=lv*12+(((Math.round((T*1.6+x*.7+y*.3)/6.2832*12))%12+12)%12);ctx.drawImage(im,f*GRSW,v*GRSH,GRSW,GRSH,x*TW-8,Y-16,GRSW,GRSH)}}
+
+// ---------- foam along the shore: its two alternating halves, for the whole place ----------
+let FOAMP=null;
+function foamPic(sh){if(!FOAMP||FOAMP.src!==waterFoam){const cs=[0,1].map(q=>{const c=document.createElement('canvas');c.width=MW*TW;c.height=MH*TH;const g=c.getContext('2d');g.fillStyle='rgb(225,245,255)';
+    for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const fm=waterFoam[y]&&waterFoam[y][x];if(fm)for(let i=q;i<fm.length;i+=2)g.fillRect(x*TW+(fm[i]&31),y*TH+(fm[i]>>5),1,1)}return c});FOAMP={src:waterFoam,cs}}return FOAMP.cs[sh]}
+
+// ---------- the shadows of everything that stands still, and the soft shade under models: redone when the sun has moved ----------
+const SBK={key:'',c:null,q:1,ao:null,aoKey:''};
+function sbSeen(){let n=0;for(const p of props)if(seen[p.ty][p.tx])n++;return n}
+function sunBake(sun){const q=C3.active?.5:1,key=[cur.id,q,sun.k,trees.length,bldgs.length,props.length,sbSeen()].join('|');if(SBK.key===key&&SBK.of===trees)return SBK;
+  SBK.key=key;SBK.of=trees;SBK.q=q;const W=Math.ceil(MW*TW*q),H=Math.ceil(MH*TH*q);let c=SBK.c;if(!c||c.width!==W||c.height!==H){c=SBK.c=document.createElement('canvas');c.width=W;c.height=H}
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.imageSmoothingEnabled=false;
+  const cast=(img,cx,by,k)=>{if(!img)return;g.setTransform(q,0,-sun.sx*k*q,-sun.sy*k*q,Math.round(cx)*q,Math.round(by)*q);g.drawImage(sil(img,'#000'),-Math.round(img.width/2),-img.height)};
+  for(const t of trees)cast(t.img,t.x,t.y-2,1);for(const b of bldgs)cast(frameOf(b.img,b.x),b.px,b.py-3,.9);for(const p of props)if(!p.flat&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1,1);
+  return SBK}
+function aoBake(){const n=clutter.reduce((s,c)=>s+(c.m3M?1:0),0),m=props.reduce((s,p)=>s+(p.m3M?1:0),0),key=[cur.id,n,m,sbSeen(),clutter.length].join('|');if(SBK.aoKey===key&&SBK.aoOf===props)return SBK.ao;SBK.aoKey=key;SBK.aoOf=props;
+  const W=MW*TW,H=MH*TH;let c=SBK.ao;if(!c||c.width!==W||c.height!==H){c=SBK.ao=document.createElement('canvas');c.width=W;c.height=H}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);p3AO(g);return c}
+
+// ---------- the corner map: one dot to a tile ----------
+const MMC={key:'',c:null};
+function miniMap(){const key=[cur.id,clock,P.x,P.y,Math.floor(T*2)].join();if(MMC.key===key)return MMC.c;MMC.key=key;let c=MMC.c;if(!c||c.width!==MW||c.height!==MH){c=MMC.c=document.createElement('canvas');c.width=MW;c.height=MH;MMC.d=null}
+  const g=c.getContext('2d'),im=MMC.d||(MMC.d=g.createImageData(MW,MH)),d=new Uint32Array(im.data.buffer);
+  for(let y=0,k=0;y<MH;y++)for(let x=0;x<MW;x++,k++){const m=map[y][x];d[k]=!seen[y][x]||m===1||m===2?0:m===3?0xff8a5a2a:m===4?0xff3a5a8a:vis[y][x]?0xff5a6a7a:0xff2c343e}
+  g.putImageData(im,0,0);return c}
+
+// ---------- where the interface is: asked of the page a few times a second, not several times a frame ----------
+const PFR={};
+function pfRect(id){const t=performance.now(),o=PFR[id];if(o&&t-o.t<250)return o.r;const e=$(id),r=e?e.getBoundingClientRect():{left:0,top:0,right:0,bottom:0,width:0,height:0};PFR[id]={t,r};return r}
+
+// ---------- a row of the place with no wall in it or beside it has an empty picture: not worth laying down ----------
+let WNR=null;
+function wallNone(y){if(!WNR||WNR.of!==wallRows){const has=map.map(r=>r.includes(1));WNR={of:wallRows,a:has.map((h,i)=>!(h||has[i-1]||has[i+1]))}}return WNR.a[y]}
 
 // ================= lived in: weathered buildings and trees, yards worn by feet, clutter, smoke, hens and moths =================
 // Everything here is made once per image or per place and cached; nothing is redrawn per frame but the living bits.
@@ -4614,7 +4667,7 @@ function drawHen(h){const tx=Math.floor(h.x/TW),ty=Math.floor((h.y+2)/TH);if(!in
 function drawClutter(c){if(c.win){blit(c.img[dayLight()>.35?0:1],c.x,c.y);return}if(Array.isArray(c.img)&&!c.cat){blit(c.img[Math.floor(T*(c.fps||2)+c.x*.37)%c.img.length],c.x,c.y,c.flip);return}if(c.cat){const f=(Math.floor(T*1.6+c.x)%9===0)?1:0;blit(LVS.cat[f],c.x,c.y);return}if(c.sway)blitSway(c.img,c.x,c.y,c.sway,c.ph);else blit(c.img,c.x,c.y,c.flip)}
 const WASH=['#ece4d0','#8ac8f8','#e85a6a','#c8a060','#a0c060','#b894e6'];
 function drawLine(l){blit(LVS.post,l.x0,l.y);blit(LVS.post,l.x1,l.y);const top=l.y-15,w=l.x1-l.x0,wd=wind();ctx.fillStyle='#d8ccb0';
-  for(let x=0;x<=w;x++){const s=Math.sin(Math.PI*x/w)*3;ctx.fillRect(l.x0+x,Math.round(top+s),1,1)}
+  for(let x=0,x1;x<=w;x=x1){const ry=q=>Math.round(top+Math.sin(Math.PI*q/w)*3),r=ry(x);x1=x+1;while(x1<=w&&ry(x1)===r)x1++;ctx.fillRect(l.x0+x,r,x1-x,1)}
   const R=rng(l.seed),n=Math.max(2,Math.floor(w/10));for(let k=0;k<n;k++){const fx=(k+.6)/(n+.2),cx=Math.round(l.x0+fx*w-3),cy=Math.round(top+Math.sin(Math.PI*fx)*3)+1,cw2=4+((R()*3)|0),chh=5+((R()*4)|0),col=WASH[(R()*WASH.length)|0],sw=Math.sin(T*2.2+k*1.7)*wd*1.6+wd*1.2;
     for(let r=0;r<chh;r++){const o=Math.round(sw*r/chh);ctx.fillStyle=r===chh-1?'rgba(0,0,0,.25)':col;ctx.fillRect(cx+o,cy+r,cw2,1);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(cx+o+cw2-1,cy+r,1,1)}
     ctx.fillStyle='#8a7e64';ctx.fillRect(cx,cy-1,1,2);ctx.fillRect(cx+cw2-1,cy-1,1,2)}}
@@ -5333,8 +5386,13 @@ BIO.fort.tree=i=>gnarlVariant(i|0);
 BIO.snow.tree=i=>pineVariant(i|0);
 
 // ================= render: the 45 degree look, and a world that keeps moving while you think =================
-function resize(){dpr=Math.min(window.devicePixelRatio||1,2);cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
-  SC=Math.max(2,Math.floor(Math.min(cw/(TW*(cw<ch?10:16)),ch/(TH*12))));const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');vign=g}
+// The art is made of big square pixels, so a very sharp screen gains nothing from being filled dot by dot. An art pixel is a
+// whole number of canvas dots (SC); on big or double-density screens that number comes down until the canvas is about two
+// million dots, with the same amount of the world in view. If the frames are still slow, or Fast graphics is on, it comes down further.
+let QSTEP=0,QFAST=false,QFPS=false;try{QFAST=localStorage.getItem('cott_fast')==='1';QFPS=localStorage.getItem('cott_fps')==='1'}catch(e){}
+function resize(){const d=Math.min(window.devicePixelRatio||1,2),w=innerWidth*d,h=innerHeight*d,S=Math.max(2,Math.floor(Math.min(w/(TW*(w<h?10:16)),h/(TH*12))));let s=S;while(s>3&&w*h*(s/S)**2>2.1e6)s--;
+  s=QFAST?2:Math.max(2,s-QSTEP);dpr=d*s/S;cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cv.style.imageRendering=s<S?'pixelated':'';SC=s;
+  const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');vign=g}
 addEventListener('resize',resize);resize();
 let tStep=0,tock={x:0,y:0};
 const camTarget=()=>combat?P:leader();
@@ -5351,7 +5409,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   for(let i=bolts.length-1;i>=0;i--){bolts[i].t+=real;if(bolts[i].t>(bolts[i].rope?.3:.22))bolts.splice(i,1)}
   for(let i=arrows.length-1;i>=0;i--){arrows[i].t+=real;if(arrows[i].t>.16)arrows.splice(i,1)}
   for(let i=lobs.length-1;i>=0;i--){lobs[i].t+=real;if(lobs[i].t>.28)lobs.splice(i,1)}
-  const gr=$('goldI').getBoundingClientRect(),gx=(gr.left+gr.width/2)*dpr,gy=(gr.top+gr.height/2)*dpr;
+  const gr=pfRect('goldI'),gx=(gr.left+gr.width/2)*dpr,gy=(gr.top+gr.height/2)*dpr;
   for(let i=flyers.length-1;i>=0;i--){const f=flyers[i];f.t+=real;if(f.t<.35){f.vy+=340*real;f.x+=f.vx*real;f.y+=f.vy*real}else{if(f.sx==null){[f.sx,f.sy]=w2s(f.x,f.y);f.t0=f.t}const kk=Math.min(1,(f.t-f.t0)/.4),e=kk*kk;f.px=f.sx+(gx-f.sx)*e;f.py=f.sy+(gy-f.sy)*e-Math.sin(kk*3.14)*60*dpr;if(kk>=1){dispGold+=f.v;SFX.coin(f.c);flyers.splice(i,1)}}}
   if(inv){if(!flyers.length)dispGold=inv.gold;const g=Math.round(Math.min(dispGold,inv.gold));if(g!==lastG){$('gold').textContent=g;lastG=g}}
   shakeAmt=Math.max(0,shakeAmt-real*36*Math.max(.3,shakeAmt/4));flashA=Math.max(0,flashA-real*2.2);
@@ -5431,7 +5489,8 @@ function tileRect(x,y){const m=map[y][x]===1,sw=y+1<MH&&map[y+1][x]===1;return m
 function drawWater(x,y,X,Y){ctx.fillStyle='#1e4a6a';ctx.fillRect(X,Y,TW,TH);ctx.fillStyle='#2a6088';ctx.fillRect(X,Y+2,TW,TH-4);
   for(let i=0;i<3;i++){const h=hash(x*7+i,y*11),s=(T*(6+h*6)+h*40)%(TW+8)-4;ctx.fillStyle='rgba(180,220,255,.45)';ctx.fillRect(X+Math.round(s),Y+3+i*5,4,1)}
   if(y>0&&map[y-1][x]!==3){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X,Y,TW,3);ctx.fillStyle='#4a3a28';ctx.fillRect(X,Y,TW,1)}}
-function render(){if(C3.main)ctx=C3.main;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
+function cloudShade(){if(!cur.indoor&&!cur.dark&&(B.biome==='blossom'||B.biome==='village')){ctx.fillStyle='rgba(0,0,0,.07)';for(let i=0;i<3;i++){const cx=((T*6+i*300)%(MW*TW+400))-200,cy=(i*170+60)%(MH*TH);ctx.beginPath();ctx.ellipse(cx,cy,110,50,0,0,6.283);ctx.fill()}}}
+function render(){if(C3.main)ctx=C3.main;C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
   const sx=(fr()-.5)*2*shakeAmt+JX.kx,sy=(fr()-.5)*2*shakeAmt+JX.ky,ZS=SC*(1+JX.zoom);offX=Math.round(cw/2-(camX+sx)*ZS);offY=Math.round(ch/2-(camY+sy)*ZS);ctx.setTransform(ZS,0,0,ZS,offX,offY);ctx.imageSmoothingEnabled=false;
   const on3=c3On();C3.active=false;let x0,y0,x1,y1;
   if(on3)[x0,y0,x1,y1]=c3Begin(ZS,sx,sy);else{x0=Math.max(0,Math.floor(-offX/SC/TW)-1);y0=Math.max(0,Math.floor(-offY/SC/TH)-1);x1=Math.min(MW-1,x0+Math.ceil(cw/SC/TW)+2);y1=Math.min(MH-1,y0+Math.ceil(ch/SC/TH)+4)}
@@ -5448,21 +5507,21 @@ function render(){if(C3.main)ctx=C3.main;ctx.setTransform(1,0,0,1,0,0);ctx.fillS
     else if(t==='rubble'){for(let i=0;i<5;i++){const h=hash(x*3+i,y*5);ctx.fillStyle=i%2?B.face[2]:B.face[0];ctx.fillRect(X+(h*20|0)+1,Y+((hash(i,x*y)*13)|0)+2,3,2)}}
     if(fireG[y][x]>0){ctx.fillStyle='rgba(60,20,10,.35)';ctx.fillRect(X,Y,TW,TH)}}
   for(const tr of traps)if(seen[tr.y][tr.x])blit(tr.k==='cal'?CALT:SNARE,TX(tr.x),FY(tr.y)-2);
-  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();if(on3&&typeof p3AO==='function')p3AO(x0,y0,x1,y1);
+  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();if(on3)ctx.drawImage(aoBake(),0,0);
   if(on3)c3Cut('G');
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
-  for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH),(y+1)*TH])}
+  for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;if(wallNone(y))continue;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH),(y+1)*TH])}
   for(const t of trees)if(inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(C3.fgL?c3Shade(t.img,C3.fgL):t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)},undefined,undefined,(s,ox,oy)=>{const im=frameOf(t.img);return im?[(t.x-im.width/2)*s+ox,(t.y-im.height)*s+oy,im.width*s,im.height*s]:null}]);
   for(const b of bldgs)if(inView(b.x,b.y,b.m3?7:5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);b._im=im;blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,im);if(b.m3M)b3Glow(b);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})},b.py,b,(s,ox,oy)=>{const im=b.img;return[(b.px-im.width/2)*s+ox,(b.py-im.height)*s+oy,im.width*s,im.height*s]}]);
   for(const p of props)if(inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.ty)-.3,()=>{let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
     if(p.kind==='mill')millSails(ctx,p.x,p.y-38,T*.9)},on3&&p3Get(p)?p.y:undefined,on3&&p.m3M?p:undefined,p.big?(s,ox,oy)=>{const im=frameOf(p.img,p.tx);return im?[(p.x-im.width/2)*s+ox,(p.y-im.height)*s+oy,im.width*s,im.height*s]:null}:null]);
   for(const f of fprops)if(inView(f.tx,f.ty,1)&&seen[f.ty][f.tx])L.push([FY(f.ty)-TH+2,()=>{const im=frameOf(f.img,f.tx);blitSway(im,f.x,f.y,SWAMP[f.kind]||0,f.ph);if(FL[f.kind])hits.push({x:f.x-im.width/2,y:f.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:f},prop:1})},f.y]);
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!seen[y][x]||map[y][x])continue;const t=ter[y][x],X=x*TW,yy=y,xx=x;
-    if(t==='grass')L.push([FY(y)+.6,()=>{const pr=grassPress(xx,yy);for(let i=0;i<6;i++){const h=hash(xx*11+i,yy*7),gx=X+2+((h*20)|0),gy=FY(yy)+1-((i%3)*4),s=Math.round(Math.sin(T*1.6+xx*.7+yy*.3+i)*1.4*wind()+(gx-X-12)/9*pr*2.4);ctx.fillStyle=i%2?(B.biome==='shroom'?'#4a3a6a':'#3a6a2a'):(B.biome==='shroom'?'#6a5a9a':'#5e9a3e');ctx.fillRect(gx,gy-5,1,5);ctx.fillRect(gx+s,gy-8,1,3);ctx.fillRect(gx+2,gy-4,1,4);ctx.fillRect(gx+2+s,gy-6,1,2)}}]);
+  for(let y=y0;y<=y1;y++){let gr=0;const row=[];for(let x=x0;x<=x1;x++){if(!seen[y][x]||map[y][x])continue;const t=ter[y][x],X=x*TW,yy=y,xx=x;
+    if(t==='grass'){if(!gr)L.push([FY(y)+.6,()=>grassRow(yy,row),undefined,undefined,undefined,20]);gr=1;row.push(x);continue}
     if(t==='pod')L.push([FY(y)-1,()=>blit(POD[Math.floor(T*2+xx)%2],TX(xx),FY(yy)+1)]);
     if(thorn[y][x]>0)L.push([FY(y)-.5,()=>blit(THORN[Math.floor(T*3+xx)%2],TX(xx),FY(yy)+2)]);
-    if(fireG[y][x]>0)L.push([FY(y)+.7,()=>{for(let i=0;i<5;i++){const h=hash(xx*5+i,yy*9),fh=6+((T*9+h*10)%6),fx=X+3+i*4;ctx.fillStyle=i%2?K.f1:K.f0;ctx.fillRect(fx,FY(yy)-fh,3,fh);ctx.fillStyle=K.f2;ctx.fillRect(fx+1,FY(yy)-fh+2,1,fh-3)}}])}
+    if(fireG[y][x]>0)L.push([FY(y)+.7,()=>{for(let i=0;i<5;i++){const h=hash(xx*5+i,yy*9),fh=6+((T*9+h*10)%6),fx=X+3+i*4;ctx.fillStyle=i%2?K.f1:K.f0;ctx.fillRect(fx,FY(yy)-fh,3,fh);ctx.fillStyle=K.f2;ctx.fillRect(fx+1,FY(yy)-fh+2,1,fh-3)}}])}}
   for(const c of clutter)if(inView(Math.floor(c.x/TW),Math.floor(c.y/TH))&&seen[Math.min(MH-1,Math.floor(c.y/TH))][Math.floor(c.x/TW)])L.push([c.z,()=>drawClutter(c),c.y,on3&&p3Get(c,1)?c:undefined]);
   for(const l of lines)if(inView(Math.floor(l.x0/TW),Math.floor(l.y/TH),6))L.push([l.z,()=>drawLine(l)]);
   for(const h of hens)if(h.vis&&inView(Math.floor(h.x/TW),Math.floor(h.y/TH)))L.push([h.y+.5,()=>drawHen(h)]);
@@ -5488,12 +5547,12 @@ function render(){if(C3.main)ctx=C3.main;ctx.setTransform(1,0,0,1,0,0);ctx.fillS
   for(const a of arrows){const k=Math.min(1,a.t/.14),x=a.x1+(a.x2-a.x1)*k,y=a.y1+(a.y2-a.y1)*k;if(a.img)blit(a.img,x,y+4);else{const ang=Math.atan2(a.y2-a.y1,a.x2-a.x1);ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle=a.col;ctx.fillRect(-4,-1,a.big?10:7,a.big?2:1);ctx.fillStyle='#fff';ctx.fillRect(a.big?5:2,-1,2,2);ctx.restore()}}
   for(const l of lobs){const k=Math.min(1,l.t/.26),x=l.x1+(l.x2-l.x1)*k,y=l.y1+(l.y2-l.y1)*k-Math.sin(k*3.14)*26;blit(l.img,x,y+4)}
   ctx.lineWidth=2;for(const b of bolts){ctx.strokeStyle=b.c?b.c:b.t<.08?'#fff':'#8af';ctx.beginPath();ctx.moveTo(b.x1,b.y1);if(b.rope){ctx.lineWidth=1;ctx.lineTo(b.x2,b.y2);ctx.stroke();blit(HOOKI,b.x2,b.y2+3);ctx.lineWidth=2;continue}for(let i=1;i<6;i++){const k=i/6;ctx.lineTo(b.x1+(b.x2-b.x1)*k+(fr()-.5)*10,b.y1+(b.y2-b.y1)*k+(fr()-.5)*10)}ctx.lineTo(b.x2,b.y2);ctx.stroke()}
-  if(!cur.indoor&&!cur.dark&&(B.biome==='blossom'||B.biome==='village')){ctx.fillStyle='rgba(0,0,0,.07)';for(let i=0;i<3;i++){const cx=((T*6+i*300)%(MW*TW+400))-200,cy=(i*170+60)%(MH*TH);ctx.beginPath();ctx.ellipse(cx,cy,110,50,0,0,6.283);ctx.fill()}}
+  if(!on3)cloudShade();
   // colour grade, the hour of the day, per-tile darkness, then additive lights
   const amb0=ambient();
-  if(on3)c3Cut('A');else gradePass(vx,vy,vw,vh,amb0);
+  if(on3)c3Cut('A',(x,y,w,h)=>gradePass(x,y,w,h,amb0));else gradePass(vx,vy,vw,vh,amb0);
   const outA=state==='title'?.15:cur.dark?.8:.3+(1-amb0)*.4;
-  drawDark(x0,y0,x1,y1,outA);
+  drawDark(x0,y0,x1,y1,outA);if(on3)cloudShade();
   if(on3)c3Cut('D');
   ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;const nightK=cur.dark||cur.indoor?1:Math.max(.25,1-amb0*.85);
   for(const l of lamps){if(l.tx<x0-3||l.tx>x1+3||l.ty<y0-3||l.ty>y1+3||!seen[l.ty][l.tx])continue;const im=LT[l.k],f=.88+.12*Math.sin(T*9+l.tx*3)+.05*Math.sin(T*23+l.ty),s=1.8;ctx.globalAlpha=Math.min(1,f*nightK);ctx.drawImage(im,l.x-im.width*s/2,l.y-im.height*s/2,im.width*s,im.height*s)}
@@ -5526,7 +5585,7 @@ function render(){if(C3.main)ctx=C3.main;ctx.setTransform(1,0,0,1,0,0);ctx.fillS
     else if(hover&&inb(hover[0],hover[1])&&seen[hover[1]][hover[0]]&&!map[hover[1]][hover[0]]){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;ctx.strokeRect(hover[0]*TW+.5,hover[1]*TH+.5,TW-1,TH-1)}
     drawHoverPath();
     if(travel){ctx.strokeStyle='rgba(255,230,140,'+(.4+.3*Math.sin(T*8))+')';ctx.strokeRect(travel.x*TW+2.5,travel.y*TH+2.5,TW-5,TH-5)}}
-  if(on3){c3Pad(null);c3Compose((x,y,w,h)=>gradePass(x,y,w,h,amb0))}
+  if(on3)c3Compose();
   // screen space
   ctx.setTransform(1,0,0,1,0,0);tiltShift();ctx.textAlign='center';ctx.lineJoin='round';
   const txt=(t,X,Y,fs,col)=>{ctx.font='bold '+fs+'px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=Math.max(3,fs/5);ctx.strokeStyle='#000';ctx.strokeText(t,X,Y);ctx.fillStyle=col;ctx.fillText(t,X,Y)};
@@ -5535,8 +5594,8 @@ function render(){if(C3.main)ctx=C3.main;ctx.setTransform(1,0,0,1,0,0);ctx.fillS
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;const q=w2s(f.x,f.y);txt(f.text,q[0],q[1],fs,f.col)}ctx.globalAlpha=1;
   for(const f of flyers){const q=f.sx==null?w2s(f.x,f.y):null,X=q?q[0]:f.px,Y=q?q[1]:f.py,s=Math.max(5,SC*3);ctx.fillStyle='#7a5010';ctx.fillRect(X-s/2-1,Y-s/2-1,s+2,s+2);ctx.fillStyle='#d8a030';ctx.fillRect(X-s/2,Y-s/2,s,s);ctx.fillStyle='#fff4a0';ctx.fillRect(X-s/2,Y-s/2,s/2,s/2)}
   if(eyeT>0)drawEye();
-  if(state==='play'&&!modal){const mm=Math.max(2,Math.round(2.4*dpr)),mx=cw-MW*mm-10*dpr,my=Math.round(($('res').getBoundingClientRect().bottom+8)*dpr);uiFrame(ctx,mx,my,MW*mm,MH*mm,Math.max(1,Math.round(2*dpr)));{const qt=Math.round((my+MH*mm+12*dpr)/dpr);if(qt!==lastQT){lastQT=qt;$('quest').style.top=qt+'px'}}
-    for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(seen[y][x]){const m=map[y][x];if(m===1||m===2)continue;ctx.fillStyle=m===3?'#2a5a8a':m===4?'#8a5a3a':vis[y][x]?'#7a6a5a':'#3e342c';ctx.fillRect(mx+x*mm,my+y*mm,mm,mm)}
+  if(state==='play'&&!modal){const mm=Math.max(2,Math.round(2.4*dpr)),mx=cw-MW*mm-10*dpr,my=Math.round((pfRect('res').bottom+8)*dpr);uiFrame(ctx,mx,my,MW*mm,MH*mm,Math.max(1,Math.round(2*dpr)));{const qt=Math.round((my+MH*mm+12*dpr)/dpr);if(qt!==lastQT){lastQT=qt;$('quest').style.top=qt+'px'}}
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(miniMap(),mx,my,MW*mm,MH*mm);
     for(const e of exits){ctx.fillStyle='#c8a0ff';ctx.fillRect(mx+e.x*mm,my+e.y*mm,mm,mm)}
     for(const it of items)if(seen[it.y][it.x]&&(it.k==='chest'||it.k==='hole')){ctx.fillStyle=it.k==='hole'?'#c8a0ff':'#ffd23a';ctx.fillRect(mx+it.x*mm-1,my+it.y*mm-1,mm+2,mm+2)}
     for(const n of npcs)if(!n.gone&&!n.def.puzzle){ctx.fillStyle='#f0c040';ctx.fillRect(mx+n.x*mm,my+n.y*mm,mm,mm)}
@@ -5556,7 +5615,16 @@ function drawEye(){const k=Math.min(1,eyeT/1.5),W=Math.min(cw,ch)*.5,cx=cw/2,cy=
   const g=ctx.createRadialGradient(cx,cy,W*.05,cx,cy,W*.8);g.addColorStop(0,'rgba(255,90,20,.5)');g.addColorStop(1,'rgba(80,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
   ctx.globalAlpha=op;ctx.beginPath();ctx.ellipse(cx,cy,W*.5,W*.22*k,0,0,6.283);ctx.fillStyle='#ffb040';ctx.fill();ctx.strokeStyle='#300';ctx.lineWidth=6*dpr;ctx.stroke();
   ctx.beginPath();ctx.ellipse(cx+Math.sin(T*.7)*W*.05,cy,W*.05,W*.2*k,0,0,6.283);ctx.fillStyle='#200';ctx.fill();ctx.restore()}
-let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{update(dt);render();if(C3.active&&!B3.low){B3.slow=(B3.slow||0)*.98+(dt>.034?.02:0);if(B3.slow>.8)B3.low=1}}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
+// how long frames take. Only slowness that lasts counts, not one stutter: 60 slow frames in a row bring the sharpness down a
+// step, twice at most. If a step did not help (a phone held at 30 frames to save power, say), it is taken back and left alone.
+const PFT={a:16,n:0,l:0,s:0,was:0,off:false,g:''};
+function perfTick(t){const dt=t-PFT.l;PFT.l=t;if(dt<=0||dt>400||document.hidden)return;PFT.a+=(Math.min(dt,120)-PFT.a)*.05;PFT.n++;
+  if(state==='play'&&!QFAST&&!PFT.off){PFT.s=PFT.a>27?PFT.s+1:0;
+    if(PFT.was&&PFT.n>=90){if(PFT.a>PFT.was*.9){QSTEP--;PFT.off=true;if(!QSTEP)B3.low=0;resize()}PFT.was=0;PFT.s=0}
+    else if(!PFT.was&&PFT.s>60){PFT.s=0;B3.low=1;if(QSTEP<2&&SC>2){PFT.was=PFT.a;PFT.n=0;QSTEP++;resize()}}}
+  if(QFPS){if(!PFT.g)PFT.g=(()=>{try{const g=B3.gl,x=g&&g.getExtension('WEBGL_debug_renderer_info');return x?String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)).slice(0,60):'no 3D'}catch(e){return'?'}})();
+    const s=Math.round(1000/PFT.a)+' fps  '+PFT.a.toFixed(0)+' ms  '+cw+'x'+ch+'  x'+SC+'  '+PFT.g,f=Math.round(11*Math.max(1,dpr));ctx.setTransform(1,0,0,1,0,0);ctx.font=f+'px monospace';ctx.textAlign='left';ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,ch-f*1.7,ctx.measureText(s).width+f,f*1.7);ctx.fillStyle='#ffe28a';ctx.fillText(s,f*.5,ch-f*.5)}}
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{update(dt);render();perfTick(t)}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
 
 // the gold cut-corner frame of the interface, for things drawn on the canvas (the corner map). u = one art pixel.
 function uiFrame(c,x,y,w,h,u){const p=3*u,X=x-p,Y=y-p,W=w+2*p,H=h+2*p;
@@ -5603,13 +5671,37 @@ function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
 function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement('canvas')}if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c}
 // Every layer is drawn straight into its own canvas: `ctx` is pointed at the next one, carrying the pen's settings over.
 // (They used to be drawn on the screen and copied off it, five whole-screen copies a frame.)
-const C3NEXT={G:'U',A:'D',D:'L',L:'A2'},c3Up=n=>Math.ceil(n/128)*128;
+const c3Up=n=>Math.ceil(n/128)*128;
 function c3Pad(k,world){const o=ctx,c=k?world?c3Canvas(k,Math.max(C3.lw||0,c3Up(C3.bw)),Math.max(C3.lh||0,c3Up(C3.bh))):c3Canvas(k,cw,ch):cv,g=k?c.getContext('2d'):C3.main;if(world){C3.lw=c.width;C3.lh=c.height}
   if(k){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)}
   for(const p of['globalAlpha','globalCompositeOperation','fillStyle','strokeStyle','lineWidth','lineCap','lineJoin','font','textAlign','textBaseline','imageSmoothingEnabled'])if(g[p]!==o[p])g[p]=o[p];
   if(world)g.setTransform(1,0,0,1,-C3.bx,-C3.by);ctx=g}
-// this layer is done: on to the next
-function c3Cut(k){const n=C3NEXT[k];c3Pad(n,n!=='U')}
+// this layer is done: on to the next.
+// G ground -> laid on the screen at once, so what stands on it is drawn straight on top.
+// A (sparks, smoke, butterflies) and A2 (motes, marks, targets) are a few small things each: they are drawn straight on the
+// screen too, every stroke through the lens by itself (see c3Air), instead of as two more whole-screen layers.
+// D darkness and L light are layers. The colour grade is laid into D, and both go down in one pass.
+function c3Cut(k,gradeFn){const id=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'};C3.air=false;
+  if(k==='G'){c3Pad(null);id();c3Proj('G');return}
+  if(k==='A'){c3Pad('D',true);const c=ctx.canvas;id();ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);gradeFn(0,0,c.width,c.height);ctx.setTransform(1,0,0,1,-C3.bx,-C3.by);return}
+  if(k==='D'){c3Pad('L',true);return}
+  if(k==='L'){c3Pad(null);id();if(typeof c3Shafts==='function')c3Shafts();
+    ctx.globalCompositeOperation='multiply';c3Proj('D',true,4);ctx.globalCompositeOperation='lighter';c3Proj('L',true,3);
+    if(C3.sg&&C3.sg.length){const im=glowOf('255,190,110');for(const[X,Y,a,s]of C3.sg){const w=16*s;ctx.globalAlpha=a;ctx.drawImage(im,X-w/2,Y-w/2,w,w)}C3.sg.length=0}
+    id();c3Air()}}
+// ---- small things in the air or on the ground, drawn straight onto the screen ----
+// While C3.air is on, whatever is drawn on the screen's own pen in world coordinates is put through the lens: a sprite or a
+// box at its foot, a line or a shape point by point. The code that draws them need not know.
+const c3At=(x,y)=>{const s=c3S(y),k=Math.max(.05,(c3Y(y+1)-c3Y(y-1))/2);return[s,k,c3X(x,y)-x*s,c3Y(y)-y*k]};
+function c3Air(){C3.air=true;const g=ctx;if(g.airy)return;g.airy=1;let last=null;
+  const thru=(o,a,x,y,f,flat)=>{const N=o.getTransform(),wx=N.a*x+N.c*y+N.e,wy=N.b*x+N.d*y+N.f,P=last=c3At(wx,wy);
+    // a box lying on the ground also leans, toward the middle of the view
+    const q=flat?(wx-C3.tx)*(c3S(wy+1)-c3S(wy-1))/2:0;o.setTransform(P[0]*N.a+q*N.b,P[1]*N.b,P[0]*N.c+q*N.d,P[1]*N.d,P[0]*N.e+P[2]+q*(N.f-wy),P[1]*N.f+P[3]);const r=f.apply(o,a);o.setTransform(N);return r};
+  const W=(k,at,flat)=>{const f=g[k];g[k]=function(...a){return C3.air?thru(this,a,...at(a),f,flat):f.apply(this,a)}};
+  W('drawImage',a=>a.length>5?[a[5]+a[7]/2,a[6]+a[8]]:[a[1]+(a[3]||a[0].width)/2,a[2]+(a[4]||a[0].height)]);
+  for(const k of['fillRect','strokeRect'])W(k,a=>[a[0]+a[2]/2,a[1]+a[3]/2],true);for(const k of['fillText','strokeText'])W(k,a=>[a[1],a[2]]);
+  for(const k of['moveTo','lineTo','ellipse','arc'])W(k,a=>[a[0],a[1]]);
+  for(const k of['fill','stroke']){const f=g[k];g[k]=function(...a){if(!C3.air||!last)return f.apply(this,a);const N=this.getTransform(),P=last;this.setTransform(P[0]*N.a,P[1]*N.b,P[0]*N.c,P[1]*N.d,P[0]*N.e+P[2],P[1]*N.f+P[3]);f.apply(this,a);this.setTransform(N)}}}
 // everything that stands: drawn straight to the screen, each at its feet, at its own scale
 // Close to the lens, trees and houses are big enough to hide the hero. Anything big that stands in front of the hero and
 // covers them is drawn as usual, then what was under the hero's spot is laid back over it, soft-edged, so you see through.
@@ -5620,15 +5712,22 @@ function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]
   const k=c3Canvas('peek',H.r*2,H.r*2),g=k.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(ctx.canvas,x,y,w,h,0,0,w,h);
   g.globalCompositeOperation='destination-in';const gr=g.createRadialGradient(H.cx-x,H.cy-y,H.r*.25,H.cx-x,H.cy-y,H.r);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=gr;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';draw();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,0,0,w,h,x,y,w,h);ctx.restore()}
-function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);ctx.save();const H=c3HeroSpot();
+function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const H=c3HeroSpot();
+  // seeing the hero through something that hides them needs the standing things on a sheet of their own; that is rare, so only then
+  C3.sheet=!!H&&L.some(d=>{const fy=d[2]!=null?d[2]:d[0];if(!d[4]||fy<=H.fy+3)return false;const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return!!r&&r.sx<H.x+H.w&&H.x<r.sx+r.sw&&r.sy<H.y+H.h&&H.y<r.sy+r.sh}
+    if(fy>=H.fy+TH*9)return false;const s=c3S(fy);if(s<=0)return false;const r=d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s);return!!r&&r[0]<H.x+H.w&&H.x<r[0]+r[2]&&r[1]<H.y+H.h&&H.y<r[1]+r[3]});
+  if(C3.sheet)c3Pad('U');ctx.save();
   for(const d of L){const fy=d[2]!=null?d[2]:d[0],s=c3S(fy),ox=C3.cx-C3.tx*s,oy=c3Y(fy)-fy*s;if(s<=0)continue;
+    // what stands below the bottom edge is right against the lens, and drawn enormous: leave out whatever cannot be seen
+    if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy)-(d[5]||96)*s>ch)continue}
+    C3.vx0=-ox/s;C3.vx1=(cw-ox)/s;
     const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
     if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=b.p3?1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
       if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
       c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
     for(let i=n0;i<hits.length;i++){const h=hits[i];h.sx=h.x*s+ox;h.sy=h.y*s+oy;h.sw=h.w*s;h.sh=h.h*s}}
-  C3.fgL=0;ctx.restore();c3Pad('A',true)}
+  C3.fgL=0;ctx.restore();if(C3.sheet){c3Pad(null);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(C3.cv.U,0,0)}ctx.setTransform(1,0,0,1,0,0);c3Air()}
 // trees right in front of the lens go dark and soft, as foreground foliage does in a photograph, so the eye passes over them
 const shadeCache=new WeakMap();
 function c3Shade(im,l){let a=shadeCache.get(im);if(!a)shadeCache.set(im,a=[]);if(a[l])return a[l];const c=document.createElement('canvas'),p=2;c.width=im.width+p*2;c.height=im.height+p*2;
@@ -5664,16 +5763,8 @@ function c3Proj(k,smooth,step){const src=C3.cv[k];if(!src)return;step=step||1;ct
       if(xr>xl)ctx.drawImage(src,xl-bx,r0,xr-xl,r1-r0,C3.cx+(xl-C3.tx)*s,Y0,(xr-xl)*s,Y1-Y0)}
     r0=r1;Y0=Y1}
   ctx.imageSmoothingEnabled=false}
-// the finished frame: ground, the standing world, air, colour grade, darkness, light, then the tactics on top
-function c3Compose(gradeFn){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-  ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);
-  c3Proj('G');ctx.drawImage(C3.cv.U,0,0);c3Proj('A');
-  gradeFn(0,0,cw,ch);if(typeof c3Shafts==='function')c3Shafts();
-  c3Proj('D',true,2);
-  ctx.globalCompositeOperation='lighter';c3Proj('L',true,2);
-  if(C3.sg&&C3.sg.length){const im=glowOf('255,190,110');for(const[X,Y,a,s]of C3.sg){const w=16*s;ctx.globalAlpha=a;ctx.drawImage(im,X-w/2,Y-w/2,w,w)}ctx.globalAlpha=1;C3.sg.length=0}
-  ctx.globalCompositeOperation='source-over';
-  c3Proj('A2');ctx.restore();c3Foreground();
+// the end of the frame: the foliage right at the lens, and where everything clickable has landed
+function c3Compose(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';c3Foreground();
   // hits drawn in world layers stand where the ground under their feet lands
   for(const h of hits)if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}
   SC=c3SC;offX=c3OX;offY=c3OY}
@@ -6106,7 +6197,7 @@ function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3]
   g.globalCompositeOperation='source-over'}
 // Where each model goes in the shared picture: shelves, tallest first. On a double-density screen the models are drawn at
 // half the screen's resolution, which is still two or more dots to one art pixel, and a quarter of the work.
-function b3Cells(todo){const q=B3.q=(dpr>=2||B3.low)&&c3SC>=4?.5:1,W=c3Up(cw*q);
+function b3Cells(todo){const q=B3.q=((window.devicePixelRatio||1)>=2||B3.low)&&c3SC>=4?.5:1,W=c3Up(cw*q);
   for(const b of todo){const r=b._r;if(q<1){const x=r.sx&~1,y=r.sy&~1;r.sw=r.sx+r.sw-x+1&~1;r.sh=r.sy+r.sh-y+1&~1;r.sx=x;r.sy=y}b._a=[0,0,r.sw*q,r.sh*q]}
   let x=0,y=0,h=0;for(const b of todo.slice().sort((a,b)=>b._a[3]-a._a[3])){const a=b._a;if(x+a[2]>W){x=0;y+=h+1;h=0}a[0]=x;a[1]=y;x+=a[2]+1;h=Math.max(h,a[3])}
   const H=c3Up(y+h);B3.aw=Math.max(B3.aw||0,W);B3.ah=Math.max(B3.ah||0,H)}
@@ -6443,12 +6534,11 @@ function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.h
 function p3After(o,r){if(o.p3==='prop'){const im=frameOf(o.img,o.tx);if(o.foot)blit(o.foot,o.x,o.y+1);if(r&&im)hits.push({x:o.x-im.width/2,y:o.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
   const M=o.m3M;if(M.wins&&1-ambient()>.25){const a=Math.min(.75,(1-ambient()-.25)*1.1)*(.9+.1*Math.sin(T*7+o.x));for(const w of M.wins){const P=b3Proj(w);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(w[2]-C3.ty*B3.k)*B3.cp-(w[1]/B3.cp)*B3.sp)*.7])}}}
 // soft contact shade on the ground under every model, so nothing floats (into the ground layer, before it is laid down)
-function p3AO(x0,y0,x1,y1){const iv=(tx,ty)=>tx>=x0-3&&tx<=x1+3&&ty>=y0-2&&ty<=y1+4;
-  const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(10,8,14,1)');g.addColorStop(.55,'rgba(10,8,14,.55)');g.addColorStop(1,'rgba(10,8,14,0)');ctx.save();ctx.fillStyle=g;
+function p3AO(ctx){const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(10,8,14,1)');g.addColorStop(.55,'rgba(10,8,14,.55)');g.addColorStop(1,'rgba(10,8,14,0)');ctx.save();ctx.fillStyle=g;
   const blob=(cx,cy,rx,ry,a)=>{ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);ctx.globalAlpha=a;ctx.fillRect(-1,-1,2,2);ctx.restore()};
-  for(const p of props){if(!p.m3M||!iv(p.tx,p.ty)||!seen[p.ty][p.tx])continue;const im=frameOf(p.img,p.tx);if(im)blob(p.x,p.y-4,im.width*.62,7,.34)}
+  for(const p of props){if(!p.m3M||!seen[p.ty][p.tx])continue;const im=frameOf(p.img,p.tx);if(im)blob(p.x,p.y-4,im.width*.62,7,.34)}
   for(const c of clutter)if(c.m3M){const im=Array.isArray(c.img)?c.img[0]:c.img;if(im)blob(c.x,c.y-3,im.width*.6+2,4.5,.32)}
-  for(const b of bldgs)if(b.m3M&&iv(b.x,b.y))blob(b.px,b.py-TH*.8,b.wt*TW*.62,TH*1.6,.3);
+  for(const b of bldgs)if(b.m3M)blob(b.px,b.py-TH*.8,b.wt*TW*.62,TH*1.6,.3);
   ctx.restore()}
 
 // ================= sunbeams in the 3D camera =================

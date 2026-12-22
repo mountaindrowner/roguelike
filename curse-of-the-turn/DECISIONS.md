@@ -479,3 +479,14 @@ The user reported slow loading and slow play after the 3D work. Measured build a
 - **The title built the whole town and threw it away**: trees, ground, 3D models. Behind the title, `loadMap` now makes only the plan of the place (`plan`), which its sounds need.
 - **Slow jobs wait until the title is up**: cutting out characters (`pxDrain`), painting trees (the first places first), and compiling the shader (`b3Warm`, then one unseen draw, `b3First`, because drivers finish the work at the first draw). A loading line shows before the title.
 - **Rule:** no per-model readback in a frame, and nothing at boot that the title does not show. `getImageData` and `readPixels` belong in bakes, never in `render()`.
+
+### Second pass: what a frame asks for
+The lag was still there. This time I counted the canvas commands per frame, which are the same on every device. One frame in town was about 12,000 small rectangles and 1,800 pictures.
+- **Tall grass was 10,000 of them**, blade by blade. It is now 16 tufts painted once at 12 steps and 3 strengths of wind (`grassRow`). Grass someone stands in still bends blade by blade.
+- **Kept as pictures until they change** (`src/88b_bakes.js`): shadows of everything that stands still (redone every 6 game minutes, or when the place changes), soft shade under models, shore foam, the corner map. The darkness veil (`drawDark`) is kept until sight or the hour changes.
+- **Not drawn at all:** wall rows with no wall in them (every row in town), and anything below the bottom edge of the 3D view, where trees come out 18 times their size.
+- **Fewer whole-screen passes.** Standing things go straight onto the screen, with a separate sheet only when the hero is behind something (`C3.sheet`). The colour grade is laid into the darkness and both go down as one multiply. Sparks, smoke, butterflies, motes and tile marks are no longer layers: each stroke goes through the lens by itself (`c3Air`), so the code that draws them is unchanged.
+- **The canvas is capped at about 2.1 million dots** (`resize`). `SC` stays a whole number and the view stays the same; only the dots per art pixel come down. A big Retina window was over 5 million.
+- **It steps down by itself.** If frames in play stay over 27 ms for 60 frames in a row, `SC` drops by one, twice at most, for this session (`perfTick`). One stutter does not count, and a step that did not help is taken back. Menu > Display has Fast graphics (always the lowest) and Show speed (frames per second, canvas size, graphics chip).
+- **Trees are only painted ahead behind the title.** They used to be painted in play, a stutter each.
+- **Rule:** count before guessing. A frame should ask for hundreds of things. Anything made of many strokes that barely changes gets a picture.
