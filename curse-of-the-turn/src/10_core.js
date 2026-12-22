@@ -4,7 +4,8 @@
 // (town, kit and ground textures); everything below is the game.
 // Ground tiles are foreshortened (24x18) and walls stand up 12px.
 // ===================================================================
-const TW=24,TH=12,WH=16,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const TW=24,TH=12,WH=16,cv=document.getElementById('cv'),$=id=>document.getElementById(id);
+let ctx=cv.getContext('2d');// the 3D camera points this at one of its layers while that layer is being drawn
 let MW=40,MH=30;
 let rnd=rng(Date.now()|0);
 const R=n=>Math.floor(rnd()*n),rr=(a,b)=>a+R(b-a+1),pick=a=>a[R(a.length)],chance=p=>rnd()<p,fr=Math.random;

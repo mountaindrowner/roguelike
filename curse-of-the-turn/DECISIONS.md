@@ -470,3 +470,12 @@ The user asked for a logic pass on the buildings: perspective, views, fronts, do
 - **Behind a house, the house turns to glass** (`b3Fade`, 42%). The old soft hole made the hero look pasted on the front wall.
 - **Pointing at a building asks the model** (`b3Over`, `b3DoorHit`), not the ground tile under the pointer. Clicking a door walks you to it and in; clicking a wall or roof describes the building. Before, clicking a door opened a description and clicking a roof sent you to the meadow behind it.
 - **Nothing that matters is hidden.** Moved out from behind houses: the skull totem, Old Wick, four lamps, the three stalls, and one crate. Pebble's House is one row further south. `tools/maps.py` and `src/69_rows.js` were changed together.
+
+## Speed: where the slowness came from, and what must stay true
+The user reported slow loading and slow play after the 3D work. Measured build against build: a frame in Tumbledown had gone from 32 ms to over 80, and the Petal Road from 29 to about 81 (software rendering; the ratio is what matters). Loading had grown too.
+- **Models were read back one at a time.** Every building and prop in view was drawn on the graphics chip and then read back to the CPU by itself, about 25 times a frame while walking, and the game waited each time. Now all of them are drawn into one shared picture, each in its own cell (`b3Cells`), and copied across once.
+- **Models are drawn at half resolution on double-density screens** (`B3.q`), when an art pixel is 4 or more screen dots. That is a quarter of the work and looks the same. Other screens do this only if frames stay slow (`B3.low`).
+- **Five whole-screen copies a frame are gone.** Each layer of the 3D camera is now drawn straight into its own canvas: `ctx` is pointed at it (`c3Pad`). So `ctx` is a `let`, and code that wants what has just been drawn must use `ctx.canvas`, not `cv`.
+- **The title built the whole town and threw it away**: trees, ground, 3D models. Behind the title, `loadMap` now makes only the plan of the place (`plan`), which its sounds need.
+- **Slow jobs wait until the title is up**: cutting out characters (`pxDrain`), painting trees (the first places first), and compiling the shader (`b3Warm`, then one unseen draw, `b3First`, because drivers finish the work at the first draw). A loading line shows before the title.
+- **Rule:** no per-model readback in a frame, and nothing at boot that the title does not show. `getImageData` and `readPixels` belong in bakes, never in `render()`.

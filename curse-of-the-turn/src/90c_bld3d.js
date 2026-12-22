@@ -30,9 +30,16 @@ function b3Lamps(todo){const dk=typeof ambient==='function'?1-ambient():0;if(dk<
 
 
 // ---------- the GL side ----------
-function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
-  try{const c=document.createElement('canvas');c.width=8;c.height=8;
-    const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return false;
+// The shader takes the graphics driver a while to compile, so it is handed over while the title is up and collected when it is
+// ready (or when the first place is entered, whichever comes first).
+function b3Warm(){if(B3.ok!==null||B3.pre)return;try{b3Shaders()}catch(e){return}if(!B3.pre)return;const x=B3.pre.gl.getExtension('KHR_parallel_shader_compile'),t0=performance.now();
+  const go=()=>{if(B3.ok!==null)return;const w=performance.now()-t0;if(x?B3.pre.gl.getProgramParameter(B3.pre.pr,x.COMPLETION_STATUS_KHR)||w>15000:w>2500){if(b3Init())b3First()}else setTimeout(go,120)};setTimeout(go,120)}
+// a driver finishes its work on a shader at the first thing drawn with it: draw one small wall now, unseen
+function b3First(){const gl=B3.gl,M={g:{},vs:[],ref:[4,4,-9],bufs:[]};b3Q(M,'stone',[0,0,8],[8,0,8],[8,8,8],[0,8,8],8,8,{});const a=new Float32Array(M.g.stone),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
+  gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run({bufs:[{t:'stone',buf,n:a.length/14}]});
+  const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0);gl.deleteBuffer(buf)}
+function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height=8;
+    const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return;
     const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;attribute vec3 aN;attribute float aMt;
 uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
@@ -96,9 +103,11 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   if(m>2.5&&m<3.5)col=mix(col,vec3(.72,.84,.96)*(uAmb+uSunC*.4),.24*uDay*pane);}
  for(int i=0;i<12;i++){if(float(i)>=uNL)break;vec3 d=uL[i].xyz-vW;float r2=dot(d,d),q=uL[i].w*uL[i].w;col+=a*uLC[i]*(q/(q+r2))*max(.2,dot(n,normalize(d)));}
  gl_FragColor=vec4(col,1.);}`;
-    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
-    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+    const pr=gl.createProgram(),sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(pr,o);return o};
+    const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);gl.linkProgram(pr);B3.pre={gl,c,pr,v,f}}
+function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
+  try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
     for(const n of['aP','aT','aE','aS','aN','aMt'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();B3.ok=true}
@@ -380,32 +389,37 @@ function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)retur
   c.width=Math.round(im0.width*f);c.height=Math.round(im0.height*f);const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im0,0,0,c.width,c.height);return c}
 
 // ---------- the 3D camera's view of a model: drawn live into the stack of standing things ----------
-// Reading a GL picture back costs far more than drawing it, so every house in view is drawn first, in as few passes as
-// possible (houses whose boxes overlap on screen go into separate passes), and each pass is read back once. The stack of
-// standing things then lays each house down from its pass at its own turn, so people still walk in front and behind.
+// Every model in view is drawn once into one shared picture, each in its own cell, and that picture is taken across to the
+// 2D side in a single copy that stays on the graphics chip. (Reading each model back by itself, some 25 a frame, made the
+// whole game wait every time.) The stack of standing things then lays each model down from its cell at its own turn, so
+// people still walk in front and behind.
 function b3Proj(p){const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
 function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
   for(const p of M.vx?M.vs.concat(M.vx):M.vs){const q=b3Proj(p);if(!q)return null;if(q[0]<X0)X0=q[0];if(q[0]>X1)X1=q[0];if(q[1]<Y0)Y0=q[1];if(q[1]>Y1)Y1=q[1]}
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
-const b3Hit=(a,b)=>a.sx<b.sx+b.sw&&b.sx<a.sx+a.sw&&a.sy<b.sy+b.sh&&b.sy<a.sy+a.sh;
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
   for(const b of todo)b3Dyn(b.m3M);const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
   const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,cw,ch,Lt.key,lamps.length].join(',')+'|'+todo.map(b=>b._id||(b._id=++B3.ids)).join(',');
-  if(key===B3.key){gl0.viewport(0,0,cw,ch);gl0.uniform1f(B3.L.uM,0);gl0.uniform4f(B3.L.uC,C3.F,C3.D,C3.cx,C3.cy);gl0.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl0.uniform2f(B3.L.uV,cw,ch);
-    for(const b of todo)if(b.m3M.dyn){b._p=b._pk;gl0.clear(gl0.COLOR_BUFFER_BIT|gl0.DEPTH_BUFFER_BIT);b3Run(b.m3M);b3Read(b)}else b._p=b._pk;return}
-  B3.key=key;const passes=[];for(const b of todo){let P=passes.find(P=>!P.some(o=>b3Hit(o._r,b._r)));if(!P)passes.push(P=[]);P.push(b)}
-  const gl=B3.gl,c=B3.cv;if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}gl.viewport(0,0,cw,ch);
-  gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uC,C3.F,C3.D,C3.cx,C3.cy);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,cw,ch);
-  // a pass's models never overlap on screen, so they are drawn together; then each model's own box is read straight back
-  // (readPixels of a small box is cheap, where copying the GL canvas as an image costs a whole-canvas snapshot every pass)
-  gl.disable(gl.SCISSOR_TEST);passes.forEach((P,i)=>{gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);for(const b of P){b3Run(b.m3M);b._p=i}
-    for(const b of P){b._pk=i;b3Read(b)}})}
-function b3Read(b){const gl=B3.gl,r=b._r,n=r.sw*r.sh*4,g=c3Canvas('B'+b._p,cw,ch).getContext('2d');if(!B3.px||B3.px.length<n)B3.px=new Uint8Array(n*1.5|0);
-  gl.readPixels(r.sx,ch-r.sy-r.sh,r.sw,r.sh,gl.RGBA,gl.UNSIGNED_BYTE,B3.px);const im=g.createImageData(r.sw,r.sh),row=r.sw*4;
-  for(let y=0;y<r.sh;y++)im.data.set(B3.px.subarray((r.sh-1-y)*row,(r.sh-y)*row),y*row);g.putImageData(im,r.sx,r.sy)}
-function b3Draw(b){const r=b._r;if(!r)return null;const k=C3.cv['B'+b._p];if(!k)return null;
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,r.sx,r.sy,r.sw,r.sh,r.sx,r.sy,r.sw,r.sh);ctx.restore();return r}
+  const gl=B3.gl,still=key===B3.key;let draw=todo;
+  if(still)draw=todo.filter(b=>b.m3M.dyn);else{B3.key=key;b3Cells(todo)}
+  if(!draw.length)return;const c=B3.cv,q=B3.q;if(c.width!==B3.aw||c.height!==B3.ah){c.width=B3.aw;c.height=B3.ah}
+  gl.viewport(0,0,B3.aw,B3.ah);gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,B3.aw,B3.ah);gl.enable(gl.SCISSOR_TEST);
+  if(!still){gl.scissor(0,0,B3.aw,B3.ah);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
+  // each model in its own cell, through the lens shifted so that its place on the screen falls on the cell
+  for(const b of draw){const r=b._r,a=b._a;gl.scissor(a[0],B3.ah-a[1]-a[3],a[2],a[3]);if(still)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform4f(B3.L.uC,C3.F*q,C3.D,(C3.cx-r.sx)*q+a[0],(C3.cy-r.sy)*q+a[1]);b3Run(b.m3M)}
+  gl.disable(gl.SCISSOR_TEST);const k=c3Canvas('B',B3.aw,B3.ah),g=k.getContext('2d');g.globalCompositeOperation='copy';
+  if(!still)g.drawImage(c,0,0);else for(const b of draw){const a=b._a;g.save();g.beginPath();g.rect(a[0],a[1],a[2],a[3]);g.clip();g.drawImage(c,a[0],a[1],a[2],a[3],a[0],a[1],a[2],a[3]);g.restore()}
+  g.globalCompositeOperation='source-over'}
+// Where each model goes in the shared picture: shelves, tallest first. On a double-density screen the models are drawn at
+// half the screen's resolution, which is still two or more dots to one art pixel, and a quarter of the work.
+function b3Cells(todo){const q=B3.q=(dpr>=2||B3.low)&&c3SC>=4?.5:1,W=c3Up(cw*q);
+  for(const b of todo){const r=b._r;if(q<1){const x=r.sx&~1,y=r.sy&~1;r.sw=r.sx+r.sw-x+1&~1;r.sh=r.sy+r.sh-y+1&~1;r.sx=x;r.sy=y}b._a=[0,0,r.sw*q,r.sh*q]}
+  let x=0,y=0,h=0;for(const b of todo.slice().sort((a,b)=>b._a[3]-a._a[3])){const a=b._a;if(x+a[2]>W){x=0;y+=h+1;h=0}a[0]=x;a[1]=y;x+=a[2]+1;h=Math.max(h,a[3])}
+  const H=c3Up(y+h);B3.aw=Math.max(B3.aw||0,W);B3.ah=Math.max(B3.ah||0,H)}
+function b3Draw(b){const r=b._r,a=b._a,k=C3.cv.B;if(!r||!a||!k)return null;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(k,a[0],a[1],a[2],a[3],r.sx,r.sy,r.sw,r.sh);ctx.restore();return r}
 
 // ---------- walking behind a building ----------
 // A house that stands between the lens and the hero turns to glass while they are behind it: the whole house, so it is

@@ -79,6 +79,7 @@ cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[
   if(tx===P.x&&ty===P.y)return;startTravel(tx,ty,null);tStep=0});
 addEventListener('pointerdown',e=>{if(pinned&&!$('info').contains(e.target)&&e.target!==cv)hideInfo()});
 // boot
-toTitle();music();requestAnimationFrame(loop);
+// one frame is let through first, so the loading line is on screen while the title is carved
+requestAnimationFrame(()=>setTimeout(()=>{toTitle();music();requestAnimationFrame(t=>{loop(t);const b=$('bootMsg');if(b)b.remove()})},0));
 window.__game={get state(){return state},get cur(){return cur},get P(){return P},get party(){return party},get inv(){return inv},get flags(){return flags},get qs(){return qs},get mons(){return mons},get npcs(){return npcs},get dlg(){return dlg},get clock(){return clock},get combat(){return combat},
   act,newGame,loadMap,goMap,choose,talkTo,undo,useSlot,confirmTarget,joinParty,spend,openPanel,closePanel,finishType,questTick,set:(k,v)=>{flags[k]=v},give:(k,n)=>{inv.mat[k]=(inv.mat[k]||0)+n},tp:(x,y)=>{P.x=P.rx=x;P.y=P.ry=y;fov()}};

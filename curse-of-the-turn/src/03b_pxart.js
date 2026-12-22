@@ -9,7 +9,12 @@ const PX={};
 const PX_MON={slinger:'slinger',snag:'snag',knight:'knight'};
 const PX_NPC={pip:'dwarf',tin:'gnome',grub:'grub',nettle:'nettle',bramble:'bramble',fennel:'fennel',snout:'snout',pebble:'pebble',wick:'wick',dimble:'dimble',marigold:'marigold',dunnet:'dunnet',lark:'lark',quill:'quill',tess:'tess',thorne:'thorne',vale:'vale',sorrel:'sorrel'};
 function pxLoad(){if(typeof PXD==='undefined')return;
-  for(const id in PXD){const D=PXD[id],im=new Image();im.onload=()=>{try{pxBuild(id,D,im)}catch(e){console.warn('px',id,e)}};im.src=D.src}}
+  for(const id in PXD){const D=PXD[id],im=new Image();im.onload=()=>{if(PXQ)PXQ.push([id,D,im]);else pxDrain(0,[[id,D,im]])};im.src=D.src}}
+// cutting a painted character into its frames takes a moment, and there are many: they wait until the title is up, then are
+// done a few at a time behind it. Walking into a place finishes whatever is left at once (ms = 0: no limit).
+let PXQ=[];
+function pxDrain(ms,q){q=q||PXQ;if(!q)return;const t=performance.now();while(q.length&&(!ms||performance.now()-t<ms)){const[id,D,im]=q.shift();try{pxBuild(id,D,im)}catch(e){console.warn('px',id,e)}}
+  if(ms){if(q.length)setTimeout(()=>pxDrain(ms),30);else PXQ=null}}
 function pxBuild(id,D,im){let L=0,R=0,U=0,B=0;
   for(const k in D.fr)for(const[,,w,h,dx,dy]of D.fr[k]){L=Math.max(L,-dx);R=Math.max(R,dx+w);U=Math.max(U,-dy);B=Math.max(B,dy+h)}
   const half=Math.ceil(Math.max(L,R)),W=half*2,H=Math.ceil(U+B),fp=Math.ceil(B);

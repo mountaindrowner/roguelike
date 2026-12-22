@@ -21,12 +21,14 @@ function ms(id){return mstates[id]||(mstates[id]={dead:{},open:{},used:{},took:{
 let pathTiles=[];
 function loadMap(id,at,keepParty){
   const def=MAPS[id];if(!def){console.error('no map',id);return}
+  // behind the title only the plan of the place is needed (its sounds, who is where): nothing of it is seen, so none of it is painted
+  const plan=state==='title';if(!plan){pxDrain(0);PXQ=null}
   cur=def;B=BIO[def.bio];floor=def.tier||1;const rows=def.rows;MH=rows.length;MW=Math.max(...rows.map(r=>r.length));
   map=grid(0);ter=grid(0);fireG=grid(0);smoke=grid(0);thorn=grid(0);traps=[];seen=grid(def.dark?0:1);lamps=[];props=[];fprops=[];mons=[];items=[];npcs=[];bldgs=[];exits=[];trees=[];pathTiles=[];rooms=[];
   const st=ms(id),r0=rng(hashStr(id));let mi=0;
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=rows[y][x]||'#';const g=def.legend&&def.legend[ch]||GLYPH[ch]||{};
     if(g.m)map[y][x]=g.m;if(g.t)ter[y][x]=g.t;if(g.path)pathTiles.push([x,y]);if(g.under)ter[y][x]=g.under;if(g.upath)pathTiles.push([x,y]);
-    if(g.m===2){const t=treeOf(g.tree||B.tree,x,y);if(t)trees.push({img:t,x:TX(x)+((r0()*6)|0)-3,y:FY(y)+2,tx:x,ty:y,ph:r0()*6})}
+    if(g.m===2&&!plan){const t=treeOf(g.tree||B.tree,x,y);if(t)trees.push({img:t,x:TX(x)+((r0()*6)|0)-3,y:FY(y)+2,tx:x,ty:y,ph:r0()*6})}
     if(g.spr==='fence')props.push({img:FENCE,kind:'fence',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0,flat:1});
     if(g.spr==='crate')props.push({img:CRATE,kind:'crate',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0});
     if(g.mon){const mid='m'+(mi++);if(!st.dead[mid]){const m=spawn(g.mon,x,y,g.elite);m.mid=mid;m.pack=g.pack||null;m.unique=g.unique}}
@@ -38,18 +40,18 @@ function loadMap(id,at,keepParty){
     if(g.hole)items.push(Object.assign({k:'hole',x,y},g.hole));
     if(g.lamp)lamps.push({x:TX(x),y:TY(y)-10,k:g.lamp,tx:x,ty:y,r:g.r||4})}
   for(const b of def.bld||[]){const img=typeof b.s==='string'?S[b.s]:b.s,im=Array.isArray(img)?img[0]:img,wt=b.w||Math.max(1,Math.round((im.width-6)/TW)),dep=b.dep||2,x0=b.x-Math.floor((wt-1)/2);
-    const o=Object.assign({img,x0,y0:b.y-dep+1,wt,dep,px:TX(b.x)+(wt%2?0:12)+(b.dx||0),py:FY(b.y)+3+(b.dy||0)},b);if(b.m3&&typeof bld3Sprite==='function'){const sp=bld3Sprite(o);if(sp)o.img=sp}o.doorX=o.m3M?TX(o.x):o.px;bldgs.push(o);
+    const o=Object.assign({img,x0,y0:b.y-dep+1,wt,dep,px:TX(b.x)+(wt%2?0:12)+(b.dx||0),py:FY(b.y)+3+(b.dy||0)},b);if(b.m3&&!plan&&typeof bld3Sprite==='function'){const sp=bld3Sprite(o);if(sp)o.img=sp}o.doorX=o.m3M?TX(o.x):o.px;bldgs.push(o);
     for(let y=o.y0;y<=b.y;y++)for(let x=x0;x<x0+wt;x++)if(inb(x,y))map[y][x]=4;
     if(b.door)for(const y of[b.y+1,b.y+2])if(inb(b.x,y)&&ter[y][b.x]==='grass')ter[y][b.x]=0;// a doorstep is trodden bare
     if(b.lit)lamps.push({x:o.px,y:o.py-20,k:'w',tx:b.x,ty:b.y+1,r:3})}
   for(const n of NPCS)if(n.map===id&&(!n.when||n.when()))placeNpc(n);
-  if(def.decor)decorate(def.decor,r0);
+  if(def.decor&&!plan)decorate(def.decor,r0);
   // where to stand
   let sp=(def.spawns||{})[at]||def.spawns&&def.spawns.start||[1,1];
   if(Array.isArray(at))sp=at;
   placeParty(sp[0],sp[1]);
   wisps=[];const wn=def.wisps!=null?def.wisps:4;for(let i=0;i<wn;i++){let x,y,t=0;do{x=rr(1,MW-2);y=rr(1,MH-2);t++}while(map[y][x]&&t<50);wisps.push({x:TX(x),y:TY(y),tx:TX(x),ty:TY(y),ph:fr()*6,home:[x,y]})}
-  livedInit();assetsInit();buildLayer();amb=[];life=[];placeReverb();
+  if(!plan){livedInit();assetsInit();buildLayer()}amb=[];life=[];placeReverb();
   if(def.onLoad)def.onLoad();
   combat=false;for(const h of party)h.nt=clock;fov();
   if(state==='title'){}else if(!st.seen){st.seen=1;if(THR.cross===2)THR.sub=def.sub||'';else later(.35,()=>bigText(def.name,'#ffd877',def.sub||'','A NEW PLACE'));if(def.firstVisit)later(.8,def.firstVisit)}
@@ -58,7 +60,8 @@ function loadMap(id,at,keepParty){
 // trees are painted procedurally and each painting is slow (~20ms), so every kind keeps a pool of variations
 const TREEPOOL=new Map(),TREE_VARS=16;
 function treeOf(gen,x,y){if(!gen)return null;let pool=TREEPOOL.get(gen);if(!pool){pool=[];TREEPOOL.set(gen,pool)}const i=(hash(x*7+3,y*13+5)*TREE_VARS|0)%TREE_VARS;if(!pool[i])pool[i]=gen(i);return pool[i]}
-function warmTrees(){const gens=[];for(const k in BIO)if(typeof BIO[k].tree==='function')gens.push(BIO[k].tree);for(const id in MAPS){const L=MAPS[id].legend||{};for(const c in L)if(L[c]&&typeof L[c].tree==='function')gens.push(L[c].tree)}
+function warmTrees(){const gens=[];for(const id of['road','town']){const t=MAPS[id]&&BIO[MAPS[id].bio].tree;if(typeof t==='function'&&!gens.includes(t))gens.push(t)}// the first places anyone sees come first
+  for(const k in BIO)if(typeof BIO[k].tree==='function'&&!gens.includes(BIO[k].tree))gens.push(BIO[k].tree);for(const id in MAPS){const L=MAPS[id].legend||{};for(const c in L)if(L[c]&&typeof L[c].tree==='function')gens.push(L[c].tree)}
   const jobs=[];for(const g of gens)for(let i=0;i<TREE_VARS;i++)jobs.push([g,i]);const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),30));
   const step=dl=>{while(jobs.length&&dl.timeRemaining()>4){const[g,i]=jobs.shift();let pool=TREEPOOL.get(g);if(!pool){pool=[];TREEPOOL.set(g,pool)}if(!pool[i])pool[i]=g(i)}if(jobs.length)idle(step)};idle(step)}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}

@@ -23,20 +23,26 @@ function w2s(x,y){return C3.active?[c3X(x,y),c3Y(y)]:[x*SC+offX,y*SC+offY]}
 // how much world the lens sees around its target: the camera clamp and the layer size come from this
 function c3Extent(){const[xl,yt]=c3Inv(0,0),[xb,yb]=c3Inv(0,ch);return{hwT:C3.tx-xl,hwB:C3.tx-xb,dyT:C3.ty-yt,dyB:yb-C3.ty}}
 
-// ---- a frame: the main canvas is used as a scratch pad for each world layer, then everything is composed onto it ----
+// ---- a frame: each world layer is drawn into its own canvas, then everything is composed onto the screen ----
 let c3SC=0,c3OX=0,c3OY=0;
 function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
   const[xl,yt]=c3Inv(0,0),[xr]=c3Inv(cw,0),[,yb]=c3Inv(0,ch),m=TW*2;
   C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);C3.bw=Math.min(cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(ch,Math.ceil(yb-yt+WH+m*2));
   // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
   c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
-  ctx.setTransform(1,0,0,1,-C3.bx,-C3.by);ctx.clearRect(C3.bx,C3.by,cw,ch);ctx.fillStyle='#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
+  C3.main=ctx;c3Pad('G',true);ctx.fillStyle='#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
   const x0=Math.max(0,Math.floor(C3.bx/TW)-1),y0=Math.max(0,Math.floor(C3.by/TH)-1),x1=Math.min(MW-1,Math.ceil((C3.bx+C3.bw)/TW)+1),y1=Math.min(MH-1,Math.ceil((C3.by+C3.bh)/TH)+4);
   return[x0,y0,x1,y1]}
 function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement('canvas')}if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c}
-// lift what was drawn into a layer, and wipe the pad
-function c3Cut(k){const c=c3Canvas(k,C3.bw,C3.bh),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(cv,0,0,C3.bw,C3.bh,0,0,C3.bw,C3.bh);
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);ctx.restore()}
+// Every layer is drawn straight into its own canvas: `ctx` is pointed at the next one, carrying the pen's settings over.
+// (They used to be drawn on the screen and copied off it, five whole-screen copies a frame.)
+const C3NEXT={G:'U',A:'D',D:'L',L:'A2'},c3Up=n=>Math.ceil(n/128)*128;
+function c3Pad(k,world){const o=ctx,c=k?world?c3Canvas(k,Math.max(C3.lw||0,c3Up(C3.bw)),Math.max(C3.lh||0,c3Up(C3.bh))):c3Canvas(k,cw,ch):cv,g=k?c.getContext('2d'):C3.main;if(world){C3.lw=c.width;C3.lh=c.height}
+  if(k){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)}
+  for(const p of['globalAlpha','globalCompositeOperation','fillStyle','strokeStyle','lineWidth','lineCap','lineJoin','font','textAlign','textBaseline','imageSmoothingEnabled'])if(g[p]!==o[p])g[p]=o[p];
+  if(world)g.setTransform(1,0,0,1,-C3.bx,-C3.by);ctx=g}
+// this layer is done: on to the next
+function c3Cut(k){const n=C3NEXT[k];c3Pad(n,n!=='U')}
 // everything that stands: drawn straight to the screen, each at its feet, at its own scale
 // Close to the lens, trees and houses are big enough to hide the hero. Anything big that stands in front of the hero and
 // covers them is drawn as usual, then what was under the hero's spot is laid back over it, soft-edged, so you see through.
@@ -44,7 +50,7 @@ function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leade
   const X=c3X(TX(h.rx),fy),Y=c3Y(fy),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
 function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]&&rect[1]<H.y+H.h&&H.y<rect[1]+rect[3];if(!ov){draw();return}
   const x=Math.max(0,H.cx-H.r),y=Math.max(0,H.cy-H.r),w=Math.min(cw,H.cx+H.r)-x,h=Math.min(ch,H.cy+H.r)-y;if(w<=0||h<=0){draw();return}
-  const k=c3Canvas('peek',H.r*2,H.r*2),g=k.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(cv,x,y,w,h,0,0,w,h);
+  const k=c3Canvas('peek',H.r*2,H.r*2),g=k.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(ctx.canvas,x,y,w,h,0,0,w,h);
   g.globalCompositeOperation='destination-in';const gr=g.createRadialGradient(H.cx-x,H.cy-y,H.r*.25,H.cx-x,H.cy-y,H.r);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=gr;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';draw();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,0,0,w,h,x,y,w,h);ctx.restore()}
 function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);ctx.save();const H=c3HeroSpot();
@@ -55,8 +61,7 @@ function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);ctx.save();const 
       c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
     for(let i=n0;i<hits.length;i++){const h=hits[i];h.sx=h.x*s+ox;h.sy=h.y*s+oy;h.sw=h.w*s;h.sh=h.h*s}}
-  C3.fgL=0;ctx.restore();const U=c3Canvas('U',cw,ch),g=U.getContext('2d');g.clearRect(0,0,cw,ch);g.drawImage(cv,0,0);
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);ctx.restore()}
+  C3.fgL=0;ctx.restore();c3Pad('A',true)}
 // trees right in front of the lens go dark and soft, as foreground foliage does in a photograph, so the eye passes over them
 const shadeCache=new WeakMap();
 function c3Shade(im,l){let a=shadeCache.get(im);if(!a)shadeCache.set(im,a=[]);if(a[l])return a[l];const c=document.createElement('canvas'),p=2;c.width=im.width+p*2;c.height=im.height+p*2;
