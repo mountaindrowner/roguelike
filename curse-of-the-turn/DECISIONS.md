@@ -440,3 +440,21 @@ I said qualia comes in three kinds: life (things that move on their own), form (
 - **Sunbeams.** Soft slanted shafts of light hang in the air on the sun's side. They are faint at noon and strong and gold when the sun is low, drift slowly, and fade before the bottom of the screen where the player is.
 - The still-camera cache now also redraws when the hour moves on (every three game minutes) or the number of lights changes.
 - Frame time in the software test browser: 72 ms in 3D, up from 59 ms, against 30 ms flat.
+
+## Wear and weathering on the 3D models
+The user asked for an outer layer of finishing detail: moss, wear, weathering.
+- **How it's done.** In the model shader (`src/90c_bld3d.js`), before the light, so wear takes the sun and lamplight like the paint under it. No texture was repainted, so every model gets it, including any made later.
+  - It is placed per model pixel from where that pixel is in the world. The grid follows each face, slopes included, so the wear stays crisp pixel art and runs on across neighbouring faces.
+  - A slow large-scale noise makes some stretches of town more worn than others.
+- **What each surface is made of decides what happens to it.** More textures are now tagged: doors, shutters, signs, crates, barrels and logs are wood; thatch and straw; cloth (awnings, banners, canvas, sails, sacks); clay and bone.
+  - **Everything:** mud splashed up the bottom few pixels, with a ragged top.
+  - **Stone, tile, wood, clay:** corners and edges worn pale in places, and moss tufts with ragged pixel edges on what faces the sky (roofs, ledges, the well rim, the tops of walls, rails and crates).
+  - **Walls and posts:** green creeping up from the foot.
+  - **Stone, tile, clay:** pale yellow-green and rust-orange lichen freckles.
+  - **Masonry and plaster:** hairline cracks in some stretches; rain streaks down from the top; ivy climbing some walls in ragged columns, thinning to a few leaves at its top.
+  - **Wood:** greys toward silver where sun and rain reach it most, and rots darker at the foot.
+  - **Iron:** rust blotches, specks and drips. The sun glint now skips the rusted parts.
+  - **Thatch:** dark sodden clumps.
+  - **Cloth:** faded by the sun on top and water-marked low down.
+- The fragment shader now asks for high precision where the device has it, and uses a hash that does not rely on `sin`, so the patterns hold on phones.
+- Frame time in the software test browser: 64 ms in 3D (39 ms flat), about the same as before.

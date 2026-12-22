@@ -5684,7 +5684,10 @@ function c3Foreground(){if(!trees.length||cur.indoor||cur.dark)return;const sB=c
 const B3={ok:null,gl:null,cv:null,pr:null,L:{},tex:{},sp:TH/TW,cp:Math.sqrt(1-(TH/TW)*(TH/TW)),k:TW/TH,mesh:new Map(),ids:0,key:''};
 const B3SUN=(()=>{const x=-.4,y=.75,z=.6,l=Math.hypot(x,y,z);return[x/l,y/l,z/l]})();
 // what each paint is made of: 1 iron, 2 water, 3 glass, 4 glazed (tile, slate), 5 masonry and plaster (moss, rain streaks), 6 wood (less so)
-const B3MAT={p_iron:1,p_bars:1,p_water:2,win:3,winS:3,tile:4,slate:4,stone:5,stoneD:5,plaster:5,boardW:5,wattle:5,planks:6,wood:6,woodL:6,shingle:6,boardW2:5};
+// 7 thatch and straw, 8 cloth (fades and stains), 9 clay and bone (lichen)
+const B3MAT={p_iron:1,p_bars:1,p_water:2,win:3,winS:3,tile:4,slate:4,ridge:4,stone:5,stoneD:5,plaster:5,boardW:5,wattle:5,forge:5,
+  planks:6,wood:6,woodL:6,shingle:6,door:6,doorH:6,doorO:6,shut:6,sign:6,logs:6,p_crate:6,p_barrel:6,p_kegs:6,p_wheel:6,p_bark:6,p_logE:6,
+  thatch:7,p_hay:7,p_straw:7,p_wicker:7,canvas:8,banner:8,flap:8,sail:8,p_awn:8,p_val:8,p_cloth:8,p_sack:8,p_pot:9,p_skull:9,p_bone:9};
 const b3n=v=>{const l=Math.hypot(v[0],v[1],v[2]);return v.map(x=>x/l)},b3mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
 // the light of the hour: the sun swings from east to west and is low, long and gold at either end; by night a cool moon.
 // Overall brightness stays near what it was, because the scene's own grade and darkness already do the dimming.
@@ -5709,28 +5712,65 @@ function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
     const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;attribute vec3 aN;attribute float aMt;
 uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
-void main(){vT=aT;vE=aE;vS=aS;vH=aP.y;vN=aN;vW=aP;vMt=aMt;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
+void main(){vT=aT;vE=aE;vS=aS;vH=aP.y*uC2.w;vN=aN;vW=vec3(aP.x,vH,aP.z);vMt=aMt;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
  if(uM>.5){float X=aP.x-uO.x,Y=aP.z*sp-aP.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
  else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(aP.x-uC2.x)/d,Y=uC.w-uC.x*(aP.y-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
     // flat light per face, and a dark line one texel in from every edge: the outline pixel art has, in 3D
     // light: the hour's sun (its angle and colour) over a sky fill; lamps and lit windows near by; a glint off iron, water and glass;
-    // masonry and wood greened at the foot and streaked by rain; and the dark line one texel in from every edge
-    const fs=`precision mediump float;uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform vec4 uL[12];uniform vec3 uLC[12];
+    // and before the light, the wear of years laid on the paint by what each surface is made of (see b3 weathering in DECISIONS.md).
+    // Wear is placed per model pixel from where the pixel is in the world, so it stays crisp and runs on across neighbouring faces.
+    const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform vec4 uL[12];uniform vec3 uLC[12];
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
-float hs(float x){return fract(sin(x*12.9898)*43758.5453);}
+float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
+bool is(float m,float k){return abs(m-k)<.5;}
 void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
  if(vS>1.9){gl_FragColor=vec4(c.rgb*1.12,1.);return;}
- float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));vec3 n=normalize(vN);
- vec3 lit=vS<0.?(uAmb+uSunC*max(0.,dot(n,uSun)))*(-vS):uFix*vS;vec3 col=c.rgb*lit;
+ float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));vec3 n=normalize(vN);float m=vMt,h=vH,up=n.y;
+ vec2 uv=abs(n.y)>.92?vec2(vW.x,vW.z*.5):abs(n.x)>abs(n.z)?vec2(vW.z*.5,vW.y-vW.x*sign(n.x)*step(.2,up)):vec2(vW.x,vW.y-vW.z*.5*sign(n.z)*step(.2,up));vec2 px=floor(uv);
+ float cell=h2(px),big=vn(px/41.+3.1),f=vn(px/5.3)*.62+vn(px/2.2+7.)*.38,lum=dot(c.rgb,vec3(.3,.5,.2));
+ bool hard=(m>3.5&&m<6.5)||is(m,9.);vec3 a=c.rgb;
+ vec3 moss=mix(vec3(.3,.42,.17),vec3(.5,.57,.25),h2(floor(px/2.)+5.))*(.5+1.15*lum);float fm=vn(px/3.4+1.3)*.62+h2(px+.5)*.38;
+ if(m>.5){
+  // mud splashed up from the ground, with a ragged top
+  float lip=2.2+2.6*h2(vec2(px.x,1.))+2.*big;if(h<lip&&up<.5)a=mix(a,a*vec3(.6,.5,.4),.2+.5*(1.-h/lip));
+  // edges and corners worn pale where hands, weather and carts have rubbed them
+  if(hard&&vE.z>0.&&e>=1.&&e<2.6&&cell>.5)a=mix(a,a*1.18+.03,.8);
+  // moss and grime on what faces the sky: roofs, ledges, the well rim, tops of walls, rails and crates
+  if(hard||is(m,7.)){float k=smoothstep(.3,.9,up)*(.45+.8*big)*(.35+.85*vn(px/11.+9.));if(fm<k*.72)a=mix(a,moss,.75);else if(fm<k*.75+.07)a*=.84;}
+  // and green creeping up from the foot of walls and posts
+  if((is(m,5.)||is(m,6.))&&up<.5){float g=1.-smoothstep(0.,4.+6.*big,h);if(fm<g*.75)a=mix(a,moss*.85,.6);}
+  // lichen: pale yellow-green and rust-orange freckles on stone, tile and clay
+  if(is(m,4.)||is(m,5.)||is(m,9.)){float l=h2(floor(px/vec2(2.,1.))+11.);if(l>.982-.02*big)a=mix(a,l>.993?vec3(.82,.56,.3):vec3(.8,.79,.55),.7);}
+  // hairline cracks in masonry and plaster: thin contours of a slow noise, only in some stretches of wall
+  if(is(m,5.)&&up<.6){float cn=vn(px/6.5+17.);if(abs(cn-.5)<.028&&vn(px/23.+5.)>.56)a*=.58;}
+  // rain streaks down from the tops of walls and boards
+  if((is(m,5.)||is(m,6.))&&up<.5){float s=step(.8,h2(vec2(px.x,3.)))*smoothstep(vE.w*.3,vE.w,vE.y)*(.5+.5*h2(vec2(px.x,floor(px.y/3.))));a*=1.-.17*s;}
+  // ivy climbing some walls in ragged columns, thinning to a few leaves at its top
+  if(is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
+   if(iv>.6&&h<top+3.*h2(px)){float lf=h2(floor(px/2.)+23.);if(lf>.3+.4*smoothstep(top*.5,top,h))a=mix(vec3(.15,.27,.11),vec3(.33,.47,.19),lf*lf)*(cell>.85?1.25:1.);}}
+  // wood greys to silver where the sun and rain reach it most, and rots dark at the foot
+  if(is(m,6.)){float sv=clamp(.35*up+.3*big+h/90.,0.,.7);a=mix(a,vec3(lum*1.08,lum*1.06,lum*1.02),sv*.6);if(h<3.5&&cell>.4)a*=.82;}
+  // rust on iron: blotches, speckles and drips below them
+  if(is(m,1.)){float r=f-.3*big;if(r<.38||cell>.93||(h2(vec2(px.x,9.))>.75&&vn(vec2(px.x*.5,px.y/7.))<.35))a=mix(a,vec3(.5,.26,.13)*(.75+.5*cell),.65);}
+  // thatch and straw: sodden dark clumps
+  if(is(m,7.)&&f<.33)a*=vec3(.7,.68,.58);
+  // cloth: faded by the sun on top, water-marked below
+  if(is(m,8.)){a=mix(a,vec3(lum)*1.05+.05,.12+.28*smoothstep(.2,.9,up));if(f<.22)a*=.84;if(h<6.&&cell>.6)a*=.88;}
+ }
+ vec3 lit=vS<0.?(uAmb+uSunC*max(0.,dot(n,uSun)))*(-vS):uFix*vS;vec3 col=a*lit;
  if(vE.z>0.&&e<1.)col*=.5;
- col*=.66+.34*smoothstep(0.,14.,vH);
- if(vMt>4.5){float g=(1.-smoothstep(0.,11.,vH))*(.3+.5*hs(floor(vE.x*.5)+floor(vE.y)*7.31));col=mix(col,col*vec3(.7,.84,.56),g*(vMt>5.5?.55:.9));
-  float st=step(.78,hs(floor(vE.x*.34)+3.7))*smoothstep(vE.w*.25,vE.w,vE.y)*(vMt>5.5?.6:1.);col*=1.-.13*st;}
- if(vMt>.5&&vMt<4.5){vec3 h=normalize(uSun+vec3(0.,.5,.86));float sp=vMt<1.5?14.:vMt<2.5?50.:vMt<3.5?36.:7.,ks=vMt<1.5?.7:vMt<2.5?1.:vMt<3.5?.55:.16;
-  float pane=vMt>2.5&&vMt<3.5?smoothstep(.3,.55,dot(c.rgb,vec3(.333))):1.;col+=uSunC*pow(max(0.,dot(n,h)),sp)*ks*1.7*uDay*pane;
-  if(vMt>2.5&&vMt<3.5)col=mix(col,vec3(.72,.84,.96)*(uAmb+uSunC*.4),.24*uDay*pane);}
- for(int i=0;i<12;i++){if(float(i)>=uNL)break;vec3 d=uL[i].xyz-vW;float r2=dot(d,d),f=uL[i].w*uL[i].w;col+=c.rgb*uLC[i]*(f/(f+r2))*max(.2,dot(n,normalize(d)));}
+ col*=.66+.34*smoothstep(0.,14.,h);
+ if(m>.5&&m<4.5){vec3 hv=normalize(uSun+vec3(0.,.5,.86));float sp=m<1.5?14.:m<2.5?50.:m<3.5?36.:7.,ks=m<1.5?.7:m<2.5?1.:m<3.5?.55:.16;
+  float pane=m>2.5&&m<3.5?smoothstep(.3,.55,lum):1.;if(is(m,1.))ks*=step(.4,f-.3*big);col+=uSunC*pow(max(0.,dot(n,hv)),sp)*ks*1.7*uDay*pane;
+  if(m>2.5&&m<3.5)col=mix(col,vec3(.72,.84,.96)*(uAmb+uSunC*.4),.24*uDay*pane);}
+ for(int i=0;i<12;i++){if(float(i)>=uNL)break;vec3 d=uL[i].xyz-vW;float r2=dot(d,d),q=uL[i].w*uL[i].w;col+=a*uLC[i]*(q/(q+r2))*max(.2,dot(n,normalize(d)));}
  gl_FragColor=vec4(col,1.);}`;
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
     const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
