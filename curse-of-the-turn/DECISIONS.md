@@ -409,3 +409,17 @@ The user asked to "give it qualia". The two buildings at the start should feel l
   - The mill: a sail whooshes past each time one goes by the bottom, louder in a gust; gears knock softly inside; the timbers groan now and then.
   - The house: the fire crackles through the wall, a pot is set down, and something shifts in the hearth.
   - The hens cluck when you walk near them.
+
+## Every made thing is a 3D model, and models get light that reads as 3D
+The user: qualia means the visual qualities that make the 3D version stand out, and most man-made things (stalls, wells and so on) should have 3D models (`src/90f_props3d.js`).
+- In the 3D camera these are now whole models, each with its own hand-painted pixel textures:
+  - **Tumbledown:** the market stalls (striped awning with a scalloped edge, bottles on a back shelf and the counter, a basket of fruit), the well (stone drum, water, windlass, rope, bucket, little tiled roof), the clock tower (legs with cross-bracing and a ladder, a railed platform, a cabin with a stopped clock face, a hipped roof), the skull totem, the notice board, the smith's workbench with its vice and hammer, iron lamp posts with lanterns, crates, the cauldron (on a tripod over burning logs, green brew), the hay bales, the signpost, and every fence section.
+  - **The Petal Road:** the barricades, the iron tollgate, the cart, and the signposts.
+  - **Small clutter:** barrels, kegs on stands, buckets, fruit baskets, sacks, woodpiles with their log ends to the front, logs, the chopping block and axe, flowerpots, the scarecrow, and the camp spit.
+  - The tollgate bars, the cart wheels' spokes and the fences have real gaps you see through.
+- Left as sprites: animals, the pitchfork and broom, rocks and bedrolls. The flat camera keeps every hand-drawn sprite.
+- New lighting on every model, buildings included: surfaces darken toward where they meet the ground; faces in the sun turn warm and faces in shade turn cool; and each model gets a soft contact shadow on the grass, so nothing floats. Lanterns on lamps and on the totem glow at night where they hang.
+- Speed:
+  - Reading the models back from WebGL was the slow part. Copying the WebGL canvas costs a whole-canvas snapshot every time, so each model's own box is now read with readPixels instead.
+  - While the camera stands still, last frame's model pictures are kept and only the mill's sails are redrawn.
+  - In the software-rendering test browser, a standing frame went from 104 ms (81 before props) down to 66 ms; a walking frame is about 95 ms.

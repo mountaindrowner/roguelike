@@ -114,7 +114,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
     else if(t==='rubble'){for(let i=0;i<5;i++){const h=hash(x*3+i,y*5);ctx.fillStyle=i%2?B.face[2]:B.face[0];ctx.fillRect(X+(h*20|0)+1,Y+((hash(i,x*y)*13)|0)+2,3,2)}}
     if(fireG[y][x]>0){ctx.fillStyle='rgba(60,20,10,.35)';ctx.fillRect(X,Y,TW,TH)}}
   for(const tr of traps)if(seen[tr.y][tr.x])blit(tr.k==='cal'?CALT:SNARE,TX(tr.x),FY(tr.y)-2);
-  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();
+  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();if(on3&&typeof p3AO==='function')p3AO(x0,y0,x1,y1);
   if(on3)c3Cut('G');
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
@@ -122,14 +122,14 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRec
   for(const t of trees)if(inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(C3.fgL?c3Shade(t.img,C3.fgL):t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)},undefined,undefined,(s,ox,oy)=>{const im=frameOf(t.img);return im?[(t.x-im.width/2)*s+ox,(t.y-im.height)*s+oy,im.width*s,im.height*s]:null}]);
   for(const b of bldgs)if(inView(b.x,b.y,b.m3?7:5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);b._im=im;blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,im);if(b.m3M)b3Glow(b);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})},b.py,b,(s,ox,oy)=>{const im=b.img;return[(b.px-im.width/2)*s+ox,(b.py-im.height)*s+oy,im.width*s,im.height*s]}]);
   for(const p of props)if(inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.ty)-.3,()=>{let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
-    if(p.kind==='mill')millSails(ctx,p.x,p.y-38,T*.9)},undefined,undefined,p.big?(s,ox,oy)=>{const im=frameOf(p.img,p.tx);return im?[(p.x-im.width/2)*s+ox,(p.y-im.height)*s+oy,im.width*s,im.height*s]:null}:null]);
+    if(p.kind==='mill')millSails(ctx,p.x,p.y-38,T*.9)},on3&&p3Get(p)?p.y:undefined,on3&&p.m3M?p:undefined,p.big?(s,ox,oy)=>{const im=frameOf(p.img,p.tx);return im?[(p.x-im.width/2)*s+ox,(p.y-im.height)*s+oy,im.width*s,im.height*s]:null}:null]);
   for(const f of fprops)if(inView(f.tx,f.ty,1)&&seen[f.ty][f.tx])L.push([FY(f.ty)-TH+2,()=>{const im=frameOf(f.img,f.tx);blitSway(im,f.x,f.y,SWAMP[f.kind]||0,f.ph);if(FL[f.kind])hits.push({x:f.x-im.width/2,y:f.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:f},prop:1})},f.y]);
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!seen[y][x]||map[y][x])continue;const t=ter[y][x],X=x*TW,yy=y,xx=x;
     if(t==='grass')L.push([FY(y)+.6,()=>{const pr=grassPress(xx,yy);for(let i=0;i<6;i++){const h=hash(xx*11+i,yy*7),gx=X+2+((h*20)|0),gy=FY(yy)+1-((i%3)*4),s=Math.round(Math.sin(T*1.6+xx*.7+yy*.3+i)*1.4*wind()+(gx-X-12)/9*pr*2.4);ctx.fillStyle=i%2?(B.biome==='shroom'?'#4a3a6a':'#3a6a2a'):(B.biome==='shroom'?'#6a5a9a':'#5e9a3e');ctx.fillRect(gx,gy-5,1,5);ctx.fillRect(gx+s,gy-8,1,3);ctx.fillRect(gx+2,gy-4,1,4);ctx.fillRect(gx+2+s,gy-6,1,2)}}]);
     if(t==='pod')L.push([FY(y)-1,()=>blit(POD[Math.floor(T*2+xx)%2],TX(xx),FY(yy)+1)]);
     if(thorn[y][x]>0)L.push([FY(y)-.5,()=>blit(THORN[Math.floor(T*3+xx)%2],TX(xx),FY(yy)+2)]);
     if(fireG[y][x]>0)L.push([FY(y)+.7,()=>{for(let i=0;i<5;i++){const h=hash(xx*5+i,yy*9),fh=6+((T*9+h*10)%6),fx=X+3+i*4;ctx.fillStyle=i%2?K.f1:K.f0;ctx.fillRect(fx,FY(yy)-fh,3,fh);ctx.fillStyle=K.f2;ctx.fillRect(fx+1,FY(yy)-fh+2,1,fh-3)}}])}
-  for(const c of clutter)if(inView(Math.floor(c.x/TW),Math.floor(c.y/TH))&&seen[Math.min(MH-1,Math.floor(c.y/TH))][Math.floor(c.x/TW)])L.push([c.z,()=>drawClutter(c),c.y]);
+  for(const c of clutter)if(inView(Math.floor(c.x/TW),Math.floor(c.y/TH))&&seen[Math.min(MH-1,Math.floor(c.y/TH))][Math.floor(c.x/TW)])L.push([c.z,()=>drawClutter(c),c.y,on3&&p3Get(c,1)?c:undefined]);
   for(const l of lines)if(inView(Math.floor(l.x0/TW),Math.floor(l.y/TH),6))L.push([l.z,()=>drawLine(l)]);
   for(const h of hens)if(h.vis&&inView(Math.floor(h.x/TW),Math.floor(h.y/TH)))L.push([h.y+.5,()=>drawHen(h)]);
   if(typeof mlLife==='function')mlLife(L,on3);

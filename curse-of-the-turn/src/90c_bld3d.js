@@ -5,7 +5,7 @@
 // camera gets a picture of the same model (drawn once, straight on), so both cameras, the collision tiles and the
 // decoration rules all agree on where a building is and how big it is.
 // Units: x is world x; z is world y on the ground (z = y * TW/TH, so a tile is 24 x 24); h is height in sprite pixels.
-const B3={ok:null,gl:null,cv:null,pr:null,L:{},tex:{},sp:TH/TW,cp:Math.sqrt(1-(TH/TW)*(TH/TW)),k:TW/TH,mesh:new Map()};
+const B3={ok:null,gl:null,cv:null,pr:null,L:{},tex:{},sp:TH/TW,cp:Math.sqrt(1-(TH/TW)*(TH/TW)),k:TW/TH,mesh:new Map(),ids:0,key:''};
 const B3SUN=(()=>{const x=-.4,y=.75,z=.6,l=Math.hypot(x,y,z);return[x/l,y/l,z/l]})();
 
 // ---------- the GL side ----------
@@ -14,21 +14,23 @@ function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
     const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return false;
     const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;
 uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
-varying vec2 vT;varying vec4 vE;varying float vS;
-void main(){vT=aT;vE=aE;vS=aS;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
+varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;
+void main(){vT=aT;vE=aE;vS=aS;vH=aP.y*uC2.w;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
  if(uM>.5){float X=aP.x-uO.x,Y=aP.z*sp-aP.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
  else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(aP.x-uC2.x)/d,Y=uC.w-uC.x*(aP.y-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
     // flat light per face, and a dark line one texel in from every edge: the outline pixel art has, in 3D
-    const fs=`precision mediump float;uniform sampler2D uT;varying vec2 vT;varying vec4 vE;varying float vS;
+    const fs=`precision mediump float;uniform sampler2D uT;varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;
 void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));
- float k=vS>1.9?1.12:vS;if(vE.z>0.&&e<1.)k*=.5;gl_FragColor=vec4(c.rgb*k,1.);}`;
+ float k=vS>1.9?1.12:vS;if(vE.z>0.&&e<1.)k*=.5;vec3 col=c.rgb*k;
+ if(vS<1.9){col*=.66+.34*smoothstep(0.,14.,vH);col*=mix(vec3(.86,.9,1.07),vec3(1.06,1.,.9),clamp((vS-.55)/.5,0.,1.));}
+ gl_FragColor=vec4(col,1.);}`;
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
     const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
     for(const n of['aP','aT','aE','aS'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uC','uC2','uV','uO','uM','uT'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
-    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();B3.ok=true}
+    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
   return B3.ok}
 function b3Tex(name,c,rep){const gl=B3.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
@@ -271,11 +273,20 @@ function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
 const b3Hit=(a,b)=>a.sx<b.sx+b.sw&&b.sx<a.sx+a.sw&&a.sy<b.sy+b.sh&&b.sy<a.sy+a.sh;
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
-  for(const b of todo)b3Dyn(b.m3M);const passes=[];for(const b of todo){let P=passes.find(P=>!P.some(o=>b3Hit(o._r,b._r)));if(!P)passes.push(P=[]);P.push(b)}
-  const gl=B3.gl,c=B3.cv;if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}gl.viewport(0,0,cw,ch);gl.enable(gl.SCISSOR_TEST);
+  for(const b of todo)b3Dyn(b.m3M);const gl0=B3.gl;
+  // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
+  const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,cw,ch].join(',')+'|'+todo.map(b=>b._id||(b._id=++B3.ids)).join(',');
+  if(key===B3.key){gl0.viewport(0,0,cw,ch);gl0.uniform1f(B3.L.uM,0);gl0.uniform4f(B3.L.uC,C3.F,C3.D,C3.cx,C3.cy);gl0.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl0.uniform2f(B3.L.uV,cw,ch);
+    for(const b of todo)if(b.m3M.dyn){b._p=b._pk;gl0.clear(gl0.COLOR_BUFFER_BIT|gl0.DEPTH_BUFFER_BIT);b3Run(b.m3M);b3Read(b)}else b._p=b._pk;return}
+  B3.key=key;const passes=[];for(const b of todo){let P=passes.find(P=>!P.some(o=>b3Hit(o._r,b._r)));if(!P)passes.push(P=[]);P.push(b)}
+  const gl=B3.gl,c=B3.cv;if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}gl.viewport(0,0,cw,ch);
   gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uC,C3.F,C3.D,C3.cx,C3.cy);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,cw,ch);
-  passes.forEach((P,i)=>{for(const b of P){const r=b._r;gl.scissor(r.sx,ch-r.sy-r.sh,r.sw,r.sh);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);b3Run(b.m3M);b._p=i}
-    const k=c3Canvas('B'+i,cw,ch),g=k.getContext('2d');for(const b of P){const r=b._r;g.clearRect(r.sx,r.sy,r.sw,r.sh);g.drawImage(c,r.sx,r.sy,r.sw,r.sh,r.sx,r.sy,r.sw,r.sh)}});
-  gl.disable(gl.SCISSOR_TEST)}
+  // a pass's models never overlap on screen, so they are drawn together; then each model's own box is read straight back
+  // (readPixels of a small box is cheap, where copying the GL canvas as an image costs a whole-canvas snapshot every pass)
+  gl.disable(gl.SCISSOR_TEST);passes.forEach((P,i)=>{gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);for(const b of P){b3Run(b.m3M);b._p=i}
+    for(const b of P){b._pk=i;b3Read(b)}})}
+function b3Read(b){const gl=B3.gl,r=b._r,n=r.sw*r.sh*4,g=c3Canvas('B'+b._p,cw,ch).getContext('2d');if(!B3.px||B3.px.length<n)B3.px=new Uint8Array(n*1.5|0);
+  gl.readPixels(r.sx,ch-r.sy-r.sh,r.sw,r.sh,gl.RGBA,gl.UNSIGNED_BYTE,B3.px);const im=g.createImageData(r.sw,r.sh),row=r.sw*4;
+  for(let y=0;y<r.sh;y++)im.data.set(B3.px.subarray((r.sh-1-y)*row,(r.sh-y)*row),y*row);g.putImageData(im,r.sx,r.sy)}
 function b3Draw(b){const r=b._r;if(!r)return null;const k=C3.cv['B'+b._p];if(!k)return null;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,r.sx,r.sy,r.sw,r.sh,r.sx,r.sy,r.sw,r.sh);ctx.restore();return r}

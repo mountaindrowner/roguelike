@@ -65,7 +65,7 @@ function dput(n,x,y,o){o=o||{};const f=DFOOT[n]||[8,3,6],x0=x-f[0]/2,x1=x+f[0]/2
     const rk=Math.floor(x/TW/8)+','+Math.floor(y/TH/8),cap=Math.round(2+7*(1-tidy()));if(!o.kit&&(DECO.reg[rk]||0)>=cap)return fail('region is full');if(!o.kit&&!(o.cluster&&DECO.regC.has(o.cluster))){DECO.reg[rk]=(DECO.reg[rk]||0)+1;if(o.cluster)DECO.regC.add(o.cluster)}}
   DECO.occ.push({k:n,x0,x1,y0,y1,own:o.own,cluster:o.cluster});
   if(o.ghost)return true;const img=o.img||decorImg(n);if(!img)return true;
-  clutter.push(Object.assign({img,x,y,z:o.z!=null?o.z:y-.5,flip:o.flip!=null?o.flip:!NOFLIP.has(n)&&hash(x,y)<.5,dp:o.rule||1,cat:n==='cat',fps:n==='candles'?3:n==='dog'?.5:0,glow:n==='glowcaps'?'140,230,255':null},o.extra||{}));return true}
+  clutter.push(Object.assign({img,n,x,y,z:o.z!=null?o.z:y-.5,flip:o.flip!=null?o.flip:!NOFLIP.has(n)&&hash(x,y)<.5,dp:o.rule||1,cat:n==='cat',fps:n==='candles'?3:n==='dog'?.5:0,glow:n==='glowcaps'?'140,230,255':null},o.extra||{}));return true}
 // a cluster leaning on something: tallest first at the anchor, the rest stepping away from it, smaller ones a pixel or two in front
 let DCL=0;
 function dcluster(names,ax,ay,dir,o){const id=++DCL,list=[...names].sort((a,b)=>(DFOOT[b]||[0,0,0])[2]-(DFOOT[a]||[0,0,0])[2]);let x=ax,n=0;
