@@ -172,7 +172,9 @@ function gxEars(P){const R=[],Q=P.slice(),ar=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b
 function gxDash(P,D){const Q=P.closed?[...P,P[0]]:P,R=[];let k=0,left=D[0],on=true,cur=[Q[0]];for(let i=1;i<Q.length;i++){let a=Q[i-1];const b=Q[i];let l=Math.hypot(b[0]-a[0],b[1]-a[1]);while(l>left){const t=left/l,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];if(on){cur.push(p);R.push(cur)}on=!on;cur=[p];l-=left;a=p;k=(k+1)%D.length;left=D[k]||1}left-=l;if(on)cur.push(b)}if(on&&cur.length>1)R.push(cur);return R}
 
 // ---------- a frame ----------
-function gxBegin(){if(GX.ok===null)gxInit();if(!GX.ok||GX.rest){GX.on=false;return false}const gl=GX.gl,c=B3.cv;GX.on=true;GX.frame++;GX.ups=GX.draws=0;
+// a new place starts with empty sheets, so they hold only what is drawn there
+function gxFresh(){GX.fresh=false;for(const q of GX.pages)GX.gl.deleteTexture(q.t);GX.pages=[];GX.epoch++}
+function gxBegin(){if(GX.ok===null)gxInit();if(!GX.ok||GX.rest){GX.on=false;return false}const gl=GX.gl,c=B3.cv;if(GX.fresh)gxFresh();GX.on=true;GX.frame++;GX.ups=GX.draws=0;
   if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}if(GX.css!==cv.style.cssText){GX.css=cv.style.cssText;c.style.width=cv.style.width;c.style.height=cv.style.height;c.style.imageRendering=cv.style.imageRendering;c.style.display='block';cv.style.opacity='0';GX.css=cv.style.cssText}
   gxI=0;gxT=null;GX.set=false;GX.cur=null;gxTo('M',cw,ch,false);ctx=GX.ctx;ctx.reset();
   // pictures of their own that nothing has asked for in ten seconds are let go

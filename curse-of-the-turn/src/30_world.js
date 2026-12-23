@@ -22,7 +22,7 @@ let pathTiles=[];
 function loadMap(id,at,keepParty){
   const def=MAPS[id];if(!def){console.error('no map',id);return}
   // behind the title only the plan of the place is needed (its sounds, who is where): nothing of it is seen, so none of it is painted
-  const plan=state==='title';if(!plan){pxDrain(0);PXQ=null}
+  const plan=state==='title';
   cur=def;B=BIO[def.bio];floor=def.tier||1;const rows=def.rows;MH=rows.length;MW=Math.max(...rows.map(r=>r.length));
   map=grid(0);ter=grid(0);fireG=grid(0);smoke=grid(0);thorn=grid(0);traps=[];seen=grid(def.dark?0:1);lamps=[];props=[];fprops=[];mons=[];items=[];npcs=[];bldgs=[];exits=[];trees=[];pathTiles=[];rooms=[];
   const st=ms(id),r0=rng(hashStr(id));let mi=0;
@@ -53,13 +53,15 @@ function loadMap(id,at,keepParty){
   wisps=[];const wn=def.wisps!=null?def.wisps:4;for(let i=0;i<wn;i++){let x,y,t=0;do{x=rr(1,MW-2);y=rr(1,MH-2);t++}while(map[y][x]&&t<50);wisps.push({x:TX(x),y:TY(y),tx:TX(x),ty:TY(y),ph:fr()*6,home:[x,y]})}
   if(!plan){livedInit();assetsInit();buildLayer()}amb=[];life=[];placeReverb();
   if(def.onLoad)def.onLoad();
-  combat=false;for(const h of party)h.nt=clock;fov();
+  combat=false;for(const h of party)h.nt=clock;fov();if(!plan)pxEnter(id);
   if(state==='title'){}else if(!st.seen){st.seen=1;if(THR.cross===2)THR.sub=def.sub||'';else later(.35,()=>bigText(def.name,'#ffd877',def.sub||'','A NEW PLACE'));if(def.firstVisit)later(.8,def.firstVisit)}
   else later(.2,()=>bigText(def.name,'#ffd877',def.sub||''));
   camX=TX(leader().x);camY=TY(leader().y);later(.1,()=>{questTick();hud()})}
 // trees are painted procedurally and each painting is slow (~20ms), so every kind keeps a pool of variations
 const TREEPOOL=new Map(),TREE_VARS=16;
 function treeOf(gen,x,y){if(!gen)return null;let pool=TREEPOOL.get(gen);if(!pool){pool=[];TREEPOOL.set(gen,pool)}const i=(hash(x*7+3,y*13+5)*TREE_VARS|0)%TREE_VARS;if(!pool[i])pool[i]=gen(i);return pool[i]}
+// a tree's bent poses are quick to make again: those of the place left behind are let go
+function treeRest(){const here=new Set(trees.map(t=>t.img));for(const pool of TREEPOOL.values())for(const t of pool)if(t&&t.rig&&!here.has(t))t.rig.poses.clear()}
 function warmTrees(){const gens=[];for(const id of['road','town']){const t=MAPS[id]&&BIO[MAPS[id].bio].tree;if(typeof t==='function'&&!gens.includes(t))gens.push(t)}// the first places anyone sees come first
   for(const k in BIO)if(typeof BIO[k].tree==='function'&&!gens.includes(BIO[k].tree))gens.push(BIO[k].tree);for(const id in MAPS){const L=MAPS[id].legend||{};for(const c in L)if(L[c]&&typeof L[c].tree==='function')gens.push(L[c].tree)}
   const jobs=[];for(const g of gens)for(let i=0;i<TREE_VARS;i++)jobs.push([g,i]);const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),30));

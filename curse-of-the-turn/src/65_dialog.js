@@ -7,9 +7,11 @@ function talkTo(n){if(!canAct()&&!dlg)return;const d=n.def;if(d.stone&&d.stone()
 function openDlg(def,obj,after){if($('perks').classList.contains('on')&&perkCur){$('perks').classList.remove('on');modal=false;perkQ.unshift(perkCur);perkCur=null}const conv=def.talk?def.talk(obj):{start:'a',a:{t:'...'}};dlg={def,obj,conv,after};SFX.info();hideInfo();targeting=null;travel=null;showNode(conv.start||'a')}
 function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=typeof id==='object'?id:dlg.conv[id];if(!node){closeDlg();return}
   if(node.do){const r=node.do();if(typeof r==='string'&&r!==id){showNode(r);return}}
-  dlgNode=node;const who=node.who||dlg.def.id;const sp=SPEAK[who]||npcSpeak(who)||{name:dlg.def.name,img:()=>dlg.def.spr()};
+  dlgNode=node;const sp=dlgWho();
   $('dlgN').textContent=typeof sp.name==='function'?sp.name():sp.name;dlgTxt=fill(typeof node.t==='function'?node.t():node.t||'');dlgShown=0;dlgDone=false;$('dlgT').innerHTML='';
-  drawPortrait($('dlgP'),typeof sp.img==='function'?sp.img():sp.img,sp.tint);$('dlg').classList.add('on');document.body.classList.add('talking');$('dlgO').innerHTML='';hud()}
+  dlgPort();$('dlg').classList.add('on');document.body.classList.add('talking');$('dlgO').innerHTML='';hud()}
+function dlgWho(){const who=dlgNode.who||dlg.def.id;return SPEAK[who]||npcSpeak(who)||{name:dlg.def.name,img:()=>dlg.def.spr()}}
+function dlgPort(){const sp=dlgWho();drawPortrait($('dlgP'),typeof sp.img==='function'?sp.img():sp.img,sp.tint)}
 function fill(t){return t.replace(/\{name\}/g,party[0]?party[0].name:'Traveller').replace(/\{cls\}/g,party[0]?hdOf(party[0]).cls:'')}
 function dlgOpts(){$('dlgP').classList.remove('speak');const node=dlgNode;if(!node)return;let opts=(node.o||[]).filter(o=>!o[2]||o[2]());if(!opts.length)opts=[[node.go!=null?'Continue':'Goodbye',node.go!=null?node.go:null]];
   $('dlgO').innerHTML=opts.map((o,i)=>'<button class="dopt" data-i="'+i+'"><span class="k">'+(i+1)+'</span>'+fill(typeof o[0]==='function'?o[0]():o[0])+'</button>').join('');

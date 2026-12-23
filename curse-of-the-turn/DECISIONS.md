@@ -498,3 +498,13 @@ Fast graphics made no difference on a real device, so the cost could not be the 
 - **It is not always faster.** Without a graphics chip it is 2 to 3 times slower, so then the pen is used. With one, if frames stay slow the game times the pen for a second and keeps the faster (`perfTick`, `gxRest`). If the chip is lost mid-game, the pen takes over.
 - `localStorage.cott_gx`: `0` never, `1` always. Show speed says `chip` or `pen`, the lists and pictures sent per frame, and the game's own milliseconds.
 - **Rule:** anything that reads the screen back must use `gxGrab` when `GX.on`. Test speed on the accelerated path as well as the software one.
+
+## Load only the place you are in
+The page used to carry all 63 painted characters and open every one at the start, wherever you were.
+- **Now each is a file, `px/<id>.png`** (made by `tools/pack_px.py`; `src/03a_pxdata.js` only says where the frames sit). The page went from 3.0 MB to 1.2 MB. **Any copy of the game, such as one for itch.io, must include the `px` folder.**
+- **Entering a place** (`pxEnter`, end of `loadMap`): `pxNeeds` lists who lives there and what lurks there, with those they call in (`PX_BROOD`); `pxCrew` adds the hero's looks. The black of the fade holds until they are in, 8 seconds at most, with a small note after 0.6.
+- **Then** the files of the places next door are fetched, not opened. Characters of neither this place nor the last are let go, with the bent tree poses, and the chip's sheets start empty.
+- **Frames are cut when first shown** (`pxClip`), not all at once.
+- If a file cannot be had, the old drawn sprite stands in, and it is tried again later. Use `pxGet(id)`, never `PX[id]`, when drawing: it asks for whoever is missing.
+- A new creature that calls in others needs a line in `PX_BROOD`. A new person or creature in a map needs nothing.
+- **What it helps:** start-up and memory. Not the frame rate: sprites nobody draws cost nothing per frame.

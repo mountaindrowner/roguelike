@@ -18,6 +18,8 @@ const LT_MONO=['You have mistaken motion for progress.','Every kingdom you cross
 const LT_PAUSE=[1.6,.9,.9,1.1,1.3,1.0,1.5,1.2];
 
 // ---------- start / end ----------
+// who stands on the stage: the three who came along, the hero as a legend, and the Sovereign
+function ltCast(hid){return['orc',JOB_LOOK[hid]||'fighter','dwarf','tiefling'].map(k=>PXD[k+'_legend']?k+'_legend':k).concat('sov')}
 function ltStart(name,hid,cb){audio();voxLoad();state='prologue';showHud(false);LST.on=true;LST.t=0;LST.cb=cb;LST.skip=false;LST.done=false;
   if(!LST.cv){const c=document.createElement('canvas');c.id='ltc';c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:40;background:#000;image-rendering:pixelated;touch-action:none';
     document.body.appendChild(c);LST.cv=c;LST.ctx=c.getContext('2d');c.addEventListener('pointerdown',ltTap)}
@@ -34,7 +36,8 @@ function ltStart(name,hid,cb){audio();voxLoad();state='prologue';showHud(false);
   for(const p of LST.party){p.max=p.hp;p.off=0;p.atk=-1;p.flip=p.dx>0;p.stone=0;p.stoneAt=0;p.fly=null;p.flown=0}
   LST.sov={anim:'idle',a0:0,white:0};
   LST.order=[];for(let i=0;i<6;i++)LST.order.push('grell','pip','sov','ashlow','hero');LST.pos=0;
-  ltRocks();ltScript().catch(e=>{if(e!=='skip')console.error(e)})}
+  // it opens on black: the cast is in before the first word (six seconds at most)
+  ltRocks();Promise.race([pxWant(ltCast(hid)),pxWait(6000)]).then(()=>{if(LST.on)return ltScript()}).catch(e=>{if(e!=='skip')console.error(e)})}
 function ltEnd(){if(!LST.on)return;LST.on=false;ltAudioStop();voxStop(.4);LST.cv.style.display='none';try{localStorage.setItem('cott_lt','1')}catch(e){}const cb=LST.cb;LST.cb=null;if(cb)cb()}
 function ltResize(){const cv=LST.cv;if(!cv)return;cv.width=cw;cv.height=ch;const f=Math.min(cw/190,ch/250),s=f>=2?Math.floor(f):Math.max(1,f);LST.s=s;
   LST.W=Math.ceil(cw/s);LST.H=Math.ceil(ch/s);if(!LST.lo||LST.lo.width!==LST.W||LST.lo.height!==LST.H){LST.lo=document.createElement('canvas');LST.lo.width=LST.W;LST.lo.height=LST.H;LST.g=LST.lo.getContext('2d');LST.stageKey=''}}

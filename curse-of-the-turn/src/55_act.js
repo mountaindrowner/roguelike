@@ -71,4 +71,4 @@ function enterHolePrompt(it){if(WINDINGS[it.to]){windPrompt(it);return}const h=H
   ask(h.name,(h.desc||'A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.')+(flags['loot_'+h.reward]?' (You have already found its treasure. The caves inside change every time.)':''),[['Go in',()=>{holeRet={map:cur.id,x:it.x,y:it.y+1};mstates[h.id+'#1']=null;for(let f=2;f<=h.floors;f++)mstates[h.id+'#'+f]=null;goMap(genHole(h,1),'start','ladder')}],['Not yet',null]])}
 // snd: 'stairs' (going deeper) or 'ladder' (in or out of a Knot or cave); the recorded clip, else the old synth chime
 function moveSnd(k,d){if(!k||!sfxf(k,k==='ladder'?.75:.7,1,d||0))SFX.stairs()}
-function goMap(id,at,snd,sd){if(fadeT>0)return;fadeT=1;fadeFn=()=>{loadMap(id,at);if(!MAPS[id].hole)autoSave()};moveSnd(snd,sd)}
+function goMap(id,at,snd,sd){if(fadeT>0)return;pxWant(pxNeeds(id));fadeT=1;fadeFn=()=>{loadMap(id,at);if(!MAPS[id].hole)autoSave()};moveSnd(snd,sd)}
