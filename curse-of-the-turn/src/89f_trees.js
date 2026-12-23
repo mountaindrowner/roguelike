@@ -109,8 +109,8 @@ function gnarlTree(seed,w,h,go){go=go||{};const R=rng(seed*71+w),W=w+4,H=h+2,cx=
   const ang=go.limbs===2?[-Math.PI/2-.55,-Math.PI/2+.6]:go.limbs===4?[-Math.PI/2-.9,-Math.PI/2-.3,-Math.PI/2+.3,-Math.PI/2+.9]:[-Math.PI/2-.7,-Math.PI/2+.05,-Math.PI/2+.75];
   for(const a0 of ang){if(go.snap&&Math.abs(a0+Math.PI/2)<.4){sdTube(trunk,t=>[mid[0],mid[1]-h*.08*t],t=>4.5-t,3,1);continue}const a=a0+(R()-.5)*.5,len=h*.15,ex=mid[0]+Math.cos(a)*len,ey=mid[1]+Math.sin(a)*len;
     sdTube(trunk,t=>[mid[0]+(ex-mid[0])*t,mid[1]+(ey-mid[1])*t],t=>4-1*t,3,1);const F=sdField(W,H);br(F,ex,ey,a+(R()-.5)*.3,h*.17,2.4,2);parts.push({F,w:.5,ph:ex*.3,gph:-ex*.09})}
-  const post=(c,col)=>{if(c.mat!==1)return;if(c.fl)return'#f4a050';if(SKD.h1(c.x*11+seed,c.y*7)<.035&&c.v>.3)return'#e86a2a';};
-  const o={ramps:{0:TBARK.burnt,1:TBARK.burnt,4:THOL},cavity:4,lip:6,tex:treeTex(seed),post,trunk:{outline:'#140806'},part:{outline:'#140806'}};
+  const wood=go.bark||TBARK.burnt,edge=go.ol||'#140806',post=(c,col)=>{if(c.mat!==1||go.bark)return;if(c.fl)return'#f4a050';if(SKD.h1(c.x*11+seed,c.y*7)<.035&&c.v>.3)return'#e86a2a';};
+  const o={ramps:{0:wood,1:wood,4:THOL},cavity:4,lip:6,tex:treeTex(seed),post,trunk:{outline:edge},part:{outline:edge}};
   return depthRig(W,H,trunk,parts,o,{tc:Math.round(cx),hw:3,tt:Math.round(mid[1])})}
 
 // ---------- variants: every tree in a pool is a different individual ----------

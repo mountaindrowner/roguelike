@@ -532,3 +532,14 @@ Houses, props and trees are now a kit. A new house is one line, not a new model.
 - The door must stay in sight: eaves draw in over tall doors, walls rise for them, and a grand arch gets no awning.
 - **After changing the kit** run `python3 tools/build_library.py`, or the page shows the old one.
 - **Not done:** no place in the story uses the library yet. The old places look the same and only store less.
+
+## Growth: everything green
+`90j_green.js` holds 28 more trees and 81 plants (bushes, ferns, grass, flowers, garden, water, climbing, forest floor, strange). All 2D.
+- **A plant is a few strokes** (mound, blade, frond, stalk, head), lit by the same relief as the trees. A new one is one line in `KTPLANT`; a new colour is one entry in its `c` list.
+- **Three individuals per colour**, painted the first time one is seen and shared by all. Small plants have no rig: they lean in the wind from seven shared poses.
+- **One plant in a legend:** `ktPlant('rose',{v:1})`; a mix: `ktPlant(['grass','daisy'])`. Bushes bar the way, flowers and grass do not, water plants make the tile water.
+- **A whole patch:** `grow:[['meadow',x,y,w,h]]` on a place. Eleven mixes in `KTGROW`. Plants seed in drifts of one kind.
+- **Patches go through the decoration rules** as R9, last of all, so paths, doorways and the ways people walk stay bare.
+- **Glowing plants are lamps,** small and soft (keys `m v g n e` in `41_light.js`). A lamp key that is not in `LT` stops every frame half drawn.
+- **`ktPlain`** marks trees that cannot carry a swing, bird box or nest: palms, bamboo, weeping and crooked ones.
+- **Not done:** no place in the story grows any of this yet. Existing maps are unchanged.

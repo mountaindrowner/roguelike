@@ -37,7 +37,7 @@ const LVA={
 
 // ---------- trees: each one gets a little character, hung on it so it sways with it ----------
 const TINFO=new WeakMap();
-function treeInfo(img){if(TINFO.has(img))return TINFO.get(img);const w=img.width,h=img.height,d=img.getContext('2d').getImageData(0,0,w,h).data;
+function treeInfo(img){if(img.plain)return null;if(TINFO.has(img))return TINFO.get(img);const w=img.width,h=img.height,d=img.getContext('2d').getImageData(0,0,w,h).data;
   const bark=(x,y)=>{const i=(y*w+x)*4;if(d[i+3]<=20)return false;const s=d[i]+d[i+1]+d[i+2];return s>110&&(s>520||d[i]>d[i+1]&&d[i]>d[i+2]+10)};
   const y=h-4;let best=null;for(let x=0;x<w;x++){if(!bark(x,y))continue;let x1=x;while(x1+1<w&&bark(x1+1,y))x1++;const c=(x+x1)/2;if(!best||Math.abs(c-w/2)<Math.abs(best[0]-w/2))best=[c,(x1-x+1)/2];x=x1}
   let o=null;if(best){const tc=Math.round(best[0]);let yy=y;while(yy>2&&bark(tc,yy-1))yy--;o={w,h,tc,hw:Math.max(1,Math.round(best[1])),tt:yy}}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Building library</title>
-<meta name="claude:search" content="A pixel-art asset library for a tactical RPG: 3D buildings, furniture, market stalls, fences and 2D trees, all made from shared parts. Pick one, turn it round, swap its walls, roof, door, windows and colours, and copy its recipe line. Works like a building kit or asset browser.">
+<meta name="claude:search" content="A pixel-art asset library for a tactical RPG: 3D buildings, furniture, market stalls, fences, 2D trees, bushes, flowers and mushrooms, all made from shared parts. Pick one, turn it round, swap its walls, roof, door, windows and colours, and copy its recipe line. Works like a building kit or asset browser.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--slate:#38506b;--deep:#2b3f56;--line:#5b7590;--ink:#fff;--soft:#cfdbe6;--plaster:#ece5d3;--pit:#2c2620;--tile:#c5432a}
@@ -19,7 +19,7 @@ button[aria-pressed=true],button[aria-selected=true]{background:var(--tile);bord
 main{display:grid;grid-template:minmax(0,1fr)/300px minmax(0,1fr) 340px;height:100vh;height:100dvh}
 #shelf{display:flex;flex-direction:column;background:var(--slate)}
 #shelf header{padding:16px 14px 10px}h1{font-size:32px}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 8px}#tabs button{padding:6px 2px}
+#tabs{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin:12px 0 8px}#tabs button{padding:6px 2px;font-size:15px}
 #find{width:100%;min-height:44px;border-radius:4px;border:2px solid var(--line);background:var(--deep);padding:6px 12px}#find::placeholder{color:var(--soft)}
 #list{flex:1;overflow-y:auto;padding:0 14px 16px}
 #list h3{font-size:19px;font-weight:500;margin:14px 0 8px;color:var(--soft)}
@@ -43,6 +43,7 @@ label.f{display:block;font-size:14px;color:var(--soft)}label.f select{display:bl
 pre{margin:0 0 8px;background:var(--deep);border-radius:4px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 p{margin:0 0 8px;font-size:15px;color:var(--soft)}p b{color:var(--ink)}
 .two{display:flex;gap:8px;flex-wrap:wrap}.two button{flex:1}
+button.pv{width:78px;height:78px;padding:4px;background:var(--plaster);display:grid;place-items:center;border-width:3px;border-color:transparent}button.pv canvas{image-rendering:pixelated}button.pv[aria-pressed=true]{background:#fff;border-color:var(--tile)}
 #go{background:var(--tile);border-color:var(--tile)}
 [hidden]{display:none!important}
 @media(max-width:1080px){
@@ -58,7 +59,7 @@ p{margin:0 0 8px;font-size:15px;color:var(--soft)}p b{color:var(--ink)}
 <canvas id="cv"></canvas>
 <main>
 <div id="shelf"><header><h1>Building library</h1>
-<div id="tabs" role="tablist"><button role="tab" data-t="houses">Houses</button><button role="tab" data-t="things">Things</button><button role="tab" data-t="trees">Trees</button></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="houses">Houses</button><button role="tab" data-t="things">Things</button><button role="tab" data-t="trees">Trees</button><button role="tab" data-t="plants">Plants</button></div>
 <input id="find" type="search" placeholder="Search" aria-label="Search the library"></header><div id="list"></div></div>
 <div id="stage"><canvas id="view"></canvas><h2 id="name">Loading</h2>
 <div id="bar"><span id="light"><button data-m="720">Day</button><button data-m="1090">Evening</button><button data-m="1320">Night</button></span><button id="spin">Turn</button><button id="front">Front</button><button id="man">Person</button></div></div>
@@ -89,12 +90,17 @@ const KEEP=['w','dep','body','roof','floors','cover','wall','wall2','base','fram
 
 let tab='houses',cur=null,hist=[],rot=.5,spin=!calm,mins=720,man=true,I=null,base=null,pick='',vw=0,vh=0,dp=1,bg=null,drag=null,ph=0;
 const view=q('#view'),g=view.getContext('2d'),person=new Image();person.src=KTMAN;
-const list={houses:[],things:[],trees:[]};
+const list={houses:[],things:[],trees:[],plants:[]};
 for(const k in KTHOUSE)list.houses.push({t:'h',k,n:KTHOUSE[k].n,g:KTHOUSE[k].body==='round'?'Round':KTHOUSE[k].body==='ruin'?'Ruins':'Square'});
 for(const k in KTGREAT)list.houses.push({t:'b',k,n:KTGREAT[k].n,g:'Made by hand'});
 for(const k in KTPROP)list.things.push({t:'p',k,n:KTPROP[k].n,g:KTPROP[k].g});for(const k in KTOLD)list.things.push({t:'p',k,n:KTOLD[k][0],g:KTOLD[k][1]});
-for(const k in KTTREE)list.trees.push({t:'t',k,n:KTTREE[k].n,g:'All trees'});
-const all=[...list.houses,...list.things,...list.trees];
+const GROVE={Leafy:'oak spring maple golden birch linden oldoak twinoak copperbeech aspen hazel mossoak bottle sapling',Blossom:'blossom plum cherry weepcherry wisteria',Fruit:'apple pear rowan orange',Weeping:'willow goldwillow',Evergreen:'pine snowpine poplar goldcypress bluespruce fir larch crookpine parasol windswept palm bamboo',Bare:'dead winter bone deadpine','Strange':'bloodwood shade ashen frost lantern stopwood'},kindOf=k=>Object.keys(GROVE).find(g=>GROVE[g].split(' ').includes(k))||'Leafy';
+for(const g in GROVE)for(const k in KTTREE)if(kindOf(k)===g)list.trees.push({t:'t',k,n:KTTREE[k].n,g});
+for(const k in KTPLANT)list.plants.push({t:'g',k,n:KTPLANT[k].n,g:KTPLANT[k].g});for(const k in KTGROW)list.plants.push({t:'m',k,n:KTGROW[k].n,g:'Whole patches'});
+const all=[...list.houses,...list.things,...list.trees,...list.plants],flat=c=>'tgm'.includes(c.t);
+// a patch of ground given over to plants, as the game would seed it
+function patch(k,w,h,seed){const c=el('canvas',{width:w,height:h+34}),b=c.getContext('2d');for(const p of kgDrift(k,w-24,h,1.25,seed).sort((a,b)=>(KTPLANT[b.k].flat||0)-(KTPLANT[a.k].flat||0)||a.y-b.y)){const m=kgPic(p.k,p.i,p.v);b.drawImage(m,12+p.x-m.width/2|0,32+p.y-m.height|0)}return c}
+let bed=null;
 
 // ---- the thing on the stage: {t,k,r,v,run,dye}
 const fresh=it=>({t:it.t,k:it.k,r:it.t==='h'?JSON.parse(JSON.stringify(KTHOUSE[it.k])):null,v:0,run:null,dye:{}});
@@ -106,7 +112,7 @@ function clean(r){// keep the parts to what stands up together
   if(r.roof==='fort')r.cover=null;else if(!r.cover)r.cover='slate';if(r.add&&r.door==='G')r.add=r.add.filter(a=>!a.startsWith('awning'));
   if((r.floors||1)>1)delete r.H;delete r.like;if(r.add&&!r.add.length)delete r.add}
 function show(c,noHist){if(cur&&!noHist)hist.push(JSON.stringify(cur));if(hist.length>60)hist.shift();cur=c;b3Sweep();build();panel()}
-function build(){I=null;base=null;if(cur.t==='t')return;
+function build(){I=null;base=null;if(cur.t==='m')bed=patch(cur.k,250,96,5+(cur.v||0)*13);if(flat(cur))return;
   I=place(cur,0);if(!I)return;let R=0,H=0;const P=[];b3Each(I,(x,h,z)=>{R=Math.max(R,Math.hypot(x,z-mz()));H=Math.max(H,h);if(h<5)P.push([x,z])});base=hull(P);cur.R=R;cur.H=H}
 const mz=()=>cur.t==='p'?-7:cur.r?-cur.r.dep*TH*B3.k/2:-KTGREAT[cur.k].sz[1]*TH*B3.k/2;
 function hull(P){P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),half=A=>{const S=[];for(const p of A){while(S.length>1&&o(S[S.length-2],S[S.length-1],p)<=0)S.pop();S.push(p)}S.pop();return S};return P.length<3?P:half(P).concat(half(P.slice().reverse()))}
@@ -123,7 +129,8 @@ let last=0,lightKey='',Lt=null;
 function size(){const r=q('#stage').getBoundingClientRect();dp=Math.min(2,devicePixelRatio||1);vw=r.width;vh=r.height;view.width=Math.max(1,vw*dp|0);view.height=Math.max(1,vh*dp|0);meadow()}
 function draw(t){requestAnimationFrame(draw);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!cur||!vw)return;if(!calm)T+=dt;if(spin&&!drag){ph+=dt*.5;rot+=(.35+.75*Math.sin(ph)-rot)*Math.min(1,dt*2.5)}
   g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(bg,0,0,bg.width*4*dp,bg.height*4*dp);const cx=view.width/2,sp=B3.sp,foot=view.height*(vh<420?.74:.77),top=view.height*.15;
-  if(cur.t==='t'){const S=[0,1,2].map(i=>KTTREE[cur.k].f(i)),w=S.reduce((a,c)=>a+c.width+10,0),h=Math.max(...S.map(c=>c.height)),k=Math.max(1,Math.floor(Math.min(view.width*.9/(w+(man?40:0)),(foot-top)/h)));let x=cx-(w+(man?36:0))*k/2;
+  if(cur.t==='m'){const k=Math.max(1,Math.floor(Math.min(view.width*.98/bed.width,(view.height*.86-top)/bed.height)*2)/2),x=(view.width-bed.width*k)/2|0,y=view.height*.84-bed.height*k|0;g.drawImage(dim(bed),x,y,bed.width*k,bed.height*k);if(man)guy(x+bed.width*k*.72,y+bed.height*k*.62,k);return}
+  if(flat(cur)){const S=[0,1,2].map(i=>cur.t==='t'?KTTREE[cur.k].f(i):kgPic(cur.k,i,cur.v)),w=S.reduce((a,c)=>a+c.width+10,0),h=Math.max(...S.map(c=>c.height)),k=Math.max(1,Math.min(cur.t==='g'?5*dp:99,Math.floor(Math.min(view.width*.9/(w+(man?40:0)),(foot-top)/Math.max(h,man?44:0)))));let x=cx-(w+(man?36:0))*k/2;
     for(const c of S){g.fillStyle='rgba(16,24,20,.3)';g.beginPath();g.ellipse(x+c.width*k/2,foot-2*k,c.width*k*.36,c.width*k*.1,0,0,7);g.fill();g.drawImage(dim(c),x|0,foot-c.height*k|0,c.width*k,c.height*k);x+=(c.width+10)*k}if(man)guy(x,foot,k);return}
   if(!I)return;const m=mz(),c=Math.cos(rot),s=Math.sin(rot),R=cur.R,Hh=cur.H,room=man?30:6,k=Math.min((view.width*.94)/(2*R+room*1.6),(foot-top)/(Hh+R*sp*1.1),7*dp),z=Math.max(1,Math.min(6,Math.ceil(k*2)/2));
   // stand it on its own middle, so it turns in place
@@ -137,7 +144,7 @@ function light(m){mins=m;clock=(m-360)*100;Lt=b3LightNow();for(const b of q('#li
 
 // ---- the panel
 function opt(name,obj,val,fn){const l=el('label',{className:'f',textContent:name}),s=el('select',{id:'s-'+name.replace(/\W/g,'').toLowerCase()});for(const k in obj)s.append(el('option',{value:k,textContent:obj[k]}));s.value=val==null?'':String(val);s.onchange=()=>{const c=JSON.parse(JSON.stringify(cur));fn(c.r,s.value);clean(c.r);show(c)};l.append(s);q('#sel').append(l)}
-function panel(){const r=cur.r,it=all.find(a=>a.t===cur.t&&a.k===cur.k),live=r&&r.body!=='ruin';q('#name').textContent=it.n;q('#spin').hidden=q('#front').hidden=cur.t==='t';q('#mix').hidden=q('#adds').hidden=!live;q('#sel').textContent='';
+function panel(){const r=cur.r,it=all.find(a=>a.t===cur.t&&a.k===cur.k),live=r&&r.body!=='ruin';q('#name').textContent=it.n;q('#spin').hidden=q('#front').hidden=flat(cur);q('#mix').hidden=q('#adds').hidden=!live;q('#sel').textContent='';
   if(live){const rd=r.body==='round',set=k=>(o,v)=>{o[k]=v};
     opt('Shape',{sq:'Square',round:'Round'},rd?'round':'sq',(o,v)=>{if(v==='round'){o.body='round';o.w=o.dep=4}else delete o.body});
     if(!rd){opt('Width',NUM(2,9),r.w,(o,v)=>{o.w=+v});opt('Depth',NUM(2,5),r.dep,(o,v)=>{o.dep=+v})}else opt('Width',NUM(3,5),r.w,(o,v)=>{o.w=o.dep=+v});
@@ -150,21 +157,23 @@ function panel(){const r=cur.r,it=all.find(a=>a.t===cur.t&&a.k===cur.k),live=r&&
     q('#add').textContent='';const has=k=>k==='shut'||k==='box'?!!r[k]:(r.add||[]).some(a=>a.split(':')[0]===k);
     for(const k in ADDS){if(k==='awning'&&r.door==='G')continue;if(rd&&!['flag','lantern','banner'].includes(k))continue;if(k==='balcony'&&(r.floors||1)<2)continue;if(['bell','vane','dormer'].includes(k)&&['fort','shed'].includes(r.roof))continue;if(k==='dormer'&&r.roof!=='gable')continue;
       const b=el('button',{textContent:ADDS[k]});b.setAttribute('aria-pressed',has(k));b.onclick=()=>{const c=JSON.parse(JSON.stringify(cur)),o=c.r;if(k==='shut'||k==='box'){if(o[k])delete o[k];else o[k]=1}else o.add=has(k)?o.add.filter(a=>a.split(':')[0]!==k):[...(o.add||[]),k];clean(o);show(c)};q('#add').append(b)}}
-  const V=cur.t==='p'&&KTPROP[cur.k]&&KTPROP[cur.k].vs||1,run=cur.t==='p'&&P3RUN.has(cur.k);q('#vers').hidden=V<2&&!run;q('#ver').textContent='';
+  const V=cur.t==='p'&&KTPROP[cur.k]&&KTPROP[cur.k].vs||1,run=cur.t==='p'&&P3RUN.has(cur.k);const PV=cur.t==='g'?KTPLANT[cur.k].c.length:0;q('#vers').hidden=V<2&&!run&&PV<2&&cur.t!=='m';q('#ver').textContent='';
+  if(PV>1)for(let i=0;i<PV;i++){const m=kgPic(cur.k,1,i),c=el('canvas',{width:m.width,height:m.height}),k=Math.min(2,64/m.width,64/m.height);c.getContext('2d').drawImage(m,0,0);c.style.width=m.width*k+'px';c.style.height=m.height*k+'px';const b=el('button',{className:'pv'});b.setAttribute('aria-label','Version '+(i+1));b.setAttribute('aria-pressed',(cur.v||0)===i);b.append(c);b.onclick=()=>{const c=JSON.parse(JSON.stringify(cur));c.v=i;show(c)};q('#ver').append(b)}
+  if(cur.t==='m')chip(q('#ver'),'Seed it again',false,()=>{const c=JSON.parse(JSON.stringify(cur));c.v=(c.v||0)+1;show(c)});
   if(V>1)for(let i=0;i<V;i++)chip(q('#ver'),'Version '+(i+1),cur.v===i,()=>{const c=JSON.parse(JSON.stringify(cur));c.v=i;show(c)});
   if(run)for(const[k,n]of[['h','Across'],['v','Away'],['hv','Corner']])chip(q('#ver'),n,(cur.run||'h')===k,()=>{const c=JSON.parse(JSON.stringify(cur));c.run=k;show(c)});
-  const ps=I?[...new Map(I.mesh.runs.map(p=>p.t).filter(p=>PAINT[p]).map(p=>[p,PAINT[p]]))]:[];q('#cols').hidden=!ps.length;q('#rnd').hidden=cur.t==='t';q('#go').hidden=!live;q('#undo').disabled=!hist.length;
+  const ps=I?[...new Map(I.mesh.runs.map(p=>p.t).filter(p=>PAINT[p]).map(p=>[p,PAINT[p]]))]:[];q('#cols').hidden=!ps.length;q('#rnd').hidden=flat(cur);q('#go').hidden=!live;q('#undo').disabled=!hist.length;
   if(!ps.some(p=>p[0]===pick)){const pr=live?[r.cover,r.wall]:[];pick=(ps.find(p=>p[0]===pr[0])||ps.find(p=>p[0]===pr[1])||ps[0]||[''])[0]}
   q('#paint').textContent='';for(const[p,n]of ps)chip(q('#paint'),n,p===pick,()=>{pick=p;panel()});
   q('#sw').textContent='';if(pick){const setC=v=>{const c=JSON.parse(JSON.stringify(cur));if(v)c.dye[pick]=v;else{delete c.dye[pick];if(c.r&&c.r.dye)delete c.r.dye[pick]}show(c)};
     for(const d of DYE){const b=el('button',{title:d});b.style.background=d;b.setAttribute('aria-label','Colour '+d);b.onclick=()=>setC(d);q('#sw').append(b)}
     const n=el('button',{className:'no',textContent:'Plain'});n.onclick=()=>setC(null);const i=el('input',{type:'color',id:'mixc',value:cur.dye[pick]||r&&r.dye&&r.dye[pick]||'#8a6a4a'});i.setAttribute('aria-label','Mix a colour');i.onchange=()=>setC(i.value);q('#sw').append(n,i)}
   q('#rec').textContent=recipe();
-  const KB=n=>n<1024?'under 1 KB':Math.round(n/1024)+' KB';q('#mem').innerHTML=cur.t==='t'?'A whole forest of these shares <b>three pictures</b>.':I?'This shape takes <b>'+KB(I.mesh.bytes+I.mesh.cpu)+'</b>, once. Every copy after that, turned or recoloured, is only a few numbers.':'';
+  const KB=n=>n<1024?'under 1 KB':Math.round(n/1024)+' KB';q('#mem').innerHTML=cur.t==='t'?'A whole forest of these shares <b>three pictures</b>.':cur.t==='g'?'A whole field of these shares <b>three pictures</b>, '+KB([0,1,2].reduce((a,i)=>{const m=kgPic(cur.k,i,cur.v);return a+m.width*m.height*4},0))+' in all.':cur.t==='m'?'However large the patch, its plants share <b>'+KB([...new Set(KTGROW[cur.k].mix.flatMap(([k,n,...v])=>(v.length?v:[0]).flatMap(v=>[0,1,2].map(i=>kgPic(k,i,v)))))].reduce((a,m)=>a+m.width*m.height*4,0))+'</b> of pictures. They keep off paths, doorways and the ways people walk.':I?'This shape takes <b>'+KB(I.mesh.bytes+I.mesh.cpu)+'</b>, once. Every copy after that, turned or recoloured, is only a few numbers.':'';
   for(const b of q('#list').querySelectorAll('.it'))b.setAttribute('aria-pressed',b.dataset.k===cur.t+cur.k)}
 function chip(box,n,on,fn){const b=el('button',{textContent:n});b.setAttribute('aria-pressed',on);b.onclick=fn;box.append(b)}
 const js=v=>JSON.stringify(v).replace(/"([a-z_]\w*)":/gi,'$1:').replace(/"/g,"'");
-function recipe(){const c=cur;if(c.t==='t')return"ktTree('"+c.k+"')";if(c.t==='b')return'Made by hand: '+KTGREAT[c.k].n+(Object.keys(c.dye).length?' '+js({dye:c.dye}):'');
+function recipe(){const c=cur;if(c.t==='t')return"ktTree('"+c.k+"')";if(c.t==='g')return"ktPlant('"+c.k+"'"+(c.v?', {v:'+c.v+'}':'')+')';if(c.t==='m')return"grow: [['"+c.k+"', x, y, width, height]]";if(c.t==='b')return'Made by hand: '+KTGREAT[c.k].n+(Object.keys(c.dye).length?' '+js({dye:c.dye}):'');
   if(c.t==='h'){const b=KTHOUSE[c.k],r=c.r,o={},dye=Object.assign({},r.dye||{},c.dye);for(const k of new Set([...Object.keys(b),...Object.keys(r)])){if(k==='dye'||k==='n'||k==='like')continue;if(JSON.stringify(b[k])!==JSON.stringify(r[k]))o[k]=r[k]===undefined?0:r[k]}if(JSON.stringify(dye)!==JSON.stringify(b.dye||{}))o.dye=dye;return"ktHouse('"+c.k+"', x, y"+(Object.keys(o).length?', {r:'+js(o)+'}':'')+')'}
   const o={};if(c.v)o.v=c.v;if(Object.keys(c.dye).length)o.dye=c.dye;return"ktProp('"+c.k+"'"+(Object.keys(o).length?', '+js(o):'')+')'}
 const any=a=>a[Math.random()*a.length|0];
@@ -178,7 +187,7 @@ let todo=[];
 function shelf(){const f=q('#find').value.trim().toLowerCase(),L=q('#list');L.textContent='';todo=[];const G=new Map();for(const it of list[tab])if(!f||(it.n+' '+it.g).toLowerCase().includes(f)){if(!G.has(it.g))G.set(it.g,[]);G.get(it.g).push(it)}
   for(const[n,A]of G){const s=el('section'),r=el('div',{className:'row'});s.append(el('h3',{textContent:n}),r);for(const it of A){const b=el('button',{className:'it',title:it.n}),c=el('canvas',{width:1,height:1});b.dataset.k=it.t+it.k;b.setAttribute('aria-pressed',!!cur&&cur.t===it.t&&cur.k===it.k);b.append(c,el('span',{textContent:it.n}));b.onclick=()=>{hist=[];rot=.5;pick='';show(fresh(it),1)};r.append(b);todo.push([it,c])}L.append(s)}
   if(!G.size)L.append(el('p',{textContent:'Nothing by that name.'}));for(const b of q('#tabs').children)b.setAttribute('aria-selected',b.dataset.t===tab)}
-function pics(){const t0=performance.now();while(todo.length&&performance.now()-t0<9){const[it,c]=todo.shift(),p=it.t==='t'?KTTREE[it.k].f(0):ktPic(it.t,it.k,it.t==='p'?0:{rot:.5});if(!p)continue;c.width=p.width;c.height=p.height;const k=Math.min(it.t==='p'||it.t==='t'?2:1,98/p.width,78/p.height);c.style.width=p.width*k+'px';c.style.height=p.height*k+'px';c.getContext('2d').drawImage(p,0,0)}setTimeout(pics,todo.length?16:120)}
+function pics(){const t0=performance.now();while(todo.length&&performance.now()-t0<9){const[it,c]=todo.shift(),p=it.t==='t'?KTTREE[it.k].f(0):it.t==='g'?kgPic(it.k,1,0):it.t==='m'?patch(it.k,110,56,5):ktPic(it.t,it.k,it.t==='p'?0:{rot:.5});if(!p)continue;c.width=p.width;c.height=p.height;const k=Math.min(it.t==='p'||'tg'.includes(it.t)?2:1,98/p.width,78/p.height);c.style.width=p.width*k+'px';c.style.height=p.height*k+'px';c.getContext('2d').drawImage(p,0,0)}setTimeout(pics,todo.length?16:120)}
 function go(t){if(!list[t])t='houses';tab=t;shelf()}
 
 // ---- kept through a new version of the page

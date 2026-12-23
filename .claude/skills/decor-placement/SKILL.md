@@ -49,6 +49,11 @@ It scales the density caps, the wood-edge budget, cobweb odds and loose wall clu
   - A sawn stub goes beside a lane.
   - In the Capwood, glowcaps only grow on damp or deep trees.
   - One rope swing per village, near a home, over open ground.
+- **R9 growth**: only where a place asks for it, with `grow:[[mix, x, y, w, h, thickness]]`. The mixes are in `KTGROW` (`src/90j_green.js`).
+  - Plants seed in drifts of one kind, thick in the middle. A drift is one cluster.
+  - It runs last, so it fills in round everything else.
+  - G1–G3 apply in full: paths, doorways, lanes and other things stay clear. G4 and G5 do not, because the mix sets its own thickness.
+  - Trees marked `plain` (palm, bamboo, weeping, crooked) get no R8 accessories.
 
 ## Adding a decoration
 

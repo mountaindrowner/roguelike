@@ -61,8 +61,8 @@ function dput(n,x,y,o){o=o||{};const f=DFOOT[n]||[8,3,6],x0=x-f[0]/2,x1=x+f[0]/2
       if(m===1||m===2)return fail(m===1?'inside a wall':'inside a tree');if(m===3&&ter[ty][tx]!=='bridge')return fail('on water');if((m===4||m===5)&&!o.lean&&!o.kit)return fail('on a building or prop');
       const r=DECO.res[ty][tx];if(r&&!(o.allow&&o.allow.includes(r))&&!(DALLOW[n]&&DALLOW[n].includes(r)))return fail(RES_WHY[r]);if(DECO.lane[ty][tx]&&!o.lane)return fail('in a walking lane')}
     const gap=o.kit?0:1;for(const q of DECO.occ){if(q.base&&(q.own===o.own||o.room&&q.k!=='building'))continue;if(o.cluster&&q.cluster===o.cluster)continue;if(x0<q.x1+gap&&x1>q.x0-gap&&y0<q.y1+gap&&y1>q.y0-gap)return fail('overlaps '+q.k)}
-    if(!o.kit)for(const q of DECO.occ)if(q.k===n&&q.cluster!==o.cluster&&!q.base&&Math.hypot((q.x0+q.x1)/2-x,q.y1-y)<TW*2)return fail('same thing too close');
-    const rk=Math.floor(x/TW/8)+','+Math.floor(y/TH/8),cap=Math.round(2+7*(1-tidy()));if(!o.kit&&(DECO.reg[rk]||0)>=cap)return fail('region is full');if(!o.kit&&!(o.cluster&&DECO.regC.has(o.cluster))){DECO.reg[rk]=(DECO.reg[rk]||0)+1;if(o.cluster)DECO.regC.add(o.cluster)}}
+    if(!o.kit&&!o.grow)for(const q of DECO.occ)if(q.k===n&&q.cluster!==o.cluster&&!q.base&&Math.hypot((q.x0+q.x1)/2-x,q.y1-y)<TW*2)return fail('same thing too close');
+    const rk=Math.floor(x/TW/8)+','+Math.floor(y/TH/8),cap=Math.round(2+7*(1-tidy()));if(o.grow);else if(!o.kit&&(DECO.reg[rk]||0)>=cap)return fail('region is full');if(!o.grow&&!o.kit&&!(o.cluster&&DECO.regC.has(o.cluster))){DECO.reg[rk]=(DECO.reg[rk]||0)+1;if(o.cluster)DECO.regC.add(o.cluster)}}
   DECO.occ.push({k:n,x0,x1,y0,y1,own:o.own,cluster:o.cluster});
   if(o.ghost)return true;const img=o.img||decorImg(n);if(!img)return true;
   clutter.push(Object.assign({img,n,x,y,z:o.z!=null?o.z:y-.5,flip:o.flip!=null?o.flip:!NOFLIP.has(n)&&hash(x,y)<.5,dp:o.rule||1,cat:n==='cat',fps:n==='candles'?3:n==='dog'?.5:0,glow:n==='glowcaps'?'140,230,255':null},o.extra||{}));return true}
@@ -123,7 +123,11 @@ function ruleAuthored(){const cfg=LIVED[cur.id]||{};
   for(const s of cfg.stuff||[])dnudge(s[2],TX(s[0]),FY(s[1])-3,{rule:'R7 yard',z:FY(s[1])-5,extra:s[2]==='scare'?{sway:.4,ph:s[0]}:{}});
   const IN=INDOOR[cur.id];if(!IN)return;const anch={};for(const[x,y,k,dx,dy]of IN.stuff||[]){const id=anch[x+','+y]=anch[x+','+y]||++DCL;dnudge(k,TX(x)+(dx||0),FY(y)-8+(dy||0),{rule:'R7 room',lean:1,room:1,cluster:id,allow:[7],lane:k!=='dog',z:FY(y)-9+(dy||0)})}
   if(IN.mice){const[x,y]=IN.mice;if(dput('mousehole',TX(x),y*TH+6,{rule:'R7 mouse hole',wall:1,z:y*TH-1}))mice.push({hx:TX(x),y:y*TH+9,x:TX(x),t:4+fr()*6,vx:0,on:0})}}
-function decorPlace(){DCL=0;decorModel();ruleAuthored();ruleKits();ruleBuildings();ruleCamp();ruleWalls();ruleWoodEdge();ruleWebs()}
+function decorPlace(){DCL=0;decorModel();ruleAuthored();ruleKits();ruleBuildings();ruleCamp();ruleWalls();ruleWoodEdge();ruleWebs();ruleGrowth()}
+// R9 growth: a place may give ground over to plants (its `grow` list: [mix, x, y, w, h, how thick]). They seed themselves in drifts of one kind.
+// They come last, so they fill in round everything else, and people's feet keep the lanes, doorways and paths bare (G1-G3).
+// Drifts are meant to be many and alike, so G4 (spacing) and G5 (how many groups) do not count them: the mix's own thickness does.
+function ruleGrowth(){if(cur.grow)kgGrow(cur.grow,hashStr(cur.id))}
 
 // ---------- checking: everything placed must have come through a rule, and still pass them ----------
 function decorAudit(){const out={map:cur.id,placed:clutter.length,unruled:clutter.filter(c=>!c.dp).length,rejected:{},violations:[]};
@@ -156,6 +160,6 @@ function treeCharacter(){const shroom=B.biome==='shroom',village=B.biome==='vill
     if(!shroom&&ld>=3&&nests.length<4&&far(nests,t,6)&&hash(t.tx*5,t.ty*11)<.12){a.push({k:'nest',x:ti.tc+side*4,y:ti.tt+3});nests.push(t);note('nest: away from lanes')}
     if(a.length)t.acc=a}
   // one rope swing in a village: the tree nearest a home with open, unreserved ground under its branch
-  if(village){let best=null,bd=1e9;for(const t of trees){if(t.tx<2||t.tx>MW-3||t.ty<4||t.ty>MH-5)continue;let ok=true;for(const[dx,dy]of[[0,1],[0,2],[1,1],[1,2]]){const x=t.tx+dx,y=t.ty+dy;if(!inb(x,y)||map[y][x]!==0||DECO.res[y][x]||DECO.lane[y][x])ok=false}
+  if(village){let best=null,bd=1e9;for(const t of trees){if((t.raw||t.img).plain||t.tx<2||t.tx>MW-3||t.ty<4||t.ty>MH-5)continue;let ok=true;for(const[dx,dy]of[[0,1],[0,2],[1,1],[1,2]]){const x=t.tx+dx,y=t.ty+dy;if(!inb(x,y)||map[y][x]!==0||DECO.res[y][x]||DECO.lane[y][x])ok=false}
       if(!ok||map[t.ty][t.tx+1]===4)continue;const d=HD[t.ty+1][t.tx];if(d<=6&&d<bd){bd=d;best=t}}
     if(best){const ti=treeInfo(best.raw||best.img);if(ti){(best.acc=best.acc||[]).push({k:'swing',x:ti.tc+7,y:ti.tt+1,len:Math.max(10,ti.h-ti.tt+3)});note('swing: by a home')}}}}

@@ -133,15 +133,15 @@ const KTTREE={
   dead:{n:'Burnt tree',f:i=>gnarlTree(i+5,40+i%3*5,50+i%2*6,{limbs:3+i%2})},
   sapling:{n:'Sapling',f:i=>domeTree(i+111,24+i%3*3,28+i%2*3,'leaf',{pal:KTLEAF.spring,round:.86,cb:.62,tw:3,limbs:1,hollowK:.45,tiers:[[.3,1,.3],[.5,2,.27]]})}};
 // a willow: a low crown, and long strands falling from it all round, each its own piece for the wind to move
-function ktWillow(seed,w,h){const R=rng(seed*613+w),W=w+4,H=h+2,cx=W/2,cb=Math.round(h*.6),trunk=trunkField(W,H,cx,cb,7,(R()-.5)*4,3,w,R,{hollowK:.9}),parts=[];
+function ktWillow(seed,w,h,pal,bark){pal=pal||KTLEAF.willow;const R=rng(seed*613+w),W=w+4,H=h+2,cx=W/2,cb=Math.round(h*.6),trunk=trunkField(W,H,cx,cb,7,(R()-.5)*4,3,w,R,{hollowK:.9}),parts=[];
   const dome=(x,y,rx,ry,b,wt)=>{const F=sdField(W,H);sdLump(F,{cx:x,cy:y,rx,ry,fl:.8,nb:4,amp:.1,seed:seed*7+Math.round(x),base:b,hgt:ry*1.2,mat:0});for(let k=0;k<4;k++){const a=-Math.PI*(.1+.8*R()),bx=x+Math.cos(a)*rx*.6,by=y+Math.sin(a)*ry*.5,br=rx*.34;sdPut(F,bx-br-1,by-br-1,bx+br+2,by+br+2,sdBump(bx,by,br,br*.75,2.4,.5),-1,'add')}parts.push({F,w:wt,ph:x*.2,gph:-x*.09})};
   const fall=(n,span,y0,y1,b,wt)=>{for(let i=0;i<n;i++){const t=(i+.5)/n-.5,F=sdField(W,H);for(let k=0;k<3;k++){const x=cx+t*w*span+(k-1)*2.6+(R()-.5)*1.4,top=y0+Math.abs(t)*h*.2+R()*3,bot=Math.min(H-5,y1-Math.abs(t)*4+(R()-.5)*9),sw=t*5;sdTube(F,q=>[Math.max(3,Math.min(W-3,x+sw*Math.sin(q*1.6))),top+(bot-top)*q],q=>2.5-1.3*q+.5*Math.sin(q*9+k),b+k*.7,0)}parts.push({F,w:wt,ph:t*7+R(),gph:-t*4})}};
   fall(7,.9,h*.24,h*.8,3,.9);dome(cx-w*.2,h*.25,w*.24,h*.17,7,.3);dome(cx+w*.2,h*.24,w*.24,h*.17,7,.3);dome(cx+(R()-.5)*4,h*.19,w*.26,h*.17,9,.25);fall(6,.82,h*.3,h*.74,11,1);
-  const sh=tshade('leaf',seed);sh.ramps[0]=KTLEAF.willow.leaf;sh.part.outline=KTLEAF.willow.ol;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:3,tt:cb})}
+  const sh=tshade('leaf',seed);sh.ramps[0]=pal.leaf;sh.part.outline=pal.ol;if(bark)sh.ramps[1]=bark;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:3,tt:cb})}
 // a cypress: one tall flame of leaf, built of overlapping lumps from the foot up
-function ktCypress(seed,w,h){const R=rng(seed*421+h),W=w+4,H=h+2,cx=W/2,base=H-2,trunk=sdField(W,H),parts=[];sdTube(trunk,t=>[cx,base-9*t],t=>2.6-.4*t,1,1);
+function ktCypress(seed,w,h,pal){pal=pal||KTLEAF.cypress;const R=rng(seed*421+h),W=w+4,H=h+2,cx=W/2,base=H-2,trunk=sdField(W,H),parts=[];sdTube(trunk,t=>[cx,base-9*t],t=>2.6-.4*t,1,1);
   const n=7;for(let i=0;i<n;i++){const t=i/(n-1),y=base-9-(h-20)*t,rx=(w/2-1)*Math.sin(Math.PI*(.32+.62*t))*(.95+R()*.1)*(1-t*.25),ry=h/n*.95,F=sdField(W,H);sdLump(F,{cx:cx+(R()-.5)*1.4,cy:Math.max(ry*1.15+1,y),rx:Math.max(2.4,rx),ry,fl:1,nb:3,amp:.07,seed:seed*5+i,base:5+(n-i)*.8,hgt:ry,mat:0});
     for(let k=0;k<3;k++){const bx=cx+(R()-.5)*rx*1.2,by=y+(R()-.5)*ry,br=rx*.42;sdPut(F,bx-br-1,by-br*1.5-1,bx+br+2,by+br*1.5+2,sdBump(bx,by,br,br*1.4,2,.5),-1,'add')}parts.push({F,w:.15+t*.6,ph:t*2,gph:-t})}
-  const sh=tshade('leaf',seed);sh.ramps[0]=KTLEAF.cypress.leaf;sh.part.outline=KTLEAF.cypress.ol;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:2,tt:base-8})}
+  const sh=tshade('leaf',seed);sh.ramps[0]=pal.leaf;sh.part.outline=pal.ol;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:2,tt:base-8})}
 // a kind, or a mix of kinds, for a map glyph:  't':ktTree('oak','oak','birch')
 const KTMIX=new Map();function ktTree(...ks){const key=ks.join('+');let g=KTMIX.get(key);if(!g){g=i=>KTTREE[ks[i%ks.length]].f(i);KTMIX.set(key,g)}return{m:2,tree:g}}
