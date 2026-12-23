@@ -3,7 +3,7 @@
 //   {w:4,dep:3, base:'stone', wall:'plaster', frame:'timber', roof:'gable', cover:'tile', door:'A', win:'A', chim:'r', add:['porch','sign:bread']}
 // Colours are dyes (dye:{tile:'#4a6a9a'}), laid on as it is drawn: a blue roof costs no memory. Two houses of one recipe
 // and size share one shape. To use one in a place:  bld:[ktHouse('bakery',x,y,{n:'The Bakery',door:{...}})]
-const ktKey=r=>{const o={};for(const k in r)if(k!=='dye'&&k!=='n'&&k!=='like')o[k]=r[k];return JSON.stringify(o)};
+const ktKey=r=>{const o={};for(const k of Object.keys(r).sort())if(k!=='dye'&&k!=='n'&&k!=='like'&&r[k])o[k]=k==='add'?r[k].slice().sort():r[k];if(r.wins===0)o.wins=0;if(r.gwin===0)o.gwin=0;return JSON.stringify(o)};
 Object.assign(B3MAT,{k_brick:5,k_cobble:5,k_logs:6,k_turf:7,k_cap:9,k_copper:4,k_hedge:7,k_marble:5,k_rug:8,k_quilt:8,k_books:6,k_gold:1,k_rune:5,k_tomb:5,k_target:7,k_bread:0,k_fish:0,k_veg:0,k_crys:3,
   doorP:6,doorB:6,doorR:6,doorI:6,winR:3,winT:3,winL:3,winZ:6,winQ:5});
 for(const k of['k_cap','k_rug','k_quilt'])B3PART.add(k);
@@ -121,7 +121,7 @@ function ktSquare(M,f){const r=f.r,C=KTCOVER[r.cover]||{ov:5},dx=f.dx,z0=f.z0,z1
   if(add.banner)for(const s of[-1,1])b3On(M,'banner','f',z1,dx+s*(Dr.w/2+13),bh+18,12,32);
   if(add.porch){const pw=Dr.w/2+8,pz=z1+15,pt=bh+Dr.h+5;for(const s of[-1,1]){b3Box(M,'stone',dx+s*pw-3.4,dx+s*pw+3.4,0,5,pz-3.4,pz+3.4,{});p3Post(M,wood,dx+s*pw,pz,4,5,pt);p3Beam(M,wood,[dx+s*(pw-1),pt-9,pz],[dx+s*(pw-9),pt,pz],2)}
     b3Box(M,wood,dx-pw-3,dx+pw+3,pt,pt+3.5,pz-1.6,pz+1.6,{});b3GableZ(M,{x0:dx-pw-3,x1:dx+pw+3,z0:z1-10,z1:pz,H:pt+3.5,rise:15,ov:4,ovz:3,noBackOv:1,tex:r.cover||'tile',gtex:wall2,edge:wood,th:3});b3Box(M,'stone',dx-pw-5,dx+pw+5,0,2,z1,pz+4,{noBack:true})}
-  if(add.awning){const wide=add.awning==='wide'?W/2-2:Dr.w/2+12,c=add.awning==='wide'?(x0+x1)/2:dx,y=bh+54,a=[c-wide,y-6,z1+15],b=[c+wide,y-6,z1+15],e=[c+wide,y+3,z1],g=[c-wide,y+3,z1];b3Q(M,'p_awn',a,b,e,g,wide*2,b3Len(a,g),{ref:[c,0,zm]});b3Q(M,'p_val',[a[0],y-11,a[2]],[b[0],y-11,b[2]],b,a,wide*2,6,{ref:[c,y,zm]});for(const s of[-1,1])p3Beam(M,'p_iron',[c+s*(wide-1),y-7,z1+14],[c+s*(wide-1),y-16,z1],1)}
+  if(add.awning){const wide=add.awning==='wide'?W/2-2:Dr.w/2+12,c=add.awning==='wide'?(x0+x1)/2:dx,y=bh+Math.max(54,Math.min(H-bh-5,Dr.h+11)),a=[c-wide,y-6,z1+15],b=[c+wide,y-6,z1+15],e=[c+wide,y+3,z1],g=[c-wide,y+3,z1];b3Q(M,'p_awn',a,b,e,g,wide*2,b3Len(a,g),{ref:[c,0,zm]});b3Q(M,'p_val',[a[0],y-11,a[2]],[b[0],y-11,b[2]],b,a,wide*2,6,{ref:[c,y,zm]});for(const s of[-1,1])p3Beam(M,'p_iron',[c+s*(wide-1),y-7,z1+14],[c+s*(wide-1),y-16,z1],1)}
   if(add.balcony&&n>1){const a=dx-30,b=dx+30,z=zf+11,h=H1+1;b3Box(M,'planks',a,b,h-3,h,zf,z,{});for(const s of[-1,1])p3Beam(M,wood,[dx+s*26,h-3,z-2],[dx+s*26,h-15,zf],2);for(let i=0;i<=6;i++)p3Post(M,'woodL',a+1.5+i*(b-a-3)/6,z-1.5,1.6,h,h+9);b3Box(M,wood,a,b,h+9,h+11,z-2.6,z-.4,{});for(const x of[a+1.2,b-1.2])b3Box(M,wood,x-1,x+1,h+9,h+11,zf,z,{})}
   if(add.dormer)for(const c of(add.dormer==='2'?[x0+W*.25,x1-W*.25]:[dx])){const dw=14,dh=H+20;b3Walls(M,wall2,c-dw,c+dw,H-3,dh,zm+4,zf);for(const s of[-1,1])b3Box(M,wood,c+s*dw-1.6,c+s*dw+1.6,H-3,dh,zf-2,zf+1.4,{noBack:true});b3GableZ(M,{x0:c-dw,x1:c+dw,z0:zm+4,z1:zf,H:dh,rise:12,ov:3,ovz:4,noBackOv:1,tex:r.cover||'tile',gtex:wall2,edge:wood,th:3});ktWin(M,'f',zf,c,H+1,'B',{wood})}
   // on the roof
@@ -144,7 +144,7 @@ function ktSquare(M,f){const r=f.r,C=KTCOVER[r.cover]||{ov:5},dx=f.dx,z0=f.z0,z1
   for(const[k,t,v]of r.put||[]){const w=x1-x0;P3KIND[k](M,{x:(x0+x1)/2+t*(w/2-7),z:z1+13,s:t<0?-1:1,v:v||0})}}
 
 // ---------- a round house or tower: eight-sided ----------
-function ktRound(M,f){const r=f.r,n=r.floors||1,bh=r.base==='none'?0:r.baseH||6,R0=Math.min(f.x1-f.x0,f.z1-f.z0)/2-(r.cover==='k_cap'?4:1),R1=R0*(r.taper||(n>1?.84:.94)),zc=f.z1-R0,cx=0,H=bh+(n>1?52+36*(n-1):r.H||52),add={};for(const a of r.add||[]){const[k,v]=a.split(':');add[k]=v||1}
+function ktRound(M,f){const r=f.r,n=r.floors||1,bh=r.base==='none'?0:r.baseH||6,R0=Math.min(f.x1-f.x0,f.z1-f.z0)/2-(r.cover==='k_cap'?4:1),R1=R0*(r.taper||(n>1?.84:.94)),zc=f.z1-R0,cx=0,H=bh+(n>1?52+36*(n-1):Math.max(r.H||52,KTDOOR[r.door||'P'].h+(r.roof==='cap'?11:2))),add={};for(const a of r.add||[]){const[k,v]=a.split(':');add[k]=v||1}
   const rad=h=>R0-(R0-R1)*Math.max(0,h-bh)/(H-bh),wood=r.wood||'wood';M.ref=[cx,H*.5,zc];
   if(bh){b3Prism(M,r.base,cx,zc,R0+3,R0+2.4,0,bh);b3OctLid(M,r.base,cx,zc,R0+2.4,bh)}b3Prism(M,r.wall,cx,zc,R0,R1,bh,H);
   if(r.frame)for(let i=0;i<8;i++){const a=B3OCT[i],p=b3P(cx,zc,R0+.6,a,bh),q=b3P(cx,zc,R1+.6,a,H),t=[-Math.sin(a)*1.5,Math.cos(a)*1.5];b3Q(M,wood,[p[0]-t[0],bh,p[2]-t[1]],[p[0]+t[0],bh,p[2]+t[1]],[q[0]+t[0],H,q[2]+t[1]],[q[0]-t[0],H,q[2]-t[1]],3,H-bh,{ref:[cx,H/2,zc]})}

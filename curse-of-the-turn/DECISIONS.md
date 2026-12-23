@@ -518,3 +518,17 @@ Walking left showed the hero facing right: "never mirror the straight front and 
 - Abilities that are a blow, shot or spell play the attack clip (`AB_SWING`); leaps, throws and building only turn.
 - Fields that begin with `_` are clocks and poses of this sitting. They are dropped on Continue: an old one froze the hero in an attack.
 - **Not done:** the hero with no armour on has no attack clip. The story never lets him fight that way, but taking armour off by hand does.
+
+## The library: many things from few parts
+Houses, props and trees are now a kit. A new house is one line, not a new model. The parts are in `90h_kit.js` (houses) and `90i_kitprops.js` (props, trees); the page to browse and mix them is `library/`.
+- **A shape is stored once.** `b3Mesh(key,...)` builds it round its own middle, 24 bytes a corner. `b3Place` stands it somewhere: position, turn, dye. Ten tables are one table placed ten times. Moss and wear come from where a thing stands, so copies do not look alike.
+- **Paints are made when first used,** and shapes no recent place uses are let go (`b3Sweep`, on entering a place).
+- **Colour is a dye, not a new paint:** `dye:{tile:'#4a6a9a'}`. Paints in `B3PART` (striped cloth, doors, shutters) change only their coloured part.
+- **To add a house:** copy a line in `KTHOUSE` and change words: `body` (square, round, ruin), `roof`, `cover`, `wall`, `wall2`, `floors`, `base`, `frame`, `door`, `win`, `chim`, `add`, `dye`. In a place's `bld` list: `ktHouse('tavern',10,11,{r:{roof:'hip'}})`.
+- **To add a prop:** one entry in `KTPROP` made of boxes, posts, drums and beams. In a legend: `ktProp('table',{v:1,rot:.4})`. `run:1` makes it join its neighbours into walls and corners.
+- **Trees stay 2D.** `ktTree('oak','birch')` mixes kinds; a kind has a few individuals that a whole forest shares.
+- Maps with the flat camera get their picture from the same model (`ktPic`), so one entry serves both cameras.
+- Ivy grows on houses only, never on props (`bare`).
+- The door must stay in sight: eaves draw in over tall doors, walls rise for them, and a grand arch gets no awning.
+- **After changing the kit** run `python3 tools/build_library.py`, or the page shows the old one.
+- **Not done:** no place in the story uses the library yet. The old places look the same and only store less.

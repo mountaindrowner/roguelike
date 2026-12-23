@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building library</title>
+<meta name="claude:search" content="A pixel-art asset library for a tactical RPG: 3D buildings, furniture, market stalls, fences and 2D trees, all made from shared parts. Pick one, turn it round, swap its walls, roof, door, windows and colours, and copy its recipe line. Works like a building kit or asset browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--slate:#38506b;--deep:#2b3f56;--line:#5b7590;--ink:#fff;--soft:#cfdbe6;--plaster:#ece5d3;--pit:#2c2620;--tile:#c5432a}
+:root[data-theme=dark]{--slate:#22303f;--deep:#18232f;--line:#435669;--plaster:#d6cdb8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--slate:#22303f;--deep:#18232f;--line:#435669;--plaster:#d6cdb8}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--slate);color:var(--ink);font:16px/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans","Nunito Sans",sans-serif;font-weight:700;margin:0;line-height:1.05}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border-radius:4px;border:2px solid var(--line);background:var(--deep);padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--soft)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--tile);border-color:var(--tile)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{display:grid;grid-template:minmax(0,1fr)/300px minmax(0,1fr) 340px;height:100vh;height:100dvh}
+#shelf{display:flex;flex-direction:column;background:var(--slate)}
+#shelf header{padding:16px 14px 10px}h1{font-size:32px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 8px}#tabs button{padding:6px 2px}
+#find{width:100%;min-height:44px;border-radius:4px;border:2px solid var(--line);background:var(--deep);padding:6px 12px}#find::placeholder{color:var(--soft)}
+#list{flex:1;overflow-y:auto;padding:0 14px 16px}
+#list h3{font-size:19px;font-weight:500;margin:14px 0 8px;color:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.it{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:118px;background:var(--plaster);color:var(--pit);border:3px solid transparent;padding:6px 4px;font-size:14px;line-height:1.15}
+.it canvas{max-width:100%;max-height:78px;image-rendering:pixelated;margin-top:auto;object-fit:contain}
+.it[aria-pressed=true]{background:#fff;color:var(--pit);border-color:var(--tile)}
+#stage{position:relative;overflow:hidden;background:#5d7a3c;touch-action:pan-y;cursor:grab}
+#cv{display:none}#view{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#name{position:absolute;left:18px;top:16px;font-size:clamp(28px,4vw,46px);text-shadow:0 3px 0 rgba(20,24,34,.75);pointer-events:none}
+#bar{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#bar button{background:rgba(24,34,46,.88)}#bar button[aria-pressed=true]{background:var(--tile)}
+#bar>span{display:flex}#bar>span button+button{margin-left:-2px;border-radius:0}#bar>span button:first-child{border-radius:4px 0 0 4px}#bar>span button:last-child{border-radius:0 4px 4px 0}
+#parts{overflow-y:auto;padding:16px;background:var(--slate)}
+#parts h2{font-size:24px;margin-bottom:10px}#parts section{margin-bottom:22px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label.f{display:block;font-size:14px;color:var(--soft)}label.f select{display:block;width:100%;margin-top:3px;color:var(--ink);font-size:16px;padding:6px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 11px}
+#sw{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}#sw button,#sw input{width:100%;height:44px;padding:0;border:2px solid var(--line);border-radius:4px;cursor:pointer}#sw input{background:var(--deep);padding:3px}
+#sw .no{font-size:14px;background:var(--deep)}
+pre{margin:0 0 8px;background:var(--deep);border-radius:4px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+p{margin:0 0 8px;font-size:15px;color:var(--soft)}p b{color:var(--ink)}
+.two{display:flex;gap:8px;flex-wrap:wrap}.two button{flex:1}
+#go{background:var(--tile);border-color:var(--tile)}
+[hidden]{display:none!important}
+@media(max-width:1080px){
+ html,body{height:auto}main{display:block;height:auto}
+ #stage{height:56vh;min-height:340px;position:sticky;top:0;z-index:2}
+ #shelf{display:block}#shelf header{padding-bottom:4px}
+ #list{display:flex;gap:18px;overflow:auto hidden;padding:0 14px 12px;scroll-snap-type:x proximity;scroll-padding-left:14px}#list h3{margin-top:6px}#list section{flex:none}
+ .row{display:flex}.it{width:112px;flex:none;scroll-snap-align:start}
+ #parts{overflow:visible}.g{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media(max-width:560px){#stage{height:48vh}#bar{gap:6px;bottom:8px}#bar button{padding:4px 7px;font-size:15px}#name{left:14px;top:10px}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<main>
+<div id="shelf"><header><h1>Building library</h1>
+<div id="tabs" role="tablist"><button role="tab" data-t="houses">Houses</button><button role="tab" data-t="things">Things</button><button role="tab" data-t="trees">Trees</button></div>
+<input id="find" type="search" placeholder="Search" aria-label="Search the library"></header><div id="list"></div></div>
+<div id="stage"><canvas id="view"></canvas><h2 id="name">Loading</h2>
+<div id="bar"><span id="light"><button data-m="720">Day</button><button data-m="1090">Evening</button><button data-m="1320">Night</button></span><button id="spin">Turn</button><button id="front">Front</button><button id="man">Person</button></div></div>
+<div id="parts">
+<section id="mix"><h2>Swap the parts</h2><div class="g" id="sel"></div></section>
+<section id="adds"><h2>Add</h2><div class="chips" id="add"></div></section>
+<section id="vers"><h2>Versions</h2><div class="chips" id="ver"></div></section>
+<section id="cols"><h2>Colours</h2><div class="chips" id="paint"></div><div id="sw"></div></section>
+<section id="rnd"><div class="two"><button id="go">Surprise me</button><button id="undo">Undo</button><button id="reset">Start over</button></div></section>
+<section><h2>Recipe</h2><pre id="rec"></pre><div class="two"><button id="copy">Copy recipe</button></div><p id="how" style="margin-top:10px">Send this line to Claude to put it in the game.</p></section>
+<section><h2>Memory</h2><p id="mem"></p></section>
+</div></main>
+<script src="kit.js"></script>
+<script>(()=>{
+const q=s=>document.querySelector(s),el=(t,o)=>Object.assign(document.createElement(t),o||{}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// what may be swapped, and what each choice is called
+const WALL={plaster:'Plaster',boardW:'Pale boards',planks:'Planks',k_logs:'Logs',wattle:'Mud',stone:'Stone',stoneD:'Dark stone',k_cobble:'Cobbles',k_brick:'Brick',k_marble:'Smooth white',p_awn:'Striped cloth'};
+const COVER={tile:'Clay tile',slate:'Slate',shingle:'Wood shingle',thatch:'Thatch',k_turf:'Turf',k_copper:'Copper',planks:'Planks',k_cap:'Mushroom cap',p_awn:'Striped cloth'};
+const ROOFS={gable:'Side gable',front:'Front gable',hip:'Hip',barn:'Barn',shed:'Lean-to',fort:'Battlements'},ROOFR={cone:'Cone',dome:'Dome',cap:'Mushroom',fort:'Battlements'};
+const DOOR={A:'Panelled',P:'Plank',B:'Barn doors',R:'Round',I:'Iron',G:'Grand arch',F:'Forge mouth',T:'Tent flap'};
+const WIN={A:'Four panes',B:'Small',L:'Leaded',R:'Round',T:'Tall stained',Z:'Shuttered',Q:'Arrow slit',0:'None'};
+const FRAME={timber:'Timber frame',posts:'Corner posts',quoins:'Stone corners',logs:'Log ends',none:'None'},BASE={stone:'Stone',stoneD:'Dark stone',k_cobble:'Cobbles',k_brick:'Brick',stilts:'Stilts',none:'None'};
+const CHIM={'':'None',l:'Left',r:'Right',lr:'Both'},STACK={stone:'Stone',k_brick:'Brick',k_cobble:'Cobbles',pipe:'Iron pipe'},NUM=(a,b)=>Object.fromEntries(Array.from({length:b-a+1},(_,i)=>[a+i,String(a+i)]));
+const ADDS={porch:'Porch',shut:'Shutters',box:'Flower boxes',sign:'Sign',awning:'Awning',lantern:'Lantern',banner:'Banners',balcony:'Balcony',dormer:'Roof window',bell:'Bell tower',vane:'Weather vane',flag:'Flag',leanto:'Side shelter',wheel:'Water wheel',buttress:'Buttresses',stack:'Great chimney'};
+const PAINT={tile:'Roof tile',slate:'Slate',shingle:'Shingles',thatch:'Thatch',k_turf:'Turf',k_copper:'Copper',k_cap:'Cap',plaster:'Plaster',boardW:'Boards',planks:'Planks',k_logs:'Logs',logs:'Logs',wattle:'Mud',stone:'Stone',stoneD:'Dark stone',k_cobble:'Cobbles',k_brick:'Brick',k_marble:'White stone',wood:'Dark wood',woodL:'Light wood',doorA:'Door',doorG:'Door',doorP:'Door',doorB:'Doors',doorR:'Door',doorI:'Door',shutA:'Shutters',p_awn:'Cloth',p_val:'Cloth edge',banner:'Banner',p_cloth:'Cloth',k_quilt:'Quilt',k_rug:'Rug',p_iron:'Iron',k_gold:'Gold',k_hedge:'Leaves',p_sack:'Sacks',p_barrel:'Barrel',p_kegs:'Kegs',p_crate:'Crate',p_hay:'Hay',k_crys:'Crystal',p_pot:'Pot',k_tomb:'Carved stone',canvas:'Canvas',p_water:'Water',p_wheel:'Wheels'};
+const DYE=['#c8503a','#d87a3a','#d8b04a','#e4d0a0','#6a9a4a','#3a8a86','#4a78b0','#6a4a9a','#b8607a','#8a6a4a','#5a6068','#f0ece0'];
+const KEEP=['w','dep','body','roof','floors','cover','wall','wall2','base','frame','door','win','chim','stack'];
+
+let tab='houses',cur=null,hist=[],rot=.5,spin=!calm,mins=720,man=true,I=null,base=null,pick='',vw=0,vh=0,dp=1,bg=null,drag=null,ph=0;
+const view=q('#view'),g=view.getContext('2d'),person=new Image();person.src=KTMAN;
+const list={houses:[],things:[],trees:[]};
+for(const k in KTHOUSE)list.houses.push({t:'h',k,n:KTHOUSE[k].n,g:KTHOUSE[k].body==='round'?'Round':KTHOUSE[k].body==='ruin'?'Ruins':'Square'});
+for(const k in KTGREAT)list.houses.push({t:'b',k,n:KTGREAT[k].n,g:'Made by hand'});
+for(const k in KTPROP)list.things.push({t:'p',k,n:KTPROP[k].n,g:KTPROP[k].g});for(const k in KTOLD)list.things.push({t:'p',k,n:KTOLD[k][0],g:KTOLD[k][1]});
+for(const k in KTTREE)list.trees.push({t:'t',k,n:KTTREE[k].n,g:'All trees'});
+const all=[...list.houses,...list.things,...list.trees];
+
+// ---- the thing on the stage: {t,k,r,v,run,dye}
+const fresh=it=>({t:it.t,k:it.k,r:it.t==='h'?JSON.parse(JSON.stringify(KTHOUSE[it.k])):null,v:0,run:null,dye:{}});
+const place=(c,turn)=>ktPlace(c.t,c.k,{r:c.r?Object.assign({},c.r,{dye:Object.assign({},c.r.dye||{},c.dye)}):undefined,rot:turn,v:c.v,run:c.run||undefined,dye:c.dye});
+function clean(r){// keep the parts to what stands up together
+  if(r.body==='ruin')return;
+  if(r.body==='round'){r.w=Math.max(3,Math.min(5,r.w));r.dep=r.w;if(!ROOFR[r.roof])r.roof='cone';if(r.roof==='cap')r.cover='k_cap'}
+  else{delete r.body;delete r.taper;if(!ROOFS[r.roof])r.roof='gable';if(r.roof==='shed'||r.roof==='barn')r.floors=1;const need={B:4,G:4}[r.door]||2;if(r.w<need)r.w=need}
+  if(r.roof==='fort')r.cover=null;else if(!r.cover)r.cover='slate';if(r.add&&r.door==='G')r.add=r.add.filter(a=>!a.startsWith('awning'));
+  if((r.floors||1)>1)delete r.H;delete r.like;if(r.add&&!r.add.length)delete r.add}
+function show(c,noHist){if(cur&&!noHist)hist.push(JSON.stringify(cur));if(hist.length>60)hist.shift();cur=c;b3Sweep();build();panel()}
+function build(){I=null;base=null;if(cur.t==='t')return;
+  I=place(cur,0);if(!I)return;let R=0,H=0;const P=[];b3Each(I,(x,h,z)=>{R=Math.max(R,Math.hypot(x,z-mz()));H=Math.max(H,h);if(h<5)P.push([x,z])});base=hull(P);cur.R=R;cur.H=H}
+const mz=()=>cur.t==='p'?-7:cur.r?-cur.r.dep*TH*B3.k/2:-KTGREAT[cur.k].sz[1]*TH*B3.k/2;
+function hull(P){P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),half=A=>{const S=[];for(const p of A){while(S.length>1&&o(S[S.length-2],S[S.length-1],p)<=0)S.pop();S.push(p)}S.pop();return S};return P.length<3?P:half(P).concat(half(P.slice().reverse()))}
+
+// ---- the meadow it stands on, painted small and shown large
+function meadow(){const w=Math.ceil(vw/4),h=Math.ceil(vh/4);bg=el('canvas',{width:w,height:h});const b=bg.getContext('2d'),R=rng(7),hz=Math.round(h*.2),pal=mins<1000?{s:['#a9d3e8','#c9e4ea','#e6f0e2'],f:['#86a878','#6d9360'],g:['#6f9148','#64863f','#7b9c52','#587838'],p:'#a88c5c'}:mins<1200?{s:['#7a6ca0','#d08a7a','#f2bd78'],f:['#7a6a68','#5f5e50'],g:['#75793f','#696c38','#858748','#5a5e32'],p:'#a07c50'}:{s:['#141c38','#1d2a4c','#2c3d60'],f:['#1f3042','#1a2a36'],g:['#26392f','#213228','#2d4236','#1c2b24'],p:'#40423c'};
+  pal.s.forEach((c,i)=>{b.fillStyle=c;b.fillRect(0,Math.floor(hz*i/3),w,hz)});if(mins>1200){b.fillStyle='#dfe8ff';for(let i=0;i<w/7;i++)b.fillRect(R()*w|0,R()*hz*.8|0,1,1)}
+  pal.f.forEach((c,i)=>{b.fillStyle=c;for(let x=0;x<w;x++){const y=hz-(3-i*2)*(1.6+Math.sin(x*.05+i*2)+Math.sin(x*.13+i)*.6)-1;b.fillRect(x,y,1,hz-y+3)}});
+  b.fillStyle=pal.g[0];b.fillRect(0,hz,w,h);for(let i=0;i<w*h/16;i++){const t=R(),y=hz+(h-hz)*t|0,x=R()*w|0;b.fillStyle=pal.g[1+(R()*3|0)];b.fillRect(x,y,1+t*3,1);if(R()<.25)b.fillRect(x+1,y-1,1,1)}
+  b.fillStyle=pal.p;const cy=h*.79;for(let y=cy|0;y<h;y++){const s=(y-cy)/(h-cy),W=(8+s*10)*(1+.15*Math.sin(y*.7));b.globalAlpha=.75;b.fillRect(w/2-W+Math.sin(y*.3)*2,y,W*2,1)}b.globalAlpha=1;
+  if(mins<1200)for(let i=0;i<w/6;i++){b.fillStyle=['#f2e6a0','#f0b8c8','#fff'][R()*3|0];b.fillRect(R()*w|0,hz+6+R()*(h-hz-8)|0,1,1)}}
+
+let last=0,lightKey='',Lt=null;
+function size(){const r=q('#stage').getBoundingClientRect();dp=Math.min(2,devicePixelRatio||1);vw=r.width;vh=r.height;view.width=Math.max(1,vw*dp|0);view.height=Math.max(1,vh*dp|0);meadow()}
+function draw(t){requestAnimationFrame(draw);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!cur||!vw)return;if(!calm)T+=dt;if(spin&&!drag){ph+=dt*.5;rot+=(.35+.75*Math.sin(ph)-rot)*Math.min(1,dt*2.5)}
+  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(bg,0,0,bg.width*4*dp,bg.height*4*dp);const cx=view.width/2,sp=B3.sp,foot=view.height*(vh<420?.74:.77),top=view.height*.15;
+  if(cur.t==='t'){const S=[0,1,2].map(i=>KTTREE[cur.k].f(i)),w=S.reduce((a,c)=>a+c.width+10,0),h=Math.max(...S.map(c=>c.height)),k=Math.max(1,Math.floor(Math.min(view.width*.9/(w+(man?40:0)),(foot-top)/h)));let x=cx-(w+(man?36:0))*k/2;
+    for(const c of S){g.fillStyle='rgba(16,24,20,.3)';g.beginPath();g.ellipse(x+c.width*k/2,foot-2*k,c.width*k*.36,c.width*k*.1,0,0,7);g.fill();g.drawImage(dim(c),x|0,foot-c.height*k|0,c.width*k,c.height*k);x+=(c.width+10)*k}if(man)guy(x,foot,k);return}
+  if(!I)return;const m=mz(),c=Math.cos(rot),s=Math.sin(rot),R=cur.R,Hh=cur.H,room=man?30:6,k=Math.min((view.width*.94)/(2*R+room*1.6),(foot-top)/(Hh+R*sp*1.1),7*dp),z=Math.max(1,Math.min(6,Math.ceil(k*2)/2));
+  // stand it on its own middle, so it turns in place
+  I.at=[-(m*s),-(m*c),c,s];const P=b3Shot(I,0,2,z,Lt);if(!P)return;const gy=foot-R*sp*k*.75;
+  g.fillStyle='rgba(16,24,20,.34)';g.beginPath();base.forEach(([x,q],i)=>{const X=x*c+(q-m)*s,Z=-x*s+(q-m)*c,e=1.05;g[i?'lineTo':'moveTo'](cx+(X*e+4)*k,gy+(Z*e*sp+2)*k)});g.fill();
+  g.drawImage(P.c,cx+P.ox*k,gy+P.oy*k,P.W*k,P.H*k);if(man)guy(cx+(R+12)*k,Math.min(view.height-6,gy+R*sp*k*.55),k)}
+function guy(x,y,k){const w=person.width,h=person.height;if(!w)return;const X=Math.min(x,view.width-w*k-4);g.fillStyle='rgba(16,24,20,.3)';g.beginPath();g.ellipse(X+w*k/2,y-k,w*k*.36,w*k*.12,0,0,7);g.fill();g.drawImage(dim(person),X|0,y-h*k|0,w*k,h*k)}
+// flat pictures take the hour's light too
+const DIM=new Map();function dim(c){if(mins<1000)return c;const v=DIM.get(c);if(v&&v.m===mins)return v.o;const o=el('canvas',{width:c.width,height:c.height}),b=o.getContext('2d');b.drawImage(c,0,0);b.globalCompositeOperation='source-atop';b.fillStyle=mins>1200?'rgba(16,26,60,.55)':'rgba(190,90,40,.2)';b.fillRect(0,0,c.width,c.height);DIM.set(c,{m:mins,o});return o}
+function light(m){mins=m;clock=(m-360)*100;Lt=b3LightNow();for(const b of q('#light').children)b.setAttribute('aria-pressed',+b.dataset.m===m);if(vw)meadow()}
+
+// ---- the panel
+function opt(name,obj,val,fn){const l=el('label',{className:'f',textContent:name}),s=el('select',{id:'s-'+name.replace(/\W/g,'').toLowerCase()});for(const k in obj)s.append(el('option',{value:k,textContent:obj[k]}));s.value=val==null?'':String(val);s.onchange=()=>{const c=JSON.parse(JSON.stringify(cur));fn(c.r,s.value);clean(c.r);show(c)};l.append(s);q('#sel').append(l)}
+function panel(){const r=cur.r,it=all.find(a=>a.t===cur.t&&a.k===cur.k),live=r&&r.body!=='ruin';q('#name').textContent=it.n;q('#spin').hidden=q('#front').hidden=cur.t==='t';q('#mix').hidden=q('#adds').hidden=!live;q('#sel').textContent='';
+  if(live){const rd=r.body==='round',set=k=>(o,v)=>{o[k]=v};
+    opt('Shape',{sq:'Square',round:'Round'},rd?'round':'sq',(o,v)=>{if(v==='round'){o.body='round';o.w=o.dep=4}else delete o.body});
+    if(!rd){opt('Width',NUM(2,9),r.w,(o,v)=>{o.w=+v});opt('Depth',NUM(2,5),r.dep,(o,v)=>{o.dep=+v})}else opt('Width',NUM(3,5),r.w,(o,v)=>{o.w=o.dep=+v});
+    if(r.roof!=='shed'&&r.roof!=='barn')opt('Floors',NUM(1,3),r.floors||1,(o,v)=>{o.floors=+v});
+    opt('Roof',rd?ROOFR:ROOFS,r.roof,set('roof'));if(r.roof!=='fort'&&r.roof!=='cap')opt('Roof cover',COVER,r.cover,set('cover'));
+    opt('Walls',WALL,r.wall,(o,v)=>{if(o.wall2===o.wall)delete o.wall2;o.wall=v});if(!rd)opt('Upper walls',WALL,r.wall2||r.wall,set('wall2'));
+    if(!rd)opt('Frame',FRAME,r.frame||'none',set('frame'));opt('Base',rd?Object.fromEntries(Object.entries(BASE).filter(e=>e[0]!=='stilts')):BASE,r.base,(o,v)=>{o.base=v;delete o.baseH});
+    opt('Door',DOOR,r.door||'A',set('door'));opt('Windows',WIN,r.wins===0?0:r.win||'A',(o,v)=>{if(v==='0')o.wins=0;else{delete o.wins;o.win=v}});
+    if(r.roof!=='fort'){opt('Chimney',rd?{'':'None',r:'One'}:CHIM,r.chim||'',(o,v)=>{if(v)o.chim=v;else delete o.chim});if(r.chim)opt('Chimney of',STACK,r.stack||'stone',set('stack'))}
+    q('#add').textContent='';const has=k=>k==='shut'||k==='box'?!!r[k]:(r.add||[]).some(a=>a.split(':')[0]===k);
+    for(const k in ADDS){if(k==='awning'&&r.door==='G')continue;if(rd&&!['flag','lantern','banner'].includes(k))continue;if(k==='balcony'&&(r.floors||1)<2)continue;if(['bell','vane','dormer'].includes(k)&&['fort','shed'].includes(r.roof))continue;if(k==='dormer'&&r.roof!=='gable')continue;
+      const b=el('button',{textContent:ADDS[k]});b.setAttribute('aria-pressed',has(k));b.onclick=()=>{const c=JSON.parse(JSON.stringify(cur)),o=c.r;if(k==='shut'||k==='box'){if(o[k])delete o[k];else o[k]=1}else o.add=has(k)?o.add.filter(a=>a.split(':')[0]!==k):[...(o.add||[]),k];clean(o);show(c)};q('#add').append(b)}}
+  const V=cur.t==='p'&&KTPROP[cur.k]&&KTPROP[cur.k].vs||1,run=cur.t==='p'&&P3RUN.has(cur.k);q('#vers').hidden=V<2&&!run;q('#ver').textContent='';
+  if(V>1)for(let i=0;i<V;i++)chip(q('#ver'),'Version '+(i+1),cur.v===i,()=>{const c=JSON.parse(JSON.stringify(cur));c.v=i;show(c)});
+  if(run)for(const[k,n]of[['h','Across'],['v','Away'],['hv','Corner']])chip(q('#ver'),n,(cur.run||'h')===k,()=>{const c=JSON.parse(JSON.stringify(cur));c.run=k;show(c)});
+  const ps=I?[...new Map(I.mesh.runs.map(p=>p.t).filter(p=>PAINT[p]).map(p=>[p,PAINT[p]]))]:[];q('#cols').hidden=!ps.length;q('#rnd').hidden=cur.t==='t';q('#go').hidden=!live;q('#undo').disabled=!hist.length;
+  if(!ps.some(p=>p[0]===pick)){const pr=live?[r.cover,r.wall]:[];pick=(ps.find(p=>p[0]===pr[0])||ps.find(p=>p[0]===pr[1])||ps[0]||[''])[0]}
+  q('#paint').textContent='';for(const[p,n]of ps)chip(q('#paint'),n,p===pick,()=>{pick=p;panel()});
+  q('#sw').textContent='';if(pick){const setC=v=>{const c=JSON.parse(JSON.stringify(cur));if(v)c.dye[pick]=v;else{delete c.dye[pick];if(c.r&&c.r.dye)delete c.r.dye[pick]}show(c)};
+    for(const d of DYE){const b=el('button',{title:d});b.style.background=d;b.setAttribute('aria-label','Colour '+d);b.onclick=()=>setC(d);q('#sw').append(b)}
+    const n=el('button',{className:'no',textContent:'Plain'});n.onclick=()=>setC(null);const i=el('input',{type:'color',id:'mixc',value:cur.dye[pick]||r&&r.dye&&r.dye[pick]||'#8a6a4a'});i.setAttribute('aria-label','Mix a colour');i.onchange=()=>setC(i.value);q('#sw').append(n,i)}
+  q('#rec').textContent=recipe();
+  const KB=n=>n<1024?'under 1 KB':Math.round(n/1024)+' KB';q('#mem').innerHTML=cur.t==='t'?'A whole forest of these shares <b>three pictures</b>.':I?'This shape takes <b>'+KB(I.mesh.bytes+I.mesh.cpu)+'</b>, once. Every copy after that, turned or recoloured, is only a few numbers.':'';
+  for(const b of q('#list').querySelectorAll('.it'))b.setAttribute('aria-pressed',b.dataset.k===cur.t+cur.k)}
+function chip(box,n,on,fn){const b=el('button',{textContent:n});b.setAttribute('aria-pressed',on);b.onclick=fn;box.append(b)}
+const js=v=>JSON.stringify(v).replace(/"([a-z_]\w*)":/gi,'$1:').replace(/"/g,"'");
+function recipe(){const c=cur;if(c.t==='t')return"ktTree('"+c.k+"')";if(c.t==='b')return'Made by hand: '+KTGREAT[c.k].n+(Object.keys(c.dye).length?' '+js({dye:c.dye}):'');
+  if(c.t==='h'){const b=KTHOUSE[c.k],r=c.r,o={},dye=Object.assign({},r.dye||{},c.dye);for(const k of new Set([...Object.keys(b),...Object.keys(r)])){if(k==='dye'||k==='n'||k==='like')continue;if(JSON.stringify(b[k])!==JSON.stringify(r[k]))o[k]=r[k]===undefined?0:r[k]}if(JSON.stringify(dye)!==JSON.stringify(b.dye||{}))o.dye=dye;return"ktHouse('"+c.k+"', x, y"+(Object.keys(o).length?', {r:'+js(o)+'}':'')+')'}
+  const o={};if(c.v)o.v=c.v;if(Object.keys(c.dye).length)o.dye=c.dye;return"ktProp('"+c.k+"'"+(Object.keys(o).length?', '+js(o):'')+')'}
+const any=a=>a[Math.random()*a.length|0];
+function surprise(){const c=JSON.parse(JSON.stringify(cur)),r=c.r,rd=Math.random()<.25;r.body=rd?'round':undefined;r.w=rd?any([3,4,4]):any([3,4,5,6,7]);r.dep=any([3,3,4]);r.floors=any([1,1,2,2,3]);r.roof=any(Object.keys(rd?ROOFR:ROOFS));r.cover=any(['tile','slate','shingle','thatch','k_turf','k_copper']);
+  r.wall=any(['plaster','boardW','planks','k_logs','wattle','stone','stoneD','k_cobble','k_brick']);r.wall2=Math.random()<.5?r.wall:any(['plaster','boardW','planks','wattle']);r.frame=rd?1:r.wall==='k_logs'?'logs':any(['timber','posts','quoins','none']);r.base=any(rd?['stone','k_cobble']:['stone','stoneD','k_cobble','stilts']);r.door=any(['A','P','R','G','I']);r.win=any(['A','B','L','R','T']);
+  for(const k of['wins','H','baseH','rise','ov','put','gwin','gtex','jetty','shut','box','chim','taper'])delete r[k];if(r.floors>1&&Math.random()<.5)r.jetty=1;if(Math.random()<.6)r.chim=any(['l','r']);if(Math.random()<.4)r.shut=1;r.stack=any(['stone','k_brick']);
+  r.add=(rd?['flag','lantern']:['porch','sign','lantern',...(r.door==='G'?[]:['awning']),'banner','vane','bell','leanto']).filter(()=>Math.random()<.22);r.dye={};c.dye={};if(Math.random()<.6)c.dye[r.cover]=any(DYE);if(Math.random()<.35)c.dye[r.wall]=any(['#e4d0a0','#c8a878','#b8c0a0','#a8b8c0','#c89878','#8a6a4a','#f0ece0']);clean(r);show(c)}
+
+// ---- the shelf; its pictures are made a few at a time
+let todo=[];
+function shelf(){const f=q('#find').value.trim().toLowerCase(),L=q('#list');L.textContent='';todo=[];const G=new Map();for(const it of list[tab])if(!f||(it.n+' '+it.g).toLowerCase().includes(f)){if(!G.has(it.g))G.set(it.g,[]);G.get(it.g).push(it)}
+  for(const[n,A]of G){const s=el('section'),r=el('div',{className:'row'});s.append(el('h3',{textContent:n}),r);for(const it of A){const b=el('button',{className:'it',title:it.n}),c=el('canvas',{width:1,height:1});b.dataset.k=it.t+it.k;b.setAttribute('aria-pressed',!!cur&&cur.t===it.t&&cur.k===it.k);b.append(c,el('span',{textContent:it.n}));b.onclick=()=>{hist=[];rot=.5;pick='';show(fresh(it),1)};r.append(b);todo.push([it,c])}L.append(s)}
+  if(!G.size)L.append(el('p',{textContent:'Nothing by that name.'}));for(const b of q('#tabs').children)b.setAttribute('aria-selected',b.dataset.t===tab)}
+function pics(){const t0=performance.now();while(todo.length&&performance.now()-t0<9){const[it,c]=todo.shift(),p=it.t==='t'?KTTREE[it.k].f(0):ktPic(it.t,it.k,it.t==='p'?0:{rot:.5});if(!p)continue;c.width=p.width;c.height=p.height;const k=Math.min(it.t==='p'||it.t==='t'?2:1,98/p.width,78/p.height);c.style.width=p.width*k+'px';c.style.height=p.height*k+'px';c.getContext('2d').drawImage(p,0,0)}setTimeout(pics,todo.length?16:120)}
+function go(t){if(!list[t])t='houses';tab=t;shelf()}
+
+// ---- kept through a new version of the page
+const state=()=>({tab,cur,rot,mins,spin,man});window.claude?.hot?.snapshot?.(state);
+function start(d){d=d||{};if(!b3Init()){q('#name').textContent='This browser cannot draw the 3D models';return}size();light(d.mins||720);if(d.spin!=null)spin=d.spin;if(d.man!=null)man=d.man;press();go(d.tab||location.hash.slice(1)||'houses');
+  const ok=d.cur&&all.some(a=>a.t===d.cur.t&&a.k===d.cur.k);show(ok?d.cur:fresh(list[tab].find(a=>a.k==='tavern')||list[tab][0]),1);if(d.rot!=null)rot=d.rot;pics();requestAnimationFrame(draw)}
+const press=()=>{q('#spin').setAttribute('aria-pressed',spin);q('#man').setAttribute('aria-pressed',man)};
+q('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;q('#find').value='';history.replaceState(null,'','#'+t);go(t);hist=[];pick='';show(fresh(list[t][0]),1)};
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(list[t]&&t!==tab){go(t);show(fresh(list[t][0]),1)}});
+q('#find').oninput=shelf;q('#light').onclick=e=>e.target.dataset.m&&light(+e.target.dataset.m);q('#spin').onclick=()=>{spin=!spin;press()};q('#front').onclick=()=>{rot=0;spin=false;press()};q('#man').onclick=()=>{man=!man;press()};
+q('#go').onclick=surprise;q('#undo').onclick=()=>{if(hist.length)show(JSON.parse(hist.pop()),1)};q('#reset').onclick=()=>show(fresh(all.find(a=>a.t===cur.t&&a.k===cur.k)));
+q('#copy').onclick=async()=>{const b=q('#copy');try{await navigator.clipboard.writeText(recipe());b.textContent='Copied'}catch(e){getSelection().selectAllChildren(q('#rec'));b.textContent='Selected, now copy it'}setTimeout(()=>b.textContent='Copy recipe',1600)};
+const st=q('#stage');st.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX,rot];st.setPointerCapture(e.pointerId)};st.onpointermove=e=>{if(drag)rot=drag[1]+(e.clientX-drag[0])*.012;if(spin&&Math.abs(e.clientX-drag[0])>5){spin=false;press()}};st.onpointerup=st.onpointercancel=()=>{drag=null};
+const ro=new ResizeObserver(()=>{size()});ro.observe(st);
+window.LIB={get cur(){return cur},show,fresh,surprise,all,recipe,clean};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+})()</script></body></html>
