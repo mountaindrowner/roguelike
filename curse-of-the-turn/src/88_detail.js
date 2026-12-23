@@ -57,7 +57,10 @@ function drawWaterFx(x,y,X,Y){const L=isLand(x-1,y),R=isLand(x+1,y),U=isLand(x,y
   const gh=hash(x*13+1,y*17+2),ph=(T*.45+gh*9)%1;if(ph<.08){const gx=X+5+((gh*97)|0)%14,gy=Y+t0+((gh*311)|0)%Math.max(1,t1-t0-2);ctx.fillStyle='rgba(255,255,255,'+(1-ph/.08).toFixed(2)+')';ctx.fillRect(gx,gy,1,1);if(ph<.04){ctx.fillRect(gx-1,gy,3,1);ctx.fillRect(gx,gy-1,1,3)}}
   drawFoam(x,y,X,Y)}
 function drawFoam(x,y,X,Y){const fm=waterFoam&&waterFoam[y]&&waterFoam[y][x];if(fm){const w=Math.sin(T*2+x*.9+y*.7);
-    const sh=((T*1.6+x*3+y*5)|0)&1,al=ctx.globalAlpha;ctx.globalAlpha=al*(.24+.18*w);ctx.drawImage(foamPic(sh),X,Y,TW,TH,X,Y,TW,TH);ctx.globalAlpha=al}}
+    const sh=((T*1.6+x*3+y*5)|0)&1,al=ctx.globalAlpha;FOAMQ.push(sh,X,Y,al*(.24+.18*w))}}
+// foam goes down after all the water, so that the chip is not made to swap pictures at every tile
+const FOAMQ=[];
+function foamFlush(){if(!FOAMQ.length)return;const al=ctx.globalAlpha;for(let q=0;q<2;q++)for(let i=0;i<FOAMQ.length;i+=4)if(FOAMQ[i]===q){ctx.globalAlpha=FOAMQ[i+3];ctx.drawImage(foamPic(q),FOAMQ[i+1],FOAMQ[i+2],TW,TH,FOAMQ[i+1],FOAMQ[i+2],TW,TH)}ctx.globalAlpha=al;FOAMQ.length=0}
 
 // ---------- the ground, baked: flowers, pebbles, clover, petals, moss and soft tone, plus contact shadows ----------
 const FLOWER_COLS=[['#f8f4e8','#f0c040'],['#e85a6a','#ffd0a0'],['#8a9af8','#e8eaff'],['#f0c848','#b07020'],['#f0a0d0','#fff4f8'],['#c890f0','#fff']];
@@ -210,8 +213,8 @@ function sunNow(){if(!cur||cur.indoor||cur.dark)return null;const m=Math.floor(m
   return{sx:-c*1.25,sy:.2+.22*Math.abs(c),a:.4*(.35+.65*edge),k:m}}
 let shC=null,shX=null;
 function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;const SB=sunBake(sun);
-  const sw=Math.max(1,cw>>1),sh=Math.max(1,ch>>1);if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
-  const g=shX;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sw,sh);g.setTransform(SC/2,0,0,SC/2,offX/2,offY/2);g.imageSmoothingEnabled=false;
+  const sw=Math.max(1,cw>>1),sh=Math.max(1,ch>>1);if(!GX.on)if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
+  const back=GX.on&&GX.cur,g=GX.on?ctx:shX;if(back){ctx.save();gxTo('S',sw,sh,true)}else{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sw,sh)}g.setTransform(SC/2,0,0,SC/2,offX/2,offY/2);g.imageSmoothingEnabled=false;
   const cast=(img,cx,by,k)=>{if(!img)return;const s=sil(img,'#000');g.save();g.translate(Math.round(cx),Math.round(by));g.transform(1,0,-sun.sx*(k||1),-sun.sy*(k||1),0,0);g.drawImage(s,-Math.round(img.width/2),-img.height);g.restore()};
   const iv=(tx,ty,m=6)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m;
   g.imageSmoothingEnabled=true;{const q=SB.q,wx=Math.max(0,-offX/SC|0),wy=Math.max(0,-offY/SC|0),ww=Math.min(MW*TW-wx,cw/SC+2|0),wh=Math.min(MH*TH-wy,ch/SC+2|0);if(ww>0&&wh>0)g.drawImage(SB.c,wx*q,wy*q,ww*q,wh*q,wx,wy,ww,wh)}g.imageSmoothingEnabled=false;
@@ -220,19 +223,22 @@ function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;const SB=
   for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
   for(const m of mons)if(vis[m.y][m.x]&&!m.fly)ent(m,monImg(m));
   if(state!=='title')for(const h of party)if(!h.down)ent(h,heroImg(h));
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=sun.a;ctx.imageSmoothingEnabled=true;ctx.drawImage(shC,0,0,cw,ch);ctx.restore()}
+  if(back){ctx.restore();gxTo(back.k,back.w,back.h,false)}
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=sun.a;ctx.imageSmoothingEnabled=true;ctx.drawImage(back?GX.L.S:shC,0,0,cw,ch);ctx.restore()}
 
 // ---------- tilt-shift: the top and bottom of the view go soft, like a model village under a lens ----------
 let tsB=null,tsD=null,tiltOn=true;try{tiltOn=localStorage.getItem('cott_tilt')!=='0'}catch(e){}
-function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Math.max(1,h>>2);
-  if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
-  const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
-  // only the two bands that will be softened are read back: the top 30% and the bottom 36%
-  const ft=state!=='title'&&leader()?clamp(w2s(0,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,t1=clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));
-  d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh);
+function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Math.max(1,h>>2),dw=Math.max(1,w>>3),dh=Math.max(1,h>>3);let tsB_;
+  if(GX.on){ctx.save();ctx.imageSmoothingEnabled=true;const M=GX.L.M;gxTo('tb',bw,bh,true);ctx.drawImage(M,0,0,bw,bh);gxTo('td',dw,dh,true);ctx.drawImage(GX.L.tb,0,0,dw,dh);gxTo('tb',bw,bh,false);ctx.drawImage(GX.L.td,0,0,bw,bh);gxTo('M',cw,ch,false);ctx.restore();ctx.imageSmoothingEnabled=true}
+  else if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
+  const ft=state!=='title'&&leader()?clamp(w2s(0,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,t1=clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);
+  if(!GX.on){const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
+    // only the two bands that will be softened are read back: the top 30% and the bottom 36%
+    b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh)}
+  tsB_=GX.on?GX.L.tb:tsB;
   // laid back in strips whose opacity falls toward the sharp middle
-  const N=8;for(let i=0;i<N;i++){const k=1-i/N,a0=t1*i/N,a1=t1*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
-  for(let i=0;i<N;i++){const k=(i+1)/N,a0=b0+(1-b0)*i/N,a1=b0+(1-b0)*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
+  const N=8;for(let i=0;i<N;i++){const k=1-i/N,a0=t1*i/N,a1=t1*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB_,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
+  for(let i=0;i<N;i++){const k=(i+1)/N,a0=b0+(1-b0)*i/N,a1=b0+(1-b0)*(i+1)/N;ctx.globalAlpha=Math.min(1,k*1.1);ctx.drawImage(tsB_,0,bh*a0,bw,bh*(a1-a0),0,h*a0,w,h*(a1-a0)+1)}
   ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
   // a breath of distance haze at the far (top) edge, outdoors by day
   if(state==='title'||(!cur.indoor&&!cur.dark)){const am=ambient();if(am>.6){const hz=ctx.createLinearGradient(0,0,0,h*.4);hz.addColorStop(0,'rgba(220,230,255,'+(.1*(am-.6)/.4).toFixed(3)+')');hz.addColorStop(1,'rgba(220,230,255,0)');ctx.fillStyle=hz;ctx.fillRect(0,0,w,h*.4)}}}

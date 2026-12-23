@@ -39,7 +39,7 @@ function b3First(){const gl=B3.gl,M={g:{},vs:[],ref:[4,4,-9],bufs:[]};b3Q(M,'sto
   gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run({bufs:[{t:'stone',buf,n:a.length/14}]});
   const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0);gl.deleteBuffer(buf)}
 function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height=8;
-    const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return;
+    const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:false});if(!gl)return;
     const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;attribute vec3 aN;attribute float aMt;
 uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
@@ -371,9 +371,9 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   const M=b3Model(b);if(!M)return null;const sp=B3.sp;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   for(const p of M.vs){const X=p[0],Y=p[2]*sp-p[1];x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
   const hw=Math.ceil(Math.max(b.px-x0,x1-b.px))+2,W=hw*2,bot=Math.max(b.py,Math.ceil(y1)+1),Hh=Math.ceil(bot-y0)+2,ox=b.px-hw,oy=bot-Hh;
-  const gl=B3.gl,c=B3.cv;c.width=W;c.height=Hh;gl.viewport(0,0,W,Hh);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const gl=B3.gl,c=B3.cv,cW=c.width,cH=c.height;if(GX.ok)gxLend(null);c.width=W;c.height=Hh;gl.viewport(0,0,W,Hh);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,(b.y+1)*TH*B3.k,sp,B3.cp);gl.uniform2f(B3.L.uV,W,Hh);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(M);
-  const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);
+  const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);if(GX.ok){c.width=cW;c.height=cH;gxBack()}
   // where the chimney's smoke rises from, and where the roof stops, in the picture's own pixels
   b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1];b.m3wo.cfy=cz*sp}
   if(M.skull)b.skullY=M.skull[2]*sp-M.skull[1];if(M.hub)b.hub=[M.hub[0],M.hub[2]*sp-M.hub[1]];
@@ -398,18 +398,18 @@ function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
   for(const p of M.vx?M.vs.concat(M.vx):M.vs){const q=b3Proj(p);if(!q)return null;if(q[0]<X0)X0=q[0];if(q[0]>X1)X1=q[0];if(q[1]<Y0)Y0=q[1];if(q[1]>Y1)Y1=q[1]}
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
-  for(const b of todo)b3Dyn(b.m3M);const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
+  for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
   const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,cw,ch,Lt.key,lamps.length].join(',')+'|'+todo.map(b=>b._id||(b._id=++B3.ids)).join(',');
   const gl=B3.gl,still=key===B3.key;let draw=todo;
   if(still)draw=todo.filter(b=>b.m3M.dyn);else{B3.key=key;b3Cells(todo)}
-  if(!draw.length)return;const c=B3.cv,q=B3.q;if(c.width!==B3.aw||c.height!==B3.ah){c.width=B3.aw;c.height=B3.ah}
+  if(!draw.length){if(GX.on)gxBack();return}const c=B3.cv,q=B3.q;if(GX.on)gxLend(gxLay('B',B3.aw,B3.ah,true));else if(c.width!==B3.aw||c.height!==B3.ah){c.width=B3.aw;c.height=B3.ah}
   gl.viewport(0,0,B3.aw,B3.ah);gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,B3.aw,B3.ah);gl.enable(gl.SCISSOR_TEST);
   if(!still){gl.scissor(0,0,B3.aw,B3.ah);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
   // each model in its own cell, through the lens shifted so that its place on the screen falls on the cell
   for(const b of draw){const r=b._r,a=b._a;gl.scissor(a[0],B3.ah-a[1]-a[3],a[2],a[3]);if(still)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform4f(B3.L.uC,C3.F*q,C3.D,(C3.cx-r.sx)*q+a[0],(C3.cy-r.sy)*q+a[1]);b3Run(b.m3M)}
-  gl.disable(gl.SCISSOR_TEST);const k=c3Canvas('B',B3.aw,B3.ah),g=k.getContext('2d');g.globalCompositeOperation='copy';
+  gl.disable(gl.SCISSOR_TEST);if(GX.on){gxBack();return}const k=c3Canvas('B',B3.aw,B3.ah),g=k.getContext('2d');g.globalCompositeOperation='copy';
   if(!still)g.drawImage(c,0,0);else for(const b of draw){const a=b._a;g.save();g.beginPath();g.rect(a[0],a[1],a[2],a[3]);g.clip();g.drawImage(c,a[0],a[1],a[2],a[3],a[0],a[1],a[2],a[3]);g.restore()}
   g.globalCompositeOperation='source-over'}
 // Where each model goes in the shared picture: shelves, tallest first. On a double-density screen the models are drawn at
@@ -418,7 +418,7 @@ function b3Cells(todo){const q=B3.q=((window.devicePixelRatio||1)>=2||B3.low)&&c
   for(const b of todo){const r=b._r;if(q<1){const x=r.sx&~1,y=r.sy&~1;r.sw=r.sx+r.sw-x+1&~1;r.sh=r.sy+r.sh-y+1&~1;r.sx=x;r.sy=y}b._a=[0,0,r.sw*q,r.sh*q]}
   let x=0,y=0,h=0;for(const b of todo.slice().sort((a,b)=>b._a[3]-a._a[3])){const a=b._a;if(x+a[2]>W){x=0;y+=h+1;h=0}a[0]=x;a[1]=y;x+=a[2]+1;h=Math.max(h,a[3])}
   const H=c3Up(y+h);B3.aw=Math.max(B3.aw||0,W);B3.ah=Math.max(B3.ah||0,H)}
-function b3Draw(b){const r=b._r,a=b._a,k=C3.cv.B;if(!r||!a||!k)return null;
+function b3Draw(b){const r=b._r,a=b._a,k=GX.on?GX.L.B:C3.cv.B;if(!r||!a||!k)return null;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(k,a[0],a[1],a[2],a[3],r.sx,r.sy,r.sw,r.sh);ctx.restore();return r}
 
 // ---------- walking behind a building ----------

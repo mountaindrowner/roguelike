@@ -32,8 +32,8 @@ function areaCard(c){let e=$('areaCard');if(!e){e=document.createElement('div');
 // the world wobbles like disturbed water for a moment after you come through, then goes still
 const THB={c:null};
 function thRipple(){if(!THR.rip)return;const k=performance.now()/1000-THR.rip,D=1.7;if(k<0)return;if(k>D){THR.rip=0;return}
-  const amp=(1-k/D)**2*14*dpr;if(amp<.3)return;let b=THB.c;if(!b||b.width!==cv.width||b.height!==cv.height){b=THB.c=document.createElement('canvas');b.width=cv.width;b.height=cv.height}
-  const bx=b.getContext('2d');bx.setTransform(1,0,0,1,0,0);bx.drawImage(cv,0,0);ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  const amp=(1-k/D)**2*14*dpr;if(amp<.3)return;let b;if(GX.on)b=gxGrab('thb',0,0,cw,ch);else{b=THB.c;if(!b||b.width!==cv.width||b.height!==cv.height){b=THB.c=document.createElement('canvas');b.width=cv.width;b.height=cv.height}
+  const bx=b.getContext('2d');bx.setTransform(1,0,0,1,0,0);bx.drawImage(cv,0,0)}ctx.save();ctx.setTransform(1,0,0,1,0,0);
   const sh=Math.max(2,Math.round(3*dpr)),cx=cv.width/2,cy=cv.height/2;
   for(let y=0;y<cv.height;y+=sh){const r=Math.abs(y-cy)/cv.height,off=Math.sin(y/(16*dpr)-k*14+r*6)*amp;ctx.drawImage(b,0,y,cv.width,sh,off,y,cv.width,sh)}
   ctx.restore()}

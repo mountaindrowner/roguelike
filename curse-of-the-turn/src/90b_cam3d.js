@@ -37,7 +37,8 @@ function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement
 // Every layer is drawn straight into its own canvas: `ctx` is pointed at the next one, carrying the pen's settings over.
 // (They used to be drawn on the screen and copied off it, five whole-screen copies a frame.)
 const c3Up=n=>Math.ceil(n/128)*128;
-function c3Pad(k,world){const o=ctx,c=k?world?c3Canvas(k,Math.max(C3.lw||0,c3Up(C3.bw)),Math.max(C3.lh||0,c3Up(C3.bh))):c3Canvas(k,cw,ch):cv,g=k?c.getContext('2d'):C3.main;if(world){C3.lw=c.width;C3.lh=c.height}
+function c3Pad(k,world){if(GX.on){if(k){const w=world?C3.lw=Math.max(C3.lw||0,c3Up(C3.bw)):cw,h=world?C3.lh=Math.max(C3.lh||0,c3Up(C3.bh)):ch;gxTo(k,w,h,true)}else gxTo('M',cw,ch,false);if(world)ctx.setTransform(1,0,0,1,-C3.bx,-C3.by);return}
+  const o=ctx,c=k?world?c3Canvas(k,Math.max(C3.lw||0,c3Up(C3.bw)),Math.max(C3.lh||0,c3Up(C3.bh))):c3Canvas(k,cw,ch):cv,g=k?c.getContext('2d'):C3.main;if(world){C3.lw=c.width;C3.lh=c.height}
   if(k){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)}
   for(const p of['globalAlpha','globalCompositeOperation','fillStyle','strokeStyle','lineWidth','lineCap','lineJoin','font','textAlign','textBaseline','imageSmoothingEnabled'])if(g[p]!==o[p])g[p]=o[p];
   if(world)g.setTransform(1,0,0,1,-C3.bx,-C3.by);ctx=g}
@@ -74,6 +75,7 @@ function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leade
   const X=c3X(TX(h.rx),fy),Y=c3Y(fy),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
 function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]&&rect[1]<H.y+H.h&&H.y<rect[1]+rect[3];if(!ov){draw();return}
   const x=Math.max(0,H.cx-H.r),y=Math.max(0,H.cy-H.r),w=Math.min(cw,H.cx+H.r)-x,h=Math.min(ch,H.cy+H.r)-y;if(w<=0||h<=0){draw();return}
+  if(GX.on){const l=gxGrab('peek',x,y,w,h);draw();gxSpot(l,x,y,H.cx,H.cy,H.r);return}
   const k=c3Canvas('peek',H.r*2,H.r*2),g=k.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(ctx.canvas,x,y,w,h,0,0,w,h);
   g.globalCompositeOperation='destination-in';const gr=g.createRadialGradient(H.cx-x,H.cy-y,H.r*.25,H.cx-x,H.cy-y,H.r);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=gr;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';draw();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,0,0,w,h,x,y,w,h);ctx.restore()}
@@ -92,7 +94,7 @@ function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const H=c3HeroSpo
       c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
     for(let i=n0;i<hits.length;i++){const h=hits[i];h.sx=h.x*s+ox;h.sy=h.y*s+oy;h.sw=h.w*s;h.sh=h.h*s}}
-  C3.fgL=0;ctx.restore();if(C3.sheet){c3Pad(null);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(C3.cv.U,0,0)}ctx.setTransform(1,0,0,1,0,0);c3Air()}
+  C3.fgL=0;ctx.restore();if(C3.sheet){c3Pad(null);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(GX.on?GX.L.U:C3.cv.U,0,0)}ctx.setTransform(1,0,0,1,0,0);c3Air()}
 // trees right in front of the lens go dark and soft, as foreground foliage does in a photograph, so the eye passes over them
 const shadeCache=new WeakMap();
 function c3Shade(im,l){let a=shadeCache.get(im);if(!a)shadeCache.set(im,a=[]);if(a[l])return a[l];const c=document.createElement('canvas'),p=2;c.width=im.width+p*2;c.height=im.height+p*2;
@@ -121,7 +123,7 @@ function c3Side(b){const im=b._im||frameOf(b.img,b.x);if(!im)return;const S=side
   for(let i=N-1;i>=0;i--){const ya=fy+(yb-fy)*i/N,yc=fy+(yb-fy)*(i+1)/N,ym=(ya+yc)/2,s=c3S(ym),Xa=c3X(ex,ya),Xb=c3X(ex,yc),x0=Math.min(Xa,Xb),wd=Math.abs(Xb-Xa);if(wd<.3)continue;
     ctx.drawImage(tex,0,0,1,S.hv,Math.floor(x0),c3Y(ym)-S.hv*s,Math.ceil(wd)+1,S.hv*s)}}
 // lay a world layer onto the ground plane, one band of rows at a time: each band keeps its own width scale
-function c3Proj(k,smooth,step){const src=C3.cv[k];if(!src)return;step=step||1;ctx.imageSmoothingEnabled=!!smooth;
+function c3Proj(k,smooth,step){if(GX.on){gxGround(k,smooth);return}const src=C3.cv[k];if(!src)return;step=step||1;ctx.imageSmoothingEnabled=!!smooth;
   const by=C3.by,bx=C3.bx,bw=C3.bw;let r0=0,Y0=Math.round(c3Y(by));
   for(let r=0;r<C3.bh;r+=step){const r1=Math.min(C3.bh,r+step),Y1=Math.round(c3Y(by+r1));if(Y1<=Y0&&r1<C3.bh)continue;
     if(Y1>0&&Y0<ch&&Y1>Y0){const s=c3S(by+(r0+r1)/2);let xl=C3.tx-C3.cx/s,xr=C3.tx+(cw-C3.cx)/s;xl=Math.max(xl,bx);xr=Math.min(xr,bx+bw);

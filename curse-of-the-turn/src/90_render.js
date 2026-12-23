@@ -5,7 +5,8 @@
 let QSTEP=0,QFAST=false,QFPS=false;try{QFAST=localStorage.getItem('cott_fast')==='1';QFPS=localStorage.getItem('cott_fps')==='1'}catch(e){}
 function resize(){const d=Math.min(window.devicePixelRatio||1,2),w=innerWidth*d,h=innerHeight*d,S=Math.max(2,Math.floor(Math.min(w/(TW*(w<h?10:16)),h/(TH*12))));let s=S;while(s>3&&w*h*(s/S)**2>2.1e6)s--;
   s=QFAST?2:Math.max(2,s-QSTEP);dpr=d*s/S;cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cv.style.imageRendering=s<S?'pixelated':'';SC=s;
-  const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');vign=g}
+  vign=null}
+let vignFor=null;function vignNow(){if(vign&&vignFor===ctx)return vign;vignFor=ctx;const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');return vign=g}
 addEventListener('resize',resize);resize();
 let tStep=0,tock={x:0,y:0};
 const camTarget=()=>combat?P:leader();
@@ -103,7 +104,9 @@ function drawWater(x,y,X,Y){ctx.fillStyle='#1e4a6a';ctx.fillRect(X,Y,TW,TH);ctx.
   for(let i=0;i<3;i++){const h=hash(x*7+i,y*11),s=(T*(6+h*6)+h*40)%(TW+8)-4;ctx.fillStyle='rgba(180,220,255,.45)';ctx.fillRect(X+Math.round(s),Y+3+i*5,4,1)}
   if(y>0&&map[y-1][x]!==3){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X,Y,TW,3);ctx.fillStyle='#4a3a28';ctx.fillRect(X,Y,TW,1)}}
 function cloudShade(){if(!cur.indoor&&!cur.dark&&(B.biome==='blossom'||B.biome==='village')){ctx.fillStyle='rgba(0,0,0,.07)';for(let i=0;i<3;i++){const cx=((T*6+i*300)%(MW*TW+400))-200,cy=(i*170+60)%(MH*TH);ctx.beginPath();ctx.ellipse(cx,cy,110,50,0,0,6.283);ctx.fill()}}}
-function render(){if(C3.main)ctx=C3.main;C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
+// the chip draws the frame if it can; if that goes wrong, the plain pen does (see 90a_gx.js)
+function render(){if(gxBegin()){try{paintWorld();gxEnd()}catch(e){ctx=CTX2D;if(++GX.errs>2)gxOff(e&&e.message);throw e}}else{ctx=CTX2D;paintWorld()}}
+function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
   const sx=(fr()-.5)*2*shakeAmt+JX.kx,sy=(fr()-.5)*2*shakeAmt+JX.ky,ZS=SC*(1+JX.zoom);offX=Math.round(cw/2-(camX+sx)*ZS);offY=Math.round(ch/2-(camY+sy)*ZS);ctx.setTransform(ZS,0,0,ZS,offX,offY);ctx.imageSmoothingEnabled=false;
   const on3=c3On();C3.active=false;let x0,y0,x1,y1;
   if(on3)[x0,y0,x1,y1]=c3Begin(ZS,sx,sy);else{x0=Math.max(0,Math.floor(-offX/SC/TW)-1);y0=Math.max(0,Math.floor(-offY/SC/TH)-1);x1=Math.min(MW-1,x0+Math.ceil(cw/SC/TW)+2);y1=Math.min(MH-1,y0+Math.ceil(ch/SC/TH)+4)}
@@ -119,6 +122,7 @@ function render(){if(C3.main)ctx=C3.main;C3.air=false;ctx.setTransform(1,0,0,1,0
     else if(t==='spikes'){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X+3,Y+3,TW-6,TH-6);for(let i=0;i<6;i++){const px=X+5+(i%3)*6,py=Y+5+((i/3)|0)*6;ctx.fillStyle=K.s3;ctx.fillRect(px,py,2,2)}}
     else if(t==='rubble'){for(let i=0;i<5;i++){const h=hash(x*3+i,y*5);ctx.fillStyle=i%2?B.face[2]:B.face[0];ctx.fillRect(X+(h*20|0)+1,Y+((hash(i,x*y)*13)|0)+2,3,2)}}
     if(fireG[y][x]>0){ctx.fillStyle='rgba(60,20,10,.35)';ctx.fillRect(X,Y,TW,TH)}}
+  foamFlush();
   for(const tr of traps)if(seen[tr.y][tr.x])blit(tr.k==='cal'?CALT:SNARE,TX(tr.x),FY(tr.y)-2);
   drawSunShadows(x0,y0,x1,y1);drawLifeShadows();if(on3)ctx.drawImage(aoBake(),0,0);
   if(on3)c3Cut('G');
@@ -215,7 +219,7 @@ function render(){if(C3.main)ctx=C3.main;C3.air=false;ctx.setTransform(1,0,0,1,0
     for(const m of mons)if(!m.obj&&vis[m.y][m.x]){ctx.fillStyle=m.boss?'#ff7a20':'#e0503a';ctx.fillRect(mx+m.x*mm,my+m.y*mm,mm,mm)}
     if(T%1<.7)for(const h of alive()){ctx.fillStyle='#7aff8a';ctx.fillRect(mx+h.x*mm-1,my+h.y*mm-1,mm+2,mm+2)}}
   drawGoal();
-  ctx.fillStyle=vign;ctx.fillRect(0,0,cw,ch);
+  ctx.fillStyle=vignNow();ctx.fillRect(0,0,cw,ch);
   if(state==='play'&&combat&&P.hp<P.max*.3){ctx.fillStyle='rgba(200,0,0,'+(.1+.08*Math.sin(T*6))+')';ctx.fillRect(0,0,cw,ch)}
   if(flashA>0){ctx.globalAlpha=flashA;ctx.fillStyle=flashC;ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}
   if(fadeA>0){ctx.globalAlpha=fadeA;ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}}
@@ -228,16 +232,20 @@ function drawEye(){const k=Math.min(1,eyeT/1.5),W=Math.min(cw,ch)*.5,cx=cw/2,cy=
   const g=ctx.createRadialGradient(cx,cy,W*.05,cx,cy,W*.8);g.addColorStop(0,'rgba(255,90,20,.5)');g.addColorStop(1,'rgba(80,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
   ctx.globalAlpha=op;ctx.beginPath();ctx.ellipse(cx,cy,W*.5,W*.22*k,0,0,6.283);ctx.fillStyle='#ffb040';ctx.fill();ctx.strokeStyle='#300';ctx.lineWidth=6*dpr;ctx.stroke();
   ctx.beginPath();ctx.ellipse(cx+Math.sin(T*.7)*W*.05,cy,W*.05,W*.2*k,0,0,6.283);ctx.fillStyle='#200';ctx.fill();ctx.restore()}
-// how long frames take. Only slowness that lasts counts, not one stutter: 60 slow frames in a row bring the sharpness down a
-// step, twice at most. If a step did not help (a phone held at 30 frames to save power, say), it is taken back and left alone.
-const PFT={a:16,n:0,l:0,s:0,was:0,off:false,g:''};
+// how long frames take. Only slowness that lasts counts, not one stutter: 60 slow frames in a row, and something is tried.
+// First the other way of drawing (chip or pen), for a second: the faster one stays. Then the sharpness, a step at a time, twice
+// at most. A step that did not help (a phone held at 30 frames to save power, say) is taken back, and that is the end of it.
+const PFT={js:0,a:16,n:0,l:0,s:0,was:0,off:false,g:'',tr:0,tn:0,ts:0,tw:0};
 function perfTick(t){const dt=t-PFT.l;PFT.l=t;if(dt<=0||dt>400||document.hidden)return;PFT.a+=(Math.min(dt,120)-PFT.a)*.05;PFT.n++;
-  if(state==='play'&&!QFAST&&!PFT.off){PFT.s=PFT.a>27?PFT.s+1:0;
+  if(PFT.tr===1){PFT.tn++;if(PFT.tn>15)PFT.ts+=dt;if(PFT.tn>=45){PFT.tr=2;const pen=PFT.ts/(PFT.tn-15);if(pen>PFT.tw*.85)gxRest(false);else PFT.a=pen;PFT.s=0;PFT.n=0}}
+  else if(state==='play'&&!PFT.off){PFT.s=PFT.a>27?PFT.s+1:0;
     if(PFT.was&&PFT.n>=90){if(PFT.a>PFT.was*.9){QSTEP--;PFT.off=true;if(!QSTEP)B3.low=0;resize()}PFT.was=0;PFT.s=0}
-    else if(!PFT.was&&PFT.s>60){PFT.s=0;B3.low=1;if(QSTEP<2&&SC>2){PFT.was=PFT.a;PFT.n=0;QSTEP++;resize()}}}
-  if(QFPS){if(!PFT.g)PFT.g=(()=>{try{const g=B3.gl,x=g&&g.getExtension('WEBGL_debug_renderer_info');return x?String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)).slice(0,60):'no 3D'}catch(e){return'?'}})();
-    const s=Math.round(1000/PFT.a)+' fps  '+PFT.a.toFixed(0)+' ms  '+cw+'x'+ch+'  x'+SC+'  '+PFT.g,f=Math.round(11*Math.max(1,dpr));ctx.setTransform(1,0,0,1,0,0);ctx.font=f+'px monospace';ctx.textAlign='left';ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,ch-f*1.7,ctx.measureText(s).width+f,f*1.7);ctx.fillStyle='#ffe28a';ctx.fillText(s,f*.5,ch-f*.5)}}
-let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{update(dt);render();perfTick(t)}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
+    else if(!PFT.was&&PFT.s>60){PFT.s=0;if(GX.on&&!PFT.tr&&GX.want!=='1'){PFT.tr=1;PFT.tn=PFT.ts=0;PFT.tw=PFT.a;gxRest(true)}
+      else if(!QFAST){B3.low=1;if(QSTEP<2&&SC>2){PFT.was=PFT.a;PFT.n=0;QSTEP++;resize()}}}}
+  if(QFPS){if(!PFT.g)PFT.g=gxChip().slice(0,60)||'no 3D';
+    let e=$('fpsT');if(!e){e=document.createElement('div');e.id='fpsT';document.body.appendChild(e)}if(!(PFT.at>t-400)){PFT.at=t;e.style.display='block';e.textContent=Math.round(1000/PFT.a)+' fps  '+PFT.a.toFixed(0)+' ms ('+PFT.js.toFixed(1)+' game)  '+cw+'x'+ch+'  x'+SC+'  '+(GX.on?'chip '+GX.draws+'/'+GX.ups:'pen')+'  '+PFT.g}}
+  else if($('fpsT'))$('fpsT').style.display='none'}
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{const j=performance.now();update(dt);render();PFT.js+=(performance.now()-j-PFT.js)*.05;perfTick(t)}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
 
 // the gold cut-corner frame of the interface, for things drawn on the canvas (the corner map). u = one art pixel.
 function uiFrame(c,x,y,w,h,u){const p=3*u,X=x-p,Y=y-p,W=w+2*p,H=h+2*p;

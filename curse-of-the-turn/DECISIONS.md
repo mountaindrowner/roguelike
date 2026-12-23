@@ -490,3 +490,11 @@ The lag was still there. This time I counted the canvas commands per frame, whic
 - **It steps down by itself.** If frames in play stay over 27 ms for 60 frames in a row, `SC` drops by one, twice at most, for this session (`perfTick`). One stutter does not count, and a step that did not help is taken back. Menu > Display has Fast graphics (always the lowest) and Show speed (frames per second, canvas size, graphics chip).
 - **Trees are only painted ahead behind the title.** They used to be painted in play, a stutter each.
 - **Rule:** count before guessing. A frame should ask for hundreds of things. Anything made of many strokes that barely changes gets a picture.
+
+### Third pass: the graphics chip draws the whole frame (`src/90a_gx.js`)
+Fast graphics made no difference on a real device, so the cost could not be the number of pixels. My tests had been running on the browser's software drawing, which hides everything else. On the accelerated path (full Chromium, `--use-angle=vulkan --use-vulkan=swiftshader --enable-features=Vulkan`) about 68 of 89 ms did not depend on sharpness.
+- **Where it was:** laying the ground, darkness and light into the 3D view strip by strip (about 400 orders a frame), passing the 3D models from the chip to the 2D pen, and the tilt-shift copying the screen onto itself. Not the sprites: putting them all on one sheet changed nothing by itself.
+- **Now:** `GX.ctx` stands in for the 2D pen with the same words, and hands lists of corners to the chip. Drawing code is unchanged and works with both. Sprites are sent once, to a shared sheet; a canvas painted on again is sent again (`_v`). The ground is one picture in true perspective (`gxGround`). Models, layers, blur and see-through houses stay on the chip.
+- **It is not always faster.** Without a graphics chip it is 2 to 3 times slower, so then the pen is used. With one, if frames stay slow the game times the pen for a second and keeps the faster (`perfTick`, `gxRest`). If the chip is lost mid-game, the pen takes over.
+- `localStorage.cott_gx`: `0` never, `1` always. Show speed says `chip` or `pen`, the lists and pictures sent per frame, and the game's own milliseconds.
+- **Rule:** anything that reads the screen back must use `gxGrab` when `GX.on`. Test speed on the accelerated path as well as the software one.
