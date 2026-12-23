@@ -1901,7 +1901,7 @@ let pathTiles=[];
 function loadMap(id,at,keepParty){
   const def=MAPS[id];if(!def){console.error('no map',id);return}
   // behind the title only the plan of the place is needed (its sounds, who is where): nothing of it is seen, so none of it is painted
-  const plan=state==='title';
+  const plan=state==='title';if(!plan)b3Sweep();
   cur=def;B=BIO[def.bio];floor=def.tier||1;const rows=def.rows;MH=rows.length;MW=Math.max(...rows.map(r=>r.length));
   map=grid(0);ter=grid(0);fireG=grid(0);smoke=grid(0);thorn=grid(0);traps=[];seen=grid(def.dark?0:1);lamps=[];props=[];fprops=[];mons=[];items=[];npcs=[];bldgs=[];exits=[];trees=[];pathTiles=[];rooms=[];
   const st=ms(id),r0=rng(hashStr(id));let mi=0;
@@ -1911,13 +1911,14 @@ function loadMap(id,at,keepParty){
     if(g.spr==='fence')props.push({img:FENCE,kind:'fence',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0,flat:1});
     if(g.spr==='crate')props.push({img:CRATE,kind:'crate',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0});
     if(g.mon){const mid='m'+(mi++);if(!st.dead[mid]){const m=spawn(g.mon,x,y,g.elite);m.mid=mid;m.pack=g.pack||null;m.unique=g.unique}}
-    if(g.prop){const p={img:g.prop.img,kind:g.prop.kind,x:TX(x)+(g.prop.dx||0),y:FY(y)+1+(g.prop.dy||0),tx:x,ty:y,ph:r0()*6,pid:'p'+x+'_'+y,solid:g.prop.solid,big:g.prop.big,anim:g.prop.anim};
+    if(g.prop){const p={img:g.prop.img,kind:g.prop.kind,x:TX(x)+(g.prop.dx||0),y:FY(y)+1+(g.prop.dy||0),tx:x,ty:y,ph:r0()*6,pid:'p'+x+'_'+y,solid:g.prop.solid,big:g.prop.big,anim:g.prop.anim};if(g.prop.m3o)p.m3o=g.prop.m3o;
       if(st.used[p.pid])p.used=1;(g.prop.flat?fprops:props).push(p);if(g.prop.solid)map[y][x]=5;if(g.prop.lamp)lamps.push({x:TX(x),y:FY(y)-(g.prop.lh||20),k:g.prop.lamp,tx:x,ty:y,r:g.prop.r||4})}
     if(g.exit)exits.push(Object.assign({x,y},g.exit));
     if(g.chest){const cid='c'+x+'_'+y;if(!st.open[cid])items.push(Object.assign({k:'chest',x,y,cid},g.chest))}
     if(g.item){const tid='t'+x+'_'+y;if(!st.took[tid])items.push(Object.assign({x,y,tid},g.item))}
     if(g.hole)items.push(Object.assign({k:'hole',x,y},g.hole));
     if(g.lamp)lamps.push({x:TX(x),y:TY(y)-10,k:g.lamp,tx:x,ty:y,r:g.r||4})}
+  if(!plan)for(const p of props.concat(fprops))if(p.m3o&&P3RUN.has(p.kind)){const q=Object.assign({},p.m3o,{run:p3Run(p)});p.img=()=>ktPic('p',p.kind,q)||S.pile}
   for(const b of def.bld||[]){const img=typeof b.s==='string'?S[b.s]:b.s,im=Array.isArray(img)?img[0]:img,wt=b.w||Math.max(1,Math.round((im.width-6)/TW)),dep=b.dep||2,x0=b.x-Math.floor((wt-1)/2);
     const o=Object.assign({img,x0,y0:b.y-dep+1,wt,dep,px:TX(b.x)+(wt%2?0:12)+(b.dx||0),py:FY(b.y)+3+(b.dy||0)},b);if(b.m3&&!plan&&typeof bld3Sprite==='function'){const sp=bld3Sprite(o);if(sp)o.img=sp}o.doorX=o.m3M?TX(o.x):o.px;bldgs.push(o);
     for(let y=o.y0;y<=b.y;y++)for(let x=x0;x<x0+wt;x++)if(inb(x,y))map[y][x]=4;
@@ -6090,17 +6091,18 @@ function b3Lamps(todo){const dk=typeof ambient==='function'?1-ambient():0;if(dk<
 function b3Warm(){if(B3.ok!==null||B3.pre)return;try{b3Shaders()}catch(e){return}if(!B3.pre)return;const x=B3.pre.gl.getExtension('KHR_parallel_shader_compile'),t0=performance.now();
   const go=()=>{if(B3.ok!==null)return;const w=performance.now()-t0;if(x?B3.pre.gl.getProgramParameter(B3.pre.pr,x.COMPLETION_STATUS_KHR)||w>15000:w>2500){if(b3Init())b3First()}else setTimeout(go,120)};setTimeout(go,120)}
 // a driver finishes its work on a shader at the first thing drawn with it: draw one small wall now, unseen
-function b3First(){const gl=B3.gl,M={g:{},vs:[],ref:[4,4,-9],bufs:[]};b3Q(M,'stone',[0,0,8],[8,0,8],[8,8,8],[0,8,8],8,8,{});const a=new Float32Array(M.g.stone),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
-  gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run({bufs:[{t:'stone',buf,n:a.length/14}]});
-  const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0);gl.deleteBuffer(buf)}
+function b3First(){const gl=B3.gl,M=b3Mesh('first',M=>b3Q(M,'stone',[0,0,8],[8,0,8],[8,8,8],[0,8,8],8,8,{ref:[4,4,-9]}));
+  gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run(b3Place(M,0,0));
+  const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0)}
 function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height=8;
     const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:false});if(!gl)return;
-    const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;attribute vec3 aN;attribute float aMt;
-uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
+    const vs=`attribute vec4 aP;attribute vec2 aT;attribute vec4 aE;attribute vec4 aN;
+uniform vec4 uAt;uniform vec2 uTs;uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
-void main(){vT=aT;vE=aE;vS=aS;vH=aP.y*uC2.w;vN=aN;vW=vec3(aP.x,vH,aP.z);vMt=aMt;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
- if(uM>.5){float X=aP.x-uO.x,Y=aP.z*sp-aP.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
- else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(aP.x-uC2.x)/d,Y=uC.w-uC.x*(aP.y-rel*sp)/d;
+vec2 turn(vec2 p){return vec2(p.x*uAt.z+p.y*uAt.w,p.y*uAt.z-p.x*uAt.w);}
+void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*uC2.w;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/cp;
+ if(uM>.5){float X=p.x-uO.x,Y=p.z*sp-p.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
+ else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(p.x-uC2.x)/d,Y=uC.w-uC.x*(p.y-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
     // flat light per face, and a dark line one texel in from every edge: the outline pixel art has, in 3D
     // light: the hour's sun (its angle and colour) over a sky fill; lamps and lit windows near by; a glint off iron, water and glass;
@@ -6111,12 +6113,13 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform vec4 uL[12];uniform vec3 uLC[12];
+uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
 bool is(float m,float k){return abs(m-k)<.5;}
 void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
+ if(uDye.w!=0.){float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),k=uDye.w>0.?1.:smoothstep(.28,.5,(hi-lo)/max(hi,.02));c.rgb=mix(c.rgb,min(vec3(1.),uDye.rgb*dot(c.rgb,vec3(.3,.5,.2))),k);}
  if(vS>1.9){gl_FragColor=vec4(c.rgb*1.12,1.);return;}
  float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));vec3 n=normalize(vN);float m=vMt,h=vH,up=n.y;
  vec2 uv=abs(n.y)>.92?vec2(vW.x,vW.z*.5):abs(n.x)>abs(n.z)?vec2(vW.z*.5,vW.y-vW.x*sign(n.x)*step(.2,up)):vec2(vW.x,vW.y-vW.z*.5*sign(n.z)*step(.2,up));vec2 px=floor(uv);
@@ -6139,7 +6142,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   // rain streaks down from the tops of walls and boards
   if((is(m,5.)||is(m,6.))&&up<.5){float s=step(.8,h2(vec2(px.x,3.)))*smoothstep(vE.w*.3,vE.w,vE.y)*(.5+.5*h2(vec2(px.x,floor(px.y/3.))));a*=1.-.17*s;}
   // ivy climbing some walls in ragged columns, thinning to a few leaves at its top
-  if(is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
+  if(uIvy>.5&&is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
    if(iv>.6&&h<top+3.*h2(px)){float lf=h2(floor(px/2.)+23.);if(lf>.3+.4*smoothstep(top*.5,top,h))a=mix(vec3(.15,.27,.11),vec3(.33,.47,.19),lf*lf)*(cell>.85?1.25:1.);}}
   // wood greys to silver where the sun and rain reach it most, and rots dark at the foot
   if(is(m,6.)){float sv=clamp(.35*up+.3*big+h/90.,0.,.7);a=mix(a,vec3(lum*1.08,lum*1.06,lum*1.02),sv*.6);if(h<3.5&&cell>.4)a*=.82;}
@@ -6163,22 +6166,26 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aS','aN','aMt'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
-    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();B3.ok=true}
+    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
   return B3.ok}
-function b3Tex(name,c,rep){const gl=B3.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+// a paint is only described at first; it is painted and handed to the graphics chip the first time a model on screen wears it
+function b3Tex(name,p,rep){B3.tex[name]={t:null,w:p.w,h:p.h,paint:p.paint,rep,lum:.5}}
+function b3T(name){const o=B3.tex[name];if(o.t)return o;const gl=B3.gl,c=o.paint(),t=o.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-  const w=rep?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);
-  B3.tex[name]={t,w:c.width,h:c.height,c}}
+  const w=o.rep?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);
+  // how bright the paint is on the whole, for dyeing it: of a part-coloured paint, only the coloured part counts
+  const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,part=B3PART.has(name);let s=0,n=0;for(let i=0;i<d.length;i+=4){const hi=Math.max(d[i],d[i+1],d[i+2]),lo=Math.min(d[i],d[i+1],d[i+2]);if(d[i+3]<128||part&&(hi-lo)/(hi||1)<.4)continue;s+=(d[i]*.3+d[i+1]*.5+d[i+2]*.2)/255;n++}
+  o.lum=n?Math.max(.08,s/n):.5;return o}
 
 // ---------- the paint: every material, drawn as pixel art ----------
 function b3C(h,k){const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'}
-function b3Paint(w,h,seed,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),R=rng(seed);
+function b3Paint(w,h,seed,fn){return{w,h,paint(){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),R=rng(seed);
   const F=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh)},P=(x,y,col)=>{g.fillStyle=col;g.fillRect(((x%w)+w)%w,((y%h)+h)%h,1,1)},pick=a=>a[(R()*a.length)|0];
-  fn({g,R,F,P,pick,w,h});return c}
+  fn({g,R,F,P,pick,w,h});return c}}}
 // stones laid in courses; wraps left to right so it tiles
 function b3Stone(seed,cols,mortar,ch){return b3Paint(64,64,seed,({R,F,P,pick})=>{F(0,0,64,64,mortar);
   for(let r=0;r<64/ch;r++){let x=-((R()*10)|0);const y=r*ch;while(x<64){const sw=8+((R()*10)|0),c=pick(cols),k=.92+R()*.16;
@@ -6263,13 +6270,13 @@ function b3Textures(){const T=(n,c,r)=>b3Tex(n,c,r);
 
 // ---------- the joinery: faces, boxes, gables and hips ----------
 const b3sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],b3dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-function b3Face(M,tex,pts,loc,W,H,o){o=o||{};const T=B3.tex[tex];if(!T)return;const cp=B3.cp,P=pts.map(p=>[p[0],p[1]/cp,p[2]]);
+function b3Face(M,tex,pts,loc,W,H,o){o=o||{};const T=B3.tex[tex];if(!T){if(!B3.miss)B3.miss=new Set();B3.miss.add(tex);return}const cp=B3.cp,P=pts.map(p=>[p[0],p[1]/cp,p[2]]);
   const a=P[0],e1=b3sub(P[1],a),e2=b3sub(P[P.length-1],a);let n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);
   const cen=[0,0,0];for(const p of P){cen[0]+=p[0]/P.length;cen[1]+=p[1]/P.length;cen[2]+=p[2]/P.length}const rf=o.ref||M.ref,ref=[rf[0],rf[1]/cp,rf[2]];
   if(Math.abs(n[1])>.2){if(n[1]<0)n=n.map(v=>-v)}else if(b3dot(n,b3sub(cen,ref))<0)n=n.map(v=>-v);
-  const sh=o.sh!=null?o.sh:-(o.k||1),mt=B3MAT[tex]||0,arr=M.g[tex]||(M.g[tex]=[]),ol=o.ol===false?-1:1;
-  const v=i=>{const p=pts[i],u=loc[i][0],w=loc[i][1];arr.push(p[0],p[1],p[2],(u+(o.u0||0))/T.w,(H-w+(o.v0||0))/T.h,u,w,ol*Math.max(W,.01),H,sh,n[0],n[1],n[2],mt);M.vs.push(p)};
-  for(let i=1;i<pts.length-1;i++){v(0);v(i);v(i+1)}}
+  const sh=o.sh!=null?o.sh:-(o.k||1),mt=B3MAT[tex]||0,G=M.g[tex]||(M.g[tex]={v:[],i:[]}),b0=G.v.length/15,ol=o.ol===false?-1:1;
+  pts.forEach((p,i)=>{const u=loc[i][0],w=loc[i][1];G.v.push(p[0],p[1],p[2],u+(o.u0||0),H-w+(o.v0||0),u,w,ol*W,H,sh,n[0],n[1],n[2],mt,0);M.vs.push(p)});
+  for(let i=1;i<pts.length-1;i++)G.i.push(b0,b0+i,b0+i+1)}
 function b3Q(M,tex,a,b,c,d,W,H,o){b3Face(M,tex,[a,b,c,d],[[0,0],[W,0],[W,H],[0,H]],W,H,o)}
 // a slope's length on screen, so roof texels stay square to the eye
 const b3Len=(e,r)=>Math.max(Math.hypot(r[0]-e[0],(r[2]-e[2])*B3.sp-(r[1]-e[1])),.5*Math.hypot(r[0]-e[0],r[1]-e[1],r[2]-e[2]));
@@ -6405,30 +6412,58 @@ B3KIND.tentg=function(M,f){const{x0,x1,z0,z1,cx}=f,H=16;M.ref=[cx,18,(z0+z1)/2];
   for(const s of[-1,1])b3Box(M,'woodL',cx+s*(x1-x0)/2+s*6-1,cx+s*(x1-x0)/2+s*6+1,0,8,z1-1,z1+1,{});
   M.skull=[cx,g.Hr-14,z1]};
 function b3Kind(b){return typeof b.m3==='string'?b.m3:typeof b.s==='string'?b.s:''}
+// ---------- storing them: each shape once, however many stand in the world ----------
+// A model is built around its own middle (x 0, z 0 at its front foot) and packed small: 24 bytes a corner, corners shared by
+// an index. What stands in the world is only a place, a turn and its dyes, laid over that shape (b3Place). Wear is painted
+// by where a wall is in the world, so two houses of one shape still weather differently.
+const B3Q=64,B3QS=8192;
+function b3Pack(M){const gl=B3.gl,ts=Object.keys(M.g);let nv=0,ni=0;for(const t of ts){nv+=M.g[t].v.length/15;ni+=M.g[t].i.length}
+  const ab=new ArrayBuffer(nv*24),S=new Int16Array(ab),C=new Int8Array(ab),I=new Uint16Array(ni),q=v=>Math.max(-32767,Math.min(32767,Math.round(v*B3Q))),runs=[];let v0=0,i0=0;
+  for(const t of ts){const{v,i}=M.g[t],n=v.length/15;for(let k=0;k<n;k++){const a=k*15,b=(v0+k)*12,c=(v0+k)*24;S[b]=q(v[a]);S[b+1]=q(v[a+1]);S[b+2]=q(v[a+2]);S[b+3]=Math.round(v[a+9]*B3QS);
+      S[b+4]=q(v[a+3]);S[b+5]=q(v[a+4]);S[b+6]=q(v[a+5]);S[b+7]=q(v[a+6]);S[b+8]=v[a+7]<0?Math.min(-1,q(v[a+7])):Math.max(1,q(v[a+7]));S[b+9]=q(v[a+8]);C[c+20]=Math.round(v[a+10]*127);C[c+21]=Math.round(v[a+11]*127);C[c+22]=Math.round(v[a+12]*127);C[c+23]=v[a+13]}
+    for(let k=0;k<i.length;k++)I[i0+k]=i[k]+v0;runs.push({t,o:i0*2,n:i.length});v0+=n;i0+=i.length}
+  return{V:ab,I,runs,nv}}
+// a finished model: its corners on the graphics chip, and the bare points (each once) for finding it on the screen
+function b3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M){M.gen=B3.gen;return M}M={g:{},vs:[],ref:[0,20,-20],chim:null};fn(M,f);if(!M.vs.length)return null;
+  const gl=B3.gl,p=b3Pack(M),at=new Map(),pt=[],tri=new Uint16Array(p.I.length),V=new Int16Array(p.V);
+  for(let k=0;k<tri.length;k++){const a=p.I[k]*12,h=V[a]+','+V[a+1]+','+V[a+2];let n=at.get(h);if(n===undefined){n=pt.length/3;at.set(h,n);pt.push(V[a],V[a+1],V[a+2])}tri[k]=n}
+  M.pt=new Int16Array(pt);M.tri=tri;M.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M.vb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.STATIC_DRAW);M.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.STATIC_DRAW);
+  M.runs=p.runs;M.bytes=p.V.byteLength+p.I.byteLength;M.cpu=M.pt.byteLength+tri.byteLength;M.g=M.vs=null;M.gen=B3.gen;B3.mesh.set(key,M);return M}
+// a shape standing at x, z (turned by `rot`, in radians): only what differs from place to place
+function b3Place(M,x,z,rot,dye){if(!M)return null;const c=Math.cos(rot||0),s=Math.sin(rot||0),W=p=>[x+p[0]*c+p[2]*s,p[1],z-p[0]*s+p[2]*c],o={mesh:M,at:[x,z,c,s],dye:dye||null,dyn:M.dyn,vx:M.vx,sailL:M.sailL};
+  for(const k of['ref','chim','hub','skull','brew'])if(M[k])o[k]=W(M[k]);for(const k of['wins','fire'])if(M[k])o[k]=M[k].map(W);
+  if(M.door)o.door=[x+M.door[0],z+M.door[1],...M.door.slice(2)];if(M.cen)o.cen=[x+M.cen[0],z+M.cen[1],M.cen[2]];return o}
+// every point of a standing model, in the world
+function b3Each(I,fn,still){const{pt}=I.mesh,[x,z,c,s]=I.at;for(let k=0;k<pt.length;k+=3){const a=pt[k]/B3Q,b=pt[k+2]/B3Q;fn(x+a*c+b*s,pt[k+1]/B3Q,z-a*s+b*c)}if(I.vx&&!still)for(const p of I.vx)fn(x+p[0]*c+p[2]*s,p[1],z-p[0]*s+p[2]*c)}
+// shapes no place has used since the one before last are let go
+B3.gen=0;function b3Sweep(){B3.gen++;if(!B3.gl)return;for(const[k,M]of B3.mesh)if(M.gen<B3.gen-2){B3.gl.deleteBuffer(M.vb);B3.gl.deleteBuffer(M.ib);if(M.dvb){B3.gl.deleteBuffer(M.dvb);B3.gl.deleteBuffer(M.dib)}B3.mesh.delete(k)}}
 function b3Model(b){const kind=b3Kind(b),fn=B3KIND[kind];if(!fn)return null;
-  const key=kind+'|'+b.px+'|'+b.py+'|'+b.wt+'|'+b.dep+'|'+b.x;let M=B3.mesh.get(key);if(M)return M;
-  const k=B3.k,f={cx:b.px,dx:TX(b.x)+(b.ddx||0),x0:b.px-b.wt*TW/2+3,x1:b.px+b.wt*TW/2-3,z1:(b.y+1)*TH*k-3,z0:b.y0*TH*k+4,flip:(b.x+b.y)%2};
-  M={g:{},vs:[],ref:[f.cx,20,(f.z0+f.z1)/2],chim:null,bufs:[]};fn(M,f);
-  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/14})}
-  M.g=null;B3.mesh.set(key,M);return M}
-function b3Bind(){const gl=B3.gl,L=B3.L,st=56;
-  gl.enableVertexAttribArray(L.aP);gl.enableVertexAttribArray(L.aT);gl.enableVertexAttribArray(L.aE);gl.enableVertexAttribArray(L.aS);gl.enableVertexAttribArray(L.aN);gl.enableVertexAttribArray(L.aMt);
-  return buf=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.FLOAT,false,st,12);gl.vertexAttribPointer(L.aE,4,gl.FLOAT,false,st,20);gl.vertexAttribPointer(L.aS,1,gl.FLOAT,false,st,36);gl.vertexAttribPointer(L.aN,3,gl.FLOAT,false,st,40);gl.vertexAttribPointer(L.aMt,1,gl.FLOAT,false,st,52)}}
-function b3Run(M){const gl=B3.gl,bind=b3Bind();gl.activeTexture(gl.TEXTURE0);gl.uniform1i(B3.L.uT,0);
-  for(const p of M.bufs){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}
-  if(M.dbufs)for(const p of M.dbufs)if(p.n){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}}
+  const k=B3.k,z=(b.y+1)*TH*k,f={cx:0,dx:TX(b.x)+(b.ddx||0)-b.px,x0:-b.wt*TW/2+3,x1:b.wt*TW/2-3,z1:-3,z0:b.y0*TH*k+4-z,flip:(b.x+b.y)%2,r:b.r};
+  return b3Place(b3Mesh([kind,b.wt,f.z0,f.dx,kind==='cottage'?f.flip:0,b.r?ktKey(b.r):''].join('|'),fn,f),b.px,z,0,b3Dyes(b.dye||b.r&&b.r.dye))}
+// ---- dyes: paint a shape's materials another colour as it is drawn; no new picture is made ----
+// {tile:'#4a6a9a'}: each paint keeps its own light and dark and takes the new hue. On B3PART paints (striped cloth, banners,
+// doors) only the coloured part changes, so cream stripes stay cream and iron stays iron.
+const B3PART=new Set(['p_awn','p_val','banner','doorA','doorG','doorP','doorB','doorR','shutA','p_cloth']);
+function b3Dyes(d){if(!d)return null;const o={};for(const t in d){if(!d[t])continue;const n=parseInt(d[t].slice(1),16);o[t]=[(n>>16)/255,(n>>8&255)/255,(n&255)/255]}if(o.tile&&!o.ridge)o.ridge=o.tile;return o}
+function b3Bind(vb,ib){const gl=B3.gl,L=B3.L,st=24;for(const n of['aP','aT','aE','aN'])gl.enableVertexAttribArray(L[n]);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+  gl.vertexAttribPointer(L.aP,4,gl.SHORT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.SHORT,false,st,8);gl.vertexAttribPointer(L.aE,4,gl.SHORT,false,st,12);gl.vertexAttribPointer(L.aN,4,gl.BYTE,false,st,20)}
+function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare?0:1);
+  const go=runs=>{for(const p of runs){const t=b3T(p.t),d=I.dye&&I.dye[p.t];gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform2f(U.uTs,1/(B3Q*t.w),1/(B3Q*t.h));if(d)gl.uniform4f(U.uDye,d[0]/t.lum,d[1]/t.lum,d[2]/t.lum,B3PART.has(p.t)?-1:1);else gl.uniform4f(U.uDye,0,0,0,0);
+    gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
+  b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}
 // parts that move (the mill's sails): rebuilt every frame from the model's own recipe
-function b3Dyn(M){if(!M.dyn)return;const D={g:{},vs:[],ref:M.ref};M.dyn(D);const gl=B3.gl;M.dbufs=M.dbufs||[];
-  for(const t in D.g){let p=M.dbufs.find(q=>q.t===t);if(!p){p={t,buf:gl.createBuffer(),n:0};M.dbufs.push(p)}const a=new Float32Array(D.g[t]);gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);p.n=a.length/14}}
+function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn(D);const gl=B3.gl,p=b3Pack(D);if(!M.dvb){M.dvb=gl.createBuffer();M.dib=gl.createBuffer()}
+  gl.bindBuffer(gl.ARRAY_BUFFER,M.dvb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.dib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.DYNAMIC_DRAW);M.druns=p.runs}
 
 // ---------- the flat camera's picture of a model: drawn once, straight on ----------
+// a straight-on picture of a standing model, `z` pixels to one of the game's: at least down to `by`, and even about its middle
+function b3Shot(I,by,pad,z,Lt){const sp=B3.sp,cx=I.at[0];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;b3Each(I,(x,h,z)=>{const Y=z*sp-h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,Y);y1=Math.max(y1,Y)},I.hub?1:0);if(I.dyn&&!I.hub)b3Dyn(I);// the mill's sails are drawn over its picture by the mill itself
+  const hw=Math.ceil(Math.max(cx-x0,x1-cx))+2,W=hw*2,bot=Math.max(by,Math.ceil(y1)+1),H=Math.ceil(bot-y0)+2,ox=cx-hw,oy=bot-H;if(!(W>0&&W<1200&&H<1200))return null;
+  const gl=B3.gl,c=B3.cv,cW=c.width,cH=c.height;if(GX.ok)gxLend(null);c.width=W*z;c.height=H*z;gl.viewport(0,0,W*z,H*z);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  b3SetLight(Lt||B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,I.at[1],sp,B3.cp);gl.uniform2f(B3.L.uV,W,H);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(I);
+  const out=document.createElement('canvas');out.width=W*z;out.height=H*z;out.getContext('2d').drawImage(c,0,0);if(GX.ok){c.width=cW;c.height=cH;gxBack()}B3.key='';return{c:out,W,H,ox,oy,bot}}
 function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
-  const M=b3Model(b);if(!M)return null;const sp=B3.sp;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  for(const p of M.vs){const X=p[0],Y=p[2]*sp-p[1];x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
-  const hw=Math.ceil(Math.max(b.px-x0,x1-b.px))+2,W=hw*2,bot=Math.max(b.py,Math.ceil(y1)+1),Hh=Math.ceil(bot-y0)+2,ox=b.px-hw,oy=bot-Hh;
-  const gl=B3.gl,c=B3.cv,cW=c.width,cH=c.height;if(GX.ok)gxLend(null);c.width=W;c.height=Hh;gl.viewport(0,0,W,Hh);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,(b.y+1)*TH*B3.k,sp,B3.cp);gl.uniform2f(B3.L.uV,W,Hh);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(M);
-  const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);if(GX.ok){c.width=cW;c.height=cH;gxBack()}
+  const M=b3Model(b);if(!M)return null;const p=b3Shot(M,b.py,2,1);if(!p)return null;const sp=B3.sp,{c:out,H:Hh,ox,oy,bot}=p;
   // where the chimney's smoke rises from, and where the roof stops, in the picture's own pixels
   b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1];b.m3wo.cfy=cz*sp}
   if(M.skull)b.skullY=M.skull[2]*sp-M.skull[1];if(M.hub)b.hub=[M.hub[0],M.hub[2]*sp-M.hub[1]];
@@ -6450,7 +6485,7 @@ function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)retur
 // people still walk in front and behind.
 function b3Proj(p){const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
 function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
-  for(const p of M.vx?M.vs.concat(M.vx):M.vs){const q=b3Proj(p);if(!q)return null;if(q[0]<X0)X0=q[0];if(q[0]>X1)X1=q[0];if(q[1]<Y0)Y0=q[1];if(q[1]>Y1)Y1=q[1]}
+  const sp=B3.sp,cp=B3.cp,tz=C3.ty*B3.k;let off=false;b3Each(M,(x,h,z)=>{const rel=z-tz,d=C3.D-rel*cp-h/cp*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return null;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
   for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
@@ -6487,8 +6522,9 @@ function b3Fade(b,H,fy){const r=b._r;let on=false;if(H&&r&&fy>H.fy+3&&H.x<r.sx+r
 // ---------- pointing at a building ----------
 // A wall stands up from the ground, so the ground under the pointer is not what the player is pointing at: the front door
 // covers tiles that lie inside the house, and a roof covers the meadow behind it. Ask the model itself instead.
-function b3Over(b,mx,my){const r=b._r,V=b.m3M&&b.m3M.vs;if(!r||!V||mx<r.sx||my<r.sy||mx>r.sx+r.sw||my>r.sy+r.sh)return false;
-  for(let i=0;i+2<V.length;i+=3){const p=b3Proj(V[i]),q=b3Proj(V[i+1]),s=b3Proj(V[i+2]);if(!p||!q||!s)continue;
+function b3Over(b,mx,my){const r=b._r,I=b.m3M,V=I&&I.mesh.tri;if(!r||!V||mx<r.sx||my<r.sy||mx>r.sx+r.sw||my>r.sy+r.sh)return false;
+  const Q=[];b3Each(I,(x,h,z)=>Q.push(b3Proj([x,h,z])));
+  for(let i=0;i+2<V.length;i+=3){const p=Q[V[i]],q=Q[V[i+1]],s=Q[V[i+2]];if(!p||!q||!s)continue;
     const a=(q[0]-p[0])*(my-p[1])-(q[1]-p[1])*(mx-p[0]),c=(s[0]-q[0])*(my-q[1])-(s[1]-q[1])*(mx-q[0]),e=(p[0]-s[0])*(my-s[1])-(p[1]-s[1])*(mx-s[0]);
     if(a>=0&&c>=0&&e>=0||a<=0&&c<=0&&e<=0)return true}return false}
 function b3DoorHit(b,wx,wy,mx,my){const D=b.m3M&&b.m3M.door;if(!D||!b.door)return false;const[x,z,h0,w,h]=D,g=3;
@@ -6790,18 +6826,19 @@ const P3KIND={
     p3BoxF(M,'p_sack','p_sack',x-2.5,x+2.5,18.5,23.5,zc-2.4,zc+2.4,{});b3Box(M,'p_straw',x-5,x+5,23.5,24.3,zc-4,zc+4,{});b3Box(M,'p_straw',x-2.8,x+2.8,24.3,27,zc-2.6,zc+2.6,{})},
   spit(M,{x,z}){const zc=z-5;for(const sx of[-1,1]){p3Beam(M,'wood',[x+sx*7,0,zc+1],[x+sx*6,11,zc],1.4);p3Beam(M,'wood',[x+sx*6,9,zc],[x+sx*4.8,12,zc],1)}p3LogX(M,'woodL',null,x-8,x+8,10.5,zc,.7);
     p3LogX(M,'p_bark','p_logE',x-4,x+4,1.4,zc+1,1.4);p3Q(M,'p_fire',[x-4,1,zc],[x+4,1,zc],[x+4,7,zc],[x-4,7,zc],{sh:2});M.fire=[[x,4,zc+3]]}};
+// kinds that join up with their neighbours
+const P3RUN=new Set(['fence']);
+// which way a piece runs, by the neighbours of its own kind: across, away from the lens, or both at a corner
+function p3Run(o){const at=(dx,dy)=>props.some(q=>q.kind===o.kind&&q.tx===o.tx+dx&&q.ty===o.ty+dy)||fprops.some(q=>q.kind===o.kind&&q.tx===o.tx+dx&&q.ty===o.ty+dy),h=at(-1,0)||at(1,0),v=at(0,-1)||at(0,1);return v?(h?(at(0,-1)?'hv':'h'):'v'):'h'}
 const P3CLUT={barrel:1,keg:1,bucket:1,basket:1,sacks:1,wood:1,log:1,block:1,pot0:1,pot2:1,crate:'crateS',scare:1,spit:1};
 
 // ---- making, keeping and drawing them ----
-function p3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M)return M;M={g:{},vs:[],ref:[f.x,10,f.z-8],chim:null,bufs:[]};fn(M,f);if(!M.vs.length)return null;
-  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/14})}
-  M.g=null;B3.mesh.set(key,M);return M}
 // the model for a prop or a piece of clutter, or null; made once, the first time the 3D camera needs it
 function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.has(cur.id)||!b3Init())return null;
   let kind=clut?P3CLUT[o.n]:o.kind;if(kind===1)kind=o.n;const fn=kind&&P3KIND[kind];if(!fn)return null;
-  const f={x:o.x,z:o.y*B3.k,s:o.flip?-1:1};
-  if(kind==='fence'){const at=(dx,dy)=>props.some(q=>q.kind==='fence'&&q.tx===o.tx+dx&&q.ty===o.ty+dy),h=at(-1,0)||at(1,0),v=at(0,-1)||at(0,1);f.run=v?(h?'hv':'v'):'h'}
-  o.m3M=p3Mesh('p|'+kind+'|'+o.x+'|'+o.y+'|'+f.s+'|'+(f.run||''),fn,f);o.p3=clut?'clut':'prop';return o.m3M}
+  const q3=o.m3o||{},f={x:0,z:0,s:o.flip?-1:1,v:q3.v||0};
+  if(P3RUN.has(kind))f.run=p3Run(o);
+  o.m3M=b3Place(b3Mesh('p|'+kind+'|'+f.s+'|'+(f.run||'')+'|'+f.v,fn,f),o.x,o.y*B3.k,q3.rot,b3Dyes(q3.dye));if(o.m3M&&KTPROP[kind])o.m3M.bare=1;o.p3=clut?'clut':'prop';return o.m3M}
 // drawn in the 3D camera's stack, once the model is on screen: the grass at its foot, its click box, a lantern's light
 function p3After(o,r){if(o.p3==='prop'){const im=frameOf(o.img,o.tx);if(o.foot)blit(o.foot,o.x,o.y+1);if(r&&im)hits.push({x:o.x-im.width/2,y:o.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
   const M=o.m3M;if(M.wins&&1-ambient()>.25){const a=Math.min(.75,(1-ambient()-.25)*1.1)*(.9+.1*Math.sin(T*7+o.x));for(const w of M.wins){const P=b3Proj(w);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(w[2]-C3.ty*B3.k)*B3.cp-(w[1]/B3.cp)*B3.sp)*.7])}}}
@@ -6825,6 +6862,366 @@ function c3Shafts(){if(!cur||cur.indoor||cur.dark||!B3.lt||state==='title')retur
     ctx.fillStyle=gx;ctx.fillRect(-w/2,0,w,len*.62);ctx.globalAlpha=1;const fade=ctx.createLinearGradient(0,len*.62,0,len);fade.addColorStop(0,'rgba(255,'+g0+','+b0+','+(a*.5).toFixed(3)+')');fade.addColorStop(1,'rgba(255,'+g0+','+b0+',0)');
     ctx.fillStyle=fade;ctx.fillRect(-w*.3,len*.62,w*.6,len*.38);ctx.restore()}
   ctx.restore()}
+
+// ================= THE LIBRARY, part 1: paints and houses made of parts =================
+// A house is a recipe, not a model: a few words that name its parts. Any part goes with any other.
+//   {w:4,dep:3, base:'stone', wall:'plaster', frame:'timber', roof:'gable', cover:'tile', door:'A', win:'A', chim:'r', add:['porch','sign:bread']}
+// Colours are dyes (dye:{tile:'#4a6a9a'}), laid on as it is drawn: a blue roof costs no memory. Two houses of one recipe
+// and size share one shape. To use one in a place:  bld:[ktHouse('bakery',x,y,{n:'The Bakery',door:{...}})]
+const ktKey=r=>{const o={};for(const k in r)if(k!=='dye'&&k!=='n'&&k!=='like')o[k]=r[k];return JSON.stringify(o)};
+Object.assign(B3MAT,{k_brick:5,k_cobble:5,k_logs:6,k_turf:7,k_cap:9,k_copper:4,k_hedge:7,k_marble:5,k_rug:8,k_quilt:8,k_books:6,k_gold:1,k_rune:5,k_tomb:5,k_target:7,k_bread:0,k_fish:0,k_veg:0,k_crys:3,
+  doorP:6,doorB:6,doorR:6,doorI:6,winR:3,winT:3,winL:3,winZ:6,winQ:5});
+for(const k of['k_cap','k_rug','k_quilt'])B3PART.add(k);
+const KTSIGN={bread:['..####..','.######.','########','#.#.#.##','########','.######.'],sword:['......##','.....##.','#...##..','.#.##...','..##....','.#.##...'],potion:['...##...','...##...','..#..#..','.#....#.','.######.','..####..'],
+  coin:['..####..','.#....#.','#..##..#','#..##..#','.#....#.','..####..'],moon:['..###...','.##.....','##......','##......','.##...#.','..####..'],boot:['.###....','.###....','.###....','.####...','.######.','.######.']};
+function ktTextures(){const T=(n,c,r)=>b3Tex(n,c,r),P=b3Paint;
+  T('k_brick',P(32,32,101,({F,P:p,R,pick})=>{F(0,0,32,32,'#5e4a40');for(let r=0;r<8;r++)for(let i=-1;i<5;i++){const c=pick(['#a45a40','#96503a','#b0664a','#8c4a36','#a8604c']),x=i*8+(r%2)*4;for(let q=1;q<8;q++)for(let y=1;y<4;y++)p(x+q,r*4+y,b3C(c,y===1?1.12:y===3?.86:1))}}),1);
+  T('k_cobble',P(32,32,102,({F,P:p,R,pick})=>{F(0,0,32,32,'#3c3a38');for(let r=0;r<5;r++)for(let i=0;i<5;i++){const cx=i*6.4+(r%2)*3.2+R(),cy=r*6.4+3,c=pick(['#8e8a80','#7c7870','#9c968a','#86806e']);for(let y=-3;y<=2;y++)for(let x=-3;x<=2;x++)if(x*x+y*y<9.5)p(Math.round(cx+x),Math.round(cy+y),b3C(c,1.05-y*.08-x*.03))}}),1);
+  T('k_logs',P(64,32,103,({F,P:p,R,pick})=>{for(let r=0;r<4;r++){const c=pick(['#8a5c38','#7e5230','#946440']);[.62,1.12,1.18,1.08,1,.9,.78,.5].forEach((k,y)=>F(0,r*8+y,64,1,b3C(c,k)));for(let i=0;i<9;i++)F((R()*56)|0,r*8+2+((R()*4)|0),4+R()*8,1,b3C(c,.86));if(R()<.8){const x=(R()*60)|0;p(x,r*8+4,'#4a2e1a');p(x+1,r*8+4,'#4a2e1a')}}}),1);
+  T('k_turf',P(32,32,104,({F,P:p,R})=>{F(0,0,32,32,'#4c6e34');for(let i=0;i<190;i++){const x=(R()*32)|0,y=(R()*32)|0,c=R()<.5?'#3e5c2a':R()<.6?'#64883e':'#7a9c4a';p(x,y,c);p(x,y+1,c)}for(let i=0;i<7;i++)p((R()*32)|0,(R()*32)|0,R()<.5?'#f0e8d0':'#e8c84a')}),1);
+  T('k_cap',P(32,32,105,({g,F,P:p,R})=>{F(0,0,32,32,'#b83a34');for(let i=0;i<90;i++)p((R()*32)|0,(R()*32)|0,R()<.5?'#a42e2c':'#cc4c40');for(const[x,y,r]of[[6,7,3.2],[21,5,2.2],[14,17,2.8],[27,20,3.4],[5,26,2.2],[18,28,1.8]]){g.fillStyle='#d8ccb0';g.beginPath();g.arc(x,y+.6,r,0,6.3);g.fill();g.fillStyle='#f4ecd8';g.beginPath();g.arc(x-.3,y,r-.7,0,6.3);g.fill()}}),1);
+  T('k_copper',P(16,16,106,({F,P:p,R})=>{F(0,0,16,16,'#5a9a86');for(let i=0;i<40;i++)p((R()*16)|0,(R()*16)|0,R()<.5?'#4a8672':'#78b49e');for(let x=0;x<16;x+=8){F(x,0,1,16,'#35604f');F(x+1,0,1,16,'#86c2ac')}for(let i=0;i<4;i++)p((R()*16)|0,(R()*16)|0,'#8a5a34')}),1);
+  T('k_hedge',P(16,16,107,({F,P:p,R})=>{F(0,0,16,16,'#2e4c26');for(let i=0;i<70;i++){const x=(R()*16)|0,y=(R()*16)|0;p(x,y,R()<.5?'#3e6630':'#527e3c');if(R()<.3)p(x,y-1,'#6e9a4c')}}),1);
+  T('k_marble',P(32,32,108,({F,P:p,R})=>{F(0,0,32,32,'#cfccc4');for(let k=0;k<5;k++){let x=(R()*32)|0,y=0;while(y<32){p(x,y,'#b0aca4');if(R()<.5)x+=R()<.5?1:-1;y++}}for(let i=0;i<50;i++)p((R()*32)|0,(R()*32)|0,'#dedbd4')}),1);
+  T('k_rug',P(24,16,109,({F,P:p})=>{F(0,0,24,16,'#d8c08a');F(1,0,22,16,'#8a2e38');F(2,1,20,14,'#d8b060');F(3,2,18,12,'#a03a42');for(let x=5;x<20;x+=4)for(let y=4;y<13;y+=4){p(x,y,'#e8cc80');p(x+1,y+1,'#e8cc80');p(x-1,y+1,'#e8cc80');p(x,y+2,'#e8cc80')}}));
+  T('k_quilt',P(16,16,110,({F,P:p})=>{const c=['#4a6aa8','#e0d4b8','#3a5690','#c8b890'];for(let y=0;y<4;y++)for(let x=0;x<4;x++){F(x*4,y*4,4,4,c[(x+y*3)%4]);p(x*4,y*4,'#2c3e68')}F(0,0,16,2,'#f0e8d8')}));
+  T('k_books',P(24,10,111,({F,pick})=>{F(0,0,24,10,'#2a1a10');let x=0;while(x<23){const w=pick([1,2,2,3]),h=pick([7,8,9]),c=pick(['#8a3030','#30608a','#3a7a48','#a8843a','#6a4a8a','#c8b890']);F(x,10-h,w,h,c);F(x,10-h+2,w,1,b3C(c,1.4));x+=w+(pick([0,0,1]))}}));
+  T('k_gold',P(8,8,112,({F,P:p})=>{F(0,0,8,8,'#c89a34');F(0,0,8,1,'#f4d87a');F(1,1,2,2,'#e8c45a');p(5,4,'#8a6420');p(3,6,'#e8c45a');F(0,7,8,1,'#8a6420')}),1);
+  T('k_rune',P(16,24,113,({F,P:p,R})=>{F(0,0,16,24,'#77736c');for(let i=0;i<70;i++)p((R()*16)|0,(R()*24)|0,R()<.5?'#68645e':'#87837a');for(const[x,y]of[[7,5],[7,6],[7,7],[7,8],[7,9],[8,5],[9,6],[10,7],[8,8],[7,12],[6,13],[5,14],[8,13],[9,14],[7,14],[7,15],[7,16],[7,17],[6,19],[7,19],[8,19]]){p(x,y,'#8af0ff');p(x+1,y,'#3a8a9a')}}));
+  T('k_tomb',P(12,14,114,({F,P:p,R})=>{F(0,0,12,14,'#8c887e');for(let i=0;i<30;i++)p((R()*12)|0,(R()*14)|0,R()<.5?'#7c786e':'#9c988c');F(3,3,6,1,'#4a463e');F(5,2,2,5,'#4a463e');F(3,9,6,1,'#5a564e');F(4,11,4,1,'#5a564e')}));
+  T('k_target',P(16,16,115,({g,F})=>{F(0,0,16,16,'#c8a858');for(const[r,c]of[[7.4,'#e4d8b8'],[5.4,'#b8342c'],[3.4,'#e4d8b8'],[1.6,'#b8342c']]){g.fillStyle=c;g.beginPath();g.arc(8,8,r,0,6.3);g.fill()}}));
+  T('k_bread',P(8,8,116,({F,P:p})=>{F(0,0,8,8,'#c8843c');F(0,0,8,2,'#e0a458');for(let x=1;x<8;x+=3){p(x,1,'#f4d090');p(x+1,2,'#f4d090')}F(0,7,8,1,'#8a5424')}),1);
+  T('k_fish',P(8,8,117,({F,P:p})=>{F(0,0,8,8,'#8aa0b0');F(0,0,8,3,'#5a7486');F(0,6,8,2,'#c8d4d8');for(let x=0;x<8;x+=2)p(x,4,'#a8bcc8')}),1);
+  T('k_veg',P(8,8,118,({F,P:p,R})=>{F(0,0,8,8,'#5a8a3a');for(let i=0;i<16;i++)p((R()*8)|0,(R()*8)|0,R()<.5?'#7ab04c':'#a8d070')}),1);
+  T('k_crys',P(8,16,119,({F,P:p})=>{F(0,0,8,16,'#4ac0d8');F(0,0,3,16,'#8ae8f4');F(6,0,2,16,'#2a88a8');F(1,1,1,9,'#e4ffff');p(5,11,'#c8f8ff')}));
+  const board=(F,x,y,w,h,n,cs)=>{for(let b=0;b<n;b++){const a=x+Math.round(b*w/n),e=x+Math.round((b+1)*w/n),c=cs[b%cs.length];F(a,y,e-a,h,c);F(a,y,1,h,b3C(c,.62));F(a+1,y,1,h,b3C(c,1.12))}},W4=['#8a5a36','#7c4e2e','#92623c','#805232'];
+  T('doorP',P(26,46,120,({F,P:p})=>{board(F,0,0,26,46,5,W4);for(const y of[8,34]){F(1,y,24,4,'#6a4226');F(1,y,24,1,'#9a6a42');for(const x of[4,12,21])p(x,y+2,'#2a2624')}F(20,22,3,3,'#2a2624');p(21,22,'#8a8680')}));
+  T('doorB',P(44,46,121,({g,F,P:p})=>{board(F,0,0,44,46,8,W4);for(const x of[0,22]){g.strokeStyle='#5e3a22';g.lineWidth=3;g.beginPath();g.moveTo(x+3,4);g.lineTo(x+19,42);g.moveTo(x+19,4);g.lineTo(x+3,42);g.stroke();g.strokeStyle='#a87448';g.lineWidth=1;g.beginPath();g.moveTo(x+3,3);g.lineTo(x+19,41);g.moveTo(x+19,3);g.lineTo(x+3,41);g.stroke();
+    F(x,0,22,4,'#6a4226');F(x,42,22,4,'#6a4226');F(x,0,3,46,'#6a4226');F(x+19,0,3,46,'#6a4226');F(x,0,22,1,'#a87448')}F(21,0,2,46,'#1e120a');F(17,22,3,2,'#2a2624');F(24,22,3,2,'#2a2624')}));
+  T('doorR',P(34,40,122,({g,F,P:p})=>{g.clearRect(0,0,34,40);const ar=(r,c)=>{g.fillStyle=c;g.beginPath();g.arc(17,17,r,0,6.3);g.fill();g.fillRect(17-r,17,r*2,23)};ar(17,'#4a2e1a');ar(16,'#8a5c38');g.save();g.beginPath();g.arc(17,17,13,0,6.3);g.rect(4,17,26,23);g.clip();board(F,4,2,26,38,5,['#4a7a48','#427042','#52844e']);for(const y of[13,30]){F(4,y,26,2,'#2a2624');F(4,y,26,1,'#5a564e')}g.restore();F(16,22,3,3,'#d8ac48');p(16,22,'#ffe890')}));
+  T('doorI',P(30,48,123,({F,P:p})=>{board(F,0,0,30,48,5,['#54402e','#4a3828','#5c4632']);for(const y of[3,15,27,39]){F(0,y,30,4,'#3a3840');F(0,y,30,1,'#6e6c78');for(let x=3;x<30;x+=6)p(x,y+2,'#a8a6b0')}F(11,8,8,6,'#120e0c');for(const x of[12,15,18])F(x,8,1,6,'#6e6c78');F(23,22,4,4,'#6e6c78');F(24,23,2,2,'#120e0c')}));
+  const pane=(g,F,w,h)=>{F(0,0,w,h,'#e8b04c');F(0,0,w,(h*.45)|0,'#f4c868');F(1,1,(w*.35)|0,(h*.25)|0,'#ffe8b0');F((w*.55)|0,(h*.6)|0,(w*.4)|0,(h*.3)|0,'#c8842e')};
+  T('winR',P(16,16,124,({g,F})=>{g.clearRect(0,0,16,16);g.fillStyle='#4a2e1a';g.beginPath();g.arc(8,8,8,0,6.3);g.fill();g.save();g.beginPath();g.arc(8,8,6,0,6.3);g.clip();pane(g,F,16,16);F(7,0,2,16,'#4a2e1a');F(0,7,16,2,'#4a2e1a');g.restore()}));
+  T('winT',P(14,28,125,({g,F})=>{g.clearRect(0,0,14,28);const ar=(r,c)=>{g.fillStyle=c;g.beginPath();g.arc(7,7,r,0,6.3);g.fill();g.fillRect(7-r,7,r*2,21)};ar(7,'#6a6458');g.save();g.beginPath();g.arc(7,7,5,0,6.3);g.rect(2,7,10,19);g.clip();['#d86a4a','#e8b04c','#5a8ac8','#6ab070'].forEach((c,i)=>{for(let y=0;y<28;y+=4)for(let x=(i%2)*3;x<14;x+=6)if(((x/3|0)+(y/4|0)*3)%4===i)F(x,y,3,4,c)});F(6,0,1,28,'#3a342c');for(let y=6;y<28;y+=7)F(0,y,14,1,'#3a342c');g.restore()}));
+  T('winL',P(18,20,126,({g,F,P:p})=>{F(0,0,18,20,'#3a2414');g.save();g.beginPath();g.rect(2,2,14,16);g.clip();g.translate(2,2);pane(g,F,14,16);g.setTransform(1,0,0,1,0,0);for(let i=-20;i<20;i+=5)for(let k=0;k<20;k++){p2(i+k,k);p2(17-i-k,k)}g.restore();function p2(x,y){if(x>1&&x<16&&y>1&&y<18)F(x,y,1,1,'#5a3e22')}F(0,0,18,2,'#54341e')}));
+  T('winZ',P(16,20,127,({F,P:p})=>{F(0,0,16,20,'#3a2414');F(2,2,12,16,'#0e0a08');for(const[y,k]of[[3,0],[8,1],[14,0]]){F(0,y+k,8,3,'#8a6440');F(8,y+1-k,8,3,'#7e5a38');p(1,y+k+1,'#2a2624');p(14,y+2-k,'#2a2624')}}));
+  T('winQ',P(8,20,128,({F})=>{F(0,0,8,20,'#8a8478');F(0,0,8,1,'#a8a294');F(2,2,4,16,'#0e0a08');F(2,2,1,16,'#2a2622')}));
+  for(const k in KTSIGN)T('sg_'+k,P(18,15,129,({F,P:p})=>{F(0,0,18,15,'#2e1c10');F(1,1,16,13,'#8a5a34');F(1,1,16,1,'#b07c48');F(1,13,16,1,'#6a4226');KTSIGN[k].forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')p(5+x,4+y,y<2?'#fff4d0':'#f0d088')}))}));
+}
+
+// ---------- roofs the first houses did not need ----------
+// one slope, high at the back
+function ktShed(M,o){const{x0,x1,z0,z1,H,rise,ov}=o,th=3,sl=rise/(z1-z0),He=H-ov*sl,Hb=H+rise+ov*sl,xa=x0-ov,xb=x1+ov,za=z0-ov,zb=z1+ov,L=b3Len([xa,He,zb],[xa,Hb,za]),E=o.edge||'wood';
+  b3Q(M,o.tex,[xa,He,zb],[xb,He,zb],[xb,Hb,za],[xa,Hb,za],xb-xa,L,{k:1.04});b3Q(M,E,[xa,He-th,zb],[xb,He-th,zb],[xb,He,zb],[xa,He,zb],xb-xa,th,{sh:.62});
+  for(const x of[xa,xb])b3Q(M,E,[x,He-th,zb],[x,Hb-th,za],[x,Hb,za],[x,He,zb],L,th,{ref:[0,H,(z0+z1)/2]});
+  for(const x of[x0,x1])b3Face(M,o.gtex,[[x,H,z1],[x,H,z0],[x,H+rise,z0]],[[0,0],[z1-z0,0],[z1-z0,rise]],z1-z0,rise,{ref:[0,H,(z0+z1)/2]});b3Q(M,o.gtex,[x1,H,z0],[x0,H,z0],[x0,H+rise,z0],[x1,H+rise,z0],x1-x0,rise,{ref:[0,H,z1]});return{He,Hr:Hb,top:z0}}
+// a barn's roof: steep below, shallow above, ridge left to right
+function ktBarn(M,o){const{x0,x1,z0,z1,H,rise,ov}=o,th=3,zm=(z0+z1)/2,h=(z1-z0)/2,kz=h*.58,kh=H+rise*.64,Hr=H+rise,s=(kh-H)/(h-kz),He=H-ov*s*.5,xa=x0-ov,xb=x1+ov,W=xb-xa,E=o.edge||'wood',ez=h+ov*.5;
+  for(const d of[1,-1]){const L1=b3Len([xa,He,zm+d*ez],[xa,kh,zm+d*kz]),L2=b3Len([xa,kh,zm+d*kz],[xa,Hr,zm]);
+    b3Q(M,o.tex,[xa,He,zm+d*ez],[xb,He,zm+d*ez],[xb,kh,zm+d*kz],[xa,kh,zm+d*kz],W,L1,{k:d>0?1:.95});b3Q(M,o.tex,[xa,kh,zm+d*kz],[xb,kh,zm+d*kz],[xb,Hr,zm],[xa,Hr,zm],W,L2,{k:1.05});
+    b3Q(M,E,[xa,He-th,zm+d*ez],[xb,He-th,zm+d*ez],[xb,He,zm+d*ez],[xa,He,zm+d*ez],W,th,{sh:.62});
+    for(const x of[xa,xb]){const ref=[x-Math.sign(x)*20,H,zm];b3Q(M,E,[x,He-th,zm+d*ez],[x,kh-th,zm+d*kz],[x,kh,zm+d*kz],[x,He,zm+d*ez],L1,th,{ref});b3Q(M,E,[x,kh-th,zm+d*kz],[x,Hr-th,zm],[x,Hr,zm],[x,kh,zm+d*kz],L2,th,{ref})}}
+  for(const x of[x0,x1]){const pts=[[x,H,zm-h],[x,H,zm+h],[x,kh,zm+kz],[x,Hr,zm],[x,kh,zm-kz]];b3Face(M,o.gtex,pts,pts.map(p=>[p[2]-z0,p[1]-H]),z1-z0,rise,{ref:[0,H,zm]})}return{He,Hr,top:zm}}
+// a flat roof behind a parapet; `teeth` for a fort
+function ktFlat(M,o){const{x0,x1,z0,z1,H,tex}=o,t=4,h=o.teeth?7:5,a=x0-2,b=x1+2,c=z0-2,d=z1+2;b3Box(M,tex,a-1,b+1,H-5,H-2,c-1,d+1,{});b3Q(M,o.floor||'planks',[a,H,d],[b,H,d],[b,H,c],[a,H,c],b-a,(d-c)*B3.sp,{ol:false});
+  for(const[p,q,r,s]of[[a,b,d-t,d],[a,b,c,c+t],[a,a+t,c+t,d-t],[b-t,b,c+t,d-t]])b3Box(M,tex,p,q,H-2,H+h,r,s,{});
+  if(o.teeth){const row=(n,L)=>Array.from({length:n},(_,i)=>i*(L-8)/(n-1)),nx=Math.max(2,Math.round((b-a)/17)),nz=Math.max(2,Math.round((d-c)/17));for(const i of row(nx,b-a))for(const z of[d-t,c])b3Box(M,tex,a+i,a+i+8,H+h,H+h+7,z,z+t,{});for(const i of row(nz,d-c).slice(1,-1))for(const x of[a,b-t])b3Box(M,tex,x,x+t,H+h,H+h+7,c+i,c+i+8,{})}
+  return{He:H,Hr:H+h+(o.teeth?7:0),top:(z0+z1)/2}}
+const KTROOF={
+  gable:(M,o)=>b3Gable(M,Object.assign({ridge:o.tex==='tile'?'ridge':null},o)),
+  front:(M,o)=>b3GableZ(M,Object.assign({back:1},o)),
+  hip:(M,o)=>b3Hip(M,o),
+  shed:ktShed,barn:ktBarn,flat:ktFlat,fort:(M,o)=>ktFlat(M,Object.assign({teeth:1},o)),none:(M,o)=>({He:o.H,Hr:o.H,top:o.z1})};
+const KTCOVER={tile:{ov:6},slate:{ov:5},shingle:{ov:6},thatch:{ov:6,th:5,edge:'thatch',ek:.7},k_turf:{ov:5,th:5,edge:'k_turf',ek:.7},k_copper:{ov:4},planks:{ov:5},k_cap:{ov:7,th:4},canvas:{ov:3,th:2},p_awn:{ov:3,th:2,edge:'woodL'},p_hay:{ov:6,th:5,edge:'p_hay'}};
+
+// ---------- doors and windows: any of them fits any wall ----------
+const KTDOOR={A:{tex:'doorA',w:26,h:46},P:{tex:'doorP',w:26,h:46},B:{tex:'doorB',w:44,h:46},R:{tex:'doorR',w:34,h:40},I:{tex:'doorI',w:30,h:48},G:{tex:'doorG',w:40,h:54},F:{tex:'doorF',w:32,h:46},T:{tex:'flapA',w:24,h:44,bare:1}};
+const KTWIN={A:{t:'winA',w:18,h:22,y:20.5},B:{t:'winB',w:12,h:16,y:20.5},R:{t:'winR',w:16,h:16,y:23,bare:1},T:{t:'winT',w:14,h:28,y:15,bare:1},L:{t:'winL',w:18,h:20,y:21},Z:{t:'winZ',w:16,h:20,y:20,dark:1},Q:{t:'winQ',w:8,h:20,y:20,bare:1,dark:1}};
+function ktWin(M,face,at,c,h0,k,o){o=o||{};const K=KTWIN[k],{w,h}=K,wd=o.wood||'wood';b3On(M,K.t,face,at,c,h0,w,h);if(!K.dark)(M.wins||(M.wins=[])).push(face==='f'?[c,h0+h*.5,at]:[at,h0+h*.5,c]);
+  const bar=(a,b,e,d)=>{const p=c-w/2-e,q=c+w/2+e;if(face==='f')b3Box(M,wd,p,q,a,b,at,at+d,{noBack:true});else b3Box(M,wd,face==='l'?at-d:at,face==='l'?at:at+d,a,b,p,q,{})};
+  if(!K.bare){bar(h0-2,h0,2,3);bar(h0+h,h0+h+2.4,1.6,1.8)}
+  if(o.shut&&!K.bare)for(const s of[-1,1])b3On(M,'shutA',face,at+(face==='l'?-.4:.4),c+s*(w/2+3.7),h0,7,h,{k:.96});
+  if(o.box&&face==='f'&&!K.bare)b3Box(M,'flowA',c-w/2-2,c+w/2+2,h0-8,h0-2,at,at+5,{top:'flowA',noBack:true,k:1.05})}
+
+// ---------- a square house ----------
+function ktSquare(M,f){const r=f.r,C=KTCOVER[r.cover]||{ov:5},dx=f.dx,z0=f.z0,z1=f.z1,add={};for(const a of r.add||[]){const[k,v]=a.split(':');add[k]=v||1}
+  let x0=f.x0,x1=f.x1;if(add.leanto)x1-=28;if(add.stack)x0+=10;const zm=(z0+z1)/2,W=x1-x0,D=z1-z0,wood=r.wood||'wood';
+  // foundation: how high the floor is
+  const bh=r.base==='stilts'?15:r.base==='none'?0:r.baseH||7,wall=r.wall,wall2=r.wall2||wall;M.ref=[(x0+x1)/2,32,zm];
+  if(r.base==='stilts'){for(let x=x0+3;x<=x1-2;x+=(W-6)/Math.max(1,Math.round(W/34)))for(const z of[z0+3,zm,z1-3])p3Post(M,wood,x,z,4,0,bh-2);b3Box(M,'planks',x0-3,x1+3,bh-3,bh,z0-3,z1+3,{top:'planks'})}
+  else if(bh)b3Box(M,r.base,x0-1.5,x1+1.5,0,bh,z0-1.5,z1+1.5,{top:r.base});
+  // walls: one storey or more; an upper storey can jut forward
+  const n=r.floors||1,jet=n>1&&r.jetty?4:0,H1=n>1?bh+48:0,H=n>1?H1+34*(n-1):r.H||bh+57,zf=z1+jet,xe=jet?1:0;
+  if(n>1){b3Walls(M,wall,x0,x1,bh,H1,z0,z1);b3Walls(M,wall2,x0-xe,x1+xe,H1,H,z0,zf);b3Box(M,wood,x0-2,x1+2,H1-1,H1+2,z0-1,zf+1,{noBack:true});if(jet)for(let x=x0+6;x<x1;x+=18)if(Math.abs(x-dx)>20)b3Box(M,wood,x-1.5,x+1.5,H1-5,H1-1,z1,zf+2.5,{noBack:true})}
+  else b3Walls(M,wall,x0,x1,bh,H,z0,z1);
+  // where the windows go: as many as fit either side of the door, evenly spaced; a sign or lantern keeps its place clear
+  const Dr=KTDOOR[r.door||'A'],k=KTWIN[r.win||'A'],L=[],lay=(a,b,kk,max)=>{const w=KTWIN[kk],u=w.w+(r.shut&&!w.bare?15:4),nn=Math.min(max,Math.floor((b-a+8)/(u+8)));if(nn<1)return false;const s=(b-a)/nn;for(let i=0;i<nn;i++)L.push([a+s*(i+.5),kk]);return true};
+  if(r.wins!==0)for(const s of[-1,1]){let a=s<0?x0+5:dx+Dr.w/2+6,b=s<0?dx-Dr.w/2-6:x1-5;if(add.sign&&s<0)b-=20;if(add.wheel&&s>0)b=a;const mx=r.wins||3;lay(a,b,r.win||'A',mx)||lay(a,b,r.win==='Q'?'Q':r.win==='Z'?'Z':'B',mx)}
+  // the frame
+  const top=r.roof==='front'||r.roof==='flat'||r.roof==='fort'?H+2:H;
+  if(r.frame==='timber'){b3Frame(M,x0,x1,z0,z1,[0,bh+18,n>1?H1:H],{noFront:1,tex:wood});b3Front(M,x0,x1,z1,bh,dx,L.map(([c,kk])=>[c,KTWIN[kk].w/2+(r.shut?7:0)]),{rail:bh+18,head:bh+45,dw:Dr.w});
+    for(const[s,x]of[['l',x0],['r',x1]]){b3Brace(M,s,x,z1-3,bh+1,z1-18,bh+15,2.6);b3Brace(M,s,x,z0+3,bh+1,z0+18,bh+15,2.6)}}
+  else if(r.frame==='posts')b3Frame(M,x0,x1,z0,z1,[0,n>1?H1:H],{r:2.6,tex:wood});
+  else if(r.frame==='quoins')for(const x of[x0,x1])for(const z of[z1,z0])for(let h=bh,i=0;h<H-6;h+=7,i++)b3Box(M,'stone',x-(x<0?1.2:i%2?6:9),x+(x<0?i%2?6:9:1.2),h,Math.min(h+7,H-4),z-(z===z1?i%2?9:6:1.2),z+(z===z1?1.2:i%2?9:6),{noBack:true});
+  else if(r.frame==='logs')for(const x of[x0,x1])for(const z of[z0,z1])for(let h=bh+4;h<H-6;h+=8){p3LogZ(M,'p_bark','p_logE',x+(x<0?2.5:-2.5),h,z-(z===z0?4:-1),z+(z===z1?4.5:1),2.8)}
+  if(n>1&&r.frame&&r.frame!=='quoins'){const m=Math.max(2,Math.round((x1-x0)/23));b3Frame(M,x0-xe,x1+xe,z0,zf,[H1,H],{tex:wood,studs:[[H1+3,H-3]],sx:(x1-x0+2*xe)/m,skip:()=>false})}
+  // the roof: its eaves are drawn in as far as they must be for the lintel to stay in sight
+  const front=r.roof==='front',half=front?W/2:D/2,rise=r.rise||Math.round(half*(r.roof==='barn'?1.05:r.cover==='thatch'||front?.95:.78)),th=C.th||3,sl=r.roof==='shed'?rise/D:rise/half,lim=n>1?H1+14:bh+Dr.h+3;
+  let ov=r.ov||C.ov;if(!front)ov=Math.max(2,Math.min(ov,(H-lim-th)/(sl+.5)));
+  const R=KTROOF[r.roof||'gable'](M,{x0:x0-xe,x1:x1+xe,z0,z1:zf,H,rise:r.roof==='shed'?r.rise||16:rise,ov,ovz:front?4:undefined,th,tex:r.cover||(r.roof==='flat'||r.roof==='fort'?wall2:'tile'),gtex:r.gtex||wall2,edge:C.edge||wood,ek:C.ek,floor:r.floor});
+  if(r.roof==='flat'||r.roof==='fort')0;
+  if(front&&rise>=26&&r.gwin!==0){const g=r.gwin||'R';if(add.clock)p3Q(M,'p_clock',[dx0()-8,H+3,zf+.8],[dx0()+8,H+3,zf+.8],[dx0()+8,H+19,zf+.8],[dx0()-8,H+19,zf+.8],{ref:[0,H,zm]});else ktWin(M,'f',zf,dx0(),H+4,g)}
+  function dx0(){return(x0+x1)/2}
+  // windows
+  for(const[c,kk]of L)ktWin(M,'f',z1,c,bh+KTWIN[kk].y,kk,{shut:r.shut,box:r.box,wood});
+  for(const s of['l','r'])if(!(s==='r'&&add.leanto)){const kk=r.win||'A',at=s==='l'?x0:x1,cs=D>70?[z0+D*.28,z1-D*.28]:[zm];if(D>40)for(const c of cs)ktWin(M,s,at,c,bh+KTWIN[kk].y,kk,{shut:r.shut,wood})}
+  if(n>1){const m=Math.max(2,Math.round(W/23)),ku=r.win==='T'||r.win==='Q'||r.win==='R'||r.win==='Z'?r.win:'B',st=r.frame&&r.frame!=='quoins'?1:2;for(let q=0;q<n-1;q++){const h=H1+34*q+(KTWIN[ku].h>20?4:7);for(let i=0;i<m;i+=1)if(st===1||m<4||i%2===0||m%2===0&&W<110)ktWin(M,'f',zf,x0-xe+(W+2*xe)*(i+.5)/m,h,ku,{wood});for(const s of['l','r'])ktWin(M,s,s==='l'?x0-xe:x1+xe,zm,h,ku,{wood})}}
+  // the door, its steps, and what hangs beside it
+  if(r.door!=='none'){const st=r.base==='k_brick'||r.base==='k_cobble'?r.base:'stone',lift=r.base==='stilts'?bh:Math.min(bh,2);
+    if(lift>4)for(let i=0;i<3;i++)b3Box(M,'woodL',dx-Dr.w/2-2,dx+Dr.w/2+2,lift*(2-i)/3,lift*(3-i)/3-1,z1+3+i*4,z1+8+i*4,{});
+    b3Door(M,z1+(bh?1.5:.4),dx,{tex:Dr.tex,w:Dr.w,h:Dr.h,h0:lift,step:lift>4?'planks':st,wood,sd:lift>4?3:7,face:r.door==='F'?{sh:2}:null});if(r.door==='F')M.fire=[[dx,16,z1+10]]}
+  const side=s=>dx+s*(Dr.w/2+9);
+  if(add.sign){const sx=dx-Dr.w/2-12;b3Box(M,'p_iron',sx-8,sx+8,bh+42,bh+43.4,z1+8,z1+9.4,{});b3Box(M,'p_iron',sx-.7,sx+.7,bh+42,bh+43.4,z1,z1+9,{});for(const s of[-6,6])b3Box(M,'p_iron',sx+s-.5,sx+s+.5,bh+39,bh+42,z1+8.2,z1+9.2,{});b3Box(M,'woodL',sx-9,sx+9,bh+24,bh+39,z1+7.8,z1+9,{});b3On(M,add.sign===1?'signA':'sg_'+add.sign,'f',z1+9,sx,bh+24,18,15,{k:1.12})}
+  if(add.lantern){const lx=side(add.sign?1:-1)-(add.sign?0:0);b3Box(M,wood,lx-1,lx+1,bh+40,bh+42,z1,z1+7,{});b3Box(M,'lantern',lx-2.5,lx+2.5,bh+29,bh+39,z1+3.5,z1+8.5,{top:'p_iron',sh:2});(M.wins||(M.wins=[])).push([lx,bh+33,z1+7])}
+  if(add.banner)for(const s of[-1,1])b3On(M,'banner','f',z1,dx+s*(Dr.w/2+13),bh+18,12,32);
+  if(add.porch){const pw=Dr.w/2+8,pz=z1+15,pt=bh+Dr.h+5;for(const s of[-1,1]){b3Box(M,'stone',dx+s*pw-3.4,dx+s*pw+3.4,0,5,pz-3.4,pz+3.4,{});p3Post(M,wood,dx+s*pw,pz,4,5,pt);p3Beam(M,wood,[dx+s*(pw-1),pt-9,pz],[dx+s*(pw-9),pt,pz],2)}
+    b3Box(M,wood,dx-pw-3,dx+pw+3,pt,pt+3.5,pz-1.6,pz+1.6,{});b3GableZ(M,{x0:dx-pw-3,x1:dx+pw+3,z0:z1-10,z1:pz,H:pt+3.5,rise:15,ov:4,ovz:3,noBackOv:1,tex:r.cover||'tile',gtex:wall2,edge:wood,th:3});b3Box(M,'stone',dx-pw-5,dx+pw+5,0,2,z1,pz+4,{noBack:true})}
+  if(add.awning){const wide=add.awning==='wide'?W/2-2:Dr.w/2+12,c=add.awning==='wide'?(x0+x1)/2:dx,y=bh+54,a=[c-wide,y-6,z1+15],b=[c+wide,y-6,z1+15],e=[c+wide,y+3,z1],g=[c-wide,y+3,z1];b3Q(M,'p_awn',a,b,e,g,wide*2,b3Len(a,g),{ref:[c,0,zm]});b3Q(M,'p_val',[a[0],y-11,a[2]],[b[0],y-11,b[2]],b,a,wide*2,6,{ref:[c,y,zm]});for(const s of[-1,1])p3Beam(M,'p_iron',[c+s*(wide-1),y-7,z1+14],[c+s*(wide-1),y-16,z1],1)}
+  if(add.balcony&&n>1){const a=dx-30,b=dx+30,z=zf+11,h=H1+1;b3Box(M,'planks',a,b,h-3,h,zf,z,{});for(const s of[-1,1])p3Beam(M,wood,[dx+s*26,h-3,z-2],[dx+s*26,h-15,zf],2);for(let i=0;i<=6;i++)p3Post(M,'woodL',a+1.5+i*(b-a-3)/6,z-1.5,1.6,h,h+9);b3Box(M,wood,a,b,h+9,h+11,z-2.6,z-.4,{});for(const x of[a+1.2,b-1.2])b3Box(M,wood,x-1,x+1,h+9,h+11,zf,z,{})}
+  if(add.dormer)for(const c of(add.dormer==='2'?[x0+W*.25,x1-W*.25]:[dx])){const dw=14,dh=H+20;b3Walls(M,wall2,c-dw,c+dw,H-3,dh,zm+4,zf);for(const s of[-1,1])b3Box(M,wood,c+s*dw-1.6,c+s*dw+1.6,H-3,dh,zf-2,zf+1.4,{noBack:true});b3GableZ(M,{x0:c-dw,x1:c+dw,z0:zm+4,z1:zf,H:dh,rise:12,ov:3,ovz:4,noBackOv:1,tex:r.cover||'tile',gtex:wall2,edge:wood,th:3});ktWin(M,'f',zf,c,H+1,'B',{wood})}
+  // on the roof
+  const cz=r.roof==='shed'?z0+10:front?zm:z0+D*.3,cx=s=>s==='l'?x0+18:s==='c'?(x0+x1)/2:x1-18;
+  if(r.chim)for(const c of String(r.chim).split('')){const t=r.stack||'stone',cxx=front?(c==='l'?x0+W*.24:x1-W*.24):cx(c);if(t==='pipe'){p3Drum(M,'p_iron',null,cxx,cz,2.4,2.4,H-4,R.Hr+8);p3Drum(M,'p_iron','p_iron',cxx,cz,4,2.8,R.Hr+8,R.Hr+11);M.chim=[cxx,R.Hr+12,cz]}else b3Chimney(M,t,cxx,cz,13,12,H-4,R.Hr+10)}
+  if(add.stack){b3Box(M,add.stack===1?'stoneD':add.stack,x0-10,x0+10,0,R.Hr+18,zm-11,zm+11,{top:'soot'});b3Box(M,add.stack===1?'stoneD':add.stack,x0-12,x0+12,R.Hr+15,R.Hr+20,zm-13,zm+13,{top:'soot'});M.chim=[x0,R.Hr+21,zm]}
+  const rz=R.top!=null?R.top:front?z1-12:zm,rx=front?(x0+x1)/2:add.bell||add.vane||add.flag?(x0+x1)/2:x0;
+  if(add.bell){const b=R.Hr-5,s=8;b3Box(M,wood,rx-s-1,rx+s+1,b-6,b+4,rz-s-1,rz+s+1,{});for(const p of[-1,1])for(const q of[-1,1])p3Post(M,wood,rx+p*(s-1),rz+q*(s-1),2.6,b+4,b+20);p3Drum(M,'k_gold',null,rx,rz,4.4,2.2,b+8,b+15);p3Post(M,'p_iron',rx,rz,1.4,b+15,b+20);b3Hip(M,{x0:rx-s,x1:rx+s,z0:rz-s,z1:rz+s,H:b+20,rise:15,ov:3,tex:r.cover||'slate',edge:wood});p3Post(M,'k_gold',rx,rz,1.2,b+34,b+41);b3Box(M,'k_gold',rx-2.6,rx+2.6,b+37.4,b+38.6,rz-.6,rz+.6,{})}
+  if(add.vane){const y=R.Hr;p3Post(M,'p_iron',rx,rz,1.2,y-3,y+15);b3Box(M,'p_iron',rx-6,rx+5,y+9,y+10.2,rz-.5,rz+.5,{});b3Box(M,'p_iron',rx+3,rx+7,y+10,y+14,rz-.5,rz+.5,{});b3Box(M,'p_iron',rx-3,rx+3,y+4,y+5,rz-.5,rz+.5,{})}
+  if(add.flag)ktFlag(M,rx,rz,R.Hr-3,26);
+  // against the walls
+  if(add.leanto){const a=z0+8,b=z1-4,lx=x1+25;for(const z of[a+2,b-2])p3Post(M,wood,lx,z,4,0,34);b3Q(M,r.cover==='tile'?'shingle':r.cover||'shingle',[lx+3,33,a-3],[lx+3,33,b+3],[x1,47,b+3],[x1,47,a-3],b-a+6,30,{ref:[x1,0,zm]});b3Q(M,wood,[lx+3,30,b+3],[x1,44,b+3],[x1,47,b+3],[lx+3,33,b+3],30,3,{ref:[x1,30,zm],sh:.6});
+    const w=add.leanto;if(w==='hay')b3Box(M,'p_hay',x1+2,lx-3,0,20,a+4,b-6,{});else if(w==='kegs')for(const[q,h]of[[0,5],[12,5],[6,14]])p3LogZ(M,'p_kegs','woodL',x1+7+q,h,a+4,b-5,5);else b3Box(M,'logs',x1+2,lx-3,0,25,a+3,b-4,{top:'woodL'})}
+  // the wheel hangs on the front, turned to the lens, where it can be seen going round
+  if(add.wheel){const wx=x1-22,hc=23,Rr=26,w0=z1+3,w1=z1+13;p3LogZ(M,wood,null,wx,hc,z1,w1+3,2.2);for(const q of[-1,1])p3Beam(M,wood,[wx+q*9,0,w1+3],[wx,hc,w1+3],2);b3Box(M,'planks',wx-36,wx-16,hc+27,hc+30,w0,w1,{top:'p_water'});p3Beam(M,wood,[wx-33,0,w0+5],[wx-33,hc+27,w0+5],2);
+    M.vx=[[wx-Rr-3,hc,w1],[wx+Rr+3,hc,w1],[wx,hc+Rr+3,w0],[wx,-4,w1]];M.dyn=Dn=>{const a0=-T*.5;for(let i=0;i<8;i++){const a=a0+i*Math.PI/4,b=a+Math.PI/4,Pt=(z,t,q)=>[wx+Math.cos(t)*q,hc+Math.sin(t)*q,z],ref=[wx,hc,w0-20];
+      for(const z of[w0,w1])b3Q(Dn,wood,Pt(z,a,Rr-3.4),Pt(z,b,Rr-3.4),Pt(z,b,Rr),Pt(z,a,Rr),19,3.4,{ref});p3Beam(Dn,'woodL',Pt(w1,a,0),Pt(w1,a,Rr),1.8);b3Q(Dn,'planks',Pt(w0,a,Rr-7),Pt(w1,a,Rr-7),Pt(w1,a,Rr+2.5),Pt(w0,a,Rr+2.5),10,9,{ref:[wx,hc,(w0+w1)/2]})}}}
+  if(add.buttress)for(const x of[x0,x1])for(const z of[z1-10,zm,z0+10]){const s=x<0?-1:1;b3Box(M,wall,x+(s<0?-6:0),x+(s<0?0:6),0,H*.45,z-4,z+4,{});b3Box(M,wall,x+(s<0?-3:0),x+(s<0?0:3),H*.45,H*.75,z-4,z+4,{})}
+  // things from the small library set against the front: ['barrel', how far from the middle (-1 left end, 1 right end)]
+  for(const[k,t,v]of r.put||[]){const w=x1-x0;P3KIND[k](M,{x:(x0+x1)/2+t*(w/2-7),z:z1+13,s:t<0?-1:1,v:v||0})}}
+
+// ---------- a round house or tower: eight-sided ----------
+function ktRound(M,f){const r=f.r,n=r.floors||1,bh=r.base==='none'?0:r.baseH||6,R0=Math.min(f.x1-f.x0,f.z1-f.z0)/2-(r.cover==='k_cap'?4:1),R1=R0*(r.taper||(n>1?.84:.94)),zc=f.z1-R0,cx=0,H=bh+(n>1?52+36*(n-1):r.H||52),add={};for(const a of r.add||[]){const[k,v]=a.split(':');add[k]=v||1}
+  const rad=h=>R0-(R0-R1)*Math.max(0,h-bh)/(H-bh),wood=r.wood||'wood';M.ref=[cx,H*.5,zc];
+  if(bh){b3Prism(M,r.base,cx,zc,R0+3,R0+2.4,0,bh);b3OctLid(M,r.base,cx,zc,R0+2.4,bh)}b3Prism(M,r.wall,cx,zc,R0,R1,bh,H);
+  if(r.frame)for(let i=0;i<8;i++){const a=B3OCT[i],p=b3P(cx,zc,R0+.6,a,bh),q=b3P(cx,zc,R1+.6,a,H),t=[-Math.sin(a)*1.5,Math.cos(a)*1.5];b3Q(M,wood,[p[0]-t[0],bh,p[2]-t[1]],[p[0]+t[0],bh,p[2]+t[1]],[q[0]+t[0],H,q[2]+t[1]],[q[0]-t[0],H,q[2]-t[1]],3,H-bh,{ref:[cx,H/2,zc]})}
+  for(let i=1;i<n;i++){const h=bh+16+36*i;b3Prism(M,r.band||'stoneD',cx,zc,rad(h)+1.6,rad(h)+1.4,h,h+3)}
+  const Dr=KTDOOR[r.door||'P'],dw=Math.min(Dr.w,R0*B3S8-3),dh=Dr.h,s0=Math.min(bh,2)||0;let zd=zc+rad(bh)*B3C8;b3OnOct(M,Dr.tex,cx,zc,rad,0,bh,dw,dh);if(r.door!=='R'&&!Dr.bare){for(const s of[-1,1])b3OnOct(M,wood,cx,zc,h=>rad(h)+1,0,bh,3,dh+3,{off:s*(dw/2+1)});b3OnOct(M,wood,cx,zc,h=>rad(h)+1.6,0,bh+dh,dw+8,3.5)}
+  M.door=[cx,zd,bh,dw,dh];if(bh>3)for(let i=0;i<2;i++)b3Box(M,r.base,-dw/2-3,dw/2+3,0,bh*(2-i)/3,zd,zd+6+i*5,{noBack:true});
+  const W=KTWIN[r.win||'B'],ow=(i,h)=>r.wins!==0&&b3OnOct(M,W.t,cx,zc,rad,i,h,W.w,W.h);for(const i of[2,6])ow(i,bh+W.y);if(n===1)for(const i of[1,7])ow(i,bh+W.y);for(let q=1;q<n;q++)for(const i of q%2?[0,3,5]:[1,7,4])ow(i,bh+20+36*q+(W.h>20?-1:3));if(W.dark)M.wins=null;
+  let Hr=H;const C=r.cover||'slate',rise=r.rise||R0*(r.roof==='dome'?.8:1.25);
+  if(r.roof==='fort'){b3Prism(M,r.wall,cx,zc,R1+1,R1+5,H-6,H);b3OctLid(M,'planks',cx,zc,R1+4,H);for(let i=0;i<8;i++){const a=b3P(cx,zc,R1+4,B3OCT[i],0),b=b3P(cx,zc,R1+4,B3OCT[i+1],0),mid=[(a[0]+b[0])/2,(a[2]+b[2])/2],q=(u,h0,h1)=>{const c=[a[0]+(b[0]-a[0])*u,a[2]+(b[2]-a[2])*u];b3Box(M,r.wall,c[0]-3.2,c[0]+3.2,h0,h1,c[1]-3.2,c[1]+3.2,{})};p3Beam(M,r.wall,[a[0],H+3,a[2]],[b[0],H+3,b[2]],5);q(0,H,H+14);q(.5,H,H+14)}Hr=H+14}
+  else if(r.roof==='cap'){const S=[[1.32,H-7],[1.4,H-1],[1.22,H+rise*.34],[.86,H+rise*.62],[.42,H+rise*.8],[.01,H+rise*.86]];b3Prism(M,'k_marble',cx,zc,R1*.9,R1*1.3,H-10,H-7,{sh:.72});for(let i=0;i<5;i++)b3Prism(M,C,cx,zc,R1*S[i][0],Math.max(.01,R1*S[i+1][0]),S[i][1],S[i+1][1],{slope:1,k:1.04});Hr=H+rise*.86}
+  else if(r.roof==='dome'){b3Prism(M,wood,cx,zc,R1+2,R1+2,H-3,H);let p=R1+1,h=H;for(let i=1;i<=5;i++){const a=i*Math.PI/10,q=Math.max(.01,(R1+1)*Math.cos(a)),y=H+rise*Math.sin(a);b3Prism(M,C,cx,zc,p,q,h,y,{slope:1});p=q;h=y}Hr=h}
+  else{b3Prism(M,wood,cx,zc,R1+2,R1+2,H-3,H,{sh:.62});b3Prism(M,C,cx,zc,R1+6,.01,H-1,H+rise,{slope:1});Hr=H+rise}
+  if(r.roof!=='fort'&&r.roof!=='cap'){p3Post(M,wood,cx,zc,1.6,Hr-4,Hr+6);b3Box(M,'k_gold',cx-1.8,cx+1.8,Hr+5,Hr+8.6,zc-1.8,zc+1.8,{})}
+  if(r.chim){const x=R1*.55;if(r.roof==='cap'||r.stack==='pipe'){p3Drum(M,'p_iron',null,x,zc-4,2.4,2.4,H,Hr+6);p3Drum(M,'p_iron','p_iron',x,zc-4,4,2.6,Hr+6,Hr+9);M.chim=[x,Hr+10,zc-4]}else b3Chimney(M,r.stack||'stone',x,zc-6,10,10,H,H+rise*.8)}
+  if(add.flag)ktFlag(M,cx,zc,Hr-2,30);if(add.lantern){const h=bh+dh+6;b3Box(M,'lantern',-2.5,2.5,h,h+9,zd+2,zd+7,{top:'p_iron',sh:2});b3Box(M,wood,-1,1,h+10,h+12,zd-6,zd+6,{});(M.wins||(M.wins=[])).push([0,h+4,zd+5])}
+  if(add.banner)b3On(M,'banner','f',zc+rad(H-20)*B3C8+1.4,cx,H-44,12,32);
+  for(const[k,t,v]of r.put||[])P3KIND[k](M,{x:t*R0,z:zc+R0+4,s:t<0?-1:1,v:v||0})}
+function ktFlag(M,x,z,h,len){p3Post(M,'wood',x,z,1.6,h,h+len);b3Q(M,'banner',[x+.8,h+len-13,z],[x+17,h+len-12,z+2],[x+17,h+len-2,z+2],[x+.8,h+len-1,z],16,12,{ref:[x,h,z-20],ol:false});b3Box(M,'k_gold',x-1.4,x+1.4,h+len,h+len+2.8,z-1.4,z+1.4,{})}
+
+// ---------- a house with its roof gone: broken walls round an open floor ----------
+function ktRuin(M,f){const r=f.r,{x0,x1,z0,z1,dx}=f,R=rng((r.seed||7)*31+Math.round(x1)),t=5,wall=r.wall||'stone',zm=(z0+z1)/2;M.ref=[0,20,zm];b3Box(M,'stoneD',x0-1.5,x1+1.5,0,2.5,z0-1.5,z1+1.5,{top:r.floor||'planks'});
+  const run=(a,b,fn,lo,hi)=>{let p=a,h=hi;while(p<b-.5){const w=Math.min(b-p,7+R()*7);h=Math.max(lo,Math.min(hi,h+(R()-.52)*22));fn(p,p+w,h);p+=w}};
+  run(x0,x1,(a,b,h)=>b3Box(M,wall,a,b,0,h,z0,z0+t,{}),20,58);run(z0+t,z1-t,(a,b,h)=>b3Box(M,wall,x0,x0+t,0,h,a,b,{}),10,50);run(z0+t,z1-t,(a,b,h)=>b3Box(M,wall,x1-t,x1,0,h,a,b,{}),8,40);
+  run(x0,dx-15,(a,b,h)=>b3Box(M,wall,a,b,0,h,z1-t,z1,{}),7,30);run(dx+15,x1,(a,b,h)=>b3Box(M,wall,a,b,0,h,z1-t,z1,{}),7,24);
+  for(const s of[-1,1])b3Box(M,'wood',dx+s*15-2,dx+s*15+2,0,s<0?46:30,z1-t-.5,z1+.5,{});p3Beam(M,'wood',[x0+8,2,zm+10],[x0+34,44,z0+4],3.4);p3Beam(M,'wood',[x1-10,3,zm+16],[x1-42,5,zm-4],3.4);
+  for(let i=0;i<6;i++){const x=x0+12+R()*(x1-x0-24),z=z0+12+R()*(z1-z0-22),s=2.5+R()*3;b3Box(M,wall,x-s,x+s,2.5,2.5+s*1.2,z-s,z+s,{})}M.door=[dx,z1,2.5,26,40]}
+B3KIND.kit=(M,f)=>(f.r.body==='round'?ktRound:f.r.body==='ruin'?ktRuin:ktSquare)(M,f);
+
+// ---------- the houses: each is one line; copy one, change a word, and it is another house ----------
+const KTHOUSE={
+  cottage:{n:'Cottage',w:4,dep:3,base:'stone',wall:'plaster',frame:'timber',roof:'gable',cover:'tile',door:'A',win:'A',shut:1,box:1,chim:'r'},
+  farmhouse:{n:'Farmhouse',w:6,dep:3,base:'stone',wall:'boardW',frame:'posts',roof:'gable',cover:'shingle',door:'A',win:'A',shut:1,chim:'l',add:['porch'],dye:{doorA:'#3a6a9a',shutA:'#3a6a9a'}},
+  loghouse:{n:'Log house',w:5,dep:3,base:'k_cobble',wall:'k_logs',frame:'logs',roof:'gable',cover:'k_turf',door:'P',win:'B',chim:'r',stack:'k_cobble'},
+  hut:{n:'Mud hut',w:3,dep:3,base:'stone',wall:'wattle',frame:'posts',roof:'hip',cover:'thatch',door:'P',win:'B'},
+  shack:{n:'Shack',w:3,dep:2,base:'none',wall:'planks',frame:'posts',roof:'shed',cover:'shingle',door:'P',win:'Z',chim:'r',stack:'pipe',H:58},
+  outhouse:{n:'Outhouse',w:2,dep:2,base:'none',wall:'planks',frame:'posts',roof:'shed',cover:'shingle',door:'P',wins:0,H:54},
+  barn:{n:'Barn',w:6,dep:4,base:'stone',wall:'planks',frame:'posts',roof:'barn',cover:'shingle',door:'B',win:'B',add:['vane'],dye:{planks:'#a8483a'}},
+  stable:{n:'Stable',w:6,dep:3,base:'none',wall:'planks',frame:'timber',roof:'gable',cover:'thatch',door:'B',win:'B',add:['leanto:hay']},
+  granary:{n:'Granary',w:3,dep:3,base:'stilts',wall:'planks',frame:'posts',roof:'hip',cover:'thatch',door:'P',wins:0},
+  boathouse:{n:'Boathouse',w:5,dep:3,base:'stilts',wall:'boardW',frame:'posts',roof:'gable',cover:'slate',door:'P',win:'R',add:['lantern'],dye:{boardW:'#8ab0b8'}},
+  bakery:{n:'Bakery',w:5,dep:3,base:'stone',wall:'k_brick',frame:'quoins',roof:'gable',cover:'tile',door:'A',win:'L',chim:'r',stack:'k_brick',add:['sign:bread','awning'],dye:{p_awn:'#d89a3a',p_val:'#d89a3a'}},
+  shop:{n:'Shop',w:4,dep:3,base:'stone',wall:'boardW',wall2:'plaster',floors:2,jetty:1,frame:'posts',roof:'gable',cover:'slate',door:'A',win:'L',add:['sign:coin'],dye:{doorA:'#7a3a6a',slate:'#5a6a92'}},
+  apothecary:{n:'Apothecary',w:4,dep:3,base:'k_cobble',wall:'plaster',frame:'timber',roof:'front',cover:'k_copper',door:'R',win:'R',chim:'r',stack:'pipe',add:['sign:potion','lantern'],dye:{plaster:'#b8c8a0'}},
+  tavern:{n:'Tavern',w:7,dep:3,base:'stone',wall:'stone',wall2:'plaster',floors:2,jetty:1,frame:'timber',roof:'gable',cover:'tile',door:'A',win:'A',chim:'lr',add:['sign','lantern'],put:[['barrel',.95],['barrel',.72]]},
+  townhouse:{n:'Town house',w:3,dep:3,base:'stone',wall:'k_brick',wall2:'plaster',floors:2,frame:'timber',roof:'front',cover:'slate',door:'A',win:'A',chim:'r'},
+  tallhouse:{n:'Tall house',w:3,dep:3,base:'stone',wall:'plaster',floors:3,frame:'timber',roof:'front',cover:'tile',door:'A',win:'A',dye:{plaster:'#d8a878'}},
+  manor:{n:'Manor',w:9,dep:4,base:'stone',baseH:9,wall:'stone',wall2:'plaster',floors:2,frame:'quoins',roof:'hip',cover:'slate',door:'G',win:'L',chim:'lr',add:['porch'],dye:{slate:'#4a5a78'}},
+  chapel:{n:'Chapel',w:4,dep:5,base:'stoneD',wall:'stone',frame:'none',roof:'front',cover:'slate',rise:46,door:'G',win:'T',add:['bell','buttress']},
+  school:{n:'School',w:6,dep:3,base:'k_brick',wall:'k_brick',frame:'quoins',roof:'gable',cover:'slate',door:'A',win:'L',add:['bell'],dye:{doorA:'#8a3030'}},
+  watermill:{n:'Watermill',w:6,dep:3,base:'stone',baseH:12,wall:'stone',frame:'none',roof:'gable',cover:'shingle',door:'P',win:'B',chim:'l',add:['wheel']},
+  forge:{n:'Forge',w:5,dep:3,base:'none',wall:'stoneD',frame:'none',roof:'gable',cover:'slate',door:'F',win:'Q',add:['stack','sign:sword']},
+  warehouse:{n:'Warehouse',w:7,dep:4,base:'stoneD',wall:'k_brick',frame:'none',roof:'front',cover:'slate',rise:44,door:'B',win:'Q',gwin:'Z',put:[['crate',-.8],['crate',.8]]},
+  guardhouse:{n:'Guard house',w:4,dep:3,base:'stoneD',wall:'stone',frame:'none',roof:'fort',cover:null,door:'I',win:'Q',add:['banner','flag']},
+  gatehouse:{n:'Fort',w:8,dep:4,base:'stoneD',baseH:9,wall:'stoneD',wall2:'stone',floors:2,frame:'none',roof:'fort',cover:null,door:'G',win:'Q',add:['banner','flag']},
+  watchtower:{n:'Round tower',w:3,dep:3,body:'round',base:'stoneD',wall:'stone',floors:3,roof:'fort',door:'I',win:'Q',add:['flag']},
+  wizard:{n:'Wizard\'s tower',w:3,dep:3,body:'round',base:'stoneD',wall:'stone',floors:3,roof:'cone',cover:'slate',rise:52,door:'P',win:'R',add:['lantern'],dye:{slate:'#6a4a9a'}},
+  observatory:{n:'Observatory',w:4,dep:4,body:'round',base:'stone',wall:'boardW',frame:1,floors:2,roof:'dome',cover:'k_copper',door:'A',win:'T'},
+  roundhouse:{n:'Roundhouse',w:4,dep:4,body:'round',base:'k_cobble',wall:'wattle',frame:1,roof:'cone',cover:'thatch',door:'P',win:'B',chim:'r'},
+  caphouse:{n:'Mushroom house',w:4,dep:4,body:'round',base:'none',wall:'k_marble',roof:'cap',cover:'k_cap',door:'R',win:'R',chim:'r',H:50,dye:{k_marble:'#e4d8bc'}},
+  pavilion:{n:'Pavilion',w:4,dep:4,body:'round',base:'none',wall:'p_awn',roof:'cone',cover:'p_awn',taper:1,H:46,door:'T',wins:0,like:'tentg',add:['flag'],tent:1},
+  ruin:{n:'Ruined house',w:5,dep:4,body:'ruin',wall:'stone'},
+  ruin2:{n:'Burnt cottage',w:4,dep:3,body:'ruin',wall:'plaster',seed:3,dye:{plaster:'#8a7a68',wood:'#4a4440'}}};
+// a library house for a place's `bld` list; o changes any part (o.r) and gives it a name and a door
+function ktHouse(k,x,y,o){o=o||{};const b=KTHOUSE[k],r=Object.assign({},b,o.r||{});if(o.r&&o.r.dye)r.dye=Object.assign({},b.dye||{},o.r.dye);const e=Object.assign({s:r.like||'cottage',m3:'kit',r,x,y,w:r.w,dep:r.dep,n:r.n},o);e.r=r;return e}
+
+// ================= THE LIBRARY, part 2: small things, runs of wall and hedge, and trees =================
+// Each is a few shapes from the same box of parts (posts, drums, beams, logs, boxes), wearing the shared paints.
+//   in a place's legend:  'q':ktProp('table'),  'Q':ktProp('chest',{v:1,rot:.4,dye:{p_iron:'#c8a040'}})
+// v picks a version (0,1,2..), rot turns it, dye recolours it: none of the three costs more memory than a few numbers,
+// except v, which is one more small shape. Ten tables are one table, placed ten times.
+const kbx=(M,t,x,z,w,d,h0,h1,o)=>b3Box(M,t,x-w/2,x+w/2,h0,h1,z-d/2,z+d/2,o||{});
+const klegs=(M,t,x,z,dx,dz,h,w)=>{for(const a of[-1,1])for(const b of[-1,1])p3Post(M,t,x+a*dx,z+b*dz,w||2,0,h)};
+const kglow=(M,x,h,z)=>{(M.wins||(M.wins=[])).push([x,h,z])};
+const kfire=(M,x,z,h,w,t)=>{p3Q(M,'p_fire',[x-w,h,z],[x+w,h,z],[x+w,h+t,z],[x-w,h+t,z],{sh:2});p3Q(M,'p_fire',[x,h,z-w],[x,h,z+w],[x,h+t,z+w],[x,h+t,z-w],{sh:2});(M.fire||(M.fire=[])).push([x,h+t*.5,z+3])};
+const kcandle=(M,x,z,h)=>{kbx(M,'p_bone',x,z,1.6,1.6,h,h+4);kbx(M,'winS',x,z,1.2,1.2,h+4,h+6.4,{sh:2});kglow(M,x,h+5,z+1)};
+const KTPROP={
+ // ---- stores and goods
+ chest:{n:'Chest',g:'Stores',f(M,{x,z,v}){const c=z-7,w=v===1?22:17,m=v===1?'p_iron':'wood';kbx(M,'planks',x,c,w,11,0,7);p3LogX(M,'planks',null,x-w/2,x+w/2,7,c,5.2);for(const a of[-1,1])kbx(M,m,x+a*(w/2-2.5),c,2,11.8,0,7.4);kbx(M,m,x,c,w+.8,11.8,6,7.6);kbx(M,'k_gold',x,c+6,3.4,1,4.5,8.5)},vs:2},
+ chestopen:{n:'Open chest',g:'Stores',f(M,{x,z}){const c=z-7;kbx(M,'planks',x,c,17,11,0,7,{top:'k_gold'});for(const a of[-1,1])kbx(M,'wood',x+a*6,c,2,11.8,0,7.4,{top:false});b3Q(M,'planks',[x-8.5,7,c-5],[x+8.5,7,c-5],[x+8.5,17,c-9],[x-8.5,17,c-9],17,11,{ref:[x,8,c+9]});for(let i=0;i<5;i++)kbx(M,'k_gold',x-6+i*3,c-2+(i%2)*4,2.4,2.4,7,8+i%3)}},
+ crates:{n:'Crate stack',g:'Stores',f(M,{x,z,v}){kbx(M,'p_crate',x-5,z-7,12,12,0,12);kbx(M,'p_crate',x+7,z-6,10,10,0,10);kbx(M,'p_crate',x-3,z-7,10,10,12,22);if(v)kbx(M,'p_fruit',x+7,z-6,8,8,10,11.5)},vs:2},
+ barrels:{n:'Barrel stack',g:'Stores',f(M,{x,z}){for(const[a,b]of[[-6,-6],[6,-6]])P3KIND.barrel(M,{x:x+a,z:z+b+3});p3LogZ(M,'p_kegs','woodL',x,17.5,z-13,z-2,4.6)}},
+ kegrack:{n:'Keg rack',g:'Stores',f(M,{x,z}){const c=z-8;for(const a of[-1,1]){p3Post(M,'wood',x+a*13,c+5,2.4,0,26);p3Post(M,'wood',x+a*13,c-5,2.4,0,26)}for(const h of[1,13])kbx(M,'woodL',x,c,28,12,h,h+2);for(const h of[7.4,19.4])for(const a of[-6.5,6.5]){p3LogZ(M,'p_kegs','woodL',x+a,h,c-6,c+6,4.8);kbx(M,'p_iron',x+a,c+7,1.4,2,h-2.6,h-1.2)}}},
+ sackpile:{n:'Sack pile',g:'Stores',f(M,{x,z,v}){const s=[[-7,-6,0],[4,-7,0],[-2,-6,7],[9,-5,0]];for(const[a,b,h]of s)kbx(M,'p_sack',x+a,z+b,10,8,h,h+7);if(v)kbx(M,'p_hay',x-2,z-6,7,5,14,15)},vs:2},
+ urn:{n:'Urn',g:'Stores',f(M,{x,z,v}){const c=z-6;p3Drum(M,'p_pot',null,x,c,2.6,5,0,6);p3Drum(M,'p_pot',null,x,c,5,2.4,6,12);p3Drum(M,'p_pot','soot',x,c,2.4,3.2,12,14);if(v)p3Drum(M,'p_pot',null,x+8,c+2,2,3.6,0,4),p3Drum(M,'p_pot','soot',x+8,c+2,3.6,2,4,8)},vs:2},
+ trough:{n:'Water trough',g:'Stores',f(M,{x,z,v}){const c=z-6;b3Walls(M,'planks',x-12,x+12,2,9,c-5,c+5);kbx(M,v?'p_hay':'p_water',x,c,22,8,6,7.4);for(const a of[-1,1])kbx(M,'wood',x+a*10,c,2,12,0,9.6,{top:'woodL'})},vs:2},
+ goods:{n:'Goods basket',g:'Stores',f(M,{x,z,v}){const t=['k_bread','k_fish','k_veg','p_fruit'][v%4],c=z-6;p3Drum(M,'p_wicker',null,x,c,5,6.4,0,6);b3OctLid(M,t,x,c,5.8,5);for(const[a,b]of[[-2.5,-1],[2,1],[0,2.6]])kbx(M,t,x+a,c+b,3.6,3,5,8)},vs:4},
+ // ---- market and work
+ stand:{n:'Market table',g:'Market & work',f(M,{x,z,v}){const c=z-8,t=['k_bread','k_fish','k_veg'][v%3];klegs(M,'wood',x,c,13,4.5,11);kbx(M,'woodL',x,c,30,12,11,13);for(let i=0;i<3;i++){kbx(M,'p_wicker',x-9.5+i*9.5,c,8,8,13,15.5,{top:t});kbx(M,t,x-10.5+i*9.5,c-1,3,3,15.5,17.5);kbx(M,t,x-7.6+i*9.5,c+1,3,3,15.5,17)}},vs:3},
+ canopy:{n:'Canopy',g:'Market & work',f(M,{x,z}){const c=z-12;for(const a of[-1,1])for(const b of[-1,1])p3Post(M,'wood',x+a*15,c+b*10,2.2,0,b>0?30:36);const A=[x-18,30,c+14],B=[x+18,30,c+14],C=[x+18,38,c-13],D=[x-18,38,c-13];b3Q(M,'p_awn',A,B,C,D,36,b3Len(A,D),{ref:[x,0,c]});b3Q(M,'p_val',[A[0],25,A[2]],[B[0],25,B[2]],B,A,36,6,{ref:[x,20,c]});for(const s of[A,B])b3Q(M,'p_val',[s[0],33,c-13],[s[0],25,c+14],[s[0],30,c+14],[s[0],38,c-13],27,6,{ref:[x,28,c]})}},
+ barrow:{n:'Wheelbarrow',g:'Market & work',f(M,{x,z,s,v}){const c=z-7,X=d=>x+s*d;b3Walls(M,'planks',Math.min(X(-8),X(6)),Math.max(X(-8),X(6)),6,12,c-5,c+5);kbx(M,v?'p_hay':'k_veg',X(-1),c,13,9,7,12.6);for(const q of[-1,1]){p3Beam(M,'wood',[X(-15),12,c+q*5],[X(9),5,c+q*4],1.6);p3Post(M,'wood',X(-7),c+q*4.5,1.6,0,7)}p3Disc(M,'p_wheel',X(11),4.6,c+1,4.6);p3Disc(M,'p_wheel',X(11),4.6,c-.4,4.6,1)},vs:2},
+ wagon:{n:'Wagon',g:'Market & work',f(M,{x,z,v}){const c=z-13;b3Walls(M,'planks',x-19,x+19,10,19,c-9,c+9);kbx(M,'woodL',x,c,37,17,10,11);kbx(M,'wood',x,c,39,19,18,19.6,{top:false});for(const a of[-12,12])for(const q of[-1,1]){p3Disc(M,'p_wheel',x+a,8,c+q*11,8,q<0);p3Disc(M,'p_wheel',x+a,8,c+q*10.2,8,q>0)}
+   if(v===1){const N=7,P=i=>{const a=Math.PI*i/N;return[19+Math.sin(a)*21,c+Math.cos(a)*10]};for(let i=0;i<N;i++){const[h0,z0]=P(i),[h1,z1]=P(i+1);b3Q(M,'canvas',[x-18,h0,z0],[x+18,h0,z0],[x+18,h1,z1],[x-18,h1,z1],36,9,{ref:[x,19,c],ol:false})}}else{kbx(M,'p_sack',x-10,c,11,12,11,22);kbx(M,'p_crate',x+4,c-1,12,12,11,23);P3KIND.barrel(M,{x:x+14,z:c+6})}p3Beam(M,'wood',[x+19,10,c],[x+34,4,c],2)},vs:2},
+ minecart:{n:'Mine cart',g:'Market & work',f(M,{x,z,v}){const c=z-9;p3Drum;b3Walls(M,'p_iron',x-10,x+10,5,16,c-7,c+7);kbx(M,'p_iron',x,c,21.4,15.4,14.6,16.4,{top:false});kbx(M,['stoneD','k_gold','k_crys'][v%3],x,c,18,12,12,16);for(const[a,b]of[[-4,-2],[3,2],[5,-3]])kbx(M,['stoneD','k_gold','k_crys'][v%3],x+a,c+b,5,5,16,19);for(const a of[-6,6])for(const q of[-1,1])p3Disc(M,'p_wheel',x+a,3.6,c+q*7.8,3.6,q<0)},vs:3},
+ rails:{n:'Rails',g:'Runs',run:1,f(M,{x,z,run}){const c=z-12;if(run!=='v'){for(let i=0;i<4;i++)kbx(M,'wood',x-9+i*6,c,2.4,18,0,1);for(const q of[-6,6])kbx(M,'p_iron',x,c+q,24,1.2,1,2.4)}if(run==='v'||run==='hv'){for(let i=0;i<4;i++)kbx(M,'wood',x,c-9+i*6,18,2.4,0,1);for(const q of[-6,6])kbx(M,'p_iron',x+q,c,1.2,24,1,2.4)}},flat:1},
+ anvil:{n:'Anvil',g:'Market & work',f(M,{x,z,s}){const c=z-6;p3Drum(M,'p_bark','p_logE',x,c,5.4,5,0,7);kbx(M,'p_iron',x,c,5,4,7,9);kbx(M,'p_iron',x,c,11,5,9,12.6);p3Beam(M,'p_iron',[x+s*5,11,c],[x+s*10,11.6,c],2);kbx(M,'woodL',x-s*2,c+1,6,1,12.6,13.6)}},
+ grindstone:{n:'Grindstone',g:'Market & work',f(M,{x,z}){const c=z-7;for(const q of[-1,1]){p3Beam(M,'wood',[x-7,0,c+q*4],[x,11,c+q*4],1.8);p3Beam(M,'wood',[x+7,0,c+q*4],[x,11,c+q*4],1.8)}p3LogZ(M,'stone','stone',x,11,c-2,c+2,7);p3LogZ(M,'p_iron',null,x,11,c-6,c+7,.9);kbx(M,'p_iron',x+2,c+7,5,1,10.5,11.6)}},
+ loom:{n:'Loom',g:'Market & work',f(M,{x,z}){const c=z-7;for(const a of[-1,1]){p3Post(M,'wood',x+a*12,c,2.6,0,30);p3Beam(M,'wood',[x+a*12,0,c+7],[x+a*12,14,c],1.8)}for(const h of[28,6])kbx(M,'woodL',x,c,26,3,h,h+2.4);b3Q(M,'k_quilt',[x-9,8,c+.5],[x+9,8,c+.5],[x+9,18,c+.5],[x-9,18,c+.5],16,10,{ref:[x,12,c-8]});for(let i=0;i<9;i++)kbx(M,'p_bone',x-8.4+i*2.1,c+.4,.5,.5,18,28)}},
+ rack:{n:'Weapon rack',g:'Market & work',f(M,{x,z}){const c=z-5;for(const a of[-1,1])p3Post(M,'wood',x+a*13,c,2.4,0,20);for(const h of[5,16])kbx(M,'woodL',x,c,28,2,h,h+2);for(let i=0;i<4;i++){const q=x-9+i*6;if(i%2){p3Beam(M,'woodL',[q,1,c+3],[q,26,c+1.4],1.2);kbx(M,'p_iron',q,c+1.4,5,1.2,21,26)}else{p3Beam(M,'p_bone',[q,3,c+3],[q,18,c+1.6],1.5);kbx(M,'k_gold',q,c+1.6,5,1.4,18,19.4);kbx(M,'wood',q,c+1.6,1.4,1.4,19.4,23)}}}},
+ dummy:{n:'Training dummy',g:'Market & work',f(M,{x,z}){const c=z-5;p3Post(M,'wood',x,c,2.4,0,28);kbx(M,'p_sack',x,c,9,6,10,22);kbx(M,'wood',x,c,22,1.8,17,19);kbx(M,'p_sack',x,c,6,6,23,29);kbx(M,'p_rope',x,c,9.6,6.6,13,14.2);kbx(M,'p_rope',x,c,9.6,6.6,19.6,20.6);for(const a of[-1,1])p3Beam(M,'wood',[x+a*7,0,c],[x,5,c],1.6)}},
+ target:{n:'Archery target',g:'Market & work',f(M,{x,z}){const c=z-7;for(const a of[-1,1])p3Beam(M,'wood',[x+a*9,0,c+2],[x+a*3,24,c-2],1.8);p3Beam(M,'wood',[x,0,c-7],[x,22,c-2],1.8);p3LogZ(M,'p_straw','k_target',x,13,c-1.6,c+2.6,9.4);p3Beam(M,'woodL',[x+3,15,c+2],[x+8,18,c+11],.9)}},
+ clothesline:{n:'Washing line',g:'Market & work',f(M,{x,z,v}){const c=z-4;for(const a of[-1,1]){p3Post(M,'wood',x+a*20,c,2,0,28);kbx(M,'wood',x+a*20,c,2,8,26,27.4)}kbx(M,'p_rope',x,c,40,.7,26.4,27.1);const t=v?['p_sack','k_quilt','canvas']:['canvas','p_cloth','k_quilt'];t.forEach((q,i)=>b3Q(M,q,[x-16+i*11,12+i%2*4,c+.4],[x-6.5+i*11,12+i%2*4,c+.4],[x-6.5+i*11,26.4,c+.2],[x-16+i*11,26.4,c+.2],9.5,14,{ref:[x,10,c-9]}))},vs:2},
+ rackdry:{n:'Drying rack',g:'Market & work',f(M,{x,z,v}){const c=z-6;for(const a of[-1,1]){p3Beam(M,'wood',[x+a*13,0,c+6],[x+a*13,22,c],1.8);p3Beam(M,'wood',[x+a*13,0,c-6],[x+a*13,22,c],1.8)}kbx(M,'wood',x,c,30,1.6,20,21.6);for(let i=0;i<6;i++)kbx(M,v?'p_leaf':'k_fish',x-10+i*4,c,2.6,1.4,11,20)},vs:2},
+ crane:{n:'Crane',g:'Market & work',f(M,{x,z,s}){const c=z-9;kbx(M,'wood',x,c,16,16,0,3,{top:'woodL'});p3Post(M,'wood',x,c,4,3,50);p3Beam(M,'wood',[x-s*8,40,c],[x+s*26,58,c],3);p3Beam(M,'wood',[x,24,c],[x+s*14,49,c],2);kbx(M,'p_rope',x+s*24,c,.8,.8,18,56);kbx(M,'p_crate',x+s*24,c,10,10,8,18);p3LogZ(M,'woodL',null,x-s*3,14,c-7,c+7,3)}},
+ scaffold:{n:'Scaffold',g:'Market & work',f(M,{x,z}){const c=z-8;for(const a of[-1,1])for(const b of[-1,1])p3Post(M,'wood',x+a*15,c+b*6,2,0,44);for(const h of[18,38])kbx(M,'woodL',x,c,34,15,h,h+1.8);p3Beam(M,'wood',[x-15,2,c+7],[x+15,18,c+7],1.4);p3Beam(M,'wood',[x+15,20,c+7],[x-15,38,c+7],1.4);for(const a of[-3,3])p3Beam(M,'wood',[x+a+6,0,c+13],[x+a+6,38,c+6],1.2);for(let h=4;h<38;h+=5)kbx(M,'woodL',x+6,c+13-h*7/38,6,1,h,h+1)}},
+ beehive:{n:'Beehives',g:'Market & work',f(M,{x,z}){const c=z-7;klegs(M,'wood',x,c,11,4,6);kbx(M,'woodL',x,c,27,11,6,7.6);for(const a of[-6.5,6.5]){let h=7.6;for(const[p,q]of[[5,5.2],[5.2,4.4],[4.4,2.8],[2.8,.4]]){p3Drum(M,'p_straw',null,x+a,c,p,q,h,h+3.4);h+=3.4}kbx(M,'soot',x+a,c+5,2,1,8.6,10.4)}}},
+ // ---- light and fire
+ lamppost:{n:'Lamp post',g:'Light',f(M,{x,z,v}){const c=z-4;kbx(M,'stoneD',x,c,6,6,0,3);p3Post(M,'p_iron',x,c,2,3,32);if(v){kbx(M,'p_iron',x,c,18,1.4,30,31.4);for(const a of[-8,8]){kbx(M,'lantern',x+a,c,5,5,21,29,{sh:2});kbx(M,'p_iron',x+a,c,6,6,29,30);kglow(M,x+a,25,c+3)}}else{kbx(M,'lantern',x,c,6,6,32,40,{sh:2});b3Hip(M,{x0:x-3,x1:x+3,z0:c-3,z1:c+3,H:40,rise:4,ov:1.5,tex:'p_iron',edge:'p_iron',th:1});kglow(M,x,36,c+3)}},vs:2},
+ brazier:{n:'Brazier',g:'Light',f(M,{x,z,v}){const c=z-6;if(v){kbx(M,'stone',x,c,9,9,0,12);kbx(M,'stoneD',x,c,11,11,12,14);p3Drum(M,'p_iron','soot',x,c,3.4,6,14,18);kfire(M,x,c,17,5.4,11)}else{for(let i=0;i<3;i++){const a=i*2.09+.5;p3Beam(M,'p_iron',[x+Math.cos(a)*6,0,c+Math.sin(a)*6],[x+Math.cos(a)*3,11,c+Math.sin(a)*3],1.3)}p3Drum(M,'p_iron','soot',x,c,3,6,10,14);kfire(M,x,c,13,5,10)}},vs:2},
+ campfire:{n:'Campfire',g:'Light',f(M,{x,z,v}){const c=z-8;for(let i=0;i<8;i++){const a=i*.785;kbx(M,'stoneD',x+Math.cos(a)*8,c+Math.sin(a)*8,4,4,0,2.6+i%2)}for(let i=0;i<3;i++){const a=i*2.09;p3Beam(M,'p_bark',[x+Math.cos(a)*5.5,1,c+Math.sin(a)*5.5],[x-Math.cos(a)*.8,6,c-Math.sin(a)*.8],2.2)}if(v)kbx(M,'soot',x,c,8,8,0,1);else kfire(M,x,c,2,5,12)},vs:2},
+ candles:{n:'Candle stand',g:'Light',f(M,{x,z}){const c=z-4;kbx(M,'p_iron',x,c,7,5,0,1.4);p3Post(M,'p_iron',x,c,1.4,1.4,20);kbx(M,'p_iron',x,c,15,1.4,20,21.2);for(const a of[-6.6,0,6.6])kcandle(M,x+a,c,21.2)}},
+ torch:{n:'Standing torch',g:'Light',f(M,{x,z}){const c=z-3;p3Post(M,'wood',x,c,2,0,20);kbx(M,'p_iron',x,c,4,4,18,21);kfire(M,x,c,20,3.4,9)}},
+ crystal:{n:'Crystals',g:'Light',f(M,{x,z,v}){const c=z-7,k=v?1.5:1;for(const[a,b,h,w,l]of[[0,0,17,5,1],[-5,2,10,3.6,-3],[5,1,12,4,3],[2,5,7,3,2]]){const X=x+a*k,Z=c+b*k,H=h*k;p3Beam(M,'k_crys',[X,0,Z],[X+l,H,Z],w*k*.8,{sh:1.5});p3Tip(M,'k_crys',X+l,Z,w*k*.8,H,H+4*k)}kbx(M,'stoneD',x,c+1,15*k,11*k,0,2);kglow(M,x,10*k,c+3)},vs:2},
+ // ---- stone and old things
+ gravestone:{n:'Gravestone',g:'Stone & old',f(M,{x,z,v}){const c=z-5;if(v===1){kbx(M,'stone',x,c,4,4,0,24);kbx(M,'stone',x,c,14,4,14,18)}else if(v===2){kbx(M,'stoneD',x,c,14,5,0,9);kbx(M,'stoneD',x-3,c,7,4.6,9,12)}else{kbx(M,'k_marble',x,c,12,4,0,15);p3LogZ(M,'k_marble',null,x,14,c-2,c+2,6);p3Q(M,'k_tomb',[x-5,3,c+2.4],[x+5,3,c+2.4],[x+5,15,c+2.4],[x-5,15,c+2.4],{ref:[x,8,c-9]})}kbx(M,'k_turf',x,c+8,12,10,0,1.6)},vs:3},
+ tomb:{n:'Stone tomb',g:'Stone & old',f(M,{x,z}){const c=z-10;kbx(M,'stoneD',x,c,36,18,0,3);kbx(M,'stone',x,c,32,14,3,13);kbx(M,'k_marble',x,c,35,17,13,16);kbx(M,'k_marble',x,c,22,6,16,19);kbx(M,'k_marble',x-13,c,6,6,16,20)}},
+ pillar:{n:'Pillar',g:'Stone & old',f(M,{x,z,v}){const c=z-7,h=v?17:46;kbx(M,'stone',x,c,14,14,0,4);p3Drum(M,'k_marble',v?'stoneD':null,x,c,5.4,5,4,h);if(!v){kbx(M,'stone',x,c,12,12,h,h+3);kbx(M,'stone',x,c,15,15,h+3,h+6)}else{p3LogX(M,'k_marble','stoneD',x+4,x+20,4,c+7,4.6);kbx(M,'stoneD',x-8,c+7,4,4,0,3)}},vs:2},
+ arch:{n:'Stone arch',g:'Stone & old',f(M,{x,z,v}){const c=z-6;for(const a of[-1,1]){kbx(M,'stoneD',x+a*17,c,11,11,0,5);if(!(v&&a>0))kbx(M,'stone',x+a*17,c,8,8,5,38);else kbx(M,'stone',x+a*17,c,8,8,5,21)}const N=8;for(let i=0;i<N-(v?4:0);i++){const a=Math.PI*(1-i/N),b=Math.PI*(1-(i+1)/N),P=(t,r)=>[x+Math.cos(t)*r,38+Math.sin(t)*r*.85];const[A,B,C,D]=[P(a,13),P(b,13),P(b,21),P(a,21)];for(const q of[4,-4])b3Q(M,'stone',[A[0],A[1],c+q],[B[0],B[1],c+q],[C[0],C[1],c+q],[D[0],D[1],c+q],6,8,{ref:[x,40,c]});b3Q(M,'stone',[D[0],D[1],c+4],[C[0],C[1],c+4],[C[0],C[1],c-4],[D[0],D[1],c-4],7,8,{ref:[x,30,c]});b3Q(M,'stoneD',[A[0],A[1],c+4],[B[0],B[1],c+4],[B[0],B[1],c-4],[A[0],A[1],c-4],6,8,{sh:.5})}},vs:2},
+ runestone:{n:'Rune stone',g:'Stone & old',f(M,{x,z,s}){const c=z-7,L=s*2;const q=(h0,h1,w0,w1,d)=>{const a=L*h0/34,b=L*h1/34,A=[x+a-w0,h0,c+d],B=[x+a+w0,h0,c+d],C=[x+b+w1,h1,c+d-1],D=[x+b-w1,h1,c+d-1],E=p=>[p[0],p[1],c-d];b3Q(M,'stone',A,B,C,D,w0*2,h1-h0,{ref:[x,h0,c]});b3Q(M,'stone',E(B),E(A),E(D),E(C),w0*2,h1-h0,{ref:[x,h0,c]});b3Q(M,'stone',E(A),A,D,E(D),d*2,h1-h0,{ref:[x,h0,c]});b3Q(M,'stone',B,E(B),E(C),C,d*2,h1-h0,{ref:[x,h0,c]});b3Q(M,'stone',D,C,E(C),E(D),w1*2,d,{ref:[x,0,c]})};q(0,26,9,8,5);q(26,35,8,3,4.6);p3Q(M,'k_rune',[x+L*.1-6,4,c+5.6],[x+L*.1+6,4,c+5.6],[x+L*.7+6,25,c+4.8],[x+L*.7-6,25,c+4.8],{ref:[x,10,c-9],sh:1.1});kbx(M,'k_turf',x,c+1,24,14,0,1.4);kglow(M,x,15,c+6)}},
+ statue:{n:'Statue',g:'Stone & old',f(M,{x,z,v}){const c=z-9;kbx(M,'stoneD',x,c,18,18,0,4);kbx(M,'stone',x,c,14,14,4,14);const t='k_marble';for(const a of[-2.4,2.4])kbx(M,t,x+a,c,3.4,4,14,24);kbx(M,t,x,c,9.6,5.6,24,36);kbx(M,t,x,c+.4,6,6,37,43.6);kbx(M,t,x,c,3,3,36,37);kbx(M,t,x-6.4,c,3,3.4,25,35);if(v){kbx(M,t,x+6.4,c+1,3,3,28,36);kbx(M,t,x+8,c+3,7,1.6,20,33)}else{p3Beam(M,t,[x+5,34,c],[x+8,40,c+2],3);p3Beam(M,'p_iron',[x+8,20,c+3],[x+8,56,c+3],1.6);p3Tip(M,'p_iron',x+8,c+3,3,56,61)}},vs:2},
+ fountain:{n:'Fountain',g:'Stone & old',f(M,{x,z}){const c=z-20;p3Drum(M,'stone','stoneD',x,c,20,19.4,0,9);b3OctLid(M,'p_water',x,c,16.4,9.4);p3Drum(M,'stone',null,x,c,4,3,9,20);p3Drum(M,'stone','stoneD',x,c,4,9,20,23);b3OctLid(M,'p_water',x,c,7.6,23.4);p3Drum(M,'stone',null,x,c,2,1.4,23,30);kbx(M,'k_gold',x,c,3.4,3.4,30,33.4);for(let i=0;i<4;i++){const a=i*1.571+.785;p3Beam(M,'p_water',[x+Math.cos(a)*8.6,22,c+Math.sin(a)*8.6],[x+Math.cos(a)*11,10,c+Math.sin(a)*11],1.4,{sh:1.3})}}},
+ shrine:{n:'Wayside shrine',g:'Stone & old',f(M,{x,z}){const c=z-7;kbx(M,'stoneD',x,c,20,13,0,4);kbx(M,'stone',x,c-4,16,4,4,24);for(const a of[-1,1])kbx(M,'stone',x+a*6.8,c+1,2.6,6,4,24);b3GableZ(M,{x0:x-8,x1:x+8,z0:c-6,z1:c+4,H:24,rise:9,ov:2.5,ovz:2,tex:'slate',gtex:'stone',edge:'stoneD',back:1,th:2});kbx(M,'k_gold',x,c-1,3,2,6,14);kbx(M,'k_gold',x,c-1,5,3,4,6);kcandle(M,x-4,c+1,4);kcandle(M,x+4,c+1,4)}},
+ rubble:{n:'Rubble',g:'Stone & old',f(M,{x,z,v}){const R=rng(41+v*7),t=v?'k_brick':'stoneD';for(let i=0;i<9;i++){const a=R()*6.3,d=R()*9,s=4+R()*5,h=Math.max(2,(11-d)*.7*(.6+R()*.6));kbx(M,i%3?t:'stone',x+Math.cos(a)*d,z-9+Math.sin(a)*d*.8,s,s*.9,0,h)}},vs:2},
+ rockpile:{n:'Boulders',g:'Stone & old',f(M,{x,z,v}){const rk=(X,Z,r,h)=>{p3Drum(M,'stone',null,X,Z,r*.92,r,0,h*.45);p3Drum(M,'stone',null,X,Z,r,r*.62,h*.45,h*.85);p3Drum(M,'stone','stone',X,Z,r*.62,r*.34,h*.85,h)};rk(x-3,z-9,v?11:8,v?17:12);rk(x+9,z-6,v?7:5,v?10:7);if(v)rk(x-11,z-4,4.6,6)},vs:2},
+ wellold:{n:'Open well',g:'Stone & old',f(M,{x,z,v}){const c=z-12;p3Drum(M,v?'k_brick':'k_cobble','stoneD',x,c,11.5,11,0,10);b3OctLid(M,'p_water',x,c,8.6,10.3);p3Beam(M,'wood',[x-15,0,c-4],[x-15,30,c-4],2.6);p3Beam(M,'wood',[x-22,20,c-4],[x+6,36,c-1],1.8);kbx(M,'p_rope',x+4,c-1,.8,.8,16,34);p3Drum(M,'wood','p_water',x+4,c-1,2.4,3,11,16)},vs:2},
+ // ---- inside a house
+ table:{n:'Table',g:'Indoors',f(M,{x,z,v}){const c=z-9;if(v===1){p3Drum(M,'wood',null,x,c,2,2,0,11);kbx(M,'wood',x,c,11,11,0,1.6);p3Drum(M,'woodL','woodL',x,c,11,11,11,13)}else{const w=v===2?21:13;klegs(M,'wood',x,c,w-1.6,5.4,11,2.4);kbx(M,'woodL',x,c,w*2,14,11,13)}kbx(M,'p_pot',x-4,c,3,3,13,16);kbx(M,'k_bread',x+3,c+2,5,3.4,13,15.4);if(v===2)kcandle(M,x+13,c,13)},vs:3},
+ chair:{n:'Chair',g:'Indoors',f(M,{x,z,v}){const c=z-5;klegs(M,'wood',x,c,3.8,3.6,7,1.6);kbx(M,v?'k_rug':'woodL',x,c,9.6,9,7,8.6);for(const a of[-1,1])p3Post(M,'wood',x+a*3.8,c-3.8,1.6,8,v?24:20);kbx(M,v?'k_rug':'woodL',x,c-3.8,8,1.2,12,v?23:19)},vs:2},
+ stool:{n:'Stool',g:'Indoors',f(M,{x,z}){const c=z-5;for(let i=0;i<3;i++){const a=i*2.09+.5;p3Beam(M,'wood',[x+Math.cos(a)*4,0,c+Math.sin(a)*4],[x+Math.cos(a)*2.4,7,c+Math.sin(a)*2.4],1.5)}p3Drum(M,'woodL','woodL',x,c,4.6,4.6,7,8.6)}},
+ seat:{n:'Long bench',g:'Indoors',f(M,{x,z,v}){const c=z-5;for(const a of[-9,9])kbx(M,'wood',x+a,c,2.4,6,0,7);kbx(M,'woodL',x,c,24,7,7,8.8);if(v)kbx(M,'woodL',x,c-3.4,24,1.4,8.8,19)},vs:2},
+ bed:{n:'Bed',g:'Indoors',f(M,{x,z,v}){const c=z-15,w=v?22:15;kbx(M,'wood',x,c,w,26,2,6);kbx(M,'p_bone',x,c,w-1.6,24,6,8.4);b3Box(M,'k_quilt',x-w/2+.4,x+w/2-.4,8,9.6,c-5,c+12.6,{});kbx(M,'canvas',x,c-9,w-5,5.4,8.4,10.4);kbx(M,'wood',x,c-13,w+1,2,0,v?24:17);kbx(M,'wood',x,c+13,w+1,2,0,7.4);if(v)for(const a of[-1,1])for(const b of[-13,13])p3Post(M,'wood',x+a*w/2,c+b,2.2,0,b<0?26:14)},vs:2},
+ bookcase:{n:'Bookcase',g:'Indoors',f(M,{x,z,v}){const c=z-5,h=v?22:42;kbx(M,'wood',x,c-2.6,26,1.4,0,h);for(const a of[-1,1])kbx(M,'wood',x+a*12.4,c,1.8,7,0,h);for(let q=0;q<=h;q+=10)kbx(M,'woodL',x,c,24,7,Math.min(q,h-1.4),Math.min(q,h-1.4)+1.4);for(let q=1.4;q<h-6;q+=10)p3Q(M,'k_books',[x-11.5,q,c+2],[x+11.5,q,c+2],[x+11.5,q+8,c+2],[x-11.5,q+8,c+2],{ref:[x,q,c-9]})},vs:2},
+ wardrobe:{n:'Wardrobe',g:'Indoors',f(M,{x,z}){const c=z-6;kbx(M,'planks',x,c,22,10,2,38);kbx(M,'wood',x,c,24,12,38,41);kbx(M,'wood',x,c,23,11,0,3);kbx(M,'wood',x,c+5.2,1,.6,3,38);for(const a of[-2.4,2.4])kbx(M,'k_gold',x+a,c+5.6,1.4,1,19,22)}},
+ counter:{n:'Counter',g:'Indoors',f(M,{x,z,v}){const c=z-7;kbx(M,'planks',x,c,24,9,0,13);kbx(M,'woodL',x,c,24,12,13,15.4);if(v===1){for(const a of[-7,0,7])kbx(M,'p_pot',x+a,c,3,3,15.4,19)}else if(v===2){kbx(M,'k_gold',x,c,7,4,15.4,17);kbx(M,'k_gold',x-4,c,3,3,17,20);kbx(M,'k_gold',x+4,c,3,3,17,20)}},vs:3},
+ fireplace:{n:'Fireplace',g:'Indoors',f(M,{x,z}){const c=z-8;for(const a of[-1,1])kbx(M,'stone',x+a*13,c,8,13,0,24);kbx(M,'soot',x,c-5,20,3,0,24);kbx(M,'stoneD',x,c,20,12,0,2);kbx(M,'stone',x,c,36,14,22,29);kbx(M,'woodL',x,c+1,39,17,29,31.4);kbx(M,'stone',x,c-3,22,8,31,56);p3LogX(M,'p_bark','p_logE',x-6,x+6,3.6,c+1,1.8);kfire(M,x,c,3,7,13);kbx(M,'p_pot',x-12,c+2,4,4,31.4,36);kcandle(M,x+12,c+2,31.4)}},
+ stove:{n:'Iron stove',g:'Indoors',f(M,{x,z}){const c=z-7;for(const a of[-1,1])for(const b of[-1,1])p3Post(M,'p_iron',x+a*6,c+b*4,1.8,0,4);kbx(M,'p_iron',x,c,17,12,4,17);kbx(M,'winS',x,c+6.2,7,.8,7,12,{sh:2});p3Drum(M,'p_iron',null,x+4,c-3,2,2,17,48);p3Drum(M,'p_iron','p_brew',x-3,c,4,4.6,17,22);(M.fire||(M.fire=[])).push([x,9,c+9])}},
+ rug:{n:'Rug',g:'Indoors',flat:1,f(M,{x,z,v}){const c=z-11,w=v?23:15,d=v?15:10;b3Q(M,'k_rug',[x-w,.6,c+d],[x+w,.6,c+d],[x+w,.6,c-d],[x-w,.6,c-d],24,16,{ol:false,ref:[x,-9,c]})},vs:2},
+ plant:{n:'Potted plant',g:'Indoors',f(M,{x,z,v}){const c=z-5;p3Drum(M,'p_pot','soot',x,c,3.2,4.4,0,7);if(v){p3Post(M,'wood',x,c,1.6,7,14);p3Drum(M,'k_hedge',null,x,c,3.4,6.4,12,18);p3Drum(M,'k_hedge','k_hedge',x,c,6.4,3,18,25)}else for(let i=0;i<6;i++){const a=i*1.05;p3Beam(M,'k_hedge',[x+Math.cos(a),6,c+Math.sin(a)],[x+Math.cos(a)*6,15+i%2*4,c+Math.sin(a)*5],1.8)}},vs:2},
+ bathtub:{n:'Wash tub',g:'Indoors',f(M,{x,z}){const c=z-9;p3Drum(M,'planks','p_water',x,c,8.6,10,0,10);for(const h of[2,7])p3Drum(M,'p_iron',null,x,c,9+h*.14,9.1+h*.14,h,h+1.2)}},
+ chandelier:{n:'Hanging lamp',g:'Indoors',f(M,{x,z}){const c=z-8;kbx(M,'p_rope',x,c,.8,.8,52,74);p3Drum(M,'wood',null,x,c,10,10,48,50.4);for(let i=0;i<4;i++){const a=i*1.571;p3Beam(M,'p_rope',[x+Math.cos(a)*9,50,c+Math.sin(a)*9],[x,58,c],.8);kcandle(M,x+Math.cos(a)*9.4,c+Math.sin(a)*9.4,50)}}},
+ // ---- water and camp
+ boat:{n:'Rowing boat',g:'Water & camp',f(M,{x,z}){const c=z-9,P=[[-20,1,9],[-13,6,3],[0,8,1.4],[12,6.6,3],[20,.6,9]];for(let i=0;i<4;i++){const[a,w,h]=P[i],[b,q,k]=P[i+1];for(const s of[-1,1]){b3Q(M,'planks',[x+a,h,c+s*w*.5],[x+b,k,c+s*q*.5],[x+b,k<4?9:12,c+s*q],[x+a,h<4?9:12,c+s*w],b-a,9,{ref:[x,6,c]});b3Q(M,'wood',[x+a,h<4?9:12,c+s*w],[x+b,k<4?9:12,c+s*q],[x+b,(k<4?9:12)+1.6,c+s*q],[x+a,(h<4?9:12)+1.6,c+s*w],b-a,1.6,{ref:[x,6,c]})}b3Q(M,'woodL',[x+a,h+1.4,c+w*.6],[x+b,k+1.4,c+q*.6],[x+b,k+1.4,c-q*.6],[x+a,h+1.4,c-w*.6],b-a,6,{ol:false})}for(const a of[-7,6])kbx(M,'woodL',x+a,c,4,13,7,8.4);p3Beam(M,'woodL',[x-6,9,c+5],[x+16,11,c+12],1.4)}},
+ dock:{n:'Dock',g:'Runs',run:1,flat:1,f(M,{x,z,run}){const c=z-12;for(const a of[-1,1])for(const b of[-1,1])p3Post(M,'wood',x+a*10,c+b*10,3,-3,run==='v'?6:6);if(run==='v')b3Box(M,'planks',x-12,x+12,3,5,c-12,c+12,{top:'planks'});else{b3Walls(M,'woodL',x-12,x+12,3,5,c-12,c+12);for(let i=0;i<4;i++)b3Q(M,'woodL',[x-12,5,c-6+i*6],[x+12,5,c-6+i*6],[x+12,5,c-12+i*6],[x-12,5,c-12+i*6],24,4)}}},
+ bridge:{n:'Bridge span',g:'Runs',run:1,flat:1,f(M,{x,z,run}){const c=z-12;const v=run==='v';b3Box(M,'planks',x-12,x+12,2,4.4,c-12,c+12,{top:'planks'});for(const s of[-1,1]){if(v){for(const q of[-9,9])p3Post(M,'wood',x+s*11,c+q,2.2,0,15);kbx(M,'woodL',x+s*11,c,1.6,24,12,14)}else{for(const q of[-9,9])p3Post(M,'wood',x+q,c+s*11,2.2,0,15);kbx(M,'woodL',x,c+s*11,24,1.6,12,14)}}}},
+ tent:{n:'Small tent',g:'Water & camp',f(M,{x,z,v}){const c=z-13;b3GableZ(M,{x0:x-13,x1:x+13,z0:c-12,z1:c+11,H:1,rise:26,ov:1,ovz:1,tex:v?'p_awn':'canvas',gtex:v?'p_awn':'canvas',back:1,edge:'woodL',th:1});b3On(M,'flap','f',c+11,x,0,14,20,{ref:[x,8,c]});for(const q of[-12,12])p3Post(M,'wood',x,c+q,1.6,24,31)},vs:2},
+ bedroll:{n:'Bedroll',g:'Water & camp',f(M,{x,z,v}){const c=z-9;if(v){p3LogX(M,'k_quilt','p_sack',x-7,x+7,3.6,c,3.6);for(const a of[-4,4])p3LogX(M,'p_rope',null,x+a-.6,x+a+.6,3.6,c,3.9)}else{b3Box(M,'k_quilt',x-6,x+6,0,2,c-9,c+9,{});kbx(M,'canvas',x,c-7,9,4.4,2,4.4)}},vs:2},
+ bannerpole:{n:'Banner pole',g:'Water & camp',f(M,{x,z}){const c=z-3;kbx(M,'stoneD',x,c,6,6,0,3);p3Post(M,'wood',x,c,2,3,50);kbx(M,'wood',x,c,15,1.6,46,47.6);b3Q(M,'banner',[x-6,14,c+1.2],[x+6,14,c+1.2],[x+6,46,c+1.2],[x-6,46,c+1.2],12,32,{ref:[x,20,c-9]});b3Q(M,'banner',[x+6,14,c-1.2],[x-6,14,c-1.2],[x-6,46,c-1.2],[x+6,46,c-1.2],12,32,{ref:[x,20,c+9]});kbx(M,'k_gold',x,c,3,3,50,53)}},
+ cage:{n:'Iron cage',g:'Water & camp',f(M,{x,z}){const c=z-9;kbx(M,'wood',x,c,20,18,0,2.4);kbx(M,'p_iron',x,c,20,18,24,26);for(const q of[8.6,-8.6])b3Q(M,'p_bars',[x-9.6,2,c+q],[x+9.6,2,c+q],[x+9.6,24,c+q],[x-9.6,24,c+q],19,22,{ref:[x,12,c],ol:false});for(const q of[-9.6,9.6])b3Q(M,'p_bars',[x+q,2,c-8.6],[x+q,2,c+8.6],[x+q,24,c+8.6],[x+q,24,c-8.6],17,22,{ref:[x,12,c],ol:false});p3Post(M,'p_iron',x,c,1.6,26,30)}},
+ // ---- runs: put them side by side and they join, turn corners and close rings by themselves
+ stonewall:{n:'Stone wall',g:'Runs',run:1,f(M,{x,z,run,v}){const t=v?'k_brick':'k_cobble',c=z-6,p=(w,d,X,Z)=>{kbx(M,t,X,Z,w,d,0,13);kbx(M,'stone',X,Z,w+(w>d?0:2),d+(d>w?0:2),13,15.4)};if(run!=='v')p(24,7,x,c);if(run==='v')p(7,24,x,c-6);if(run==='hv'){p(7,18,x,c-9);kbx(M,t,x,c,10,10,0,17);kbx(M,'stone',x,c,12,12,17,20)}},vs:2},
+ fortwall:{n:'Fort wall',g:'Runs',run:1,f(M,{x,z,run}){const c=z-8,t='stoneD';const p=(w,d,X,Z)=>{kbx(M,t,X,Z,w,d,0,40);kbx(M,'stone',X,Z,w+(w>d?0:2),d+(d>w?0:2),37,41)};if(run!=='v'){p(24,12,x,c);for(const a of[-7,5])kbx(M,t,x+a,c+4,7,4,41,48)}if(run==='v'){p(12,24,x,c-4);for(const a of[-11,1])for(const s of[-4,4])kbx(M,t,x+s,c+a,4,7,41,48)}if(run==='hv'){p(12,14,x,c-9);kbx(M,t,x,c,18,18,0,48);kbx(M,'stone',x,c,20,20,48,51);for(const a of[-7,7])for(const b of[-7,7])kbx(M,t,x+a,c+b,6,6,51,57)}}},
+ palisade:{n:'Palisade',g:'Runs',run:1,f(M,{x,z,run}){const c=z-5;const st=(X,Z,i)=>{const h=30+(i*7%5);p3Drum(M,'p_bark',null,X,Z,2.9,2.7,0,h);p3Tip(M,'woodL',X,Z,4.4,h-.5,h+6)};if(run!=='v'){for(let i=0;i<5;i++)st(x-9.6+i*4.8,c,i);kbx(M,'p_rope',x,c+3,24,.8,20,21.4);kbx(M,'p_rope',x,c+3,24,.8,8,9.4)}if(run==='v'||run==='hv')for(let i=0;i<5;i++)st(x,c-19+i*4.8+(run==='hv'?0:4),i)}},
+ picket:{n:'Picket fence',g:'Runs',run:1,f(M,{x,z,run}){const c=z-4;if(run!=='v'){for(let i=0;i<5;i++){kbx(M,'boardW',x-9.6+i*4.8,c,2.8,1,0,11);p3Tip(M,'boardW',x-9.6+i*4.8,c,2.8,11,13.4)}for(const h of[3,8])kbx(M,'boardW',x,c-1,24,1,h,h+1.6)}if(run==='v'||run==='hv'){for(let i=0;i<5;i++){kbx(M,'boardW',x,c-17+i*4.8,1,2.8,0,11);p3Tip(M,'boardW',x,c-17+i*4.8,2.8,11,13.4)}for(const h of[3,8])kbx(M,'boardW',x-1,c-8,1,24,h,h+1.6)}}},
+ ironfence:{n:'Iron fence',g:'Runs',run:1,f(M,{x,z,run}){const c=z-4;const L=(X,Z)=>{kbx(M,'p_iron',X,Z,1.3,1.3,0,19);p3Tip(M,'p_iron',X,Z,2.4,19,22)};if(run!=='v'){for(let i=0;i<5;i++)L(x-9.6+i*4.8,c);for(const h of[3,15])kbx(M,'p_iron',x,c,24,1.3,h,h+1.3)}if(run==='v'||run==='hv'){for(let i=0;i<5;i++)L(x,c-17+i*4.8);for(const h of[3,15])kbx(M,'p_iron',x,c-8,1.3,24,h,h+1.3)}if(run==='hv')kbx(M,'stone',x,c,6,6,0,21,{top:'stoneD'})}},
+ hedge:{n:'Hedge',g:'Runs',run:1,f(M,{x,z,run,v}){const c=z-7,p=(w,d,X,Z)=>{kbx(M,'k_hedge',X,Z,w,d,0,15);kbx(M,v?'p_leaf':'k_hedge',X,Z,w-(w>d?0:2.4),d-(d>w?0:2.4),15,17)};if(run!=='v')p(24,11,x,c);if(run==='v')p(11,24,x,c-5);if(run==='hv')p(11,16,x,c-12)},vs:2},
+ ropefence:{n:'Rope fence',g:'Runs',run:1,f(M,{x,z,run}){const c=z-4,P=(X,Z)=>p3Drum(M,'wood','woodL',X,Z,1.8,1.6,0,14),r=(a,b)=>{const m=[(a[0]+b[0])/2,8,(a[2]+b[2])/2];p3Beam(M,'p_rope',a,m,1);p3Beam(M,'p_rope',m,b,1)};P(x,c);if(run!=='v'){r([x-12,12,c],[x,12,c]);r([x,12,c],[x+12,12,c])}if(run==='v'||run==='hv'){r([x,12,c-24],[x,12,c]);P(x,c-24)}}},
+ ladder:{n:'Ladder',g:'Water & camp',f(M,{x,z}){const c=z-8;for(const a of[-4,4])p3Beam(M,'wood',[x+a,0,c+7],[x+a,48,c-6],1.6);for(let h=5;h<46;h+=6)kbx(M,'woodL',x,c+7-h*13/48,8,1.2,h,h+1.2)}}};
+// the older hand-made things belong to the library too
+const KTOLD={stall:['Market stall','Market & work'],cart:['Cart','Market & work'],bench:['Workbench','Market & work'],spit:['Cooking spit','Light'],cauldron:['Cauldron','Light'],lamp:['Street lantern','Light'],well:['Roofed well','Stone & old'],clocktower:['Clock tower','Stone & old'],totem:['Skull totem','Stone & old'],board:['Notice board','Market & work'],
+  sign:['Signpost','Market & work'],crate:['Crate','Stores'],barrel:['Barrel','Stores'],keg:['Keg','Stores'],bucket:['Bucket','Stores'],basket:['Basket','Stores'],sacks:['Sacks','Stores'],hay:['Hay bale','Stores'],wood:['Wood pile','Stores'],log:['Log','Stores'],block:['Chopping block','Market & work'],
+  pot0:['Flower pot','Stores'],scare:['Scarecrow','Market & work'],barricade:['Barricade','Water & camp'],tollgate:['Toll gate','Water & camp'],fence:['Rail fence','Runs']};
+for(const k in KTPROP){const o=KTPROP[k];if(P3KIND[k])throw new Error('library name taken: '+k);P3KIND[k]=o.f;if(o.run)P3RUN.add(k)}
+
+// a library thing for a place's legend. solid unless it lies flat; its flat-camera picture is taken from the same model
+function ktProp(k,o){o=o||{};const K=KTPROP[k]||{},q=Object.assign({},o),fall=S.pile;return{prop:Object.assign({kind:k,solid:K.flat?0:1,m3o:{v:o.v||0,rot:o.rot||0,dye:o.dye||null},img:()=>ktPic('p',k,q)||fall},o.solid!=null?{solid:o.solid}:{},o.lamp?{lamp:o.lamp,lh:o.lh,r:o.r}:{})}}
+// ---- pictures of models: for the flat camera and for the library page. One per look, kept; however many stand about
+const KTPICS=new Map();
+function ktPlace(t,k,o){o=o||{};if(!b3Init())return null;if(t==='h'){const r=o.r||KTHOUSE[k],w=r.w*TW,d=r.dep*TH*B3.k,f={cx:0,dx:o.ddx!=null?o.ddx:r.w%2?0:-12,x0:-w/2+3,x1:w/2-3,z1:-3,z0:-d+4,flip:0,r};return b3Place(b3Mesh(['kit',r.w,f.z0,f.dx,0,ktKey(r)].join('|'),B3KIND.kit,f),0,0,o.rot,b3Dyes(r.dye))}
+  if(t==='b'){const[w,dep,ddx]=KTGREAT[k].sz,f={cx:0,dx:ddx,x0:-w*TW/2+3,x1:w*TW/2-3,z1:-3,z0:-dep*TH*B3.k+4,flip:0};return b3Place(b3Mesh([k,w,f.z0,f.dx,0,''].join('|'),B3KIND[k],f),0,0,o.rot,b3Dyes(o.dye))}
+  const f={x:0,z:0,s:o.s||1,v:o.v||0,run:o.run||(P3RUN.has(k)?'h':'')};const I=b3Place(b3Mesh('p|'+k+'|'+f.s+'|'+f.run+'|'+f.v,P3KIND[k],f),0,0,o.rot,b3Dyes(o.dye));if(I&&KTPROP[k])I.bare=1;return I}
+function ktPic(t,k,o){const key=t+k+JSON.stringify(o||0);let c=KTPICS.get(key);if(c!==undefined)return c;const I=ktPlace(t,k,o);if(!I)return null;const p=b3Shot(I,0,2,1);c=p?p.c:null;KTPICS.set(key,c);return c}
+// the great buildings made by hand stay as they are: [width, depth, door offset]
+const KTGREAT={hall:{n:'The King\'s Hall',sz:[7,4,0]},long:{n:'The Sleeping Turn',sz:[6,3,-12]},smelter:{n:'Pip\'s Workshop',sz:[4,3,-12]},windmill:{n:'The Windmill',sz:[3,3,0]},mhouse:{n:'The Miller\'s House',sz:[7,4,0]},tentg:{n:'Fennel\'s Tent',sz:[3,3,0]}};
+
+// ---------- trees: 2D, as they are. A kind is a shape and a palette; its few individuals are shared by a whole forest ----------
+const kramp=(...c)=>SKD.ramp(c,9);
+const KTLEAF={spring:{leaf:kramp('#1c300e','#34541c','#5a8430','#86b04a','#b4d470','#e2f0a4'),ol:'#121e0a'},maple:{leaf:kramp('#2a0806','#5c140e','#96281a','#cc4a26','#ee7c3c','#fcb872'),ol:'#1e0504'},gold:{leaf:kramp('#2e1e04','#5e400c','#966c18','#cc9c2c','#ecc850','#fcec9c'),ol:'#1e1404'},
+  willow:{leaf:kramp('#16260e','#2e4620','#4e6e34','#7a9a4e','#a4bf70','#d0dea0'),ol:'#0e180a'},birch:{leaf:kramp('#223010','#42581e','#6e8a34','#9cb450','#c8d67a','#eef2b4'),ol:'#1a220c'},frost:{leaf:kramp('#2a3648','#4a5e78','#7890aa','#a8bed0','#d0e0ea','#f6fcff'),ol:'#1c2432'},
+  ash:{leaf:kramp('#1c1a1c','#343034','#524c50','#746e70','#989290','#beb8b2'),ol:'#121012'},cypress:{leaf:kramp('#08160e','#12291a','#1e402a','#305c3c','#4a7a52','#70a074'),ol:'#050e08'},blood:{leaf:kramp('#1a0408','#3a0a14','#621426','#8c243a','#b84458','#e07e88'),ol:'#100205'}};
+const KBARK={birch:SKD.ramp(['#3a3834','#7a766e','#b4b0a4','#dcd8cc','#f4f2ea'],8),pale:SKD.ramp(['#16141a','#2c2a30','#46444a','#625e62','#827c7c'],8)};
+const KTTREE={
+  oak:{n:'Oak',f:i=>domeTree(i+11,56+i%3*6,52+i%2*6,'leaf',{pal:{leaf:TPAL.leaf.leaf,ol:'#121a0c'},round:.84,fl:.72,cb:.6,tw:7})},
+  spring:{n:'Spring tree',f:i=>domeTree(i+21,46+i%3*4,44+i%2*5,'leaf',{pal:KTLEAF.spring,round:.86,fl:.74,cb:.62})},
+  apple:{n:'Apple tree',f:i=>domeTree(i+31,44+i%2*4,42+i%3*2,'leaf',{pal:KTLEAF.spring,round:.84,fl:.74,cb:.6,fruit:3,fruitRamp:FRUIT.apple})},
+  pear:{n:'Pear tree',f:i=>domeTree(i+35,40+i%2*4,46+i%3*2,'leaf',{pal:{leaf:TV.leaf[2][1].leaf,ol:'#08120a'},round:.86,cb:.62,fruit:3,fruitRamp:FRUIT.pear,tiers:[[.3,1,.27],[.56,2,.25],[.42,2,.23]]})},
+  maple:{n:'Red maple',f:i=>domeTree(i+41,50+i%3*4,48+i%2*5,'leaf',{pal:KTLEAF.maple,round:.84,fl:.72,cb:.62})},
+  golden:{n:'Golden elm',f:i=>domeTree(i+51,46+i%3*3,54+i%2*5,'leaf',{pal:KTLEAF.gold,round:.86,cb:.66,tiers:[[.3,1,.26],[.52,2,.24],[.6,3,.21],[.4,1,.2]]})},
+  birch:{n:'Birch',f:i=>domeTree(i+61,32+i%3*3,56+i%2*6,'leaf',{pal:KTLEAF.birch,bark:KBARK.birch,round:.9,cb:.6,tw:4,limbs:2,hollowK:.55,tiers:[[.24,1,.28],[.42,2,.27],[.36,2,.25]]})},
+  willow:{n:'Willow',f:i=>ktWillow(i+71,58+i%3*5,54+i%2*5)},
+  poplar:{n:'Cypress',f:i=>ktCypress(i+81,18+i%2*3,64+i%3*6)},
+  blossom:{n:'Blossom',f:i=>blossomTree(i+3,50+i%3*5,46+i%2*5)},
+  plum:{n:'Violet blossom',f:i=>domeTree(i+91,48+i%2*5,44+i%3*3,'blossom',{pal:TV.blossom[4][1]})},
+  bloodwood:{n:'Bloodwood',f:i=>domeTree(i+95,46+i%3*4,50+i%2*4,'shade',{pal:KTLEAF.blood,bark:KBARK.pale,round:.82,fl:.75,amp:.14,cb:.6})},
+  shade:{n:'Night tree',f:i=>shadeTree(i+7,50+i%3*4,48+i%2*5)},
+  ashen:{n:'Still tree',f:i=>domeTree(i+99,48+i%2*5,46+i%3*3,'shade',{pal:KTLEAF.ash,bark:KBARK.pale,round:.82,cb:.6})},
+  frost:{n:'Frost tree',f:i=>domeTree(i+105,44+i%3*4,44+i%2*4,'leaf',{pal:KTLEAF.frost,bark:KBARK.pale,round:.84,cb:.6})},
+  pine:{n:'Pine',f:i=>snowPine(i+13,36+i%3*4,60+i%2*8,{snow:0})},
+  snowpine:{n:'Snow pine',f:i=>snowPine(i+17,36+i%3*4,58+i%2*8,{})},
+  dead:{n:'Burnt tree',f:i=>gnarlTree(i+5,40+i%3*5,50+i%2*6,{limbs:3+i%2})},
+  sapling:{n:'Sapling',f:i=>domeTree(i+111,24+i%3*3,28+i%2*3,'leaf',{pal:KTLEAF.spring,round:.86,cb:.62,tw:3,limbs:1,hollowK:.45,tiers:[[.3,1,.3],[.5,2,.27]]})}};
+// a willow: a low crown, and long strands falling from it all round, each its own piece for the wind to move
+function ktWillow(seed,w,h){const R=rng(seed*613+w),W=w+4,H=h+2,cx=W/2,cb=Math.round(h*.6),trunk=trunkField(W,H,cx,cb,7,(R()-.5)*4,3,w,R,{hollowK:.9}),parts=[];
+  const dome=(x,y,rx,ry,b,wt)=>{const F=sdField(W,H);sdLump(F,{cx:x,cy:y,rx,ry,fl:.8,nb:4,amp:.1,seed:seed*7+Math.round(x),base:b,hgt:ry*1.2,mat:0});for(let k=0;k<4;k++){const a=-Math.PI*(.1+.8*R()),bx=x+Math.cos(a)*rx*.6,by=y+Math.sin(a)*ry*.5,br=rx*.34;sdPut(F,bx-br-1,by-br-1,bx+br+2,by+br+2,sdBump(bx,by,br,br*.75,2.4,.5),-1,'add')}parts.push({F,w:wt,ph:x*.2,gph:-x*.09})};
+  const fall=(n,span,y0,y1,b,wt)=>{for(let i=0;i<n;i++){const t=(i+.5)/n-.5,F=sdField(W,H);for(let k=0;k<3;k++){const x=cx+t*w*span+(k-1)*2.6+(R()-.5)*1.4,top=y0+Math.abs(t)*h*.2+R()*3,bot=Math.min(H-5,y1-Math.abs(t)*4+(R()-.5)*9),sw=t*5;sdTube(F,q=>[Math.max(3,Math.min(W-3,x+sw*Math.sin(q*1.6))),top+(bot-top)*q],q=>2.5-1.3*q+.5*Math.sin(q*9+k),b+k*.7,0)}parts.push({F,w:wt,ph:t*7+R(),gph:-t*4})}};
+  fall(7,.9,h*.24,h*.8,3,.9);dome(cx-w*.2,h*.25,w*.24,h*.17,7,.3);dome(cx+w*.2,h*.24,w*.24,h*.17,7,.3);dome(cx+(R()-.5)*4,h*.19,w*.26,h*.17,9,.25);fall(6,.82,h*.3,h*.74,11,1);
+  const sh=tshade('leaf',seed);sh.ramps[0]=KTLEAF.willow.leaf;sh.part.outline=KTLEAF.willow.ol;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:3,tt:cb})}
+// a cypress: one tall flame of leaf, built of overlapping lumps from the foot up
+function ktCypress(seed,w,h){const R=rng(seed*421+h),W=w+4,H=h+2,cx=W/2,base=H-2,trunk=sdField(W,H),parts=[];sdTube(trunk,t=>[cx,base-9*t],t=>2.6-.4*t,1,1);
+  const n=7;for(let i=0;i<n;i++){const t=i/(n-1),y=base-9-(h-20)*t,rx=(w/2-1)*Math.sin(Math.PI*(.32+.62*t))*(.95+R()*.1)*(1-t*.25),ry=h/n*.95,F=sdField(W,H);sdLump(F,{cx:cx+(R()-.5)*1.4,cy:Math.max(ry*1.15+1,y),rx:Math.max(2.4,rx),ry,fl:1,nb:3,amp:.07,seed:seed*5+i,base:5+(n-i)*.8,hgt:ry,mat:0});
+    for(let k=0;k<3;k++){const bx=cx+(R()-.5)*rx*1.2,by=y+(R()-.5)*ry,br=rx*.42;sdPut(F,bx-br-1,by-br*1.5-1,bx+br+2,by+br*1.5+2,sdBump(bx,by,br,br*1.4,2,.5),-1,'add')}parts.push({F,w:.15+t*.6,ph:t*2,gph:-t})}
+  const sh=tshade('leaf',seed);sh.ramps[0]=KTLEAF.cypress.leaf;sh.part.outline=KTLEAF.cypress.ol;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:2,tt:base-8})}
+// a kind, or a mix of kinds, for a map glyph:  't':ktTree('oak','oak','birch')
+const KTMIX=new Map();function ktTree(...ks){const key=ks.join('+');let g=KTMIX.get(key);if(!g){g=i=>KTTREE[ks[i%ks.length]].f(i);KTMIX.set(key,g)}return{m:2,tree:g}}
 
 // ================= combat feel: every hit should land in the hands =================
 // Squash and stretch on springs, slash arcs and claw marks, blood that sprays away from the blow and stays on the floor,

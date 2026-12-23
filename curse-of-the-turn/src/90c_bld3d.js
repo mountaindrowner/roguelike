@@ -35,17 +35,18 @@ function b3Lamps(todo){const dk=typeof ambient==='function'?1-ambient():0;if(dk<
 function b3Warm(){if(B3.ok!==null||B3.pre)return;try{b3Shaders()}catch(e){return}if(!B3.pre)return;const x=B3.pre.gl.getExtension('KHR_parallel_shader_compile'),t0=performance.now();
   const go=()=>{if(B3.ok!==null)return;const w=performance.now()-t0;if(x?B3.pre.gl.getProgramParameter(B3.pre.pr,x.COMPLETION_STATUS_KHR)||w>15000:w>2500){if(b3Init())b3First()}else setTimeout(go,120)};setTimeout(go,120)}
 // a driver finishes its work on a shader at the first thing drawn with it: draw one small wall now, unseen
-function b3First(){const gl=B3.gl,M={g:{},vs:[],ref:[4,4,-9],bufs:[]};b3Q(M,'stone',[0,0,8],[8,0,8],[8,8,8],[0,8,8],8,8,{});const a=new Float32Array(M.g.stone),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
-  gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run({bufs:[{t:'stone',buf,n:a.length/14}]});
-  const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0);gl.deleteBuffer(buf)}
+function b3First(){const gl=B3.gl,M=b3Mesh('first',M=>b3Q(M,'stone',[0,0,8],[8,0,8],[8,8,8],[0,8,8],8,8,{ref:[4,4,-9]}));
+  gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run(b3Place(M,0,0));
+  const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0)}
 function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height=8;
     const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:false});if(!gl)return;
-    const vs=`attribute vec3 aP;attribute vec2 aT;attribute vec4 aE;attribute float aS;attribute vec3 aN;attribute float aMt;
-uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
+    const vs=`attribute vec4 aP;attribute vec2 aT;attribute vec4 aE;attribute vec4 aN;
+uniform vec4 uAt;uniform vec2 uTs;uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
-void main(){vT=aT;vE=aE;vS=aS;vH=aP.y*uC2.w;vN=aN;vW=vec3(aP.x,vH,aP.z);vMt=aMt;float sp=uC2.z,cp=uC2.w,rel=aP.z-uC2.y,ht=aP.y/cp;
- if(uM>.5){float X=aP.x-uO.x,Y=aP.z*sp-aP.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
- else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(aP.x-uC2.x)/d,Y=uC.w-uC.x*(aP.y-rel*sp)/d;
+vec2 turn(vec2 p){return vec2(p.x*uAt.z+p.y*uAt.w,p.y*uAt.z-p.x*uAt.w);}
+void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*uC2.w;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/cp;
+ if(uM>.5){float X=p.x-uO.x,Y=p.z*sp-p.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
+ else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(p.x-uC2.x)/d,Y=uC.w-uC.x*(p.y-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
     // flat light per face, and a dark line one texel in from every edge: the outline pixel art has, in 3D
     // light: the hour's sun (its angle and colour) over a sky fill; lamps and lit windows near by; a glint off iron, water and glass;
@@ -56,12 +57,13 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform vec4 uL[12];uniform vec3 uLC[12];
+uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
 bool is(float m,float k){return abs(m-k)<.5;}
 void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
+ if(uDye.w!=0.){float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),k=uDye.w>0.?1.:smoothstep(.28,.5,(hi-lo)/max(hi,.02));c.rgb=mix(c.rgb,min(vec3(1.),uDye.rgb*dot(c.rgb,vec3(.3,.5,.2))),k);}
  if(vS>1.9){gl_FragColor=vec4(c.rgb*1.12,1.);return;}
  float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));vec3 n=normalize(vN);float m=vMt,h=vH,up=n.y;
  vec2 uv=abs(n.y)>.92?vec2(vW.x,vW.z*.5):abs(n.x)>abs(n.z)?vec2(vW.z*.5,vW.y-vW.x*sign(n.x)*step(.2,up)):vec2(vW.x,vW.y-vW.z*.5*sign(n.z)*step(.2,up));vec2 px=floor(uv);
@@ -84,7 +86,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   // rain streaks down from the tops of walls and boards
   if((is(m,5.)||is(m,6.))&&up<.5){float s=step(.8,h2(vec2(px.x,3.)))*smoothstep(vE.w*.3,vE.w,vE.y)*(.5+.5*h2(vec2(px.x,floor(px.y/3.))));a*=1.-.17*s;}
   // ivy climbing some walls in ragged columns, thinning to a few leaves at its top
-  if(is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
+  if(uIvy>.5&&is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
    if(iv>.6&&h<top+3.*h2(px)){float lf=h2(floor(px/2.)+23.);if(lf>.3+.4*smoothstep(top*.5,top,h))a=mix(vec3(.15,.27,.11),vec3(.33,.47,.19),lf*lf)*(cell>.85?1.25:1.);}}
   // wood greys to silver where the sun and rain reach it most, and rots dark at the foot
   if(is(m,6.)){float sv=clamp(.35*up+.3*big+h/90.,0.,.7);a=mix(a,vec3(lum*1.08,lum*1.06,lum*1.02),sv*.6);if(h<3.5&&cell>.4)a*=.82;}
@@ -108,22 +110,26 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aS','aN','aMt'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
-    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();B3.ok=true}
+    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
   return B3.ok}
-function b3Tex(name,c,rep){const gl=B3.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+// a paint is only described at first; it is painted and handed to the graphics chip the first time a model on screen wears it
+function b3Tex(name,p,rep){B3.tex[name]={t:null,w:p.w,h:p.h,paint:p.paint,rep,lum:.5}}
+function b3T(name){const o=B3.tex[name];if(o.t)return o;const gl=B3.gl,c=o.paint(),t=o.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-  const w=rep?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);
-  B3.tex[name]={t,w:c.width,h:c.height,c}}
+  const w=o.rep?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);
+  // how bright the paint is on the whole, for dyeing it: of a part-coloured paint, only the coloured part counts
+  const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,part=B3PART.has(name);let s=0,n=0;for(let i=0;i<d.length;i+=4){const hi=Math.max(d[i],d[i+1],d[i+2]),lo=Math.min(d[i],d[i+1],d[i+2]);if(d[i+3]<128||part&&(hi-lo)/(hi||1)<.4)continue;s+=(d[i]*.3+d[i+1]*.5+d[i+2]*.2)/255;n++}
+  o.lum=n?Math.max(.08,s/n):.5;return o}
 
 // ---------- the paint: every material, drawn as pixel art ----------
 function b3C(h,k){const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'}
-function b3Paint(w,h,seed,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),R=rng(seed);
+function b3Paint(w,h,seed,fn){return{w,h,paint(){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),R=rng(seed);
   const F=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh)},P=(x,y,col)=>{g.fillStyle=col;g.fillRect(((x%w)+w)%w,((y%h)+h)%h,1,1)},pick=a=>a[(R()*a.length)|0];
-  fn({g,R,F,P,pick,w,h});return c}
+  fn({g,R,F,P,pick,w,h});return c}}}
 // stones laid in courses; wraps left to right so it tiles
 function b3Stone(seed,cols,mortar,ch){return b3Paint(64,64,seed,({R,F,P,pick})=>{F(0,0,64,64,mortar);
   for(let r=0;r<64/ch;r++){let x=-((R()*10)|0);const y=r*ch;while(x<64){const sw=8+((R()*10)|0),c=pick(cols),k=.92+R()*.16;
@@ -208,13 +214,13 @@ function b3Textures(){const T=(n,c,r)=>b3Tex(n,c,r);
 
 // ---------- the joinery: faces, boxes, gables and hips ----------
 const b3sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],b3dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-function b3Face(M,tex,pts,loc,W,H,o){o=o||{};const T=B3.tex[tex];if(!T)return;const cp=B3.cp,P=pts.map(p=>[p[0],p[1]/cp,p[2]]);
+function b3Face(M,tex,pts,loc,W,H,o){o=o||{};const T=B3.tex[tex];if(!T){if(!B3.miss)B3.miss=new Set();B3.miss.add(tex);return}const cp=B3.cp,P=pts.map(p=>[p[0],p[1]/cp,p[2]]);
   const a=P[0],e1=b3sub(P[1],a),e2=b3sub(P[P.length-1],a);let n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);
   const cen=[0,0,0];for(const p of P){cen[0]+=p[0]/P.length;cen[1]+=p[1]/P.length;cen[2]+=p[2]/P.length}const rf=o.ref||M.ref,ref=[rf[0],rf[1]/cp,rf[2]];
   if(Math.abs(n[1])>.2){if(n[1]<0)n=n.map(v=>-v)}else if(b3dot(n,b3sub(cen,ref))<0)n=n.map(v=>-v);
-  const sh=o.sh!=null?o.sh:-(o.k||1),mt=B3MAT[tex]||0,arr=M.g[tex]||(M.g[tex]=[]),ol=o.ol===false?-1:1;
-  const v=i=>{const p=pts[i],u=loc[i][0],w=loc[i][1];arr.push(p[0],p[1],p[2],(u+(o.u0||0))/T.w,(H-w+(o.v0||0))/T.h,u,w,ol*Math.max(W,.01),H,sh,n[0],n[1],n[2],mt);M.vs.push(p)};
-  for(let i=1;i<pts.length-1;i++){v(0);v(i);v(i+1)}}
+  const sh=o.sh!=null?o.sh:-(o.k||1),mt=B3MAT[tex]||0,G=M.g[tex]||(M.g[tex]={v:[],i:[]}),b0=G.v.length/15,ol=o.ol===false?-1:1;
+  pts.forEach((p,i)=>{const u=loc[i][0],w=loc[i][1];G.v.push(p[0],p[1],p[2],u+(o.u0||0),H-w+(o.v0||0),u,w,ol*W,H,sh,n[0],n[1],n[2],mt,0);M.vs.push(p)});
+  for(let i=1;i<pts.length-1;i++)G.i.push(b0,b0+i,b0+i+1)}
 function b3Q(M,tex,a,b,c,d,W,H,o){b3Face(M,tex,[a,b,c,d],[[0,0],[W,0],[W,H],[0,H]],W,H,o)}
 // a slope's length on screen, so roof texels stay square to the eye
 const b3Len=(e,r)=>Math.max(Math.hypot(r[0]-e[0],(r[2]-e[2])*B3.sp-(r[1]-e[1])),.5*Math.hypot(r[0]-e[0],r[1]-e[1],r[2]-e[2]));
@@ -350,30 +356,58 @@ B3KIND.tentg=function(M,f){const{x0,x1,z0,z1,cx}=f,H=16;M.ref=[cx,18,(z0+z1)/2];
   for(const s of[-1,1])b3Box(M,'woodL',cx+s*(x1-x0)/2+s*6-1,cx+s*(x1-x0)/2+s*6+1,0,8,z1-1,z1+1,{});
   M.skull=[cx,g.Hr-14,z1]};
 function b3Kind(b){return typeof b.m3==='string'?b.m3:typeof b.s==='string'?b.s:''}
+// ---------- storing them: each shape once, however many stand in the world ----------
+// A model is built around its own middle (x 0, z 0 at its front foot) and packed small: 24 bytes a corner, corners shared by
+// an index. What stands in the world is only a place, a turn and its dyes, laid over that shape (b3Place). Wear is painted
+// by where a wall is in the world, so two houses of one shape still weather differently.
+const B3Q=64,B3QS=8192;
+function b3Pack(M){const gl=B3.gl,ts=Object.keys(M.g);let nv=0,ni=0;for(const t of ts){nv+=M.g[t].v.length/15;ni+=M.g[t].i.length}
+  const ab=new ArrayBuffer(nv*24),S=new Int16Array(ab),C=new Int8Array(ab),I=new Uint16Array(ni),q=v=>Math.max(-32767,Math.min(32767,Math.round(v*B3Q))),runs=[];let v0=0,i0=0;
+  for(const t of ts){const{v,i}=M.g[t],n=v.length/15;for(let k=0;k<n;k++){const a=k*15,b=(v0+k)*12,c=(v0+k)*24;S[b]=q(v[a]);S[b+1]=q(v[a+1]);S[b+2]=q(v[a+2]);S[b+3]=Math.round(v[a+9]*B3QS);
+      S[b+4]=q(v[a+3]);S[b+5]=q(v[a+4]);S[b+6]=q(v[a+5]);S[b+7]=q(v[a+6]);S[b+8]=v[a+7]<0?Math.min(-1,q(v[a+7])):Math.max(1,q(v[a+7]));S[b+9]=q(v[a+8]);C[c+20]=Math.round(v[a+10]*127);C[c+21]=Math.round(v[a+11]*127);C[c+22]=Math.round(v[a+12]*127);C[c+23]=v[a+13]}
+    for(let k=0;k<i.length;k++)I[i0+k]=i[k]+v0;runs.push({t,o:i0*2,n:i.length});v0+=n;i0+=i.length}
+  return{V:ab,I,runs,nv}}
+// a finished model: its corners on the graphics chip, and the bare points (each once) for finding it on the screen
+function b3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M){M.gen=B3.gen;return M}M={g:{},vs:[],ref:[0,20,-20],chim:null};fn(M,f);if(!M.vs.length)return null;
+  const gl=B3.gl,p=b3Pack(M),at=new Map(),pt=[],tri=new Uint16Array(p.I.length),V=new Int16Array(p.V);
+  for(let k=0;k<tri.length;k++){const a=p.I[k]*12,h=V[a]+','+V[a+1]+','+V[a+2];let n=at.get(h);if(n===undefined){n=pt.length/3;at.set(h,n);pt.push(V[a],V[a+1],V[a+2])}tri[k]=n}
+  M.pt=new Int16Array(pt);M.tri=tri;M.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M.vb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.STATIC_DRAW);M.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.STATIC_DRAW);
+  M.runs=p.runs;M.bytes=p.V.byteLength+p.I.byteLength;M.cpu=M.pt.byteLength+tri.byteLength;M.g=M.vs=null;M.gen=B3.gen;B3.mesh.set(key,M);return M}
+// a shape standing at x, z (turned by `rot`, in radians): only what differs from place to place
+function b3Place(M,x,z,rot,dye){if(!M)return null;const c=Math.cos(rot||0),s=Math.sin(rot||0),W=p=>[x+p[0]*c+p[2]*s,p[1],z-p[0]*s+p[2]*c],o={mesh:M,at:[x,z,c,s],dye:dye||null,dyn:M.dyn,vx:M.vx,sailL:M.sailL};
+  for(const k of['ref','chim','hub','skull','brew'])if(M[k])o[k]=W(M[k]);for(const k of['wins','fire'])if(M[k])o[k]=M[k].map(W);
+  if(M.door)o.door=[x+M.door[0],z+M.door[1],...M.door.slice(2)];if(M.cen)o.cen=[x+M.cen[0],z+M.cen[1],M.cen[2]];return o}
+// every point of a standing model, in the world
+function b3Each(I,fn,still){const{pt}=I.mesh,[x,z,c,s]=I.at;for(let k=0;k<pt.length;k+=3){const a=pt[k]/B3Q,b=pt[k+2]/B3Q;fn(x+a*c+b*s,pt[k+1]/B3Q,z-a*s+b*c)}if(I.vx&&!still)for(const p of I.vx)fn(x+p[0]*c+p[2]*s,p[1],z-p[0]*s+p[2]*c)}
+// shapes no place has used since the one before last are let go
+B3.gen=0;function b3Sweep(){B3.gen++;if(!B3.gl)return;for(const[k,M]of B3.mesh)if(M.gen<B3.gen-2){B3.gl.deleteBuffer(M.vb);B3.gl.deleteBuffer(M.ib);if(M.dvb){B3.gl.deleteBuffer(M.dvb);B3.gl.deleteBuffer(M.dib)}B3.mesh.delete(k)}}
 function b3Model(b){const kind=b3Kind(b),fn=B3KIND[kind];if(!fn)return null;
-  const key=kind+'|'+b.px+'|'+b.py+'|'+b.wt+'|'+b.dep+'|'+b.x;let M=B3.mesh.get(key);if(M)return M;
-  const k=B3.k,f={cx:b.px,dx:TX(b.x)+(b.ddx||0),x0:b.px-b.wt*TW/2+3,x1:b.px+b.wt*TW/2-3,z1:(b.y+1)*TH*k-3,z0:b.y0*TH*k+4,flip:(b.x+b.y)%2};
-  M={g:{},vs:[],ref:[f.cx,20,(f.z0+f.z1)/2],chim:null,bufs:[]};fn(M,f);
-  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/14})}
-  M.g=null;B3.mesh.set(key,M);return M}
-function b3Bind(){const gl=B3.gl,L=B3.L,st=56;
-  gl.enableVertexAttribArray(L.aP);gl.enableVertexAttribArray(L.aT);gl.enableVertexAttribArray(L.aE);gl.enableVertexAttribArray(L.aS);gl.enableVertexAttribArray(L.aN);gl.enableVertexAttribArray(L.aMt);
-  return buf=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.FLOAT,false,st,12);gl.vertexAttribPointer(L.aE,4,gl.FLOAT,false,st,20);gl.vertexAttribPointer(L.aS,1,gl.FLOAT,false,st,36);gl.vertexAttribPointer(L.aN,3,gl.FLOAT,false,st,40);gl.vertexAttribPointer(L.aMt,1,gl.FLOAT,false,st,52)}}
-function b3Run(M){const gl=B3.gl,bind=b3Bind();gl.activeTexture(gl.TEXTURE0);gl.uniform1i(B3.L.uT,0);
-  for(const p of M.bufs){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}
-  if(M.dbufs)for(const p of M.dbufs)if(p.n){bind(p.buf);gl.bindTexture(gl.TEXTURE_2D,B3.tex[p.t].t);gl.drawArrays(gl.TRIANGLES,0,p.n)}}
+  const k=B3.k,z=(b.y+1)*TH*k,f={cx:0,dx:TX(b.x)+(b.ddx||0)-b.px,x0:-b.wt*TW/2+3,x1:b.wt*TW/2-3,z1:-3,z0:b.y0*TH*k+4-z,flip:(b.x+b.y)%2,r:b.r};
+  return b3Place(b3Mesh([kind,b.wt,f.z0,f.dx,kind==='cottage'?f.flip:0,b.r?ktKey(b.r):''].join('|'),fn,f),b.px,z,0,b3Dyes(b.dye||b.r&&b.r.dye))}
+// ---- dyes: paint a shape's materials another colour as it is drawn; no new picture is made ----
+// {tile:'#4a6a9a'}: each paint keeps its own light and dark and takes the new hue. On B3PART paints (striped cloth, banners,
+// doors) only the coloured part changes, so cream stripes stay cream and iron stays iron.
+const B3PART=new Set(['p_awn','p_val','banner','doorA','doorG','doorP','doorB','doorR','shutA','p_cloth']);
+function b3Dyes(d){if(!d)return null;const o={};for(const t in d){if(!d[t])continue;const n=parseInt(d[t].slice(1),16);o[t]=[(n>>16)/255,(n>>8&255)/255,(n&255)/255]}if(o.tile&&!o.ridge)o.ridge=o.tile;return o}
+function b3Bind(vb,ib){const gl=B3.gl,L=B3.L,st=24;for(const n of['aP','aT','aE','aN'])gl.enableVertexAttribArray(L[n]);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+  gl.vertexAttribPointer(L.aP,4,gl.SHORT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.SHORT,false,st,8);gl.vertexAttribPointer(L.aE,4,gl.SHORT,false,st,12);gl.vertexAttribPointer(L.aN,4,gl.BYTE,false,st,20)}
+function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare?0:1);
+  const go=runs=>{for(const p of runs){const t=b3T(p.t),d=I.dye&&I.dye[p.t];gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform2f(U.uTs,1/(B3Q*t.w),1/(B3Q*t.h));if(d)gl.uniform4f(U.uDye,d[0]/t.lum,d[1]/t.lum,d[2]/t.lum,B3PART.has(p.t)?-1:1);else gl.uniform4f(U.uDye,0,0,0,0);
+    gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
+  b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}
 // parts that move (the mill's sails): rebuilt every frame from the model's own recipe
-function b3Dyn(M){if(!M.dyn)return;const D={g:{},vs:[],ref:M.ref};M.dyn(D);const gl=B3.gl;M.dbufs=M.dbufs||[];
-  for(const t in D.g){let p=M.dbufs.find(q=>q.t===t);if(!p){p={t,buf:gl.createBuffer(),n:0};M.dbufs.push(p)}const a=new Float32Array(D.g[t]);gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);p.n=a.length/14}}
+function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn(D);const gl=B3.gl,p=b3Pack(D);if(!M.dvb){M.dvb=gl.createBuffer();M.dib=gl.createBuffer()}
+  gl.bindBuffer(gl.ARRAY_BUFFER,M.dvb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.dib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.DYNAMIC_DRAW);M.druns=p.runs}
 
 // ---------- the flat camera's picture of a model: drawn once, straight on ----------
+// a straight-on picture of a standing model, `z` pixels to one of the game's: at least down to `by`, and even about its middle
+function b3Shot(I,by,pad,z,Lt){const sp=B3.sp,cx=I.at[0];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;b3Each(I,(x,h,z)=>{const Y=z*sp-h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,Y);y1=Math.max(y1,Y)},I.hub?1:0);if(I.dyn&&!I.hub)b3Dyn(I);// the mill's sails are drawn over its picture by the mill itself
+  const hw=Math.ceil(Math.max(cx-x0,x1-cx))+2,W=hw*2,bot=Math.max(by,Math.ceil(y1)+1),H=Math.ceil(bot-y0)+2,ox=cx-hw,oy=bot-H;if(!(W>0&&W<1200&&H<1200))return null;
+  const gl=B3.gl,c=B3.cv,cW=c.width,cH=c.height;if(GX.ok)gxLend(null);c.width=W*z;c.height=H*z;gl.viewport(0,0,W*z,H*z);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  b3SetLight(Lt||B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,I.at[1],sp,B3.cp);gl.uniform2f(B3.L.uV,W,H);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(I);
+  const out=document.createElement('canvas');out.width=W*z;out.height=H*z;out.getContext('2d').drawImage(c,0,0);if(GX.ok){c.width=cW;c.height=cH;gxBack()}B3.key='';return{c:out,W,H,ox,oy,bot}}
 function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
-  const M=b3Model(b);if(!M)return null;const sp=B3.sp;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  for(const p of M.vs){const X=p[0],Y=p[2]*sp-p[1];x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
-  const hw=Math.ceil(Math.max(b.px-x0,x1-b.px))+2,W=hw*2,bot=Math.max(b.py,Math.ceil(y1)+1),Hh=Math.ceil(bot-y0)+2,ox=b.px-hw,oy=bot-Hh;
-  const gl=B3.gl,c=B3.cv,cW=c.width,cH=c.height;if(GX.ok)gxLend(null);c.width=W;c.height=Hh;gl.viewport(0,0,W,Hh);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,(b.y+1)*TH*B3.k,sp,B3.cp);gl.uniform2f(B3.L.uV,W,Hh);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(M);
-  const out=document.createElement('canvas');out.width=W;out.height=Hh;out.getContext('2d').drawImage(c,0,0);if(GX.ok){c.width=cW;c.height=cH;gxBack()}
+  const M=b3Model(b);if(!M)return null;const p=b3Shot(M,b.py,2,1);if(!p)return null;const sp=B3.sp,{c:out,H:Hh,ox,oy,bot}=p;
   // where the chimney's smoke rises from, and where the roof stops, in the picture's own pixels
   b.m3wo={eave:Hh*.55,str:.45,ivy:b3Kind(b)==='cottage'?1:0};if(M.chim){const[cx,ch,cz]=M.chim;b.m3wo.chim=[cx-ox,cz*sp-ch-oy,1];b.m3wo.cfy=cz*sp}
   if(M.skull)b.skullY=M.skull[2]*sp-M.skull[1];if(M.hub)b.hub=[M.hub[0],M.hub[2]*sp-M.hub[1]];
@@ -395,7 +429,7 @@ function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)retur
 // people still walk in front and behind.
 function b3Proj(p){const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
 function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
-  for(const p of M.vx?M.vs.concat(M.vx):M.vs){const q=b3Proj(p);if(!q)return null;if(q[0]<X0)X0=q[0];if(q[0]>X1)X1=q[0];if(q[1]<Y0)Y0=q[1];if(q[1]>Y1)Y1=q[1]}
+  const sp=B3.sp,cp=B3.cp,tz=C3.ty*B3.k;let off=false;b3Each(M,(x,h,z)=>{const rel=z-tz,d=C3.D-rel*cp-h/cp*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return null;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
   for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
@@ -432,8 +466,9 @@ function b3Fade(b,H,fy){const r=b._r;let on=false;if(H&&r&&fy>H.fy+3&&H.x<r.sx+r
 // ---------- pointing at a building ----------
 // A wall stands up from the ground, so the ground under the pointer is not what the player is pointing at: the front door
 // covers tiles that lie inside the house, and a roof covers the meadow behind it. Ask the model itself instead.
-function b3Over(b,mx,my){const r=b._r,V=b.m3M&&b.m3M.vs;if(!r||!V||mx<r.sx||my<r.sy||mx>r.sx+r.sw||my>r.sy+r.sh)return false;
-  for(let i=0;i+2<V.length;i+=3){const p=b3Proj(V[i]),q=b3Proj(V[i+1]),s=b3Proj(V[i+2]);if(!p||!q||!s)continue;
+function b3Over(b,mx,my){const r=b._r,I=b.m3M,V=I&&I.mesh.tri;if(!r||!V||mx<r.sx||my<r.sy||mx>r.sx+r.sw||my>r.sy+r.sh)return false;
+  const Q=[];b3Each(I,(x,h,z)=>Q.push(b3Proj([x,h,z])));
+  for(let i=0;i+2<V.length;i+=3){const p=Q[V[i]],q=Q[V[i+1]],s=Q[V[i+2]];if(!p||!q||!s)continue;
     const a=(q[0]-p[0])*(my-p[1])-(q[1]-p[1])*(mx-p[0]),c=(s[0]-q[0])*(my-q[1])-(s[1]-q[1])*(mx-q[0]),e=(p[0]-s[0])*(my-s[1])-(p[1]-s[1])*(mx-s[0]);
     if(a>=0&&c>=0&&e>=0||a<=0&&c<=0&&e<=0)return true}return false}
 function b3DoorHit(b,wx,wy,mx,my){const D=b.m3M&&b.m3M.door;if(!D||!b.door)return false;const[x,z,h0,w,h]=D,g=3;

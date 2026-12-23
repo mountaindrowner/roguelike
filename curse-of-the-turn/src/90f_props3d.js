@@ -142,18 +142,19 @@ const P3KIND={
     p3BoxF(M,'p_sack','p_sack',x-2.5,x+2.5,18.5,23.5,zc-2.4,zc+2.4,{});b3Box(M,'p_straw',x-5,x+5,23.5,24.3,zc-4,zc+4,{});b3Box(M,'p_straw',x-2.8,x+2.8,24.3,27,zc-2.6,zc+2.6,{})},
   spit(M,{x,z}){const zc=z-5;for(const sx of[-1,1]){p3Beam(M,'wood',[x+sx*7,0,zc+1],[x+sx*6,11,zc],1.4);p3Beam(M,'wood',[x+sx*6,9,zc],[x+sx*4.8,12,zc],1)}p3LogX(M,'woodL',null,x-8,x+8,10.5,zc,.7);
     p3LogX(M,'p_bark','p_logE',x-4,x+4,1.4,zc+1,1.4);p3Q(M,'p_fire',[x-4,1,zc],[x+4,1,zc],[x+4,7,zc],[x-4,7,zc],{sh:2});M.fire=[[x,4,zc+3]]}};
+// kinds that join up with their neighbours
+const P3RUN=new Set(['fence']);
+// which way a piece runs, by the neighbours of its own kind: across, away from the lens, or both at a corner
+function p3Run(o){const at=(dx,dy)=>props.some(q=>q.kind===o.kind&&q.tx===o.tx+dx&&q.ty===o.ty+dy)||fprops.some(q=>q.kind===o.kind&&q.tx===o.tx+dx&&q.ty===o.ty+dy),h=at(-1,0)||at(1,0),v=at(0,-1)||at(0,1);return v?(h?(at(0,-1)?'hv':'h'):'v'):'h'}
 const P3CLUT={barrel:1,keg:1,bucket:1,basket:1,sacks:1,wood:1,log:1,block:1,pot0:1,pot2:1,crate:'crateS',scare:1,spit:1};
 
 // ---- making, keeping and drawing them ----
-function p3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M)return M;M={g:{},vs:[],ref:[f.x,10,f.z-8],chim:null,bufs:[]};fn(M,f);if(!M.vs.length)return null;
-  const gl=B3.gl;for(const t in M.g){const a=new Float32Array(M.g[t]),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);M.bufs.push({t,buf,n:a.length/14})}
-  M.g=null;B3.mesh.set(key,M);return M}
 // the model for a prop or a piece of clutter, or null; made once, the first time the 3D camera needs it
 function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.has(cur.id)||!b3Init())return null;
   let kind=clut?P3CLUT[o.n]:o.kind;if(kind===1)kind=o.n;const fn=kind&&P3KIND[kind];if(!fn)return null;
-  const f={x:o.x,z:o.y*B3.k,s:o.flip?-1:1};
-  if(kind==='fence'){const at=(dx,dy)=>props.some(q=>q.kind==='fence'&&q.tx===o.tx+dx&&q.ty===o.ty+dy),h=at(-1,0)||at(1,0),v=at(0,-1)||at(0,1);f.run=v?(h?'hv':'v'):'h'}
-  o.m3M=p3Mesh('p|'+kind+'|'+o.x+'|'+o.y+'|'+f.s+'|'+(f.run||''),fn,f);o.p3=clut?'clut':'prop';return o.m3M}
+  const q3=o.m3o||{},f={x:0,z:0,s:o.flip?-1:1,v:q3.v||0};
+  if(P3RUN.has(kind))f.run=p3Run(o);
+  o.m3M=b3Place(b3Mesh('p|'+kind+'|'+f.s+'|'+(f.run||'')+'|'+f.v,fn,f),o.x,o.y*B3.k,q3.rot,b3Dyes(q3.dye));if(o.m3M&&KTPROP[kind])o.m3M.bare=1;o.p3=clut?'clut':'prop';return o.m3M}
 // drawn in the 3D camera's stack, once the model is on screen: the grass at its foot, its click box, a lantern's light
 function p3After(o,r){if(o.p3==='prop'){const im=frameOf(o.img,o.tx);if(o.foot)blit(o.foot,o.x,o.y+1);if(r&&im)hits.push({x:o.x-im.width/2,y:o.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
   const M=o.m3M;if(M.wins&&1-ambient()>.25){const a=Math.min(.75,(1-ambient()-.25)*1.1)*(.9+.1*Math.sin(T*7+o.x));for(const w of M.wins){const P=b3Proj(w);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(w[2]-C3.ty*B3.k)*B3.cp-(w[1]/B3.cp)*B3.sp)*.7])}}}
