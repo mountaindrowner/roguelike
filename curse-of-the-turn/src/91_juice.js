@@ -26,7 +26,7 @@ function jPush(e,cx,by){let sq=Math.max(-.45,Math.min(.6,e.sq||0)),tl=e.tl||0,ox
 // an attacker lunges: it stretches along the swing, leaves an afterimage, and its weapon draws an arc on the target
 function jAttack(a,v,dx,dy,kind){if(!a||!v)return;const horiz=Math.abs(dx)>=Math.abs(dy);
   jSq(a,horiz?.28:-.24,(dx||0)*.12);
-  const img=a.hero?heroImg(a):monImg(a);if(img)JX.gh.push({img,x:(a.rx)*TW+12,y:a.ry*TH+TH-2+(img.fp||0),flip:a.face<0&&!a._ns,t:0,c:a.hero?'#bfe0ff':'#ff8a6a'});
+  const img=a.hero?heroImg(a):monImg(a);if(img)JX.gh.push({img,x:(a.rx)*TW+12,y:a.ry*TH+TH-2+(img.fp||0),flip:flipOf(a),t:0,c:a.hero?'#bfe0ff':'#ff8a6a'});
   const ang=Math.atan2(dy||0,dx||0);
   if(a.hero)JX.sl.push({x:wx(v),y:wy(v)-6,a:ang,t:0,kind:kind||'slash',dir:(a._sd=-(a._sd||1)),big:a.boss||a.elite});
   if(!a.hero)SFX.whiff()}
@@ -59,7 +59,7 @@ function jHurt(h,m,d,heavy){if(!h)return;const ang=m?Math.atan2(wy(h)-wy(m),wx(h
 // a kill: the body is flung by the blow, bounces once and bursts; the last kill of a fight slows time
 function jKill(m,dl){const img=monImg(m);if(!img)return;const from=P&&!P.down?P:null,dir=from?(Math.sign(m.x-from.x)||Math.sign(fr()-.5)):1,up=from?Math.sign(m.y-from.y):0;
   const by=m.ry*TH+TH-2;
-  later(dl,()=>{JX.cp.push({img,x:TX(m.rx),y:by+(img.fp||0),gy:by+(img.fp||0),vx:dir*(70+fr()*50)*(m.boss?.35:1),vy:-150-fr()*60+(up>0?30:0),vz:up*30,r:0,vr:dir*(7+fr()*6)*(m.boss?.3:1),t:0,b:0,flip:m.face<0,col:jBlood(m),big:m.boss,tx:m.x,ty:m.y});
+  later(dl,()=>{JX.cp.push({img,x:TX(m.rx),y:by+(img.fp||0),gy:by+(img.fp||0),vx:dir*(70+fr()*50)*(m.boss?.35:1),vy:-150-fr()*60+(up>0?30:0),vz:up*30,r:0,vr:dir*(7+fr()*6)*(m.boss?.3:1),t:0,b:0,flip:flipOf(m),col:jBlood(m),big:m.boss,tx:m.x,ty:m.y});
     jSpray(TX(m.rx),by-10,dir>0?0:Math.PI,jBlood(m),m.boss?40:16,210);jStain(m.x,m.y,jBlood(m),m.boss?3:1.6,dir>0?0:Math.PI);
     const left=mons.filter(q=>!q.dead&&!q.obj&&!q.ally&&q.awake).length;
     const fin=combat&&!left;

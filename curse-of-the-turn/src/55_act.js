@@ -6,7 +6,7 @@ function act(dx,dy){
   if(targeting){if(dx==='q'||dx===0&&dy===0)return false;moveCursor(dx,dy);return false}
   if(dx==='q'){if(inv.pot<1){log('No potions left! Pip can brew more from capcaps and petals.','#ff8a7a');SFX.bump();return false}snap();inv.pot--;const h=Math.round((12+floor*3)*P.potMult);heal(h);SFX.potion();burst(wx(P),wy(P),'#7aff8a',24,80,-80,2,.9);ring(wx(P),wy(P),'#7aff8a',22);log(P.name+' drinks a potion.','#9aff9a');P.still=1;spend(100);return true}
   if(!dx&&!dy){snap();ftext(wx(P),wy(P)-20,'wait','#aaa',.6,.4);P.still=1;waited();spend(100);return true}
-  const nx=P.x+dx,ny=P.y+dy;if(dx)P.face=dx;
+  const nx=P.x+dx,ny=P.y+dy;turnTo(P,dx,dy);
   const m=monAt(nx,ny),it=itemAt(nx,ny),h=party.find(q=>q!==P&&q.x===nx&&q.y===ny),n=npcAt(nx,ny);
   if(m&&!m.ally){snap();if(wpnRanged(P))wpnFire(m);else bump(m,dx,dy);P.still=1;spend(P.atkc*wpnTime(P)*(P.rage>0?.6:1));return true}
   if(h&&h.down){snap();h.down=false;h.hp=Math.max(1,Math.ceil(h.max*.25));ftext(wx(h),wy(h)-20,'ON YOUR FEET!','#9aff9a',.9);SFX.heal();burst(wx(h),wy(h),'#9aff9a',16,70,-40);if(!combat)h.nt=P.nt;spend(100);return true}
@@ -27,8 +27,8 @@ function act(dx,dy){
   if(ex){spend(P.move);useExit(ex);return true}
   spend(P.move);return true}
 // exploring, the party walks in a line: each hero steps into the tile the one ahead just left
-function follow(ox,oy){let prev=[ox,oy];for(const f of party){if(f===P||f.down)continue;const fp=[f.x,f.y];if(cheb(f.x,f.y,prev[0],prev[1])>6){f.x=prev[0];f.y=prev[1];f.rx=f.x;f.ry=f.y}else if(f.x!==prev[0]||f.y!==prev[1]){f.face=Math.sign(prev[0]-f.x)||f.face;f.x=prev[0];f.y=prev[1];f.step^=1;enterTile(f)}prev=fp}}
-function bump(m,dx,dy){P.lx=dx*.45;P.ly=dy*.45;jAttack(P,m,dx,dy);
+function follow(ox,oy){let prev=[ox,oy];for(const f of party){if(f===P||f.down)continue;const fp=[f.x,f.y];if(cheb(f.x,f.y,prev[0],prev[1])>6){f.x=prev[0];f.y=prev[1];f.rx=f.x;f.ry=f.y}else if(f.x!==prev[0]||f.y!==prev[1]){turnTo(f,prev[0]-f.x,prev[1]-f.y);f.x=prev[0];f.y=prev[1];f.step^=1;enterTile(f)}prev=fp}}
+function bump(m,dx,dy){swing(P,dx,dy,.45);jAttack(P,m,dx,dy);
   const frail=H.id==='ranger'?.7:1;
   if(P.bear>0){strike(m,1,'slash');for(const o of mons.slice())if(o!==m&&!o.dead&&!o.ally&&!o.obj&&cheb(o.x,o.y,P.x,P.y)<=1){strike(o,.7,'slash',{delay:.05,splash:1});later(.05,()=>burst(wx(o),wy(o),'#c8a070',5,60))}return}
   strike(m,frail,WPN[wpnOf(P)].tag||'slash');

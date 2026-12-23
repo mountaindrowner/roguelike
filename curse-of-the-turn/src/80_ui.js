@@ -101,7 +101,7 @@ function showInfo(ref,pin,sx,sy){const e=$('info');pinned=pin?ref:null;e.innerHT
 function hideInfo(){$('info').style.display='none';pinned=null}
 // click-to-travel: one normal turn per step, stopping the moment something shows up
 function startTravel(x,y,o,npc){travel={x,y,o,npc,seen:mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length,t:0}}
-function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o)showInfo({t:'prop',o:tr.o},true);if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);if(tr.door){lastAct=0;act(0,-1)}return}
+function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o){turnTo(P,tr.o.tx-P.x,tr.o.ty-P.y);showInfo({t:'prop',o:tr.o},true)}if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);if(tr.door){lastAct=0;act(0,-1)}return}
   const nowSeen=mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length;if(nowSeen>tr.seen||combat&&!tr.combat){travel=null;if(combat)log('You stop: battle!','#ffd080');return}
   const d=bfs(tr.x,tr.y);let best=null,bv=d[P.y][P.x];for(const[dx,dy]of D4){const x=P.x+dx,y=P.y+dy;const it=itemAt(x,y);if(inb(x,y)&&d[y][x]<bv&&!monAt(x,y)&&!npcAt(x,y)&&!(it&&it.k==='hole'&&(x!==tr.x||y!==tr.y))){bv=d[y][x];best=[dx,dy]}}
   if(!best){travel=null;return}lastAct=0;const ex=exits.find(e=>e.x===P.x+best[0]&&e.y===P.y+best[1]);if(ex&&!(tr.x===ex.x&&tr.y===ex.y)){travel=null;return}if(!act(best[0],best[1]))travel=null}
@@ -169,7 +169,7 @@ function saveData(){return JSON.stringify({v:1,party,inv,flags,qs,mstates,clock,
 function autoSave(loud){if(!cur||cur.hole||state!=='play')return;try{localStorage.setItem(SAVE_KEY,saveData());lastSave=Date.now();if(loud){log('Game saved.','#9aff9a');SFX.click()}else{const e=$('saved');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}}catch(e){console.warn(e)}}
 function loadGame(){const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const s=JSON.parse(raw);
   party=s.party;inv=s.inv;flags=s.flags;qs=s.qs;mstates=s.mstates;clock=s.clock;nextTick=s.nextTick;stats=s.stats;kills=s.kills||{};playT=s.playT||0;turn=s.turn||0;
-  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of[...party,...(inv.bench||[])])heroMigrate(h);for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}setActor(party[0]);jobHero();if(flags.tut==null)flags.tut_done=1;
+  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of[...party,...(inv.bench||[])])heroMigrate(h);for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}for(const h of[...party,...(inv.bench||[])])for(const k in h)if(k[0]==='_')delete h[k];/* clocks of the last sitting */setActor(party[0]);jobHero();if(flags.tut==null)flags.tut_done=1;
   showHud(true);loadMap(s.cur,s.at);partySig='';abSig='';hud();questTick();return true}
 function showHud(on){for(const id of ['hud','abil','quest'])$(id).style.display=on?'':'none';$('abil').style.display=on?'flex':'none'}
 

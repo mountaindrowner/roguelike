@@ -17,7 +17,7 @@ function wpnCan(m){if(!m||m.dead||m.ally||!vis[m.y][m.x])return false;const d=ch
   return wpnRanged(P)&&d<=WPN[wpnOf(P)].rng&&los(P.x,P.y,m.x,m.y)}
 // loose the shot: the attack clip turns toward the target, the arrow leaves at the bow's release
 function wpnFire(m){const k=wpnOf(P),W=WPN[k],dx=m.x-P.x,dy=m.y-P.y,near=cheb(m.x,m.y,P.x,P.y)<=1,h=P;wpnLast=m;
-  if(dx)P.face=Math.sign(dx);const ax=Math.abs(dx)>=Math.abs(dy);P.lx=ax?Math.sign(dx)*.32:0;P.ly=ax?0:Math.sign(dy)*.32;
+  const ax=Math.abs(dx)>=Math.abs(dy);swing(P,dx,dy,0,3);if(near){P.lx=ax?Math.sign(dx)*.2:0;P.ly=ax?0:Math.sign(dy)*.2}
   const add=k==='bow'&&H.id==='ranger'&&P.still?2:0,mult=near?W.near:W.mult;
   later(.16,()=>{(SFX[W.sfx]||SFX.shoot)();const a={x1:wx(h),y1:wy(h)-6,x2:wx(m),y2:wy(m)-4,t:0};if(W.bolt){a.c=W.col;bolts.push(a)}else{a.col=W.col;arrows.push(a)}});
   strike(m,mult,W.tag,{add,delay:.26});

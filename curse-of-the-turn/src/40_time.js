@@ -98,7 +98,7 @@ function ignite(x,y,n){if(!inb(x,y)||map[y][x])return;fireG[y][x]=Math.max(fireG
 // townsfolk take their turns too: a step now and then, never far from home
 function npcTurns(){for(const n of npcs){if(n.gone||n.def.still||n.def.stone&&n.def.stone())continue;const r=n.def.wander==null?2:n.def.wander;if(!r||!chance(.3))continue;
   const o=D4.filter(([dx,dy])=>{const x=n.x+dx,y=n.y+dy;return inb(x,y)&&!solid(x,y)&&!entAt(x,y)&&!hazard(x,y)&&!itemAt(x,y)&&cheb(x,y,n.hx,n.hy)<=r&&!exits.some(e=>e.x===x&&e.y===y)});
-  if(o.length){const[dx,dy]=pick(o);n.x+=dx;n.y+=dy;if(dx)n.face=dx;n.step^=1}}}
+  if(o.length){const[dx,dy]=pick(o);n.x+=dx;n.y+=dy;turnTo(n,dx,dy);n.step^=1}}}
 
 // ================= moving creatures around the grid =================
 function enterTile(e){const x=e.x,y=e.y,t=ter[y][x],isP=e.hero,fly=!isP&&e.fly;if(fly||e.npc)return;
@@ -122,10 +122,10 @@ function push(e,dx,dy,n,byP=true){if(!e||e.dead||e.down||!pushable(e)||(!dx&&!dy
       later(.06,()=>{ftext(TX(e.x),TY(e.y)-18,'SLAM!','#ffb040',1.1);SFX.slam();shake(5);burst(TX(e.x)+dx*10,TY(e.y)+dy*8,'#cbb',10,80)});damageEnt(e,d,inb(nx,ny)&&map[ny][nx]===2?'a tree':'a wall');if(!e.hero&&!e.dead&&!e.obj)e.stun=Math.max(e.stun,1);return}
     const o=entAt(nx,ny);
     if(o){if(o.npc){later(.06,()=>ftext(TX(nx),TY(ny)-18,'"Hey!"','#e8e0c8',.9));return}const d=2+P.slam;later(.06,()=>{ftext(TX(nx),TY(ny)-18,'CRASH!','#ffb040',1.1);SFX.crash();shake(5)});damageEnt(e,d,'a crash');damageEnt(o,d,'a crash');return}
-    e.x=nx;e.y=ny;if(!e.hero)e.moved=-1;enterTile(e);if(e.dead||e.down||state!=='play')return;
+    e.x=nx;e.y=ny;slid(e);if(!e.hero)e.moved=-1;enterTile(e);if(e.dead||e.down||state!=='play')return;
     if(ter[e.y][e.x]==='ice'&&!(e.fly)&&!(e.hero&&e.hazard)&&i===n-1)n++}}
-function pull(e,tx,ty){if(!pushable(e))return false;for(let g=0;g<10;g++){const dx=Math.sign(tx-e.x),dy=Math.sign(ty-e.y);if(cheb(e.x,e.y,tx,ty)<=1)break;const nx=e.x+(Math.abs(tx-e.x)>=Math.abs(ty-e.y)?dx:0),ny=e.y+(Math.abs(tx-e.x)>=Math.abs(ty-e.y)?0:dy);if(solid(nx,ny)||entAt(nx,ny))break;e.x=nx;e.y=ny;e.moved=-1;enterTile(e);if(e.dead)break}return true}
-function slide(dx,dy){for(let g=0;g<14;g++){if(ter[P.y][P.x]!=='ice'||P.hazard)return;const nx=P.x+dx,ny=P.y+dy;if(solid(nx,ny)||entAt(nx,ny))return;P.x=nx;P.y=ny;enterTile(P);if(state!=='play'||P.down)return}}
+function pull(e,tx,ty){if(!pushable(e))return false;for(let g=0;g<10;g++){const dx=Math.sign(tx-e.x),dy=Math.sign(ty-e.y);if(cheb(e.x,e.y,tx,ty)<=1)break;const nx=e.x+(Math.abs(tx-e.x)>=Math.abs(ty-e.y)?dx:0),ny=e.y+(Math.abs(tx-e.x)>=Math.abs(ty-e.y)?0:dy);if(solid(nx,ny)||entAt(nx,ny))break;e.x=nx;e.y=ny;slid(e);e.moved=-1;enterTile(e);if(e.dead)break}return true}
+function slide(dx,dy){for(let g=0;g<14;g++){if(ter[P.y][P.x]!=='ice'||P.hazard)return;const nx=P.x+dx,ny=P.y+dy;if(solid(nx,ny)||entAt(nx,ny))return;P.x=nx;P.y=ny;slid(P);enterTile(P);if(state!=='play'||P.down)return}}
 
 // ================= damage =================
 const terDef=(x,y)=>ter[y][x]==='grass'||ter[y][x]==='rubble'?1:0;

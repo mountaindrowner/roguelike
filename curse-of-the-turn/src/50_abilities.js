@@ -17,7 +17,7 @@ const AB={
   run(x,y,d){let dest=null,hit=null;for(let i=1;i<=5;i++){const tx=P.x+d[0]*i,ty=P.y+d[1]*i;if(solid(tx,ty)||hazard(tx,ty))break;const e=monAt(tx,ty);if(e){if(!e.ally)hit=e;break}dest=[tx,ty]}
    if(!dest&&!hit)return say('No room to charge.');if(dest){for(let i=0;i<4;i++)later(i*.03,()=>burst(wx(P),wy(P)+6,'#b8a888',4,40,60));P.x=dest[0];P.y=dest[1];enterTile(P)}SFX.whoosh();if(hit){P.lx=d[0]*.5;P.ly=d[1]*.5;strike(hit,1.5,'slash',{delay:.08});if(!hit.dead)push(hit,d[0],d[1],1)}return true}},
  shoot:{n:'Aimed Shot',ic:'🏹',cd:3,t:100,tgt:'tile',rng:7,los:1,need:'foe',tag:'pierce',mult:1.6,d:'A slow, careful arrow at an enemy up to 7 tiles away: 160% pierce damage (+2 if you did not move last action).',
-  add:()=>P.still?2:0,run(x,y){const m=foe(x,y);SFX.shoot();if(x!==P.x)P.face=Math.sign(x-P.x);arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,col:'#fff2c0'});strike(m,1.6,'pierce',{add:P.still?2:0,delay:.1});return true}},
+  add:()=>P.still?2:0,run(x,y){const m=foe(x,y);SFX.shoot();arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,col:'#fff2c0'});strike(m,1.6,'pierce',{add:P.still?2:0,delay:.1});return true}},
  pierce:{n:'Piercing Arrow',ic:'➶',cd:4,t:100,tgt:'dir',tag:'pierce',mult:1.2,push:1,d:'An arrow that flies 8 tiles and goes through everything in the line: 120% pierce damage to each, and the last one is knocked back.',
   area:(x,y,d)=>lineTiles(d,8),run(x,y,d){const L=lineTiles(d,8),hs=L.map(([a,b])=>foe(a,b)).filter(Boolean);const e=L[L.length-1]||[P.x+d[0],P.y+d[1]];SFX.shoot();SFX.whoosh();arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(e[0]),y2:TY(e[1]),t:0,col:'#fff',big:1});
    hs.forEach((m,i)=>strike(m,1.2,'pierce',{add:P.still?2:0,delay:.04*i+.06,splash:i>0}));const l=hs[hs.length-1];if(l&&!l.dead)push(l,d[0],d[1],1);return true}},
@@ -25,7 +25,7 @@ const AB={
   run(x,y){const ox=P.x,oy=P.y;traps.push({k:'snare',x:ox,y:oy,life:30});P.x=x;P.y=y;SFX.whoosh();burst(TX(ox),TY(oy),'#b8a888',10,60,80);enterTile(P);return true}},
  step:{n:'Shadowstep',ic:'👤',cd:4,t:50,tgt:'tile',rng:4,los:1,need:'foe',tag:'pierce',mult:1,d:'Vanish and reappear BEHIND an enemy up to 4 tiles away, then stab it for 100%. Costs half a turn.',
   run(x,y){const m=foe(x,y),sx=Math.sign(x-P.x),sy=Math.sign(y-P.y);let c=[[x+sx,y+sy]].concat(D8.map(([a,b])=>[x+a,y+b]).sort((a,b)=>manh(a[0],a[1],x+sx,y+sy)-manh(b[0],b[1],x+sx,y+sy)));
-   const dst=c.find(([a,b])=>!solid(a,b)&&!entAt(a,b)&&!hazard(a,b));if(!dst)return say('No shadow to step into.');burst(wx(P),wy(P),'#2e1e3a',16,60,-20,3,.8);P.x=dst[0];P.y=dst[1];P.face=Math.sign(x-P.x)||P.face;SFX.whoosh();burst(wx(P),wy(P),'#4a3058',16,60,-20,3,.8);strike(m,1,'pierce',{delay:.05});return true}},
+   const dst=c.find(([a,b])=>!solid(a,b)&&!entAt(a,b)&&!hazard(a,b));if(!dst)return say('No shadow to step into.');burst(wx(P),wy(P),'#2e1e3a',16,60,-20,3,.8);P.x=dst[0];P.y=dst[1];turnTo(P,x-P.x,y-P.y);SFX.whoosh();burst(wx(P),wy(P),'#4a3058',16,60,-20,3,.8);strike(m,1,'pierce',{delay:.05});return true}},
  smoke:{n:'Smoke Bomb',ic:'💨',cd:6,t:100,tgt:'tile',rng:3,d:'Fill a 3x3 area with smoke for 4 turns. Monsters inside are blinded and forget their attacks. Monsters outside cannot target you while you stand in it, and you dodge 50% more.',
   area:(x,y)=>sq(x,y),run(x,y){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:BOMBI});for(const[a,b]of sq(x,y)){smoke[b][a]=4;const m=monAt(a,b);if(m&&m.tele){m.tele=null;later(.3,()=>ftext(TX(a),TY(b)-20,'LOST YOU','#aaa',.8))}}later(.25,()=>{SFX.whiff();burst(TX(x),TY(y),'#aaa',40,90,-30,4,1.4)});return true}},
  caltrops:{n:'Caltrops',ic:'✳',cd:3,t:50,tgt:'tile',rng:3,d:'Scatter caltrops on 5 tiles in a plus shape for 12 turns. Monsters that step on them take 3 damage and are slowed. Costs half a turn.',
@@ -94,9 +94,11 @@ function moveCursor(dx,dy){const t=targeting;if(t.ab.tgt==='dir'){t.cx=P.x+dx;t.
 function confirmTarget(){const t=targeting;if(!t)return;if(t.ab.tgt==='dir'){const d=abDir(t.cx,t.cy);castSlot(t.i,P.x+d[0],P.y+d[1],d);return}
   if(!t.set.has(t.cx+','+t.cy)){SFX.deny();return}castSlot(t.i,t.cx,t.cy)}
 function cancelTarget(){if(!targeting)return;targeting=null;SFX.click();renderAbil();tPrompt()}
-function castSlot(i,x,y,d){const ab=slotAb(i);if(!ab)return;snap();if(d)P.face=d[0]||P.face;else if(x!==P.x)P.face=Math.sign(x-P.x);
+// abilities that are a blow, a shot or a spell play the attack clip; the rest (leaps, throws, building) only turn
+const AB_SWING=new Set(['bash','whirl','charge','quake','shoot','pierce','volley','step','knives','blast','hex','spark','swap','cleave','tbolt','stasis','entangle','thornwall']);
+function castSlot(i,x,y,d){const ab=slotAb(i);if(!ab)return;snap();if(d)turnTo(P,d[0],d[1]);else turnTo(P,x-P.x,y-P.y);
   let ok;if(ab.strat)ok=useStrat(ab.strat,x,y);else ok=ab.run.call(ab,x,y,d||abDir(x,y));
-  targeting=null;tPrompt();if(!ok){renderAbil();return}
+  targeting=null;tPrompt();if(!ok){renderAbil();return}if(!ab.strat&&AB_SWING.has(P.abs[i].id)){P._atk=T;P._al=1}
   if(typeof i==='number'){P.abs[i].cd=ab.cd;if(ab.cd&&P.echo&&chance(P.echo)){P.abs[i].cd=0;later(.2,()=>ftext(wx(P),wy(P)-34,'ECHO!','#d070ff',.9))}}
   later(0,()=>ftext(wx(P),wy(P)-26,ab.n.toUpperCase(),'#e8e0c8',.65,.6));
   P.still=['vault','charge','step','leap','hook','swap','rewind'].includes(ab.strat?'':P.abs[i]&&P.abs[i].id)?0:1;

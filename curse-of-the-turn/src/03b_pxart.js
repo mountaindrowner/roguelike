@@ -53,32 +53,47 @@ function pxBuild(id,D,im){let L=0,R=0,U=0,B=0;
   const C={ok:1,W,H,fp,port:pc};
   const cut=([sx,sy,w,h,dx,dy])=>{const c=document.createElement('canvas');c.width=W;c.height=H;
     c.getContext('2d').drawImage(im,sx,sy,w,h,Math.round(half+dx),Math.round(U+dy),w,h);c.fp=H-Math.round(U);c.port=pc;c.px=id;return c};
-  for(const k in D.fr){const[an,dir]=k.split('|');(C[an]=C[an]||{})[dir]=pxClip(D.fr[k],cut)}
+  for(const k in D.fr){const[an,dir]=k.split('|');(C[an]=C[an]||{})[dir]=pxClip(D.fr[k],r=>{const c=cut(r);c.k=k;return c})}
   for(const an of['idle','walk'])if(!C[an])C[an]=C.rot;for(const an of['idle','walk','attack'])if(C[an]){const A=C[an];A.se=A.se||A.ne||A.s||A.n;A.ne=A.ne||A.se}
   C.waits=Object.keys(C).filter(k=>/^wait\d$/.test(k));for(const k of C.waits){if(!C[k].ne)C[k].ne=C[k].se;if(!C[k].se)C[k].se=C[k].ne}
   PX[id]=C;
   // the old tables now hand out the painted frames, so portraits, the party bar and the title gallery follow
   if(typeof HSPR!=='undefined'&&HSPR[id]){const f=C.idle.se[0];HSPR[id]=[f,f]}}
-// the frame an entity shows now: attack when it lunges, walk while it moves, idle otherwise; back view after moving up
+// ---------- which way everyone faces ----------
+// Whatever moves, strikes, casts or talks says so here; the drawing only reads it. face: left (-1) or right (1).
+// _ax: 'v' when it last turned up or down, 'h' when sideways. _fy: -1 shows its back (up), 1 its front.
+function turnTo(e,dx,dy){if(!e||(!dx&&!dy))return;const f=e.face,a=e._ax,y=e._fy;if(dx)e.face=dx<0?-1:1;
+  if(Math.abs(dy)>Math.abs(dx)){e._ax='v';e._fy=dy<0?-1:1}else{e._ax='h';e._fy=dy<0?-1:1}
+  e._tt=T;if(e.face!==f||e._ax!==a||e._fy!==y)e._wa=null}
+// a blow: turn, lean into it by `amt` of a tile, and play the attack clip so that it lands `lead` frames from now
+function swing(e,dx,dy,amt,lead){turnTo(e,dx,dy);const l=Math.max(Math.abs(dx),Math.abs(dy))||1;e.lx=dx/l*(amt||0);e.ly=dy/l*(amt||0);e._atk=T;e._al=lead==null?2:lead}
+// moved by something else (a shove, a hook, ice): it slides as it stands, it does not walk
+const slid=e=>{e._sl=T};
+// side and three-quarter views are drawn facing right and mirrored for left; the straight front and back never are
+const flipOf=e=>e.face<0&&!e._ns;
+// the frame of each attack clip on which the blow lands, read off the art by eye
+const PX_HIT={fighter:{s:3,n:7,e:1,se:3,ne:5},hero_archer:{s:7,n:6,e:6,se:5,ne:5},hero_thief:{s:3,n:4,e:3,se:2,ne:4},hero_mage:{s:3,n:4,e:3,se:3,ne:6},
+  rat:{se:7,ne:6},bat:{se:2,ne:1},slime:{se:6,ne:6},mslime:{se:6,ne:6},spore:{se:3,ne:3},skel:{se:7,ne:7},wolf:{se:4,ne:6},bandit:{se:4,ne:4},slinger:{se:6,ne:7},snag:{se:5,ne:7},knight:{se:7,ne:7},baron:{se:5,ne:7},
+  rotmother:{se:5,ne:5},spitrat:{s:6,n:7,se:5,ne:5},spider:{s:7,n:7,se:7,ne:6},roach:{s:5,n:5,se:5,ne:5},ratpiper:{s:5,n:6,se:5,ne:5},ratking:{s:7,n:7,se:7,ne:7},imp:{se:5,ne:6},mimic:{se:1,ne:1},archer:{se:7,ne:7},bear:{se:7,ne:7}};
+// the frame an entity shows now: its attack, its walk while it moves, a fidget, or standing
 function pxFrame(e,id){const C=pxGet(id);if(!C)return null;
-  // which way it last went: up or down shows the straight view, a step sideways turns it to the diagonal
-  if(e._py!==undefined&&e.y!==e._py){e._fy=e.y<e._py?-1:1;e._ax='v'}else if(e._px!==undefined&&e.x!==e._px)e._ax='h';e._py=e.y;e._px=e.x;
-  const lz=Math.abs(e.lx||0)+Math.abs(e.ly||0);if(lz>.28&&!(e._lz>.28)){e._atk=T;const ly=e.ly||0,lx=e.lx||0;if(ly<-.2)e._fy=-1;else if(ly>.2)e._fy=1;e._ax=Math.abs(ly)>Math.abs(lx)?'v':'h'}e._lz=lz;
-  const dd=e._prx===undefined?0:Math.abs(e.rx-e._prx)+Math.abs(e.ry-e._pry);e._prx=e.rx;e._pry=e.ry;if(dd>.001){e._wd=(e._wd||0)+dd;e._wt=T}
-  // straight south or north (n, s) when it last moved up or down, the side view (e, flipped for west) when it last
-  // moved sideways, if it has those clips; else the diagonal (se, ne)
-  const d=e._fy<0?'ne':'se',w=e._ax==='v'?(e._fy<0?'n':'s'):e._ax==='h'&&C.idle.e?'e':null,V=A=>w&&A[w]||A[d]||A.se;let s,i;
-  e._ns=!!(w&&C.idle[w]&&C.idle[w].length>1);
-  if(C.attack&&e._atk!=null&&T-e._atk<V(C.attack).length/16){s=V(C.attack);i=Math.floor((T-e._atk)*16)}
-  else if(e._wt!=null&&T-e._wt<.14){s=V(C.walk);i=Math.floor((e._wd||0)*4)}
-  else{
-    // standing about: after a few quiet seconds, now and then a fidget that starts and ends on the rest pose
-    const W=C.waits,last=Math.max(e._wt||0,e._atk||0);
-    if(W&&W.length&&!(e._ns&&!C[W[0]][w])){if(e._wa&&e._wa.t0<last)e._wa=null;
-      if(!e._wa&&T-last>(e._wn||(e._wn=3+Math.random()*3))&&T>(e._wq||0))e._wa={k:W[Math.floor(Math.random()*W.length)],t0:T};
-      if(e._wa){const wf=V(C[e._wa.k]),j=Math.floor((T-e._wa.t0)*8);if(j<wf.length)return wf[j];e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
-    s=V(C.idle);i=Math.floor((T-(e._ip||0))*(s.length>4?7:3)+(e._ip?0:(e.ph||0)*3))}
-  return s[((i%s.length)+s.length)%s.length]}
+  const dd=e._prx===undefined?0:Math.abs(e.rx-e._prx)+Math.abs(e.ry-e._pry);e._prx=e.rx;e._pry=e.ry;
+  // more than most of a tile in one frame is a jump (a door, a blink), not a walk
+  if(dd>.001&&dd<.9&&!(T-e._sl<.45)){e._wd=(e._wd||0)+dd;e._wt=T}
+  // straight north or south (n, s) after up or down, the side view (e) after sideways, if it has those; else the diagonals (ne, se)
+  const d=e._fy<0?'ne':'se',w=e._ax==='v'?(e._fy<0?'n':'s'):e._ax==='h'?'e':null;
+  const show=(A,i,once)=>{const k=w&&A[w]?w:A[d]?d:'se',s=A[k];if(once&&i>=s.length)return null;e._ns=k==='n'||k==='s';return s[((i%s.length)+s.length)%s.length]};
+  const since=t=>t==null||T<t?1e9:T-t;// a time still to come is left over from another sitting
+  if(C.attack&&since(e._atk)<1){const A=C.attack,k=w&&A[w]?w:A[d]?d:'se',hit=(PX_HIT[id]||{})[k]||3;let i=Math.max(0,hit-(e._al==null?2:e._al))+Math.floor(since(e._atk)*16);
+    if(i>hit)i=Math.max(hit,i-1);// the blow holds for one frame more
+    const f=show(A,i,true);if(f)return f}
+  if(since(e._wt)<.14)return show(C.walk,Math.floor((e._wd||0)*4));
+  // standing about: after a few quiet seconds, now and then a fidget that starts and ends on the rest pose
+  const W=C.waits,last=Math.max(e._wt||0,e._atk||0,e._tt||0);
+  if(W&&W.length&&T>=last&&(!w||!C.idle[w]||C[W[0]][w])){if(e._wa&&e._wa.t0<last)e._wa=null;
+    if(!e._wa&&T-last>(e._wn||(e._wn=3+Math.random()*3))&&T>(e._wq||0))e._wa={k:W[Math.floor(Math.random()*W.length)],t0:T};
+    if(e._wa){const f=C[e._wa.k]&&show(C[e._wa.k],Math.floor((T-e._wa.t0)*8),true);if(f)return f;e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
+  const n=(C.idle[w]||C.idle[d]||C.idle.se).length;return show(C.idle,Math.floor((T-(e._ip||0))*(n>4?7:3)+(e._ip?0:(e.ph||0)*3)))}
 // the player's hero wears his main job's outfit, and the plain shirt he woke in when he has no armour on
 const pxHero=h=>{if(h.bear>0)return pxGet('bear')?'bear':null;if(typeof HD!=='function')return null;const s=hdOf(h).spr;
   if(isMe(h)&&(h.rags||!h.gear||!h.gear.armor)&&pxGet('fighter_rags'))return'fighter_rags';return h.rags&&pxGet(s+'_rags')?s+'_rags':s};

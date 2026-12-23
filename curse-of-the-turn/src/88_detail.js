@@ -215,11 +215,11 @@ let shC=null,shX=null;
 function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;const SB=sunBake(sun);
   const sw=Math.max(1,cw>>1),sh=Math.max(1,ch>>1);if(!GX.on)if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
   const back=GX.on&&GX.cur,g=GX.on?ctx:shX;if(back){ctx.save();gxTo('S',sw,sh,true)}else{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sw,sh)}g.setTransform(SC/2,0,0,SC/2,offX/2,offY/2);g.imageSmoothingEnabled=false;
-  const cast=(img,cx,by,k)=>{if(!img)return;const s=sil(img,'#000');g.save();g.translate(Math.round(cx),Math.round(by));g.transform(1,0,-sun.sx*(k||1),-sun.sy*(k||1),0,0);g.drawImage(s,-Math.round(img.width/2),-img.height);g.restore()};
+  const cast=(img,cx,by,k,fl)=>{if(!img)return;const s=sil(img,'#000');g.save();g.translate(Math.round(cx),Math.round(by));g.transform(1,0,-sun.sx*(k||1),-sun.sy*(k||1),0,0);if(fl)g.scale(-1,1);g.drawImage(s,-Math.round(img.width/2),-img.height);g.restore()};
   const iv=(tx,ty,m=6)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m;
   g.imageSmoothingEnabled=true;{const q=SB.q,wx=Math.max(0,-offX/SC|0),wy=Math.max(0,-offY/SC|0),ww=Math.min(MW*TW-wx,cw/SC+2|0),wh=Math.min(MH*TH-wy,ch/SC+2|0);if(ww>0&&wh>0)g.drawImage(SB.c,wx*q,wy*q,ww*q,wh*q,wx,wy,ww,wh)}g.imageSmoothingEnabled=false;
   if(typeof mlShadow==='function')mlShadow(g,sun);
-  const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2);
+  const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,1,flipOf(e));
   for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
   for(const m of mons)if(vis[m.y][m.x]&&!m.fly)ent(m,monImg(m));
   if(state!=='title')for(const h of party)if(!h.down)ent(h,heroImg(h));

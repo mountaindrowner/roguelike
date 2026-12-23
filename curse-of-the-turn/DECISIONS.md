@@ -508,3 +508,13 @@ The page used to carry all 63 painted characters and open every one at the start
 - If a file cannot be had, the old drawn sprite stands in, and it is tried again later. Use `pxGet(id)`, never `PX[id]`, when drawing: it asks for whoever is missing.
 - A new creature that calls in others needs a line in `PX_BROOD`. A new person or creature in a map needs nothing.
 - **What it helps:** start-up and memory. Not the frame rate: sprites nobody draws cost nothing per frame.
+
+## Facing and swings: said, not guessed
+Walking left showed the hero facing right: "never mirror the straight front and back" had also caught the side view. Under it was a bigger fault: the drawing guessed facing and attacks from how things moved.
+- **One rule:** whatever moves, strikes, casts or talks calls `turnTo(e,dx,dy)`, or `swing(e,dx,dy,lean,lead)` for a blow. `pxFrame` only reads the result. `flipOf(e)` is the only place that decides mirroring: sprites, sun shadows, afterimages and thrown bodies all use it.
+- He turns to what blocks him, to the target of an ability in any direction, and to whoever he talks to (and they to him). He arrives in a place looking the way he was going.
+- A shove, a hook or ice slides a body as it stands: no turning, no walking (`slid`).
+- **Swings land with the hit.** `PX_HIT` holds the frame on which each attack clip strikes, per direction, read off the art. The clip starts just before it, so up (frame 7) is as quick as right (frame 1). A new attack clip needs its line there.
+- Abilities that are a blow, shot or spell play the attack clip (`AB_SWING`); leaps, throws and building only turn.
+- Fields that begin with `_` are clocks and poses of this sitting. They are dropped on Continue: an old one froze the hero in an attack.
+- **Not done:** the hero with no armour on has no attack clip. The story never lets him fight that way, but taking armour off by hand does.

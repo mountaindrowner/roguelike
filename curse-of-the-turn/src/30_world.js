@@ -70,7 +70,9 @@ function warmTrees(){const gens=[];for(const id of['road','town']){const t=MAPS[
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function placeParty(x,y){const L=alive();if(!L.length)return;const taken=new Set();const free=(a,b)=>inb(a,b)&&!solid(a,b)&&!monAt(a,b)&&!npcAt(a,b)&&!taken.has(a+','+b);
   const spots=[[x,y]];const d=bfs(x,y,true);const cand=[];for(let yy=0;yy<MH;yy++)for(let xx=0;xx<MW;xx++)if(d[yy][xx]<6&&(xx!==x||yy!==y))cand.push([xx,yy,d[yy][xx]]);cand.sort((a,b)=>a[2]-b[2]);
-  for(const h of party){let s=null;if(!taken.size&&free(x,y))s=[x,y];else s=cand.find(c=>free(c[0],c[1]));if(!s)s=[x,y];taken.add(s[0]+','+s[1]);h.x=h.rx=s[0];h.y=h.ry=s[1];h.trail=[]}}
+  for(const h of party){let s=null;if(!taken.size&&free(x,y))s=[x,y];else s=cand.find(c=>free(c[0],c[1]));if(!s)s=[x,y];taken.add(s[0]+','+s[1]);h.x=h.rx=s[0];h.y=h.ry=s[1];h.trail=[];h.lx=h.ly=0;h._prx=undefined;faceIn(h,x,y)}}
+// arriving: he looks the way he was going. In from the west edge he faces east, and so on; out of a door, or waking, he faces us
+function faceIn(h,x,y){const o=[[x,1,0],[MW-1-x,-1,0],[y,0,1],[MH-1-y,0,-1]].sort((a,b)=>a[0]-b[0])[0];if(o[0]<=3)turnTo(h,o[1],o[2]);else turnTo(h,0,1)}
 function decorate(list,r0){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]||ter[y][x]||itemAt(x,y)||pathTiles.some(p=>p[0]===x&&p[1]===y))continue;for(const d of list)if(r0()<d[1]){fprops.push({img:d[0],kind:d[2],x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:r0()*6});break}}}
 function placeNpc(n){const s=n.at?n.at():[n.x,n.y];const o={id:n.id,def:n,x:s[0],y:s[1],rx:s[0],ry:s[1],hx:s[0],hy:s[1],lx:0,ly:0,flash:0,face:n.face||1,ph:fr()*6,step:0,npc:1};npcs.push(o);return o}
 

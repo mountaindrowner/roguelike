@@ -10,7 +10,7 @@ function monAct(m,dm){
   if(m.tele){resolveTele(m);return}
   const blind=m.blind>0||smoke[m.y][m.x]>0||(smoke[P.y][P.x]>0&&cheb(m.x,m.y,P.x,P.y)>1);
   if(blind){if(!(m.root>0)&&!m.rooted)randomStep(m);return}
-  const dx=P.x-m.x,dy=P.y-m.y,adj=Math.abs(dx)+Math.abs(dy)===1,adj8=Math.max(Math.abs(dx),Math.abs(dy))<=1,tk=MD[m.k].tele;m.face=Math.sign(dx)||m.face;
+  const dx=P.x-m.x,dy=P.y-m.y,adj=Math.abs(dx)+Math.abs(dy)===1,adj8=Math.max(Math.abs(dx),Math.abs(dy))<=1,tk=MD[m.k].tele;turnTo(m,dx,dy);
   if(MD[m.k].ai&&MD[m.k].ai(m,adj,adj8))return;
   if(m.k==='baron'){baronCharge(m);if(--m.summonT<=0){m.summonT=m.hp<m.max/2?5:8;summon(m,['bandit','slinger']);return}
     if(adj){setTele(m,'pound');return}const a=aligned(m,2,3);if(a&&chance(.6)){setTele(m,'lunge',a);return}}
@@ -20,13 +20,13 @@ function monAct(m,dm){
   if(tk==='lunge'){const a=aligned(m,1,2);if(a&&!adj){setTele(m,'lunge',a);return}}
   if(tk==='shot'){const a=aligned(m,2,7);if(a){setTele(m,'shot',a);return}}
   if(adj){monHit(m);return}
-  const tur=mons.find(o=>o.k==='turret'&&!o.dead&&manh(o.x,o.y,m.x,m.y)===1);if(tur&&chance(.5)){m.lx=Math.sign(tur.x-m.x)*.45;m.ly=Math.sign(tur.y-m.y)*.45;hurtMon(tur,Math.max(1,m.atk-1),false,0,{src:'mon'});return}
+  const tur=mons.find(o=>o.k==='turret'&&!o.dead&&manh(o.x,o.y,m.x,m.y)===1);if(tur&&chance(.5)){swing(m,tur.x-m.x,tur.y-m.y,.45);hurtMon(tur,Math.max(1,m.atk-1),false,0,{src:'mon'});return}
   if(m.root>0||m.rooted)return;
   if(m.boss&&turn%2)return;
   if(m.erratic&&chance(.45)){randomStep(m);return}
   stepToward(m,dm)}
-function monHit(m){m.lx=Math.sign(P.x-m.x)*.45;m.ly=Math.sign(P.y-m.y)*.45;jAttack(m,P,Math.sign(P.x-m.x),Math.sign(P.y-m.y),'claw');hurtP(m.atk,m)}
-function setTele(m,k,d){m.tele={k,d};SFX.warn();ftext(wx(m),wy(m)-26,'!!','#ff3a2a',1.3,.6)}
+function monHit(m){swing(m,P.x-m.x,P.y-m.y,.45);jAttack(m,P,Math.sign(P.x-m.x),Math.sign(P.y-m.y),'claw');hurtP(m.atk,m)}
+function setTele(m,k,d){m.tele={k,d};if(d)turnTo(m,d[0],d[1]);SFX.warn();ftext(wx(m),wy(m)-26,'!!','#ff3a2a',1.3,.6)}
 // the tiles an announced attack will hit, worked out from wherever the monster stands NOW (push it and the attack moves with it)
 function teleTiles(m){const t=m.tele,out=[];if(!t)return out;const add=(x,y)=>{if(inb(x,y)&&!opaque(x,y)&&!isWater(x,y))out.push([x,y])};
   if(t.k==='pound')for(const[dx,dy]of D4)add(m.x+dx,m.y+dy);
@@ -40,7 +40,7 @@ function resolveTele(m){const t=m.tele,tiles=teleTiles(m);m.tele=null;let hitP=f
   if(t.k==='shot'){SFX.shoot();const e=tiles[tiles.length-1]||[m.x+t.d[0],m.y+t.d[1]];arrows.push({x1:wx(m),y1:wy(m)-4,x2:TX(e[0]),y2:TY(e[1]),t:0,col:m.k==='slinger'?'#b8a890':'#e8e0c8'})}
   else if(t.k==='burst'||t.k==='bigburst'){SFX.whiff();ring(wx(m),wy(m),t.k==='bigburst'?'#a8a898':'#d86a9a',t.k==='bigburst'?50:30,3);burst(wx(m),wy(m),t.k==='bigburst'?'#b8b8a4':'#d86a9a',40,110,-20,2.4,1.1)}
   else{shake(t.k==='lunge'?3:9);ring(wx(m),wy(m),'#ff5a3a',34,4);SFX.slam()}
-  if(t.k==='lunge'&&t.d){m.lx=t.d[0]*.8;m.ly=t.d[1]*.8}
+  if(t.d)swing(m,t.d[0],t.d[1],t.k==='lunge'?.8:0,1);else swing(m,P.x-m.x,P.y-m.y,0,1);
   tiles.forEach(([x,y],i)=>{
     later(i*.012,()=>{if(t.k!=='shot'&&t.k!=='burst'&&t.k!=='bigburst')burst(TX(x),TY(y)+4,'#998',5,50,110)});
     const e=heroAt(x,y)||monAt(x,y);if(!e||e===m)return;
@@ -51,11 +51,11 @@ function resolveTele(m){const t=m.tele,tiles=teleTiles(m);m.tele=null;let hitP=f
   if(!hitP&&near&&state==='play'&&!P.down){ftext(TX(m.x),TY(m.y)-20,'miss','#aaa',.8);if(H.id==='fighter'&&!P.riposte){P.riposte=1;const h=P;later(.1,()=>{ftext(wx(h),wy(h)-30,'RIPOSTE READY','#ffd23a',.9);SFX.sel()})}}}
 function stepToward(m,dm){let best=null,bv=dm[m.y][m.x];for(const[dx,dy]of D4.slice().sort(()=>rnd()-.5)){const x=m.x+dx,y=m.y+dy;if(mFree(m,x,y)&&dm[y][x]<bv){bv=dm[y][x];best=[x,y]}}
   if(!best&&bv>=999){const d=[Math.sign(P.x-m.x),Math.sign(P.y-m.y)];for(const c of [[d[0],0],[0,d[1]]])if((c[0]||c[1])&&mFree(m,m.x+c[0],m.y+c[1])){best=[m.x+c[0],m.y+c[1]];break}}
-  if(best){m.face=Math.sign(best[0]-m.x)||m.face;m.x=best[0];m.y=best[1];m.moved=T;enterTile(m)}}
-function randomStep(m){const o=D4.filter(([dx,dy])=>mFree(m,m.x+dx,m.y+dy));if(o.length){const[dx,dy]=pick(o);m.x+=dx;m.y+=dy;m.moved=T;enterTile(m)}}
+  if(best){turnTo(m,best[0]-m.x,best[1]-m.y);m.x=best[0];m.y=best[1];m.moved=T;enterTile(m)}}
+function randomStep(m){const o=D4.filter(([dx,dy])=>mFree(m,m.x+dx,m.y+dy));if(o.length){const[dx,dy]=pick(o);turnTo(m,dx,dy);m.x+=dx;m.y+=dy;m.moved=T;enterTile(m)}}
 function aligned(m,mn,mx){if(m.x!==P.x&&m.y!==P.y)return null;const dx=Math.sign(P.x-m.x),dy=Math.sign(P.y-m.y),dist=manh(P.x,P.y,m.x,m.y);if(dist>mx||dist<mn)return null;
   for(let i=1;i<dist;i++)if(opaque(m.x+dx*i,m.y+dy*i)||solid(m.x+dx*i,m.y+dy*i)&&!isWater(m.x+dx*i,m.y+dy*i))return null;return[dx,dy]}
 function summon(m,kinds){let n=0;for(let t=0;t<30&&n<2;t++){const x=m.x+rr(-2,2),y=m.y+rr(-2,2);if(inb(x,y)&&!solid(x,y)&&!entAt(x,y)&&!hazard(x,y)){const s=spawn(pick(kinds),x,y,false);s.awake=true;s.nt=clock+60;s.temp=1;n++;burst(TX(x),TY(y),m.col,20,100,-30)}}
-  if(n){ftext(wx(m),wy(m)-36,m.k==='baron'?'BOYS! TO ME!':'...rise...',m.col,1);SFX.roar();shake(3)}}
+  if(n){swing(m,P.x-m.x,P.y-m.y,0);ftext(wx(m),wy(m)-36,m.k==='baron'?'BOYS! TO ME!':'...rise...',m.col,1);SFX.roar();shake(3)}}
 function turretShot(t){let best=null,bd=99;for(const m of mons)if(!m.dead&&!m.obj&&m.awake&&!m.ally){const d=cheb(m.x,m.y,t.x,t.y);if(d<=5&&d<bd&&los(t.x,t.y,m.x,m.y)){bd=d;best=m}}
-  if(!best)return;t.face=Math.sign(best.x-t.x)||t.face;SFX.shoot();arrows.push({x1:wx(t),y1:wy(t)-6,x2:wx(best),y2:wy(best),t:0,col:'#ffd040'});const d=Math.max(1,Math.round((3+Math.floor(floor/2)-best.def)*tagMult(best,'pierce')));hurtMon(best,d,false,.12,{src:'turret'})}
+  if(!best)return;turnTo(t,best.x-t.x,best.y-t.y);SFX.shoot();arrows.push({x1:wx(t),y1:wy(t)-6,x2:wx(best),y2:wy(best),t:0,col:'#ffd040'});const d=Math.max(1,Math.round((3+Math.floor(floor/2)-best.def)*tagMult(best,'pierce')));hurtMon(best,d,false,.12,{src:'turret'})}
