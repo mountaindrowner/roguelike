@@ -531,7 +531,7 @@ Houses, props and trees are now a kit. A new house is one line, not a new model.
 - Ivy grows on houses only, never on props (`bare`).
 - The door must stay in sight: eaves draw in over tall doors, walls rise for them, and a grand arch gets no awning.
 - **After changing the kit** run `python3 tools/build_library.py`, or the page shows the old one.
-- **Not done:** no place in the story uses the library yet. The old places look the same and only store less.
+- Petalfall Grove is the first place in the story built from it (below); the older places look the same and only store less.
 
 ## Growth: everything green
 `90j_green.js` holds 28 more trees and 81 plants (bushes, ferns, grass, flowers, garden, water, climbing, forest floor, strange). All 2D.
@@ -542,4 +542,14 @@ Houses, props and trees are now a kit. A new house is one line, not a new model.
 - **Patches go through the decoration rules** as R9, last of all, so paths, doorways and the ways people walk stay bare.
 - **Glowing plants are lamps,** small and soft (keys `m v g n e` in `41_light.js`). A lamp key that is not in `LT` stops every frame half drawn.
 - **`ktPlain`** marks trees that cannot carry a swing, bird box or nest: palms, bamboo, weeping and crooked ones.
-- **Not done:** no place in the story grows any of this yet. Existing maps are unchanged.
+- Petalfall Grove is the first place in the story to use it (below).
+
+## Petalfall Grove in 3D, built from the library
+
+- The Grove is the first place made out of the library. `src/90l_grove.js` says what each map letter is; `tools/maps.py` paints the plan. Run `python3 tools/maps.py grove`: the script now repaints only the places you name, because Tumbledown's map was changed by hand after it was painted.
+- **The places in it:** the Petal Shrine (a round temple with the Morning's sun inside) on a paved court; Ashlow's house, yard and orchard; a pond with a jetty and boat; a brook under two bridges; the wolf wood with a ruined house and a fairy ring; Sorrel's camp by five standing stones; a flowery south path to the moon gate.
+- **The stone garden is one great sundial.** The paving is its face, the shadow on it has not moved since the Hour, and everything growing round it has stopped. The puzzle is the same puzzle turned top to bottom, so it has the same solution. Turning it puts the sealed door on the north wall, where the camera sees its front. Each woken stone lights one face on the door.
+- **Old saves:** a stone woken before the change is moved to the plate that took its old plate's place (`stoneAt`).
+- **New library things** (`src/90k_sacred.js`): altar, stone lantern (four lights), shrine bell, floor plate, rune door, sundial blade, sleeping stone, fallen column, moon gate, garden wall (whole and two broken), the Petal Shrine, the Dial House. `ktMore({...})` adds more from any later file.
+- **`as:`** in `ktProp('altar',{as:'shrine'})` keeps a thing's part in the game apart from how it looks. `ground(g)` in a place paints its paving into the ground. `door:{hole:'dial'}` makes a building's door the way into a cave.
+- Each kind of tree has four individuals shared by every mixture. Trees are not put just below a path, where they would hide it, and the wood carries on past the map's edge.

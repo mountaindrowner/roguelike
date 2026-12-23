@@ -38,7 +38,7 @@ function decorModel(){DECO.occ=[];DECO.log=[];const res=grid(0),lane=grid(0),set
   for(const it of items){setR(it.x,it.y,4);setR(it.x,it.y+1,4)}
   for(const n of npcs){setR(n.x,n.y,5);if(n.hx!=null)setR(n.hx,n.hy,5)}
   for(const p of props){if(FOCAL.has(p.kind))for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy)setR(p.tx+dx,p.ty+dy,7)}
-  for(const f of fprops)if(f.kind==='farm'||f.kind==='plate'||f.kind==='ring')setR(f.tx,f.ty,8);
+  for(const f of fprops.concat(props))if(f.kind==='farm'||f.kind==='plate'||f.kind==='ring')setR(f.tx,f.ty,8);
   // walking lanes: from each point of interest, the shortest walk to its three nearest neighbours
   const pass=(x,y)=>map[y][x]===0||map[y][x]===3&&ter[y][x]==='bridge'||exits.some(e=>e.x===x&&e.y===y);
   const poi=[];const add=(x,y)=>{if(inb(x,y)&&pass(x,y)&&!poi.some(p=>p[0]===x&&p[1]===y))poi.push([x,y])};

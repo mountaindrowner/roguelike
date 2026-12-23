@@ -813,14 +813,14 @@ function loadMap(id,at,keepParty){
     if(g.spr==='fence')props.push({img:FENCE,kind:'fence',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0,flat:1});
     if(g.spr==='crate')props.push({img:CRATE,kind:'crate',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0});
     if(g.mon){const mid='m'+(mi++);if(!st.dead[mid]){const m=spawn(g.mon,x,y,g.elite);m.mid=mid;m.pack=g.pack||null;m.unique=g.unique}}
-    if(g.prop){const p={img:g.prop.pick&&!plan?g.prop.pick(x,y):g.prop.img,kind:g.prop.kind,x:TX(x)+(g.prop.dx||0),y:FY(y)+1+(g.prop.dy||0),tx:x,ty:y,ph:r0()*6,pid:'p'+x+'_'+y,solid:g.prop.solid,big:g.prop.big,anim:g.prop.anim};if(g.prop.m3o)p.m3o=g.prop.m3o;
+    if(g.prop){const p={img:g.prop.pick&&!plan?g.prop.pick(x,y):g.prop.img,kind:g.prop.kind,x:TX(x)+(g.prop.dx||0),y:FY(y)+1+(g.prop.dy||0),tx:x,ty:y,ph:r0()*6,pid:'p'+x+'_'+y,solid:g.prop.solid,big:g.prop.big,anim:g.prop.anim};if(g.prop.m3o){p.m3o=g.prop.m3o;p.m3k=g.prop.m3k}
       if(st.used[p.pid])p.used=1;(g.prop.flat?fprops:props).push(p);if(g.prop.solid)map[y][x]=5;if(g.prop.lamp)lamps.push({x:TX(x),y:FY(y)-(g.prop.lh||20),k:g.prop.lamp,tx:x,ty:y,r:g.prop.r||4})}
     if(g.exit)exits.push(Object.assign({x,y},g.exit));
     if(g.chest){const cid='c'+x+'_'+y;if(!st.open[cid])items.push(Object.assign({k:'chest',x,y,cid},g.chest))}
     if(g.item){const tid='t'+x+'_'+y;if(!st.took[tid])items.push(Object.assign({x,y,tid},g.item))}
     if(g.hole)items.push(Object.assign({k:'hole',x,y},g.hole));
     if(g.lamp)lamps.push({x:TX(x),y:TY(y)-10,k:g.lamp,tx:x,ty:y,r:g.r||4})}
-  if(!plan)for(const p of props.concat(fprops))if(p.m3o&&P3RUN.has(p.kind)){const q=Object.assign({},p.m3o,{run:p3Run(p)});p.img=()=>ktPic('p',p.kind,q)||S.pile}
+  if(!plan)for(const p of props.concat(fprops))if(p.m3o&&P3RUN.has(p.m3k||p.kind)){const q=Object.assign({},p.m3o,{run:p3Run(p)});p.img=()=>ktPic('p',p.m3k||p.kind,q)||S.pile}
   for(const b of def.bld||[]){const img=typeof b.s==='string'?S[b.s]:b.s,im=Array.isArray(img)?img[0]:img,wt=b.w||Math.max(1,Math.round((im.width-6)/TW)),dep=b.dep||2,x0=b.x-Math.floor((wt-1)/2);
     const o=Object.assign({img,x0,y0:b.y-dep+1,wt,dep,px:TX(b.x)+(wt%2?0:12)+(b.dx||0),py:FY(b.y)+3+(b.dy||0)},b);if(b.m3&&!plan&&typeof bld3Sprite==='function'){const sp=bld3Sprite(o);if(sp)o.img=sp}o.doorX=o.m3M?TX(o.x):o.px;bldgs.push(o);
     for(let y=o.y0;y<=b.y;y++)for(let x=x0;x<x0+wt;x++)if(inb(x,y))map[y][x]=4;
@@ -881,6 +881,7 @@ function buildLayerNow(){const W=MW*TW,Hh=MH*TH;layer=document.createElement('ca
     if(!nat){if(y>0&&map[y-1][x]===1){g.fillStyle='rgba(0,0,0,.38)';g.fillRect(X,Y,TW,4);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(X,Y+4,TW,4)}
       if(x>0&&map[y][x-1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y,3,TH)}if(x<MW-1&&map[y][x+1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X+TW-3,Y,3,TH)}}
     if(map[y][x]===2){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(X+12,Y+14,13,6,0,0,6.283);g.fill()}}
+  if(cur.ground)cur.ground(g);
   bakeDetail(g);
   if(!nat)wallRows=bakeWallsBuilt(W)}
 
@@ -1148,40 +1149,50 @@ const ROWS={
 "TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "grove": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTT,T,.,TTTTT,,TTTTTT,T,,,.T,T,,TTT,,,,.TT.TTT",
-"TT,,TT.T.TT,T.,,TT,T,T,.,,T,.,.TT,,,,.T,,T,,TT",
-"TT,T,,...........,,,,.,,,,T,.,,,,,,,~,,,.,T,TT",
-"TTT,,,.l.....l..,.,.6,,,.,,,,,,,,~~~~~~~,,,,TT",
-"TT,,,,....Y......,.,,,,.,,,.,,,,~~~~~y~~~,T.TT",
-"TT,T,,...........,,,,.,,,,,5.,,~~~y~~~~~~~,,TT",
-"TT,,,,..........,,,,,,,,.,,,,,..~~~~~~~~~,TTTT",
-"TTT,,,..........,,,.,,,,,,,,,.,r,~~~~~~~r,,,TT",
-"TT.,,...........,,,,..,,.,,.,,,,,,,,~,,,,,,TTT",
-"TTTT.,..........,.,.,,,,,.,,.,,,,,.,,,,,.,TTTT",
-"TT,T,,..........=========,,,,,,,v,,,,,,,,,,TTT",
-"TT,,,,,,,,,,,.,,,,,,,,,,==,,,T,,,,,,T,,,,,,,TT",
-"TT..,,.,.,,T,,,,.,p,,T,,===,,,,,,,.,,,,1,,,,TT",
-"TTTT,,,,,j,,,,,,,,,.,,,,=,==,,.,,,,,,,,,,,,TTE",
-"TT,,,,,,,,,,.,,,,T,,.,..=,,=========,,,,,2,==E",
-"TT,,,T,,4,.,,,,,,,T,,,,,=,,,.,,,,,,,,3,,,,,TTE",
-"TT,,,,,,,,,,.,,,,,,,,,.==,,,,,,,,,,.,,,,,,,.TT",
-"TT,,,,,.,,,,,#########...#########,,,,.,,,,TTT",
-"TT,,.j,,,,,,,#................pU.#.,,,,,,,T,TT",
-"TT.T.,,,,,,,,#...................#,,,,,,,,T,TT",
-"TT,,,,,.,.,p,#..P.............P..#.........,TT",
-"TTTT,,,.,,.,,#....#.........#....#.........TTT",
-"TT.,,,,j,,,,.#...................#.........,TT",
-"TTTT.,,,,,,,,#...................#.........,TT",
-"TTTT,s.,,.,,,#.........#.........#.........,TT",
-"TT.,j,..,,.,.#...................#.........,TT",
-"TTT,,,u,,,,,,#...#...........#...#.........TTT",
-"TTT...,.,,,,,#.........P.........#,,,.,,,,,TTT",
-"TTTT,.,,.,..T#...................#,T,,,T,T.,TT",
-"TT,TT,,,TT..T##########D##########,TTT.T,,,,TT",
-"TTTTTTTTTTTTTTTTTTTTT..H..TTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT"
+"TTTTCCTTTTTCTTTCTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TCCTTTTTTTTTTTTTCTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TT,,CC.,,,,TT,TC.T,TT,,,TTT.,,,TTWWW,vTW,T.,TT",
+"TTC,,.........,,,.T.6,,TA,,,.,.,W,,,,.,,,,,TTT",
+"CC,CC,,..........,T,,.A,,TTA.,,,,,,~~~~~.,,,WT",
+"TT,,,C,.......,,C.,.,,T,.,,.,,,W,~~~~~~y~r,,TT",
+"TTT,C,.........,........B.B..,,,~~~y~~~~~~~WTT",
+"CTT,,......................,.A..~~~~~~~~~~~.TT",
+"TC,,...l..Y..l.............,,,..r~~y~J~~y~~,WT",
+"CTT,......=.....w.....z...5,,.,T,~~~~J~q~r,TTT",
+"TT.T......=.................A,W,,r~~~J~~,,W,TT",
+"TTTCC...l.=.l...T..........,..,,~~.,,=,,.W,,TT",
+"TTT,CT....=....,CT.=.,,,,,,,T,,,~~,,.=h...,,TT",
+"TTTT,C,v.l=l..,,,,,=,,,,.,,,,T,,~~,,,=,,,1,,TT",
+"TTT.,,.,.,================.,,,,,~~.,.=..,.,TTT",
+"TT,.,,,TT,=,,,,,,,p.,,,,,=======NN=====.,.,,TE",
+"TT,,,,,,.,=,.,.,,,,,.......,,,,,,~~,,,=======E",
+"TTv,,,j,,,=,,.,,,,,,.......,.,,.,~~,,,,=.,,TTE",
+"TT,.,,,,.,=,.,,,,,.,...H...,,,,,.,~~,.,=,,,.VV",
+"TT,j,,,.j,=,,GGGGGGGGc.D.cGGGGGGGG~~,,.=,,2,VV",
+"TTT,.4,.,,=,,G..................SG~~,3,=,,,,VV",
+"TTT,.,,T,,=,,GS........P.........G,~~,==....VV",
+"TTTj,,,.,.=,,G...n...........m...g,~~,=,....VV",
+"TT,,,,,j,,=,pG...................g,~~,=.....VV",
+"TT.,,,,,,,=,.k.........I.........G.~~.=,....VV",
+"TTT,..,,T,=,,k...................G,~,,=,,,,VVV",
+"TT.,,$.T,.=,vG..................SG~~,,=,,,,VVV",
+"TTT.,,..,,=,.G....n.........n....g~~..=,...VVV",
+"TTT,t,u,,,=,,G..P.............P..G~~,,=....VVV",
+"TTT...f.,,=,,G...................G,~~.=..O..VV",
+"TT.b,..,.,=.,GS...............pU.G,~~==.....VV",
+"TT,,,,,e,,=.,ggkggkgg%.M.%gkggkggk.~~=.,...VVV",
+"TTT,..,,,.=...T.,T.,,,.=,,,..X.,,,,~~=,,,.,VVV",
+"TT,,,,,,,,==..,,,X,,s.,=..s...,,,.~~,=,.V,VVVV",
+"TT.T,TTT,,.=======================NN==.V,.,VVV",
+"TTTTT,,,T,.,,,,.,,,,.,,,,,,,,,,,.,~~,,,VV,V,VV",
+"TTT,v,T,,,...,,,,,F..,.,,...,F,,,,~~..,,V,vVVV",
+"TTTT,TTTT.,,.,X,,,,,,,,.,,,,,,.X.,~.,,,,,,.,VV",
+"TT,,.TT,T,,,,,,,,.,,.,,..,,,,,,,,~~.,.V,V.,.VV",
+"TTT,TT.,,,,.T,T.,.vT,,,T,,TT,T,T,~~,,VV,,VVvVV",
+"TT.,,TT,,TTT,,,,,,,TT.T,,T,vTXT,,~~,V,,,V.VVVV",
+"TTTTTT,T.,TT.,,TXTT.XX,TTTTXT..,.~~V,VV,V,VVVV",
+"TTTTTTTTTTTTTXXTTTXTXXTTXTTTTXXWTW~~VVVVVVVVVV",
+"TTTTTTTTTTTTXXTTXXTTTXXTTXXTTXXWTW~~VVVVVVVVVV"
 ],
 "capwood": [
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -1328,18 +1339,8 @@ road:{id:'road',name:'The Petal Road',sub:'South of Tumbledown',bio:'blossom',ti
  firstVisit(){prologue()}
 },
 
-// ---------------- Petalfall Grove ----------------
-grove:{id:'grove',name:'Petalfall Grove',sub:'West of Tumbledown',bio:'blossom',tier:2,key:2,rows:ROWS.grove,
- legend:{E:exitTo('town','west'),Y:pr(shrine,'shrine',{anim:1,lamp:'p',lh:18,r:4,big:1}),l:LAMP(blueLamp,{lamp:'p'}),y:fl(LILY,'lily'),r:fl(REEDS,'reeds'),O:fl(FRING,'ring'),
-  P:fl(PLATE,'plate'),D:pr(runeDoor,'sealdoor'),H:{hole:{to:'dial'}},U:pr(PEDESTAL[0],'bell'),j:pr(standStone,'stone'),u:{},s:{item:{k:'gold',v:14}},
-  '1':mon('wolf',{pack:'gw'}),'2':mon('wolf',{pack:'gw'}),'3':mon('wolf',{pack:'gw'}),'4':mon('wolf',{elite:1,unique:1}),'5':mon('rat'),'6':mon('bat'),
-  p:{item:{k:'mat',m:'petal'}},v:pr(paleBush,'bush')},
- spawns:{start:[43,16],east:[43,16]},wisps:6,
- sync(){const d=props.find(p=>p.kind==='sealdoor');if(d&&flags.stones_done){props=props.filter(p=>p!==d);map[d.ty][d.tx]=0}
-  for(const p of fprops)if(p.kind==='plate')p.img=npcs.some(n=>n.def.puzzle&&n.x===p.tx&&n.y===p.ty)?PLATE_ON:PLATE},
- onLoad(){this.sync()},
- onWait(){stonesStep()},
- firstVisit(){later(1,()=>tockSay('Petalfall Grove. The petals here never finish falling. Sister Ashlow keeps a shrine somewhere to the north-west. Mind the wolves: they hunt in packs, and packs wake together.'))}},
+// ---------------- Petalfall Grove (what stands in it is in 90l_grove.js) ----------------
+grove:{id:'grove',name:'Petalfall Grove',sub:'West of Tumbledown',bio:'blossom',tier:2,key:2,rows:ROWS.grove,legend:{},spawns:{start:[43,16],east:[43,16]},wisps:6},
 
 // ---------------- The Capwood ----------------
 capwood:{id:'capwood',name:'The Capwood',sub:'East of Tumbledown',bio:'shroom',tier:3,key:3,dim:.42,rows:ROWS.capwood,
@@ -1436,8 +1437,10 @@ function tollingTick(){const open=gateOpen();for(const p of props){if(p.kind!=='
     if(!entAt(p.tx,p.ty)){map[p.ty][p.tx]=5;p.img=GATE[0];if(vis[p.ty][p.tx]){SFX.slam();ftext(TX(p.tx),TY(p.ty)-26,'SLAM','#ff8a7a',.7,.8)}}}}}
 
 // ================= the Sleeping Stones: they move only while you wait =================
-const STONES=[{id:'st1',x:19,y:25},{id:'st2',x:27,y:25},{id:'st3',x:23,y:21}];
-const PLATES=[[16,22],[30,22],[23,29]];
+const STONES=[{id:'st1',x:19,y:25},{id:'st2',x:27,y:25},{id:'st3',x:23,y:29}];
+const PLATES=[[16,28],[30,28],[23,21]];
+// where a stone stands. The garden was turned round (its door is on the north side now), so a stone woken before that moves to the plate it is on today
+function stoneAt(s){const f=flags[s.id];if(!f)return[s.x,s.y];if(!PLATES.some(p=>p[0]===f[0]&&p[1]===f[1]))f[1]=50-f[1];return f}
 function stonesStep(){if(flags.stones_done)return;const L=P;let moved=0;
   for(const n of npcs){if(!n.def.puzzle||flags[n.id])continue;const dx=L.x-n.x,dy=L.y-n.y;if(!dx&&!dy)continue;
     const h=dx?[n.x+Math.sign(dx),n.y]:null,v=dy?[n.x,n.y+Math.sign(dy)]:null,opts=Math.abs(dx)>=Math.abs(dy)?[h,v]:[v,h];
@@ -2409,7 +2412,7 @@ function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const H=c3HeroSpo
     if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy)-(d[5]||96)*s>ch)continue}
     C3.vx0=-ox/s;C3.vx1=(cw-ox)/s;
     const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
-    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=b.p3?1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
+    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
       if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
       c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
@@ -2582,7 +2585,7 @@ function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
     for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
-    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();B3.ok=true}
+    B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();if(typeof ktTextures3==='function')ktTextures3();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
   return B3.ok}
 // a paint is only described at first; it is painted and handed to the graphics chip the first time a model on screen wears it
@@ -3189,7 +3192,7 @@ const P3CLUT={barrel:1,keg:1,bucket:1,basket:1,sacks:1,wood:1,log:1,block:1,pot0
 // ---- making, keeping and drawing them ----
 // the model for a prop or a piece of clutter, or null; made once, the first time the 3D camera needs it
 function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.has(cur.id)||!b3Init())return null;
-  let kind=clut?P3CLUT[o.n]:o.kind;if(kind===1)kind=o.n;const fn=kind&&P3KIND[kind];if(!fn)return null;
+  let kind=clut?P3CLUT[o.n]:o.m3k||o.kind;if(kind===1)kind=o.n;const fn=kind&&P3KIND[kind];if(!fn)return null;
   const q3=o.m3o||{},f={x:0,z:0,s:o.flip?-1:1,v:q3.v||0};
   if(P3RUN.has(kind))f.run=p3Run(o);
   o.m3M=b3Place(b3Mesh('p|'+kind+'|'+f.s+'|'+(f.run||'')+'|'+f.v,fn,f),o.x,o.y*B3.k,q3.rot,b3Dyes(q3.dye));if(o.m3M&&KTPROP[kind])o.m3M.bare=1;o.p3=clut?'clut':'prop';return o.m3M}
@@ -3513,8 +3516,9 @@ const KTOLD={stall:['Market stall','Market & work'],cart:['Cart','Market & work'
   pot0:['Flower pot','Stores'],scare:['Scarecrow','Market & work'],barricade:['Barricade','Water & camp'],tollgate:['Toll gate','Water & camp'],fence:['Rail fence','Runs']};
 for(const k in KTPROP){const o=KTPROP[k];if(P3KIND[k])throw new Error('library name taken: '+k);P3KIND[k]=o.f;if(o.run)P3RUN.add(k)}
 
-// a library thing for a place's legend. solid unless it lies flat; its flat-camera picture is taken from the same model
-function ktProp(k,o){o=o||{};const K=KTPROP[k]||{},q=Object.assign({},o),fall=S.pile;return{prop:Object.assign({kind:k,solid:K.flat?0:1,m3o:{v:o.v||0,rot:o.rot||0,dye:o.dye||null},img:()=>ktPic('p',k,q)||fall},o.solid!=null?{solid:o.solid}:{},o.lamp?{lamp:o.lamp,lh:o.lh,r:o.r}:{})}}
+// a library thing for a place's legend. as:'shrine' gives it that thing's part in the game (what a click says and does), whatever it looks like.
+// solid unless it lies flat; its flat-camera picture is taken from the same model
+function ktProp(k,o){o=o||{};const K=KTPROP[k]||{},q=Object.assign({},o),fall=S.pile;return{prop:Object.assign({kind:o.as||k,m3k:k,big:o.big,dx:o.dx,dy:o.dy,solid:K.flat?0:1,m3o:{v:o.v||0,rot:o.rot||0,dye:o.dye||null},img:()=>ktPic('p',k,q)||fall},o.solid!=null?{solid:o.solid}:{},o.lamp?{lamp:o.lamp,lh:o.lh,r:o.r}:{})}}
 // ---- pictures of models: for the flat camera and for the library page. One per look, kept; however many stand about
 const KTPICS=new Map();
 function ktPlace(t,k,o){o=o||{};if(!b3Init())return null;if(t==='h'){const r=o.r||KTHOUSE[k],w=r.w*TW,d=r.dep*TH*B3.k,f={cx:0,dx:o.ddx!=null?o.ddx:r.w%2?0:-12,x0:-w/2+3,x1:w/2-3,z1:-3,z0:-d+4,flip:0,r};return b3Place(b3Mesh(['kit',r.w,f.z0,f.dx,0,ktKey(r)].join('|'),B3KIND.kit,f),0,0,o.rot,b3Dyes(r.dye))}
@@ -3562,7 +3566,9 @@ function ktCypress(seed,w,h,pal){pal=pal||KTLEAF.cypress;const R=rng(seed*421+h)
     for(let k=0;k<3;k++){const bx=cx+(R()-.5)*rx*1.2,by=y+(R()-.5)*ry,br=rx*.42;sdPut(F,bx-br-1,by-br*1.5-1,bx+br+2,by+br*1.5+2,sdBump(bx,by,br,br*1.4,2,.5),-1,'add')}parts.push({F,w:.15+t*.6,ph:t*2,gph:-t})}
   const sh=tshade('leaf',seed);sh.ramps[0]=pal.leaf;sh.part.outline=pal.ol;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:2,tt:base-8})}
 // a kind, or a mix of kinds, for a map glyph:  't':ktTree('oak','oak','birch')
-const KTMIX=new Map();function ktTree(...ks){const key=ks.join('+');let g=KTMIX.get(key);if(!g){g=i=>KTTREE[ks[i%ks.length]].f(i);KTMIX.set(key,g)}return{m:2,tree:g}}
+// each kind has four individuals, painted once, whichever mixtures it turns up in
+const KTMIX=new Map(),KTONE=new Map();function ktOne(k,j){const q=k+j%4;let c=KTONE.get(q);if(!c)KTONE.set(q,c=KTTREE[k].f(j%4));return c}
+function ktTree(...ks){const key=ks.join('+');let g=KTMIX.get(key);if(!g){g=i=>ktOne(ks[i%ks.length],i/ks.length|0);KTMIX.set(key,g)}return{m:2,tree:g}}
 
 // ================= THE LIBRARY, part 3: everything that grows. All of it 2D =================
 // A plant is a few strokes from one box (mounds, blades, fronds, stalks, heads) lit by the same relief as the trees.
@@ -3793,5 +3799,81 @@ Object.assign(KTTREE,{
   winter:{n:'Winter tree',f:i=>gnarlTree(i+45,56+i%3*4,54+i%2*6,{limbs:3+i%2,bark:TBARK.leaf,ol:'#120c08'})},
   bone:{n:'White dead tree',f:i=>gnarlTree(i+55,54+i%3*4,52+i%2*6,{limbs:3+(i+1)%2,hollow:i%2,bark:KBARK.birch,ol:'#2a2826'})},
   stopwood:{n:'Stopped tree',f:i=>domeTree(i+251,46+i%2*5,48+i%3*3,'shade',{pal:{leaf:KGL.still,ol:'#141216'},bark:KBARK.pale,round:.84,cb:.6,fruit:6,fruitRamp:KGFR.cream})}});
+
+// ================= THE LIBRARY, part 4: old sacred things =================
+// Shrines, bells, floor plates, garden walls and the dial-keepers' stonework. Made for Petalfall Grove, for use anywhere.
+// More things for the library can be added like this, from any file that comes after 90i_kitprops.js.
+function ktMore(o){for(const k in o){if(P3KIND[k]&&!o[k].over)throw new Error('library name taken: '+k);KTPROP[k]=o[k];P3KIND[k]=o[k].f;if(o[k].run)P3RUN.add(k)}}
+Object.assign(B3MAT,{k_petal:4,k_rdoor:5,k_plate:5,k_face0:5,k_face1:5,k_sun:1,k_dialf:5,k_flag:5,k_bronze:1});
+function ktTextures3(){const T=(n,c,r)=>b3Tex(n,c,r),P=b3Paint;
+  // round roof tiles, laid like petals
+  T('k_petal',P(32,32,201,({F,P:p,R,pick})=>{F(0,0,32,32,'#6e3048');for(let r=0;r<5;r++)for(let i=-1;i<5;i++){const c=pick(['#c4708c','#b86482','#d0809a','#c06a88']),x=i*8+(r%2)*4,y=r*6.4|0;for(let a=0;a<7;a++)for(let b=0;b<7;b++){if(b>4&&(a<b-4||a>10-b))continue;p(x+a,y+b,b3C(c,b===0?.78:b>4?.86:a===1?1.16:1.02))}}}),1);
+  // big worn flags
+  T('k_flag',P(48,48,202,({F,P:p,R,pick})=>{F(0,0,48,48,'#57524a');for(let y=0;y<3;y++)for(let x=-1;x<3;x++){const X=x*16+(y%2)*8,c=pick(['#a29a8a','#968e80','#aca494','#8e877a']);F(X+1,y*16+1,15,15,c);F(X+1,y*16+1,15,1,b3C(c,1.14));F(X+1,y*16+15,15,1,b3C(c,.82));for(let i=0;i<9;i++)p(X+2+R()*13|0,y*16+2+R()*13|0,b3C(c,R()<.5?.9:1.08));if(R()<.4){let a=X+3+R()*9|0;for(let q=2;q<13;q++){p(a,y*16+q,b3C(c,.7));if(R()<.4)a+=R()<.5?1:-1}}}}),1);
+  T('k_sun',P(32,32,203,({g,P:p})=>{g.clearRect(0,0,32,32);g.translate(16,16);for(let i=0;i<16;i++){g.save();g.rotate(i*Math.PI/8);g.fillStyle=i%2?'#c88a2c':'#e8b444';g.beginPath();g.moveTo(-2.6,-9);g.lineTo(0,i%2?-13:-16);g.lineTo(2.6,-9);g.fill();g.restore()}for(const[r,c]of[[10.4,'#8a5a1c'],[9.6,'#f0c04c'],[7.4,'#c8902e'],[6.6,'#ffe08a']]){g.fillStyle=c;g.beginPath();g.arc(0,0,r,0,6.3);g.fill()}g.setTransform(1,0,0,1,0,0);
+    for(const[x,y]of[[12,15],[13,14],[14,15],[18,15],[19,14],[20,15],[13,19],[14,20],[15,20],[16,20],[17,20],[18,19]])p(x,y,'#8a5a1c')}));
+  // the face of a stopped dial: twelve marks, both hands gone from the hour
+  T('k_dialf',P(36,36,204,({g,F,P:p,R})=>{g.clearRect(0,0,36,36);const C=(r,c)=>{g.fillStyle=c;g.beginPath();g.arc(18,18,r,0,6.3);g.fill()};C(18,'#4e483e');C(16.6,'#a89a78');C(13,'#6a6250');C(12.2,'#c4b690');for(let i=0;i<12;i++){const a=i*Math.PI/6;F(18+Math.cos(a)*14.6-1|0,18+Math.sin(a)*14.6-1|0,i%3?2:3,i%3?2:3,'#3a342a')}g.strokeStyle='#2a3a3a';g.lineWidth=2;g.beginPath();g.moveTo(18,18);g.lineTo(18,7);g.moveTo(18,18);g.lineTo(10,22);g.stroke();for(let i=0;i<40;i++){const a=R()*6.3,r=R()*12;p(18+Math.cos(a)*r|0,18+Math.sin(a)*r|0,'#ac9e7a')}F(17,17,3,3,'#8a6a2c')}));
+  // the sealed door: two leaves, and three sockets the shape of a sleeping face
+  T('k_rdoor',P(36,52,205,({g,F,P:p,R})=>{F(0,0,36,52,'#77736a');for(let i=0;i<260;i++)p(R()*36|0,R()*52|0,R()<.5?'#6a665e':'#868278');F(0,0,36,2,'#9a968a');F(0,0,2,52,'#8e8a7e');F(34,0,2,52,'#5a564e');F(17,0,2,52,'#2a2824');for(const x of[4,21]){F(x,4,11,1,'#5a564e');F(x,47,11,1,'#959184');F(x,4,1,44,'#5a564e');F(x+10,4,1,44,'#959184')}
+    for(const[x,y]of[[18,13],[9,30],[27,30]]){g.fillStyle='#96927f';g.beginPath();g.ellipse(x,y,6.4,7.4,0,0,6.3);g.fill();g.fillStyle='#2c2a26';g.beginPath();g.ellipse(x,y,5,6,0,0,6.3);g.fill();F(x-3,y-1,2,1,'#5a564c');F(x+1,y-1,2,1,'#5a564c');F(x-1,y+3,2,1,'#5a564c')}
+    for(const[x,y]of[[8,42],[9,41],[10,42],[26,42],[27,41],[28,42],[18,26],[17,27],[19,27],[18,28]])p(x,y,'#3a8a9a')}));
+  T('k_sock',P(12,14,206,({g,F})=>{g.clearRect(0,0,12,14);g.fillStyle='#2e8a98';g.beginPath();g.ellipse(6,7,5.6,6.6,0,0,6.3);g.fill();g.fillStyle='#a8f4ff';g.beginPath();g.ellipse(6,7,4.4,5.4,0,0,6.3);g.fill();F(3,5,2,2,'#1c5a68');F(7,5,2,2,'#1c5a68');F(5,9,2,1,'#1c5a68')}));
+  T('k_stair',P(34,50,207,({F})=>{F(0,0,34,50,'#0a0810');for(let i=0;i<6;i++){const y=48-i*5,k=1-i*.16;F(2+i,y,30-i*2,2,b3C('#7a7488',k));F(2+i,y+2,30-i*2,3,b3C('#3a3548',k))}F(12,10,10,8,'#3a2a5a');F(14,12,6,4,'#8a6ac8')}));
+  T('k_plate',P(20,20,208,({g,F,P:p,R})=>{F(0,0,20,20,'#8e887a');for(let i=0;i<60;i++)p(R()*20|0,R()*20|0,R()<.5?'#827c6e':'#9c968a');F(0,0,20,1,'#b4ae9c');F(0,19,20,1,'#5a564c');g.strokeStyle='#4c483e';g.strokeRect(2.5,2.5,15,15);g.fillStyle='#4c483e';g.beginPath();g.arc(10,10,5,0,6.3);g.fill();g.fillStyle='#d8ac48';g.beginPath();g.arc(10,10,2.4,0,6.3);g.fill()}));
+  T('k_plate1',P(20,20,208,({g,F})=>{F(0,0,20,20,'#8e887a');F(0,0,20,1,'#b4ae9c');g.strokeStyle='#7ae8ff';g.strokeRect(2.5,2.5,15,15);g.fillStyle='#3a9ab0';g.beginPath();g.arc(10,10,5.6,0,6.3);g.fill();g.fillStyle='#e8ffff';g.beginPath();g.arc(10,10,3,0,6.3);g.fill()}));
+  for(const[k,a,b,c]of[['k_lampP','#ff9cbc','#ffd4e2','#fff4f8'],['k_lampB','#58c8e8','#b4f0ff','#f0ffff']])T(k,P(8,11,213,({F})=>{F(0,0,8,11,'#3a3630');F(1,1,6,9,a);F(2,2,4,6,b);F(3,4,2,3,c)}));
+  T('k_petalf',P(8,8,210,({F,P:p,R})=>{F(0,0,8,8,'#eea4bc');for(let i=0;i<18;i++)p(R()*8|0,R()*8|0,R()<.5?'#f8c8d6':'#d8849e')}),1);T('k_red',P(8,16,211,({F,P:p,R})=>{F(0,0,8,16,'#a8443a');F(0,0,1,16,'#7a2c28');F(2,0,1,16,'#c45c4c');for(let i=0;i<12;i++)p(R()*8|0,R()*16|0,'#8a5a40')}),1);T('k_bronze',P(8,16,212,({F,P:p,R})=>{F(0,0,8,16,'#8a7440');F(1,0,2,16,'#c0a45c');F(6,0,2,16,'#5e5030');F(0,3,8,1,'#5e5030');F(0,12,8,1,'#d4b870');for(let i=0;i<10;i++)p(R()*8|0,R()*16|0,'#5a9a86')}),1);
+  for(const w of[0,1])T('k_face'+w,P(16,16,209,({F,P:p,R})=>{F(0,0,16,16,'#a09a8c');for(let i=0;i<50;i++)p(R()*16|0,R()*16|0,R()<.5?'#948e80':'#aca698');F(2,4,5,1,'#6e685c');F(9,4,5,1,'#6e685c');F(7,5,2,5,'#b8b2a2');F(7,10,2,1,'#6e685c');
+    if(w){for(const x of[3,10]){F(x,6,3,3,'#1c4a58');F(x,6,3,2,'#8af0ff');p(x+1,6,'#fff')}F(5,12,6,1,'#4a463c')}else{for(const x of[3,10]){F(x,7,3,1,'#4a463c');p(x-1,6,'#4a463c');p(x+3,6,'#4a463c')}F(6,12,4,2,'#4a463c')}}));
+}
+// ---- strokes
+const khRound=(M,t,x,z,prof)=>{for(let i=1;i<prof.length;i++)b3Prism(M,t,x,z,prof[i-1][0],Math.max(.01,prof[i][0]),prof[i-1][1],prof[i][1],{slope:prof[i-1][0]-prof[i][0]>1?1:0})};
+const khTuft=(M,x,h,z,w,t)=>{kbx(M,t||'k_hedge',x,z,w,w*.8,h,h+w*.45);kbx(M,t||'k_hedge',x+w*.2,z+w*.1,w*.55,w*.5,h+w*.45,h+w*.7)};
+// blossom lying in a drift: a few low heaps of pink
+const khFall=(M,x,h,z,w,d,seed)=>{const R=rng(seed);for(let i=0;i<w*d/60;i++){const a=x+(R()-.5)*w,b=z+(R()-.5)*d,q=2+R()*2.6;b3Q(M,'k_petalf',[a,h+.4,b+q],[a+q,h+.4,b+q],[a+q,h+.4,b],[a,h+.4,b],4,3,{ol:false,sh:1.05})}};
+const khWall=(M,run,x,z,c,p)=>{if(run!=='v')p(24,8,x,c);if(run==='v')p(8,24,x,c-5);if(run==='hv')p(8,16,x,c-12)};
+
+ktMore({
+  altar:{n:'Altar',g:'Stone & old',f(M,{x,z}){const c=z-9;kbx(M,'stoneD',x,c,32,17,0,3,{top:'stone'});kbx(M,'stone',x,c,22,10,3,13);for(const a of[-1,1])kbx(M,'k_marble',x+a*11.5,c,4,12,3,13);kbx(M,'k_marble',x,c,31,15,13,16.4);kbx(M,'k_petal',x,c,9,15.6,8.4,16.9,{});kbx(M,'k_gold',x,c+7.9,9,.4,8,9.4,{});p3Drum(M,'k_gold','k_petalf',x,c,2.4,5.4,16.9,20.4);for(const a of[-11,11])kcandle(M,x+a,c,16.4);khFall(M,x,3,c+7,28,4,11)}},
+  stonelamp:{n:'Stone lantern',g:'Light',f(M,{x,z,v}){const c=z-6,H=v===3?-5:0,t=v===1?'k_lampP':v===2?'k_lampB':'lantern';kbx(M,'stoneD',x,c,12,12,0,3);p3Drum(M,'stone',null,x,c,3.4,2.8,3,17+H);kbx(M,'stone',x,c,11,11,17+H,20+H);kbx(M,t,x,c,8,8,20+H,31+H,{sh:2.2});for(const a of[-1,1])for(const b of[-1,1])kbx(M,'stoneD',x+a*4.4,c+b*4.4,2,2,20+H,31+H);b3Hip(M,{x0:x-5,x1:x+5,z0:c-5,z1:c+5,H:31+H,rise:6,ov:2.4,tex:'stone',edge:'stoneD',th:2});kbx(M,'stone',x,c,3,3,36+H,40+H);kglow(M,x,25+H,c+5)},vs:4},
+  bell:{n:'Shrine bell',g:'Stone & old',f(M,{x,z}){const c=z-7;for(const a of[-1,1]){kbx(M,'stoneD',x+a*13,c,8,9,0,4);p3Beam(M,'k_red',[x+a*13.6,4,c],[x+a*12,41,c],4)}kbx(M,'k_red',x,c,30,3,31,34);kbx(M,'k_red',x,c,38,5,40,44);kbx(M,'stoneD',x,c,43,7,44,46.4);for(const a of[-1,1])kbx(M,'stoneD',x+a*21,c,4,7.4,45,48.4);p3Post(M,'p_rope',x,c,1.6,25,31);khRound(M,'k_bronze',x,c,[[7.4,8],[6.4,11],[5.8,19],[4.4,23],[.01,25.4]]);kbx(M,'k_gold',x,c+6.2,3,1,11,14);p3LogX(M,'p_bark','p_logE',x+9,x+20,13,c+8,1.8)}},
+  floorplate:{n:'Floor plate',g:'Stone & old',flat:1,f(M,{x,z,v}){const c=z-11;kbx(M,'stoneD',x,c,23,21,0,1);b3Box(M,'stone',x-10,x+10,1,v?1.4:3,c-9,c+9,{top:false});const h=v?1.4:3;p3Q(M,v?'k_plate1':'k_plate',[x-10,h,c+9],[x+10,h,c+9],[x+10,h,c-9],[x-10,h,c-9],{sh:v?1.8:1.5,ol:false});if(v)kglow(M,x,3,c)},vs:2},
+  runedoor:{n:'Rune door',g:'Stone & old',f(M,{x,z,v}){const c=z-20;p3BoxF(M,'stoneD','k_rdoor',x-18,x+18,0,52,c-3,c+2,{});kbx(M,'stone',x,c+4,42,9,0,2.4);[[0,39],[-9,22],[9,22]].slice(0,v).forEach(([a,h])=>{p3Q(M,'k_sock',[x+a-6,h-7,c+2.8],[x+a+6,h-7,c+2.8],[x+a+6,h+7,c+2.8],[x+a-6,h+7,c+2.8],{ref:[x,20,c-9],sh:1.9});kglow(M,x+a,h,c+3)})},vs:4},
+  gnomon:{n:'Sundial blade',g:'Stone & old',f(M,{x,z}){const c=z-9;p3Drum(M,'stoneD','stone',x,c,13,12,0,4);p3Drum(M,'stone','k_flag',x,c,9,8.4,4,7);const A=[x-9,7,c+3],B=[x+9,7,c-1],C=[x+7,43,c-3];for(const o of[1.4,-1.4])b3Face(M,'k_copper',[[A[0],A[1],A[2]+o],[B[0],B[1],B[2]+o],[C[0],C[1],C[2]+o]],[[0,0],[18,0],[16,36]],18,36,{ref:[x,20,c-o*20]});p3Beam(M,'k_gold',A,[C[0],C[1]+1,C[2]],3);p3Beam(M,'k_copper',B,C,2.6);khTuft(M,x-7,4,c+8,5)}},
+  sleeper:{n:'Sleeping stone',g:'Stone & old',f(M,{x,z,v}){const c=z-9;khRound(M,'stone',x,c,[[9.4,0],[10.6,7],[10,19],[7.4,26],[3.4,29],[.01,30]]);p3Q(M,'k_face'+(v?1:0),[x-8,6,c+10],[x+8,6,c+10],[x+7,22,c+9.6],[x-7,22,c+9.6],{ref:[x,12,c-9],sh:v?1.25:1.05});khTuft(M,x-4,27,c-1,6);kbx(M,'k_turf',x-8,c+6,7,6,0,3);kbx(M,'k_turf',x+8,c+4,6,6,0,2);if(v)kglow(M,x,16,c+11)},vs:2},
+  fallencol:{n:'Fallen column',g:'Stone & old',f(M,{x,z,v}){const c=z-8;p3LogX(M,'k_marble','stoneD',x-24,x-3,5,c,5);p3LogX(M,'k_marble','stoneD',x-1,x+14,4.6,c+2,5);kbx(M,'stone',x+20,c+1,10,12,0,8);khTuft(M,x-14,9,c,6);kbx(M,'k_turf',x-2,c+7,18,5,0,2);if(v)kbx(M,'stone',x-26,c+4,6,6,0,5)},vs:2},
+  moongate:{n:'Moon gate',g:'Stone & old',f(M,{x,z}){const c=z-7,N=18,h0=29,r0=37,r1=46,a0=-.62,P=(t,r,q)=>[x+Math.cos(t)*r,h0+Math.sin(t)*r,c+q];for(let i=0;i<N;i++){const t=a0+(Math.PI-2*a0)*i/N,u=a0+(Math.PI-2*a0)*(i+1)/N,w=(u-t)*r1,re=[x,h0,c],k=i%2?.95:1.05;
+      for(const q of[5,-5])b3Q(M,'stone',P(t,r0,q),P(u,r0,q),P(u,r1,q),P(t,r1,q),w,9,{ref:[x,h0,c-q*9],k});b3Q(M,'stone',P(t,r1,5),P(u,r1,5),P(u,r1,-5),P(t,r1,-5),w,10,{ref:re});b3Q(M,'stoneD',P(t,r0,5),P(u,r0,5),P(u,r0,-5),P(t,r0,-5),w,10,{sh:.55})}
+    for(const s of[-1,1]){kbx(M,'stoneD',x+s*45,c,20,15,0,6,{top:'stone'});kbx(M,'stone',x+s*48,c,13,11,6,24);kbx(M,'k_marble',x+s*48,c,16,14,24,27);kbx(M,'stone',x+s*48,c,6,6,27,33)}
+    kbx(M,'k_gold',x,c,9,12,h0+r1-1,h0+r1+4);const R=rng(17);for(let i=0;i<22;i++){const t=.5+R()*1.9,s=3+R()*5;const p=P(t,r1-1+R()*3,(R()-.4)*8);kbx(M,R()<.62?'k_petalf':'k_hedge',p[0],p[2],s,s*.8,p[1]-s*.3,p[1]+s*.4)}for(let i=0;i<7;i++){const t=1.2+R()*1.6,p=P(t,r0,5.4),l=6+R()*10;kbx(M,'k_petalf',p[0],p[2],2.2,2,p[1]-l,p[1]+2)}}},
+  gardenwall:{n:'Garden wall',g:'Runs',run:1,f(M,{x,z,run,v}){const c=z-7,R=rng(31+(v||0)*7+(run==='v'?3:0));khWall(M,run,x,z,c,(w,d,X,Z)=>{const side=d>w;if(!v){kbx(M,'stone',X,Z,w,d,0,20);kbx(M,'stoneD',X,Z,w+(side?1.6:0),d+(side?0:1.6),0,4);kbx(M,'k_petal',X,Z,w+(side?4:0),d+(side?0:4),20,22.4);kbx(M,'k_petal',X,Z,w-(side?3:0),d-(side?0:3),22.4,25);if(run!=='v'&&R()<2)khTuft(M,X-6,3,Z+5.5,6);return}
+      kbx(M,'stoneD',X,Z,w+(side?1.6:0),d+(side?0:1.6),0,4);const n=4,L=(side?d:w)/n;for(let i=0;i<n;i++){const h=5+R()*(v===1?9:4.5),q=-(side?d:w)/2+L*(i+.5);kbx(M,'stone',X+(side?0:q),Z+(side?q:0),side?w:L,side?L:d,4,h);if(R()<.4)khTuft(M,X+(side?0:q),h,Z+(side?q:0),5)}for(let i=0;i<2;i++)kbx(M,'stone',X+(R()-.5)*18,Z+(side?0:7)+(side?6:0)*R(),4+R()*3,4,0,2.4+R()*2)});
+    if(run==='hv'){kbx(M,'stone',x,c,12,12,0,v?14:26);kbx(M,v?'stone':'k_petal',x,c,15,15,v?14:26,v?16:29)}},vs:3}});
+
+// ---- the great pieces, built whole
+// the Petal Shrine: a round temple on three steps, eight columns, a roof of petal tiles, and the Morning's own face inside
+B3KIND.rotunda=function(M,f){const cx=(f.x0+f.x1)/2,zc=f.z1-50,S=[[50,0],[45,4],[40,8]];M.ref=[cx,40,zc];
+  S.forEach(([r,h],i)=>{b3Prism(M,'stone',cx,zc,r,r-.6,h,h+4);b3OctLid(M,i<2?'stone':'k_flag',cx,zc,r-.6,h+4)});
+  const fl=12,top=58;for(let i=0;i<8;i++){const a=B3OCT[i],x=cx+Math.cos(a)*34,z=zc+Math.sin(a)*34;kbx(M,'stone',x,z,8,8,fl,fl+3);p3Drum(M,'k_marble',null,x,z,3.3,2.8,fl+3,top-3);kbx(M,'k_gold',x,z,6.4,6.4,top-4.4,top-3);kbx(M,'k_marble',x,z,8.4,8.4,top-3,top)}
+  b3Prism(M,'k_marble',cx,zc,39,39,top,top+5);b3Prism(M,'k_gold',cx,zc,40,40.4,top+5,top+7);
+  khRound(M,'k_petal',cx,zc,[[44,top+6],[35,top+13],[24,top+20],[13,top+26],[6.6,top+29]]);p3Drum(M,'k_marble',null,cx,zc,5.6,5,top+28,top+33);khRound(M,'k_petal',cx,zc,[[8.4,top+32],[4.4,top+37],[.01,top+41]]);
+  for(const q of[1,-1])p3Q(M,'k_sun',[cx-8,top+38,zc+q],[cx+8,top+38,zc+q],[cx+8,top+54,zc+q],[cx-8,top+54,zc+q],{ref:[cx,top,zc-q*9],ol:false,sh:1.35});
+  // the Morning: a gold sun on a plinth, with candles at its foot
+  kbx(M,'stone',cx,zc-6,18,13,fl,fl+5);kbx(M,'k_marble',cx,zc-6,22,16,fl+5,fl+7);p3Q(M,'k_sun',[cx-15,fl+6,zc-4],[cx+15,fl+6,zc-4],[cx+15,fl+36,zc-4],[cx-15,fl+36,zc-4],{ref:[cx,30,zc-30],ol:false,sh:1.6});kglow(M,cx,fl+21,zc);
+  for(const a of[-9,9]){kcandle(M,cx+a,zc+1,fl+7);kcandle(M,cx+a*1.7,zc+14,fl)}khFall(M,cx,4,zc+44,60,6,5);khFall(M,cx,12,zc+20,50,22,6)};
+// the Dial House: the dial-keepers' stone porch, a stopped face over the door, and a green copper dome sinking into its own turf
+B3KIND.dialhouse=function(M,f){const cx=f.dx,{x0,x1,z0,z1}=f,zm=(z0+z1)/2,H=66;M.ref=[cx,32,zm];
+  b3Box(M,'stoneD',x0-2,x1+2,0,6,z0-2,z1+1.5,{top:'stone'});b3Walls(M,'stone',x0+3,x1-3,6,H,z0+2,z1-1);
+  for(let i=0;i<6;i++){const x=x0+7+(x1-x0-14)*i/5;if(Math.abs(x-cx)<24)continue;kbx(M,'k_marble',x,z1,9,7,6,10);kbx(M,'k_marble',x,z1,6.4,5,10,H-5);kbx(M,'k_marble',x,z1,9.4,7,H-5,H)}
+  for(const s of[-1,1]){kbx(M,'k_marble',cx+s*23,z1+1,9,9,0,58);kbx(M,'stone',cx+s*23,z1+1,11,11,0,7);kbx(M,'k_rune',cx+s*23,z1+5.8,6,.8,20,44,{sh:1.1})}
+  kbx(M,'k_marble',cx,z1+1,58,10,58,65);p3Q(M,'k_stair',[cx-18,2,z1+.6],[cx+18,2,z1+.6],[cx+18,56,z1+.6],[cx-18,56,z1+.6],{ref:[cx,20,z0],sh:1.3});M.door=[cx,z1,2,36,54];
+  b3Box(M,'stone',x0-1,x1+1,H,H+5,z0-1,z1+3,{top:'k_turf'});b3GableZ(M,{x0:cx-34,x1:cx+34,z0:z1-20,z1:z1+4,H:H+4,rise:26,ov:3,ovz:2,noBackOv:1,tex:'slate',gtex:'stone',edge:'k_marble',th:4});p3Q(M,'k_dialf',[cx-10,H+4.4,z1+4.8],[cx+10,H+4.4,z1+4.8],[cx+10,H+24,z1+4.8],[cx-10,H+24,z1+4.8],{ref:[cx,H,zm],sh:1.15,ol:false});
+  // the dome behind, on a low drum, one panel fallen in
+  const zc=zm-4,R=31;b3Prism(M,'stone',cx,zc,R+1,R,H+4,H+13);let p=R+1,h=H+13;for(let i=1;i<=5;i++){const a=i*Math.PI/10,q=Math.max(.01,(R+1)*Math.cos(a)),y=H+13+30*Math.sin(a);b3Prism(M,'k_copper',cx,zc,p,q,h,y,{slope:1});p=q;h=y}p3Post(M,'k_gold',cx,zc,1.6,h-2,h+9);p3Beam(M,'k_gold',[cx-7,h+3,zc],[cx+8,h+8,zc],1.6);
+  // what grows on it
+  const Rr=rng(23);for(let i=0;i<16;i++){const s=i%2?1:-1,x=cx+s*(38+Rr()*44);khTuft(M,x,H+5,z0+8+Rr()*(z1-z0-10),6+Rr()*6,Rr()<.3?'k_petalf':'k_hedge')}for(let i=0;i<12;i++){const x=cx+(i%2?1:-1)*(33+Rr()*44),l=8+Rr()*22;kbx(M,'k_hedge',x,z1+2,3+Rr()*4,2.4,H+4-l,H+5);if(Rr()<.5)kbx(M,'k_petalf',x+1,z1+3.4,2.6,1.4,H-l*.6,H-l*.6+2.4)}
+  for(const s of[-1,1]){b3Box(M,'k_turf',s<0?x0-9:x1-3,s<0?x0+3:x1+9,0,16,z0,z1-14,{});b3Box(M,'k_turf',s<0?x0-15:x1+2,s<0?x0-3:x1+15,0,7,z0+4,z1-6,{})}};
+Object.assign(KTGREAT,{rotunda:{n:'The Petal Shrine',sz:[5,5,0]},dialhouse:{n:'The Dial House',sz:[7,3,0]}});
 
 const KTMAN='data:image/png;base64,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';

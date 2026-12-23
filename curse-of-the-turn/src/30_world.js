@@ -32,14 +32,14 @@ function loadMap(id,at,keepParty){
     if(g.spr==='fence')props.push({img:FENCE,kind:'fence',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0,flat:1});
     if(g.spr==='crate')props.push({img:CRATE,kind:'crate',x:TX(x),y:FY(y)+1,tx:x,ty:y,ph:0});
     if(g.mon){const mid='m'+(mi++);if(!st.dead[mid]){const m=spawn(g.mon,x,y,g.elite);m.mid=mid;m.pack=g.pack||null;m.unique=g.unique}}
-    if(g.prop){const p={img:g.prop.pick&&!plan?g.prop.pick(x,y):g.prop.img,kind:g.prop.kind,x:TX(x)+(g.prop.dx||0),y:FY(y)+1+(g.prop.dy||0),tx:x,ty:y,ph:r0()*6,pid:'p'+x+'_'+y,solid:g.prop.solid,big:g.prop.big,anim:g.prop.anim};if(g.prop.m3o)p.m3o=g.prop.m3o;
+    if(g.prop){const p={img:g.prop.pick&&!plan?g.prop.pick(x,y):g.prop.img,kind:g.prop.kind,x:TX(x)+(g.prop.dx||0),y:FY(y)+1+(g.prop.dy||0),tx:x,ty:y,ph:r0()*6,pid:'p'+x+'_'+y,solid:g.prop.solid,big:g.prop.big,anim:g.prop.anim};if(g.prop.m3o){p.m3o=g.prop.m3o;p.m3k=g.prop.m3k}
       if(st.used[p.pid])p.used=1;(g.prop.flat?fprops:props).push(p);if(g.prop.solid)map[y][x]=5;if(g.prop.lamp)lamps.push({x:TX(x),y:FY(y)-(g.prop.lh||20),k:g.prop.lamp,tx:x,ty:y,r:g.prop.r||4})}
     if(g.exit)exits.push(Object.assign({x,y},g.exit));
     if(g.chest){const cid='c'+x+'_'+y;if(!st.open[cid])items.push(Object.assign({k:'chest',x,y,cid},g.chest))}
     if(g.item){const tid='t'+x+'_'+y;if(!st.took[tid])items.push(Object.assign({x,y,tid},g.item))}
     if(g.hole)items.push(Object.assign({k:'hole',x,y},g.hole));
     if(g.lamp)lamps.push({x:TX(x),y:TY(y)-10,k:g.lamp,tx:x,ty:y,r:g.r||4})}
-  if(!plan)for(const p of props.concat(fprops))if(p.m3o&&P3RUN.has(p.kind)){const q=Object.assign({},p.m3o,{run:p3Run(p)});p.img=()=>ktPic('p',p.kind,q)||S.pile}
+  if(!plan)for(const p of props.concat(fprops))if(p.m3o&&P3RUN.has(p.m3k||p.kind)){const q=Object.assign({},p.m3o,{run:p3Run(p)});p.img=()=>ktPic('p',p.m3k||p.kind,q)||S.pile}
   for(const b of def.bld||[]){const img=typeof b.s==='string'?S[b.s]:b.s,im=Array.isArray(img)?img[0]:img,wt=b.w||Math.max(1,Math.round((im.width-6)/TW)),dep=b.dep||2,x0=b.x-Math.floor((wt-1)/2);
     const o=Object.assign({img,x0,y0:b.y-dep+1,wt,dep,px:TX(b.x)+(wt%2?0:12)+(b.dx||0),py:FY(b.y)+3+(b.dy||0)},b);if(b.m3&&!plan&&typeof bld3Sprite==='function'){const sp=bld3Sprite(o);if(sp)o.img=sp}o.doorX=o.m3M?TX(o.x):o.px;bldgs.push(o);
     for(let y=o.y0;y<=b.y;y++)for(let x=x0;x<x0+wt;x++)if(inb(x,y))map[y][x]=4;
@@ -100,6 +100,7 @@ function buildLayerNow(){const W=MW*TW,Hh=MH*TH;layer=document.createElement('ca
     if(!nat){if(y>0&&map[y-1][x]===1){g.fillStyle='rgba(0,0,0,.38)';g.fillRect(X,Y,TW,4);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(X,Y+4,TW,4)}
       if(x>0&&map[y][x-1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y,3,TH)}if(x<MW-1&&map[y][x+1]===1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X+TW-3,Y,3,TH)}}
     if(map[y][x]===2){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(X+12,Y+14,13,6,0,0,6.283);g.fill()}}
+  if(cur.ground)cur.ground(g);
   bakeDetail(g);
   if(!nat)wallRows=bakeWallsBuilt(W)}
 

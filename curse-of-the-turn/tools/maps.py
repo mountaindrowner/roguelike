@@ -128,36 +128,90 @@ rows=g.rows()
 OUT['road']=rows
 
 # ---------------- Petalfall Grove ----------------
-r=random.Random(21); g=G(46,34,',')
-g.scatter('.',.15,r)
-g.border('T',2,r,2)
-g.path([(45,16),(30,16),(24,12),(12,10)],'=')
-g.path([(24,12),(23,19)],'=')
-g.rect(6,4,15,12,'.')                 # shrine clearing
-g.set(10,6,'Y')                       # the petal shrine
-for (x,y) in [(7,5),(13,5)]: g.set(x,y,'l')
-g.ell(36,7,5,3,'~'); g.set(34,7,'y'); g.set(37,6,'y'); g.set(31,9,'r'); g.set(40,9,'r')
-g.set(38,25,'O')                      # fairy ring
-g.rect(34,22,42,28,'.')
-# the Garden of Sleeping Stones
-g.rect(13,19,33,31,'#'); g.rect(14,20,32,30,'.')
-g.rect(22,19,24,19,'.')               # gate in
-for (x,y) in [(18,23),(28,23),(23,26),(17,28),(29,28)]: g.set(x,y,'#')
-for (x,y) in [(16,22),(30,22),(23,29)]: g.set(x,y,'P')
-g.set(23,30,'.'); g.rect(22,31,24,31,'#')
-g.set(23,31,'D')                      # the sealed rune door to the Sunken Dial
-g.set(23,32,'H'); g.rect(21,32,25,33,'.'); g.set(23,32,'H')
-g.set(31,20,'U')                      # the waking bell
-for (x,y) in [(5,20),(7,24),(4,27),(9,15)]: g.set(x,y,'j')   # standing stones
-g.set(6,28,'u'); g.set(5,26,'s')      # the lost goat's patch
-g.rect(36,12,42,18,','); g.set(39,14,'1'); g.set(41,16,'2'); g.set(37,17,'3')   # wolf pack
-g.set(8,17,'4')                       # champion
-g.set(27,7,'5'); g.set(20,5,'6')
-for (x,y) in [(18,14),(30,20),(11,22)]: g.set(x,y,'p')
+# the shrine glade (north-west), Ashlow's house and orchard, the pond (north-east) and its brook, wolf wood (east),
+# the stone garden, which is one great sundial (middle), and Sorrel's camp by the standing stones (south-west).
+# Trees by where they grow: T blossom, C weeping cherry, W willow by water, V wolf wood, A orchard, X wisteria, S stopped trees
+r=random.Random(21); g=G(46,44,',')
+g.scatter('.',.22,r)
+g.border('T',2,r,1)
+g.ell(37,7,5.4,3.3,'~')
+def line(pts,rad,c,only=None):
+    for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+        n=int(max(abs(x1-x0),abs(y1-y0))*4)+1
+        for i in range(n+1):
+            cx,cy=x0+(x1-x0)*i/n,y0+(y1-y0)*i/n
+            for y in range(int(cy)-2,int(cy)+4):
+                for x in range(int(cx)-2,int(cx)+4):
+                    if (x-cx)**2+(y-cy)**2<=rad*rad and g.ok(x,y) and (only is None or g.g[y][x] in only): g.g[y][x]=c
+line([(34.5,9),(32,11.5),(32.5,15),(34.5,18),(35.3,22),(34.8,27),(35.4,31),(34.4,35),(33.6,39),(34.2,43)],.95,'~')
+g.path([(45,16),(39,16),(38,15),(27,15),(25,14),(12,14),(10,13),(10,9)],'=')
+g.path([(39,16),(39,20),(38,22),(38,29),(37,31),(37,34),(23,34)],'=')
+g.path([(23,34),(12,34),(10,32),(10,14)],'=')
+g.path([(19,14),(19,9)],'='); g.path([(23,34),(23,32)],'=')
+g.path([(37,15),(37,9)],'=')
+for y in range(g.h):
+    for x in range(g.w):
+        if g.g[y][x]=='b': g.g[y][x]='N'
+for y in (8,9,10): g.set(37,y,'J')
+# the shrine glade
+g.ell(10,9,6.3,4.4,'.',(',','T')); g.rect(7,3,13,6,'.')
+for (x,y) in [(7,8),(13,8),(8,11),(12,11),(9,13),(11,13)]: g.set(x,y,'l')
+g.set(10,8,'Y')
+for (x,y) in [(4,6),(16,5),(4,11),(16,12)]: g.set(x,y,'C')
+# Ashlow's house, garden and orchard
+g.rect(17,6,26,11,'.')
+for (x,y) in [(24,6),(26,6)]: g.set(x,y,'B')
+g.set(16,9,'w'); g.set(22,9,'z')
+for (x,y) in [(24,3),(27,4),(29,7),(28,10),(22,4)]: g.set(x,y,'A')
+g.set(26,9,'5'); g.set(20,3,'6')
+# the pond
+for (x,y) in [(35,6),(39,5),(40,8),(35,8)]: g.set(x,y,'y')
+g.set(39,9,'q')
+for (x,y) in [(31,5),(43,6),(42,10)]: g.set(x,y,'W')
+for (x,y) in [(32,8),(41,9),(33,10),(41,5)]: g.set(x,y,'r')
+g.set(38,12,'h')
+# the stone garden: a sundial inside a wall; the Dial House closes its north side, the moon gate opens its south
+g.rect(13,19,33,31,'G'); g.rect(14,20,32,30,'.')
+for x in range(13,34):
+    if x not in (21,22,23,24,25): g.set(x,31,'g' if (x*7)%3 else 'k')
+for y in (22,23,27): g.set(33,y,'g')
+for y in (24,25): g.set(13,y,'k')
+g.rect(21,31,25,31,'.'); g.set(23,31,'M'); g.set(21,31,'%'); g.set(25,31,'%')
+g.rect(20,16,26,18,'.'); g.rect(20,19,26,19,'.')
+for x in (20,26): g.set(x,19,'G')
+g.set(21,19,'c'); g.set(25,19,'c'); g.set(23,19,'D'); g.set(23,18,'H')
+g.set(23,24,'I')                      # the sundial's blade
+for (x,y,c) in [(18,27,'n'),(28,27,'n'),(17,22,'n'),(29,22,'m')]: g.set(x,y,c)
+for (x,y) in [(16,28),(30,28),(23,21)]: g.set(x,y,'P')
+g.set(31,30,'U')                      # the waking bell
+for (x,y) in [(14,21),(32,20),(14,30),(32,26)]: g.set(x,y,'S')
+# before the gate
+for (x,y) in [(20,33),(26,33)]: g.set(x,y,'s')
+for (x,y) in [(17,33),(29,32),(14,37),(31,37)]: g.set(x,y,'X')
+g.set(18,36,'F'); g.set(29,36,'F')
+# standing stones, and the camp
+for (x,y) in [(6,17),(3,19),(8,19),(3,22),(7,23)]: g.set(x,y,'j')
+g.set(5,20,'4')
+g.set(4,28,'t'); g.set(6,29,'f'); g.set(3,30,'b'); g.set(7,31,'e'); g.set(6,30,'.'); g.set(6,28,'u'); g.set(5,26,'$')
+# wolf wood
+g.set(41,13,'1'); g.set(42,19,'2'); g.set(37,20,'3')
+g.ell(41,29,2.6,2.2,'.',(',','T')); g.set(41,29,'O')
+g.rect(40,21,43,24,'.')
+for (x,y) in [(18,15),(30,30),(12,23)]: g.set(x,y,'p')
 for y in range(15,18): g.set(45,y,'E')
-def avoid(x,y): return near(g,x,y,'=.~#PDHUYlOjus123456pE',1)
-g.scatter('T',.10,r,on=(',',),avoid=avoid)
-g.scatter('v',.03,r,on=(',',),avoid=avoid)
+def avoid(x,y): return near(g,x,y,'=~NJHUYlOjtfeubzwBMcsh123456$pE%',1) or 13<=x<=33 and 15<=y<=31 or 7<=x<=13 and y<=9 or 9<=x<=36 and 33<=y<=38 or 38<=x<=43 and 20<=y<=27 or 2<=x<=9 and 27<=y<=33 or any(g.get(x+a,y-b) in '=N' for a in (-1,0,1) for b in (2,3))   # a tree just below a path would hide it
+def wood(x0,y0,x1,y1,p):               # thicker wood, where the place wants it
+    g.scatter('T',p,r,on=(',','.'),avoid=lambda x,y:not(x0<=x<=x1 and y0<=y<=y1) or avoid(x,y))
+wood(36,17,43,41,.3); wood(2,39,33,41,.3); wood(2,35,8,39,.3); wood(17,2,34,4,.22); wood(2,11,8,15,.3); wood(2,31,8,34,.3); wood(38,11,44,14,.2)
+g.scatter('T',.1,r,on=(',',),avoid=avoid)
+g.scatter('v',.035,r,on=(',',),avoid=avoid)
+for y in range(g.h):
+    for x in range(g.w):
+        if g.g[y][x]!='T': continue
+        if x>=35 and y>=18: g.g[y][x]='V'
+        elif near(g,x,y,'~',2) and r.random()<.5: g.g[y][x]='W'
+        elif x<=17 and y<=13 and r.random()<.3: g.g[y][x]='C'
+        elif 12<=x<=33 and y>=32 and r.random()<.35: g.g[y][x]='X'
 OUT['grove']=g.rows()
 
 # ---------------- The Capwood ----------------
@@ -249,7 +303,11 @@ OUT['inn']=[
 '#....x......x..l.#',
 '#........dd......#',
 '########....######']
-import os
+import os,sys
+# `python3 tools/maps.py grove` repaints only the places named: some of the others have been changed by hand since
+if len(sys.argv)<2: sys.exit('name the places to repaint: '+' '.join(OUT))
+OLD=json.loads(open('src/69_rows.js').read().split('const ROWS=')[1].rstrip().rstrip(';'))
+OUT={k:(OUT[k] if k in sys.argv[1:] or k not in OLD else OLD[k]) for k in list(OLD)+[k for k in OUT if k not in OLD]}
 os.makedirs('src',exist_ok=True)
 with open('src/69_rows.js','w') as f:
     f.write('// generated by tools/maps.py: the handmade maps as glyph rows\nconst ROWS='+json.dumps(OUT,indent=0)+';\n')

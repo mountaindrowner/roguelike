@@ -39,18 +39,8 @@ road:{id:'road',name:'The Petal Road',sub:'South of Tumbledown',bio:'blossom',ti
  firstVisit(){prologue()}
 },
 
-// ---------------- Petalfall Grove ----------------
-grove:{id:'grove',name:'Petalfall Grove',sub:'West of Tumbledown',bio:'blossom',tier:2,key:2,rows:ROWS.grove,
- legend:{E:exitTo('town','west'),Y:pr(shrine,'shrine',{anim:1,lamp:'p',lh:18,r:4,big:1}),l:LAMP(blueLamp,{lamp:'p'}),y:fl(LILY,'lily'),r:fl(REEDS,'reeds'),O:fl(FRING,'ring'),
-  P:fl(PLATE,'plate'),D:pr(runeDoor,'sealdoor'),H:{hole:{to:'dial'}},U:pr(PEDESTAL[0],'bell'),j:pr(standStone,'stone'),u:{},s:{item:{k:'gold',v:14}},
-  '1':mon('wolf',{pack:'gw'}),'2':mon('wolf',{pack:'gw'}),'3':mon('wolf',{pack:'gw'}),'4':mon('wolf',{elite:1,unique:1}),'5':mon('rat'),'6':mon('bat'),
-  p:{item:{k:'mat',m:'petal'}},v:pr(paleBush,'bush')},
- spawns:{start:[43,16],east:[43,16]},wisps:6,
- sync(){const d=props.find(p=>p.kind==='sealdoor');if(d&&flags.stones_done){props=props.filter(p=>p!==d);map[d.ty][d.tx]=0}
-  for(const p of fprops)if(p.kind==='plate')p.img=npcs.some(n=>n.def.puzzle&&n.x===p.tx&&n.y===p.ty)?PLATE_ON:PLATE},
- onLoad(){this.sync()},
- onWait(){stonesStep()},
- firstVisit(){later(1,()=>tockSay('Petalfall Grove. The petals here never finish falling. Sister Ashlow keeps a shrine somewhere to the north-west. Mind the wolves: they hunt in packs, and packs wake together.'))}},
+// ---------------- Petalfall Grove (what stands in it is in 90l_grove.js) ----------------
+grove:{id:'grove',name:'Petalfall Grove',sub:'West of Tumbledown',bio:'blossom',tier:2,key:2,rows:ROWS.grove,legend:{},spawns:{start:[43,16],east:[43,16]},wisps:6},
 
 // ---------------- The Capwood ----------------
 capwood:{id:'capwood',name:'The Capwood',sub:'East of Tumbledown',bio:'shroom',tier:3,key:3,dim:.42,rows:ROWS.capwood,
@@ -147,8 +137,10 @@ function tollingTick(){const open=gateOpen();for(const p of props){if(p.kind!=='
     if(!entAt(p.tx,p.ty)){map[p.ty][p.tx]=5;p.img=GATE[0];if(vis[p.ty][p.tx]){SFX.slam();ftext(TX(p.tx),TY(p.ty)-26,'SLAM','#ff8a7a',.7,.8)}}}}}
 
 // ================= the Sleeping Stones: they move only while you wait =================
-const STONES=[{id:'st1',x:19,y:25},{id:'st2',x:27,y:25},{id:'st3',x:23,y:21}];
-const PLATES=[[16,22],[30,22],[23,29]];
+const STONES=[{id:'st1',x:19,y:25},{id:'st2',x:27,y:25},{id:'st3',x:23,y:29}];
+const PLATES=[[16,28],[30,28],[23,21]];
+// where a stone stands. The garden was turned round (its door is on the north side now), so a stone woken before that moves to the plate it is on today
+function stoneAt(s){const f=flags[s.id];if(!f)return[s.x,s.y];if(!PLATES.some(p=>p[0]===f[0]&&p[1]===f[1]))f[1]=50-f[1];return f}
 function stonesStep(){if(flags.stones_done)return;const L=P;let moved=0;
   for(const n of npcs){if(!n.def.puzzle||flags[n.id])continue;const dx=L.x-n.x,dy=L.y-n.y;if(!dx&&!dy)continue;
     const h=dx?[n.x+Math.sign(dx),n.y]:null,v=dy?[n.x,n.y+Math.sign(dy)]:null,opts=Math.abs(dx)>=Math.abs(dy)?[h,v]:[v,h];

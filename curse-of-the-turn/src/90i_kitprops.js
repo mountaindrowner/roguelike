@@ -95,8 +95,9 @@ const KTOLD={stall:['Market stall','Market & work'],cart:['Cart','Market & work'
   pot0:['Flower pot','Stores'],scare:['Scarecrow','Market & work'],barricade:['Barricade','Water & camp'],tollgate:['Toll gate','Water & camp'],fence:['Rail fence','Runs']};
 for(const k in KTPROP){const o=KTPROP[k];if(P3KIND[k])throw new Error('library name taken: '+k);P3KIND[k]=o.f;if(o.run)P3RUN.add(k)}
 
-// a library thing for a place's legend. solid unless it lies flat; its flat-camera picture is taken from the same model
-function ktProp(k,o){o=o||{};const K=KTPROP[k]||{},q=Object.assign({},o),fall=S.pile;return{prop:Object.assign({kind:k,solid:K.flat?0:1,m3o:{v:o.v||0,rot:o.rot||0,dye:o.dye||null},img:()=>ktPic('p',k,q)||fall},o.solid!=null?{solid:o.solid}:{},o.lamp?{lamp:o.lamp,lh:o.lh,r:o.r}:{})}}
+// a library thing for a place's legend. as:'shrine' gives it that thing's part in the game (what a click says and does), whatever it looks like.
+// solid unless it lies flat; its flat-camera picture is taken from the same model
+function ktProp(k,o){o=o||{};const K=KTPROP[k]||{},q=Object.assign({},o),fall=S.pile;return{prop:Object.assign({kind:o.as||k,m3k:k,big:o.big,dx:o.dx,dy:o.dy,solid:K.flat?0:1,m3o:{v:o.v||0,rot:o.rot||0,dye:o.dye||null},img:()=>ktPic('p',k,q)||fall},o.solid!=null?{solid:o.solid}:{},o.lamp?{lamp:o.lamp,lh:o.lh,r:o.r}:{})}}
 // ---- pictures of models: for the flat camera and for the library page. One per look, kept; however many stand about
 const KTPICS=new Map();
 function ktPlace(t,k,o){o=o||{};if(!b3Init())return null;if(t==='h'){const r=o.r||KTHOUSE[k],w=r.w*TW,d=r.dep*TH*B3.k,f={cx:0,dx:o.ddx!=null?o.ddx:r.w%2?0:-12,x0:-w/2+3,x1:w/2-3,z1:-3,z0:-d+4,flip:0,r};return b3Place(b3Mesh(['kit',r.w,f.z0,f.dx,0,ktKey(r)].join('|'),B3KIND.kit,f),0,0,o.rot,b3Dyes(r.dye))}
@@ -144,4 +145,6 @@ function ktCypress(seed,w,h,pal){pal=pal||KTLEAF.cypress;const R=rng(seed*421+h)
     for(let k=0;k<3;k++){const bx=cx+(R()-.5)*rx*1.2,by=y+(R()-.5)*ry,br=rx*.42;sdPut(F,bx-br-1,by-br*1.5-1,bx+br+2,by+br*1.5+2,sdBump(bx,by,br,br*1.4,2,.5),-1,'add')}parts.push({F,w:.15+t*.6,ph:t*2,gph:-t})}
   const sh=tshade('leaf',seed);sh.ramps[0]=pal.leaf;sh.part.outline=pal.ol;return depthRig(W,H,trunk,parts,sh,{tc:Math.round(cx),hw:2,tt:base-8})}
 // a kind, or a mix of kinds, for a map glyph:  't':ktTree('oak','oak','birch')
-const KTMIX=new Map();function ktTree(...ks){const key=ks.join('+');let g=KTMIX.get(key);if(!g){g=i=>KTTREE[ks[i%ks.length]].f(i);KTMIX.set(key,g)}return{m:2,tree:g}}
+// each kind has four individuals, painted once, whichever mixtures it turns up in
+const KTMIX=new Map(),KTONE=new Map();function ktOne(k,j){const q=k+j%4;let c=KTONE.get(q);if(!c)KTONE.set(q,c=KTTREE[k].f(j%4));return c}
+function ktTree(...ks){const key=ks.join('+');let g=KTMIX.get(key);if(!g){g=i=>ktOne(ks[i%ks.length],i/ks.length|0);KTMIX.set(key,g)}return{m:2,tree:g}}

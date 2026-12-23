@@ -119,7 +119,7 @@ const NPCS=[
   return{start:'a',a:{t:pick(['The sails turn on their own, you know. Wind never had to wait.','Slept nine hours last night. NINE.','Watch the toll road. Snag\'s lot have been getting bolder.'])}}}},
 
 // ---------------- Petalfall Grove ----------------
-{id:'ashlow',name:'Sister Ashlow',map:'grove',x:11,y:8,when:()=>!flags.joined_ashlow,spr:()=>look('tiefling'),still:1,talk(){
+{id:'ashlow',name:'Sister Ashlow',map:'grove',x:12,y:9,when:()=>!flags.joined_ashlow,spr:()=>look('tiefling'),still:1,talk(){
   return{start:'a',a:{t:'You walked here. Through the wolves. On purpose. How interesting.',o:[['Nettle sent me. I need to wake the king.','b'],['Who are you?','who']]},
    who:{t:'Sister Ashlow. I keep the Petal Shrine. The petals here fall from the last true morning, before the curse. I sweep them up. They fall again. It is very calming and I am going slightly mad.',go:'b'},
    b:{t:'Wake one of the Stilled? You\'d need a Wake-Petal: a petal that still REMEMBERS the morning. The old dial-keepers kept one, down in the Sunken Dial, beneath the stone garden to the south.',go:'c'},
@@ -130,7 +130,7 @@ const NPCS=[
    p:{who:'narr',t:'Turnip eats your sleeve. It was a good sleeve.',go:'a'},
    h:{who:'narr',t:'Turnip considers this. Then she trots off east, towards Tumbledown, eating a bush on the way.',do:()=>{flags.goat_found=1;qset('goat',1);const n=npcs.find(q=>q.id==='turnip');if(n){n.gone=1;burst(wx(n),wy(n),'#fff',16,60)}}}}}},
 {id:'turnip2',name:'Turnip the Goat',map:'town',x:13,y:25,when:()=>flags.goat_found,spr:()=>GOAT,wander:2,talk(){return{start:'a',a:{who:'narr',t:'Turnip is home, eating Pebble\'s fence. Everyone seems happy about this, even the fence.'}}}},
-...STONES.map((s,i)=>({id:s.id,name:'Sleeping Stone',map:'grove',at:()=>flags[s.id]||[s.x,s.y],puzzle:1,still:1,spr:()=>SSTONE[flags[s.id]?1:0],talk(){return{start:'a',a:{who:'narr',t:flags[s.id]?'This stone has found its plate. It snores, very faintly.':'A sleeping stone face. When you stand still and WAIT (Space), it shuffles one step toward you. It only moves while the world is still.'}}}})),
+...STONES.map((s,i)=>({id:s.id,name:'Sleeping Stone',map:'grove',at:()=>stoneAt(s),puzzle:1,still:1,spr:()=>ktPic('p','sleeper',{v:flags[s.id]?1:0})||SSTONE[flags[s.id]?1:0],talk(){return{start:'a',a:{who:'narr',t:flags[s.id]?'This stone has found its plate. It snores, very faintly.':'A sleeping stone face. When you stand still and WAIT (Space), it shuffles one step toward you. It only moves while the world is still.'}}}})),
 
 // ---------------- the Capwood ----------------
 {id:'rosecap',name:'Mother Rosecap',map:'capwood',x:23,y:5,spr:()=>ROSECAP_BIG,still:1,talk(){

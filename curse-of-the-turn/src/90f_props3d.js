@@ -151,7 +151,7 @@ const P3CLUT={barrel:1,keg:1,bucket:1,basket:1,sacks:1,wood:1,log:1,block:1,pot0
 // ---- making, keeping and drawing them ----
 // the model for a prop or a piece of clutter, or null; made once, the first time the 3D camera needs it
 function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.has(cur.id)||!b3Init())return null;
-  let kind=clut?P3CLUT[o.n]:o.kind;if(kind===1)kind=o.n;const fn=kind&&P3KIND[kind];if(!fn)return null;
+  let kind=clut?P3CLUT[o.n]:o.m3k||o.kind;if(kind===1)kind=o.n;const fn=kind&&P3KIND[kind];if(!fn)return null;
   const q3=o.m3o||{},f={x:0,z:0,s:o.flip?-1:1,v:q3.v||0};
   if(P3RUN.has(kind))f.run=p3Run(o);
   o.m3M=b3Place(b3Mesh('p|'+kind+'|'+f.s+'|'+(f.run||'')+'|'+f.v,fn,f),o.x,o.y*B3.k,q3.rot,b3Dyes(q3.dye));if(o.m3M&&KTPROP[kind])o.m3M.bare=1;o.p3=clut?'clut':'prop';return o.m3M}
