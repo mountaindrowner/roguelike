@@ -605,3 +605,17 @@ Decided 24 December 2026. All in `src/90n_watch.js`; Nell's lines are in `src/71
 - **After the Hour comes home** he is off the round and asleep. Lantern Night (C04) will need him to take the lantern back.
 - **Reading the register takes five hours**, so you come out of the hall at night.
 - **Sprites:** the watchman and his daughter, 29 PixelLab generations.
+
+## Inside: rooms and Knots in 3D
+
+The King's Hall, the Sleeping Turn, the Miller's House, and every Knot (the Mill Cellar, the Rat King's Court, the Sunken Dial, the Rot Below) now use the low 3D camera. Code: `src/90o_rooms.js`.
+
+- **Plans are untouched.** Walls are built from the map's own tiles. What blocks, and what you can walk on, is the same.
+- **A house is a stage set:** tall back and side walls, the front cut down to a sill, black outside. Each house is a row in `RMSET`: wall height, what the walls are made of, posts, windows, lamps, what hangs up.
+- **A Knot's walls step down toward the back.** One tile of wall buys 12 px of height, so a wall in front never hides more than a person's shins. Skins are in `RMK` (cellar stone, temple stone, rot).
+- **A wall one tile big is a broken pillar.**
+- **Light:** by day through the windows, by night from the fires. In a Knot, only from what is burning or carried. Inside, nothing grows moss: walls go smoky at the top and scuffed at the foot. Knots keep their damp.
+- **Darkness:** a wall is as dark as the floor in front of it (`rmVeil`).
+- **Way out in a Keeper's room** is short rungs, so no ladder stands in front of the Keeper.
+- **Speed:** models are repainted only when the camera has moved by a hundredth of a pixel. Before, a rounding wobble repainted them every frame.
+- Rat nests stay 2D, like plants. The flat camera still works, with the new floors.

@@ -30,7 +30,7 @@ function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
   C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);C3.bw=Math.min(cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(ch,Math.ceil(yb-yt+WH+m*2));
   // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
   c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
-  C3.main=ctx;c3Pad('G',true);ctx.fillStyle='#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
+  C3.main=ctx;c3Pad('G',true);ctx.fillStyle=cur.indoor||cur.dark?'#07050a':'#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
   const x0=Math.max(0,Math.floor(C3.bx/TW)-1),y0=Math.max(0,Math.floor(C3.by/TH)-1),x1=Math.min(MW-1,Math.ceil((C3.bx+C3.bw)/TW)+1),y1=Math.min(MH-1,Math.ceil((C3.by+C3.bh)/TH)+4);
   return[x0,y0,x1,y1]}
 function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement('canvas')}if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c}
@@ -51,7 +51,7 @@ function c3Cut(k,gradeFn){const id=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.global
   if(k==='G'){c3Pad(null);id();c3Proj('G');return}
   if(k==='A'){c3Pad('D',true);const c=ctx.canvas;id();ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);gradeFn(0,0,c.width,c.height);ctx.setTransform(1,0,0,1,-C3.bx,-C3.by);return}
   if(k==='D'){c3Pad('L',true);return}
-  if(k==='L'){c3Pad(null);id();if(typeof c3Shafts==='function')c3Shafts();
+  if(k==='L'){c3Pad(null);id();if(typeof c3Shafts==='function')c3Shafts();if(rmReady())rmBeams();
     ctx.globalCompositeOperation='multiply';c3Proj('D',true,4);ctx.globalCompositeOperation='lighter';c3Proj('L',true,3);
     if(C3.sg&&C3.sg.length){const im=glowOf('255,190,110');for(const[X,Y,a,s]of C3.sg){const w=16*s;ctx.globalAlpha=a;ctx.drawImage(im,X-w/2,Y-w/2,w,w)}C3.sg.length=0}
     id();c3Air()}}

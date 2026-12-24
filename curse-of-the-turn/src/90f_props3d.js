@@ -156,8 +156,8 @@ function p3Get(o,clut){if(o.m3M!==undefined)return o.m3M;o.m3M=null;if(!C3MAPS.h
   if(P3RUN.has(kind))f.run=p3Run(o);
   o.m3M=b3Place(b3Mesh('p|'+kind+'|'+f.s+'|'+(f.run||'')+'|'+f.v,fn,f),o.x,o.y*B3.k,q3.rot,b3Dyes(q3.dye));if(o.m3M&&KTPROP[kind])o.m3M.bare=1;o.p3=clut?'clut':'prop';return o.m3M}
 // drawn in the 3D camera's stack, once the model is on screen: the grass at its foot, its click box, a lantern's light
-function p3After(o,r){if(o.p3==='prop'){const im=frameOf(o.img,o.tx);if(o.foot)blit(o.foot,o.x,o.y+1);if(r&&im)hits.push({x:o.x-im.width/2,y:o.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
-  const M=o.m3M;if(M.wins&&1-ambient()>.25){const a=Math.min(.75,(1-ambient()-.25)*1.1)*(.9+.1*Math.sin(T*7+o.x));for(const w of M.wins){const P=b3Proj(w);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(w[2]-C3.ty*B3.k)*B3.cp-(w[1]/B3.cp)*B3.sp)*.7])}}}
+function p3After(o,r){rmFlames(o.m3M);if(o.hit&&r)o.hit(r);if(o.p3==='prop'){const im=frameOf(o.img,o.tx);if(o.foot)blit(o.foot,o.x,o.y+1);if(r&&im)hits.push({x:o.x-im.width/2,y:o.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
+  const M=o.m3M;if(M.wins&&(1-ambient()>.25||rmReady())){const a=(rmReady()?.4:Math.min(.75,(1-ambient()-.25)*1.1))*(.9+.1*Math.sin(T*7+o.x));for(const w of M.wins){const P=b3Proj(w);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(w[2]-C3.ty*B3.k)*B3.cp-(w[1]/B3.cp)*B3.sp)*.7])}}}
 // soft contact shade on the ground under every model, so nothing floats (into the ground layer, before it is laid down)
 function p3AO(ctx){const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(10,8,14,1)');g.addColorStop(.55,'rgba(10,8,14,.55)');g.addColorStop(1,'rgba(10,8,14,0)');ctx.save();ctx.fillStyle=g;
   const blob=(cx,cy,rx,ry,a)=>{ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);ctx.globalAlpha=a;ctx.fillRect(-1,-1,2,2);ctx.restore()};

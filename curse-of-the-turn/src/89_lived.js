@@ -174,7 +174,7 @@ function livedUpdate(dt){if(!cur||state==='title'&&!bldgs.length)return;const vw
     h.f=h.st==='peck'?(Math.sin(T*7+h.hx)>.3?1:0):h.st==='run'?2:(Math.floor(T*8+h.hx)%2?0:2);h.vis=day}}
 function drawHen(h){const tx=Math.floor(h.x/TW),ty=Math.floor((h.y+2)/TH);if(!inb(tx,ty)||!seen[ty][tx])return;ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(Math.round(h.x)-3,Math.round(h.y),7,1);
   blit(HENS[h.c][h.f],Math.round(h.x),Math.round(h.y)+1-(h.st==='run'&&Math.sin(T*20+h.hx)>0?1:0),h.face<0)}
-function drawClutter(c){if(c.win){blit(c.img[dayLight()>.35?0:1],c.x,c.y);return}if(Array.isArray(c.img)&&!c.cat){blit(c.img[Math.floor(T*(c.fps||2)+c.x*.37)%c.img.length],c.x,c.y,c.flip);return}if(c.cat){const f=(Math.floor(T*1.6+c.x)%9===0)?1:0;blit(LVS.cat[f],c.x,c.y);return}if(c.sway)blitSway(c.img,c.x,c.y,c.sway,c.ph);else blit(c.img,c.x,c.y,c.flip)}
+function drawClutter(c){const up=rmHang(c);if(up){blit(Array.isArray(c.img)?c.img[0]:c.img,c.x,c.y-up,c.flip);return}if(c.win){blit(c.img[dayLight()>.35?0:1],c.x,c.y);return}if(Array.isArray(c.img)&&!c.cat){blit(c.img[Math.floor(T*(c.fps||2)+c.x*.37)%c.img.length],c.x,c.y,c.flip);return}if(c.cat){const f=(Math.floor(T*1.6+c.x)%9===0)?1:0;blit(LVS.cat[f],c.x,c.y);return}if(c.sway)blitSway(c.img,c.x,c.y,c.sway,c.ph);else blit(c.img,c.x,c.y,c.flip)}
 const WASH=['#ece4d0','#8ac8f8','#e85a6a','#c8a060','#a0c060','#b894e6'];
 function drawLine(l){blit(LVS.post,l.x0,l.y);blit(LVS.post,l.x1,l.y);const top=l.y-15,w=l.x1-l.x0,wd=wind();ctx.fillStyle='#d8ccb0';
   for(let x=0,x1;x<=w;x=x1){const ry=q=>Math.round(top+Math.sin(Math.PI*q/w)*3),r=ry(x);x1=x+1;while(x1<=w&&ry(x1)===r)x1++;ctx.fillRect(l.x0+x,r,x1-x,1)}

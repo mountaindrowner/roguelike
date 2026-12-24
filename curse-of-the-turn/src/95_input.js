@@ -32,7 +32,7 @@ document.querySelectorAll('#pad button').forEach(b=>{b.addEventListener('pointer
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(padIv)))});
 $('dlg').addEventListener('pointerdown',e=>{if(e.target.closest('.dopt'))return;e.stopPropagation();if(!dlg)return;if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0)});
 // screen pixel -> world tile. Wall caps stand up, so a click on a cap belongs to the wall below it.
-function screenTile(cx,cy){const[wxp,wyp]=C3.active?c3Inv(cx*dpr,cy*dpr):[(cx*dpr-offX)/SC,(cy*dpr-offY)/SC];let tx=Math.floor(wxp/TW),ty=Math.floor(wyp/TH);if(ty+1<MH&&tx>=0&&tx<MW&&ty>=0&&map[ty+1][tx]===1&&wyp>(ty+1)*TH-WH)ty++;return[tx,ty,wxp,wyp]}
+function screenTile(cx,cy){const[wxp,wyp]=C3.active?c3Inv(cx*dpr,cy*dpr):[(cx*dpr-offX)/SC,(cy*dpr-offY)/SC];let tx=Math.floor(wxp/TW),ty=Math.floor(wyp/TH);if(!(C3.active&&rmReady())&&ty+1<MH&&tx>=0&&tx<MW&&ty>=0&&map[ty+1][tx]===1&&wyp>(ty+1)*TH-WH)ty++;return[tx,ty,wxp,wyp]}
 // a hit box: in the 3D view boxes are kept in screen pixels, since each thing has its own scale
 function hitIn(h,wxp,wyp,mx,my){return h.sx!=null&&C3.active?mx>=h.sx&&mx<=h.sx+h.sw&&my>=h.sy&&my<=h.sy+h.sh:wxp>=h.x&&wxp<=h.x+h.w&&wyp>=h.y&&wyp<=h.y+h.h}
 function pickRef(cx,cy){const[tx,ty,wxp,wyp]=screenTile(cx,cy),mx=cx*dpr,my=cy*dpr;

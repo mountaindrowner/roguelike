@@ -32,7 +32,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
   {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
     if(c3On()&&C3.F){// the lens sees further up than down, and widest at the far edge
-      c3Set(SC*(1+JX.zoom),0,0);const e=c3Extent(),top=Math.min(e.dyT,vh2+TH*2);camX=W>e.hwB*2?clamp(camX,e.hwB,W-e.hwB):W/2;camY=Hh+padM>top+e.dyB?clamp(camY,top-WH,Hh-e.dyB+padM):(Hh+padM)/2}
+      c3Set(SC*(1+JX.zoom),0,0);const e=c3Extent(),top=Math.min(e.dyT,vh2+TH*2);camX=W>e.hwB*2?clamp(camX,e.hwB,W-e.hwB):W/2;const up=rmReady()?RM.up:0,lo=rmReady()?Math.max(padM,64*dpr/SC):padM;camY=Hh+lo+up>top+e.dyB?clamp(camY,top-Math.max(WH,up),Hh-e.dyB+lo):rmReady()?Math.max((Hh+padM-up)/2,Hh-e.dyB+lo):(Hh+padM)/2}
     else{camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh+padM>vh2*2?clamp(camY,vh2-WH,Hh-vh2+padM):(Hh+padM)/2}}
   if(travel){tStep-=real;if(tStep<=0){tStep=.1;travelStep()}}
   if(targeting)tPrompt();
@@ -116,7 +116,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   if(on3)[x0,y0,x1,y1]=c3Begin(ZS,sx,sy);else{x0=Math.max(0,Math.floor(-offX/SC/TW)-1);y0=Math.max(0,Math.floor(-offY/SC/TH)-1);x1=Math.min(MW-1,x0+Math.ceil(cw/SC/TW)+2);y1=Math.min(MH-1,y0+Math.ceil(ch/SC/TH)+4)}
   const vx=x0*TW,vy=y0*TH-WH,vw=(x1-x0+1)*TW,vh=(y1-y0+1)*TH+WH;
   ctx.drawImage(layer,vx,Math.max(0,vy),vw,Math.min(vh,layer.height-Math.max(0,vy)),vx,Math.max(0,vy),vw,Math.min(vh,layer.height-Math.max(0,vy)));
-  jStains();cartShade();
+  if(on3)rmOut();jStains();cartShade();
   // flat ground: water and bridges, lava, ice, spikes
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!seen[y][x])continue;const t=ter[y][x],X=x*TW,Y=y*TH;
     if(map[y][x]===3){drawWaterFx(x,y,X,Y);continue}if(waterFoam&&waterFoam[y][x])drawFoam(x,y,X,Y);if(map[y][x])continue;
@@ -132,7 +132,8 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   if(on3)c3Cut('G');
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
-  for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;if(wallNone(y))continue;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH),(y+1)*TH])}
+  const rm=on3&&rmReady();if(rm)rmStack(L,x0,y0,x1,y1);
+  if(!rm)for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;if(wallNone(y))continue;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH),(y+1)*TH])}
   for(const t of trees)if(inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(C3.fgL?c3Shade(t.img,C3.fgL):t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)},undefined,undefined,(s,ox,oy)=>{const im=frameOf(t.img);return im?[(t.x-im.width/2)*s+ox,(t.y-im.height)*s+oy,im.width*s,im.height*s]:null}]);
   for(const b of bldgs)if(inView(b.x,b.y,b.m3?7:5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);b._im=im;blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,im);if(b.m3M)b3Glow(b);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})},b.py,b,(s,ox,oy)=>{const im=b.img;return[(b.px-im.width/2)*s+ox,(b.py-im.height)*s+oy,im.width*s,im.height*s]}]);
   for(const p of props)if(inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.fy!=null?p.fy:p.ty)-.3,()=>{let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
@@ -143,22 +144,24 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
     if(t==='pod')L.push([FY(y)-1,()=>blit(POD[Math.floor(T*2+xx)%2],TX(xx),FY(yy)+1)]);
     if(thorn[y][x]>0)L.push([FY(y)-.5,()=>blit(THORN[Math.floor(T*3+xx)%2],TX(xx),FY(yy)+2)]);
     if(fireG[y][x]>0)L.push([FY(y)+.7,()=>{for(let i=0;i<5;i++){const h=hash(xx*5+i,yy*9),fh=6+((T*9+h*10)%6),fx=X+3+i*4;ctx.fillStyle=i%2?K.f1:K.f0;ctx.fillRect(fx,FY(yy)-fh,3,fh);ctx.fillStyle=K.f2;ctx.fillRect(fx+1,FY(yy)-fh+2,1,fh-3)}}])}}
-  for(const c of clutter)if(inView(Math.floor(c.x/TW),Math.floor(c.y/TH))&&seen[Math.min(MH-1,Math.floor(c.y/TH))][Math.floor(c.x/TW)])L.push([c.z,()=>drawClutter(c),c.y,on3&&p3Get(c,1)?c:undefined]);
+  for(const c of clutter)if(!(rm&&c.win)&&inView(Math.floor(c.x/TW),Math.floor(c.y/TH))&&seen[Math.min(MH-1,Math.floor(c.y/TH))][Math.floor(c.x/TW)])L.push([c.z,()=>drawClutter(c),c.y,on3&&p3Get(c,1)?c:undefined]);
   for(const l of lines)if(inView(Math.floor(l.x0/TW),Math.floor(l.y/TH),6))L.push([l.z,()=>drawLine(l)]);
   for(const h of hens)if(h.vis&&inView(Math.floor(h.x/TW),Math.floor(h.y/TH)))L.push([h.y+.5,()=>drawHen(h)]);
   if(typeof mlLife==='function')mlLife(L,on3);
   for(const e of exits)if(e.to==='@back'&&seen[e.y][e.x])L.push([FY(e.y)-.6,()=>{const X=TX(e.x),Y=FY(e.y);
     // daylight falling down the shaft from the way in, and the ladder up to it
-    const g=ctx.createLinearGradient(0,Y-90,0,Y);g.addColorStop(0,'rgba(255,240,200,.32)');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.fillRect(X-13,Y-90,26,90);
-    blit(WP.ladder,X,Y+1);if(Math.max(Math.abs(P.x-e.x),Math.abs(P.y-e.y))<=3&&!combat&&!(THR.cardUntil>performance.now())){ctx.font='bold 8px monospace';ctx.textAlign='center';const tt='▲ '+(e.label||'Climb out');ctx.fillStyle='#000';ctx.fillText(tt,X+1,Y-74);ctx.fillStyle='#ffe8a0';ctx.fillText(tt,X,Y-75)}
+    const g=ctx.createLinearGradient(0,Y-90,0,Y);g.addColorStop(0,'rgba(255,240,200,'+(rm?.2:.32)+')');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;if(rm)for(const w of[7,11,16]){ctx.beginPath();ctx.moveTo(X-w*.6,Y-96);ctx.lineTo(X+w*.6,Y-96);ctx.lineTo(X+w,Y);ctx.lineTo(X-w,Y);ctx.closePath();ctx.fill()}else ctx.fillRect(X-13,Y-90,26,90);
+    if(!rm)blit(WP.ladder,X,Y+1);if(!rm&&Math.max(Math.abs(P.x-e.x),Math.abs(P.y-e.y))<=3&&!combat&&!(THR.cardUntil>performance.now())){ctx.font='bold 8px monospace';ctx.textAlign='center';const tt='▲ '+(e.label||'Climb out');ctx.fillStyle='#000';ctx.fillText(tt,X+1,Y-74);ctx.fillStyle='#ffe8a0';ctx.fillText(tt,X,Y-75)}
     hits.push({x:X-9,y:Y-70,w:18,h:70,ref:{t:'exit',ex:e}})}]);
+  if(rm)for(const e of exits)if(e.to==='@back'&&seen[e.y][e.x]){const o=rmObj(e,'rmladder',TX(e.x),FY(e.y)+1,cur.id.endsWith('#K')?1:0);if(o)L.push([FY(e.y)-.7,()=>{},FY(e.y)+1,o])}
   for(const it of items){if(!(vis[it.y][it.x]||seen[it.y][it.x]&&['chest','hole'].includes(it.k)))continue;const X=TX(it.x),Y=FY(it.y);
+    if(on3&&(it.k==='chest'||it.k==='hole'&&it.look)&&B3.ok){const hc=it.k==='chest',ht=it.look==='hatch',o=rmObj(it,hc?'chest':ht?'rmhatch':'rmstairs',X,Y+(hc?1:3),ht&&Math.max(Math.abs(P.x-it.x),Math.abs(P.y-it.y))<=2?1:0);if(o){o.hit=()=>rmHit(o,{t:'item',it},X,Y,hc?18:24,hc?14:17);L.push([hc?Y:Y-TH+3,()=>{},Y+(hc?1:3),o]);if(hc&&it.loot&&!flags['loot_'+it.loot])L.push([Y+.1,()=>{ctx.globalAlpha=.2+.2*Math.sin(T*4);const im=glowOf('255,210,58');ctx.drawImage(im,X-14,Y-20,28,24);ctx.globalAlpha=1}]);continue}}
     if(it.k==='hole'&&it.look)L.push([Y-TH+3,()=>{const im=it.look==='hatch'?WP.hatch[Math.max(Math.abs(P.x-it.x),Math.abs(P.y-it.y))<=2?1:0]:WP.stairs;blit(im,X,Y+3);hits.push({x:X-12,y:Y-14,w:24,h:17,ref:{t:'item',it}})},Y+3]);
     else if(it.k==='hole')L.push([Y-TH+3,()=>{ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(X,Y-6,10,5,0,0,6.283);ctx.fill();ctx.strokeStyle='rgba(200,160,255,'+(.4+.3*Math.sin(T*3))+')';ctx.lineWidth=1;ctx.stroke();for(let i=0;i<3;i++){const a=T*1.5+i*2.1;ctx.fillStyle='#c8a0ff';ctx.fillRect(X+Math.cos(a)*8,Y-6+Math.sin(a)*4-((T*8+i*5)%10),1,1)}hits.push({x:X-11,y:Y-12,w:22,h:12,ref:{t:'item',it}})},Y+3]);
     else if(it.k==='chest')L.push([Y,()=>{ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X-8,Y-2,16,3);blit(chest,X,Y);if(it.loot&&!flags['loot_'+it.loot]){ctx.globalAlpha=.3+.25*Math.sin(T*4);blit(sil(chest,'#ffd23a'),X,Y);ctx.globalAlpha=1}hits.push({x:X-9,y:Y-14,w:18,h:14,ref:{t:'item',it}})}]);
     else L.push([Y-3,()=>{const b=Math.round(Math.sin(T*4+it.x)*1.5),img=it.k==='gold'?COIN:it.k==='potion'?POT:it.k==='heart'?HEART:it.k==='mat'?MATI[it.m]:it.k==='strat'?STRAT[it.s].img:it.id==='turnstone'?TSTONE:SCROLL;ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X-4,Y-2,8,2);blit(img,X,Y-2+b);if(it.k==='mat'||it.k==='strat'||it.k==='key'){ctx.globalAlpha=.35+.3*Math.sin(T*5);blit(sil(img,'#fff8d0'),X,Y-2+b);ctx.globalAlpha=1}hits.push({x:X-6,y:Y-14,w:12,h:14,ref:{t:'item',it}})}])}
   for(const n of npcs)if(!n.gone&&inView(n.x,n.y)&&(vis[n.y][n.x]||!cur.dark))L.push([n.zk!=null?n.zk:FY(n.ry)+.1,()=>drawEnt(n,npcImg(n),'npc')]);
-  for(const m of mons)if(vis[m.y][m.x])L.push([FY(m.ry),()=>drawEnt(m,monImg(m),'mon')]);
+  for(const m of mons)if(vis[m.y][m.x]){if(rm&&m.k==='barrel'&&!(m.flash>0)&&!m.tele){const X=(m.rx+m.lx)*TW+12,Y=(m.ry+m.ly)*TH+TH-2,o=rmObj(m,'barrelm',X,Y+1);if(o){o.hit=()=>rmHit(o,{t:'mon',m},X,Y,18,20);L.push([FY(m.ry),()=>{},Y+1,o]);continue}}L.push([FY(m.ry),()=>drawEnt(m,monImg(m),'mon')])}
   for(const d of dying){d.m.flash=.2;L.push([FY(d.m.ry),()=>drawEnt(d.m,monImg(d.m),'mon')])}
   if(state!=='title')for(const h of party)L.push([FY(h.ry)+(h===P?.3:.2),()=>drawEnt(h,heroImg(h),'hero')]);
   L.sort((a,b)=>a[0]-b[0]);if(on3)c3Uprights(L);else for(const d of L)d[1]();drawLife();drawMice();drawPuffs();jDraw();
@@ -189,9 +192,9 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   for(const a of amb){if(a.glow)continue;const tx=Math.floor(a.x/TW),ty=Math.floor(a.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;const lv=vis[ty][tx]?.3+.7*light[ty][tx]:.3;ctx.globalAlpha=Math.min(1,a.t*2,(a.life-a.t))*lv*.9;ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,a.s+(a.c==='#f8cad6'||a.c==='#e8a4b8'?1:0),a.s)}ctx.globalAlpha=1;
 
   jDrawFx();thVeil();
-  drawMoths();drawOwls();decorDebugDraw();drawMarks();
+  drawMoths();drawOwls();decorDebugDraw();drawMarks();rmSigns();
   // x-ray: heroes behind something tall show as an outline
-  if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,flipOf(e));ctx.globalAlpha=1}}
+  if(state!=='title')for(const e of party){if(e.down)continue;const behind=e.y+1<MH&&(map[e.y+1][e.x]===1&&!(on3&&rm)||map[e.y+1][e.x]===4||map[e.y+1][e.x]===2);if(behind){ctx.globalAlpha=.45;blit(sil(heroImg(e),'#9cf'),(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,flipOf(e));ctx.globalAlpha=1}}
   // tactics on top: announced attacks, who acts how soon, targeting, the hovered tile
   if(state==='play'){const pulse=.3+.18*Math.sin(T*10);
     for(const m of mons){if(!vis[m.y][m.x]||!m.tele)continue;const fz=m.frozen>0;for(const[x,y]of teleTiles(m)){ctx.fillStyle=fz?'rgba(120,200,255,.3)':'rgba(255,40,20,'+pulse+')';ctx.fillRect(x*TW+1,y*TH+1,TW-2,TH-2);ctx.strokeStyle=fz?'#9cf':'#ff5a3a';ctx.lineWidth=1;ctx.strokeRect(x*TW+1.5,y*TH+1.5,TW-3,TH-3)}}

@@ -94,16 +94,20 @@ function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==
   const U=4,n=MW*MH;if(!darkB||darkB.width!==MW*U||darkB.height!==MH*U){darkB=document.createElement('canvas');darkB.width=MW*U;darkB.height=MH*U;darkBX=darkB.getContext('2d');darkSig=null}
   // what is dark only changes when somebody moves or the hour does, so the veil is kept until it does
   const d=darkD.data,dk=cur.dark;let same=!!darkSig&&darkSig.length===n;if(!same)darkSig=new Uint8Array(n).fill(0);
-  for(let y=0,k=0;y<MH;y++)for(let x=0;x<MW;x++,k++){const a=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(dk?.97:1):outA,v=Math.round(Math.max(0,Math.min(1,a))*254)+(seen[y][x]?0:1);if(darkSig[k]!==v){darkSig[k]=v;same=false}}
+  const DA=drawDark.a&&drawDark.a.length===n?drawDark.a:drawDark.a=new Float32Array(n),SN=drawDark.s&&drawDark.s.length===n?drawDark.s:drawDark.s=new Uint8Array(n);
+  for(let y=0,k=0;y<MH;y++)for(let x=0;x<MW;x++,k++){SN[k]=seen[y][x]?1:0;DA[k]=!seen[y][x]?1:vis[y][x]?1-(.22+.78*light[y][x])*(dk?.97:1):outA}
+  if(C3.active)rmVeil(DA,SN);for(let k=0;k<n;k++){const v=Math.round(Math.max(0,Math.min(1,DA[k]))*254)+(SN[k]?0:1);if(darkSig[k]!==v){darkSig[k]=v;same=false}}
   if(!same){for(let k=0;k<n;k++){const i=k*4;d[i]=6;d[i+1]=4;d[i+2]=14;d[i+3]=darkSig[k]}darkX.putImageData(darkD,0,0);
     darkBX.clearRect(0,0,MW*U,MH*U);darkBX.imageSmoothingEnabled=true;darkBX.filter='blur(2.4px)';darkBX.drawImage(darkC,0,0,MW*U,MH*U);darkBX.filter='none';
     // the deep unknown: a second, softer veil where nothing near has been seen (no hard black squares)
-    darkAny=false;const u=(xx,yy)=>!inb(xx,yy)||!seen[yy][xx];
+    darkAny=false;const u=(xx,yy)=>!inb(xx,yy)||!SN[yy*MW+xx];
     for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=(y*MW+x)*4;d[i]=0;d[i+1]=0;d[i+2]=4;if(u(x,y)){darkAny=true;d[i+3]=u(x-1,y)&&u(x+1,y)&&u(x,y-1)&&u(x,y+1)?255:150}else d[i+3]=0}
     if(darkAny)darkV.getContext('2d').putImageData(darkD,0,0)}
   const ax=Math.max(0,x0-3),ay=Math.max(0,y0-3),w=Math.min(MW-1,x1+3)-ax+1,h=Math.min(MH-1,y1+3)-ay+1;ctx.imageSmoothingEnabled=true;
   if(C3.active)ctx.globalAlpha=.97;ctx.drawImage(darkB,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,(ax+1)*TW,(ay+1)*TH-4,(w-2)*TW,(h-2)*TH);ctx.globalAlpha=1;
-  if(darkAny)ctx.drawImage(darkV,ax,ay,w,h,ax*TW,ay*TH-4,w*TW,h*TH);ctx.imageSmoothingEnabled=false}
+  if(darkAny)ctx.drawImage(darkV,ax,ay,w,h,ax*TW,ay*TH-4,w*TW,h*TH);
+  // the topmost walls stand up past the edge of the map: the veil goes on up behind them
+  if(C3.active&&dk&&y0<3){ctx.drawImage(darkB,0,0,MW*U,3,0,-96,MW*TW,100);if(darkAny)ctx.drawImage(darkV,0,0,MW,1,0,-96,MW*TW,96)}ctx.imageSmoothingEnabled=false}
 
 // ---------- little lives: butterflies by day, fireflies by night, birds overhead, dust under feet ----------
 const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(3,1,c);P(4,0,c)}else{P(1,0,c);P(3,0,c);P(1,1,c);P(3,1,c)}P(2,1,'#2a1a10');P(2,2,'#2a1a10')},false));
