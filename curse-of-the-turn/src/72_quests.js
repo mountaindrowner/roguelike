@@ -7,7 +7,7 @@ const QUESTS={
   {t:()=>'Help Tumbledown with two of its troubles: Tobin\'s pump, Bramble\'s stew, the Mill Cellar. ('+townDone()+'/2)',auto:()=>townDone()>=2},
   {t:'Tell Nell that Tumbledown is back on its feet (King\'s Hall).',auto:()=>flags.nettle_ok},
   {t:()=>flags.met_ashlow?'Hear Sister Ashlow out, in her house by the shrine.':'Find Sister Ashlow in Petalfall Grove, west of town.',auto:()=>flags.ashTold||flags.joined_ashlow},
-  {t:'Wake the Sleeping Stones in the walled garden. They move only while you WAIT (Space).',auto:()=>flags.stones_done},
+  {t:'In the walled garden, get the three stone faces to look at one another. They turn when you WAIT (Space).',auto:()=>flags.stones_done},
   {t:'Find the Wake-Petal at the bottom of the Sunken Dial, under the garden.',auto:()=>flags.wakepetal},
   {t:'Use the Wake-Petal on King Grubnose, Still in the plaza.',auto:()=>flags.grub_awake},
   {t:'Reach Knuckle\'s Keep: break through the Toll Gate on the Petal Road, or ask the Capwood for a back way.',auto:()=>flags.keep_seen},

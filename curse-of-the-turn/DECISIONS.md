@@ -693,6 +693,16 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **If his hand was hers** (`flags.hand==='ashlow'`), she works her sleeve free when he reaches again.
 - **Saves from before**: if she had already joined, the house is open and its scenes count as done.
 
+## The stone garden (C03.3)
+
+- **Three stone faces replace the walking Sleeping Stones** (`src/90x_garden.js`). They stand on the three plates and turn in eighths. Light is handed from face to face: the first must look at the second, the second at the third, the third down at the dial. Each link that is right shows as a ribbon on the ground and lights one face on the garden door.
+- **The first** turns one step every time he Waits inside the garden walls. **The second** turns when it sees the first turn, and cannot see past him if he stands between them. **The third** has moss over one eye: it turns one step toward him (Inch is with him) only when he is on its good side, and rests when it faces him.
+- **Where each looks is drawn on the ground** as a short dotted line, so a face seen from behind can still be read.
+- **Turning one by hand** gets all three looking at him ("a long, rather personal silence"); he steps back and they return.
+- **The bell** puts them back as the last gardener left them. Inch gives one hint after 12 Waits and one after 22.
+- **The shortest way through is six Waits**, but any state can be solved, and nothing is lost by waiting more.
+- **Saves from before** that had woken the old stones (`flags.stones_done`) find the faces already looking at one another.
+
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.
