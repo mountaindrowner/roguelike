@@ -18,7 +18,7 @@ const NPCS=[
    a:{who:'narr',t:'Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.',go:'b'},
    b:{t:'Any of them yours?',o:[['Not yet.','d']]},
    d:{t:'They\'ll keep. The pump is dry, Bramble can\'t feed anyone, and there are rats under Dunnet\'s mill. Sort out two of those, and we\'ll talk about waking the king.',
-    do:()=>{flags.met_nettle=1;qset('pip',0);qset('stew',0);qset('mill',0);questTick();if(flags.watch>=3)shareXP(14)}}};
+    do:()=>{flags.met_nettle=1;qset('pip',0);qset('stew',0);qset('mill',0);questTick();if(flags.watch>=3)shareXP(14)},o:[['Which two?','e']]},e:{t:'I\'ve had this argument with myself all morning. Enjoy.'}};
   if(!flags.met_nettle)return{start:'a',
    a:{t:'I\'m Nell. I paint scenery. I\'ve been running the kingdom for three days.',o:[['Three days? But the hour never changes.','c'],['What happened to the king?','b']]},
    b:{t:'He was announcing the longest turnip. He\'s in the plaza, grey to the tip of his tongue.',o:[['Three days? But the hour never changes.','c']]},
@@ -27,10 +27,9 @@ const NPCS=[
    r2:{who:'narr',t:'She turns the book round.',go:'r3'},r3:{t:'Then you\'ll have to read the whole thing.',go:'r4'},
    r4:{who:'narr',t:'You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.',go:'r5'},
    r5:{t:'Keep it. You\'ll lose your place.',o:[['Read',()=>{wkRegister();return null}]]}};
-  if(!flags.nettle_ok)return{start:'a',a:{t:()=>'Two of the three: Tobin\'s pump, Bramble\'s stew, the Mill Cellar. You\'ve done '+townDone()+'. '+(townDone()>=2?'...Wait. Two? Already?':'Then come back.'),o:[['That\'s two. Now tell me about the king.','ok',()=>townDone()>=2],['Where do I find them?','w'],['Goodbye',null]]},
-   w:{t:'Tobin\'s workshop is east of the plaza. Bramble\'s kitchen is south-east, follow the smell of panic. Dunnet\'s mill is down the Petal Road, south of town.',go:'a'},
-   ok:{t:'The pump runs, there\'s food... fine. You\'re the real thing. There\'s a shrine in Petalfall Grove, west of town. Sister Ashlow keeps it. She\'s a tiefling, she\'s odd, and she\'s the only one who\'s ever talked about WAKING the Stilled. Find her. Here, for the road.',
-    do:()=>{flags.nettle_ok=1;dropGold(P.x,P.y,40);inv.pot+=2;log('Nell gives you 40 gold and 2 potions.','#ffd23a');questTick()}}};
+  // when two are done: sfShift, 90t_shift.js
+  if(!flags.nettle_ok)return{start:'a',a:{t:'Any two. I\'m not fussy.',o:[['Where are they?','w'],['Goodbye',null]]},
+   w:{t:'Tobin\'s workshop, east of the plaza. Bramble\'s kitchen, south-east. Dunnet\'s mill, down the Petal Road.',go:'a'}};
   if(!flags.grub_awake)return{start:'a',a:{t:flags.wakepetal?'You have a WAKE-PETAL? Don\'t stand here telling me! The plaza! Go!':'Ashlow\'s shrine is north-west, in the Grove. Past the wolves. If anyone knows how to wake the king, it\'s her.'}};
   if(!flags.baron_down)return{start:'a',a:{t:'Knuckles Mudgrin. I should have guessed. The Toll Gate on the Petal Road is his front door, and Lieutenant Snag sits on it. Mother Rosecap in the Capwood knows a back way, if you can get her talking. Either way: come back alive.',o:[['Any advice?','adv'],['Goodbye',null]]},
    adv:{t:'Bandits fight in packs, and they love a powder barrel. So do you, if you\'re clever. Push them into each other. And sleep before you go: you\'ll want that Turn-Stone full.',go:null}};

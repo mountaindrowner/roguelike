@@ -667,6 +667,15 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **Nell walks home by the mill** after the sheets at Rowcross, if there is light. He can mark the wall with her, go straight home, or mark it alone and tell her later. `flags.shadowmark`: 1 when she has told him whose scratch it is, 2 until then. `flags.markX` is where his mark is.
 - **A mill left alone goes on shedding grain** in the lane. That is the sign for later chapters.
 
+## A shift changes (end of C02.2)
+
+- **Nell's list is a slate in the hall** (`nllist`), by the throne, with a tick for each job. No map rows were changed.
+- **Telling her about two jobs is a scene** (`src/90t_shift.js`). She chalks the second tick, a tired woman comes in off the shrine road, says how to get to the shrine, and falls asleep on the hall floor until the next day (`flags.sfDay`). Her "hold it higher than you think" is for Sister Ashlow's mirror in C03. The 40 gold and 2 potions are as before.
+- **She has left a slate at the third house** (`nlnote`): Tobin's workshop, Bramble's kitchen or the mill. Its owner writes an answer under it when the job is done.
+- **The job left behind shows from the market** until it is done, and can still be done: people with buckets at the well, the empty bowl going round outside the kitchen, or grain spilled along the lane to the crossroads with the hens at it.
+- **The third job is thanked too.** Nell adds the last tick and gives a potion.
+- **Kept for later chapters:** `flags.order` (the jobs in the order he did them), `flags.third` (`pump`, `stew`, `mill` or `none`: the one left when he told her; `sfDone(flags.third)` says if it was done since). Older saves work it out on loading.
+
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.

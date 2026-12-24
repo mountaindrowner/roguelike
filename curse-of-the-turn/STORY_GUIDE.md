@@ -112,7 +112,7 @@ What the story says, and what follows from it.
 Flags the story reads back much later. Set them from the first scene, even before their payoff exists.
 
 - `hand` ashlow / tobin / grell / unknown. Read in C02, C03, C04 and C22.
-- `firstBucket`, `stewWay`, `troubles` (which two, and whether the third was done), `goatNotice`.
+- `firstBucket`, `stewWay`, `troubles` (which two, and whether the third was done; built as `flags.order` and `flags.third`), `goatNotice`.
 - For each friend: met, travelling, or home. Never assume travelling.
 - `keepRoute`, `grellFreed`.
 - `reeds` upriver / abbey / split. `bellsWay`. `bathPress`. `drake`.
@@ -181,6 +181,6 @@ Flags the story reads back much later. Set them from the first scene, even befor
 1. ~~**Names and years** across the game.~~ Done.
 2. **The memory**: the flags in section 5 and the keepsakes page.
 3. ~~**C01**~~ (built).
-4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell. *Rowcross, Nell's house, the pump puzzle, the two queues, the mill and the marks on its wall are built. Left: "A shift changes".*
+4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell. *Rowcross, Nell's house, the pump puzzle, the two queues, the mill, the marks on its wall and the change of shift are built. Left: Tess's clock and its missing relief man.*
 5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest.
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.
