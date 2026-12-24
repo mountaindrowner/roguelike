@@ -63,4 +63,4 @@ Object.assign(MAPS.grove,{
  onLoad(){this.sync();if(state!=='title')gvBeyond([ktTree('blossom','cherry','plum'),ktTree('oak','fir','birch')],[13,18])},onWait(){stonesStep()},
  firstVisit(){later(1,()=>tockSay('Petalfall Grove. The petals here never finish falling. The shrine is at the end of the path, north-west. Mind the wolves: packs wake together.'))}});
 Object.assign(LIVED,{grove:{lines:[[22,10,25]]}});
-Object.assign(FL,{dialblade:{n:'The Great Sundial',d:'The shadow on the paving does not match the blade. It has pointed at the same hour for a hundred years.',acts:[]}});
+Object.assign(FL,{dialblade:{n:'The Great Sundial',d:'The shadow on the paving does not match the blade. It has pointed at the same hour for two hundred and forty years.',acts:[]}});

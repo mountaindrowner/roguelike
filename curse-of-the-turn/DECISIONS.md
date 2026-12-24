@@ -2,7 +2,7 @@
 
 The major decisions made so far, in one place, so nothing is lost between sessions.
 Details live in `STORY.md` (the master story), `STORY_GUIDE.md` (how to build from it), `WORLD.md`, `SYSTEMS.md` and `PIXELLAB.md`; this file only records what was decided.
-Last updated: 2026-12-18.
+Last updated: 2026-12-24.
 
 ## What comes next (agreed order)
 
@@ -553,3 +553,19 @@ Houses, props and trees are now a kit. A new house is one line, not a new model.
 - **New library things** (`src/90k_sacred.js`): altar, stone lantern (four lights), shrine bell, floor plate, rune door, sundial blade, sleeping stone, fallen column, moon gate, garden wall (whole and two broken), the Petal Shrine, the Dial House. `ktMore({...})` adds more from any later file.
 - **`as:`** in `ktProp('altar',{as:'shrine'})` keeps a thing's part in the game apart from how it looks. `ground(g)` in a place paints its paving into the ground. `door:{hole:'dial'}` makes a building's door the way into a cave.
 - Each kind of tree has four individuals shared by every mixture. Trees are not put just below a path, where they would hide it, and the wood carries on past the map's edge.
+
+## Chapter One opens on the cart
+
+Decided 24 December 2026. `STORY.md` C01.2 and the ride of C01.3, in `src/75b_cart.js`; the 3D cart is in `src/90m_wagon.js`.
+
+- **It replaces the rails to the mill.** Nobody has to do the mill first. Whoever goes down its hatch first hears what a Knot is (`flags.knot_seen`: 1 told, 2 the first one untied).
+- **The steps** (`flags.tut`, only when `flags.cart` is set): 0 stone, 1 walk to the cart, 2 the brass fist, 3 pick up the glass, 4 try it, 5 find the dog, 6 talk, 7 the ride. `flags.tut_done` ends it. `cartStage()` sets the scene from the step, so a save made anywhere in it loads.
+- **The brass fist cannot hurt anyone.** Anything but Wait is taken: the portrait turns into his and the hero is put back. Wait, and the girl moves to the front of the line. The last fight of the story is won the same way.
+- **The Turn-Stone goes dark after its one use** and stays dark until he sleeps, as the story says.
+- **The hero has no name yet.** The one typed at the start is kept in `flags.name` for Frostbell; until then he is "Stranger" (`HERO_UNNAMED`).
+- **The wisp's name is one line**: `WISP` in `src/10_core.js`. Inside the code it is still `tock`.
+- **His first clothes and weapon** come out of a trunk nobody came back for, not from Dunnet's son.
+- **The cart rolls one tile for each of his turns** and waits if he falls far behind. Walking into the cart counts as waiting. Holding on to the whip a while sets `flags.heldOn`; the receipt is `flags.receipt`.
+- **The people in it** are `NPCS` with `scene:1`: placed, and their pictures fetched, only while it lasts. No map row was changed.
+- **Saves from the old opening** are dressed, given the stone and let go (`cartMigrate`).
+- "A hundred years" is now two hundred and forty everywhere.

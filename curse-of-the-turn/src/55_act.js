@@ -2,7 +2,7 @@
 function canAct(){return state==='play'&&!modal&&!dlg&&!cutscene&&fadeT<=0&&P&&!P.down}
 function act(dx,dy){
   if(!canAct())return false;
-  const now=performance.now();if(now-lastAct<70)return false;lastAct=now;audio();
+  const now=performance.now();if(now-lastAct<70)return false;lastAct=now;audio();if(CSC.fight)return cartTurn(dx,dy);
   if(targeting){if(dx==='q'||dx===0&&dy===0)return false;moveCursor(dx,dy);return false}
   if(dx==='q'){if(inv.pot<1){log('No potions left! Pip can brew more from capcaps and petals.','#ff8a7a');SFX.bump();return false}snap();inv.pot--;const h=Math.round((12+floor*3)*P.potMult);heal(h);SFX.potion();burst(wx(P),wy(P),'#7aff8a',24,80,-80,2,.9);ring(wx(P),wy(P),'#7aff8a',22);log(P.name+' drinks a potion.','#9aff9a');P.still=1;spend(100);return true}
   if(!dx&&!dy){snap();ftext(wx(P),wy(P)-20,'wait','#aaa',.6,.4);P.still=1;waited();spend(100);return true}
@@ -11,10 +11,11 @@ function act(dx,dy){
   if(m&&!m.ally){snap();if(wpnRanged(P))wpnFire(m);else bump(m,dx,dy);P.still=1;spend(P.atkc*wpnTime(P)*(P.rage>0?.6:1));return true}
   if(h&&h.down){snap();h.down=false;h.hp=Math.max(1,Math.ceil(h.max*.25));ftext(wx(h),wy(h)-20,'ON YOUR FEET!','#9aff9a',.9);SFX.heal();burst(wx(h),wy(h),'#9aff9a',16,70,-40);if(!combat)h.nt=P.nt;spend(100);return true}
   if((m&&m.ally)||h){const o=m||h;snap();const ox=P.x,oy=P.y;P.x=o.x;P.y=o.y;o.x=ox;o.y=oy;P.still=0;spend(P.move);return true}
+  if(cartInWay(n))return cartBump(dx,dy);
   if(n){talkTo(n);return false}
   if(it&&it.k==='chest'){if(it.loot&&openChestSealed(it))return false;snap();openChest(it);spend(100);return true}
   const door=doorAt(nx,ny);if(door){useDoor(door);return false}
-  if(solid(nx,ny)){const pr=props.find(p=>p.tx===nx&&p.ty===ny&&FL[p.kind]);if(pr){showInfo({t:'prop',o:pr},true,innerWidth/2,innerHeight*.55);return false}
+  if(solid(nx,ny)){const pr=props.find(p=>p.tx===nx&&p.ty===ny&&FL[p.kind]);if(pr&&pr.m3k==='wagonover'&&flags.tut===5&&cartOn()){cartDog();return false}if(pr){showInfo({t:'prop',o:pr},true,innerWidth/2,innerHeight*.55);return false}
     if(isWater(nx,ny)&&!flags.tut_water){flags.tut_water=1;log('Deep water. Nobody here can swim, but shove a foe in and the splash stuns them.','#9cf')}
     P.lx=dx*.12;P.ly=dy*.12;SFX.bump();return false}
   const ex=exits.find(e=>e.x===nx&&e.y===ny);if(ex&&combat){log('You cannot leave in the middle of a battle!','#ff8a7a');SFX.deny();return false}
@@ -63,7 +64,7 @@ function waited(){if(cur.onWait)cur.onWait()}
 function doorAt(x,y){for(const b of bldgs)if(b.door&&b.x===x&&b.y===y)return b;return null}
 function useDoor(b){const d=b.door;if(d.when&&!d.when()){showLine(d.no||'The door is barred.');SFX.deny();return}
   if(d.to){goMap(d.to,d.at);return}if(d.hole){const it=items.find(i=>i.k==='hole'&&i.to===d.hole);if(it)enterHolePrompt(it);return}if(d.talk){const n=NPCS.find(q=>q.id===d.talk);if(n)openDlg(n,null);return}if(d.say)showLine(d.say)}
-function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(flags.tut<5?'Not yet. I want to see what you can do first.':'Not yet. The mill first: that crack is the reason this road is so quiet.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y],'ladder');holeRet=null;return}goMap(ex.to,ex.at)}
+function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(cartRiding()?'The cart is still coming. You said you would go where they go.':'Not yet. There are people here.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y],'ladder');holeRet=null;return}goMap(ex.to,ex.at)}
 let holeRet=null;
 function enterHolePrompt(it){if(WINDINGS[it.to]){windPrompt(it);return}const h=HOLES[it.to]||null;if(!h)return;
   if(it.fl&&it.fl>1){goMap(genHole(h,it.fl),'start','stairs');return}

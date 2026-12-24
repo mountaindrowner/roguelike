@@ -26,7 +26,7 @@ function hud(){if(!P||!inv||state==='title')return;
   $('pot').textContent=inv.pot;$('stn').textContent=inv.stones+'/'+inv.stoneMax;$('stnW').style.display=inv.stoneMax?'':'none';
   renderOrder();renderAbil();renderQuestHud()}
 // the next eight turns, in order (battle only)
-function renderOrder(){const e=$('order');document.body.classList.toggle('fighting',!!combat);if(!combat){e.style.display='none';return}e.style.display='flex';
+function renderOrder(){const e=$('order');document.body.classList.toggle('fighting',!!combat);if(!combat){e.style.display='none';return}e.style.display='flex';if(CSC.fight){cartOrder(e);return}
   const sim=[...alive().map(h=>({e:h,nt:h.nt,iv:h.move||100})),...mons.filter(m=>!m.dead&&m.awake&&!m.obj).map(m=>({e:m,nt:m.nt,iv:ivl(m)}))];const out=[];
   for(let i=0;i<9&&sim.length;i++){sim.sort((a,b)=>a.nt-b.nt||(b.e.hero?1:0)-(a.e.hero?1:0));const s=sim[0];out.push(s.e);s.nt+=s.iv}
   const sig=out.map(x=>(x.hero?x.name:x.k+x.x+','+x.y)).join('|')+(P&&P.name);if(e.dataset.sig===sig)return;e.dataset.sig=sig;
@@ -91,7 +91,7 @@ function infoHtml(ref,pin){let h='',acts='';const close=pin?'<button class="x" i
       if(others.length){const who=others.map(a=>a.n.toLowerCase()+' ('+a.h.map(id=>JOBS[id]?JOBS[id].n:HD(id).cls).join('/')+')');const inParty=others.some(a=>a.h.some(id=>party.some(q=>hdOf(q).id===id&&q!==P)));acts+='<div class="dim">Other heroes could: '+who.join(', ')+'.'+(inParty?' Switch leader with Tab.':'')+'</div>'}}
     else if(f.acts.some(a=>!a.h||a.h.includes(H.id)))h+='<div class="dim">Click to interact.</div>'}
   else if(ref.t==='wisp'){h='<b>Wisp</b>'+close+'<div class="flav">'+FL.wisp.d+'</div>'+(flags.jar?'<div class="pro">Click it when it is within 2 tiles to catch it in your jar.</div>':'')}
-  else if(ref.t==='tock'){h='<b>Tock</b>'+close+'<div class="flav">Your wisp friend. Unbound, chatty, always nearby.</div>';if(pin)acts='<button class="act safe" data-tock="1">Ask Tock what to do</button>'}
+  else if(ref.t==='tock'){h='<b>'+WISP+'</b>'+close+'<div class="flav">Your wisp friend. Unbound, chatty, always nearby.</div>';if(pin)acts='<button class="act safe" data-tock="1">Ask '+WISP+' what to do</button>'}
   return h+(acts?'<div class="acts">'+acts+'</div>':'')}
 function showInfo(ref,pin,sx,sy){const e=$('info');pinned=pin?ref:null;e.innerHTML=infoHtml(ref,pin);e.style.display='block';e.classList.toggle('pin',!!pin);
   if(sx==null){sx=innerWidth/2;sy=innerHeight*.55}{const w=e.offsetWidth,hh=e.offsetHeight;let x=sx+18,y=sy-hh/2;if(x+w>innerWidth-230)x=sx-w-18;e.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';e.style.top=Math.max(70,Math.min(innerHeight-hh-8,y))+'px'}
@@ -103,7 +103,7 @@ function hideInfo(){$('info').style.display='none';pinned=null}
 function startTravel(x,y,o,npc){travel={x,y,o,npc,seen:mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length,t:0}}
 function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o){turnTo(P,tr.o.tx-P.x,tr.o.ty-P.y);showInfo({t:'prop',o:tr.o},true)}if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);if(tr.door){lastAct=0;act(0,-1)}return}
   const nowSeen=mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length;if(nowSeen>tr.seen||combat&&!tr.combat){travel=null;if(combat)log('You stop: battle!','#ffd080');return}
-  const d=bfs(tr.x,tr.y);let best=null,bv=d[P.y][P.x];for(const[dx,dy]of D4){const x=P.x+dx,y=P.y+dy;const it=itemAt(x,y);if(inb(x,y)&&d[y][x]<bv&&!monAt(x,y)&&!npcAt(x,y)&&!(it&&it.k==='hole'&&(x!==tr.x||y!==tr.y))){bv=d[y][x];best=[dx,dy]}}
+  const d=bfs(tr.x,tr.y);let best=null,bv=d[P.y][P.x];for(const[dx,dy]of D4){const x=P.x+dx,y=P.y+dy;const it=itemAt(x,y);if(inb(x,y)&&d[y][x]<bv&&!monAt(x,y)&&(!npcAt(x,y)||cartInWay(npcAt(x,y)))&&!(it&&it.k==='hole'&&(x!==tr.x||y!==tr.y))){bv=d[y][x];best=[dx,dy]}}
   if(!best){travel=null;return}lastAct=0;const ex=exits.find(e=>e.x===P.x+best[0]&&e.y===P.y+best[1]);if(ex&&!(tr.x===ex.x&&tr.y===ex.y)){travel=null;return}if(!act(best[0],best[1]))travel=null}
 
 // ================= the big screens: journal (J), party (I), map (M) =================
@@ -169,7 +169,7 @@ function saveData(){return JSON.stringify({v:1,party,inv,flags,qs,mstates,clock,
 function autoSave(loud){if(!cur||cur.hole||state!=='play')return;try{localStorage.setItem(SAVE_KEY,saveData());lastSave=Date.now();if(loud){log('Game saved.','#9aff9a');SFX.click()}else{const e=$('saved');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}}catch(e){console.warn(e)}}
 function loadGame(){const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const s=JSON.parse(raw);
   party=s.party;inv=s.inv;flags=s.flags;qs=s.qs;mstates=s.mstates;clock=s.clock;nextTick=s.nextTick;stats=s.stats;kills=s.kills||{};playT=s.playT||0;turn=s.turn||0;
-  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of[...party,...(inv.bench||[])])heroMigrate(h);for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}for(const h of[...party,...(inv.bench||[])])for(const k in h)if(k[0]==='_')delete h[k];/* clocks of the last sitting */setActor(party[0]);jobHero();if(flags.tut==null)flags.tut_done=1;
+  hideTitle();state='play';combat=false;undoSnap=null;perkQ=[];modal=false;dlg=null;WND=null;windHud();$('dlg').classList.remove('on');$('end').classList.remove('on');for(const h of[...party,...(inv.bench||[])])heroMigrate(h);for(const h of party){h.down=false;h.hp=Math.max(1,h.hp)}for(const h of[...party,...(inv.bench||[])])for(const k in h)if(k[0]==='_')delete h[k];/* clocks of the last sitting */setActor(party[0]);jobHero();if(flags.tut==null)flags.tut_done=1;cartMigrate();
   showHud(true);loadMap(s.cur,s.at);partySig='';abSig='';hud();questTick();return true}
 function showHud(on){for(const id of ['hud','abil','quest'])$(id).style.display=on?'':'none';$('abil').style.display=on?'flex':'none'}
 
@@ -186,7 +186,7 @@ function renderTitle(){const has=!!localStorage.getItem(SAVE_KEY);$('titleBox').
 function hideTitle(){$('title').classList.remove('on');$('create').classList.remove('on')}
 // what comes after the title: the saved place, or the cast of the prologue and the road
 function pxFirst(){const get=async L=>{for(const k of L)if(PXD[k])try{await pxFile(k)}catch(e){}};let s=null;try{s=JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){}
-  if(s&&s.party)get([...pxNeeds(s.cur),'fighter_rags',...s.party.map(h=>{try{return hdOf(h).spr}catch(e){return''}})]);else get([...ltCast(STARTERS[selH]),'fighter_rags',...pxNeeds('road')])}
+  if(s&&s.party)get([...pxNeeds(s.cur),'fighter_rags',...s.party.map(h=>{try{return hdOf(h).spr}catch(e){return''}})]);else get([...ltCast(STARTERS[selH]),'fighter_rags',...CART_PX,...pxNeeds('road')])}
 function showCreate(){pxWant(['fighter_rags']);$('title').classList.remove('on');$('create').classList.add('on');renderCreate()}
 function renderCreate(){const id=STARTERS[selH],J=JOBS[id],h=HD(id),G=JOB_GEAR[id];const nm=$('heroName')?$('heroName').value:'';
   $('createBox').innerHTML='<h2>Choose your path</h2><div class="dim" style="text-align:center;margin:-4px 0 8px">One hero. The path you start on is only the first: the others are taught at the inn.</div><div class="hwrap"><div class="hgrid">'+STARTERS.map((q,i)=>'<button class="hc'+(i===selH?' on':'')+'" data-i="'+i+'" style="--rc:#f0c040"><canvas width="64" height="64"></canvas><b>'+JOBS[q].n+'</b><small>'+JOB_GEAR[q].wpn.map(k=>WPN_KIND[k]).join('')+'</small></button>').join('')+'</div>'+
@@ -200,9 +200,9 @@ function createPorts(){$('createBox').querySelectorAll('.hc').forEach(b=>drawPor
 const newStats=()=>({turns:0,battles:0,kills:0,chests:0,gold:0,elites:0,slams:0,ff:0,maxCombo:0,crafted:0,nights:0});
 function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],()=>startChapter(name))}
 function startChapter(name){
-  party=[mkHero('hero',name,null,STARTERS[selH])];party[0].rags=1;jobInit(party[0]);setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={};qs={};mstates={};kills={};
-  clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];WND=null;state='play';showHud(true);partySig='';abSig='';
-  for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];party[0].wake=T;loadMap('road','start');cutscene='wake';later(4,()=>{if(cutscene==='wake')cutscene=null});hud()}
+  party=[mkHero('hero',HERO_UNNAMED,null,STARTERS[selH])];party[0].rags=1;jobInit(party[0]);setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={cart:1,tut:0,name};qs={};mstates={};kills={};
+  clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];WND=null;state='play';showHud(false);partySig='';abSig='';
+  for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];party[0].wake=T;Object.assign(CSC,{hold:1,black:1});cutscene='wake';loadMap('road','start');hud()}
 function gameOver(){if(state==='title')return;if(WND){windFall();return}state='over';targeting=null;travel=null;hideInfo();tPrompt();const has=!!localStorage.getItem(SAVE_KEY);
   $('endBox').innerHTML='<h2 style="color:#ff6a5a">THE HOUR TAKES YOU</h2><div class="sub">'+(party.length>1?'Your whole party has fallen, the last to ':'You have fallen to ')+esc(killer)+'. Stone creeps in at the edges of the world...</div><div class="sub">'+(has?'...but the Turn-Stone remembers where you last rested.':'...and nothing remembers where you rested. Begin again.')+'</div>'+(has?'<button class="btn" id="ldB">Wake at your last save</button>':'<button class="btn" id="nwB">Begin again</button>')+'<button class="btn alt" id="ttB">Title</button>';
   $('end').classList.add('on');navFresh();if(has)$('ldB').onclick=()=>{$('end').classList.remove('on');loadGame()};else $('nwB').onclick=()=>{toTitle();showCreate()};$('ttB').onclick=()=>toTitle()}

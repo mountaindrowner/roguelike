@@ -23,10 +23,10 @@ function wpnFire(m){const k=wpnOf(P),W=WPN[k],dx=m.x-P.x,dy=m.y-P.y,near=cheb(m.
   strike(m,mult,W.tag,{add,delay:.26});
   if(P.double&&chance(P.double))later(.3,()=>{if(m.dead)return;ftext(wx(P),wy(P)-24,'TWIN!','#ffd23a',.8);arrows.push({x1:wx(h),y1:wy(h)-6,x2:wx(m),y2:wy(m)-4,t:0,col:W.col});withP(h,()=>strike(m,mult,W.tag,{delay:.1}))})}
 // the basic attack at a chosen foe, as a turn
-function wpnShoot(m){if(!canAct()||!wpnCan(m))return false;const now=performance.now();if(now-lastAct<70)return false;lastAct=now;audio();
+function wpnShoot(m){if(CSC.fight)return cartTurn('shot');if(!canAct()||!wpnCan(m))return false;const now=performance.now();if(now-lastAct<70)return false;lastAct=now;audio();
   travel=null;hideInfo();snap();wpnFire(m);P.still=1;spend(P.atkc*wpnTime(P)*(P.rage>0?.6:1));return true}
 // F, or the bar button: the last foe shot if it is still in reach, else the nearest
-function wpnAuto(){if(!canAct())return;if(!wpnRanged(P)){say('Walk into a foe to attack it.');return}
+function wpnAuto(){if(!canAct())return;if(CSC.fight){cartTurn('shot');return}if(!wpnRanged(P)){say('Walk into a foe to attack it.');return}
   const c=mons.filter(wpnCan).filter(m=>!m.obj||m.k==='barrel').sort((a,b)=>cheb(a.x,a.y,P.x,P.y)-cheb(b.x,b.y,P.x,P.y));
   const m=c.includes(wpnLast)?wpnLast:c.find(m=>!m.obj)||c[0];if(!m){say('No foe within '+WPN[wpnOf(P)].rng+' tiles in sight.');SFX.bump&&SFX.bump();return}wpnShoot(m)}
 const wpnInfoK=k=>k==='bow'?'Basic attack: an arrow, up to 6 tiles (85%, 60% point blank)':k==='staff'?'Basic attack: a bolt, up to 4 tiles':k==='dagger'?'Basic attack: quick stabs, pierce (30% less time)':'Basic attack: a sword blow, next to you';

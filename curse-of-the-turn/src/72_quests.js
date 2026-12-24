@@ -33,12 +33,8 @@ function questTick(){if(questBusy||!inv)return;questBusy=true;try{
 const stepText=s=>typeof s.t==='function'?s.t():s.t;
 function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=q.st[Q('main')],tt=tutText();if(tt){e.innerHTML='<b>Waking</b>'+esc(tt);return}e.innerHTML=s?'<b>'+q.n+'</b>'+esc(stepText(s)):''}
 
-// ================= the prologue on the Petal Road =================
-function prologue(){flags.prologue=2;flags.tut=0;qs.main=0;
-  later(4.1,()=>story([['narr','Stone. Then a crack of light. Then breath.'],
-   ['narr','A road you do not know. Your armor is dust at your feet. Only rags are left.'],
-   ['tock','You MOVED! You were stone, and you MOVED! Nobody comes back from Still!'],
-   ['tock','I am Tock. Go on, {name}. Walk. I want to see it again.']],()=>renderQuestHud()))}
+// ================= Chapter One opens on the Petal Road (75b_cart.js) =================
+function prologue(){flags.prologue=2;qs.main=0;cartWake()}
 
 // ================= bosses =================
 function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Keeper of the Mill Cellar');later(1.4,()=>tockSay('The Keeper! Every nest standing hardens his hide. Break the nests, then him.'));return}
@@ -47,7 +43,7 @@ function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT K
   if(m.k==='baron'){flags.baron_met=1;SFX.roar();shake(8);m.gc=0;questTick();
     later(.4,()=>story([['baron','So YOU\'RE the one who keeps moving. Do you know what this is? An HOUR. A whole hour, in my fist. And every hour I take back, I keep.'],
      ['baron','You know what that makes me? The only goblin in the world with time to spare. BOYS! Somebody\'s come for my stone!'],
-     ['tock','{name}! When that gauntlet glows blue, he can take back the very next hit he takes! Make him waste it on something small, then hit him with the big stuff!']]))}}
+     ['tock','When that gauntlet glows blue, he can take back the very next hit he takes! Make him waste it on something small, then hit him with the big stuff!']]))}}
 SPEAK.baron={name:'Knuckles Mudgrin',img:()=>BARON[0],tint:'#7ae8ff'};
 function bossDown(m){
   if(m.k==='snag'){flags.snag_down=1;later(.8,()=>{story([['narr','Lieutenant Snag sits down heavily in the road.'],['snag','Tell... Knuckles... I quit. And tell him the toll was MY idea. He never thought of anything.']],()=>{if(cur.sync)cur.sync();bigText('THE TOLL GATE IS OPEN','#ffd23a','The road east leads to Knuckle\'s Keep')})});questTick()}
@@ -57,7 +53,7 @@ function bossDown(m){
      ['narr','He squeezes the gauntlet. Nothing happens. The Hour-Stone pops out of it and rolls to your feet, glowing like a small morning.'],
      ['baron','I only wanted more turns than everybody else...'],
      ['narr','Knuckles Mudgrin sits down on his throne. Grey creeps up his boots, slowly, the way it crept over everyone he stole from. He does not try to stop it.'],
-     ['tock','{name}... we got it. The Hour-Stone. Let\'s take it home.']],()=>{bigText('THE HOUR-STONE','#ffd23a','Bring it home to Tumbledown');SFX.level();questTick()}))}}
+     ['tock','We got it. The Hour-Stone. Let\'s take it home.']],()=>{bigText('THE HOUR-STONE','#ffd23a','Bring it home to Tumbledown');SFX.level();questTick()}))}}
 SPEAK.snag={name:'Lieutenant Snag',img:()=>MS.bandit[0]};
 // the gauntlet: every few of his turns it glows, and the next hit he takes, he takes back
 function baronTick(){}
@@ -77,12 +73,12 @@ function lanternNight(){if(flags.feast_done||flags.feast_on||dlg||state!=='play'
    ['bramble','There is stew. There is SO much stew. Nobody ask what\'s in it.'],
    ['nettle','You did it. You actually did it. ...Don\'t make it weird. Have some stew.'],
    ...party.slice(1).map(h=>[h.cid,{pip:'I made the fireworks! Some of them were supposed to be fireworks.',ashlow:'Eleven years of sweeping petals, and THIS is the interesting thing. Worth it.',moss:'Mm. Moss likes the lanterns. Moss will dance later. Moss is a bear when Moss dances.',grell:'Best fight I\'ve had in years. And free stew.',tin:'The clock is keeping time again! Real time! Well. Real-ish. I need more notebooks.'}[h.cid]||'Cheers!']),
-   ['tock','{name}... look up.',()=>{eyeT=.01;SFX.roar();shake(6)}],
+   ['tock','Look up.',()=>{eyeT=.01;SFX.roar();shake(6)}],
    ['narr','Above the clock tower, the night sky opens. An eye the size of the moon, ember-red and slit like a cat\'s, looks down at one small town that has started keeping time again.'],
    ['narr','Far away, in the ashes of the broken Sun-Clock, something enormous has noticed.'],
    ['cinder','...TICK.',()=>{flash('#ff5010',.5);shake(12)}],
    ['narr','The eye closes. In the plaza, the old well groans. Its water drains away, and cold mist pours out of it, smelling of pine and snow.',()=>{eyeT=0;flags.portal=1;const w=props.find(p=>p.kind==='well');if(w){burst(w.x,w.y-20,'#cdf',60,120,-40,2.4,1.4);ring(w.x,w.y-10,'#cdf',50,3)}}],
-   ['tin','A crack in the hour! A BIG one! It goes north, I think. The Mistlands. Nobody\'s been to the Mistlands in a hundred years!'],
+   ['tin','A crack in the hour! A BIG one! It goes north, I think. The Mistlands. Nobody\'s been to the Mistlands in two hundred and forty years!'],
    ['grub','Then We suppose someone shall have to go. ...Not tonight. Tonight, We feast.']],()=>{flags.feast_done=1;questTick();later(1,endCard)}))}
 SPEAK.cinder={name:'Cindermaw',img:()=>pxGet('cindermaw')?PX.cindermaw.port:cindermaw[0],tint:'#f40'};
 function endCard(){modal=true;const days=dayNum(),lv=Math.max(...party.map(h=>h.lv));

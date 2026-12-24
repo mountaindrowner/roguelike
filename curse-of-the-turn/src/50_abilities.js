@@ -80,7 +80,7 @@ function abDir(x,y){const dx=x-P.x,dy=y-P.y;if(!dx&&!dy)return[P.face||1,0];retu
 function slotAb(i){if(typeof i==='number')return AB[P.abs[i].id];const k=String(i).slice(2),st=STRAT[k];if(!st)return null;
   return{n:st.n,ic:st.i,t:100,tgt:st.rng?'tile':'self',rng:st.rng,vis:1,need:k==='blink'?'empty':null,d:st.d,area:k==='flask'?(x,y)=>sq(x,y):null,strat:k}}
 function locked(i){return typeof i==='number'&&P.bear>0&&i<2}
-function useSlot(i){if(!canAct())return;if(targeting&&targeting.i===i){confirmTarget();return}targeting=null;travel=null;pinned=null;hideInfo();
+function useSlot(i){if(!canAct())return;if(CSC.fight){cartTurn('ability');return}if(targeting&&targeting.i===i){confirmTarget();return}targeting=null;travel=null;pinned=null;hideInfo();
   const ab=slotAb(i);if(!ab)return;if(typeof i==='number'){const a=P.abs[i];if(a.cd>0)return say(ab.n+' is cooling down ('+Math.ceil(a.cd)+' turns).');if(locked(i))return say('Bears cannot cast that.')}else if((inv[ab.strat]||0)<1)return say('You have no '+ab.n+'.');
   if(ab.tgt==='self'){castSlot(i,P.x,P.y);return}
   if(!combat&&ab.need==='foe'&&!mons.some(m=>!m.ally&&!m.dead&&vis[m.y][m.x]))return say('No enemy in sight.');const valid=abValid(ab);if(!valid.length)return say(ab.need==='foe'?'No enemy in range.':'No valid target.');

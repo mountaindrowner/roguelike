@@ -2,7 +2,7 @@
 // A conversation is a set of nodes: {t:text, who:speaker, do:fn, o:[[label, next|fn, cond?], ...], go:next}.
 // next is a node id, a function (run it, it may return a node id), or null to end.
 let dlgNode=null,dlgTxt='',dlgShown=0,dlgDone=false;
-function talkTo(n){if(!canAct()&&!dlg)return;const d=n.def;if(d.stone&&d.stone()&&!d.talkStone){showLine(d.stoneTxt||d.name+' has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.');return}
+function talkTo(n){if(!canAct()&&!dlg)return;if(CSC.fight){cartTurn(Math.sign(n.x-P.x),Math.sign(n.y-P.y));return}const d=n.def;if(d.stone&&d.stone()&&!d.talkStone){showLine(d.stoneTxt||d.name+' has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.');return}
   if(!(d.stone&&d.stone()))turnTo(n,P.x-n.x,P.y-n.y);turnTo(P,n.x-P.x,n.y-P.y);openDlg(d,n)}
 function openDlg(def,obj,after){if($('perks').classList.contains('on')&&perkCur){$('perks').classList.remove('on');modal=false;perkQ.unshift(perkCur);perkCur=null}const conv=def.talk?def.talk(obj):{start:'a',a:{t:'...'}};dlg={def,obj,conv,after};SFX.info();hideInfo();targeting=null;travel=null;showNode(conv.start||'a')}
 function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=typeof id==='object'?id:dlg.conv[id];if(!node){closeDlg();return}
@@ -13,7 +13,7 @@ function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=t
 function dlgWho(){const who=dlgNode.who||dlg.def.id;return SPEAK[who]||npcSpeak(who)||{name:dlg.def.name,img:()=>dlg.def.spr()}}
 function dlgPort(){const sp=dlgWho();drawPortrait($('dlgP'),typeof sp.img==='function'?sp.img():sp.img,sp.tint)}
 function fill(t){return t.replace(/\{name\}/g,party[0]?party[0].name:'Traveller').replace(/\{cls\}/g,party[0]?hdOf(party[0]).cls:'')}
-function dlgOpts(){$('dlgP').classList.remove('speak');const node=dlgNode;if(!node)return;let opts=(node.o||[]).filter(o=>!o[2]||o[2]());if(!opts.length)opts=[[node.go!=null?'Continue':'Goodbye',node.go!=null?node.go:null]];
+function dlgOpts(){$('dlgP').classList.remove('speak');const node=dlgNode;if(!node)return;let opts=(node.o||[]).filter(o=>!o[2]||o[2]());if(!opts.length)opts=[[node.go!=null||dlg.def.id==='narr'?'Continue':'Goodbye',node.go!=null?node.go:null]];
   $('dlgO').innerHTML=opts.map((o,i)=>'<button class="dopt" data-i="'+i+'"><span class="k">'+(i+1)+'</span>'+fill(typeof o[0]==='function'?o[0]():o[0])+'</button>').join('');
   $('dlgO').querySelectorAll('.dopt').forEach(b=>b.onclick=e=>{e.stopPropagation();choose(+b.dataset.i)});dlgDone=true;dlg.opts=opts;navFresh()}
 function choose(i){if(!dlg)return;if(!dlgDone){finishType();return}const o=dlg.opts&&dlg.opts[i];if(!o)return;SFX.click();const nx=o[1];
@@ -24,13 +24,13 @@ function closeDlg(){if(!dlg)return;const after=dlg.after;dlg=null;dlgNode=null;$
 function typeTick(dt){if(!dlg||dlgDone)return;$('dlgP').classList.add('speak');dlgShown=Math.min(dlgTxt.length,dlgShown+dt*90);$('dlgT').innerHTML=fmt(dlgTxt.slice(0,Math.floor(dlgShown)));if(dlgShown>=dlgTxt.length)dlgOpts();else if(Math.floor(dlgShown)%3===0)tone(600+fr()*200,.012,'square',.012)}
 // a line from the narrator, from Tock, or a yes/no question
 function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t}})};openDlg(def,null,after)}
-function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:'Tock',talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null,after)}
+function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:WISP,talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null,after)}
 let pendingTock=null;
 function ask(title,t,opts){const def={id:'narr',name:title,talk:()=>({start:'a',a:{who:'narr',t,o:opts.map(o=>[o[0],()=>{if(o[1])o[1]();return null}])}})};openDlg(def,null);$('dlgN').textContent=title}
 // who is speaking: portrait sprites for the special voices
 const SPEAK={
  narr:{name:'',img:()=>SCROLL},
- tock:{name:'Tock',img:()=>TOCKP,tint:'#9cf'},
+ tock:{name:WISP,img:()=>TOCKP,tint:'#9cf'},
  you:{name:()=>party[0].name,img:()=>hsprOf(party[0])}};
 function drawPortrait(c,img,tint){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle='#120c08';g.fillRect(0,0,c.width,c.height);if(tint){g.fillStyle=tint;g.globalAlpha=.18;g.fillRect(0,0,c.width,c.height);g.globalAlpha=1}
   if(!img)return;img=Array.isArray(img)?img[0]:img;if(img.port)img=img.port;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}

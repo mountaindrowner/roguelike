@@ -7,7 +7,7 @@ function ambInit(){if(ambOn||!AC)return;ambOn=true;const sr=AC.sampleRate,buf=fn
   const white=buf(a=>{for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1});
   const brown=buf(a=>{let l=0;for(let i=0;i<a.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;a[i]=l*3.5}const d=a[a.length-1]-a[0];for(let i=0;i<a.length;i++)a[i]-=d*i/a.length});
   const loop=(name,b,type,f,q)=>{const s=AC.createBufferSource();s.buffer=b;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(ambBus);s.start(AC.currentTime+Math.random()*.5);AMBL[name]={g,f:fl}};
-  loop('wind',brown,'bandpass',420,.55);loop('leaves',white,'bandpass',4200,.8);loop('water',white,'bandpass',1500,1.2);loop('water2',brown,'lowpass',500,.6);loop('room',brown,'lowpass',170,.7);loop('fire',brown,'lowpass',520,.6);
+  loop('wind',brown,'bandpass',420,.55);loop('leaves',white,'bandpass',4200,.8);loop('rain',white,'bandpass',2600,.35);loop('rain2',brown,'lowpass',900,.5);loop('water',white,'bandpass',1500,1.2);loop('water2',brown,'lowpass',500,.6);loop('room',brown,'lowpass',170,.7);loop('fire',brown,'lowpass',520,.6);
   const hg=AC.createGain();hg.gain.value=0;for(const[f,v]of[[55,1],[82.6,.6],[110.4,.3]]){const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=f;og.gain.value=v;o.connect(og);og.connect(hg);o.start()}hg.connect(ambBus);AMBL.hum={g:hg};
   setTimeout(ambTick,200)}
 const setL=(n,v,tc=1.2)=>{const L=AMBL[n];if(L)L.g.gain.setTargetAtTime(v,AC.currentTime,tc)};
@@ -32,6 +32,7 @@ function ambTick(){setTimeout(ambTick,200);if(!AC)return;const now=AC.currentTim
   setL('wind',c.wind*gst,1.5);AMBL.wind.f.frequency.setTargetAtTime(260+gst*420,now,1.8);
   setL('leaves',c.leaves*(.25+gst*.75),1);setL('water',c.water*(.6+Math.random()*.8),.07);setL('water2',c.water*.7,1);
   setL('room',c.room,2);setL('fire',c.fire*(.8+Math.random()*.4),.15);setL('hum',c.hum,3);
+  {const w=CSC.live?CSC.rain:0;setL('rain',w*.075,.5);setL('rain2',w*.12,.5);if(w>.3)c.birds=0}
   const roll=r=>Math.random()<r*dt;
   if(roll(c.birds))bird();if(roll(c.crickets*2.6))cricket();if(roll(c.owl))owl();if(roll(c.frogs*6))frog();
   if(roll(c.drips))drip();if(roll(c.chimes))chime();if(roll(c.smith))smith();if(roll(c.squeak))squeak();if(roll(c.rumble))rumble();

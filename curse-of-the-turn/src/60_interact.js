@@ -70,7 +70,7 @@ const FL={
   {n:'Rest with one eye open',h:['fighter','dwarf'],r:'safe',f:o=>{heal(Math.ceil(P.max*.2));return'A soldier\'s rest.'}}]},
  rug:{n:'Dusty Rug',d:'There is a lump under it.',acts:[
   {n:'Lift it',r:'risky',f:o=>outcome([[.5,()=>goldO(o,rr(6,12)*floor)],[.5,()=>{hurtP(4,null,{raw:1,src:'a hidden spike trap'});return'A spike trap!'}]])}]},
- deadtree:{n:'Burnt Tree',d:'Cindermaw\'s breath did this. The embers in the bark have been glowing for a hundred years.',acts:[]},
+ deadtree:{n:'Burnt Tree',d:'Cindermaw\'s breath did this. The embers in the bark have been glowing for two hundred and forty years.',acts:[]},
  arch:{n:'Horn Arch',d:'Dragon horns, set like a gate. The lair begins here.',acts:[]},
  fence:{n:'Rusted Fence',d:'Built to keep something in.',acts:[]},
  crates:{n:'Lair Crates',d:'Stolen goods, stamped with the mark of Tumbledown.',acts:[

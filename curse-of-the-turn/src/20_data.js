@@ -102,7 +102,7 @@ const GEAR={
  petalcharm:{n:'Petal Charm',slot:'charm',ic:'🌸',mod:{max:6},price:0,d:'+6 max HP.'},
  tockbell:{n:'Tick-Tock Bell',slot:'charm',ic:'🔔',mod:{cdRate:.15},price:0,d:'Cooldowns tick 15% faster.'},
  // the miller's son's things, given by Dunnet in the opening (one set per starting job)
- sonsword:{n:'Miller\'s Son\'s Sword',slot:'weapon',kind:'sword',ic:'🗡',mod:{atk:1},price:10,d:'+1 attack. Notched, oiled, loved.'},
+ sonsword:{n:'Unclaimed Sword',slot:'weapon',kind:'sword',ic:'🗡',mod:{atk:1},price:10,d:'+1 attack. Notched, oiled, loved.'},
  sonmail:{n:'Patched Mail Coat',slot:'armor',wt:'heavy',ic:'🛡',mod:{def:1},price:10,d:'+1 defense. Mended at the elbows, twice.'},
  sonbow:{n:'Hunting Bow',slot:'weapon',kind:'bow',ic:'🏹',mod:{atk:1},price:10,d:'+1 attack. The string still smells of beeswax.'},
  soncloak:{n:'Green Cloak',slot:'armor',wt:'medium',ic:'🧥',mod:{def:1,dodge:.03},price:10,d:'+1 defense, +3% dodge.'},

@@ -28,7 +28,7 @@ const PX_BROOD={slime:['mslime'],baron:['bandit','slinger'],rotmother:['slime','
 const PX_SURPRISE=['rat','bat','skel','imp','bandit','mimic'];
 // the party: what they wear, what they wear with no armour, the bear, and the legend the hero wakes as
 function pxCrew(){const s=new Set();if(typeof party==='undefined'||!party)return s;for(const h of party){if(!h)continue;const k=hdOf(h).spr;s.add(k);if(h.rags)s.add(k+'_rags');if(isMe(h)&&(h.rags||!h.gear||!h.gear.armor))s.add('fighter_rags');if(h.wake>=0&&T-h.wake<8)s.add(k+'_legend');if((h.abs||[]).some(a=>a.id==='bear'))s.add('bear')}return s}
-function pxNeeds(id){const s=new Set(),def=MAPS[id];if(!def)return s;for(const n of NPCS)if(n.map===id&&PX_NPC[n.id])s.add(PX_NPC[n.id]);
+function pxNeeds(id){const s=new Set(),def=MAPS[id];if(!def)return s;for(const n of NPCS)if(n.map===id&&PX_NPC[n.id]&&!(n.scene&&!cartOn()))s.add(PX_NPC[n.id]);
   const seenC=new Set(def.rows.join(''));for(const c of seenC){const g=def.legend&&def.legend[c]||GLYPH[c];if(g&&g.mon)for(const k of[g.mon,...(PX_BROOD[g.mon]||[])])s.add(pxMon({k}))}return s}
 // called as a place is entered
 function pxEnter(id){const need=pxNeeds(id);for(const m of mons)need.add(pxMon(m));for(const k of pxCrew())need.add(k);
@@ -74,7 +74,7 @@ const flipOf=e=>e.face<0&&!e._ns;
 // the frame of each attack clip on which the blow lands, read off the art by eye
 const PX_HIT={fighter:{s:3,n:7,e:1,se:3,ne:5},hero_archer:{s:7,n:6,e:6,se:5,ne:5},hero_thief:{s:3,n:4,e:3,se:2,ne:4},hero_mage:{s:3,n:4,e:3,se:3,ne:6},
   rat:{se:7,ne:6},bat:{se:2,ne:1},slime:{se:6,ne:6},mslime:{se:6,ne:6},spore:{se:3,ne:3},skel:{se:7,ne:7},wolf:{se:4,ne:6},bandit:{se:4,ne:4},slinger:{se:6,ne:7},snag:{se:5,ne:7},knight:{se:7,ne:7},baron:{se:5,ne:7},
-  rotmother:{se:5,ne:5},spitrat:{s:6,n:7,se:5,ne:5},spider:{s:7,n:7,se:7,ne:6},roach:{s:5,n:5,se:5,ne:5},ratpiper:{s:5,n:6,se:5,ne:5},ratking:{s:7,n:7,se:7,ne:7},imp:{se:5,ne:6},mimic:{se:1,ne:1},archer:{se:7,ne:7},bear:{se:7,ne:7}};
+  rotmother:{se:5,ne:5},spitrat:{s:6,n:7,se:5,ne:5},spider:{s:7,n:7,se:7,ne:6},roach:{s:5,n:5,se:5,ne:5},ratpiper:{s:5,n:6,se:5,ne:5},ratking:{s:7,n:7,se:7,ne:7},imp:{se:5,ne:6},mimic:{se:1,ne:1},archer:{se:7,ne:7},bear:{se:7,ne:7},cartgirl:{se:4,e:4},brassfist:{se:4,e:4}};
 // the frame an entity shows now: its attack, its walk while it moves, a fidget, or standing
 function pxFrame(e,id){const C=pxGet(id);if(!C)return null;
   const dd=e._prx===undefined?0:Math.abs(e.rx-e._prx)+Math.abs(e.ry-e._pry);e._prx=e.rx;e._pry=e.ry;
@@ -83,6 +83,7 @@ function pxFrame(e,id){const C=pxGet(id);if(!C)return null;
   // straight north or south (n, s) after up or down, the side view (e) after sideways, if it has those; else the diagonals (ne, se)
   const d=e._fy<0?'ne':'se',w=e._ax==='v'?(e._fy<0?'n':'s'):e._ax==='h'?'e':null;
   const show=(A,i,once)=>{const k=w&&A[w]?w:A[d]?d:'se',s=A[k];if(once&&i>=s.length)return null;e._ns=k==='n'||k==='s';return s[((i%s.length)+s.length)%s.length]};
+  if(e.clip&&C[e.clip])return show(C[e.clip],Math.floor(T*4));
   const since=t=>t==null||T<t?1e9:T-t;// a time still to come is left over from another sitting
   if(C.attack&&since(e._atk)<1){const A=C.attack,k=w&&A[w]?w:A[d]?d:'se',hit=(PX_HIT[id]||{})[k]||3;let i=Math.max(0,hit-(e._al==null?2:e._al))+Math.floor(since(e._atk)*16);
     if(i>hit)i=Math.max(hit,i-1);// the blow holds for one frame more

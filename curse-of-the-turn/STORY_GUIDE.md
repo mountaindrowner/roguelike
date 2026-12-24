@@ -127,7 +127,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 | Part | Now | Story | Work |
 |---|---|---|---|
 | Prologue | Monologue, hopeless fight, beam, shatter, voice | Same shape, plus: choose whose hand; no names on screen; the hand of light that reaches and misses; the shaving beside the guide; the other hand kept out of sight | Medium. Recorded voice stays. |
-| Waking | Alone, in rags. No fight until the mill | Ivalis asks, a finger moves. A cart, bandits, a child with a whip, a missing dog, the ride to town | **Large** |
+| Waking | **Built (24 December 2026).** The voice, the finger, the cart, the brass fist, the Turn-Stone, the dog, the whip, the trunk, the ride (`src/75b_cart.js`) | The same. Still to come: the prologue changes before it | Small |
 | Mill Cellar | First and required; gives the first gear | One of three optional troubles | Keep the Knot; move the lessons and the gear |
 | Town troubles | Fetch scrap; fetch mushrooms; mill | Pump puzzle; feed two queues; mill | Medium |
 | Nell | Nettle, the king's niece, in the hall | At the register, on the green, in the house with painted doors | Medium: words, a house, a new portrait |
@@ -146,7 +146,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 1. **Ivalis** sounds just like *Ivalice*, the world of Final Fantasy Tactics, which this game is openly inspired by. Our rule is no borrowed names. *Suggest a small change before any voice is recorded.*
 2. **The sky.** The Vale is "a land of permanent afternoon", and the ending is its first evening in 240 years. The game has day and night. *Suggest each region keeps its own fixed light, sleep marks a watch rather than a morning, and night monsters live in the night regions. Then the last sunset means something.*
-3. **The opening.** The story starts with the cart. The game starts with rails into the mill. *Suggest following the story: it teaches Wait, the Turn-Stone and why he counts people, in one scene.*
+3. **The opening.** Settled: the game opens on the cart. The mill is one of the town's three troubles and nobody has to do it first.
 4. **What Nell is.** The story never says. Nettle is a goblin. Nell worked in Wickstrand 22 years ago, so she is about forty, and he is "the young man". *Her look and age set the tone of the whole relationship.*
 
 **We can fill these in; the plan is noted**
@@ -167,7 +167,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 1. **Names and years** across the game, once Ivalis and Nell are settled.
 2. **The memory**: the flags in section 5 and the keepsakes page.
-3. **C01**: prologue changes, the cart, the ride, the tag, the register.
+3. **C01**: ~~the cart, the ride~~ (built), then the prologue changes, the orchard thief, the tag, the register.
 4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell.
 5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest.
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.

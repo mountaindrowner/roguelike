@@ -95,7 +95,7 @@ Object.assign(FL,{
   {n:'Have a taste',r:'risky',f:o=>outcome([[.6,()=>{heal(8);return'Surprisingly good.'}],[.4,()=>{P.poison=2;return'Bramble yells "NOT YET!"'}]])}]},
  bench:{n:'Pip\'s Workbench',d:'Tools, gears, and a jar labelled DO NOT LICK.',acts:[
   {n:'Craft',r:'safe',renew:1,cond:()=>flags.pip_done,no:'Pip guards the bench. "Ask first. Help first. Then craft."',f:o=>{later(.05,()=>openDlg({id:'bench',name:'Workbench',talk:()=>({start:'craft',craft:craftNode(null)})},null));return''}}]},
- farm:{n:'Turnip Field',d:'The turnips have been almost ripe for a hundred years.',acts:[]},
+ farm:{n:'Turnip Field',d:'The turnips have been almost ripe for two hundred and forty years.',acts:[]},
  hay:{n:'Haystack',d:'Warm, dry, and full of mice who do not care about curses.',acts:[
   {n:'Rummage',r:'risky',f:o=>outcome([[.5,()=>goldO(o,rr(2,6))],[.5,()=>{rise('rat',o);return'Not mice. Rats.'}]])}]},
  sign:{n:'Signpost',d:()=>cur.id==='town'?'TUMBLEDOWN. Population: everyone who stayed.':'NORTH: Tumbledown. EAST: Toll (by order of K. Mudgrin). SOUTH: nowhere you want to go.',acts:[]},

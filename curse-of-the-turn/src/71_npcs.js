@@ -17,7 +17,7 @@ const NPCS=[
    who:{t:'The king\'s niece. The one who does the actual work. Grubnose does the speeches. Did the speeches.',go:'b'},
    b:{t:'Grubnose went Still three days ago, in the middle of the Hour Festival. Mid-speech. Mid-WORD. He\'s standing in the plaza with his mouth open and a turnip in his hand.',o:[['Three days? But the hour never changes.','c']]},
    c:{t:'Days still pass, even if the Hour doesn\'t. The sun goes round, the clock tower doesn\'t. And every day a few more of us go grey. The Mudfoots, at dinner. Old Wick, sweeping. Something is stealing our turns, {cls}.',o:[['How can I help?','d'],['Not my problem.','np']]},
-   np:{t:'Then you\'re the first traveller in a hundred years with somewhere better to be. The door\'s behind you. ...It\'ll still be open when you change your mind.',do:()=>{flags.met_nettle=1}},
+   np:{t:'Then you\'re the first traveller in two hundred and forty years with somewhere better to be. The door\'s behind you. ...It\'ll still be open when you change your mind.',do:()=>{flags.met_nettle=1}},
    d:{t:'Tumbledown is barely standing. Pip can\'t fix the well pump, Bramble can\'t feed anyone, and something is breeding rats under Dunnet\'s mill on the Petal Road. Sort out two of those and I\'ll believe you\'re staying. Then we\'ll talk about the king.',
     do:()=>{flags.met_nettle=1;qset('pip',0);qset('stew',0);qset('mill',0);questTick()}}};
   if(!flags.nettle_ok)return{start:'a',a:{t:()=>'Two of the three: Pip\'s pump, Bramble\'s stew, the Mill Cellar. You\'ve done '+townDone()+'. '+(townDone()>=2?'...Wait. Two? Already?':'Then come back.'),o:[['That\'s two. Now tell me about the king.','ok',()=>townDone()>=2],['Where do I find them?','w'],['Goodbye',null]]},
@@ -28,7 +28,7 @@ const NPCS=[
   if(!flags.baron_down)return{start:'a',a:{t:'Knuckles Mudgrin. I should have guessed. The Toll Gate on the Petal Road is his front door, and Lieutenant Snag sits on it. Mother Rosecap in the Capwood knows a back way, if you can get her talking. Either way: come back alive.',o:[['Any advice?','adv'],['Goodbye',null]]},
    adv:{t:'Bandits fight in packs, and they love a powder barrel. So do you, if you\'re clever. Push them into each other. And sleep before you go: you\'ll want that Turn-Stone full.',go:null}};
   if(!flags.hour_home)return{start:'a',a:{t:'Is that... the Hour-Stone? Don\'t show ME. Show the king!'}};
-  if(!flags.feast_done)return{start:'a',a:{t:'Tonight is Lantern Night. The first in a hundred years. Come to the plaza after dark. I\'ve even combed my ears.'}};
+  if(!flags.feast_done)return{start:'a',a:{t:'Tonight is Lantern Night. The first in two hundred and forty years. Come to the plaza after dark. I\'ve even combed my ears.'}};
   return{start:'a',a:{t:pick(['Tumbledown owes you everything. Even my bad temper is grateful.','The clock is ticking again. Do you know how LOUD it is? I love it.','If you\'re going through that well, take Bramble\'s stew. And a coat.'])}}}},
 
 {id:'grub',name:'King Grubnose',map:'town',x:21,y:9,spr:()=>S.king,still:1,stone:()=>!flags.grub_awake,talkStone:1,talk(){
@@ -38,11 +38,11 @@ const NPCS=[
     x:{t:'—AND THAT is why the turnip is the NOBLEST of all the vegetables! ...Oh. Oh my. Why is everyone staring? How long were We Still?',o:[['Three days, your Majesty.','y']]},
     y:{t:'Three DAYS? Then We remember it as if it were a moment ago. Which, for Us, it was. A goblin in a great iron glove stood right there, by the well. And Our Hour-Stone, the heart of Our clock tower, flew down into his fist.',go:'z'},
     z:{t:'Knuckles Mudgrin. Every time he uses that stone, he takes back a turn. But a turn must come from SOMEWHERE, traveller. It comes from Us. From Tumbledown. That is why We go Still.',go:'z2'},
-    z2:{t:'His keep is east, past the Toll Gate on the Petal Road. Bring Our Hour-Stone home, and We shall throw a Lantern Night such as Tumbledown has not seen in a hundred years! Here: the royal blade. We were never any good with it.',
+    z2:{t:'His keep is east, past the Toll Gate on the Petal Road. Bring Our Hour-Stone home, and We shall throw a Lantern Night such as Tumbledown has not seen in two hundred and forty years! Here: the royal blade. We were never any good with it.',
      do:()=>{const g=gearPick('w',2);inv.gear.push(g);log('King Grubnose gives you the '+GEAR[g].n+'.','#9cf');shareXP(30);questTick()}}}}
   if(!flags.hourstone)return{start:'a',a:{t:pick(['Knuckles is east. Mind that glove: when it glows, he can take back the next blow. Make him waste it!','We have been Still for three days and We are STARVING. Has anyone seen Our turnip?','Our people are still going grey. Hurry, traveller. But not TOO much. Sleep. Eat. Hurry after.'])}};
   if(!flags.hour_home)return{start:'a',a:{t:'Is that... THE HOUR-STONE? Oh, you magnificent walker. Come. Come! It belongs at the top of Our tower.',o:[['Give him the Hour-Stone','g']]},
-   g:{who:'narr',t:'Grubnose climbs the clock tower with the stone held over his head like a turnip at harvest. There is a click, very small. Then a TOCK, very large.',do:()=>{flags.hour_home=1;SFX.level();shake(10);flash('#ffd23a',.5);bigText('THE CLOCK STRIKES','#ffd23a','For the first time in a hundred years');for(const n of npcs)if(n.def.villager){burst(wx(n),wy(n)-8,'#ccc',24,90)}},go:'h'},
+   g:{who:'narr',t:'Grubnose climbs the clock tower with the stone held over his head like a turnip at harvest. There is a click, very small. Then a TOCK, very large.',do:()=>{flags.hour_home=1;SFX.level();shake(10);flash('#ffd23a',.5);bigText('THE CLOCK STRIKES','#ffd23a','For the first time in two hundred and forty years');for(const n of npcs)if(n.def.villager){burst(wx(n),wy(n)-8,'#ccc',24,90)}},go:'h'},
    h:{t:'The Still ones are waking! Wick! Dimble! The Mudfoots will be furious they missed dinner. Traveller... tonight. Tonight is LANTERN NIGHT! Come to the plaza when the sun goes down.',do:()=>{shareXP(60);questTick()}}};
   return{start:'a',a:{t:flags.feast_done?pick(['The well has become a door. We do not like doors We did not build.','Tick. Tock. Ahh. Listen to it.','Whatever is beyond that well, Tumbledown will be here when you get back. Probably at a feast.']):'Tonight! Lantern Night! The plaza, after dark! We have written a speech. It is forty minutes long.'}}}},
 
@@ -111,7 +111,7 @@ const NPCS=[
 
 // ---------------- the Petal Road ----------------
 {id:'dunnet',name:'Old Dunnet',map:'millhouse',x:6,y:4,spr:()=>S.gob[2],wander:1,talk(){
-  flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);if(tutOn()&&flags.tut<5){tutStone();tutSet(5)}const rg=tutHero().rags;
+  flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);tutStone();const rg=tutHero().rags;
   if(!flags.cellar_done)return{start:'a',a:{t:'You MOVE! Then listen. Rats, from under my floor. They come out wrong. And my turns are getting... heavy.',o:[['I\'ll go down.','y'],['Heavy?','h'],['Goodbye',null]]},
    h:{t:'Slow. Grey round the edges. That\'s how it starts, they say. You stop wanting the next thing. You stop.',go:'a'},
    y:rg?{t:'Not in rags and bare hands, you won\'t. My boy\'s things. He went Still on the road. Take them.',do:()=>{dlg.after=tutDress}}:{t:'The hatch is in the corner. Mind yourself. It is never the same twice.'}};
@@ -162,7 +162,7 @@ const NPCS=[
 {id:'thorne',name:'Ser Thorne',map:'road',x:27,y:21,spr:()=>look('ranger'),still:1,talk(){
   return{start:'a',a:{t:pick(['I swore to reach the Sun-Clock by dawn. Dawn has been... uncooperative.','Forty years a knight. Never once had a morning refuse me.','Rest your feet. The road isn\'t going anywhere. Nor is anything else.'])}}}},
 {id:'vale',name:'Vale',map:'road',x:24,y:5,spr:()=>look('ranger'),wander:1,talk(){
-  return{start:'a',a:{t:pick(['Hired to guard a cart to Tumbledown. The cart\'s been "almost there" for a week.','Mudgrins on the toll road. I\'d charge you to come along, but you can\'t afford me.'])}}}},
+  return{start:'a',a:{t:pick(['I guarded that cart all the way to Tumbledown. Nobody has said thank you. I have been counting.','Mudgrins on the toll road. I\'d charge you to come along, but you can\'t afford me.'])}}}},
 {id:'sorrel',name:'Sorrel',map:'grove',x:8,y:28,spr:()=>look('ranger'),wander:1,talk(){
   return{start:'a',a:{t:pick(['The petals don\'t wilt anymore. Lovely. Also terrifying.','If you find capcaps, leave the small ones. They\'re still deciding what to be.'])}}}}];
 const SP_EXTRA={};

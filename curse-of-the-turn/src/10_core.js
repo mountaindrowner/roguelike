@@ -20,6 +20,8 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 // cur: the map we stand in. map: 0 floor, 1 rock wall, 2 tree, 3 deep water, 4 building, 5 low obstacle (fence, barricade)
 let state='title',cur=null,B=null,map,ter,fireG,smoke,thorn,traps,seen,vis,light,lamps,props,fprops,layer,wallRows,mons,items,npcs,bldgs,exits,trees,rooms=[],floor=1,mod=null,curse=0;
 let party=[],P=null,H=null,inv=null,flags={},qs={},mstates={},combat=false,clock=0,nextTick=100,turn=0,stats=null,modal=false,perkQ=[],choices=[],lastAct=0,killer='',playT=0,mapVisits={};
+// what the wisp is called: change it here and nowhere else (inside the code it is still 'tock')
+const WISP='Ivalis',HERO_UNNAMED='Stranger';
 let undoSnap=null,targeting=null,travel=null,confirmT=null,hover=null,pinned=null,wisps=[],amb=[],cutscene=null,dlg=null,lastSave=null;
 let parts=[],floats=[],rings=[],bolts=[],arrows=[],lobs=[],flyers=[],dying=[],fxq=[],chain=0;
 let camX=0,camY=0,shakeAmt=0,freeze=0,flashA=0,flashC='#fff',fadeA=0,fadeT=0,fadeFn=null,T=0,dispGold=0,beatT=0,SC=3,cw=0,ch=0,dpr=1,vign=null;
@@ -55,7 +57,7 @@ const isWater=(x,y)=>inb(x,y)&&map[y][x]===3;
 const hazard=(x,y)=>['lava','spikes','pod'].includes(ter[y][x])||fireG[y][x]>0;
 // distance field from a tile (or from every hero when sx is an array of tiles)
 function bfs(sx,sy,ignoreHaz){const d=grid(999),q=[];if(Array.isArray(sx)){for(const s of sx){d[s[1]][s[0]]=0;q.push(s)}}else{d[sy][sx]=0;q.push([sx,sy])}
-  for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[dx,dy]of D4){const nx=x+dx,ny=y+dy;if(!solid(nx,ny)&&d[ny][nx]===999&&(ignoreHaz?ter[ny][nx]!=='lava':!hazard(nx,ny))){const o=monAt(nx,ny);if(o&&o.obj&&!ignoreHaz)continue;if(npcAt(nx,ny))continue;d[ny][nx]=d[y][x]+1;q.push([nx,ny])}}}return d}
+  for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[dx,dy]of D4){const nx=x+dx,ny=y+dy;if(!solid(nx,ny)&&d[ny][nx]===999&&(ignoreHaz?ter[ny][nx]!=='lava':!hazard(nx,ny))){const o=monAt(nx,ny);if(o&&o.obj&&!ignoreHaz)continue;const w=npcAt(nx,ny);if(w&&!cartInWay(w))continue;d[ny][nx]=d[y][x]+1;q.push([nx,ny])}}}return d}
 function los(x0,y0,x1,y1){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=1;i<n;i++){const x=Math.round(x0+(x1-x0)*i/n),y=Math.round(y0+(y1-y0)*i/n);if(opaque(x,y)||thorn[y][x]>0)return false}return true}
 
 // ---------------- the hour: 100 time = one minute. Day 1 begins at 6:00 ----------------
