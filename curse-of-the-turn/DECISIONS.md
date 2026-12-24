@@ -751,6 +751,20 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **The shortest way through is six Waits**, but any state can be solved, and nothing is lost by waiting more.
 - **Saves from before** that had woken the old stones (`flags.stones_done`) find the faces already looking at one another.
 
+## The Toll Road (C04.1)
+
+- **A place of its own** (`toll`, `src/90zb_toll.js`), between the Petal Road and the keep. The Petal Road's rows are unchanged: its east exit now leads here, its old gate is an outer bar left up, and Snag no longer stands on it. The keep's west exit leads back here.
+- **The lie of it:** bridge, clay cut along the north, the queue's camp on the verge, the first roots of the Capwood on the east. The road bends north into the gate, so the gate faces the camera with the keep behind it.
+- **The release** plays the first time he reaches the verge (`flags.tollSeen`): six on a chain, the clerk, the one who leaves with the ring still on, the wax, his own hand reaching, and the six already on the bridge. Seven short lines.
+- **Snag's scale.** His platform and the pay pan hang from one rope. Rocks on the pan hold a grille up in front of him: one rung a rock, and with all three a blow from the front does 1. Each round the platform rises a notch when the pan outweighs his side, and drops when it does not. Three notches open the gate.
+  - **Break the stack** (three blows, one rock each): the grille falls, he comes out, and it is an ordinary fight.
+  - **Stand on the empty end of the pan** for three rounds: he goes up with his platform.
+  - **Draw him out:** hit him and he steps off after you. Keep him busy for two more rounds. Left alone, he hears the beam and goes back, and the platform drops.
+- **Whichever way, the same reward**, and `flags.snag_down`, `flags.tollWay` (`stack`, `fight`, `stand`, `draw`) and `flags.keepRoute='gate'` are set. The queue walks in; one conscript slips out with it and the other goes for the lame traveller.
+- **Undo and saves:** the rig is drawn from `flags.tollUp` and `flags.tollN` every frame, so taking a turn back or loading puts it right. Saves from before, with Snag already down, find the gate open and still see the release.
+- **Models are built once and placed.** A model's shape must be written from its own `x,z`, never from map tiles. The clay bank was wrong until this was done.
+- **Six new people** (clerk, three labourers, pedlar, lame traveller): 86 PixelLab generations.
+
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.

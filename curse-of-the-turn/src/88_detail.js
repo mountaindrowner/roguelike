@@ -175,7 +175,7 @@ function mainGoal(){const tg=tutGoal();if(tg)return tg;if(tutOn())return null;co
   switch(m){case 0:return{map:'town',label:'Tumbledown'};case 1:{const w=wkGoal();if(w)return w}case 3:return{map:'hall',npc:'nettle',label:'Nell'};
     case 2:{const c=[];if(!flags.pip_done)c.push({map:'tobinshop',npc:'pipunder',label:'Tobin'});if(!flags.stew_done)c.push(swGoal());if(Q('mill')<2)c.push(mwGoal());return c.find(g=>g.map===cur.id)||c[0]||null}
     case 4:return ahGoal();case 5:return sgGoal();case 6:return{map:'grove',hole:'dial',label:'Sunken Dial'};
-    case 7:if(flags.hm===1)return{map:'hall',npc:'nettle',label:'The King\'s Hall'};case 11:return{map:'town',npc:'grub',label:'King Grubnose'};case 8:return{map:'keep',label:'Mudgrin\'s Keep'};case 9:case 10:return{map:'keep',mon:'baron',label:'Verek'};
+    case 7:if(flags.hm===1)return{map:'hall',npc:'nettle',label:'The King\'s Hall'};case 11:return{map:'town',npc:'grub',label:'King Grubnose'};case 8:return flags.snag_down||flags.keep_seen?{map:'keep',label:'Mudgrin\'s Keep'}:{map:'toll',label:'The Toll Road'};case 9:case 10:return{map:'keep',mon:'baron',label:'Verek'};
     case 12:return{map:'town',x:22,y:15,label:isNight()?'The plaza':'The plaza, after dark'}}return null}
 function goalPoint(){if(!cur||cur.hole||String(cur.id).includes('#'))return null;const g=mainGoal();if(!g)return null;
   if(g.map===cur.id){if(g.npc){const n=npcs.find(q=>q.id===g.npc&&!q.gone);return n?{x:n.rx,y:n.ry,label:g.label,npc:1}:null}

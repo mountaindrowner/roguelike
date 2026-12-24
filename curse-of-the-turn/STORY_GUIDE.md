@@ -149,7 +149,8 @@ Flags the story reads back much later. Set them from the first scene, even befor
 | Stone garden | Stones walk onto plates while you Wait | Faces turn while you Wait and pass a ribbon of light; one is blind on one side | Medium, on the same map |
 | Sunken Dial | **Built (24 December 2026).** Three rooms: the flooding terraces, the seedling tank, the iron scarecrow (`src/90y_sunk.js`) | The same | Done |
 | The king | **Built (24 December 2026).** "...ip.", the permit, the names on the back, the lantern and the pear tag, the sash; he walks the watch after (`src/90z_king.js`) | The same | Done |
-| Toll gate and roots | Snag; roots opened by killing the Rot Mother | Snag's weighing platform; roots open to anyone, with a drain | Medium. The Rot Mother becomes a side quest |
+| Toll road | **Built (24 December 2026).** The six released; Snag's weighing platform, three ways through (`src/90zb_toll.js`) | The same | Done |
+| Roots | Opened by killing the Rot Mother | Open to anyone, with a drain | Medium. The Rot Mother becomes a side quest |
 | Verek | Takes back the next hit; bait it | The same trick, and it winds again on his next move | Small in play; all new words |
 | Lantern Night | Speech, fireworks, the eye, the well opens | Puppet show, watch handed over, the claw takes the stone back | Medium to large |
 
@@ -182,5 +183,5 @@ Flags the story reads back much later. Set them from the first scene, even befor
 2. **The memory**: the flags in section 5 and the keepsakes page.
 3. ~~**C01**~~ (built).
 4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell. *Rowcross, Nell's house, the pump puzzle, the two queues, the mill, the marks on its wall, the change of shift and Tess's clock are built.*
-5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest. *C03: the shrine road (hedge, goat, mirror), Ashlow's house, the stone garden, the Sunken Dial and the king's waking are built. C03 is complete.*
+5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest. *C03: the shrine road (hedge, goat, mirror), Ashlow's house, the stone garden, the Sunken Dial and the king's waking are built. C03 is complete. C04: the toll road (the release, Snag's scale) is built; the roots, Grell's letter and Verek are next.*
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.
