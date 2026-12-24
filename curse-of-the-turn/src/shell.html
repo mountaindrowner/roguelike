@@ -397,6 +397,9 @@ body:has(#title.on) #dock,body:has(#create.on) #dock,body.talking #dock{display:
 }
 
 @media (pointer:coarse),(max-width:760px){#order{top:max(70px,calc(env(safe-area-inset-top) + 62px));bottom:auto;max-width:94vw;overflow:hidden}#order canvas{width:22px;height:22px}#order canvas.now{width:28px;height:28px}}
+/* serving the stew: two big buttons in place of the hotbar and the pad */
+#swbar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:14px;z-index:8}#swbar.on{display:flex}#swbar .dopt{font-size:17px;padding:14px 22px;white-space:nowrap;background:#2a1c12}
+body.serving #abil,body.serving #pad,body.serving #dock,body.serving #quest{visibility:hidden}
 /* while the pump runs, what people shout goes under the picture, not over it */
 body.pumping #toasts{top:68%}
 body.fighting #toasts{top:max(118px,calc(env(safe-area-inset-top) + 112px))}

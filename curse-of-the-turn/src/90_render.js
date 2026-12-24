@@ -28,7 +28,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   if(inv){if(!flyers.length)dispGold=inv.gold;const g=Math.round(Math.min(dispGold,inv.gold));if(g!==lastG){$('gold').textContent=g;lastG=g}}
   shakeAmt=Math.max(0,shakeAmt-real*36*Math.max(.3,shakeAmt/4));flashA=Math.max(0,flashA-real*2.2);
   if(fadeT>0){fadeA=Math.min(1,fadeA+real*4);if(fadeA>=1&&!pxHold()){fadeT=0;const f=fadeFn;fadeFn=null;if(f)f()}}else fadeA=Math.max(0,fadeA-real*2.5);
-  const ct=rwCam()||tbCam()||camTarget();
+  const ct=rwCam()||tbCam()||swCam()||camTarget();
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
   {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
     if(c3On()&&C3.F){// the lens sees further up than down, and widest at the far edge
@@ -49,7 +49,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   for(const w of wisps){if(Math.hypot(w.tx-w.x,w.ty-w.y)<4){let tx,ty,t=0;do{tx=w.home[0]+rr(-4,4);ty=w.home[1]+rr(-3,3);t++}while((!inb(tx,ty)||map[ty][tx]===1)&&t<10);w.tx=TX(tx)+fr()*10;w.ty=TY(ty)-6}
     w.x+=(w.tx-w.x)*real*.35+Math.sin(T*1.3+w.ph)*real*6;w.y+=(w.ty-w.y)*real*.35+Math.cos(T*1.1+w.ph)*real*5}
   const L=leader();if(L){const tx=L.rx*TW+12+(L.face<0?14:-14),ty=L.ry*TH-14+Math.sin(T*2.2)*3;tock.x+=(tx-tock.x)*Math.min(1,real*3);tock.y+=(ty-tock.y)*Math.min(1,real*3)}
-  lifeUpdate(real);cartFrame(real);watchFrame();rwFrame(real);tbFrame(real);if(eyeT>0)eyeT+=real}
+  lifeUpdate(real);cartFrame(real);watchFrame();rwFrame(real);tbFrame(real);swFrame(real);if(eyeT>0)eyeT+=real}
 let offX=0,offY=0,hits=[],pvs=[],lastQT=0;
 const frameOf=(a,k=0)=>{if(typeof a==='function')a=a();return Array.isArray(a)?a[Math.floor(T*6+k)%a.length]:a};
 function blit(img,cx,by,flip){if(!img)return;const w=img.width,h=img.height,x=Math.round(cx-w/2),y=Math.round(by-h);if(flip){ctx.save();ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(img,0,0);ctx.restore()}else ctx.drawImage(img,x,y)}
@@ -83,7 +83,7 @@ function npcImg(n){const im=npcImg0(n);return n.cut?cutLegs(im,n.cut):im}
 // someone sitting in the cart: the side of it hides their legs
 const cutC=new WeakMap();
 function cutLegs(im,k){if(!im)return im;let m=cutC.get(im);if(!m)cutC.set(im,m={});if(m[k])return m[k];const c=document.createElement('canvas'),h=Math.max(1,im.height-(im.fp||0)-k);c.width=im.width;c.height=h;c.getContext('2d').drawImage(im,0,0);c.px=im.px||1;c.port=im.port;return m[k]=c}
-function npcImg0(n){{const pk=PX_NPC[n.def.id];if(pk&&pxGet(pk)){if(n.def.stone&&n.def.stone()&&!n.def.puzzle)return stoneOf(PX[pk].idle.se[0]);return pxFrame(n,pk)}}const s=n.def.spr();let img=Array.isArray(s)?(n.def.still?s[0]:s[Math.floor(T*2+n.ph)%s.length]):s;if(n.def.stone&&n.def.stone()&&!n.def.puzzle)img=stoneOf(Array.isArray(s)?s[0]:s);return img}
+function npcImg0(n){{const pk=PX_NPC[n.def.id];if(pk&&pxGet(pk)){if(n.grey||n.def.stone&&n.def.stone()&&!n.def.puzzle)return stoneOf(PX[pk].idle.se[0]);return pxFrame(n,pk)}}const s=n.def.spr();let img=Array.isArray(s)?(n.def.still?s[0]:s[Math.floor(T*2+n.ph)%s.length]):s;if(n.def.stone&&n.def.stone()&&!n.def.puzzle)img=stoneOf(Array.isArray(s)?s[0]:s);return img}
 function drawEnt(e,img,kind){const pxa=!!img.px||!!img.fp,lk=pxa?.45:1,cx=(e.rx+e.lx*lk)*TW+12+(e.nudge||0),by=(e.ry+e.ly*lk)*TH+TH-2-(e.lift||0),flip=flipOf(e),isH=kind==='hero',bob=pxa?(e.fly?-5:0):isH?(Math.sin(T*2.6+(e.ph||0))>.75?1:0):e.obj||kind==='npc'?0:(e.fly?Math.round(Math.sin(T*6+e.ph)*2)-5:(Math.sin(T*5+e.ph)>0?1:0)),sw=Math.min(img.width,e.boss?50:26);
   if(!e.lift){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(cx,by-(pxa&&!e.fly?(e.boss?3:1.5):0),sw/2.6,e.boss?6:2.5,0,0,6.283);ctx.fill()}
   const hop=(pxa||e.fly||e.obj||(e.def&&(e.def.puzzle||e.def.still)))?0:Math.round(Math.sin(Math.min(1,Math.abs(e.x-e.rx)+Math.abs(e.y-e.ry))*Math.PI)*3),y=by-(isH?0:bob)+(isH?bob:0)-hop+(img.fp||0);
@@ -213,7 +213,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   // screen space
   ctx.setTransform(1,0,0,1,0,0);tiltShift();ctx.textAlign='center';ctx.lineJoin='round';
   const txt=(t,X,Y,fs,col)=>{ctx.font='bold '+fs+'px ui-monospace,Menlo,Consolas,monospace';ctx.lineWidth=Math.max(3,fs/5);ctx.strokeStyle='#000';ctx.strokeText(t,X,Y);ctx.fillStyle=col;ctx.fillText(t,X,Y)};
-  cartScreen();jScreen();thScreen();
+  cartScreen();jScreen();swDraw();thScreen();
   for(const p of pvs){const q=w2s(p[0],p[1]);txt(p[2],q[0],q[1],Math.max(12*dpr,SC*5),p[3])}
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;const q=w2s(f.x,f.y);txt(f.text,q[0],q[1],fs,f.col)}ctx.globalAlpha=1;
   for(const f of flyers){const q=f.sx==null?w2s(f.x,f.y):null,X=q?q[0]:f.px,Y=q?q[1]:f.py,s=Math.max(5,SC*3);ctx.fillStyle='#7a5010';ctx.fillRect(X-s/2-1,Y-s/2-1,s+2,s+2);ctx.fillStyle='#d8a030';ctx.fillRect(X-s/2,Y-s/2,s,s);ctx.fillStyle='#fff4a0';ctx.fillRect(X-s/2,Y-s/2,s/2,s/2)}

@@ -91,8 +91,8 @@ Object.assign(FL,{
  board:{n:'Notice Board',d:'Bounties, lost goats, and a rota for who stands guard. The rota stops at the day of the Hour.',acts:[
   {n:'Read the notices',r:'safe',renew:1,f:o=>{later(.05,()=>openDlg({id:'board',name:'Notice Board',talk:()=>({start:'b',b:boardNode()})},null));return''}}]},
  clocktower:{n:'The Clock Tower',d:'Its hands stopped at the Hour, when the curse first fell. Every goblin in Tumbledown sets their day by a clock that does not move.',acts:[]},
- cauldron:{n:'Bramble\'s Cauldron',d:'Something bubbles. It might be stew. It might be a mistake.',acts:[
-  {n:'Have a taste',r:'risky',f:o=>outcome([[.6,()=>{heal(8);return'Surprisingly good.'}],[.4,()=>{P.poison=2;return'Bramble yells "NOT YET!"'}]])}]},
+ cauldron:{n:'Bramble\'s Cauldron',d:()=>flags.stew_done?'Something bubbles. It is definitely stew.':'Hot water. Very clean hot water.',acts:[
+  {n:'Have a taste',r:'risky',cond:()=>flags.stew_done,no:'It is water.',f:o=>outcome([[.6,()=>{heal(8);return'Surprisingly good.'}],[.4,()=>{P.poison=2;return'Bramble yells "NOT YET!"'}]])}]},
  bench:{n:'Tobin\'s Workbench',d:'Tools, gears, and a jar labelled DO NOT LICK.',acts:[
   {n:'Craft',r:'safe',renew:1,cond:()=>flags.pip_done,no:'Tobin\'s bench. Tobin is inside, under the pump.',f:o=>{later(.05,()=>openDlg({id:'bench',name:'Workbench',talk:()=>({start:'craft',craft:craftNode(null)})},null));return''}}]},
  farm:{n:'Turnip Field',d:'The turnips have been almost ripe for two hundred and forty years.',acts:[]},

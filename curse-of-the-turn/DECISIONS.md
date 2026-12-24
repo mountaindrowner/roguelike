@@ -645,3 +645,14 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **Tobin is optional.** He can come along at once or be asked later, out front.
 - **Kept for later chapters:** `flags.firstBucket` (`kitchen` or `lane`), `flags.rolls` (the cook's packet), `flags.keepmark` (the girl at the pear house has shown the mark of the keep). `flags.hand==='tobin'` is now read here: he checks the courier's wrist. The baking tins carry a bite-shaped stamp, for the bite marks elsewhere.
 - **`sharpTop:1` on a map** keeps the top of the picture in focus. Use it where something upstairs matters.
+
+## Bramble's stew (C02.2)
+
+- **The toll store is in a back yard** (`tollyard`, `src/90r_stew.js`), reached through Bramble's kitchen. The town map is unchanged: the kitchen door that only had a sign now opens, once Bramble has sent him round (`flags.stewSeen`). Three customers pass one empty bowl outside until it is done.
+- **The fetch for Capcaps and Petals is gone.** The kitchen's share of the levy is in the toll store, as in STORY.md.
+- **The choice is made at the toll store's door** (`flags.stewWay`).
+  - `sacks`: he carries the first sack across. When he turns round, both queues have made one line, so the second only has to be handed on, and the sergeant lifts the last herself. The people who passed an empty bowl now pass something. The children give him an onion (`flags.onion`).
+  - `pot`: the pot comes over and he serves two lines, one ladle at a time. The number over each head is how many ladles they can wait. Serving whoever is lowest at the front fails, because the hungriest stand behind someone: you have to look down the line. Anyone left too long goes grey for a moment, the bowls come back, and it starts again. Nothing is lost. A conscript then tells him of the drain under the keep (`flags.drain`), for C04.
+- **Serving controls:** two buttons, the left and right keys, or a tap on either side of the pot. `body.serving` hides the hotbar.
+- **The relief cook goes back to the watch either way.** Bramble then stands outside selling stew and potions as before.
+- **Kept for later chapters:** `flags.stewWay`, `flags.drain`, `flags.onion`. Code ids: `bramq` is Bramble in the queue, `bramyard` is Bramble in the yard, `bramble` is Bramble afterwards.

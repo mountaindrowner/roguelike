@@ -58,11 +58,6 @@ const NPCS=[
   return{start:'a',a:{t:pick(['It\'s still going in the trough. I checked.','I made rolls. They\'re a bit tight.']),o:[['Want to come along?','j'],['Goodbye',null]]},j:{t:'I\'ll get my coat. And something that explodes.',do:tbJoin}}}},
 
 {id:'bramble',name:'Bramble',map:'town',x:32,y:20,spr:()=>S.gob[0],wander:1,talk(){
-  if(!flags.stew_done){if(Q('stew')<0)return{start:'a',a:{t:'Don\'t. Don\'t ask about the stew.',o:[['...What stew?','b'],['Goodbye',null]]},
-    b:{t:'EXACTLY. There IS no stew. I need capcaps, four of them, and two blossom petals for sweetness. Capcaps grow everywhere east, in the Capwood. Petals fall all over the Petal Road and the Grove. Bring them and the whole town eats tonight.',do:()=>qset('stew',0)}};
-   return{start:'a',a:{t:()=>'Four capcaps, two petals. You have '+(inv.mat.capcap||0)+' and '+(inv.mat.petal||0)+'.',o:[['Hand them over','g',()=>has('capcap',4)&&has('petal',2)],['Where do capcaps grow?','w'],['Later',null]]},
-    w:{t:'In the Capwood, east of town, and anywhere it\'s damp and gloomy. Click the little mushrooms. Pick the ones that aren\'t looking at you.',go:'a'},
-    g:{t:'Oh. Oh, these are GOOD. Give me a moment... There. Smell that? That\'s hope, that is. And a bit of turnip. Here, take these: potions, my own recipe. And come back whenever you\'re hungry.',do:()=>{inv.mat.capcap-=4;inv.mat.petal-=2;flags.stew_done=1;inv.pot+=3;qset('stew',1);log('Bramble gives you 3 potions.','#9aff9a')}}}}
   return{start:'a',a:{t:'Hungry? Course you are.',o:[['A bowl of stew for everyone (5 gold): heals the party','s',()=>inv.gold>=5],['Potions?','shop'],['Goodbye',null]]},
    s:{t:'Eat. EAT. You look like a ghost. A ghost who fights things.',do:()=>{inv.gold-=5;for(const h of party){h.down=false;h.hp=h.max}SFX.heal();log('The party eats. Everyone is healed.','#9aff9a')}},
    shop:shopNode('a',[['pot',15],['capcap',4]],'My potions. Capcap base, petal finish. Better than Fennel\'s. Don\'t tell Fennel.')}}},
@@ -169,7 +164,7 @@ const SP_EXTRA={};
 
 // news from the innkeeper points at whatever you have not done
 function newsLine(){if(!flags.pip_done)return'Tobin went down to look at the pump. That was yesterday. You can hear him humming.';
-  if(!flags.stew_done)return'Bramble won\'t cook till someone brings capcaps. The Capwood is thick with them, east of town.';
+  if(!flags.stew_done)return'Bramble has nothing to cook. The toll store has the onions.';
   if(!flags.cellar_done)return'Dunnet the miller says rats are coming out of a crack under his mill. Down the Petal Road.';
   if(Q('goat')<0)return'Little Pebble\'s been crying about a goat. She\'s by the pond.';
   if(!flags.jar)return'The gnome by the window. Professor Something. He wants help with his "research." Bring a jar.';
