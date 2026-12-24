@@ -370,6 +370,20 @@ An audit of every menu with screenshots (desktop and phone) found these problems
 - **Fixed on the way.** The watchman used to stop for good behind the stew queue. He now steps round anybody standing in his lane.
 - **A rule for scenes.** Never send a walker to a part-tile with `sfGo`: it leaves him at a fraction, and the drawing fails on the next frame. A lean is done with `HMS.lean` instead, which moves only where he is drawn.
 
+## The loading card
+
+*Code: `pxHold`, `pxCard`, `pxDial` in `src/03b_pxart.js`; `#pxw` in `src/shell.html`.*
+
+- When a place has to wait for its people's pictures, the black screen shows a card after a third of a second: a small clock, the place's name, and "Day 1 · 16:00". It replaces "A moment...".
+- The clock shows the game's own hour. Its minute hand lifts toward the next mark, shivers and drops back, because the town's hour is stuck.
+- The "a new place" banner is hidden while the card is up, so the name is not shown twice.
+
+## The hero in the plain shirt
+
+- He now has his own attack in five directions and four fidgets (looks about, rolls his shoulders, scratches his head, shifts his feet). Before, he stood in his idle pose while he hit things, for as long as he had no armour, which is most of the first two chapters.
+- The attack is a swing of the arm with no weapon drawn in it, so it suits whatever he is holding. The game draws the weapon's arc over it as before.
+- Three frames came back with a streak across them and were cleaned by hand. Cost: 41 PixelLab generations.
+
 ## Camera: lowered to 30°
 
 - **The camera now sits about 30° above the ground, down from about 49°.** A ground tile is still 24 px wide but now 12 px deep instead of 18 (`TH` in `src/10_core.js`). That is the classic 2:1 low view.

@@ -570,10 +570,10 @@ body:has(#end.on) :is(#cv,#gv){filter:grayscale(.9) brightness(.55) contrast(1.1
  #mid{display:none}
 }
 /* menus:2dhd end */
-#pxw{position:fixed;left:0;right:0;top:64%;text-align:center;color:#b08a4c;font:14px ui-monospace,Menlo,Consolas,monospace;pointer-events:none;visibility:hidden;z-index:30}#pxw.on{visibility:visible}
+#pxw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:30}#pxw.on{opacity:1}#pxw canvas{width:88px;height:88px;image-rendering:pixelated;margin-bottom:6px}#pxw .t{font-family:var(--serif);font-variant:small-caps;font-weight:700;font-size:clamp(22px,4.4vw,36px);letter-spacing:.08em;color:#ffd877;text-shadow:0 2px 0 #000}#pxw .s{font:italic 14px var(--serif);color:#a8977a;letter-spacing:.04em}
 </style></head><body>
 <canvas id="cv"></canvas>
-<div id="pxw" aria-live="polite">A moment...</div>
+<div id="pxw" aria-live="polite"><canvas id="pxwc" width="44" height="44"></canvas><div class="t"></div><div class="s"></div></div>
 <div id="bootMsg" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0910;color:#b08a4c;font:14px ui-monospace,Menlo,Consolas,monospace;z-index:9999">Winding the clock...</div>
 <div id="hud" style="display:none">
  <div id="party"></div>

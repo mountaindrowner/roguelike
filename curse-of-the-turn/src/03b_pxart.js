@@ -35,10 +35,20 @@ function pxEnter(id){const need=pxNeeds(id);for(const m of mons)need.add(pxMon(m
   if(!PXR.length||PXR[PXR.length-1].id!==id){PXR.push({id,need});if(PXR.length>2)PXR.shift();GX.fresh=true;treeRest()}else PXR[PXR.length-1].need=need;
   for(const k in PX)if(!PXR.some(r=>r.need.has(k)))delete PX[k];
   const miss=[...need].filter(k=>PXD[k]&&!PX[k]&&!(PXX[k]>performance.now()));
-  if(miss.length){const H=PXH={t:performance.now()};pxWant(miss).then(()=>{if(PXH===H)PXH=null});fadeA=1;fadeT=1}
+  if(miss.length){const H=PXH={t:performance.now(),id};pxWant(miss).then(()=>{if(PXH===H)PXH=null});fadeA=1;fadeT=1}
   clearTimeout(pxAheadT);pxAheadT=setTimeout(()=>pxAhead(id),1500)}
 // is the place still waiting for its people? Eight seconds at most, then it opens with the old drawn sprites
-function pxHold(){const w=PXH?performance.now()-PXH.t:0;if(w>8000)PXH=null;const e=$('pxw');if(e)e.classList.toggle('on',!!PXH&&w>600);return!!PXH}
+function pxHold(){const w=PXH?performance.now()-PXH.t:0;if(w>8000)PXH=null;const e=$('pxw'),on=!!PXH&&w>350;if(e){if(on&&!e.classList.contains('on'))pxCard(e,PXH.id);e.classList.toggle('on',on);const b=$('big');if(b)b.style.visibility=on?'hidden':'';if(on)pxDial(w/1000)}return!!PXH}
+// the card shown while a place loads: its name, the day and hour, and a clock whose hand tries the next minute and falls back
+function pxCard(e,id){const m=MAPS[id]||{};e.querySelector('.t').textContent=m.name||'';let s='';try{s='Day '+dayNum()+' \u00b7 '+hhmm()}catch(_){}e.querySelector('.s').textContent=s}
+function pxDial(t){const c=$('pxwc');if(!c)return;const g=c.getContext('2d'),P=(x,y,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),1,1)},C=21.5;g.clearRect(0,0,44,44);
+  for(let a=0;a<6.283;a+=.025){const x=Math.cos(a),y=Math.sin(a);P(C+x*20.5,C+y*20.5,'#3a2a1e');P(C+x*19.5,C+y*19.5,y<-.3?'#ffd877':'#b08a4c');P(C+x*18.5,C+y*18.5,'#6b5236')}
+  for(let r=0;r<18;r+=.7)for(let a=0;a<6.283;a+=.04)P(C+Math.cos(a)*r,C+Math.sin(a)*r,'#1a1220');
+  for(let i=0;i<12;i++){const a=i/12*6.283,x=Math.sin(a),y=-Math.cos(a);P(C+x*16,C+y*16,'#e8c47a');if(i%3===0)P(C+x*15,C+y*15,'#e8c47a')}
+  let mn=0;try{mn=minuteOf()}catch(_){}const hand=(a,L,k)=>{for(let r=0;r<=L;r+=.5)P(C+Math.sin(a)*r,C-Math.cos(a)*r,k)};
+  // the minute hand lifts toward the next mark, shivers, and drops back
+  const u=t%1.6,lift=u<.25?u/.25:u<.5?1+Math.sin((u-.25)*50)*.12:u<.7?1-(u-.5)/.2:0;
+  hand((mn%720)/720*6.283,9,'#b08a4c');hand(((mn%60)+lift*.9)/60*6.283,14,'#ffd877');P(C,C,'#fff2c8');P(C-1,C,'#e8c47a');P(C,C-1,'#e8c47a')}
 // fetch the files of the places next door, one after another
 async function pxAhead(id){const s=new Set();for(const e of exits)if(MAPS[e.to])for(const k of pxNeeds(e.to))s.add(k);for(const k of PX_SURPRISE)s.add(k);
   for(const k of s){if(!cur||cur.id!==id)return;if(PXD[k]&&!PX[k]&&!PXB[k])try{await pxFile(k)}catch(e){}}}
