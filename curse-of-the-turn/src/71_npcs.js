@@ -11,20 +11,21 @@ function qset(id,n){if(Q(id)>=n)return;const fresh=qs[id]==null;qs[id]=n;const q
 
 const NPCS=[
 // ---------------- Tumbledown ----------------
-{id:'nettle',name:'Nettle',map:'hall',x:7,y:4,spr:()=>S.gob[3],wander:1,talk(){const m=Q('main');
+// Nell in the story; the code keeps her first id so that saves still know her
+{id:'nettle',name:'Nell',map:'hall',x:7,y:4,spr:()=>S.gob[3],wander:1,talk(){const m=Q('main');
   if(!flags.met_nettle)return{start:'a',
-   a:{t:'Another one who MOVES. Good. Sit, don\'t sit, I don\'t care, just listen. I\'m Nettle. I\'m in charge, because the king can\'t be.',o:[['What happened to the king?','b'],['Who are you, really?','who']]},
-   who:{t:'The king\'s niece. The one who does the actual work. Grubnose does the speeches. Did the speeches.',go:'b'},
+   a:{t:'Another one who MOVES. Good. Sit, don\'t sit, I don\'t care, just listen. I\'m Nell. I\'m running the kingdom. It\'s been three days.',o:[['What happened to the king?','b'],['Who are you, really?','who']]},
+   who:{t:'I paint scenery. Forests, mostly. When the king went grey I was the one holding the list.',go:'b'},
    b:{t:'Grubnose went Still three days ago, in the middle of the Hour Festival. Mid-speech. Mid-WORD. He\'s standing in the plaza with his mouth open and a turnip in his hand.',o:[['Three days? But the hour never changes.','c']]},
-   c:{t:'Days still pass, even if the Hour doesn\'t. The sun goes round, the clock tower doesn\'t. And every day a few more of us go grey. The Mudfoots, at dinner. Old Wick, sweeping. Something is stealing our turns, {cls}.',o:[['How can I help?','d'],['Not my problem.','np']]},
+   c:{t:'Good. You\'re caught up. The sun goes round, the clock doesn\'t. And every day a few more of us go grey. The Mudfoots, at dinner. Old Wick, sweeping. Something is stealing our turns, {cls}.',o:[['How can I help?','d'],['Not my problem.','np']]},
    np:{t:'Then you\'re the first traveller in two hundred and forty years with somewhere better to be. The door\'s behind you. ...It\'ll still be open when you change your mind.',do:()=>{flags.met_nettle=1}},
    d:{t:'Tumbledown is barely standing. Pip can\'t fix the well pump, Bramble can\'t feed anyone, and something is breeding rats under Dunnet\'s mill on the Petal Road. Sort out two of those and I\'ll believe you\'re staying. Then we\'ll talk about the king.',
     do:()=>{flags.met_nettle=1;qset('pip',0);qset('stew',0);qset('mill',0);questTick()}}};
   if(!flags.nettle_ok)return{start:'a',a:{t:()=>'Two of the three: Pip\'s pump, Bramble\'s stew, the Mill Cellar. You\'ve done '+townDone()+'. '+(townDone()>=2?'...Wait. Two? Already?':'Then come back.'),o:[['That\'s two. Now tell me about the king.','ok',()=>townDone()>=2],['Where do I find them?','w'],['Goodbye',null]]},
    w:{t:'Pip\'s workshop is east of the plaza. Bramble\'s kitchen is south-east, follow the smell of panic. Dunnet\'s mill is down the Petal Road, south of town.',go:'a'},
    ok:{t:'The pump runs, there\'s food... fine. You\'re the real thing. There\'s a shrine in Petalfall Grove, west of town. Sister Ashlow keeps it. She\'s a tiefling, she\'s odd, and she\'s the only one who\'s ever talked about WAKING the Stilled. Find her. Here, for the road.',
-    do:()=>{flags.nettle_ok=1;dropGold(P.x,P.y,40);inv.pot+=2;log('Nettle gives you 40 gold and 2 potions.','#ffd23a');questTick()}}};
-  if(!flags.grub_awake)return{start:'a',a:{t:flags.wakepetal?'You have a WAKE-PETAL? Don\'t stand here telling me! The plaza! Go!':'Ashlow\'s shrine is north-west, in the Grove. Past the wolves. If anyone knows how to wake my uncle, it\'s her.'}};
+    do:()=>{flags.nettle_ok=1;dropGold(P.x,P.y,40);inv.pot+=2;log('Nell gives you 40 gold and 2 potions.','#ffd23a');questTick()}}};
+  if(!flags.grub_awake)return{start:'a',a:{t:flags.wakepetal?'You have a WAKE-PETAL? Don\'t stand here telling me! The plaza! Go!':'Ashlow\'s shrine is north-west, in the Grove. Past the wolves. If anyone knows how to wake the king, it\'s her.'}};
   if(!flags.baron_down)return{start:'a',a:{t:'Knuckles Mudgrin. I should have guessed. The Toll Gate on the Petal Road is his front door, and Lieutenant Snag sits on it. Mother Rosecap in the Capwood knows a back way, if you can get her talking. Either way: come back alive.',o:[['Any advice?','adv'],['Goodbye',null]]},
    adv:{t:'Bandits fight in packs, and they love a powder barrel. So do you, if you\'re clever. Push them into each other. And sleep before you go: you\'ll want that Turn-Stone full.',go:null}};
   if(!flags.hour_home)return{start:'a',a:{t:'Is that... the Hour-Stone? Don\'t show ME. Show the king!'}};
@@ -120,7 +121,7 @@ const NPCS=[
 
 // ---------------- Petalfall Grove ----------------
 {id:'ashlow',name:'Sister Ashlow',map:'grove',x:12,y:9,when:()=>!flags.joined_ashlow,spr:()=>look('tiefling'),still:1,talk(){
-  return{start:'a',a:{t:'You walked here. Through the wolves. On purpose. How interesting.',o:[['Nettle sent me. I need to wake the king.','b'],['Who are you?','who']]},
+  return{start:'a',a:{t:'You walked here. Through the wolves. On purpose. How interesting.',o:[['Nell sent me. I need to wake the king.','b'],['Who are you?','who']]},
    who:{t:'Sister Ashlow. I keep the Petal Shrine. The petals here fall from the last true morning, before the curse. I sweep them up. They fall again. It is very calming and I am going slightly mad.',go:'b'},
    b:{t:'Wake one of the Stilled? You\'d need a Wake-Petal: a petal that still REMEMBERS the morning. The old dial-keepers kept one, down in the Sunken Dial, beneath the stone garden to the south.',go:'c'},
    c:{t:'But the garden\'s door is sealed until its Sleeping Stones wake. They only move when the world is still. When YOU are still. Stand where you want them to come, and wait. Each stone that finds a plate will lock. Three plates, three stones.',go:'d'},

@@ -21,7 +21,7 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 let state='title',cur=null,B=null,map,ter,fireG,smoke,thorn,traps,seen,vis,light,lamps,props,fprops,layer,wallRows,mons,items,npcs,bldgs,exits,trees,rooms=[],floor=1,mod=null,curse=0;
 let party=[],P=null,H=null,inv=null,flags={},qs={},mstates={},combat=false,clock=0,nextTick=100,turn=0,stats=null,modal=false,perkQ=[],choices=[],lastAct=0,killer='',playT=0,mapVisits={};
 // what the wisp is called: change it here and nowhere else (inside the code it is still 'tock')
-const WISP='Ivalis',HERO_UNNAMED='Stranger';
+const WISP='Inch',HERO_UNNAMED='Stranger';
 let undoSnap=null,targeting=null,travel=null,confirmT=null,hover=null,pinned=null,wisps=[],amb=[],cutscene=null,dlg=null,lastSave=null;
 let parts=[],floats=[],rings=[],bolts=[],arrows=[],lobs=[],flyers=[],dying=[],fxq=[],chain=0;
 let camX=0,camY=0,shakeAmt=0,freeze=0,flashA=0,flashC='#fff',fadeA=0,fadeT=0,fadeFn=null,T=0,dispGold=0,beatT=0,SC=3,cw=0,ch=0,dpr=1,vign=null;

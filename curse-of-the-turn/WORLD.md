@@ -4,7 +4,7 @@ The setting for *The Curse of the Turn*: its geography, history, peoples and pla
 
 > **Where this differs from `STORY.md`, `STORY.md` is right.** Changed since this was written:
 > - It is **240 years** since the Clock broke, not about a hundred. The four reached the tower in 8,400; it is now 8,640.
-> - **Rauth** (was Cindermaw), **Ivalis** (was Tock), **Vigil**, born Edrin (was ???).
+> - **Rauth** (was Cindermaw), **Inch** (was Tock; Ivalis in `STORY.md`), **Vigil**, born Edrin (was ???).
 > - The Twelve kept the Clock going for over six thousand years, at a day of life each every morning. Orra of the tide was the last, and died in 7,936.
 > - The Last Journey is no longer untold. See `STORY_GUIDE.md`, section 1.
 > - Winning back the twelve shards is not the goal of the game.

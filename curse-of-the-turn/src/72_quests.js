@@ -5,7 +5,7 @@ const QUESTS={
   {t:'Follow the Petal Road north to Tumbledown.',auto:()=>flags.tut_done&&(cur.id==='town'||flags.met_nettle)},
   {t:'Find whoever is in charge of Tumbledown. Try the King\'s Hall, north of the plaza.',auto:()=>flags.met_nettle},
   {t:()=>'Help Tumbledown with two of its troubles: Pip\'s pump, Bramble\'s stew, the Mill Cellar. ('+townDone()+'/2)',auto:()=>townDone()>=2},
-  {t:'Tell Nettle that Tumbledown is back on its feet (King\'s Hall).',auto:()=>flags.nettle_ok},
+  {t:'Tell Nell that Tumbledown is back on its feet (King\'s Hall).',auto:()=>flags.nettle_ok},
   {t:'Find Sister Ashlow at the Petal Shrine, in Petalfall Grove (west of town).',auto:()=>flags.met_ashlow},
   {t:'Wake the Sleeping Stones in the walled garden. They move only while you WAIT (Space).',auto:()=>flags.stones_done},
   {t:'Find the Wake-Petal at the bottom of the Sunken Dial, under the garden.',auto:()=>flags.wakepetal},
@@ -69,7 +69,7 @@ let eyeT=0;
 function lanternNight(){if(flags.feast_done||flags.feast_on||dlg||state!=='play')return;flags.feast_on=1;
   for(let i=0;i<14;i++)later(i*.35,()=>{const x=TX(rr(16,29)),y=TY(rr(6,12))-30;burst(x,y,pick(['#ffd23a','#ff6a8a','#8ac8ff','#9aff9a','#f8cad6']),40,160,60,2.4,1.1);SFX.boom()});
   later(1.5,()=>story([['narr','The lanterns of Tumbledown are lit, every single one. Somebody has strung them from the clock tower to the well. Goblins who were stone this morning are dancing badly.'],
-   ['grub','PEOPLE OF TUMBLEDOWN! We had a forty-minute speech. Nettle has taken it away from Us. So: thank you. Thank you, walker. Now EAT!'],
+   ['grub','PEOPLE OF TUMBLEDOWN! We had a forty-minute speech. Nell has taken it away from Us. So: thank you. Thank you, walker. Now EAT!'],
    ['bramble','There is stew. There is SO much stew. Nobody ask what\'s in it.'],
    ['nettle','You did it. You actually did it. ...Don\'t make it weird. Have some stew.'],
    ...party.slice(1).map(h=>[h.cid,{pip:'I made the fireworks! Some of them were supposed to be fireworks.',ashlow:'Eleven years of sweeping petals, and THIS is the interesting thing. Worth it.',moss:'Mm. Moss likes the lanterns. Moss will dance later. Moss is a bear when Moss dances.',grell:'Best fight I\'ve had in years. And free stew.',tin:'The clock is keeping time again! Real time! Well. Real-ish. I need more notebooks.'}[h.cid]||'Cheers!']),

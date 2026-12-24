@@ -24,7 +24,7 @@ Spoilers for everything.
 - **Wind, water, fire and wisps** move freely.
 - **Still** people may hear you. They come back when someone asks and then waits.
 - **Nothing advances while a player reads.**
-- **Every fight can be won alone,** with only Ivalis. Companions are optional, and a friend who stays home still sends letters.
+- **Every fight can be won alone,** with only Inch. Companions are optional, and a friend who stays home still sends letters.
 - **Every sound cue also has something to see.**
 - **He is called** "the young man", then "the stranger", then "the courier". His chosen name appears nowhere until Frostbell (C06.3).
 
@@ -34,8 +34,8 @@ Spoilers for everything.
 
 | In the game now | In the story | Notes |
 |---|---|---|
-| Tock | **Ivalis** | Same wisp, but calmer: asks, then waits. A runaway from the Wisp Court. |
-| Nettle | **Nell** | Bigger change. Painter of scenery, running the kingdom while the king is Still. The heart of the story. |
+| Tock | **Inch** (`STORY.md` says Ivalis) | Same wisp, but calmer: asks, then waits. A runaway from the Wisp Court, which thinks him very slow. **Wherever the story says Ivalis, the game says Inch.** |
+| Nettle | **Nell** | A goblin of about forty, born in the Vale. Paints scenery; running the kingdom while the king is Still. The heart of the story. See "Who Nell is" below. |
 | Pip Wickfuse | **Tobin** | Still the tinkerer who bakes. He built the relay that failed at Saltstair. |
 | Knuckles Mudgrin | **Baron Verek Mudgrin** | He tried to give tired men a night off, and could not stop taking. |
 | Cindermaw | **Rauth** | He never broke the Clock. He swallowed its Heart. He talks. |
@@ -47,6 +47,18 @@ Unchanged: Ashlow, Grell, Moss, Tinwhistle, Grubnose, Bramble, Dunnet, Tess, Sno
 In the game but not in the story: Fennel, Marigold, Lark, Ser Thorne, Old Wick, Dimble, the Stilled Knight, the Abeyance. Nothing contradicts them. They stay as townsfolk and side stories.
 
 New people: Orris (post inspector), Linn (bell novice), Sella and Dema (pilots), Beren (apprentice), the Master of Seconds, Yara, Acting Governor Mares, Dara, the Keeper of Replies, the Bell Prior, the Last Host, the Pale Sexton, the Gale, the Glass Prince, the pear-house watchman and his daughter, the two bridge keepers.
+
+### Who Nell is
+
+What the story says, and what follows from it.
+
+- **From the Vale.** Her grandfather cut the first mark on the mill wall (C02.3). The Vale's people are goblins, so she is one. The story never says so outright.
+- **About forty.** She was grown and working in Wickstrand twenty-two years ago (C18.1).
+- **Works with her hands.** Scenery painter; a forest on the backs of her cupboard doors. She took the Wickstrand job "because it came with boots".
+- **Why she keeps lists.** She lifted children on to a shop counter while the water stood still, and eighteen people died below. She turns that door to the wall and does not speak of it until C18.
+- **How she talks.** Short and dry. Gives people a job instead of comfort, then swaps her warm bowl for their cold one.
+- **How she looks.** The picture we have already fits: brushes in her hair, the register under her arm, rolled sleeves, good boots.
+- **He is "the young man", she is older, and nobody remarks on it.** What grows between them is slow: a shared bowl, a shoulder on a night watch, a second name on her gate.
 
 ## 4. Chapter by chapter
 
@@ -144,10 +156,10 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 **Needs the user's decision**
 
-1. **Ivalis** sounds just like *Ivalice*, the world of Final Fantasy Tactics, which this game is openly inspired by. Our rule is no borrowed names. *Suggest a small change before any voice is recorded.*
-2. **The sky.** The Vale is "a land of permanent afternoon", and the ending is its first evening in 240 years. The game has day and night. *Suggest each region keeps its own fixed light, sleep marks a watch rather than a morning, and night monsters live in the night regions. Then the last sunset means something.*
+1. **The wisp's name.** Settled: **Inch**. It keeps the clerk's line in C08, who "files it under I".
+2. **The sky.** Settled: the game keeps day and night. The sun goes round and it is the same day every time; the clock's hour is what has stopped. Lines that say otherwise change when we reach them: "a land of permanent afternoon" (C19) becomes a land where every day is the same day, and the last evening (END.2) is the first one in 240 years that is not a copy of the one before. The mill scratches still work. Places the story pins to one light keep it: the Shadowline, and Emberstead's red midnight.
 3. **The opening.** Settled: the game opens on the cart. The mill is one of the town's three troubles and nobody has to do it first.
-4. **What Nell is.** The story never says. Nettle is a goblin. Nell worked in Wickstrand 22 years ago, so she is about forty, and he is "the young man". *Her look and age set the tone of the whole relationship.*
+4. **What Nell is.** Settled from the story; see "Who Nell is" in section 3.
 
 **We can fill these in; the plan is noted**
 
@@ -165,7 +177,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 ## 8. Build order
 
-1. **Names and years** across the game, once Ivalis and Nell are settled.
+1. ~~**Names and years** across the game.~~ Done.
 2. **The memory**: the flags in section 5 and the keepsakes page.
 3. **C01**: ~~the cart, the ride~~ (built), then the prologue changes, the orchard thief, the tag, the register.
 4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell.

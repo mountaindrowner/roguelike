@@ -168,7 +168,7 @@ function buildGraph(){mapGraph={};for(const id in MAPS){const d=MAPS[id];if(!d.r
   d.rows.forEach((row,y)=>{for(let x=0;x<row.length;x++){const g=d.legend&&d.legend[row[x]];if(g&&g.exit&&!seenTo.has(g.exit.to)){seenTo.add(g.exit.to);e.push({to:g.exit.to,x,y})}}});
   for(const b of d.bld||[])if(b.door&&b.door.to&&!seenTo.has(b.door.to)){seenTo.add(b.door.to);e.push({to:b.door.to,x:b.x,y:b.y+1})}mapGraph[id]=e}}
 function mainGoal(){const tg=tutGoal();if(tg)return tg;if(tutOn())return null;const m=Q('main');if(m<0||!QUESTS.main.st[m])return null;
-  switch(m){case 0:return{map:'town',label:'Tumbledown'};case 1:case 3:return{map:'hall',npc:'nettle',label:'Nettle'};
+  switch(m){case 0:return{map:'town',label:'Tumbledown'};case 1:case 3:return{map:'hall',npc:'nettle',label:'Nell'};
     case 2:{const c=[];if(!flags.pip_done)c.push({map:'town',npc:'pip',label:'Pip'});if(!flags.stew_done)c.push({map:'town',npc:'bramble',label:'Bramble'});if(Q('mill')<2)c.push(flags.cellar_done?{map:'millhouse',npc:'dunnet',label:'Old Dunnet'}:{map:'millhouse',hole:'cellar',label:'Mill Cellar'});return c.find(g=>g.map===cur.id)||c[0]||null}
     case 4:return{map:'grove',npc:'ashlow',label:'Sister Ashlow'};case 5:return{map:'grove',x:23,y:24,label:'Sleeping Stones'};case 6:return{map:'grove',hole:'dial',label:'Sunken Dial'};
     case 7:case 11:return{map:'town',npc:'grub',label:'King Grubnose'};case 8:return{map:'keep',label:'Knuckle\'s Keep'};case 9:case 10:return{map:'keep',mon:'baron',label:'Knuckles'};

@@ -569,3 +569,11 @@ Decided 24 December 2026. `STORY.md` C01.2 and the ride of C01.3, in `src/75b_ca
 - **The people in it** are `NPCS` with `scene:1`: placed, and their pictures fetched, only while it lasts. No map row was changed.
 - **Saves from the old opening** are dressed, given the stone and let go (`cartMigrate`).
 - "A hundred years" is now two hundred and forty everywhere.
+
+## Inch, Nell, and the sky
+
+Decided 24 December 2026.
+
+- **The wisp is Inch.** Ivalis was one letter from Ivalice. The new name had to start with I, because a clerk files him under it in C08. `STORY.md` is not edited, so it still says Ivalis.
+- **Nettle is now Nell**, as the story has her: a goblin of about forty who paints scenery, not the king's niece. Her picture stays. Her id in the code is still `nettle`, so old saves work.
+- **Day and night stay.** The sun goes round; the hour is what has stopped. `STORY_GUIDE.md` section 7 says which story lines change to fit.

@@ -91,7 +91,7 @@ function infoHtml(ref,pin){let h='',acts='';const close=pin?'<button class="x" i
       if(others.length){const who=others.map(a=>a.n.toLowerCase()+' ('+a.h.map(id=>JOBS[id]?JOBS[id].n:HD(id).cls).join('/')+')');const inParty=others.some(a=>a.h.some(id=>party.some(q=>hdOf(q).id===id&&q!==P)));acts+='<div class="dim">Other heroes could: '+who.join(', ')+'.'+(inParty?' Switch leader with Tab.':'')+'</div>'}}
     else if(f.acts.some(a=>!a.h||a.h.includes(H.id)))h+='<div class="dim">Click to interact.</div>'}
   else if(ref.t==='wisp'){h='<b>Wisp</b>'+close+'<div class="flav">'+FL.wisp.d+'</div>'+(flags.jar?'<div class="pro">Click it when it is within 2 tiles to catch it in your jar.</div>':'')}
-  else if(ref.t==='tock'){h='<b>'+WISP+'</b>'+close+'<div class="flav">Your wisp friend. Unbound, chatty, always nearby.</div>';if(pin)acts='<button class="act safe" data-tock="1">Ask '+WISP+' what to do</button>'}
+  else if(ref.t==='tock'){h='<b>'+WISP+'</b>'+close+'<div class="flav">Your wisp friend. Asks a question, then waits.</div>';if(pin)acts='<button class="act safe" data-tock="1">Ask '+WISP+' what to do</button>'}
   return h+(acts?'<div class="acts">'+acts+'</div>':'')}
 function showInfo(ref,pin,sx,sy){const e=$('info');pinned=pin?ref:null;e.innerHTML=infoHtml(ref,pin);e.style.display='block';e.classList.toggle('pin',!!pin);
   if(sx==null){sx=innerWidth/2;sy=innerHeight*.55}{const w=e.offsetWidth,hh=e.offsetHeight;let x=sx+18,y=sy-hh/2;if(x+w>innerWidth-230)x=sx-w-18;e.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';e.style.top=Math.max(70,Math.min(innerHeight-hh-8,y))+'px'}
