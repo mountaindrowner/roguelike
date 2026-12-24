@@ -144,7 +144,7 @@ const RWNEW=(()=>{const L=[];for(let y=3;y<13;y++)L.push([41,y,'=']);L.push([41,
 Object.assign(PX_NPC,{nearkeep:'nearkeep',farkeep:'farkeep',lunchman:'lunchman',nellrow:'nettle',nellgreen:'nettle',nellhome:'nettle'});
 const rwCake=()=>!!flags&&flags.cakeDay&&dayNum()>flags.cakeDay;
 // Nell is in one place at a time
-function nellAt(){const l=Q('line');if(l===0||l===1)return'row';if(l===2)return'green';if(l===3)return'house';if(l>=4&&!flags.hour_home&&(rwCake()&&!flags.table8||isNight()))return'house';return'hall'}
+function nellAt(){const l=Q('line');if(l===0||l===1)return'row';if(l===2)return flags.millwalk===1&&!flags.shadowmark?'mill':'green';if(l===3)return'house';if(l>=4&&!flags.hour_home&&(rwCake()&&!flags.table8||isNight()))return'house';return'hall'}
 {const n=NPCS.find(q=>q.id==='nettle'),t0=n.talk;n.when=()=>nellAt()==='hall';n.talk=function(o){const c=t0.call(this,o);if(!flags.met_nettle||Q('line')>=0||flags.hour_home)return c;
   const ask={ln:{t:'The new watch beds have no sheets. Rowcross has some, across the river. You carry the basket.',go:'ln2'},ln2:{t:'Steps go down past the workshop, in the far meadow. I\'ll be by the line.',do:()=>{qset('line',0);rwGone('nettle')}}};
   if(c.ok&&!flags.nettle_ok)c.ok.o=[['Anything to do here first?','ln'],['I\'ll find her.',null]];else if(flags.nettle_ok&&c.a)c.a.o=[['Anything to do here?','ln'],...(c.a.o||[['Goodbye',null]])];
@@ -169,7 +169,7 @@ NPCS.push(
 
 // ---------- the journal, the marks and the way there ----------
 QUESTS.line={n:'The Far End of the Line',st:[{t:'Carry the basket to Rowcross. The steps down are in the meadow past Tobin\'s workshop.'},{t:'Put Nell\'s note on the line, by the near bank.'},{t:'Hang the sheets with Nell, on the green beside the Mudfoot House.'},{t:'Look round the house with the painted doors.'},{t:'Nell paints scenery.'}]};
-function rwGoal(){const l=Q('line');if(l<0||l>3||flags.hour_home)return null;return l===0?{map:'rowcross',npc:'nellrow',label:'Nell'}:l===1?{map:'rowcross',x:10,y:18,label:'The line'}:l===2?{map:'town',npc:'nellgreen',label:'Nell'}:{map:'nellhouse',npc:'nellhome',label:'Nell'}}
+function rwGoal(){const l=Q('line');if(l<0||l>3||flags.hour_home)return null;return l===0?{map:'rowcross',npc:'nellrow',label:'Nell'}:l===1?{map:'rowcross',x:10,y:18,label:'The line'}:nellAt()==='mill'?{map:'road',npc:'nellmill',label:'The mill wall'}:l===2?{map:'town',npc:'nellgreen',label:'Nell'}:{map:'nellhouse',npc:'nellhome',label:'Nell'}}
 function rwMark(id){if(id==='nettle')return flags.nettle_ok&&Q('line')<0&&!flags.hour_home?['ex','#f0e6c8',0]:null;if(id==='nellrow')return Q('line')===0?['ex','#ffd23a',1]:null;if(id==='nellgreen')return['q','#ffd23a',1];if(id==='nellhome')return rwCake()&&!flags.table8?['ex','#f0e6c8',0]:null;return null}
 
 // ---------- things to look at ----------
@@ -200,7 +200,7 @@ const RWSEQ=[[1.9,()=>cartBark('nearkeep','Sheets. Nine.',3)],
  [5.2,()=>{RWS.want=1;noise(1.5,.07,220)}],
  [6.6,()=>{RWS.note=null;RWS.full=1;RWS.bask=.92}],
  [9.4,()=>{RWS.want=0;rwLook(rwKey(false),0);rwLook(rwKey(true),0);noise(.9,.05,180)}],
- [9.7,()=>{RWS.seq=null;RWS.bask=null;RWS.full=0;RWS.idle=12;cutscene=null;flags.bridgeTested=1;story([['narr','Nine sheets. "Why don\'t they pull together?"'],['nellrow','Because he\'s still angry about the boat.']],()=>{qset('line',2);toast('CARRYING','A basket of sheets','gold',4);rwGone('nellrow')})}]];
+ [9.7,()=>{RWS.seq=null;RWS.bask=null;RWS.full=0;RWS.idle=12;cutscene=null;flags.bridgeTested=1;story([['narr','Nine sheets. "Why don\'t they pull together?"'],['nellrow','Because he\'s still angry about the boat.']],()=>{qset('line',2);toast('CARRYING','A basket of sheets','gold',4);if(!mwWalk())rwGone('nellrow')})}]];
 function rwKnots(){travel=null;fadeT=1;fadeFn=()=>{clock+=3000;nextTick=Math.ceil(clock/100)*100+100;later(.7,()=>story([['narr','You tie them so well that Nell has to fetch a knife.'],['narr','She pays you with the corner of a broken ginger cake.',()=>heal(12)],['narr','"What did you do, before the king went Still?"'],['nellgreen','I made scenery. Come and see.']],()=>{qset('line',3);rwGone('nellgreen')}))}}
 function rwDoor(){story([['narr','The price of a room, in a town called Wickstrand.'],['narr','Nell turns that one to the wall.',()=>{flags.sawdoor=1;const p=props.find(q=>q.kind==='pdoor'&&q.tx===6);if(p)rwLook(p,4);SFX.step('wood',0)}]],rwSeen)}
 function rwSeen(){if(Q('line')!==3||!flags.sawsun||!flags.sawdoor)return;flags.cakeDay=dayNum();qset('line',4);shareXP(14)}

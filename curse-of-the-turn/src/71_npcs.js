@@ -105,13 +105,7 @@ const NPCS=[
   return{start:'a',a:{t:'...'}}}},
 
 // ---------------- the Petal Road ----------------
-{id:'dunnet',name:'Old Dunnet',map:'millhouse',x:6,y:4,spr:()=>S.gob[2],wander:1,talk(){
-  flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);tutStone();const rg=tutHero().rags;
-  if(!flags.cellar_done)return{start:'a',a:{t:'You MOVE! Then listen. Rats, from under my floor. They come out wrong. And my turns are getting... heavy.',o:[['I\'ll go down.','y'],['Heavy?','h'],['Goodbye',null]]},
-   h:{t:'Slow. Grey round the edges. That\'s how it starts, they say. You stop wanting the next thing. You stop.',go:'a'},
-   y:rg?{t:'Not in rags and bare hands, you won\'t. My boy\'s things. He went Still on the road. Take them.',do:()=>{dlg.after=tutDress}}:{t:'The hatch is in the corner. Mind yourself. It is never the same twice.'}};
-  if(Q('mill')<2)return{start:'a',a:{t:'It\'s QUIET. Do you hear that? Nothing! I could kiss you. I won\'t. Take this, it was my father\'s, and this, it was my gold.',do:()=>{inv.gear.push('padded');dropGold(P.x,P.y,40);qset('mill',2);log('Dunnet gives you a Padded Jacket and 40 gold.','#9cf')}}};
-  return{start:'a',a:{t:pick(['The sails turn on their own, you know. Wind never had to wait.','Slept nine hours last night. NINE.','Watch the toll road. Snag\'s lot have been getting bolder.'])}}}},
+// Old Dunnet is in 90s_mill.js.
 
 // ---------------- Petalfall Grove ----------------
 {id:'ashlow',name:'Sister Ashlow',map:'grove',x:12,y:9,when:()=>!flags.joined_ashlow,spr:()=>look('tiefling'),still:1,talk(){
@@ -165,7 +159,7 @@ const SP_EXTRA={};
 // news from the innkeeper points at whatever you have not done
 function newsLine(){if(!flags.pip_done)return'Tobin went down to look at the pump. That was yesterday. You can hear him humming.';
   if(!flags.stew_done)return'Bramble has nothing to cook. The toll store has the onions.';
-  if(!flags.cellar_done)return'Dunnet the miller says rats are coming out of a crack under his mill. Down the Petal Road.';
+  if(!flags.cellar_done)return'There\'s grain all over the lane, and nobody\'s dropped it. Dunnet hasn\'t slept in a week.';
   if(Q('goat')<0)return'Little Pebble\'s been crying about a goat. She\'s by the pond.';
   if(!flags.jar)return'The gnome by the window. Professor Something. He wants help with his "research." Bring a jar.';
   if(!flags.met_ashlow)return'Sister Ashlow keeps the shrine in the Grove. Clever. A bit frightening.';

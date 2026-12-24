@@ -656,3 +656,17 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **Serving controls:** two buttons, the left and right keys, or a tap on either side of the pot. `body.serving` hides the hotbar.
 - **The relief cook goes back to the watch either way.** Bramble then stands outside selling stew and potions as before.
 - **Kept for later chapters:** `flags.stewWay`, `flags.drain`, `flags.onion`. Code ids: `bramq` is Bramble in the queue, `bramyard` is Bramble in the yard, `bramble` is Bramble afterwards.
+
+## Dunnet's mill (C02.2) and the marks on its wall (C02.3)
+
+- **The mill's own door opens** (`millfloor`, `src/90s_mill.js`). The road map is unchanged. Dunnet works there. The hatch in the Miller's House stays: the cellar runs under both.
+- **The grain that hangs in the air is the way.** In the Knot, showers hang along the shortest way from the ladder to the stairs, and fall as he passes. Off the grain are the side rooms. Until the cellar is quiet they also hang over the lane, into Tumbledown's south gate, and wherever a rat has run between two beats of the wheel.
+- **The Rat King's armour breaks** when the last nest goes. When he is beaten the pieces drop between the boards, so his court has a board floor now, and daylight stands up through the gaps, there and on the mill floor from then on.
+- **Dunnet sleeps the rest of that day** in his own bed (`flags.millDay`), then goes back to work, one sack at a time.
+- **On the mill's wall, whether or not the mill is done:** the sling the children ride by day, and the old scratch. The peg's shadow moves with the clock and never fits it. The shadow can only be marked by daylight.
+- **Nell walks home by the mill** after the sheets at Rowcross, if there is light. He can mark the wall with her, go straight home, or mark it alone and tell her later. `flags.shadowmark`: 1 when she has told him whose scratch it is, 2 until then. `flags.markX` is where his mark is.
+- **A mill left alone goes on shedding grain** in the lane. That is the sign for later chapters.
+
+## Camera
+
+- **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.

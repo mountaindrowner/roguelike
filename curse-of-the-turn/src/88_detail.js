@@ -159,7 +159,7 @@ function npcMark(n){const id=n.id,m=Q('main');if(n.def.puzzle)return null;
   const turn={dunnet:Q('mill')===1,pebble:Q('goat')===1,tin:Q('tin')===1,rosecap:Q('rot')===1,nettle:m===3};
   if(turn[id])return['q','#ffd23a',1];const wm=wkMark(id)||rwMark(id)||tbMark(id)||swMark(id);if(wm)return wm;
   const main={nettle:m===1,ashlow:m===4,grub:m===7||m===11};if(main[id])return['ex','#ffd23a',1];
-  const side={dunnet:Q('mill')<0,pebble:Q('goat')<0,tin:Q('tin')<0,rosecap:Q('rot')<0,grell:!flags.joined_grell,moss:!flags.joined_moss};
+  const side={dunnet:!flags.met_dunnet&&Q('mill')<1,pebble:Q('goat')<0,tin:Q('tin')<0,rosecap:Q('rot')<0,grell:!flags.joined_grell,moss:!flags.joined_moss};
   if(side[id])return['ex','#f0e6c8',0];return null}
 function drawMarks(){if(state!=='play')return;const L=leader();
   for(const n of npcs){if(n.gone||!inb(n.x,n.y)||(cur.dark&&!vis[n.y][n.x]))continue;const img=npcImg(n),cx=Math.round(n.rx*TW+12),top=Math.round(n.ry*TH+TH-2-img.height);
@@ -173,7 +173,7 @@ function buildGraph(){mapGraph={};for(const id in MAPS){const d=MAPS[id];if(!d.r
   for(const b of d.bld||[])if(b.door&&b.door.to&&!seenTo.has(b.door.to)){seenTo.add(b.door.to);e.push({to:b.door.to,x:b.x,y:b.y+1})}mapGraph[id]=e}}
 function mainGoal(){const tg=tutGoal();if(tg)return tg;if(tutOn())return null;const m=Q('main');if(m<0||!QUESTS.main.st[m])return null;{const r=rwGoal();if(r)return r}
   switch(m){case 0:return{map:'town',label:'Tumbledown'};case 1:{const w=wkGoal();if(w)return w}case 3:return{map:'hall',npc:'nettle',label:'Nell'};
-    case 2:{const c=[];if(!flags.pip_done)c.push({map:'tobinshop',npc:'pipunder',label:'Tobin'});if(!flags.stew_done)c.push(swGoal());if(Q('mill')<2)c.push(flags.cellar_done?{map:'millhouse',npc:'dunnet',label:'Old Dunnet'}:{map:'millhouse',hole:'cellar',label:'Mill Cellar'});return c.find(g=>g.map===cur.id)||c[0]||null}
+    case 2:{const c=[];if(!flags.pip_done)c.push({map:'tobinshop',npc:'pipunder',label:'Tobin'});if(!flags.stew_done)c.push(swGoal());if(Q('mill')<2)c.push(mwGoal());return c.find(g=>g.map===cur.id)||c[0]||null}
     case 4:return{map:'grove',npc:'ashlow',label:'Sister Ashlow'};case 5:return{map:'grove',x:23,y:24,label:'Sleeping Stones'};case 6:return{map:'grove',hole:'dial',label:'Sunken Dial'};
     case 7:case 11:return{map:'town',npc:'grub',label:'King Grubnose'};case 8:return{map:'keep',label:'Knuckle\'s Keep'};case 9:case 10:return{map:'keep',mon:'baron',label:'Knuckles'};
     case 12:return{map:'town',x:22,y:15,label:isNight()?'The plaza':'The plaza, after dark'}}return null}

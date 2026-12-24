@@ -79,7 +79,7 @@ const HOLES={
  rot:{id:'rot',name:'The Rot Below',bio:'shroom',tier:3,floors:2,pool:['slime','spore','mslime','bat','spore'],boss:'rotmother',reward:'rot',ter:'o',
   desc:'The rot breathes out of this hole. Grey spores. Grey roots. At the bottom, something big is turning everything it touches to stone.'}};
 const LOOT={
- cellar:(X,Y)=>{gainMat('scrap',3,X,Y);dropGold(P.x,P.y,30);flags.cellar_done=1;bigText('THE CELLAR IS QUIET','#ffd23a','3 Scrap and the miller\'s gratitude await');later(1.5,()=>tockSay('That\'s the nest. The rats will thin out now. Old Dunnet at the mill will want to hear!'))},
+ cellar:(X,Y)=>{gainMat('scrap',3,X,Y);dropGold(P.x,P.y,30);flags.cellar_done=1;bigText('THE CELLAR IS QUIET','#ffd23a','3 Scrap');later(1.5,()=>tockSay('That\'s the nest. Dunnet will want to hear.'))},
  dial:(X,Y)=>{flags.wakepetal=1;inv.gear.push('petalcharm');bigText('THE WAKE-PETAL','#f8cad6','A petal that still remembers the morning');SFX.level();later(1.5,()=>tockSay('That\'s it! A Wake-Petal. Ashlow said it wakes one Stilled soul. Back to Tumbledown: King Grubnose has been waiting a long time.'))},
  rot:(X,Y)=>{inv.gear.push('barkskin');gainMat('capcap',3,X,Y);bigText('BARKSKIN CLOAK','#9aff9a','A gift of the healed Capwood');flags.rot_done=1},
  armory:(X,Y)=>{const w=gearPick('w',3),a=gearPick('a',2),t=GEAR[w].n+' and '+GEAR[a].n;inv.gear.push(w,a);bigText('THE BANDIT ARMORY','#ffd23a',t);log('Found '+t+'. Equip them from the party screen (I).','#9cf')}};

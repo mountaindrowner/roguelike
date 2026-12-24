@@ -2,9 +2,11 @@
 // The art is made of big square pixels, so a very sharp screen gains nothing from being filled dot by dot. An art pixel is a
 // whole number of canvas dots (SC); on big or double-density screens that number comes down until the canvas is about two
 // million dots, with the same amount of the world in view. If the frames are still slow, or Fast graphics is on, it comes down further.
+// VIEW: how close the camera stands. 1 is an art pixel to a whole number of dots; .85 is the camera drawn back 15%, everywhere.
+const VIEW=.85;
 let QSTEP=0,QFAST=false,QFPS=false;try{QFAST=localStorage.getItem('cott_fast')==='1';QFPS=localStorage.getItem('cott_fps')==='1'}catch(e){}
 function resize(){const d=Math.min(window.devicePixelRatio||1,2),w=innerWidth*d,h=innerHeight*d,S=Math.max(2,Math.floor(Math.min(w/(TW*(w<h?10:16)),h/(TH*12))));let s=S;while(s>3&&w*h*(s/S)**2>2.1e6)s--;
-  s=QFAST?2:Math.max(2,s-QSTEP);dpr=d*s/S;cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cv.style.imageRendering=s<S?'pixelated':'';SC=s;
+  s=QFAST?2:Math.max(2,s-QSTEP);dpr=d*s/S;cw=cv.width=Math.round(innerWidth*dpr);ch=cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cv.style.imageRendering=s<S?'pixelated':'';SC=s*VIEW;
   vign=null}
 let vignFor=null;function vignNow(){if(vign&&vignFor===ctx)return vign;vignFor=ctx;const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');return vign=g}
 addEventListener('resize',resize);resize();
@@ -32,7 +34,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
   {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
     if(c3On()&&C3.F){// the lens sees further up than down, and widest at the far edge
-      c3Set(SC*(1+JX.zoom),0,0);const e=c3Extent(),top=Math.min(e.dyT,vh2+TH*2);camX=W>e.hwB*2?clamp(camX,e.hwB,W-e.hwB):W/2;const up=rmReady()?RM.up:0,lo=rmReady()?Math.max(padM,64*dpr/SC):padM;camY=Hh+lo+up>top+e.dyB?clamp(camY,top-Math.max(WH,up),Hh-e.dyB+lo):rmReady()?Math.max((Hh+padM-up)/2,Hh-e.dyB+lo):(Hh+padM)/2}
+      c3Set(SC*(1+JX.zoom),0,0);const e=c3Extent(),top=Math.min(e.dyT,vh2+TH*2);camX=W>e.hwB*2?clamp(camX,e.hwB,W-e.hwB):W/2;const up=rmReady()?RM.up:0,lo=rmReady()?Math.max(padM,64*dpr/SC):Math.max(padM,24*dpr/SC);camY=Hh+lo+up>top+e.dyB?clamp(camY,top-Math.max(WH,up),Hh-e.dyB+lo):rmReady()?Math.max((Hh+padM-up)/2,Hh-e.dyB+lo):(Hh+padM)/2}
     else{camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh+padM>vh2*2?clamp(camY,vh2-WH,Hh-vh2+padM):(Hh+padM)/2}}
   if(travel){tStep-=real;if(tStep<=0){tStep=.1;travelStep()}}
   if(targeting)tPrompt();
@@ -49,7 +51,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   for(const w of wisps){if(Math.hypot(w.tx-w.x,w.ty-w.y)<4){let tx,ty,t=0;do{tx=w.home[0]+rr(-4,4);ty=w.home[1]+rr(-3,3);t++}while((!inb(tx,ty)||map[ty][tx]===1)&&t<10);w.tx=TX(tx)+fr()*10;w.ty=TY(ty)-6}
     w.x+=(w.tx-w.x)*real*.35+Math.sin(T*1.3+w.ph)*real*6;w.y+=(w.ty-w.y)*real*.35+Math.cos(T*1.1+w.ph)*real*5}
   const L=leader();if(L){const tx=L.rx*TW+12+(L.face<0?14:-14),ty=L.ry*TH-14+Math.sin(T*2.2)*3;tock.x+=(tx-tock.x)*Math.min(1,real*3);tock.y+=(ty-tock.y)*Math.min(1,real*3)}
-  lifeUpdate(real);cartFrame(real);watchFrame();rwFrame(real);tbFrame(real);swFrame(real);if(eyeT>0)eyeT+=real}
+  lifeUpdate(real);cartFrame(real);watchFrame();rwFrame(real);tbFrame(real);swFrame(real);mwFrame(real);if(eyeT>0)eyeT+=real}
 let offX=0,offY=0,hits=[],pvs=[],lastQT=0;
 const frameOf=(a,k=0)=>{if(typeof a==='function')a=a();return Array.isArray(a)?a[Math.floor(T*6+k)%a.length]:a};
 function blit(img,cx,by,flip){if(!img)return;const w=img.width,h=img.height,x=Math.round(cx-w/2),y=Math.round(by-h);if(flip){ctx.save();ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(img,0,0);ctx.restore()}else ctx.drawImage(img,x,y)}

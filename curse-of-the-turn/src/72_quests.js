@@ -16,7 +16,6 @@ const QUESTS={
   {t:'Bring the Hour-Stone home to King Grubnose.',auto:()=>flags.hour_home},
   {t:'Lantern Night: be in the plaza after dark. (Marigold at the inn can let you rest until evening.)',auto:()=>flags.feast_done},
   {t:'Chapter One is done. The well has opened onto the Mistlands. Finish your errands: Chapter Two waits below.'}]},
- mill:{n:'Rats Under the Mill',st:[{t:'Clear the crack in the hour under Dunnet\'s mill, on the Petal Road.',auto:()=>flags.cellar_done},{t:'Tell Old Dunnet his cellar is quiet.'},{t:'Dunnet can sleep again.'}]},
  goat:{n:'Turnip Is Missing',st:[{t:'Find Pebble\'s goat, Turnip, somewhere in Petalfall Grove.'},{t:'Turnip went home. Tell Pebble.'},{t:'Pebble and Turnip are together again.'}]},
  tin:{n:'Time in a Jar',st:[{t:()=>'Catch 3 Wisp-lights for Professor Tinwhistle: click a wisp when it drifts within 2 tiles. ('+(inv.mat.wisp||0)+'/3)',auto:()=>has('wisp',3)},{t:'Bring the Wisp-lights to Tinwhistle at the inn.'},{t:'Tinwhistle has his wisps, and you have a chronologist.'}]},
  rot:{n:'The Grey Rot',st:[{t:'End the Rot Mother at the bottom of the Rot Below (south-east Capwood).',auto:()=>flags.rot_done},{t:'Tell Mother Rosecap the rot is gone.'},{t:'The Capwood is healing, and its roots have parted.'}]},

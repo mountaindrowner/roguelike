@@ -40,10 +40,9 @@ function tutWind(k){if(!WND||!flags||flags['tw_'+k])return;flags['tw_'+k]=1;late
 // ---- back outside ----
 function tutAfterWind(how){if(flags.knot_seen!==1||WND)return;if(dlg||modal||perkQ.length){later(1,()=>tutAfterWind(how));return}if(flags.cellar_done)how='clear';
   if(how!=='clear'){tockSay('The Hour let you go, and you kept what you learned. It has rearranged itself in there. Go again when you are ready.');return}
-  flags.knot_seen=2;story([['narr',(cur.id==='millhouse'?'Through the window, the':'The')+' mill wheel creaks. Then, slowly, it turns.'],
+  flags.knot_seen=2;story([['narr','Overhead, the great wheel beats. The next beat comes a little sooner.'],
    ['tock','You untied it! Feel that? Out here, the hour just moved. A little.'],
-   ['tock','There are more. Knots pull tighter every day they are left, and the land around them goes Still. Untie one, and the world gets a piece of its time back.'],
-   ['narr','You think of the hooded figure. The light. Whatever stopped the Hour, this is how it starts again: one Knot at a time.']],
+   ['tock','There are more. They pull tighter every day they are left.']],
   ()=>{SFX.level();questTick();autoSave()})}
 // ---- the miller's house: a furnished interior beside the mill, with the cellar hatch inside ----
 MAPS.millhouse={id:'millhouse',name:'The Miller\'s House',sub:'Old Dunnet keeps it tidy',bio:'inside',indoor:1,tier:1,key:5,wisps:0,

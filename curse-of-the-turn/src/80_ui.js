@@ -146,7 +146,7 @@ function drawPanel(){const tabs=[['journal','📜 Journal<kbd>J</kbd>'],['party'
   if(panelTab==='jobs')jobsBind();
   if(panelTab==='map')drawBigMap()}
 // the places of Chapter One as they lie: Grove, Tumbledown and the Capwood across the top, the Petal Road and the Keep below
-function worldChart(){const here=(cur&&cur.id||'').split('#')[0],n=id=>{const s=mstates[id]&&mstates[id].seen;return'<span class="wn'+(s?'':' unk')+(here===id||(id==='town'&&['hall','inn','millhouse','rowcross','nellhouse'].includes(here))?' here':'')+'">'+(s?esc(MAPS[id].name):'?  ?  ?')+'</span>'},h='<i class="wh"></i>',v='<i class="wv"></i>',o='<i></i>';
+function worldChart(){const here=(cur&&cur.id||'').split('#')[0],n=id=>{const s=mstates[id]&&mstates[id].seen;return'<span class="wn'+(s?'':' unk')+(here===id||(id==='town'&&['hall','inn','rowcross','nellhouse'].includes(here))?' here':'')+'">'+(s?esc(MAPS[id].name):'?  ?  ?')+'</span>'},h='<i class="wh"></i>',v='<i class="wv"></i>',o='<i></i>';
   return'<div class="wchart">'+n('grove')+h+n('town')+h+n('capwood')+o+o+v+o+v+o+o+n('road')+h+n('keep')+'</div><div class="dim" style="text-align:center">The Petal Road runs east to the Keep, past the Tolling Gate. The Capwood\'s south path comes out there too.</div>'}
 function drawBigMap(){const c=$('bigmap');const s=Math.max(3,Math.min(12,Math.floor(Math.min((innerWidth-80)/MW,(innerHeight*.55)/MH))));c.width=MW*s;c.height=MH*s;const g=c.getContext('2d');g.fillStyle='#0a0705';g.fillRect(0,0,c.width,c.height);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!seen[y][x])continue;const m=map[y][x];g.fillStyle=m===1?'#4a3a2a':m===2?'#2e4a24':m===3?'#2a5a8a':m===4?'#8a5a3a':m===5?'#5a4a3a':pathTiles.some(p=>p[0]===x&&p[1]===y)?'#9a8060':'#4e5e3a';g.fillRect(x*s,y*s,s,s)}

@@ -181,6 +181,6 @@ Flags the story reads back much later. Set them from the first scene, even befor
 1. ~~**Names and years** across the game.~~ Done.
 2. **The memory**: the flags in section 5 and the keepsakes page.
 3. ~~**C01**~~ (built).
-4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell. *Rowcross, Nell's house, the pump puzzle and the two queues are built. Left: the mill as a choice, the marks on the mill wall.*
+4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell. *Rowcross, Nell's house, the pump puzzle, the two queues, the mill and the marks on its wall are built. Left: "A shift changes".*
 5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest.
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.
