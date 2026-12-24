@@ -588,3 +588,5 @@ Decided 24 December 2026. `STORY.md` C01.1, in `src/97c_lasthand.js`, called fro
 - **His other hand is never shown.** It had already pulled the release (C21.1). What the scene does give away, to anyone who comes back to it: a small iron click as he strikes, the iron upright and blade behind the four of them, and the edge of the blade over the shaving. Keep these, and do not explain them.
 - **The Keeper's recorded lines are unchanged.**
 - **The hands** are in `art/px_hands/`, packed by `tools/pack_hands.py` into `px/lthands.png` (24 PixelLab generations). If the picture cannot load, the scene plays without its close-ups.
+
+- **The itch.io zip:** `python3 tools/make_itch.py` builds it into `dist/` (not kept in git), with everything the game fetches. Settings on itch: HTML, "This file will be played in the browser", 1280 x 720, fullscreen button, mobile friendly.
