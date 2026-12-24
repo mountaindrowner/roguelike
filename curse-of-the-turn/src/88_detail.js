@@ -157,7 +157,7 @@ function drawStillMotes(n,cx,top){const h=n.ph||0;for(let i=0;i<5;i++){const a=h
 const MARK={ex:mk(3,9,({R})=>{R(0,0,3,6,'#fff');R(0,7,3,2,'#fff')}),q:mk(5,9,({R,P})=>{R(0,1,1,2,'#fff');R(1,0,3,1,'#fff');R(4,1,1,3,'#fff');R(3,4,1,1,'#fff');R(2,5,1,2,'#fff');R(2,8,1,1,'#fff')}),dots:mk(9,6,({R,P})=>{R(1,0,7,5,'#f4ead8');R(0,1,9,3,'#f4ead8');P(2,5,'#f4ead8');P(2,2,'#5a4632');P(4,2,'#5a4632');P(6,2,'#5a4632')})};
 function npcMark(n){const id=n.id,m=Q('main');if(n.def.puzzle)return null;
   const turn={dunnet:Q('mill')===1,pebble:Q('goat')===1,tin:Q('tin')===1,rosecap:Q('rot')===1,nettle:m===3};
-  if(turn[id])return['q','#ffd23a',1];const wm=wkMark(id)||rwMark(id)||tbMark(id)||swMark(id)||sfMark(id);if(wm)return wm;
+  if(turn[id])return['q','#ffd23a',1];const wm=wkMark(id)||rwMark(id)||tbMark(id)||swMark(id)||sfMark(id)||ckMark(id);if(wm)return wm;
   const main={nettle:m===1,ashlow:m===4,grub:m===7||m===11};if(main[id])return['ex','#ffd23a',1];
   const side={dunnet:!flags.met_dunnet&&Q('mill')<1,pebble:Q('goat')<0,tin:Q('tin')<0,rosecap:Q('rot')<0,grell:!flags.joined_grell,moss:!flags.joined_moss};
   if(side[id])return['ex','#f0e6c8',0];return null}

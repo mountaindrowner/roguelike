@@ -676,6 +676,12 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **The third job is thanked too.** Nell adds the last tick and gives a potion.
 - **Kept for later chapters:** `flags.order` (the jobs in the order he did them), `flags.third` (`pump`, `stew`, `mill` or `none`: the one left when he told her; `sfDone(flags.third)` says if it was done since). Older saves work it out on loading.
 
+## Tess's clock (C02.1, "The missing hand")
+
+- **The model is a room** (`clockroom`, `src/90u_clock.js`), reached by asking Tess beside the tower. The town map is unchanged.
+- **The model watchman waits** where the stretch takes two, then walks it alone. The relief man lies in the Hour-Stone's socket. When the stone is home (`flags.hour_home`) two of them walk the stretch and the socket is lit.
+- **The permit is in her cupboard** (`flags.permit`). The king is asked about it when he wakes.
+
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.
