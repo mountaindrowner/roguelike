@@ -682,6 +682,17 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **The model watchman waits** where the stretch takes two, then walks it alone. The relief man lies in the Hour-Stone's socket. When the stone is home (`flags.hour_home`) two of them walk the stretch and the socket is lit.
 - **The permit is in her cupboard** (`flags.permit`). The king is asked about it when he wakes.
 
+## The shrine road and Ashlow's house (C03.1, C03.2)
+
+- **The hedge plays once, on the way in** (`src/90v_shrine.js`). A wolf backs out of a hedge by the road. With Pebble's notice taken (`flags.goatNotice`) the goat comes out after it and runs; she waits at four places and moves on when he is three tiles away, and ends beside Ashlow. Without the notice there is only the hedge moving, and the goat is at the old camp. The wolf sulks afterwards: it only notices him at arm's length, but still wakes with its pack.
+- **The hedge is five bushes put down when the map loads.** The grove's rows are unchanged.
+- **Ashlow is outdoors first**, cleaning moss off a man in stone by the shrine court. Holding the mirror (for him, not her) is the meeting (`flags.met_ashlow`). The shower she predicts then falls. Her door opens when he carries the basket in (`flags.basket`).
+- **Her house is a room** (`ashhouse`, `src/90w_ashlow.js`). The objects carry the story: letter drawers, the slip stamped ANSWERED, the pane over the stove, the second cup, the clean square of wall.
+- **She speaks in three short turns, and the cup is an action.** The order's work ends with the pane rubbed clean (`flags.ashPane`). Her own story ends with "I had a speech" (`flags.ashCup`). He then reaches for the cup in the window and she gets there first; they sit (`flags.ashTea`). Last, she tells him about the garden (`flags.ashTold`).
+- **She travels or stays** (`flags.joined_ashlow` or `flags.ashStay`). If she stays she gives two potions and he can change his mind later.
+- **If his hand was hers** (`flags.hand==='ashlow'`), she works her sleeve free when he reaches again.
+- **Saves from before**: if she had already joined, the house is open and its scenes count as done.
+
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.

@@ -23,7 +23,7 @@ ktMore({
    // the hands, stopped
    p3Beam(M,'p_iron',[x,86.4,c],[x-23,86.4,c-16],2.6);p3Beam(M,'p_iron',[x,87,c],[x+10,87,c-14],3.4);kbx(M,'k_gold',x,c,5,5,85,88.4);
    // the side Tess opened: a panel lifted off and stood against the post
-   p3Q(M,'woodL',[x+47,0,c+46],[x+64,0,c+38],[x+64,40,c+32],[x+47,40,c+40],{ref:[x+56,10,c+90]});
+   p3Q(M,'woodL',[x+47,0,c+46],[x+64,0,c+38],[x+64,40,c+32],[x+47,40,c+40],{ref:[x+50,10,c-20]});
    M.vx=[[x-66,92,c-48],[x+66,0,c+48]];
    M.dyn=D=>{D.ref=[x,40,c-40];const done=!!(flags&&flags.hour_home),a0=T*.09,at=(a,r)=>[x+Math.cos(a)*r,c+Math.sin(a)*r];
      // the houses go round with the town

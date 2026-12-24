@@ -32,7 +32,7 @@ function ambTick(){setTimeout(ambTick,200);if(!AC)return;const now=AC.currentTim
   setL('wind',c.wind*gst,1.5);AMBL.wind.f.frequency.setTargetAtTime(260+gst*420,now,1.8);
   setL('leaves',c.leaves*(.25+gst*.75),1);setL('water',c.water*(.6+Math.random()*.8),.07);setL('water2',c.water*.7,1);
   setL('room',c.room,2);setL('fire',c.fire*(.8+Math.random()*.4),.15);setL('hum',c.hum,3);
-  {const w=CSC.live?CSC.rain:0;setL('rain',w*.075,.5);setL('rain2',w*.12,.5);if(w>.3)c.birds=0}
+  {const w=Math.max(CSC.live?CSC.rain:0,typeof SRS!=='undefined'?Math.min(1,SRS.rain*3):0);setL('rain',w*.075,.5);setL('rain2',w*.12,.5);if(w>.3)c.birds=0}
   const roll=r=>Math.random()<r*dt;
   if(roll(c.birds))bird();if(roll(c.crickets*2.6))cricket();if(roll(c.owl))owl();if(roll(c.frogs*6))frog();
   if(roll(c.drips))drip();if(roll(c.chimes))chime();if(roll(c.smith))smith();if(roll(c.squeak))squeak();if(roll(c.rumble))rumble();

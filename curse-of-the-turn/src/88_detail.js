@@ -157,7 +157,7 @@ function drawStillMotes(n,cx,top){const h=n.ph||0;for(let i=0;i<5;i++){const a=h
 const MARK={ex:mk(3,9,({R})=>{R(0,0,3,6,'#fff');R(0,7,3,2,'#fff')}),q:mk(5,9,({R,P})=>{R(0,1,1,2,'#fff');R(1,0,3,1,'#fff');R(4,1,1,3,'#fff');R(3,4,1,1,'#fff');R(2,5,1,2,'#fff');R(2,8,1,1,'#fff')}),dots:mk(9,6,({R,P})=>{R(1,0,7,5,'#f4ead8');R(0,1,9,3,'#f4ead8');P(2,5,'#f4ead8');P(2,2,'#5a4632');P(4,2,'#5a4632');P(6,2,'#5a4632')})};
 function npcMark(n){const id=n.id,m=Q('main');if(n.def.puzzle)return null;
   const turn={dunnet:Q('mill')===1,pebble:Q('goat')===1,tin:Q('tin')===1,rosecap:Q('rot')===1,nettle:m===3};
-  if(turn[id])return['q','#ffd23a',1];const wm=wkMark(id)||rwMark(id)||tbMark(id)||swMark(id)||sfMark(id)||ckMark(id);if(wm)return wm;
+  if(turn[id])return['q','#ffd23a',1];const wm=wkMark(id)||rwMark(id)||tbMark(id)||swMark(id)||sfMark(id)||ckMark(id)||ahMark(id);if(wm)return wm;
   const main={nettle:m===1,ashlow:m===4,grub:m===7||m===11};if(main[id])return['ex','#ffd23a',1];
   const side={dunnet:!flags.met_dunnet&&Q('mill')<1,pebble:Q('goat')<0,tin:Q('tin')<0,rosecap:Q('rot')<0,grell:!flags.joined_grell,moss:!flags.joined_moss};
   if(side[id])return['ex','#f0e6c8',0];return null}
@@ -174,7 +174,7 @@ function buildGraph(){mapGraph={};for(const id in MAPS){const d=MAPS[id];if(!d.r
 function mainGoal(){const tg=tutGoal();if(tg)return tg;if(tutOn())return null;const m=Q('main');if(m<0||!QUESTS.main.st[m])return null;{const r=rwGoal();if(r)return r}
   switch(m){case 0:return{map:'town',label:'Tumbledown'};case 1:{const w=wkGoal();if(w)return w}case 3:return{map:'hall',npc:'nettle',label:'Nell'};
     case 2:{const c=[];if(!flags.pip_done)c.push({map:'tobinshop',npc:'pipunder',label:'Tobin'});if(!flags.stew_done)c.push(swGoal());if(Q('mill')<2)c.push(mwGoal());return c.find(g=>g.map===cur.id)||c[0]||null}
-    case 4:return{map:'grove',npc:'ashlow',label:'Sister Ashlow'};case 5:return{map:'grove',x:23,y:24,label:'Sleeping Stones'};case 6:return{map:'grove',hole:'dial',label:'Sunken Dial'};
+    case 4:return ahGoal();case 5:return{map:'grove',x:23,y:24,label:'Sleeping Stones'};case 6:return{map:'grove',hole:'dial',label:'Sunken Dial'};
     case 7:case 11:return{map:'town',npc:'grub',label:'King Grubnose'};case 8:return{map:'keep',label:'Knuckle\'s Keep'};case 9:case 10:return{map:'keep',mon:'baron',label:'Knuckles'};
     case 12:return{map:'town',x:22,y:15,label:isNight()?'The plaza':'The plaza, after dark'}}return null}
 function goalPoint(){if(!cur||cur.hole||String(cur.id).includes('#'))return null;const g=mainGoal();if(!g)return null;

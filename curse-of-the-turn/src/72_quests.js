@@ -6,7 +6,7 @@ const QUESTS={
   {t:'Find whoever is in charge of Tumbledown. Try the King\'s Hall, north of the plaza.',auto:()=>flags.met_nettle},
   {t:()=>'Help Tumbledown with two of its troubles: Tobin\'s pump, Bramble\'s stew, the Mill Cellar. ('+townDone()+'/2)',auto:()=>townDone()>=2},
   {t:'Tell Nell that Tumbledown is back on its feet (King\'s Hall).',auto:()=>flags.nettle_ok},
-  {t:'Find Sister Ashlow at the Petal Shrine, in Petalfall Grove (west of town).',auto:()=>flags.met_ashlow},
+  {t:()=>flags.met_ashlow?'Hear Sister Ashlow out, in her house by the shrine.':'Find Sister Ashlow in Petalfall Grove, west of town.',auto:()=>flags.ashTold||flags.joined_ashlow},
   {t:'Wake the Sleeping Stones in the walled garden. They move only while you WAIT (Space).',auto:()=>flags.stones_done},
   {t:'Find the Wake-Petal at the bottom of the Sunken Dial, under the garden.',auto:()=>flags.wakepetal},
   {t:'Use the Wake-Petal on King Grubnose, Still in the plaza.',auto:()=>flags.grub_awake},
