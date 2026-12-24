@@ -87,8 +87,9 @@ function ruleBuildings(){for(const b of bldgs){const im=Array.isArray(b.img)?b.i
 // R2 prop kits: what a thing is used for leaves its traces at its foot (offerings at a shrine, sacks at a mill, stools at a table)
 const KIT2={shrine:[[-12,1,'flowers'],[11,1,'candles'],[0,3,'bowl']],bell:[[-8,1,'flowers']],sealdoor:[[-12,1,'rubble'],[11,1,'rubble']],mill:[[-15,1,'sacks'],[14,1,'sackw'],[19,1,'sackw']],
   cart:[[19,1,'sacks']],shroomP:[[-11,1,'glowcaps'],[10,1,'glowcaps']],hearth:[[-16,1,'logbasket']],table:[[-7,6,'stool'],[7,6,'stool']],bed:[[8,4,'boots']],shelf:[[14,1,'broom']],
+  well:[[-21,3,'bucket',()=>!flags.pip_done],[-31,3,'bucket',()=>!flags.pip_done],[-41,3,'bucket',()=>!flags.pip_done]],
   stone:[[13,0,'cairn',.5]],torch:[[14,1,'wood',.5]]};
-function ruleKits(){for(const p of props){const kc=++DCL;for(const[dx,dy,n,chance]of KIT2[p.kind]||[]){if(chance&&hash(p.tx*3+dx,p.ty)>chance)continue;
+function ruleKits(){for(const p of props){const kc=++DCL;for(const[dx,dy,n,chance]of KIT2[p.kind]||[]){if(typeof chance==='function'?!chance():chance&&hash(p.tx*3+dx,p.ty)>chance)continue;
     dput(n,p.x+dx,p.y+dy,{rule:'R2 kit of '+p.kind,own:p,kit:1,cluster:kc,allow:[7],lane:dy<=3||cur.indoor,z:FY(p.ty)+(dy>3?dy-2:-.25),flip:NOFLIP.has(n)?false:dx<0})}}}
 // R3 camps: a fire off the road, within sight of what is guarded; bedroll and stores on its far side
 function ruleCamp(){camp=null;const tg=props.find(p=>p.kind==='tollgate');if(!tg)return;const ok=(x,y)=>inb(x,y)&&map[y][x]===0&&!DECO.res[y][x]&&!DECO.lane[y][x];

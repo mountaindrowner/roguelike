@@ -41,7 +41,7 @@ function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k]
 function ownsGear(k){return inv.gear.includes(k)||party.some(h=>Object.values(h.gear).includes(k))||inv.bench.some(h=>Object.values(h.gear).includes(k))}
 function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return}inv.gold-=p;dispGold=inv.gold;SFX.buy();
   if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud()}
-function craftNode(back){return{t:'Pip\'s workbench. Tools hang in neat rows, except the ones that are on fire.',o:[...RECIPES.map(r=>[()=>r.n+' ← '+Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]||0)+')').join(', ')+(canCraft(r)?'':' ✗'),()=>{craft(r);return'craft'}]),['Done',back]]}}
+function craftNode(back){return{t:'Tobin\'s workbench. Tools hang in neat rows, except the ones that are on fire.',o:[...RECIPES.map(r=>[()=>r.n+' ← '+Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]||0)+')').join(', ')+(canCraft(r)?'':' ✗'),()=>{craft(r);return'craft'}]),['Done',back]]}}
 const canCraft=r=>Object.entries(r.need).every(([k,n])=>(inv.mat[k]||0)>=n);
 function craft(r){if(!canCraft(r)){SFX.deny();log('Not enough materials.','#ff8a7a');return}for(const[k,n]of Object.entries(r.need))inv.mat[k]-=n;inv[r.out[0]]=(inv[r.out[0]]||0)+r.out[1];SFX.grow();log('Crafted: '+r.n+'.','#9aff9a');stats.crafted++;questTick();hud()}
 // sleeping: the hour moves on, wounds close, the Turn-Stone drinks your rest and fills again. The world restocks its monsters.

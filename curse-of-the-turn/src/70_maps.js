@@ -16,7 +16,7 @@ town:{id:'town',name:'Tumbledown',sub:'A goblin town, stuck at the Hour',bio:'vi
   k:pr(S.totem,'totem'),S:pr(stall,'stall'),r:fl(REEDS,'reeds'),y:fl(LILY,'lily'),F:fl(FARM,'farm'),h:pr(HAY,'hay'),g:pr(SIGN,'sign'),m:fl(miniShrooms,'minishroom')},
  bld:[{s:'hall',m3:'hall',x:22,y:6,w:7,dep:4,lit:1,n:'The King\'s Hall',door:{to:'hall',at:'start'}},
   {s:'long',m3:'long',x:10,y:12,w:6,dep:3,lit:1,n:'The Sleeping Turn (inn)',door:{to:'inn',at:'start'}},
-  {s:S.smelter,m3:'smelter',x:35,y:11,w:4,dep:3,n:'Pip\'s Workshop',door:{say:'Pip\'s workshop. It smells of burnt sugar and lightning. Pip is usually out front, swearing at something.'}},
+  {s:S.smelter,m3:'smelter',x:35,y:11,w:4,dep:3,n:'Tobin\'s Workshop',door:{to:'tobinshop',at:'start'}},
   {s:'cottage',m3:'cottage',x:31,y:18,w:4,dep:3,n:'Bramble\'s Kitchen',door:{say:'A sign on the door: COOK IS OUTSIDE. STEW IS NOT READY. DO NOT ASK ABOUT THE STEW.'}},
   {s:'thatch',m3:'thatch',x:7,y:20,w:4,dep:3,n:'The Mudfoot House',door:{say:'Locked. Through the window you see a family of goblins at dinner, every one of them grey and Still, forks halfway to their mouths.'}},
   {s:'cottage',m3:'cottage',x:15,y:25,w:4,dep:3,n:'Pebble\'s House',door:{say:'"MUM SAYS NO HEROES INDOORS," says a note pinned at goblin height.'}},
@@ -86,15 +86,15 @@ const LOOT={
 
 // ================= what all the new things are =================
 Object.assign(FL,{
- well:{n:'The Old Well',d:()=>flags.portal?'The water has gone. The well opens onto mist, and the mist opens onto somewhere else. The Mistlands are waiting (Chapter Two).':'The town well. Its pump is jammed with rust, and with something Pip calls "a clock-fault." The water at the bottom does not ripple.',acts:[
+ well:{n:'The Old Well',d:()=>flags.portal?'The water has gone. The well opens onto mist, and the mist opens onto somewhere else. The Mistlands are waiting (Chapter Two).':flags.pip_done?'The pump runs. People keep trying it, to make sure.':'Plenty of water, and nothing to lift it. The pump is in Tobin\'s workshop. Buckets are holding places in the queue.',acts:[
   {n:'Look down',r:'safe',renew:1,f:o=>flags.portal?'Cold mist pours up. Far below, pine trees, and snow falling upward.':'Your face looks back at you. It blinks a moment after you do.'}]},
  board:{n:'Notice Board',d:'Bounties, lost goats, and a rota for who stands guard. The rota stops at the day of the Hour.',acts:[
   {n:'Read the notices',r:'safe',renew:1,f:o=>{later(.05,()=>openDlg({id:'board',name:'Notice Board',talk:()=>({start:'b',b:boardNode()})},null));return''}}]},
  clocktower:{n:'The Clock Tower',d:'Its hands stopped at the Hour, when the curse first fell. Every goblin in Tumbledown sets their day by a clock that does not move.',acts:[]},
  cauldron:{n:'Bramble\'s Cauldron',d:'Something bubbles. It might be stew. It might be a mistake.',acts:[
   {n:'Have a taste',r:'risky',f:o=>outcome([[.6,()=>{heal(8);return'Surprisingly good.'}],[.4,()=>{P.poison=2;return'Bramble yells "NOT YET!"'}]])}]},
- bench:{n:'Pip\'s Workbench',d:'Tools, gears, and a jar labelled DO NOT LICK.',acts:[
-  {n:'Craft',r:'safe',renew:1,cond:()=>flags.pip_done,no:'Pip guards the bench. "Ask first. Help first. Then craft."',f:o=>{later(.05,()=>openDlg({id:'bench',name:'Workbench',talk:()=>({start:'craft',craft:craftNode(null)})},null));return''}}]},
+ bench:{n:'Tobin\'s Workbench',d:'Tools, gears, and a jar labelled DO NOT LICK.',acts:[
+  {n:'Craft',r:'safe',renew:1,cond:()=>flags.pip_done,no:'Tobin\'s bench. Tobin is inside, under the pump.',f:o=>{later(.05,()=>openDlg({id:'bench',name:'Workbench',talk:()=>({start:'craft',craft:craftNode(null)})},null));return''}}]},
  farm:{n:'Turnip Field',d:'The turnips have been almost ripe for two hundred and forty years.',acts:[]},
  hay:{n:'Haystack',d:'Warm, dry, and full of mice who do not care about curses.',acts:[
   {n:'Rummage',r:'risky',f:o=>outcome([[.5,()=>goldO(o,rr(2,6))],[.5,()=>{rise('rat',o);return'Not mice. Rats.'}]])}]},

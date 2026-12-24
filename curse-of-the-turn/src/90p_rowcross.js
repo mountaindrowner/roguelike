@@ -168,7 +168,7 @@ NPCS.push(
   return{start:'a',a:{t:pick(['Mind the wet ones.','Trees are easy. It\'s the gaps.'])}}}});
 
 // ---------- the journal, the marks and the way there ----------
-QUESTS.line={n:'The Far End of the Line',st:[{t:'Carry the basket to Rowcross. The steps down are in the meadow past Pip\'s workshop.'},{t:'Put Nell\'s note on the line, by the near bank.'},{t:'Hang the sheets with Nell, on the green beside the Mudfoot House.'},{t:'Look round the house with the painted doors.'},{t:'Nell paints scenery.'}]};
+QUESTS.line={n:'The Far End of the Line',st:[{t:'Carry the basket to Rowcross. The steps down are in the meadow past Tobin\'s workshop.'},{t:'Put Nell\'s note on the line, by the near bank.'},{t:'Hang the sheets with Nell, on the green beside the Mudfoot House.'},{t:'Look round the house with the painted doors.'},{t:'Nell paints scenery.'}]};
 function rwGoal(){const l=Q('line');if(l<0||l>3||flags.hour_home)return null;return l===0?{map:'rowcross',npc:'nellrow',label:'Nell'}:l===1?{map:'rowcross',x:10,y:18,label:'The line'}:l===2?{map:'town',npc:'nellgreen',label:'Nell'}:{map:'nellhouse',npc:'nellhome',label:'Nell'}}
 function rwMark(id){if(id==='nettle')return flags.nettle_ok&&Q('line')<0&&!flags.hour_home?['ex','#f0e6c8',0]:null;if(id==='nellrow')return Q('line')===0?['ex','#ffd23a',1]:null;if(id==='nellgreen')return['q','#ffd23a',1];if(id==='nellhome')return rwCake()&&!flags.table8?['ex','#f0e6c8',0]:null;return null}
 

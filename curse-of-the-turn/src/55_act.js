@@ -4,7 +4,7 @@ function act(dx,dy){
   if(!canAct())return false;
   const now=performance.now();if(now-lastAct<70)return false;lastAct=now;audio();if(CSC.fight)return cartTurn(dx,dy);
   if(targeting){if(dx==='q'||dx===0&&dy===0)return false;moveCursor(dx,dy);return false}
-  if(dx==='q'){if(inv.pot<1){log('No potions left! Pip can brew more from capcaps and petals.','#ff8a7a');SFX.bump();return false}snap();inv.pot--;const h=Math.round((12+floor*3)*P.potMult);heal(h);SFX.potion();burst(wx(P),wy(P),'#7aff8a',24,80,-80,2,.9);ring(wx(P),wy(P),'#7aff8a',22);log(P.name+' drinks a potion.','#9aff9a');P.still=1;spend(100);return true}
+  if(dx==='q'){if(inv.pot<1){log('No potions left! Tobin can brew more from capcaps and petals.','#ff8a7a');SFX.bump();return false}snap();inv.pot--;const h=Math.round((12+floor*3)*P.potMult);heal(h);SFX.potion();burst(wx(P),wy(P),'#7aff8a',24,80,-80,2,.9);ring(wx(P),wy(P),'#7aff8a',22);log(P.name+' drinks a potion.','#9aff9a');P.still=1;spend(100);return true}
   if(!dx&&!dy){snap();ftext(wx(P),wy(P)-20,'wait','#aaa',.6,.4);P.still=1;waited();spend(100);return true}
   const nx=P.x+dx,ny=P.y+dy;turnTo(P,dx,dy);
   const m=monAt(nx,ny),it=itemAt(nx,ny),h=party.find(q=>q!==P&&q.x===nx&&q.y===ny),n=npcAt(nx,ny);

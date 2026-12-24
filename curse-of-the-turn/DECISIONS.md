@@ -624,7 +624,7 @@ The King's Hall, the Sleeping Turn, the Miller's House, and every Knot (the Mill
 
 Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbledown was used; nothing already there moved.
 
-- **Rowcross is its own place**, not part of the town map. The open meadow is 14 x 7 tiles and sits behind Pip's workshop: too small for a river, a bridge and two rows of houses. A path and steps in that meadow lead down to it.
+- **Rowcross is its own place**, not part of the town map. The open meadow is 14 x 7 tiles and sits behind Tobin's workshop: too small for a river, a bridge and two rows of houses. A path and steps in that meadow lead down to it.
 - **Nell's house is in Tumbledown**, by the washing line that was already there. `nolane` (on a building, a person or, by name, a map's spawn) keeps the walking-lane rule from clearing the yard.
 - **The errand, `line`:** 0 basket, 1 note on the line, 2 the green, 3 the painted doors, 4 done. Nell offers it in the hall once two troubles are fixed. It is optional and shuts when the Hour comes home.
 - **Nell is in one place at a time** (`nellAt`): hall, Rowcross, green or house.
@@ -634,3 +634,14 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **Scenery with no words is not clickable.** A click goes to the ground under it, so clicking a bridge crosses it. This also fixed the Grove's bridge, dock and moon gate.
 - **Speed:** the gate and the line are redrawn only while they move; each run of quay stones is one model.
 - **Sprites:** two keepers and the man with the lunch, 36 PixelLab generations.
+
+## Tobin's pump (C02.1)
+
+- **The pump is inside the workshop** (`tobinshop`, `src/90q_tobin.js`). The town map is unchanged: the door that only said a line now opens. While the pump is dry, three buckets queue at the well; they come from the well's decor kit.
+- **The puzzle is counting.** A pull is four clicks. The water comes on one of them, and the loose tooth has to sit in the return wheel's gap for that click. On the delivery wheel the tooth makes the water one click late (3); once it is out, the water comes on 2. So the natural first guess floods the boot and the second one is right, as in the story.
+- **Too early falls back on Tobin, too late goes up to the boot.** The four flags over the handle keep the last try in view: blue is the water, copper is the tooth. Every sound has something to see with it. Nothing can be lost by a wrong try.
+- **The fetch for 3 Scrap is gone.** Scrap is still used at the bench.
+- **Pip Wickfuse is Tobin everywhere on screen.** The code id is still `pip` (`joinParty('pip')`, `flags.pip_done`), so old saves work. Under the grate he is `pipunder`.
+- **Tobin is optional.** He can come along at once or be asked later, out front.
+- **Kept for later chapters:** `flags.firstBucket` (`kitchen` or `lane`), `flags.rolls` (the cook's packet), `flags.keepmark` (the girl at the pear house has shown the mark of the keep). `flags.hand==='tobin'` is now read here: he checks the courier's wrist. The baking tins carry a bite-shaped stamp, for the bite marks elsewhere.
+- **`sharpTop:1` on a map** keeps the top of the picture in focus. Use it where something upstairs matters.

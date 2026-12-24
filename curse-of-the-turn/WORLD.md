@@ -204,7 +204,7 @@ The western mountains and the dwarven holds beneath them.
 
 - **People:** dwarves of the **Hollowhearth Thanedoms**, deep gnomes, miners, smugglers.
 - **Under the curse:** underground there's no sky to drift, so the curse sits lighter here. The holds were among the few places that never quite fell. They're proud, closed and suspicious of the surface. The dwarves count time in hammer-strikes.
-- **Its shard:** sealed in **the Anvil Deeps**, under a thane's oath. Pip's people may know more.
+- **Its shard:** sealed in **the Anvil Deeps**, under a thane's oath. Tobin's people may know more.
 - **Places:** *Hollowhearth* (the capital hold), *the Anvil Deeps*, *the Seam of Hours* (a mine that hums), *the Western Stair*.
 - **Dangers:** cave-ins, deep things, dwarven law.
 

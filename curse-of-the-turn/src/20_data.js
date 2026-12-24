@@ -19,7 +19,7 @@ const MD={
  rotmother:{n:'The Rot Mother',hp:90,atk:6,def:2,xp:60,spd:80,boss:1,col:'#9a9a7a',spr:'rotmother',tele:'burst',res:['nature'],weak:['fire'],d:'The grey heart of the rot. Puffs spores all around her and calls slimes. Too big to push.'},
  baron:{n:'Knuckles Mudgrin',hp:130,atk:8,def:2,xp:0,spd:100,boss:1,col:'#7ae8ff',spr:'baron',tele:'pound',d:'The Bandit Baron. His gauntlet holds the stolen Hour-Stone: once, he can take back a turn. Too big to push.'},
  barrel:{n:'Powder Barrel',hp:1,atk:0,def:0,xp:0,spd:0,obj:1,col:'#a07446',d:'Explodes in a 3x3 blast when hit, pushed into something, or burned. Chains into other barrels.'},
- turret:{n:'Clockwork Turret',hp:10,atk:3,def:1,xp:0,spd:0,obj:1,ally:1,col:'#c49c42',d:'Pip\'s turret. Shoots the nearest enemy in sight each turn.'}};
+ turret:{n:'Clockwork Turret',hp:10,atk:3,def:1,xp:0,spd:0,obj:1,ally:1,col:'#c49c42',d:'Tobin\'s turret. Shoots the nearest enemy in sight each turn.'}};
 MS.rotmother=bigShroom('#8a8a76','#5e5e4e','#b8b8a4',34);
 MS.baron=BARON;
 const TAGS={slash:'Slash',pierce:'Pierce',blunt:'Blunt',fire:'Fire',arcane:'Arcane',nature:'Nature'};
@@ -75,7 +75,7 @@ const HRAR=[['COMMON','#cfc6b0'],['UNCOMMON','#5aa8ff'],['RARE','#d070ff']];
 
 // who you can meet: five companions, each one of the uncommon or rare heroes above
 const COMP={
- pip:{hid:'dwarf',name:'Pip Wickfuse',tag:'tinkerer of Tumbledown'},
+ pip:{hid:'dwarf',name:'Tobin',tag:'tinkerer of Tumbledown'},
  ashlow:{hid:'tiefling',name:'Sister Ashlow',tag:'keeper of the Petal Shrine'},
  moss:{hid:'firbolg',name:'Moss',tag:'druid of the Capwood'},
  grell:{hid:'orc',name:'Grell',tag:'prisoner of Knuckle\'s Keep'},
@@ -88,7 +88,7 @@ const STRAT={
  blink:{n:'Blink Scroll',i:'✨',img:SCROLL,d:'Teleport to any open tile you can see within 5.',rng:5,key:'5'},
  thunder:{n:'Thunder Stone',i:'🌩',img:STONE,d:'Shove every creature around you 2 tiles away.',rng:0,key:'6'}};
 const MAT={petal:['Blossom Petal','Soft, pink, and it still smells of a morning that never ended.'],capcap:['Capcap','A fat little mushroom. Bramble swears it is edible.'],
- scrap:['Scrap','Bent nails, gears and hinges. Pip will want these.'],ore:['Blue Ore','Rock with a vein of clock-blue. It hums when you hold it.'],wisp:['Wisp-light','A pinch of Unbound light, still moving in your hand.']};
+ scrap:['Scrap','Bent nails, gears and hinges. Tobin will want these.'],ore:['Blue Ore','Rock with a vein of clock-blue. It hums when you hold it.'],wisp:['Wisp-light','A pinch of Unbound light, still moving in your hand.']};
 // gear: one weapon, one armour and one charm per hero
 const GEAR={
  rustblade:{n:'Rusty Blade',slot:'weapon',kind:'sword',ic:'🗡',mod:{atk:1},price:18,d:'+1 attack.'},
@@ -124,7 +124,7 @@ const GEAR={
  nightleathers:{n:'Night Leathers',slot:'armor',wt:'light',ic:'🧥',mod:{def:1,dodge:.06},price:70,d:'+1 defense, +6% dodge. They do not creak.'},
  wardedrobe:{n:'Warded Robe',slot:'armor',wt:'robe',ic:'🧥',mod:{def:2,cdRate:.05},price:70,d:'+2 defense, cooldowns tick 5% faster. Runes stitched inside the hem.'},
  gauntlet:{n:'Hour Gauntlet',slot:'charm',ic:'🧤',mod:{crit:.1,atk:1},price:0,d:'+1 attack, +10% crit. Knuckles\' gauntlet, with its stone taken out.'}};
-// Pip's workbench
+// Tobin's workbench
 const RECIPES=[
  {id:'pot',n:'Potion',out:['pot',1],need:{capcap:2,petal:1}},
  {id:'flask',n:'Fire Flask',out:['flask',1],need:{scrap:2,ore:1}},

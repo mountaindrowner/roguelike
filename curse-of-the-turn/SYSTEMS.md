@@ -71,7 +71,7 @@ Nothing already built is thrown away.
 | Thief | Rogue | Shadowstep, Smoke Bomb, Caltrops |
 | Mage | Warlock | Eldritch Blast, Hex, Infernal Swap |
 | Berserker *(trainer)* | Berserker | Leap, Rage, Bloody Cleave |
-| Artificer *(trainer: Pip)* | Artificer | Bomb, Turret, Grappling Hook |
+| Artificer *(trainer: Tobin)* | Artificer | Bomb, Turret, Grappling Hook |
 | Druid *(trainer)* | Druid | Thorn Wall, Entangle, Wild Shape |
 | Chronomancer *(trainer)* | Chronomancer | Time Bolt, Stasis, Rewind |
 
@@ -79,7 +79,7 @@ Each job needs about seven more abilities and passives to fill ten levels. That 
 
 ### Companions
 
-The heroes already in the story (Pip, Sister Ashlow and the rest) become **companions**: allies with a fixed kit of three abilities and simple levels. You bring up to two. The deep build system belongs to the hero alone. This keeps a party on the grid, which the push-and-position combat needs, without multiplying the build work by eight. **Decided: companions stay in.**
+The heroes already in the story (Tobin, Sister Ashlow and the rest) become **companions**: allies with a fixed kit of three abilities and simple levels. You bring up to two. The deep build system belongs to the hero alone. This keeps a party on the grid, which the push-and-position combat needs, without multiplying the build work by eight. **Decided: companions stay in.**
 
 ## 4. Stats
 
@@ -112,7 +112,7 @@ Gear should change what you do on the grid, not only the numbers.
 | Source | What it gives |
 |---|---|
 | Shops | Common and fine gear for the region; consumables |
-| Pip's bench | Crafting and upgrades (+1 to +3) from materials |
+| Tobin's bench | Crafting and upgrades (+1 to +3) from materials |
 | Overworld fights and chests | Materials, gold, the odd fine piece |
 | Knots | Rare gear along the way; relics from the Keeper |
 

@@ -156,10 +156,10 @@ function drawStillMotes(n,cx,top){const h=n.ph||0;for(let i=0;i<5;i++){const a=h
 // ---------- quest marks over heads ----------
 const MARK={ex:mk(3,9,({R})=>{R(0,0,3,6,'#fff');R(0,7,3,2,'#fff')}),q:mk(5,9,({R,P})=>{R(0,1,1,2,'#fff');R(1,0,3,1,'#fff');R(4,1,1,3,'#fff');R(3,4,1,1,'#fff');R(2,5,1,2,'#fff');R(2,8,1,1,'#fff')}),dots:mk(9,6,({R,P})=>{R(1,0,7,5,'#f4ead8');R(0,1,9,3,'#f4ead8');P(2,5,'#f4ead8');P(2,2,'#5a4632');P(4,2,'#5a4632');P(6,2,'#5a4632')})};
 function npcMark(n){const id=n.id,m=Q('main');if(n.def.puzzle)return null;
-  const turn={pip:Q('pip')===0&&has('scrap',3),bramble:Q('stew')===0&&has('capcap',4)&&has('petal',2),dunnet:Q('mill')===1,pebble:Q('goat')===1,tin:Q('tin')===1,rosecap:Q('rot')===1,nettle:m===3};
-  if(turn[id])return['q','#ffd23a',1];const wm=wkMark(id)||rwMark(id);if(wm)return wm;
+  const turn={bramble:Q('stew')===0&&has('capcap',4)&&has('petal',2),dunnet:Q('mill')===1,pebble:Q('goat')===1,tin:Q('tin')===1,rosecap:Q('rot')===1,nettle:m===3};
+  if(turn[id])return['q','#ffd23a',1];const wm=wkMark(id)||rwMark(id)||tbMark(id);if(wm)return wm;
   const main={nettle:m===1,ashlow:m===4,grub:m===7||m===11};if(main[id])return['ex','#ffd23a',1];
-  const side={pip:Q('pip')<0&&m>=2,bramble:Q('stew')<0&&m>=2,dunnet:Q('mill')<0,pebble:Q('goat')<0,tin:Q('tin')<0,rosecap:Q('rot')<0,grell:!flags.joined_grell,moss:!flags.joined_moss};
+  const side={bramble:Q('stew')<0&&m>=2,dunnet:Q('mill')<0,pebble:Q('goat')<0,tin:Q('tin')<0,rosecap:Q('rot')<0,grell:!flags.joined_grell,moss:!flags.joined_moss};
   if(side[id])return['ex','#f0e6c8',0];return null}
 function drawMarks(){if(state!=='play')return;const L=leader();
   for(const n of npcs){if(n.gone||!inb(n.x,n.y)||(cur.dark&&!vis[n.y][n.x]))continue;const img=npcImg(n),cx=Math.round(n.rx*TW+12),top=Math.round(n.ry*TH+TH-2-img.height);
@@ -173,7 +173,7 @@ function buildGraph(){mapGraph={};for(const id in MAPS){const d=MAPS[id];if(!d.r
   for(const b of d.bld||[])if(b.door&&b.door.to&&!seenTo.has(b.door.to)){seenTo.add(b.door.to);e.push({to:b.door.to,x:b.x,y:b.y+1})}mapGraph[id]=e}}
 function mainGoal(){const tg=tutGoal();if(tg)return tg;if(tutOn())return null;const m=Q('main');if(m<0||!QUESTS.main.st[m])return null;{const r=rwGoal();if(r)return r}
   switch(m){case 0:return{map:'town',label:'Tumbledown'};case 1:{const w=wkGoal();if(w)return w}case 3:return{map:'hall',npc:'nettle',label:'Nell'};
-    case 2:{const c=[];if(!flags.pip_done)c.push({map:'town',npc:'pip',label:'Pip'});if(!flags.stew_done)c.push({map:'town',npc:'bramble',label:'Bramble'});if(Q('mill')<2)c.push(flags.cellar_done?{map:'millhouse',npc:'dunnet',label:'Old Dunnet'}:{map:'millhouse',hole:'cellar',label:'Mill Cellar'});return c.find(g=>g.map===cur.id)||c[0]||null}
+    case 2:{const c=[];if(!flags.pip_done)c.push({map:'tobinshop',npc:'pipunder',label:'Tobin'});if(!flags.stew_done)c.push({map:'town',npc:'bramble',label:'Bramble'});if(Q('mill')<2)c.push(flags.cellar_done?{map:'millhouse',npc:'dunnet',label:'Old Dunnet'}:{map:'millhouse',hole:'cellar',label:'Mill Cellar'});return c.find(g=>g.map===cur.id)||c[0]||null}
     case 4:return{map:'grove',npc:'ashlow',label:'Sister Ashlow'};case 5:return{map:'grove',x:23,y:24,label:'Sleeping Stones'};case 6:return{map:'grove',hole:'dial',label:'Sunken Dial'};
     case 7:case 11:return{map:'town',npc:'grub',label:'King Grubnose'};case 8:return{map:'keep',label:'Knuckle\'s Keep'};case 9:case 10:return{map:'keep',mon:'baron',label:'Knuckles'};
     case 12:return{map:'town',x:22,y:15,label:isNight()?'The plaza':'The plaza, after dark'}}return null}
@@ -186,7 +186,7 @@ function goalPoint(){if(!cur||cur.hole||String(cur.id).includes('#'))return null
   if(!(g.map in prev))return null;let hop=g.map;while(prev[hop]!==cur.id&&prev[hop]!=null)hop=prev[hop];
   const ex=exits.find(e=>e.to===hop);if(ex)return{x:ex.x,y:ex.y,label:g.label,via:MAPS[hop].name};const b=bldgs.find(b=>b.door&&b.door.to===hop);if(b)return{x:b.x,y:b.y+1,label:g.label,via:MAPS[hop].name};return null}
 let goalNow=null,goalT=0;
-function drawGoal(){if(state!=='play'||modal||dlg||combat){return}goalT-=1/60;if(goalT<=0){goalT=.25;goalNow=goalPoint()}const g=goalNow;if(!g)return;
+function drawGoal(){if(state!=='play'||modal||dlg||combat||cutscene==='pump'){return}goalT-=1/60;if(goalT<=0){goalT=.25;goalNow=goalPoint()}const g=goalNow;if(!g)return;
   const ab=$('abil'),abw=ab&&ab.offsetWidth&&pfRect('abil').left>innerWidth/2?ab.offsetWidth+30:60,wxp=g.x*TW+12,wyp=g.y*TH+(g.npc?-22:2),[sx,sy]=w2s(wxp,wyp),m=70*dpr,mr=abw*dpr,pe=$('pad'),top=(Math.max(pfRect('party').bottom,pfRect('res').bottom)+22)*dpr,bot=pe&&pe.offsetHeight?(pe.offsetHeight+40)*dpr:m,inside=sx>m&&sx<cw-mr&&sy>top&&sy<ch-bot;
   const pulse=.75+.25*Math.sin(T*4),sz=Math.max(7,SC*3.2);ctx.save();
   if(inside){if(g.npc){ctx.restore();return}const y=sy-sz*2-Math.abs(Math.sin(T*3))*sz;ctx.translate(sx,y);ctx.fillStyle='rgba(0,0,0,.6)';tri(0,2,sz*1.15);ctx.fillStyle='rgba(255,210,58,'+pulse+')';tri(0,0,sz);ctx.restore();return}
@@ -235,7 +235,7 @@ let tsB=null,tsD=null,tiltOn=true;try{tiltOn=localStorage.getItem('cott_tilt')!=
 function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Math.max(1,h>>2),dw=Math.max(1,w>>3),dh=Math.max(1,h>>3);let tsB_;
   if(GX.on){ctx.save();ctx.imageSmoothingEnabled=true;const M=GX.L.M;gxTo('tb',bw,bh,true);ctx.drawImage(M,0,0,bw,bh);gxTo('td',dw,dh,true);ctx.drawImage(GX.L.tb,0,0,dw,dh);gxTo('tb',bw,bh,false);ctx.drawImage(GX.L.td,0,0,bw,bh);gxTo('M',cw,ch,false);ctx.restore();ctx.imageSmoothingEnabled=true}
   else if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
-  const ft=state!=='title'&&leader()?clamp(w2s(0,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,t1=clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);
+  const ft=state!=='title'&&leader()?clamp(w2s(0,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,t1=cur&&cur.sharpTop?.08:clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);
   if(!GX.on){const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
     // only the two bands that will be softened are read back: the top 30% and the bottom 36%
     b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh)}

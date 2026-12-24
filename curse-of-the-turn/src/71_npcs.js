@@ -27,8 +27,8 @@ const NPCS=[
    r2:{who:'narr',t:'She turns the book round.',go:'r3'},r3:{t:'Then you\'ll have to read the whole thing.',go:'r4'},
    r4:{who:'narr',t:'You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.',go:'r5'},
    r5:{t:'Keep it. You\'ll lose your place.',o:[['Read',()=>{wkRegister();return null}]]}};
-  if(!flags.nettle_ok)return{start:'a',a:{t:()=>'Two of the three: Pip\'s pump, Bramble\'s stew, the Mill Cellar. You\'ve done '+townDone()+'. '+(townDone()>=2?'...Wait. Two? Already?':'Then come back.'),o:[['That\'s two. Now tell me about the king.','ok',()=>townDone()>=2],['Where do I find them?','w'],['Goodbye',null]]},
-   w:{t:'Pip\'s workshop is east of the plaza. Bramble\'s kitchen is south-east, follow the smell of panic. Dunnet\'s mill is down the Petal Road, south of town.',go:'a'},
+  if(!flags.nettle_ok)return{start:'a',a:{t:()=>'Two of the three: Tobin\'s pump, Bramble\'s stew, the Mill Cellar. You\'ve done '+townDone()+'. '+(townDone()>=2?'...Wait. Two? Already?':'Then come back.'),o:[['That\'s two. Now tell me about the king.','ok',()=>townDone()>=2],['Where do I find them?','w'],['Goodbye',null]]},
+   w:{t:'Tobin\'s workshop is east of the plaza. Bramble\'s kitchen is south-east, follow the smell of panic. Dunnet\'s mill is down the Petal Road, south of town.',go:'a'},
    ok:{t:'The pump runs, there\'s food... fine. You\'re the real thing. There\'s a shrine in Petalfall Grove, west of town. Sister Ashlow keeps it. She\'s a tiefling, she\'s odd, and she\'s the only one who\'s ever talked about WAKING the Stilled. Find her. Here, for the road.',
     do:()=>{flags.nettle_ok=1;dropGold(P.x,P.y,40);inv.pot+=2;log('Nell gives you 40 gold and 2 potions.','#ffd23a');questTick()}}};
   if(!flags.grub_awake)return{start:'a',a:{t:flags.wakepetal?'You have a WAKE-PETAL? Don\'t stand here telling me! The plaza! Go!':'Ashlow\'s shrine is north-west, in the Grove. Past the wolves. If anyone knows how to wake the king, it\'s her.'}};
@@ -53,16 +53,9 @@ const NPCS=[
    h:{t:'The Still ones are waking! Wick! Dimble! The Mudfoots will be furious they missed dinner. Traveller... tonight. Tonight is LANTERN NIGHT! Come to the plaza when the sun goes down.',do:()=>{shareXP(60);questTick()}}};
   return{start:'a',a:{t:flags.feast_done?pick(['The well has become a door. We do not like doors We did not build.','Tick. Tock. Ahh. Listen to it.','Whatever is beyond that well, Tumbledown will be here when you get back. Probably at a feast.']):'Tonight! Lantern Night! The plaza, after dark! We have written a speech. It is forty minutes long.'}}}},
 
-{id:'pip',name:'Pip Wickfuse',map:'town',x:37,y:12,when:()=>!flags.joined_pip,spr:()=>look('dwarf'),wander:1,talk(){
-  if(Q('pip')<0)return{start:'a',a:{t:'Oh! A customer! No, wait, a HERO. Even better. Pip Wickfuse: artificer, demolitions, light baking. The town pump\'s jammed with a clock-fault and I\'m out of Scrap.',o:[['What do you need?','b'],['Clock-fault?','cf']]},
-   cf:{t:'Gears that want to turn but think it isn\'t their turn yet. Very polite gears. Very annoying.',go:'b'},
-   b:{t:'Three bits of Scrap. Nails, hinges, half a gear. Carts, crates, bandit pockets. The Petal Road is full of broken carts since Knuckles started his toll.',do:()=>qset('pip',0)}};
-  if(!flags.pip_done)return{start:'a',a:{t:()=>'Three Scrap and the pump lives! You\'ve got '+(inv.mat.scrap||0)+'.',o:[['Give Pip 3 Scrap','g',()=>has('scrap',3)],['Later',null]]},
-   g:{t:'Hold this. Don\'t drop it. Don\'t LICK it. Aaand... there! Hear that? WATER! The pump\'s turning! I fixed a clock-fault! Do you know how many people can say that? Me. That\'s how many.',
-    do:()=>{inv.mat.scrap-=3;flags.pip_done=1;qset('pip',1);SFX.grow()},go:'j'},
-   j:{t:'You know what? You\'re more interesting than this pump. I\'m coming with you. Somebody needs to blow things up for you. And my workbench is yours: bring me materials and I\'ll craft whatever you need.',
-    do:()=>{later(.3,()=>{const n=npcs.find(q=>q.id==='pip');if(n)n.gone=1;joinParty('pip')})}}};
-  return{start:'a',a:{t:'...'}}}},
+// Tobin out front, once the water runs; until then he is under the grate (90q_tobin.js). He comes along if asked, now or later
+{id:'pip',name:'Tobin',map:'town',x:37,y:12,when:()=>flags.pip_done&&!flags.joined_pip,spr:()=>look('dwarf'),wander:1,talk(){
+  return{start:'a',a:{t:pick(['It\'s still going in the trough. I checked.','I made rolls. They\'re a bit tight.']),o:[['Want to come along?','j'],['Goodbye',null]]},j:{t:'I\'ll get my coat. And something that explodes.',do:tbJoin}}}},
 
 {id:'bramble',name:'Bramble',map:'town',x:32,y:20,spr:()=>S.gob[0],wander:1,talk(){
   if(!flags.stew_done){if(Q('stew')<0)return{start:'a',a:{t:'Don\'t. Don\'t ask about the stew.',o:[['...What stew?','b'],['Goodbye',null]]},
@@ -175,7 +168,7 @@ const NPCS=[
 const SP_EXTRA={};
 
 // news from the innkeeper points at whatever you have not done
-function newsLine(){if(!flags.pip_done)return'Pip\'s been swearing at that pump for three days. Scrap, he needs. Carts on the Petal Road are full of it.';
+function newsLine(){if(!flags.pip_done)return'Tobin went down to look at the pump. That was yesterday. You can hear him humming.';
   if(!flags.stew_done)return'Bramble won\'t cook till someone brings capcaps. The Capwood is thick with them, east of town.';
   if(!flags.cellar_done)return'Dunnet the miller says rats are coming out of a crack under his mill. Down the Petal Road.';
   if(Q('goat')<0)return'Little Pebble\'s been crying about a goat. She\'s by the pond.';

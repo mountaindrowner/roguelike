@@ -4,7 +4,7 @@ const QUESTS={
  main:{n:'The Stopped Hour',main:1,st:[
   {t:'Follow the Petal Road north to Tumbledown.',auto:()=>flags.tut_done&&(cur.id==='town'||flags.met_nettle)},
   {t:'Find whoever is in charge of Tumbledown. Try the King\'s Hall, north of the plaza.',auto:()=>flags.met_nettle},
-  {t:()=>'Help Tumbledown with two of its troubles: Pip\'s pump, Bramble\'s stew, the Mill Cellar. ('+townDone()+'/2)',auto:()=>townDone()>=2},
+  {t:()=>'Help Tumbledown with two of its troubles: Tobin\'s pump, Bramble\'s stew, the Mill Cellar. ('+townDone()+'/2)',auto:()=>townDone()>=2},
   {t:'Tell Nell that Tumbledown is back on its feet (King\'s Hall).',auto:()=>flags.nettle_ok},
   {t:'Find Sister Ashlow at the Petal Shrine, in Petalfall Grove (west of town).',auto:()=>flags.met_ashlow},
   {t:'Wake the Sleeping Stones in the walled garden. They move only while you WAIT (Space).',auto:()=>flags.stones_done},
@@ -16,7 +16,6 @@ const QUESTS={
   {t:'Bring the Hour-Stone home to King Grubnose.',auto:()=>flags.hour_home},
   {t:'Lantern Night: be in the plaza after dark. (Marigold at the inn can let you rest until evening.)',auto:()=>flags.feast_done},
   {t:'Chapter One is done. The well has opened onto the Mistlands. Finish your errands: Chapter Two waits below.'}]},
- pip:{n:'Pip\'s Pump',st:[{t:()=>'Bring Pip 3 Scrap for the town pump. Carts and crates hold scrap. ('+(inv.mat.scrap||0)+'/3)'},{t:'The pump runs again, and Pip has joined you.'}]},
  stew:{n:'No Stew Today',st:[{t:()=>'Bring Bramble 4 Capcaps and 2 Blossom Petals. ('+(inv.mat.capcap||0)+'/4, '+(inv.mat.petal||0)+'/2)'},{t:'Tumbledown eats tonight. Bramble sells potions now.'}]},
  mill:{n:'Rats Under the Mill',st:[{t:'Clear the crack in the hour under Dunnet\'s mill, on the Petal Road.',auto:()=>flags.cellar_done},{t:'Tell Old Dunnet his cellar is quiet.'},{t:'Dunnet can sleep again.'}]},
  goat:{n:'Turnip Is Missing',st:[{t:'Find Pebble\'s goat, Turnip, somewhere in Petalfall Grove.'},{t:'Turnip went home. Tell Pebble.'},{t:'Pebble and Turnip are together again.'}]},
