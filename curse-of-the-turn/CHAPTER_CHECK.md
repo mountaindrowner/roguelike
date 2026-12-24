@@ -1,0 +1,50 @@
+# The chapter check
+
+A deep check, done at the end of every chapter before the next one is built. It asks three things of the chapter: is everything the story asks for built, is it fleshed out, and does it run without a fault.
+
+"Chapter" here means a chapter of `STORY.md` (C01, C02, ...), not the title card in the game.
+
+## The pass, in order
+
+1. **List the beats.** Read the chapter in `STORY.md` line by line and write each thing it asks for as one line: a line of speech, an object, a choice, something the game must remember. C01 came to 40.
+2. **Play it for real.** Run the chapter end to end with real keys and clicks, never by setting flags, and write down every line shown: dialog, toasts, titles, floating words. `sh tools/check/run.sh c01` does this and leaves the transcripts and pictures in `tools/check/`.
+3. **Compare.** Go down the beat list against the transcript. A beat is one of: there, there but different (say why), or missing. Missing ones are built.
+4. **Take the other ways through.** Every choice the chapter offers is played both ways. Also: skip what can be skipped, do things out of order, walk away in the middle and come back.
+5. **The game's memory.** Save and load in the middle of each long scene. Undo in the middle. Open an old save from before the chapter existed.
+6. **Look at it.** Read the pictures from the run, on a desktop screen and on a phone. Look for text over text, anything showing that should be hidden, anything cut off.
+7. **The world goes on.** For each person in the chapter ask: what are they doing when he is not there, and what happens if he never comes? (See DECISIONS.md, "The world goes on without you".)
+8. **Housekeeping.** `decorAudit()` gives 0 unruled and no violations on each place touched. No page errors in any run. The older checks still pass.
+9. **Write it down.** Add what was found and fixed to the table below, and any decision to `DECISIONS.md`.
+
+## What a run gives
+
+| File | What |
+|---|---|
+| `tools/check/c01_play.js [phone] [name]` | The chapter from waking to the candle, by real play. Transcript in `<name>.log`, pictures in `cam/`. |
+| `tools/check/c01_ways.js a\|b\|c\|d` | The other ways: a) baskets and the caught thief, b) save and load in the middle of the walk, c) undo, leaving town, falling behind, d) never going to the orchard. |
+| `tools/check/c01_prologue.js [skip]` | The white tower, played through or skipped. Transcript in `pro1.log`. |
+| `tools/check/H.js`, `cl.js` | The harness the others use. |
+
+New chapters get their own `cNN_*.js` beside these.
+
+## Record
+
+### C01 · The last memory (24 December 2026)
+
+40 beats. 35 were there. Found and fixed:
+
+| Found | Fixed |
+|---|---|
+| **The watch could not be finished.** The watchman stopped for good behind Bramble's empty-bowl queue, which stands on his round. | He walks round anyone standing in the lane, and whoever is carrying his supper follows. |
+| Stacking the baskets failed with "Something is in the way" when the hero stood in the gap, which is where clicking them sends him. | He steps back into the orchard and stacks them. |
+| The receipt lacked the heel of the loaf, and folding it into the glove. | Both lines added. |
+| Nell did not say the clock tower leans left and the hall leans right, and neither building leaned. | Two lines on the way up the hill. The clock tower and the King's Hall now lean. |
+| The prologue lacked the cut across the old scar, the taste of hot pennies, and ducking the staff. | One line as the fight opens. He ducks, once, the first time Ashlow strikes. |
+| Snout greeted a stranger with "oh, it's you. Carry on, hero." | "You came in on the cart." until the tag is shown. |
+| Inch's first words in Tumbledown were long and loud, with a Goodbye button. | Two short lines. |
+| In the black before waking, the map, the side buttons and the phone's direction pad still showed. | Hidden until he wakes. |
+| On a phone the Turn-Stone title said "U takes back". | It names the hourglass button. |
+| With the supper, if the hero fell behind, the watchman stopped dead and waited. | He cannot stop: he goes slow, one step in three, and marks time where the next bite is due. |
+| The thief pried at the lantern for ever until the hero came. | If the register is read first, he has finished and gone, and his glove is caught on the wall. |
+
+Checked and sound: the skip (hand unknown, name kept, the invitation and the finger still happen), both orchard endings, the glove at the gate, save and load mid-walk, undo mid-walk, leaving town mid-walk, the phone layout, no page errors, decorAudit clean.

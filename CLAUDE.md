@@ -12,3 +12,5 @@ Then, as needed: `WORLD.md` (geography), `SYSTEMS.md` (game systems), `PIXELLAB.
 - Trees and plants stay 2D. Man-made things are 3D models.
 - Do not change the user's maps without asking.
 - Keep on-screen text short.
+- The world goes on without you: people finish what they are doing and leave by themselves, clocks keep running in places he is not in, and nobody waits for him to arrive. See DECISIONS.md.
+- At the end of each story chapter, run the chapter check (`curse-of-the-turn/CHAPTER_CHECK.md`) before starting the next.

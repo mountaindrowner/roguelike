@@ -123,7 +123,7 @@ function cartOrder(e){const F=CSC.fight,sig='c'+F.ord.map(o=>o.k+o.id+(o.hot||''
 
 // ================= the glass, the count, the dog =================
 function cartGlass(){flags.tut=4;story([['tock','Turn-Stone. A chip of the old sundial.'],['narr','The last thing you did is moving in the glass.'],['tock','Tip it back, and you can take that one thing back. Then it goes dark until you sleep.']],
-  ()=>{tutStone();undoSnap=null;SFX.level();bigText('TURN-STONE','#9cf','U takes back your last action. One charge.');toast('NEXT',tutText(),'gold',4);renderQuestHud();hud()})}
+  ()=>{tutStone();undoSnap=null;SFX.level();bigText('TURN-STONE','#9cf',(matchMedia('(pointer:coarse)').matches?'⌛ takes':'U takes')+' back your last action. One charge.');toast('NEXT',tutText(),'gold',4);renderQuestHud();hud()})}
 function cartUndone(){flags.tut=6;for(const n of npcs)if(/^thief/.test(n.id))n.gone=1;later(.9,()=>story([['narr','You look for the hand you lost in the light. The glass shows you your boot.'],['narr','You count the people by the cart. Then you count them again.'],['you','We\'re missing one.'],['driver','That\'s a dog.'],
    ['you','Did he get on with you?'],['driver','Yes.'],['you','Then we\'re missing one.']],()=>{flags.tut=5;toast('NEXT',tutText(),'gold',4);renderQuestHud();later(.6,cartSnore)}))}
 function cartDog(){if(flags.tut!==5||!cartOn()||dlg)return;flags.tut=6;hideInfo();const d=npcs.find(n=>n.id==='cdog'),s=[[14,24],[14,25],[16,24],[16,25],[15,25],[15,23]].find(([x,y])=>!solid(x,y)&&!entAt(x,y))||freeNear(P.x,P.y)||[P.x,P.y];
@@ -161,7 +161,7 @@ function cartPlace(jump){const W=CSC.wagon;if(!W)return;const d=CSC.d,a=cartPos(
   let i=0;for(const id in CART_RIDE){const n=cnpc(id);if(!n)continue;const[f,s,h,cut]=CART_RIDE[id];put(n,c[0]+hx*f-hy*s,c[1]+hy*f+hx*s,id==='girl'?-hx:hx,id==='girl'?-hy:id==='driver'?hy:1);n.lift=h+(CSC.mov?Math.sin(T*13+i)*.6:0);n.cut=cut;n._prx=n.rx;n._pry=n.ry;n.zk=FY(c[1])-.1+(hy*f+hx*s)*.1;i++}
   const p=cnpc('pony');if(p){const q=cartPos(d+2.05),r=cartPos(d+2.6);put(p,q[0],q[1],r[0]-q[0],r[1]-q[1])}
   for(const[id,k]of[['cvale',3.4],['cdog',-1.9]]){const n=cnpc(id);if(!n)continue;const q=cartPos(d+k),r=cartPos(d+k+.6);put(n,q[0]+(id==='cdog'?.25:0),q[1],r[0]-q[0],r[1]-q[1])}}
-const CART_BEATS=[[5,()=>story([['narr','Your hand keeps going to your hip, where a leather case ought to be.'],['receipt','There is a damp receipt in your coat. An order for four breakfasts.'],['receipt','On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.']],()=>{flags.receipt=1;toast('KEPT','A damp receipt','gold',4)})],
+const CART_BEATS=[[5,()=>story([['narr','Your hand keeps going to your hip, where a leather case ought to be.'],['receipt','There is a damp receipt in your coat. An order for four breakfasts.'],['narr','One of them will want the heel of the loaf. You are quite certain of it.'],['receipt','On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.'],['narr','You fold it into your glove.']],()=>{flags.receipt=1;toast('KEPT','A damp receipt','gold',4)})],
   [12,()=>cartBark('driver','That shouting is Dunnet, at the mill. He says it\'s rats. It\'s always rats.',7)],
   [19,()=>cartBark('girl','They left the silver. They took the onions and a box of brass tags.',7)],
   [23,()=>story([['narr','Something is stuck in the wheel: a stray brass tag, with a pear on it.'],['tock','The little holes say which house has the watch.']],wkTag)]];

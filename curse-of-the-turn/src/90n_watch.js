@@ -58,7 +58,7 @@ NPCS.push(
    gl:{t:'Brown stripes. That\'s toll guard. Snag\'s lot, down the Petal Road. What does a toll want with a lantern?',do:()=>{qset('orchard',2);dropGold(P.x,P.y,15)}}})}}
 
 // ---- the journal ----
-QUESTS.orchard={n:'The Orchard Lantern',st:[{t:'Someone is taking a lantern to pieces in the orchard, north-west of the inn. There is a gap in the far wall.',auto:()=>flags.glove},{t:'Show the striped glove to Snout, at the south gate.'},{t:'The thief was a toll guard.'}]};
+QUESTS.orchard={n:'The Orchard Lantern',st:[{t:()=>flags.thief?'Somebody took a lantern to pieces in the orchard, north-west of the inn. Look by the gap in the far wall.':'Someone is taking a lantern to pieces in the orchard, north-west of the inn. There is a gap in the far wall.',auto:()=>flags.glove},{t:'Show the striped glove to Snout, at the south gate.'},{t:'The thief was a toll guard.'}]};
 {const s=QUESTS.main.st[1],t0=s.t;s.t=()=>flags.watch===2?'Walk the watch beside him, so he can eat. Wait (Space) to keep in step. Bread: '+('●'.repeat(wkLeft())+'○'.repeat(5-wkLeft())):flags.watch===1?'Find the house with a pear over its door, in the east of town.':flags.tag&&!flags.watch?'Show the brass tag to Snout, at the south gate.':t0}
 function wkGoal(){return flags.watch===2?{map:'town',npc:'watchman',label:'The watchman'}:flags.watch===1?{map:'town',npc:'bootgirl',label:'The Pear House'}:flags.tag&&!flags.watch?{map:'town',npc:'snout',label:'Snout'}:null}
 function wkMark(id){if(id==='snout')return flags.tag&&!flags.watch&&Q('main')<=1?['ex','#ffd23a',1]:Q('orchard')===1?['q','#ffd23a',1]:null;
@@ -68,12 +68,15 @@ Object.assign(FL,{
  orchlamp:{n:'Orchard Lantern',d:()=>flags.thief?'Half its brass is gone. The other half is all over the grass.':'Somebody is unscrewing it.',acts:[]},
  stonewall:{n:'Orchard Wall',d:'Dry stone, about as high as a goblin.',acts:[]},
  baskets:{n:'Apple Baskets',d:()=>flags.baskets?'Five baskets of apples, exactly where the way out used to be.':'Full, and heavy. There is a gap in the orchard wall right next to them.',renew:1,
-  acts:[{n:'Stack them across the gap',r:'safe',f:o=>{if(flags.baskets)return'They are as high as they go.';if(WK.th)return'Too late for that.';if(npcAt(...WKGAP)||heroAt(...WKGAP))return'Something is in the way.';flags.baskets=1;map[o.ty][o.tx]=0;wkBaskets(o);SFX.crash&&noise(.12,.12,300);shake(1.5);return'Nobody is getting out that way.'}}]}});
+  acts:[{n:'Stack them across the gap',r:'safe',f:o=>{if(flags.baskets)return'They are as high as they go.';if(WK.th)return'Too late for that.';if(npcAt(...WKGAP))return'Something is in the way.';if(heroAt(...WKGAP)){// he is standing in the gap himself: he steps back into the orchard to do it
+    const L=leader(),t=[[0,1],[-1,0],[-1,1],[1,1]].map(([dx,dy])=>[WKGAP[0]+dx,WKGAP[1]+dy]).find(([x,y])=>inb(x,y)&&!solid(x,y)&&!entAt(x,y));if(!t)return'Something is in the way.';turnTo(L,WKGAP[0]-t[0],WKGAP[1]-t[1]);L.x=t[0];L.y=t[1];L.step^=1;fov()}flags.baskets=1;map[o.ty][o.tx]=0;wkBaskets(o);SFX.crash&&noise(.12,.12,300);shake(1.5);return'Nobody is getting out that way.'}}]}});
 
 // ---- setting out: placed on arriving, or on loading a save anywhere in it ----
 function wkBaskets(p){p=p||props.find(q=>q.kind==='baskets');if(!p||!flags.baskets)return;map[p.ty][p.tx]=0;p.tx=WKGAP[0];p.ty=WKGAP[1];p.x=TX(p.tx);p.y=FY(p.ty)+1;map[p.ty][p.tx]=5;p.m3o=Object.assign({},p.m3o,{v:1});p.m3M=undefined;p._id=0;p.img=()=>ktPic('p','baskets',{v:1})||S.pile}
 const wkNpc=id=>npcs.find(n=>n.id===id&&!n.gone);
 function wkLoad(){WK.lamp=null;WK.th=null;WK.follow=0;if(!flags||state==='title')return;wkBaskets();
+  // the world goes on without you: he does not wait to be chased. By the time the register has been read he has finished and gone, and the wall has kept his glove
+  if(!flags.thief&&flags.met_nettle&&!cartOn()&&!flags.snag_down&&!flags.hour_home){flags.thief=1;if(Q('orchard')<0)qs.orchard=0;const t=npcs.find(n=>n.id==='orthief');if(t)t.gone=1}
   const w=wkNpc('watchman');if(w){WK.lamp={x:TX(w.x),y:FY(w.y)-14,k:'w',tx:w.x,ty:w.y,r:3};lamps.push(WK.lamp)}
   const g=wkNpc('bootgirl');if(g)turnTo(g,-1,1);const t=wkNpc('orthief');if(t)turnTo(t,0,-1);
   if(flags.thief&&!flags.glove)wkGlove()}
@@ -87,23 +90,35 @@ function wkStart(){flags.watch=2;const w=wkNpc('watchman'),i=((flags.wi||0)%WKPA
   WK.knock=0;renderQuestHud();later(.4,()=>{SFX.level();toast('CARRYING','A plate of fried bread','gold',4);renderQuestHud()})}
 function wkMove(n,x,y){turnTo(n,x-n.x,y-n.y);n.x=x;n.y=y;n.step^=1}
 function wkWalk(){const w=wkNpc('watchman');if(!w)return;const L=leader(),go=wkWith(),i=flags.wi||0,N=WKPATH.length;
-  if(go&&Math.max(Math.abs(L.x-w.x),Math.abs(L.y-w.y))>4){if(!WK.far||WK.k-WK.far>12){WK.far=WK.k;cartBark('watchman','I\'ll go slow.',4)}return}
+  // you have fallen behind with his supper: he cannot stop, so he goes slow, one step in three, and marks time where the next bite is due
+  if(go&&Math.max(Math.abs(L.x-w.x),Math.abs(L.y-w.y))>4){if(!WK.far||WK.k-WK.far>12){WK.far=WK.k;cartBark('watchman','I\'ll go slow.',4)}
+    w.step^=1;if(WK.k%3)return;const j=(i+1)%N,[x,y]=WKPATH[j],hold=j===WKDOOR||j>=WKEND-7||WKBITES.some(q=>WKDOOR+q[0]===j)||(x===28&&y===22);
+    if(!hold&&!entAt(x,y)&&!solid(x,y)){wkMove(w,x,y);flags.wi=j}return}
   // his own doorstep: he lifts a hand to knock, for one turn
   if(i%N===WKDOOR&&!WK.knock){WK.knock=1;swing(w,0,-1,0,3);w.face=1;
     if(go&&!flags.knockseen){flags.knockseen=1;travel=null;cutscene='watch';later(.9,()=>{cutscene=null;story([['narr','He lifts a hand to knock.'],['narr','The lantern pulls him gently on.']])})}return}
   const j=(i+1)%N,[x,y]=WKPATH[j];if(heroAt(x,y)&&go&&WK.follow){const ox=w.x,oy=w.y;wkMove(w,x,y);turnTo(L,ox-L.x,oy-L.y);L.x=ox;L.y=oy;L.step^=1;fov()}// stand still in his way and he goes round you
   else if(heroAt(x,y)){WK.wait=(WK.wait||0)+1;if(WK.wait===3)cartBark('watchman','Mind the lantern.',4);return}
-  else{WK.wait=0;const o=npcAt(x,y);if(o&&o!==w){if(o.def.still){// somebody is standing in the lane (a queue): he goes round them
-      if(!go)for(let s=2;s<=5;s++){const k=(i+s)%N,[ax,ay]=WKPATH[k];if(!entAt(ax,ay)&&!solid(ax,ay)){wkMove(w,ax,ay);flags.wi=k;WK.knock=0;break}}return}const ox=w.x,oy=w.y;wkMove(w,x,y);wkMove(o,ox,oy)}else{const ox=w.x,oy=w.y;wkMove(w,x,y);
-    // Wait, or walk into him, and you fall into step behind
-    if(go&&WK.follow&&(L.x!==ox||L.y!==oy)){const D=bfs(ox,oy,true);let b=null,v=D[L.y][L.x];if(v<8)for(const[dx,dy]of D4){const a=L.x+dx,c=L.y+dy;if(inb(a,c)&&D[c][a]<v&&!solid(a,c)&&!entAt(a,c)){v=D[c][a];b=[dx,dy]}}if(b){L.lx=L.ly=0;turnTo(L,b[0],b[1]);L.x+=b[0];L.y+=b[1];L.step^=1;SFX.step(surfAt(L.x,L.y),L.step);fov()}}}}
-  flags.wi=j;if(j!==WKDOOR)WK.knock=0;if(!go)return;
+  else{WK.wait=0;const o=npcAt(x,y);if(o&&o!==w){if(o.def.still){// somebody is standing in the lane (a queue): he walks round them, a step a turn, and whoever is with him follows
+      let k=-1;for(let s=2;s<=9;s++){const q=(i+s)%N,[ax,ay]=WKPATH[q];if(!entAt(ax,ay)&&!solid(ax,ay)){k=q;break}}if(k<0)return;
+      const[gx,gy]=WKPATH[k],D=bfs(gx,gy,true);let b=null,v=D[w.y][w.x];for(const[dx,dy]of D4){const a=w.x+dx,c=w.y+dy;if(inb(a,c)&&D[c][a]<v&&!solid(a,c)&&!entAt(a,c)){v=D[c][a];b=[a,c]}}
+      if(!b){// boxed in: the hero is the only thing in his way
+        for(const[dx,dy]of D4){const a=w.x+dx,c=w.y+dy;if(inb(a,c)&&D[c][a]<D[w.y][w.x]&&heroAt(a,c)&&go){const ox=w.x,oy=w.y;wkMove(w,a,c);turnTo(L,ox-L.x,oy-L.y);L.x=ox;L.y=oy;L.step^=1;fov();b=[a,c];break}}if(!b)return}
+      else{const ox=w.x,oy=w.y;wkMove(w,b[0],b[1]);wkFollow(L,ox,oy,go)}
+      if(w.x!==gx||w.y!==gy)return;for(let q=(i+1)%N;;q=(q+1)%N){wkAt(q,go,w);if(q===k||flags.watch===3)break}flags.wi=k;WK.knock=0;return}
+      const ox=w.x,oy=w.y;wkMove(w,x,y);wkMove(o,ox,oy)}else{const ox=w.x,oy=w.y;wkMove(w,x,y);wkFollow(L,ox,oy,go)}}
+  flags.wi=j;if(j!==WKDOOR)WK.knock=0;wkAt(j,go,w)}
+// Wait, or walk into him, and you fall into step behind
+function wkFollow(L,ox,oy,go){if(!(go&&WK.follow&&(L.x!==ox||L.y!==oy)))return;const D=bfs(ox,oy,true);let b=null,v=D[L.y][L.x];if(v<8)for(const[dx,dy]of D4){const a=L.x+dx,c=L.y+dy;if(inb(a,c)&&D[c][a]<v&&!solid(a,c)&&!entAt(a,c)){v=D[c][a];b=[dx,dy]}}
+  if(b){L.lx=L.ly=0;turnTo(L,b[0],b[1]);L.x+=b[0];L.y+=b[1];L.step^=1;SFX.step(surfAt(L.x,L.y),L.step);fov()}}
+// what happens at each place on the round
+function wkAt(j,go,w){if(!go)return;const[x,y]=WKPATH[j];
   const b=WKBITES.find(q=>WKDOOR+q[0]===j);if(b){cartBark('watchman',b[1],6);ftext(wx(w),wy(w)-28,'munch','#ffe0a0',.9,1.1);renderQuestHud()}
   if(x===28&&y===22)cartBark('watchman','Evening, Dimble.',4);
   if(j===WKEND-7&&!wkNpc('nellout')){const n=placeNpc(NPCS.find(q=>q.id==='nellout'));if(solid(n.x,n.y)||heroAt(n.x,n.y)){n.x=n.rx=24}turnTo(n,-1,1)}
   if(j===WKEND)wkDone()}
 function wkDone(){flags.watch=3;const first=!flags.met_nettle;travel=null;cutscene='watch';const n=wkNpc('nellout'),w=wkNpc('watchman');if(n)turnTo(n,P.x-n.x,P.y-n.y);
-  later(.5,()=>{cutscene=null;story([['narr','Nell takes the empty plate out of your hand.'],['nellout','You did the whole thing.'],['watchman','He kept up.'],['narr','The lantern pulls him on.'],['nellout',first?'Come up the hill.':'So that\'s where you were. He ate?']],
+  later(.5,()=>{cutscene=null;story([['narr','Nell takes the empty plate out of your hand.'],['nellout','You did the whole thing.'],['watchman','He kept up.'],['narr','The lantern pulls him on.'],['nellout',first?'Come up the hill.':'So that\'s where you were. He ate?']].concat(first?[['narr','Two fine buildings on a green hill. The clock tower leans left. The hall leans right.'],['nellout','The king was advised not to mend either one on its own.']]:[]),
     ()=>{if(!first)shareXP(14);renderQuestHud();if(first){flags.uphill=1;goMap('hall','start')}else if(n)n.gone=1})})}
 {const H=MAPS.hall,ol=H.onLoad;H.onLoad=function(){ol&&ol.call(this);if(!flags||state==='title'||!flags.uphill)return;wkNell(1)}}
 // she speaks first, as soon as nothing else has the floor

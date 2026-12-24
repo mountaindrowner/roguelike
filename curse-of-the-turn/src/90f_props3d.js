@@ -80,7 +80,7 @@ const P3KIND={
     b3Box(M,'p_rope',x-.5,x+.5,19,29,zc-.5,zc+.5,{});p3Drum(M,'wood','p_water',x,zc,2.8,3.3,15,20);b3Box(M,'p_iron',x-3.4,x+3.4,19.3,20,zc-3.4,zc+3.4,{top:false});
     b3Box(M,'wood',x+13,x+15.5,28.4,29.6,zc-.6,zc+.6,{});b3Box(M,'wood',x+15,x+16,24,29.6,zc-.6,zc+.6,{});
     b3Gable(M,{x0:x-14,x1:x+14,z0:zc-9,z1:zc+9,H:37,rise:9,ov:2.5,tex:'tile',ridge:'ridge',gtex:'wood'})},
-  clocktower(M,{x,z}){const zc=z-14,r=10,top=46;
+  clocktower(M,{x,z}){const zc=z-14,r=10,top=46;M.lean=-.15;// the clock tower leans left (C01.3)
     for(const sx of[-1,1])for(const sz of[-1,1])p3Beam(M,'wood',[x+sx*(r+2),0,zc+sz*(r+2)],[x+sx*(r-1),top,zc+sz*(r-1)],2.6);
     for(const sz of[-1,1]){const zz=zc+sz*(r+.5);p3Beam(M,'woodL',[x-r,6,zz],[x+r,top-8,zz],1.4);p3Beam(M,'woodL',[x+r,6,zz],[x-r,top-8,zz],1.4)}
     for(const sx of[-1,1]){const xx=x+sx*(r+.5);p3Beam(M,'woodL',[xx,6,zc-r],[xx,top-8,zc+r],1.4);p3Beam(M,'woodL',[xx,6,zc+r],[xx,top-8,zc-r],1.4)}

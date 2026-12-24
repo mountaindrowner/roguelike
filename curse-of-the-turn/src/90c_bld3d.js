@@ -299,7 +299,7 @@ function b3Front(M,x0,x1,at,base,dx,wins,o){o=Object.assign({rail:25,head:52,dw:
   // a brace in every bare panel below the rail wide enough to hold one
   if(o.brace!==false){const xs=[x0,L,R,x1,...ed.filter(e=>e<L-2||e>R+2)].sort((a,b)=>a-b);for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],m=(a+b)/2;if(b-a<13||m>L&&m<R)continue;const f=m<dx;b3Brace(M,'f',at,f?a+2:b-2,base+1,f?b-2:a+2,o.rail-4,2.6)}}}
 const B3KIND={
-  hall(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=84;M.ref=[cx,38,(z0+z1)/2];
+  hall(M,f){const{x0,x1,z0,z1,cx,dx}=f,H=84;M.ref=[cx,38,(z0+z1)/2];M.lean=.075;// the royal residence leans right (C01.3)
     b3Box(M,'stone',x0-2,x1+2,0,18,z0-2,z1+2,{top:'stone'});b3Walls(M,'planks',x0,x1,18,H,z0,z1);
     b3Frame(M,x0,x1,z0,z1,[0,H],{r:3});
     const g=b3Gable(M,{x0,x1,z0,z1,H,rise:42,ov:8,tex:'tile',gtex:'planks',th:4,ridge:'ridge'});
@@ -370,7 +370,10 @@ function b3Pack(M){const gl=B3.gl,ts=Object.keys(M.g);let nv=0,ni=0;for(const t 
     for(let k=0;k<i.length;k++)I[i0+k]=i[k]+v0;runs.push({t,o:i0*2,n:i.length});v0+=n;i0+=i.length}
   return{V:ab,I,runs,nv}}
 // a finished model: its corners on the graphics chip, and the bare points (each once) for finding it on the screen
-function b3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M){M.gen=B3.gen;return M}M={g:{},vs:[],ref:[0,20,-20],chim:null};fn(M,f);if(!M.vs.length)return null;
+// a building that leans: every point is pushed sideways by its height (M.lean, in px for each px up)
+function b3Lean(M,D){const k=M.lean;if(!k)return;const G=(D||M).g;for(const t in G){const v=G[t].v;for(let a=0;a<v.length;a+=15)v[a]+=v[a+1]*k}if(D)return;
+  for(const n of['ref','chim','hub','skull','brew'])if(M[n])M[n]=[M[n][0]+M[n][1]*k,...M[n].slice(1)];for(const n of['wins','fire','flame','pane','vx'])if(M[n])M[n]=M[n].map(p=>[p[0]+p[1]*k,...p.slice(1)])}
+function b3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M){M.gen=B3.gen;return M}M={g:{},vs:[],ref:[0,20,-20],chim:null};fn(M,f);if(!M.vs.length)return null;b3Lean(M);
   const gl=B3.gl,p=b3Pack(M),at=new Map(),pt=[],tri=new Uint16Array(p.I.length),V=new Int16Array(p.V);
   for(let k=0;k<tri.length;k++){const a=p.I[k]*12,h=V[a]+','+V[a+1]+','+V[a+2];let n=at.get(h);if(n===undefined){n=pt.length/3;at.set(h,n);pt.push(V[a],V[a+1],V[a+2])}tri[k]=n}
   M.pt=new Int16Array(pt);M.tri=tri;M.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M.vb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.STATIC_DRAW);M.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.STATIC_DRAW);
@@ -402,7 +405,7 @@ function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);g
     gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
   b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}
 // parts that move (the mill's sails): rebuilt every frame from the model's own recipe
-function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn(D);const gl=B3.gl,p=b3Pack(D);if(!M.dvb){M.dvb=gl.createBuffer();M.dib=gl.createBuffer()}
+function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn(D);b3Lean(M,D);const gl=B3.gl,p=b3Pack(D);if(!M.dvb){M.dvb=gl.createBuffer();M.dib=gl.createBuffer()}
   gl.bindBuffer(gl.ARRAY_BUFFER,M.dvb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.dib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.DYNAMIC_DRAW);M.druns=p.runs}
 
 // ---------- the flat camera's picture of a model: drawn once, straight on ----------

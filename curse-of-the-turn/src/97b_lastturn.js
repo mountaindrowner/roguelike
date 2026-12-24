@@ -20,7 +20,7 @@ const LT_PAUSE=[1.6,.9,.9,1.1,1.3,1.0,1.5,1.2];
 // ---------- start / end ----------
 // who stands on the stage: the three who came along, the hero as a legend, and the Sovereign
 function ltCast(hid){return['orc',JOB_LOOK[hid]||'fighter','dwarf','tiefling'].map(k=>PXD[k+'_legend']?k+'_legend':k).concat('sov')}
-function ltStart(name,hid,cb){audio();voxLoad();state='prologue';showHud(false);LST.on=true;LST.t=0;LST.cb=cb;LST.skip=false;LST.done=false;
+function ltStart(name,hid,cb){audio();voxLoad();state='prologue';showHud(false);LST.on=true;LST.t=0;LST.cb=cb;LST.skip=false;LST.done=false;LST.ducked=0;
   if(!LST.cv){const c=document.createElement('canvas');c.id='ltc';c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:40;background:#000;image-rendering:pixelated;touch-action:none';
     document.body.appendChild(c);LST.cv=c;LST.ctx=c.getContext('2d');c.addEventListener('pointerdown',ltTap)}
   if(!LST.font){LST.font=new Image();LST.font.src=LTF.src}
@@ -57,6 +57,8 @@ async function ltScript(){
   for(let i=0;i<LT_MONO.length;i++){await ltWait(LT_PAUSE[i]);ltCheck();await ltSay(LT_MONO[i]);ltCheck()}
   // the battle: the turn order is the curse made visible
   await ltWait(.8);ltCheck();LST.battle=1;LST.battleT=LST.t;LST.musK='prologue';ltSfx('start');await ltWait(1.1);
+  // the young man on the floor (C01.1)
+  LST.sys={t:'A cut across the old scar on your palm.\nA taste of hot pennies.',t0:LST.t,small:1};await ltWait(3.4);ltCheck();LST.sys=null;await ltWait(.4);
   for(;;){ltCheck();const who=LST.order[LST.pos];
     if(who==='sov'){await ltSovWaits();LST.pos++;continue}
     const p=LST.party.find(q=>q.id===who);LST.active=p;
@@ -70,7 +72,10 @@ async function ltAct(p,c){const [nm]=p.cmds[c];const sp=c>0;LST.sys={t:nm,t0:LST
   if(p.id==='ashlow'&&c===2){ltFx('heal');await ltWait(.5);for(const q of LST.party)if(!q.dead)ltNum(q,'+'+ltFmt(820+((q.max*.07)|0)),'#9aff9a');}
   else if(p.id==='pip'&&c===2){ltFx('clock',p);await ltWait(.4);const h=LST.order.indexOf('hero',LST.pos+1);if(h>LST.pos+1){LST.order.splice(h,1);LST.order.splice(LST.pos+1,0,'hero')}ltSfx('haste');LST.sys={t:'The hero\'s turn comes sooner.',t0:LST.t}}
   else if(p.id==='grell'&&c===2){ltFx('roar',p);await ltWait(.4);LST.sys={t:'The party\'s strength surges.',t0:LST.t}}
-  else{await ltWait(.28);const fx={grell:['quake','slash'],pip:['bolt','slash'],ashlow:['runes','slash']}[p.id][sp?0:1];ltFx(fx);await ltWait(fx==='bolt'?.18:.12);
+  else{await ltWait(.28);const fx={grell:['quake','slash'],pip:['bolt','slash'],ashlow:['runes','slash']}[p.id][sp?0:1];
+    // he knows her well enough to duck before the staff comes down a second time
+    if(p.id==='ashlow'&&!LST.ducked){LST.ducked=1;const h=LST.party.find(q=>q.hero);if(h&&!h.dead){ltStep(h,-7,.1).then(()=>ltWait(.5)).then(()=>ltStep(h,0,.22)).catch(()=>{});LST.sys={t:'You duck before her staff comes down again.',t0:LST.t,small:1}}}
+    ltFx(fx);await ltWait(fx==='bolt'?.18:.12);
     LST.sov.white=LST.t;ltSfx(sp?'boom':'hit');if(sp)LST.shake=Math.max(LST.shake,3);ltNum('sov',ltFmt(sp?[7850,9999,8614][['grell','pip','ashlow'].indexOf(p.id)]:2300+((Math.random()*900)|0)),'#fff')}
   await ltWait(.55);await ltStep(p,0,.2);LST.sys=null;await ltWait(.35)}
 function ltStep(p,to,d){const from=p.off;return new Promise(res=>LST.fx.push({k:'step',p,from,to,t0:LST.t,d,res}))}

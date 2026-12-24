@@ -27,6 +27,7 @@ Spoilers for everything.
 - **Every fight can be won alone,** with only Inch. Companions are optional, and a friend who stays home still sends letters.
 - **Every sound cue also has something to see.**
 - **He is called** "the young man", then "the stranger", then "the courier". His chosen name appears nowhere until Frostbell (C06.3).
+- **The world goes on without you.** People with somewhere to be go there whether he is watching or not. When a scene ends, they finish what they were doing and leave by themselves: the cart drives on after the opening. A thief finishes the job, a watchman keeps walking, a queue moves up. Nobody stands waiting for him to arrive. When he comes back he finds what happened in the meantime. The Still are the exception, and that is the point of them.
 
 **Voice:** short lines, dry jokes, real objects. Feelings are shown with a cup, a sock, a heel of bread. Nobody explains the theme. Only Vigil speaks grandly, and by the end he doesn't either.
 

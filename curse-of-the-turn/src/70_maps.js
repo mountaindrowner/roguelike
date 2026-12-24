@@ -23,7 +23,7 @@ town:{id:'town',name:'Tumbledown',sub:'A goblin town, stuck at the Hour',bio:'vi
   {s:'tentg',m3:'tentg',x:38,y:24,w:3,dep:3,n:'Fennel\'s Tent',door:{say:'Fennel\'s tent. Crates of things from far away, all labelled FRAGILE in five languages.'}}],
  spawns:{start:[22,16],south:[22,29],west:[2,13],east:[43,13],hall:[22,7],inn:[10,13]},
  decor:[],wisps:5,
- firstVisit(){later(1.2,()=>tockSay('Tumbledown! Goblins built it. Goblins are very good at building things that lean. Look at the plaza: everyone is standing so still... no. Some of them ARE still. Grey. Oh no.'))},
+ firstVisit(){const go=()=>{if(cur.id!=='town'||state!=='play')return;if(dlg||cutscene||fadeT>0){later(.5,go);return}story([['tock','Goblins built it. They are very good at building things that lean.'],['tock','Everyone is standing so still. No. Some of them ARE still.']])};later(1.2,go)},
  onLoad(){if(flags.feast_done&&!flags.portal_seen){}}},
 
 // ---------------- The Petal Road: where the story starts ----------------

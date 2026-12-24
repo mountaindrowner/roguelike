@@ -765,6 +765,27 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **Models are built once and placed.** A model's shape must be written from its own `x,z`, never from map tiles. The clay bank was wrong until this was done.
 - **Six new people** (clerk, three labourers, pedlar, lame traveller): 86 PixelLab generations.
 
+## The world goes on without you
+
+A rule for every scene and every person from now on. The user's words: "the carriage moves on its own and leaves... the function of something existing despite us being there... things happen even when we're not there."
+
+- **After a scene, people leave by themselves.** They finish what they were doing, pick up what is theirs, and go, on foot, in view (`sfGo`, or the cart's own drive). Nobody vanishes on a fade, and nobody stays standing where the scene left them.
+- **Anything on a clock keeps its clock.** A round is walked, a queue moves up, a shift changes, whether or not he is in the place. In the place, that is `onTick`. Out of it, `onLoad` works out from the flags and the hour what has happened by now and sets the place to match.
+- **Nobody waits for him to arrive.** If a thing would be over by the time he gets there, it is over, and he finds what it left: a glove on a wall, a cold fire, an empty step. The quest still has a way through.
+- **He can fall behind.** Someone walking with him slows down; they do not stop and stare.
+- **The Still do not move.** That is the curse, and it only reads if everyone else does.
+- Not covered: the tutorial steps on the cart (they hold for the player), and bosses standing at their posts.
+
+First uses: the cart after the opening; the six released at the toll walking off down the road; the orchard thief, who finishes and goes if the register is read first (`wkLoad`); the watchman, who goes slow instead of stopping when his supper falls behind (`wkWalk`).
+
+## The chapter check
+
+At the end of each chapter of `STORY.md`, before the next is started, the chapter gets a deep check: every beat the story asks for is listed, the chapter is played for real with everything shown written down, and the two are compared. The steps, the tools and the record of what each check found are in `CHAPTER_CHECK.md`. The tests live in `tools/check/` (`sh tools/check/run.sh c01`).
+
+C01 was the first (24 December 2026). It found one fault that stopped the story: the watch could not be finished once Bramble's queue stood on the watchman's round. The lesson: a later chapter can break an earlier one, so the check for a chapter is run again whenever a place it uses is built on.
+
+Also decided in that check: the clock tower leans left and the King's Hall leans right, as C01.3 says. A model can lean now (`M.lean`, px sideways for each px up; `b3Lean` in `90c_bld3d.js`).
+
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.
