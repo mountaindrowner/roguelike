@@ -138,8 +138,8 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 | Part | Now | Story | Work |
 |---|---|---|---|
-| Prologue | Monologue, hopeless fight, beam, shatter, voice | Same shape, plus: choose whose hand; no names on screen; the hand of light that reaches and misses; the shaving beside the guide; the other hand kept out of sight | Medium. Recorded voice stays. |
-| Waking | **Built (24 December 2026).** The voice, the finger, the cart, the brass fist, the Turn-Stone, the dog, the whip, the trunk, the ride (`src/75b_cart.js`) | The same. Still to come: the prologue changes before it | Small |
+| Prologue | **Built (24 December 2026).** The choice of hand, no names, the red line, stone fingers, the shaving, the hand of light that misses (`src/97b_lastturn.js`, `src/97c_lasthand.js`) | The same | Done |
+| Waking | **Built (24 December 2026).** The voice, the finger, the cart, the brass fist, the Turn-Stone, the dog, the whip, the trunk, the ride (`src/75b_cart.js`) | The same | Done |
 | Mill Cellar | First and required; gives the first gear | One of three optional troubles | Keep the Knot; move the lessons and the gear |
 | Town troubles | Fetch scrap; fetch mushrooms; mill | Pump puzzle; feed two queues; mill | Medium |
 | Nell | Nettle, the king's niece, in the hall | At the register, on the green, in the house with painted doors | Medium: words, a house, a new portrait |
@@ -179,7 +179,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 1. ~~**Names and years** across the game.~~ Done.
 2. **The memory**: the flags in section 5 and the keepsakes page.
-3. **C01**: ~~the cart, the ride~~ (built), then the prologue changes, the orchard thief, the tag, the register.
+3. **C01**: ~~the prologue changes, the cart, the ride~~ (built), then the orchard thief, the tag, the register.
 4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell.
 5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest.
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.

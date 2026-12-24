@@ -198,9 +198,9 @@ function renderCreate(){const id=STARTERS[selH],J=JOBS[id],h=HD(id),G=JOB_GEAR[i
   $('goB').onclick=()=>newGame();$('backB').onclick=()=>{$('create').classList.remove('on');renderTitle();$('title').classList.add('on')}}
 function createPorts(){$('createBox').querySelectorAll('.hc').forEach(b=>drawPortrait(b.querySelector('canvas'),(HSPR[JOB_LOOK[STARTERS[+b.dataset.i]]]||HSPR.fighter)[0]))}
 const newStats=()=>({turns:0,battles:0,kills:0,chests:0,gold:0,elites:0,slams:0,ff:0,maxCombo:0,crafted:0,nights:0});
-function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],()=>startChapter(name))}
-function startChapter(name){
-  party=[mkHero('hero',HERO_UNNAMED,null,STARTERS[selH])];party[0].rags=1;jobInit(party[0]);setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={cart:1,tut:0,name};qs={};mstates={};kills={};
+function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],hand=>startChapter(name,hand))}
+function startChapter(name,hand){
+  party=[mkHero('hero',HERO_UNNAMED,null,STARTERS[selH])];party[0].rags=1;jobInit(party[0]);setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={cart:1,tut:0,name,hand:hand||'unknown'};qs={};mstates={};kills={};
   clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];WND=null;state='play';showHud(false);partySig='';abSig='';
   for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];party[0].wake=T;Object.assign(CSC,{hold:1,black:1});cutscene='wake';loadMap('road','start');hud()}
 function gameOver(){if(state==='title')return;if(WND){windFall();return}state='over';targeting=null;travel=null;hideInfo();tPrompt();const has=!!localStorage.getItem(SAVE_KEY);

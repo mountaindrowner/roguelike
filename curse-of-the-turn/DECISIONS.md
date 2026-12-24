@@ -577,3 +577,14 @@ Decided 24 December 2026.
 - **The wisp is Inch.** Ivalis was one letter from Ivalice. The new name had to start with I, because a clerk files him under it in C08. `STORY.md` is not edited, so it still says Ivalis.
 - **Nettle is now Nell**, as the story has her: a goblin of about forty who paints scenery, not the king's niece. Her picture stays. Her id in the code is still `nettle`, so old saves work.
 - **Day and night stay.** The sun goes round; the hour is what has stopped. `STORY_GUIDE.md` section 7 says which story lines change to fit.
+
+## The prologue: whose hand
+
+Decided 24 December 2026. `STORY.md` C01.1, in `src/97c_lasthand.js`, called from the script in `src/97b_lastturn.js`.
+
+- **He reaches for one of the three**, and the player says which. It is kept in `flags.hand`: `grell`, `tobin`, `ashlow`, or `unknown` if the scene was skipped first. Nothing reads it yet; C02, C03, C04 and C22 will. The code still calls Tobin `pip`.
+- **Each hand matches what the friend says about it later:** two of Grell's fingers, Tobin's glove, Ashlow's cuff.
+- **No names in the scene.** The window shows a face and a smear of light.
+- **His other hand is never shown.** It had already pulled the release (C21.1). What the scene does give away, to anyone who comes back to it: a small iron click as he strikes, the iron upright and blade behind the four of them, and the edge of the blade over the shaving. Keep these, and do not explain them.
+- **The Keeper's recorded lines are unchanged.**
+- **The hands** are in `art/px_hands/`, packed by `tools/pack_hands.py` into `px/lthands.png` (24 PixelLab generations). If the picture cannot load, the scene plays without its close-ups.

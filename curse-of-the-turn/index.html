@@ -4243,9 +4243,9 @@ function renderCreate(){const id=STARTERS[selH],J=JOBS[id],h=HD(id),G=JOB_GEAR[i
   $('goB').onclick=()=>newGame();$('backB').onclick=()=>{$('create').classList.remove('on');renderTitle();$('title').classList.add('on')}}
 function createPorts(){$('createBox').querySelectorAll('.hc').forEach(b=>drawPortrait(b.querySelector('canvas'),(HSPR[JOB_LOOK[STARTERS[+b.dataset.i]]]||HSPR.fighter)[0]))}
 const newStats=()=>({turns:0,battles:0,kills:0,chests:0,gold:0,elites:0,slams:0,ff:0,maxCombo:0,crafted:0,nights:0});
-function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],()=>startChapter(name))}
-function startChapter(name){
-  party=[mkHero('hero',HERO_UNNAMED,null,STARTERS[selH])];party[0].rags=1;jobInit(party[0]);setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={cart:1,tut:0,name};qs={};mstates={};kills={};
+function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],hand=>startChapter(name,hand))}
+function startChapter(name,hand){
+  party=[mkHero('hero',HERO_UNNAMED,null,STARTERS[selH])];party[0].rags=1;jobInit(party[0]);setActor(party[0]);inv={gold:10,pot:2,flask:1,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={cart:1,tut:0,name,hand:hand||'unknown'};qs={};mstates={};kills={};
   clock=66000;nextTick=66100;stats=newStats();turn=0;playT=0;undoSnap=null;perkQ=[];WND=null;state='play';showHud(false);partySig='';abSig='';
   for(const k in MAPS)if(MAPS[k].hole)delete MAPS[k];party[0].wake=T;Object.assign(CSC,{hold:1,black:1});cutscene='wake';loadMap('road','start');hud()}
 function gameOver(){if(state==='title')return;if(WND){windFall();return}state='over';targeting=null;travel=null;hideInfo();tPrompt();const has=!!localStorage.getItem(SAVE_KEY);
@@ -8414,7 +8414,7 @@ const LTF={src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApkAAAAMCAYAAAApm6
 // ================= Prologue: The Last Turn =================
 // The story starts at the moment the world broke. A party at the height of its power stands on a ruined dais before ???,
 // beneath the Sun-Clock. ??? speaks; the party fights; when the hero reaches for the decisive blow, ??? takes away the
-// hero's turn, then brings down the light. The party turns to stone, the Sun-Clock breaks, the whole world begins to
+// hero's turn, the hero reaches for a friend instead (97c), and ??? brings down the light. The party turns to stone, the Sun-Clock breaks, the whole world begins to
 // take turns, and the stone heroes are thrown to the ends of the earth. Some time later, Chapter One: the hero wakes.
 // Drawn at a low resolution and scaled up with hard pixels, with its own pixel font (97a_ltfont.js) and its own sound.
 const LST={on:false,t:0,W:400,H:250,s:3,cv:null,ctx:null,lo:null,g:null,cb:null,skip:false,font:null,tint:{},
@@ -8438,20 +8438,20 @@ function ltStart(name,hid,cb){audio();voxLoad();state='prologue';showHud(false);
     document.body.appendChild(c);LST.cv=c;LST.ctx=c.getContext('2d');c.addEventListener('pointerdown',ltTap)}
   if(!LST.font){LST.font=new Image();LST.font.src=LTF.src}
   LST.cv.style.display='block';ltResize();
-  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,skipArm:null,musK:null,musFade:0,seen:localStorage.getItem('cott_lt')==='1'});
+  Object.assign(LST,{box:null,menu:null,sys:null,nums:[],fx:[],frozen:0,desat:0,tick:0,ticking:false,black:0,title:0,shake:0,waits:[],flash:0,stone:0,line:0,revoked:[],desatHold:0,battle:0,active:null,done:false,charge:0,beam:0,beamOff:0,wave:0,shatter:0,pulse:0,stepped:0,stepN:-1,fade:0,card:null,parts:[],rings:[],spin:0,rise:0,clockC:null,ringT:0,skipArm:null,cut:null,aim:0,reach:null,hand:null,grab:null,ic_hero:null,musK:null,musFade:0,seen:localStorage.getItem('cott_lt')==='1'});
   const hspr=JOB_LOOK[hid]||'fighter';
-  LST.party=[{id:'grell',px:'orc',name:'Grell',hp:4120,mp:96,cmds:[['Attack',0],['Worldbreaker',40],['Roar of Iron',24]],dx:-57},
-    {id:'hero',px:hspr,name:(name||'Traveller').slice(0,9),hp:3280,mp:412,cmds:LT_CMDS[hid]||LT_CMDS.fighter,dx:-19,hero:1},
-    {id:'pip',px:'dwarf',name:'Pip',hp:2960,mp:288,cmds:[['Attack',0],['Brass Thunder',36],['Overclock',50]],dx:19},
-    {id:'ashlow',px:'tiefling',name:'Ashlow',hp:2710,mp:520,cmds:[['Attack',0],['Ashen Litany',64],['Benediction',48]],dx:57}];
+  LST.party=[{id:'grell',px:'orc',hp:4120,mp:96,cmds:[['Attack',0],['Worldbreaker',40],['Roar of Iron',24]],dx:-57},
+    {id:'hero',px:hspr,hp:3280,mp:412,cmds:LT_CMDS[hid]||LT_CMDS.fighter,dx:-19,hero:1},
+    {id:'pip',px:'dwarf',hp:2960,mp:288,cmds:[['Attack',0],['Brass Thunder',36],['Overclock',50]],dx:19},
+    {id:'ashlow',px:'tiefling',hp:2710,mp:520,cmds:[['Attack',0],['Ashen Litany',64],['Benediction',48]],dx:57}];
   // the party at the end of the Last Journey wears its legendary gear, where a legendary sprite exists
   for(const p of LST.party)if(PXD&&PXD[p.px+'_legend'])p.px+='_legend';
   for(const p of LST.party){p.max=p.hp;p.off=0;p.atk=-1;p.flip=p.dx>0;p.stone=0;p.stoneAt=0;p.fly=null;p.flown=0}
   LST.sov={anim:'idle',a0:0,white:0};
   LST.order=[];for(let i=0;i<6;i++)LST.order.push('grell','pip','sov','ashlow','hero');LST.pos=0;
   // it opens on black: the cast is in before the first word (six seconds at most)
-  ltRocks();Promise.race([pxWant(ltCast(hid)),pxWait(6000)]).then(()=>{if(LST.on)return ltScript()}).catch(e=>{if(e!=='skip')console.error(e)})}
-function ltEnd(){if(!LST.on)return;LST.on=false;ltAudioStop();voxStop(.4);LST.cv.style.display='none';try{localStorage.setItem('cott_lt','1')}catch(e){}const cb=LST.cb;LST.cb=null;if(cb)cb()}
+  ltRocks();Promise.race([Promise.all([pxWant(ltCast(hid)),lhLoad()]),pxWait(6000)]).then(()=>{if(LST.on)return ltScript()}).catch(e=>{if(e!=='skip')console.error(e)})}
+function ltEnd(){if(!LST.on)return;LST.on=false;ltAudioStop();voxStop(.4);LST.cv.style.display='none';try{localStorage.setItem('cott_lt','1')}catch(e){}const cb=LST.cb;LST.cb=null;if(cb)cb(LST.hand)}
 function ltResize(){const cv=LST.cv;if(!cv)return;cv.width=cw;cv.height=ch;const f=Math.min(cw/190,ch/250),s=f>=2?Math.floor(f):Math.max(1,f);LST.s=s;
   LST.W=Math.ceil(cw/s);LST.H=Math.ceil(ch/s);if(!LST.lo||LST.lo.width!==LST.W||LST.lo.height!==LST.H){LST.lo=document.createElement('canvas');LST.lo.width=LST.W;LST.lo.height=LST.H;LST.g=LST.lo.getContext('2d');LST.stageKey=''}}
 addEventListener('resize',()=>{if(LST.on)ltResize()});
@@ -8489,7 +8489,7 @@ async function ltAct(p,c){const [nm]=p.cmds[c];const sp=c>0;LST.sys={t:nm,t0:LST
 function ltStep(p,to,d){const from=p.off;return new Promise(res=>LST.fx.push({k:'step',p,from,to,t0:LST.t,d,res}))}
 // the decisive blow, and the moment it is taken away
 async function ltRevoke(p){const c=await ltChoose(p);ltCheck();LST.active=null;LST.sys={t:p.cmds[c][0],t0:LST.t,small:1};
-  await ltWait(.3);ltSfx('charge');await ltStep(p,16,.22);p.atk=LST.t;await ltWait(.13);
+  await ltWait(.3);ltSfx('charge');await ltStep(p,16,.22);p.atk=LST.t;ltSfx('latch');await ltWait(.13);
   // everything stops but ???
   LST.frozen=LST.t;LST.ticking=false;ltSfx('freeze');LST.sys=null;await ltWait(1.0);ltCheck();
   LST.sov.anim='revoke';LST.sov.a0=LST.t;await ltWait(1.3);
@@ -8502,29 +8502,36 @@ async function ltRevoke(p){const c=await ltChoose(p);ltCheck();LST.active=null;L
   LST.sys=null;LST.frozen=0;LST.desatHold=.55;await ltStep(p,0,.9);p.dead=1;LST.active=p;
   const r=await Promise.race([ltChoose(p),ltWait(5.5).then(()=>-1)]);ltCheck();
   LST.sys={t:'There will be no next turn.',t0:LST.t,big:1};if(r===-1)ltSfx('deny');await ltWait(2.4);LST.menu=null;LST.active=null;LST.sys=null;ltCheck();
-  await ltWait(1.4);await ltSay('Now...');ltCheck();await ltWait(1.6);ltCheck();await ltSay('Your turn is over.');ltCheck();
+  await ltWait(1.4);await ltSay('Now...');ltCheck();await ltWait(.6);ltCheck();
+  // a red line finds him. In the last instant he can move, he reaches for one of his friends
+  LST.aim=LST.t;ltSfx('line');LST.desatHold=.8;await ltWait(.9);ltCheck();
+  LST.sys={t:'Reach for one of them.\n'+(matchMedia('(pointer:coarse)').matches?'Tap a friend.':'Left, right, Enter.'),t0:LST.t,small:1};
+  const q0=await lhReach();ltCheck();LST.sys=null;LST.hand=LH_ID[q0.id];ltSfx('swing');await lhLean(p,q0);
+  if(LH.ok){lhCut('hands',{who:LST.hand});await ltWait(.66);ltSfx('clasp');await ltWait(1.5)}ltCheck();
+  await ltSay('Your turn is over.');ltCheck();await ltWait(.4);LST.cut=null;LST.aim=0;LST.desatHold=.55;
   // ???'s turn. The light gathers in the halo...
   await ltWait(.7);ltCheck();LST.charge=LST.t;LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=6;ltAudioStop(2.8);LST.musFade=2.8;LST.musK=null;ltSfx('gather');await ltWait(3.0);ltCheck();
   // ...and comes down on the hero
   const h=LST.party.find(q=>q.hero);LST.beam=LST.t;LST.ringT=0;LST.flash=1;LST.shake=10;LST.charge=0;ltSfx('beam');
-  await ltWait(.45);h.stone=LST.t;h.dead=1;await ltWait(1.35);ltCheck();
+  await ltWait(.45);h.stone=LST.t;h.dead=1;await ltWait(.6);ltCheck();
+  // his fingers harden around empty air
+  if(LH.ok){LST.flash=.9;lhCut('stone',{who:LST.hand});await ltWait(.35);ltSfx('petrify');await ltWait(1.75);LST.flash=.4;LST.cut=null}await ltWait(.4);ltCheck();
   // the stillness runs out of the hero and takes the others where they stand
-  LST.wave=LST.t;ltSfx('wave');for(const q of LST.party)if(!q.hero)q.stoneAt=LST.t+Math.abs(q.dx-h.dx)/115;
-  await ltWait(.9);LST.beamOff=LST.t;LST.sov.a0=LST.t-6/5.5;LST.sov.hold=0;await ltWait(1.4);ltCheck();
+  LST.wave=LST.t;ltSfx('wave');lhFriends().sort((a,b)=>Math.abs(a.dx-h.dx)-Math.abs(b.dx-h.dx)).forEach((q,i)=>q.stoneAt=LST.t+.35+i*.6);
+  await ltWait(1.7);LST.beamOff=LST.t;LST.sov.a0=LST.t-6/5.5;LST.sov.hold=0;await ltWait(1.4);ltCheck();
   // the Sun-Clock breaks, and the world begins to take turns
-  LST.shatter=LST.t;LST.shake=7;LST.flash=.6;ltSfx('shatter');await ltWait(1.6);ltCheck();
+  LST.shatter=LST.t;LST.shake=7;LST.flash=.6;ltSfx('shatter');await ltWait(1.6);ltCheck();await lhShave();
   LST.pulse=LST.t;LST.stepped=LST.t;LST.stepN=-1;LST.flash=.4;ltSfx('curse');await ltWait(2.4);ltCheck();
   await ltSay('Let the whole world wait its turn.');ltCheck();await ltWait(.9);ltCheck();
   // what is left of them is thrown to the ends of the world
-  const dirs=[[-1.15,-1],[-.15,-1.4],[.7,-1.25],[1.2,-.85]];
-  LST.party.forEach((q,i)=>{q.fly={t0:LST.t+i*.22,vx:dirs[i][0]*175,vy:dirs[i][1]*150,vr:(i%2?1:-1)*(2.5+i)}});
-  await ltWait(2.6);LST.fade=LST.t;await ltWait(1.8)}
+  lhThrow();await ltWait(1.8);ltCheck();await ltWait(2.6);LST.fade=LST.t;await ltWait(1.8)}
 async function ltEnding(){LST.black=LST.t;LST.stepped=0;LST.ticking=false;await ltWait(2.2);
   for(const s of['Stone, scattered to the far corners of the world.','Time passed. How much, no one can say.']){ltCheck();LST.card={s,t0:LST.t};await ltWait(5.4)}
   LST.card=null;await ltWait(1.0)}
 
 // ---------- input ----------
 function ltKey(k,e){e.preventDefault();if(k==='escape'){ltSkipPress();return}
+  if(LST.reach){lhKey(k);return}
   const m=LST.menu,b=LST.box;
   if(m){if(k==='arrowup'||k==='w'){m.i=(m.i+m.p.cmds.length-1)%m.p.cmds.length;ltSfx('cur')}else if(k==='arrowdown'||k==='s'){m.i=(m.i+1)%m.p.cmds.length;ltSfx('cur')}
     else if(k==='enter'||k===' '||k==='z')ltPick(m.i);return}
@@ -8534,14 +8541,15 @@ function ltAdvance(){const b=LST.box;if(!b)return;if(!b.done){b.shown=b.text.len
 // skip: always offered. The first time through it asks once more, so nobody loses the story to a stray key.
 function ltSkipArmed(){return LST.skipArm!=null&&LST.t-LST.skipArm<3}
 function ltSkipLabel(){return ltSkipArmed()?'press again to skip':LST.seen?'esc  skip':'esc  skip intro'}
-function ltSkipRect(){const w=ltSkipLabel().length*LTF.w+12;return LST.battle?[4,4,w,15]:[LST.W-w-4,LST.H-19,w,15]}
+function ltSkipRect(){const w=ltSkipLabel().length*LTF.w+12;return LST.battle?[4,ltNarrow()&&!LST.cut?Math.max(5,ltO()[1]-28)+26:4,w,15]:[LST.W-w-4,LST.H-19,w,15]}
 function ltSkipPress(){if(LST.seen||ltSkipArmed()){ltSkip();return}LST.skipArm=LST.t;ltSfx('cur')}
 function ltSkipDraw(g){const[x,y,w,h]=ltSkipRect(),arm=ltSkipArmed();g.fillStyle=arm?'rgba(12,6,20,.85)':'rgba(8,4,12,.55)';g.fillRect(x,y,w,h);
   if(arm){g.globalAlpha=.6+.4*Math.sin(LST.t*8);g.fillStyle=LTC.gold;g.fillRect(x,y,w,1);g.fillRect(x,y+h-1,w,1);g.globalAlpha=1}
   ltText(g,ltSkipLabel(),x+6,y+2,arm?LTC.gold2:LTC.dim,LTC.shade)}
-function ltSkip(){if(LST.skip||!LST.on)return;LST.skip=true;for(const w of LST.waits)w.rej('skip');LST.waits=[];for(const o of [LST.box,LST.menu])if(o&&o.rej)o.rej('skip');LST.box=LST.menu=null;ltEnd()}
+function ltSkip(){if(LST.skip||!LST.on)return;LST.skip=true;for(const w of LST.waits)w.rej('skip');LST.waits=[];for(const o of [LST.box,LST.menu,LST.reach])if(o&&o.rej)o.rej('skip');LST.box=LST.menu=LST.reach=null;ltEnd()}
 function ltTap(e){e.preventDefault();audio();const r=LST.cv.getBoundingClientRect(),x=(e.clientX-r.left)*dpr/LST.s,y=(e.clientY-r.top)*dpr/LST.s;
   const sr=LST.t>1.5&&ltSkipRect();if(sr&&x>=sr[0]-4&&x<sr[0]+sr[2]+4&&y>=sr[1]-4&&y<sr[1]+sr[3]+4){ltSkipPress();return}
+  if(LST.reach){lhTap(x,y);return}
   const m=LST.menu;if(m&&m.rect){const[rx,ry,rw]=m.rect;const i=Math.floor((y-ry)/12);if(x>=rx&&x<rx+rw&&i>=0&&i<m.p.cmds.length){if(i===m.i)ltPick(i);else{m.i=i;ltSfx('cur')}}return}
   if(LST.box)ltAdvance()}
 
@@ -8580,6 +8588,7 @@ function ltRevokeFrame(t,dt){const h=LST.party.find(q=>q.hero),hx=200+h.dx,hy=LT
 // ---------- drawing ----------
 function ltDraw(){const g=LST.g,W=LST.W,H=LST.H,t=LST.t;g.imageSmoothingEnabled=false;
   if(LST.black){g.fillStyle='#000';g.fillRect(0,0,W,H);ltCard(g);ltBlit();return}
+  if(LST.cut){lhCutDraw(g);if(LST.flash>0){g.fillStyle='rgba(255,255,255,'+LST.flash.toFixed(2)+')';g.fillRect(0,0,W,H);LST.flash=Math.max(0,LST.flash-.06)}ltUI(g);ltBlit();return}
   const[ox,oy]=ltO(),sh=LST.shake>0?Math.round((Math.random()-.5)*LST.shake):0;
   g.drawImage(ltSky(),0,0);
   g.save();g.translate(ox+sh,oy);
@@ -8590,7 +8599,8 @@ function ltDraw(){const g=LST.g,W=LST.W,H=LST.H,t=LST.t;g.imageSmoothingEnabled=
   // the colour drains from everything except ???
   if(LST.desat>.01){g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.globalAlpha=Math.min(1,LST.desat);g.fillRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over';
     if(LST.frozen){g.fillStyle='rgba(40,20,60,'+(.18*LST.desat).toFixed(3)+')';g.fillRect(0,0,W,H)}}
-  g.save();g.translate(ox+sh,oy);ltRingsDraw(g);if(LST.shatter)ltShatterDraw(g,1);ltSovDraw(g);ltChargeDraw(g);ltBeamDraw(g);ltPartsDraw(g);ltPulseDraw(g);ltFxDraw(g);ltNumsDraw(g);g.restore();
+  if(LST.grab)lhGrabDraw(g);
+  g.save();g.translate(ox+sh,oy);ltRingsDraw(g);if(LST.shatter)ltShatterDraw(g,1);ltSovDraw(g);ltChargeDraw(g);ltBeamDraw(g);ltPartsDraw(g);lhAimDraw(g);ltPulseDraw(g);ltFxDraw(g);ltNumsDraw(g);g.restore();
   if(LST.flash>0){g.fillStyle='rgba(255,255,255,'+LST.flash.toFixed(2)+')';g.fillRect(0,0,W,H);LST.flash=Math.max(0,LST.flash-.08)}
   ltUI(g);
   if(t<1.4){g.fillStyle='rgba(0,0,0,'+(1-t/1.4).toFixed(3)+')';g.fillRect(0,0,W,H)}
@@ -8664,14 +8674,14 @@ function ltStage(){const W=LST.W,H=LST.H,key=W+'x'+H;if(LST.stage&&LST.stageKey=
     if(brk){g.fillStyle='rgba(0,0,0,0)';for(let i=0;i<w;i++){const cut=Math.round(Math.abs(Math.sin(i*1.7+x))*brk);g.clearRect(x-w/2+i,top-1,1,cut+1);g.fillStyle='#9a88b0';g.fillRect(x-w/2+i,top+cut,1,1)}}
     else{g.fillStyle='#7e6e94';g.fillRect(x-w/2-3,top-5,w+6,5);g.fillStyle='#a090b8';g.fillRect(x-w/2-3,top-5,w+6,1);g.fillStyle='#3e3250';g.fillRect(x-w/2-3,top-1,w+6,1)}
     for(let i=0;i<4;i++){const yy=top+8+((n2(x,i)*(h-20))|0),xx=x-w/2+((n2(i,x)*w)|0);g.fillStyle='#2a2034';g.fillRect(xx,yy,1,3);g.fillRect(xx+1,yy+2,1,2)}};
-  pillar(74,118,72,10,7);pillar(326,118,80,10,0);pillar(30,206,130,16,12);pillar(370,206,118,16,18);
+  lhGuide(g,ox,oy);pillar(74,118,72,10,7);pillar(326,118,80,10,0);pillar(30,206,130,16,12);pillar(370,206,118,16,18);
   return c}
 // party: seen from behind, facing ???. They breathe until time stops.
 function ltHeroDraw(g,p){const C=PX[p.px];if(!C)return;const tt=ltT(),x=200+p.dx,y=LT_PY-Math.round(p.off);
   let f=C.rot.n?C.rot.n[0]:C.rot.ne[0];if(p.atk>=0&&C.attack&&C.attack.ne){const i=Math.floor((tt-p.atk)*14);if(i<C.attack.ne.length)f=C.attack.ne[i]}
   const bob=0;// feet stay planted on the shadow
   g.fillStyle='rgba(10,4,16,.45)';g.beginPath();g.ellipse(x,y-2,9,3,0,0,6.283);g.fill();
-  if(p.fly&&LST.t>=p.fly.t0){const k=LST.t-p.fly.t0,X=x+p.fly.vx*k,Y=y+p.fly.vy*k+60*k*k,sc=Math.max(.15,1-k*.4),st=stoneOf(f);
+  if(p.fly&&LST.t>=p.fly.t0){const k=LST.t-p.fly.t0,to=p.fly.to&&lhFlyAt(p.fly,k),X=to?x+to[0]:x+p.fly.vx*k,Y=to?y+to[1]:y+p.fly.vy*k+60*k*k,sc=to?to[2]:Math.max(.15,1-k*.4),st=stoneOf(f);
     g.save();g.translate(Math.round(X),Math.round(Y-(f.height-f.fp)/2));g.rotate(p.fly.vr*k);g.scale(sc,sc);g.drawImage(st,-f.width/2,-f.height/2);g.restore();
     if(k<2.5)for(let i=0;i<2;i++)LST.parts.push({k:'trail',x:X+(Math.random()-.5)*6,y:Y-10+(Math.random()-.5)*6,vx:0,vy:0,t0:LST.t,life:.6,c:Math.random()<.5?'#8a8a94':'#5a5a64'});return}
   let img=f;if(p.stone){const k=Math.min(1,(LST.t-p.stone)/(p.hero?.9:.4)),st=stoneOf(f),cut=Math.round(f.height*(1-k));if(k>=1){ltSpr(g,st,x,y,p.flip,0);return}ltSpr(g,f,x,y,p.flip,bob);
@@ -8793,12 +8803,12 @@ function ltUI(g){const W=LST.W,H=LST.H,t=LST.t,oy=ltO()[1],b=LST.box;
     ltWin(g,bx+12,by,bw-12,bh);ltPortraitRing(g,bx+24,by+Math.round(bh/2),21);ltPlate(g,bx+52,by-8,b.who);let left=Math.floor(b.shown);
     lines.forEach((l,i)=>{const s=l.slice(0,Math.max(0,left));left-=l.length+1;ltText(g,s,bx+54,by+11+13*i,LTC.text,LTC.shade)});
     if(b.done)ltHourglass(g,bx+bw-14,by+bh-15,t)}
-  if(LST.battle&&!LST.black&&!b){const bt=Math.min(1,(t-LST.battleT)/.5),wy=Math.round(H-58+(1-bt)*62);
+  if(LST.battle&&!LST.black&&!b&&!LST.cut){const bt=Math.min(1,(t-LST.battleT)/.5),wy=Math.round(H-58+(1-bt)*62);
     // the turn order: the shape of the curse
     ltOrder(g,bt);
     const nar=ltNarrow(),px=nar?4:Math.min(W-8-196,Math.max(120,Math.floor(W*.36))),my=nar?wy-48:wy,mw=nar?Math.min(W-8,150):px-6,mh=nar?44:54;ltWin(g,px,wy,W-4-px,54);
-    LST.party.forEach((p,i)=>{const y=wy+4+i*12,on=LST.active===p,col=p.dead?LTC.dim:on?LTC.hot:LTC.text;ltText(g,p.name,px+9,y,col,LTC.shade);
-      const hp=p.stone&&LST.t-p.stone>1?'STILL':ltFmt(p.hp)+'/'+ltFmt(p.max);ltText(g,hp,W-4-9-hp.length*LTF.w,y,p.stone?'#9a9aa8':LTC.text,LTC.shade)});
+    LST.party.forEach((p,i)=>{const y=wy+4+i*12,on=LST.active===p;lhName(g,p,px+8,y,on);
+      const hp=p.stone&&LST.t-p.stone>.45?'STILL':ltFmt(p.hp)+'/'+ltFmt(p.max);ltText(g,hp,W-4-9-hp.length*LTF.w,y,p.stone?'#9a9aa8':LTC.text,LTC.shade)});
     // the enemy, unnamed
     if(!LST.menu&&!nar){ltWin(g,4,wy,px-6,54);ltText(g,'???',13,wy+5,LTC.name,LTC.shade)}
     const m=LST.menu;if(m){const w=mw,rx=13,ry=my+5;ltWin(g,4,my,w,mh);m.rect=[4,ry,w];
@@ -8806,7 +8816,7 @@ function ltUI(g){const W=LST.W,H=LST.H,t=LST.t,oy=ltO()[1],b=LST.box;
       if(!m.dead||Math.floor(t*3)%2){ltHand(g,rx,ry+m.i*12+2+(m.dead?0:Math.round(Math.sin(t*6)*.6)),m.dead?LTC.dim:LTC.gold2)}}}
   // system messages: a band across the dark, hung between two gold rules
   const s=LST.sys;if(s){const lines=ltWrap(s.t,Math.floor((W-24)/LTF.w)),tw=Math.max(...lines.map(l=>l.length))*LTF.w,h=lines.length*12+(s.big?12:6),
-    y=s.small?Math.round(LST.battle?Math.max(30,oy+14):oy+60):Math.round(oy+84),bw=s.big?W:tw+56,x=Math.round(W/2-bw/2);
+    y=s.small?Math.round(LST.battle?Math.max(30,oy+14+(ltNarrow()?9:0)):oy+60):Math.round(oy+84),bw=s.big?W:tw+56,x=Math.round(W/2-bw/2);
     for(let i=0;i<h;i++){g.fillStyle='rgba(8,4,12,'+(s.big?.78:.7)+')';g.fillRect(x,y+i,bw,1)}
     for(const ry of[y-1,y+h]){for(let xx=0;xx<bw;xx++){const d=Math.abs(xx-bw/2)/(bw/2),a=Math.max(0,1-d*d);if(a<=0)continue;g.globalAlpha=a;g.fillStyle=LTC.gold;g.fillRect(x+xx,ry,1,1)}g.globalAlpha=1;
       g.fillStyle=LTC.gold2;g.fillRect(Math.round(W/2),ry-1,1,3);g.fillRect(Math.round(W/2)-1,ry,3,1)}
@@ -8858,6 +8868,11 @@ function ltSfx(k){if(!AC||muted)return;switch(k){
   case'shatter':for(let i=0;i<12;i++)tone(1800+Math.random()*3200,.3,'triangle',.05,900,i*.05);noise(.9,.45,5200);tone(110,1.1,'square',.13,40);break
   case'curse':tone(36,3.6,'sine',.55,30);tone(73,3,'sawtooth',.13,58);noise(.25,.45,1200);break
   case'clunk':noise(.08,.34,1500);tone(180,.14,'square',.11,90);tone(58,.32,'sine',.3,44);break
+  case'latch':tone(2300,.03,'square',.03,1500);tone(320,.09,'triangle',.12,190,.03);break;
+  case'clasp':noise(.09,.3,1400);tone(120,.16,'sine',.3,80);tone(62,.3,'sine',.3,48,.42);tone(62,.3,'sine',.24,48,.95);break;
+  case'shave':noise(1.1,.05,8000);tone(3100,1.1,'sine',.035,1900);break;
+  case'grab':noise(1.2,.3,900);tone(180,1.1,'sawtooth',.08,520);tone(520,1.2,'sine',.08,1320);break;
+  case'miss':noise(.5,.5,1500);tone(95,.9,'sine',.4,38);for(let i=0;i<5;i++)tone(1400+i*330,.35,'triangle',.035,700,i*.04);break;
   case'crack':noise(.35,.4,2400);noise(1.2,.18,600,.05);tone(90,.5,'square',.08,40);break}}
 
 // ---------- ???'s voice: recorded lines (voice/qNN.mp3), matched by the line's text ----------
@@ -8874,5 +8889,101 @@ function voxPlay(text){const v=VOX[text];if(!v||!AC||muted||LST.skip)return null
   voxCur={src,g,until:now+v[1]};src.onended=()=>{if(voxCur&&voxCur.src===src)voxCur=null};return{speak:v[1]}}
 function voxStop(f){const c=voxCur;if(!c||!AC)return;voxCur=null;const now=AC.currentTime;c.g.gain.cancelScheduledValues(now);c.g.gain.setValueAtTime(c.g.gain.value,now);
   c.g.gain.linearRampToValueAtTime(0,now+(f||.1));try{c.src.stop(now+(f||.1)+.05)}catch(e){}}
+
+// ================= Prologue: the hand he reaches for =================
+// STORY.md C01.1. In the last instant he can move he reaches for one of his friends, and the player says which.
+// Three close-ups cut into the scene: two hands meeting, his fingers going hard around nothing, and a shaving of
+// bright metal that stops in the air beside an iron guide. Then a great hand of light reaches after him, and misses.
+// HIS OTHER HAND IS NEVER SHOWN. It had already pulled the release (C21.1), and nobody knows that yet. Do not add it.
+const LH_AT={hero_open:[0,0,211,112,-30],hero_shut:[212,0,198,112,-30],grell:[0,113,255,112,0],tobin:[256,113,242,112,0],ashlow:[0,226,245,112,0],light_open:[246,226,160,160,0],light_shut:[0,387,160,160,0]};
+// where each friend's fingertips end up against his hand: two of Grell's fingers, Tobin's glove, Ashlow's cuff
+const LH_GRIP={grell:[112,12],tobin:[100,6],ashlow:[52,-20]};
+const LH={img:null,ok:false,st:null,tmp:null},LH_ID={grell:'grell',pip:'tobin',ashlow:'ashlow'};
+function lhLoad(){if(LH.img)return LH.p;const i=LH.img=new Image();return LH.p=new Promise(r=>{i.onload=()=>{LH.ok=true;LH.st=stoneOf(i);r()};i.onerror=()=>{LH.img=null;r()};i.src='px/lthands.png'})}
+const lhSpr=(g,n,x,y,k,st)=>{const a=LH_AT[n];g.drawImage(st?LH.st:LH.img,a[0],a[1],a[2],a[3],Math.round(x+a[4]*k),Math.round(y),a[2]*k,a[3]*k)};
+const lhEase=k=>k<=0?0:k>=1?1:1-Math.pow(1-k,3);
+
+// ---- the choice: three friends, no names, and a line of red light that has already found him ----
+const lhFriends=()=>LST.party.filter(q=>!q.hero);
+function lhReach(){return new Promise((res,rej)=>{LST.reach={i:-1,t0:LST.t,res,rej}})}
+function lhPick(i){const r=LST.reach;if(!r||LST.t-r.t0<.3)return;LST.reach=null;ltSfx('ok');r.res(lhFriends()[i])}
+function lhKey(k){const r=LST.reach,n=3;if(k==='arrowleft'||k==='a'||k==='arrowup'||k==='w'){r.i=r.i<0?0:(r.i+n-1)%n;ltSfx('cur')}
+  else if(k==='arrowright'||k==='d'||k==='arrowdown'||k==='s'){r.i=r.i<0?n-1:(r.i+1)%n;ltSfx('cur')}
+  // a key pressed too early only lights somebody up: nobody is chosen by accident
+  else if(k==='enter'||k===' '||k==='z'){if(r.i<0){r.i=1;ltSfx('cur')}else lhPick(r.i)}}
+function lhTap(x,y){const[ox,oy]=ltO();let b=-1,d=24;lhFriends().forEach((q,i)=>{const e=Math.abs(x-(ox+200+q.dx));if(e<d&&y>oy+LT_PY-58&&y<oy+LT_PY+12){d=e;b=i}});if(b>=0){LST.reach.i=b;lhPick(b)}}
+function lhAimDraw(g){const h=LST.party.find(q=>q.hero),t=LST.t;if(LST.aim){g.save();g.globalCompositeOperation='lighter';const k=Math.min(1,(t-LST.aim)/.35),x1=200+(h.dx)*k,y1=64+(LT_PY-18-64)*k;
+    g.globalAlpha=.35+.2*Math.sin(t*23);ltLine(g,200,64,x1,y1,'#a01028',3);g.globalAlpha=.95;ltLine(g,200,64,x1,y1,'#ff5a4a',1);if(k>=1){g.fillStyle='#ffd0c0';g.fillRect(Math.round(x1)-1,Math.round(y1)-1,3,3)}g.restore()}
+  const r=LST.reach;if(!r)return;lhFriends().forEach((q,i)=>{const on=r.i===i,x=200+q.dx,k=.5+.5*Math.sin(t*5+i*1.3);if(on){g.save();g.globalCompositeOperation='lighter';const gl=g.createRadialGradient(x,LT_PY-20,3,x,LT_PY-20,30);gl.addColorStop(0,'rgba(255,205,120,.38)');gl.addColorStop(1,'rgba(255,160,80,0)');g.fillStyle=gl;g.fillRect(x-32,LT_PY-52,64,56);g.restore();ltHeroDraw(g,q)}g.save();g.globalAlpha=on?1:.55+.4*k;g.strokeStyle=on?LTC.gold2:'#cfc4e0';g.lineWidth=1;g.beginPath();g.ellipse(x,LT_PY-1,on?14:11,on?4.5:3.5,0,0,6.283);g.stroke();
+    if(on){const y=LT_PY-52+Math.round(Math.sin(t*6));g.fillStyle=LTC.gold2;g.fillRect(x-3,y,7,1);g.fillRect(x-2,y+1,5,1);g.fillRect(x-1,y+2,3,1);g.fillRect(x,y+3,1,1)}g.restore()})}
+// he throws himself toward them
+async function lhLean(p,q){const a=p.dx,b=q.dx+(q.dx>p.dx?-16:16);for(let i=1;i<=6;i++){p.dx=Math.round(a+(b-a)*lhEase(i/6));await ltWait(.03)}}
+
+// ---- the close-ups ----
+function lhCut(k,o){LST.cut=Object.assign({k,t0:LST.t},o);ltDraw()}
+function lhCutDraw(g){const c=LST.cut,W=LST.W,H=LST.H;g.fillStyle='#050208';g.fillRect(0,0,W,H);if(c.k==='shave')lhShaveDraw(g,LST.t-c.t0);else if(LH.ok)lhHandsDraw(g,c,LST.t-c.t0)}
+function lhHandsDraw(g,c,t){const W=LST.W,H=LST.H,k=W>=500&&H>=240?2:1,PW=Math.min(W,300*k),PH=Math.min(116*k,H-74),px=Math.round((W-PW)/2),py=Math.max(6,Math.round((H-62-PH)/2)),st=c.k==='stone';
+  g.save();g.beginPath();g.rect(px,py,PW,PH);g.clip();
+  const bg=g.createLinearGradient(0,py,0,py+PH);bg.addColorStop(0,st?'#3c3a44':'#3a0c22');bg.addColorStop(.5,st?'#77747e':'#6e1834');bg.addColorStop(1,st?'#26242c':'#1c0818');g.fillStyle=bg;g.fillRect(px,py,PW,PH);
+  // streaks rushing past, until the light takes them
+  if(!st){const R=ltRng(31);for(let i=0;i<34;i++){const y=py+R()*PH,l=(30+R()*90)*k,sp=(160+R()*320)*k,x=px+PW-((R()*(PW+l)+t*sp)%(PW+l));g.globalAlpha=.18+R()*.3;g.fillStyle=R()<.3?'#ff8a6a':'#a83a5a';g.fillRect(Math.round(x),Math.round(y),Math.round(l),k)}g.globalAlpha=1}
+  const f=c.who,[tx,dy]=LH_GRIP[f],hx=px+PW/2-150*k,hy=Math.round(py+PH/2-58*k),sway=st?0:Math.round(Math.sin(t*9)*.6)*k;
+  if(!st){const a=lhEase(t/.62),met=t>.66,sq=met?Math.round(Math.max(0,1-(t-.66)/.18)*2)*k:0;
+    lhSpr(g,f,hx+tx*k+(1-a)*(120*k)+sq+sway,hy+dy*k,k);lhSpr(g,met?'hero_shut':'hero_open',hx-(1-a)*70*k-sq+sway,hy,k);
+    if(met&&t<.95){const e=(t-.66)/.29;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-e)*.8;g.strokeStyle='#ffe0b0';g.lineWidth=k;g.beginPath();g.arc(hx+148*k,hy+58*k,(8+e*46)*k,0,6.283);g.stroke();g.restore()}
+    // the red line, still on him
+    g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.55+.25*Math.sin(t*27);ltLine(g,px+PW*.62,py,hx+58*k,hy+62*k,'#ff4a3a',k);g.restore()}
+  else{const out=lhEase(t/.4);if(t<.42)lhSpr(g,f,hx+tx*k+out*190*k,hy+dy*k,k);lhSpr(g,'hero_shut',hx,hy,k);
+    // stone runs from the cuff to the fingertips
+    const q=Math.max(0,Math.min(1,(t-.35)/.95)),x0=hx-30*k,cut=Math.round(x0+q*200*k);g.save();g.beginPath();g.rect(px,py,Math.max(0,cut-px),PH);g.clip();lhSpr(g,'hero_shut',hx,hy,k,1);g.restore();
+    if(q>0&&q<1){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.5;const e=LH_AT.hero_shut;g.fillStyle='#fff';for(let i=0;i<9;i++)g.fillRect(cut+Math.round((Math.random()-.5)*3*k),hy+Math.round((34+Math.random()*50)*k),k,k);g.restore()}}
+  // the edges fall away into the dark
+  const vg=g.createLinearGradient(px,0,px+PW,0);vg.addColorStop(0,'rgba(5,2,8,.95)');vg.addColorStop(.14,'rgba(5,2,8,0)');vg.addColorStop(.86,'rgba(5,2,8,0)');vg.addColorStop(1,'rgba(5,2,8,.95)');g.fillStyle=vg;g.fillRect(px,py,PW,PH);g.restore();
+  g.fillStyle=LTC.gold;g.fillRect(px,py-2,PW,1);g.fillRect(px,py+PH+1,PW,1)}
+
+// a shaving of bright metal, falling past an iron upright. It turns once, and time catches it.
+const LH_FALL=1.15;
+function lhShaveDraw(g,t){const W=LST.W,H=LST.H,k=H>=240&&W>=300?2:1,cx=Math.round(W/2),gw=30*k,gx=cx-46*k,tt=Math.min(t,LH_FALL),stop=t>=LH_FALL;
+  const bg=g.createRadialGradient(cx+20*k,H*.5,4,cx+20*k,H*.5,170*k);bg.addColorStop(0,'#4a1c38');bg.addColorStop(.5,'#220c20');bg.addColorStop(1,'#0a0410');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // dust, falling with it and stopping with it
+  const R=ltRng(77);for(let i=0;i<46;i++){const x=R()*W,v=(20+R()*70)*k,y=(R()*H+tt*v)%H;g.globalAlpha=.25+R()*.5;g.fillStyle=R()<.4?'#ffd877':'#a08098';g.fillRect(Math.round(x),Math.round(y),k,k)}g.globalAlpha=1;
+  // the guide: one great iron upright, stamped with a rule
+  const IR=['#a6a0b8','#77718a','#5b556d','#4b455c','#3d384c','#332e41','#292536','#1f1b29'];for(let i=0;i<gw;i+=k)g.fillStyle=IR[Math.min(7,Math.floor(i/gw*8))],g.fillRect(gx+i,0,k,H);
+  for(let y=((H*.5)%(7*k))|0,n=0;y<H;y+=7*k,n++){const l=(n%5?5:10)*k;g.fillStyle='#17131f';g.fillRect(gx+gw-l-2*k,y,l,k);g.fillStyle='#8d87a2';g.fillRect(gx+gw-l-2*k,y+k,l,1)}
+  for(const y of[.16,.84]){g.fillStyle='#15111c';g.fillRect(gx+5*k,Math.round(H*y),7*k,7*k);g.fillStyle='#8a849e';g.fillRect(gx+6*k,Math.round(H*y)+k,4*k,3*k)}
+  // over it, only the edge of something heavy
+  const by=Math.max(14,Math.round(H*.5-66*k));g.fillStyle='#0c0812';g.fillRect(gx+gw,0,W,by);g.fillStyle='#3c374b';g.fillRect(gx+gw,by-5*k,W,4*k);g.fillStyle='#efe9ff';g.fillRect(gx+gw,by-k,W,k);g.globalAlpha=.35;g.fillStyle='#ffd877';g.fillRect(gx+gw,by,W,k);g.globalAlpha=1;
+  // the curl
+  const e=tt/LH_FALL,sx=cx+22*k,sy=H*.5-40*k+e*e*56*k,rot=-1.1+e*6.283,P=[],N=420;
+  for(let i=0;i<N;i++){const s=i/N,a=s*14.6+rot,r=(7+s*17)*k,z=Math.sin(a);P.push([z,sx+Math.cos(a)*r,sy+(s-.5)*30*k+z*5*k,a,s])}
+  P.sort((a,b)=>a[0]-b[0]);for(const[z,x,y,a,s]of P){const l=Math.max(0,Math.cos(a-2.2)),h=l>.93,c=z<0?(l>.6?'#8a6a48':'#57405a'):h?'#ffffff':l>.6?'#ffe9b0':l>.25?'#e0b060':l>.05?'#a87c4a':'#6c5060',w=Math.round((s>.98?4:s<.05?5:9)*k);g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y-w/2),k,w);if(z>0){g.fillStyle='#fff6d8';g.fillRect(Math.round(x),Math.round(y-w/2),k,k)}}
+  if(stop){const q=t-LH_FALL;if(q<.6){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=1-q/.6;ltRing(g,sx,sy,(30+q*80)*k,'#ffe8b0');g.restore()}
+    // the whole picture gives a lurch
+    if(q<.12){g.fillStyle='rgba(255,250,235,'+(.5*(1-q/.12)).toFixed(2)+')';g.fillRect(0,0,W,H)}}}
+async function lhShave(){lhCut('shave');ltSfx('shave');await ltWait(LH_FALL);ltSfx('clunk');ltSfx('freeze');await ltWait(1.9);ltCheck();LST.cut=null}
+
+// ---- the hand of light: up from behind the dais, after the last of the four. It misses. ----
+// (always on the right: on the left the iron upright would cut the hand in two)
+function lhThrow(){const hs=LST.party.filter(q=>!q.hero),h=LST.party.find(q=>q.hero),dir={grell:[-1.15,-1],pip:[.7,-1.25],ashlow:[1.2,-.85]};
+  hs.forEach((q,i)=>{const d=dir[q.id];q.fly={t0:LST.t+i*.28,vx:d[0]*175,vy:d[1]*150,vr:(i%2?1:-1)*(2.5+i)}});
+  const side=1,[,oy]=ltO(),gx=200+side*Math.min(80,Math.round(LST.W/2)-48),ty=Math.max(-60,36-oy);
+  h.fly={t0:LST.t+1.15,vr:side*1.7,to:[gx-(200+h.dx),ty-(LT_PY-20)]};LST.grab={t0:LST.t+1.35,x:gx,top:ty+24}}
+// how far he has gone, k seconds after he left: a hard throw that slows, then on and away into the dark
+const lhFlyAt=(f,k)=>{const e=lhEase(k/1.35),d=Math.max(0,k-1.35);return[f.to[0]*e,f.to[1]*e-d*16,Math.max(.12,1-k*.24)]};
+function lhGrabDraw(g){const G=LST.grab,t=G?LST.t-G.t0:-1;if(!G||t<0||!LH.ok||t>3)return;if(!G.s){G.s=1;ltSfx('grab');LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=4}
+  const shut=t>.98;if(shut&&G.s<2){G.s=2;LST.shake=Math.max(LST.shake,4);ltSfx('miss')}
+  const W=LST.W,H=LST.H,[ox,oy]=ltO();if(!LH.tmp)LH.tmp=document.createElement('canvas');const c=LH.tmp;if(c.width!==W||c.height!==H){c.width=W;c.height=H}const q=c.getContext('2d');q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);
+  const up=lhEase(t/1.0),y=oy+150-up*(150-G.top)+(shut?Math.min(12,(t-.98)*16)-14:0),x=ox+G.x-76;lhSpr(q,shut?'light_shut':'light_open',x,y,1);
+  // it stands behind the dais, so the stone hides its wrist
+  q.globalCompositeOperation='destination-out';q.drawImage(ltStage(),0,0);
+  const a=Math.min(1,t*4)*(t>1.7?Math.max(0,1-(t-1.7)/1.0):1);g.save();g.globalCompositeOperation='lighter';
+  const gl=g.createRadialGradient(ox+G.x,y+80,8,ox+G.x,y+80,110);gl.addColorStop(0,'rgba(255,200,100,'+(.34*a).toFixed(3)+')');gl.addColorStop(1,'rgba(160,60,120,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=a*.88;g.drawImage(c,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=a*(.16+.06*Math.sin(LST.t*17));g.drawImage(c,0,0);g.restore()}
+
+// ---- on the dais: the same iron upright, standing behind the four of them, with its blade hung high ----
+function lhGuide(g,ox,oy){const x=ox+116,b=oy+150,C=['#8d87a2','#5f596f','#45405a','#332e44','#221e2e'];g.fillStyle='#1c1828';g.fillRect(x-5,b-3,16,5);g.fillStyle='#5f596f';g.fillRect(x-4,b-4,14,2);for(let i=0;i<5;i++){g.fillStyle=C[i];g.fillRect(x+i,0,1,b-3)}
+  for(let y=b-10;y>0;y-=6){g.fillStyle='#15111c';g.fillRect(x+2,y,2,1)}const y=oy+22;g.fillStyle='#2a2536';g.fillRect(x-3,y-9,22,9);g.fillStyle='#5f596f';g.fillRect(x-3,y-9,22,1);g.fillStyle='#d8d2ea';g.fillRect(x-3,y,22,1)}
+// names are gone from the window: a face, and a smear of light where the word should be
+function lhName(g,p,x,y,on){const ic=ltIcon(p.id);if(ic)g.drawImage(ic,1,0,11,11,x,y+1,11,11);const w={grell:30,hero:36,pip:28,ashlow:38}[p.id],gr=g.createLinearGradient(x+15,0,x+15+w,0),c=p.dead?'120,110,130':on?'255,226,150':'236,224,240';
+  gr.addColorStop(0,'rgba('+c+',0)');gr.addColorStop(.3,'rgba('+c+',.55)');gr.addColorStop(.6,'rgba('+c+',.4)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x+15,y+5,w,4);g.fillRect(x+18,y+4,w-8,6)}
 
 </script></body></html>
