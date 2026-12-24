@@ -163,7 +163,8 @@ function cartPlace(jump){const W=CSC.wagon;if(!W)return;const d=CSC.d,a=cartPos(
   for(const[id,k]of[['cvale',3.4],['cdog',-1.9]]){const n=cnpc(id);if(!n)continue;const q=cartPos(d+k),r=cartPos(d+k+.6);put(n,q[0]+(id==='cdog'?.25:0),q[1],r[0]-q[0],r[1]-q[1])}}
 const CART_BEATS=[[5,()=>story([['narr','Your hand keeps going to your hip, where a leather case ought to be.'],['receipt','There is a damp receipt in your coat. An order for four breakfasts.'],['receipt','On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.']],()=>{flags.receipt=1;toast('KEPT','A damp receipt','gold',4)})],
   [12,()=>cartBark('driver','That shouting is Dunnet, at the mill. He says it\'s rats. It\'s always rats.',7)],
-  [19,()=>cartBark('girl','They left the silver. They took the onions and a box of brass tags.',7)]];
+  [19,()=>cartBark('girl','They left the silver. They took the onions and a box of brass tags.',7)],
+  [23,()=>story([['narr','Something is stuck in the wheel: a stray brass tag, with a pear on it.'],['tock','The little holes say which house has the watch.']],wkTag)]];
 function cartRoll(){const L=leader(),c=cartPos(flags.cartS),q=cartPos(flags.cartS+3),q2=cartPos(flags.cartS+4.4),far=Math.max(Math.abs(L.x-c[0]),Math.abs(L.y-c[1])),ahead=L.y<c[1]-.5;
   if(flags.cartS>=CSC.path.end){if(far<=6)cartArrive();return}
   if(far>7&&!ahead){if(!CSC.bark.wait||CSC.n-CSC.bark.wait>12){CSC.bark.wait=CSC.n;cartBark('driver','No hurry. We\'ll wait.')}return}
@@ -173,8 +174,8 @@ function cartRoll(){const L=leader(),c=cartPos(flags.cartS),q=cartPos(flags.cart
 function cartArrive(){if(!cartRiding()||CSC.arr)return;if(dlg){later(.5,cartArrive);return}CSC.arr=1;travel=null;cutscene='cart';$('toasts').innerHTML='';
   story([['driver','Tumbledown. Mind the king.']],()=>{bigText('THE STOPPED HOUR','#ffd23a','','CHAPTER ONE');SFX.level();later(3,()=>{goMap('town','south');const go=fadeFn;fadeFn=()=>{flags.tut_done=1;if(qs.main==null)qs.main=0;cartClear();go();questTick()}})})}
 // walking into anyone who rides or walks with the cart is only waiting for them to move on
-const cartInWay=n=>!!n&&!!n.def.scene&&cartRiding();
-function cartBump(dx,dy){turnTo(P,dx,dy);const s0=flags.cartS;P.still=1;spend(100);if(flags.cartS===s0&&!CSC.arr)cartBark('driver','After you.');return flags.cartS!==s0}
+const cartInWay=n=>!!n&&!!n.def.scene&&cartRiding()||wkInWay(n);
+function cartBump(dx,dy){if(!cartRiding())return wkBump(dx,dy);turnTo(P,dx,dy);const s0=flags.cartS;P.still=1;spend(100);if(flags.cartS===s0&&!CSC.arr)cartBark('driver','After you.');return flags.cartS!==s0}
 // saves from before the cart was the way in: whoever was still on the old rails is dressed and let go
 function cartMigrate(){if(flags.cart!=null||flags.tut_done||flags.tut==null)return;tutDress(1);tutStone();flags.tut_done=1;if(flags.cellar_done)flags.knot_seen=2;else if(flags.tut>=6)flags.knot_seen=1}
 

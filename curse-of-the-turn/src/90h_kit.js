@@ -106,6 +106,7 @@ function ktSquare(M,f){const r=f.r,C=KTCOVER[r.cover]||{ov:5},dx=f.dx,z0=f.z0,z1
   const R=KTROOF[r.roof||'gable'](M,{x0:x0-xe,x1:x1+xe,z0,z1:zf,H,rise:r.roof==='shed'?r.rise||16:rise,ov,ovz:front?4:undefined,th,tex:r.cover||(r.roof==='flat'||r.roof==='fort'?wall2:'tile'),gtex:r.gtex||wall2,edge:C.edge||wood,ek:C.ek,floor:r.floor});
   if(r.roof==='flat'||r.roof==='fort')0;
   if(front&&rise>=26&&r.gwin!==0){const g=r.gwin||'R';if(add.clock)p3Q(M,'p_clock',[dx0()-8,H+3,zf+.8],[dx0()+8,H+3,zf+.8],[dx0()+8,H+19,zf+.8],[dx0()-8,H+19,zf+.8],{ref:[0,H,zm]});else ktWin(M,'f',zf,dx0(),H+4,g)}
+  if(front&&r.crest)p3Q(M,'cr_'+r.crest,[dx0()-13,H+3,zf+1.4],[dx0()+13,H+3,zf+1.4],[dx0()+13,H+29,zf+1.4],[dx0()-13,H+29,zf+1.4],{ref:[0,H,zm],sh:1.35});// a painted sign set in the gable
   function dx0(){return(x0+x1)/2}
   // windows
   for(const[c,kk]of L)ktWin(M,'f',z1,c,bh+KTWIN[kk].y,kk,{shut:r.shut,box:r.box,wood});

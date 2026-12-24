@@ -590,3 +590,18 @@ Decided 24 December 2026. `STORY.md` C01.1, in `src/97c_lasthand.js`, called fro
 - **The hands** are in `art/px_hands/`, packed by `tools/pack_hands.py` into `px/lthands.png` (24 PixelLab generations). If the picture cannot load, the scene plays without its close-ups.
 
 - **The itch.io zip:** `python3 tools/make_itch.py` builds it into `dist/` (not kept in git), with everything the game fetches. Settings on itch: HTML, "This file will be played in the browser", 1280 x 720, fullscreen button, mobile friendly.
+
+## The Watch: the rest of C01.3
+
+Decided 24 December 2026. All in `src/90n_watch.js`; Nell's lines are in `src/71_npcs.js`.
+
+- **Tumbledown grew only over bare grass.** `WKNEW` lists every new tile, and the page refuses to start if one of them would cover something. The rows in `69_rows.js` are unchanged, and every building, prop, person and tree is where it was. One loose log moved.
+- **New places:** a walled orchard north-west of the inn, the Pear House in the east with a pear in its gable, and a worn track that joins the roads into the watchman's round.
+- **The order:** the tag (in the cart's wheel) → Snout → the girl on the step → the walk → Nell → the register. Nothing is locked: whoever goes straight to Nell can do the walk later.
+- **The walk:** the watchman takes one step for each of yours, always, in the background. Carrying the plate, he waits if you fall behind. **Wait keeps you in step.** He knocks at his own door each time round and never manages it.
+- **The orchard thief** runs for the gap in the wall. Stack the baskets across it first and he has to climb, which takes two turns, so you can catch his hand. You get the striped glove either way; catching him also gives 2 Scrap.
+- **Planted for later, not explained:** "Are you my relief?" and "There used to be two of us on this stretch" (C02, the model in the clock); the penny with two fingers missing (Grell); the tag (`flags.tag`, C03, the lantern on Nell's desk); the glove (C04, the toll).
+- **Flags:** `watch` 1 told, 2 carrying, 3 done; `wi` where he is on his round; `thief` 1 got away, 2 caught; `glove`, `tag`, `penny`, `baskets`.
+- **After the Hour comes home** he is off the round and asleep. Lantern Night (C04) will need him to take the lantern back.
+- **Reading the register takes five hours**, so you come out of the hall at night.
+- **Sprites:** the watchman and his daughter, 29 PixelLab generations.

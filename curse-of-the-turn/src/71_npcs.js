@@ -13,14 +13,20 @@ const NPCS=[
 // ---------------- Tumbledown ----------------
 // Nell in the story; the code keeps her first id so that saves still know her
 {id:'nettle',name:'Nell',map:'hall',x:7,y:4,spr:()=>S.gob[3],wander:1,talk(){const m=Q('main');
+  // the candle: hours into the register (wkRegister, 90n_watch.js)
+  if(!flags.met_nettle&&flags.penny)return{start:'a',
+   a:{who:'narr',t:'Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.',go:'b'},
+   b:{t:'Any of them yours?',o:[['Not yet.','d']]},
+   d:{t:'They\'ll keep. The pump is dry, Bramble can\'t feed anyone, and there are rats under Dunnet\'s mill. Sort out two of those, and we\'ll talk about waking the king.',
+    do:()=>{flags.met_nettle=1;qset('pip',0);qset('stew',0);qset('mill',0);questTick();if(flags.watch>=3)shareXP(14)}}};
   if(!flags.met_nettle)return{start:'a',
-   a:{t:'Another one who MOVES. Good. Sit, don\'t sit, I don\'t care, just listen. I\'m Nell. I\'m running the kingdom. It\'s been three days.',o:[['What happened to the king?','b'],['Who are you, really?','who']]},
-   who:{t:'I paint scenery. Forests, mostly. When the king went grey I was the one holding the list.',go:'b'},
-   b:{t:'Grubnose went Still three days ago, in the middle of the Hour Festival. Mid-speech. Mid-WORD. He\'s standing in the plaza with his mouth open and a turnip in his hand.',o:[['Three days? But the hour never changes.','c']]},
-   c:{t:'Good. You\'re caught up. The sun goes round, the clock doesn\'t. And every day a few more of us go grey. The Mudfoots, at dinner. Old Wick, sweeping. Something is stealing our turns, {cls}.',o:[['How can I help?','d'],['Not my problem.','np']]},
-   np:{t:'Then you\'re the first traveller in two hundred and forty years with somewhere better to be. The door\'s behind you. ...It\'ll still be open when you change your mind.',do:()=>{flags.met_nettle=1}},
-   d:{t:'Tumbledown is barely standing. Pip can\'t fix the well pump, Bramble can\'t feed anyone, and something is breeding rats under Dunnet\'s mill on the Petal Road. Sort out two of those and I\'ll believe you\'re staying. Then we\'ll talk about the king.',
-    do:()=>{flags.met_nettle=1;qset('pip',0);qset('stew',0);qset('mill',0);questTick()}}};
+   a:{t:'I\'m Nell. I paint scenery. I\'ve been running the kingdom for three days.',o:[['Three days? But the hour never changes.','c'],['What happened to the king?','b']]},
+   b:{t:'He was announcing the longest turnip. He\'s in the plaza, grey to the tip of his tongue.',o:[['Three days? But the hour never changes.','c']]},
+   c:{t:'Good. You\'re caught up. Can you cook?',o:[['I\'m looking for some people. Is there a register?','r']]},
+   r:{t:'Relation?',o:[['I don\'t know.','r2']]},
+   r2:{who:'narr',t:'She turns the book round.',go:'r3'},r3:{t:'Then you\'ll have to read the whole thing.',go:'r4'},
+   r4:{who:'narr',t:'You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.',go:'r5'},
+   r5:{t:'Keep it. You\'ll lose your place.',o:[['Read',()=>{wkRegister();return null}]]}};
   if(!flags.nettle_ok)return{start:'a',a:{t:()=>'Two of the three: Pip\'s pump, Bramble\'s stew, the Mill Cellar. You\'ve done '+townDone()+'. '+(townDone()>=2?'...Wait. Two? Already?':'Then come back.'),o:[['That\'s two. Now tell me about the king.','ok',()=>townDone()>=2],['Where do I find them?','w'],['Goodbye',null]]},
    w:{t:'Pip\'s workshop is east of the plaza. Bramble\'s kitchen is south-east, follow the smell of panic. Dunnet\'s mill is down the Petal Road, south of town.',go:'a'},
    ok:{t:'The pump runs, there\'s food... fine. You\'re the real thing. There\'s a shrine in Petalfall Grove, west of town. Sister Ashlow keeps it. She\'s a tiefling, she\'s odd, and she\'s the only one who\'s ever talked about WAKING the Stilled. Find her. Here, for the road.',

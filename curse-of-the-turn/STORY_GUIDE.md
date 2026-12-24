@@ -140,10 +140,11 @@ Flags the story reads back much later. Set them from the first scene, even befor
 |---|---|---|---|
 | Prologue | **Built (24 December 2026).** The choice of hand, no names, the red line, stone fingers, the shaving, the hand of light that misses (`src/97b_lastturn.js`, `src/97c_lasthand.js`) | The same | Done |
 | Waking | **Built (24 December 2026).** The voice, the finger, the cart, the brass fist, the Turn-Stone, the dog, the whip, the trunk, the ride (`src/75b_cart.js`) | The same | Done |
+| The watch | **Built (24 December 2026).** The tag, the orchard thief, the pear house, the walk, the register, the penny (`src/90n_watch.js`) | The same | Done |
 | Mill Cellar | First and required; gives the first gear | One of three optional troubles | Keep the Knot; move the lessons and the gear |
 | Town troubles | Fetch scrap; fetch mushrooms; mill | Pump puzzle; feed two queues; mill | Medium |
-| Nell | Nettle, the king's niece, in the hall | At the register, on the green, in the house with painted doors | Medium: words, a house, a new portrait |
-| Tumbledown map | Plaza, houses, pond | Also the pear house, washing green, Nell's house, orchard, and Rowcross with its bridge | **Large.** The map must not change without the user's go-ahead |
+| Nell | At the register, in the hall | On the green, in the house with painted doors | Medium: a house, a new portrait |
+| Tumbledown map | Plaza, houses, pond, **orchard, pear house, the watch round** | Also the washing green, Nell's house, and Rowcross with its bridge | **Large.** Add only over bare ground; never move what is there |
 | The Grove | 3D, rebuilt | Fits: house, shrine, garden, Dial | Small: Ashlow outside with a feather and mirror; second cup in the window; the shrine glass |
 | Stone garden | Stones walk onto plates while you Wait | Faces turn while you Wait and pass a ribbon of light; one is blind on one side | Medium, on the same map |
 | Sunken Dial | Two floors, the Stilled Knight | A gardener's storm, water you flee then use, the iron scarecrow | Medium |
@@ -179,7 +180,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 1. ~~**Names and years** across the game.~~ Done.
 2. **The memory**: the flags in section 5 and the keepsakes page.
-3. **C01**: ~~the prologue changes, the cart, the ride~~ (built), then the orchard thief, the tag, the register.
+3. ~~**C01**~~ (built).
 4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell.
 5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest.
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.
