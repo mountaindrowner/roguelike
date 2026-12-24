@@ -182,5 +182,5 @@ Flags the story reads back much later. Set them from the first scene, even befor
 2. **The memory**: the flags in section 5 and the keepsakes page.
 3. ~~**C01**~~ (built).
 4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell. *Rowcross, Nell's house, the pump puzzle, the two queues, the mill, the marks on its wall, the change of shift and Tess's clock are built.*
-5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest. *C03: the shrine road (hedge, goat, mirror), Ashlow's house and the stone garden are built.*
+5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest. *C03: the shrine road (hedge, goat, mirror), Ashlow's house, the stone garden and the Sunken Dial are built.*
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.

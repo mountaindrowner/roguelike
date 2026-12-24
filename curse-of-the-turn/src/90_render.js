@@ -51,7 +51,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   for(const w of wisps){if(Math.hypot(w.tx-w.x,w.ty-w.y)<4){let tx,ty,t=0;do{tx=w.home[0]+rr(-4,4);ty=w.home[1]+rr(-3,3);t++}while((!inb(tx,ty)||map[ty][tx]===1)&&t<10);w.tx=TX(tx)+fr()*10;w.ty=TY(ty)-6}
     w.x+=(w.tx-w.x)*real*.35+Math.sin(T*1.3+w.ph)*real*6;w.y+=(w.ty-w.y)*real*.35+Math.cos(T*1.1+w.ph)*real*5}
   const L=leader();if(L){const tx=L.rx*TW+12+(L.face<0?14:-14),ty=L.ry*TH-14+Math.sin(T*2.2)*3;tock.x+=(tx-tock.x)*Math.min(1,real*3);tock.y+=(ty-tock.y)*Math.min(1,real*3)}
-  lifeUpdate(real);cartFrame(real);watchFrame();rwFrame(real);tbFrame(real);swFrame(real);mwFrame(real);sfFrame(real);ckFrame(real);srFrame(real);sgFrame(real);if(eyeT>0)eyeT+=real}
+  lifeUpdate(real);cartFrame(real);watchFrame();rwFrame(real);tbFrame(real);swFrame(real);mwFrame(real);sfFrame(real);ckFrame(real);srFrame(real);sgFrame(real);skFrame(real);if(eyeT>0)eyeT+=real}
 let offX=0,offY=0,hits=[],pvs=[],lastQT=0;
 const frameOf=(a,k=0)=>{if(typeof a==='function')a=a();return Array.isArray(a)?a[Math.floor(T*6+k)%a.length]:a};
 function blit(img,cx,by,flip){if(!img)return;const w=img.width,h=img.height,x=Math.round(cx-w/2),y=Math.round(by-h);if(flip){ctx.save();ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(img,0,0);ctx.restore()}else ctx.drawImage(img,x,y)}

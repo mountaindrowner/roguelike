@@ -336,6 +336,25 @@ An audit of every menu with screenshots (desktop and phone) found these problems
 
 **Phones:** the panel tabs stay on one line. The place name and clock at the top of the HUD are hidden on screens under 480 px: they were clipped to "Tu…", and the banner on entry and the Map tab carry the name.
 
+## The Sunken Dial (C03.3)
+
+*Code: `src/90y_sunk.js`. Three hand-made rooms under the stone garden, ids `sunk#1`, `sunk#2`, `sunk#3`.*
+
+- **It is not a random Knot.** STORY.md gives it a fixed shape (a storm, a tank, a scarecrow), so the rooms are drawn by hand and use the Knot wall kit, camera and music. The old random `dial` Knot is no longer entered from the grove.
+- **The hour repeats.** Each time he goes down, the rooms start again from the same minute of the storm (`skReset`). Nothing saves inside. The state is in `flags.sk`, so the Turn-Stone takes a step back like anywhere else.
+- **Room 1, the Sunken Dial: outrun the water.** The cistern cracks when he first steps off the top terrace. Water takes one row every three actions. The three low walls each hold it for a while. Standing in a wet row puts everyone back at the top and the hour starts over. Nobody is hurt.
+  - Fastest way down is 49 actions. The water reaches the stair at 68. The chest on the last terrace costs about 15 more and can still be had.
+  - Waiting is wrong here on purpose. The garden above taught him to stand still; this room punishes it.
+- **Room 2, the Seedling Tank: wait for the water.** The stair is under a grate on a float chain. The sluice wheel lets the same water in that he just ran from. Five waits fill the tank, the grate lifts, and the seed tray floats up where he can lift it out.
+- **Room 3, the Nursery: the iron scarecrow.** It cannot be fought. Every third action it hooks whoever moved last inside the torn rows: him, or the straw man that slides along the wire on the gust before each strike.
+  - Stand still for the gust and the strike and it hooks the straw man. The chain hauls the roof slats up with it. This is the clean way, and costs nothing.
+  - Or break the oak pulley housing (14 HP) while being hooked for 4 each time. The slats fall. This always works. At 4 HP or less he is thrown clear to the door, not killed.
+  - A red ring marks who it will take. After two hooks Inch says the rule aloud.
+  - Companions wait by the door until the slats are open.
+- **The Wake-Petal.** He sets the tray in the light, two flowers open in a few seconds, and he picks both: one for the king (`flags.wakepetal`), one for the boot (`flags.sparePetal`, for Act V). Ashlow speaks the boot line if she is with him.
+- **After.** The grove door then reads "Quiet down there. The storm has finally finished."
+- **Fixed in testing.** A model's bounds are also its click area, so the scarecrow and the straw man have tight bounds or they cover the bed behind them.
+
 ## Camera: lowered to 30°
 
 - **The camera now sits about 30° above the ground, down from about 49°.** A ground tile is still 24 px wide but now 12 px deep instead of 18 (`TH` in `src/10_core.js`). That is the classic 2:1 low view.
