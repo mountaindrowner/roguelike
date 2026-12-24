@@ -31,7 +31,7 @@ const NPCS=[
   if(!flags.nettle_ok)return{start:'a',a:{t:'Any two. I\'m not fussy.',o:[['Where are they?','w'],['Goodbye',null]]},
    w:{t:'Tobin\'s workshop, east of the plaza. Bramble\'s kitchen, south-east. Dunnet\'s mill, down the Petal Road.',go:'a'}};
   if(!flags.grub_awake)return{start:'a',a:{t:flags.wakepetal?'You have a WAKE-PETAL? Don\'t stand here telling me! The plaza! Go!':'Ashlow\'s shrine is north-west, in the Grove. Past the wolves. If anyone knows how to wake the king, it\'s her.'}};
-  if(!flags.baron_down)return{start:'a',a:{t:'Knuckles Mudgrin. I should have guessed. The Toll Gate on the Petal Road is his front door, and Lieutenant Snag sits on it. Mother Rosecap in the Capwood knows a back way, if you can get her talking. Either way: come back alive.',o:[['Any advice?','adv'],['Goodbye',null]]},
+  if(!flags.baron_down)return{start:'a',a:{t:'Verek Mudgrin. I should have guessed. The Toll Gate on the Petal Road is his front door, and Lieutenant Snag sits on it. Mother Rosecap in the Capwood knows a back way, if you can get her talking. Either way: come back alive.',o:[['Any advice?','adv'],['Goodbye',null]]},
    adv:{t:'Bandits fight in packs, and they love a powder barrel. So do you, if you\'re clever. Push them into each other. And sleep before you go: you\'ll want that Turn-Stone full.',go:null}};
   if(!flags.hour_home)return{start:'a',a:{t:'Is that... the Hour-Stone? Don\'t show ME. Show the king!'}};
   if(!flags.feast_done)return{start:'a',a:{t:'Tonight is Lantern Night. The first in two hundred and forty years. Come to the plaza after dark. I\'ve even combed my ears.'}};
@@ -39,14 +39,8 @@ const NPCS=[
 
 {id:'grub',name:'King Grubnose',map:'town',x:21,y:9,spr:()=>S.king,still:1,stone:()=>!flags.grub_awake,talkStone:1,talk(){
   if(!flags.grub_awake){if(!flags.wakepetal)return{start:'a',a:{who:'narr',t:'King Grubnose, Still. Mouth open mid-word, a turnip raised like a sceptre. Stone has crept over him like frost. His eyes are grey, but they seem to follow you.',go:'b'},b:{who:'tock',t:'The Still ones can hear, you know. Ashlow says so. Probably. Hello, your Majesty! We\'re working on it!'}};
-   return{start:'a',a:{who:'narr',t:'King Grubnose, Still. The Wake-Petal in your pocket has started to glow.',o:[['Use the Wake-Petal','w'],['Not yet',null]]},
-    w:{who:'narr',t:'You lay the petal on the king\'s stone hand. It melts like snow on a warm stove. A crack runs through the grey. Then another.',do:()=>{flags.grub_awake=1;const n=npcs.find(q=>q.id==='grub');if(n){burst(wx(n),wy(n)-10,'#f8cad6',50,140,-20);burst(wx(n),wy(n)-10,'#ccc',30,100);ring(wx(n),wy(n),'#f8cad6',40,3)}SFX.level();shake(5);flash('#fff',.4)},go:'x'},
-    x:{t:'—AND THAT is why the turnip is the NOBLEST of all the vegetables! ...Oh. Oh my. Why is everyone staring? How long were We Still?',o:[['Three days, your Majesty.','y']]},
-    y:{t:'Three DAYS? Then We remember it as if it were a moment ago. Which, for Us, it was. A goblin in a great iron glove stood right there, by the well. And Our Hour-Stone, the heart of Our clock tower, flew down into his fist.',go:'z'},
-    z:{t:'Knuckles Mudgrin. Every time he uses that stone, he takes back a turn. But a turn must come from SOMEWHERE, traveller. It comes from Us. From Tumbledown. That is why We go Still.',go:'z2'},
-    z2:{t:'His keep is east, past the Toll Gate on the Petal Road. Bring Our Hour-Stone home, and We shall throw a Lantern Night such as Tumbledown has not seen in two hundred and forty years! Here: the royal blade. We were never any good with it.',
-     do:()=>{const g=gearPick('w',2);inv.gear.push(g);log('King Grubnose gives you the '+GEAR[g].n+'.','#9cf');shareXP(30);questTick()}}}}
-  if(!flags.hourstone)return{start:'a',a:{t:pick(['Knuckles is east. Mind that glove: when it glows, he can take back the next blow. Make him waste it!','We have been Still for three days and We are STARVING. Has anyone seen Our turnip?','Our people are still going grey. Hurry, traveller. But not TOO much. Sleep. Eat. Hurry after.'])}};
+   return{start:'a',a:{t:'...'}}}   // the waking itself: 90z_king.js
+  if(!flags.hourstone)return{start:'a',a:{t:pick(['Verek is east. Mind that glove: when it glows, he can take back the next blow. Make him waste it!','We have been Still for three days and We are STARVING. Has anyone seen Our turnip?','Our people are still going grey. Hurry, traveller. But not TOO much. Sleep. Eat. Hurry after.'])}};
   if(!flags.hour_home)return{start:'a',a:{t:'Is that... THE HOUR-STONE? Oh, you magnificent walker. Come. Come! It belongs at the top of Our tower.',o:[['Give him the Hour-Stone','g']]},
    g:{who:'narr',t:'Grubnose climbs the clock tower with the stone held over his head like a turnip at harvest. There is a click, very small. Then a TOCK, very large.',do:()=>{flags.hour_home=1;SFX.level();shake(10);flash('#ffd23a',.5);bigText('THE CLOCK STRIKES','#ffd23a','For the first time in two hundred and forty years');for(const n of npcs)if(n.def.villager){burst(wx(n),wy(n)-8,'#ccc',24,90)}},go:'h'},
    h:{t:'The Still ones are waking! Wick! Dimble! The Mudfoots will be furious they missed dinner. Traveller... tonight. Tonight is LANTERN NIGHT! Come to the plaza when the sun goes down.',do:()=>{shareXP(60);questTick()}}};
@@ -66,7 +60,7 @@ const NPCS=[
   return{start:'a',a:{t:pick(['Fennel\'s Far-Flung Goods! Cursed or not, coin is coin.','Ah, a walker! Walkers buy things. Statues never do.','Everything is fragile. Everything is a bargain.']),o:[['Buy','shop'],['Sell materials','sell'],['Heard any rumours?','r'],['Goodbye',null]]},
    shop:shopNode('a',wares,'Take a look. Equip gear from the party screen (press I).'),
    sell:{t:'Petals, scrap, ore, capcaps. I buy it all, at a fair price for me.',o:[...Object.keys(MAT).map(k=>[()=>'Sell 1 '+MAT[k][0]+' (have '+(inv.mat[k]||0)+') · '+(k==='wisp'?8:k==='ore'?5:3)+' gold',()=>{if(!has(k,1)){SFX.deny();return'sell'}inv.mat[k]--;const g=k==='wisp'?8:k==='ore'?5:3;inv.gold+=g;SFX.coin(1);return'sell'},()=>has(k,1)]),['Done','a']]},
-   r:{t:()=>pick(['They say Knuckles Mudgrin can take back a punch. Hit him with something small first, I say.','The Capwood rot is spreading. Grey mushrooms, grey frogs. Grey ME, if it gets to my tent.','Wolves in the Grove travel in packs. Wake one, wake them all.','Dunnet the miller hasn\'t slept in a week. Rats, he says. I say he drinks too much tea.','There\'s a Champion bandit on the Petal Road. Glowing gold, can\'t miss him. The notice board has a bounty on him.']),go:'a'}}}},
+   r:{t:()=>pick(['They say Verek Mudgrin can take back a punch. Hit him with something small first, I say.','The Capwood rot is spreading. Grey mushrooms, grey frogs. Grey ME, if it gets to my tent.','Wolves in the Grove travel in packs. Wake one, wake them all.','Dunnet the miller hasn\'t slept in a week. Rats, he says. I say he drinks too much tea.','There\'s a Champion bandit on the Petal Road. Glowing gold, can\'t miss him. The notice board has a bounty on him.']),go:'a'}}}},
 
 {id:'snout',name:'Snout',map:'town',x:24,y:29,spr:()=>S.gob[5],wander:1,talk(){
   return{start:'a',a:{t:isNight()?'Lanterns are lit. Wolves come closer at night. Things see you from less far away... no, wait, they see you from FURTHER away. One of those.':pick(['Halt! Who goes... oh, it\'s you. Carry on, hero.','I\'m on guard. I\'ve been on guard for three days. Nobody remembered to change the rota.','South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he\'s a statue right now.']),
@@ -122,7 +116,7 @@ const NPCS=[
 
 // ---------------- the Capwood ----------------
 {id:'rosecap',name:'Mother Rosecap',map:'capwood',x:23,y:5,spr:()=>ROSECAP_BIG,still:1,talk(){
-  if(!flags.rot_done)return{start:'a',a:{t:'Hmmmmm. A walker. Slow down, little walker. Everything you do... the forest has to do too.',o:[['What is the grey rot?','r'],['I need a way into Knuckle\'s Keep.','k'],['Goodbye',null]]},
+  if(!flags.rot_done)return{start:'a',a:{t:'Hmmmmm. A walker. Slow down, little walker. Everything you do... the forest has to do too.',o:[['What is the grey rot?','r'],['I need a way into Mudgrin\'s Keep.','k'],['Goodbye',null]]},
    r:{t:'Stillness... with roots. It comes from below. From a crack in the hour, south-east of here. A mother of grey spores lives at the bottom. Everything she breathes on stops. Even me, a little. Even me.',go:'q'},
    k:{t:'The roots south of my ring lead to the bandit keep. A back door. But the rot has made my roots grey and deaf. They will not hear me ask.',go:'q'},
    q:{t:'End the Rot Mother, little walker. Then I will ask the roots to part.',do:()=>qset('rot',0)}};
@@ -133,11 +127,11 @@ const NPCS=[
    w:{t:'Moss. Moss listens to the forest. The forest has been saying "ow" for a long time.',go:'a'},
    j:{t:'Mm. Yes. The rot hurt Moss\'s friends. Moss will walk with you. Moss is slow. Moss is also a bear, sometimes.',do:()=>{later(.3,()=>{const n=npcs.find(q=>q.id==='moss');if(n)n.gone=1;joinParty('moss')});qset('rot',0)}}}}},
 
-// ---------------- Knuckle's Keep ----------------
+// ---------------- Mudgrin's Keep ----------------
 {id:'grell',name:'Grell',map:'keep',x:9,y:27,when:()=>!flags.joined_grell,spr:()=>look('orc'),still:1,talk(){
   return{start:'a',a:{t:'You\'re not a bandit. Bandits don\'t look scared AND determined. Get me out of here, and I\'ll break whatever you point at.',o:[['Why are you locked up?','w'],['Break the lock','b']]},
-   w:{t:'Knuckles told me to take the toll off a family of goblins. Kids. I took his toll-box and threw it in the river instead. He wanted me to go Still in here. I\'m too angry to go Still.',go:'a'},
-   b:{t:'CLANG. Ha! Right. Where\'s Knuckles? I want to have a WORD. Several words. Mostly with my fists.',do:()=>{SFX.crash();shake(4);qset('grell',1);later(.3,()=>{const n=npcs.find(q=>q.id==='grell');if(n)n.gone=1;joinParty('grell')})}}}}},
+   w:{t:'Verek told me to take the toll off a family of goblins. Kids. I took his toll-box and threw it in the river instead. He wanted me to go Still in here. I\'m too angry to go Still.',go:'a'},
+   b:{t:'CLANG. Ha! Right. Where\'s Verek? I want to have a WORD. Several words. Mostly with my fists.',do:()=>{SFX.crash();shake(4);qset('grell',1);later(.3,()=>{const n=npcs.find(q=>q.id==='grell');if(n)n.gone=1;joinParty('grell')})}}}}},
 
 // ---------------- travellers: folk from beyond the valley, stranded when the Hour stopped ----------------
 {id:'lark',name:'Lark',map:'inn',x:9,y:8,spr:()=>look('ranger'),wander:1,talk(){

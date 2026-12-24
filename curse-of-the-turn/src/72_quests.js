@@ -9,17 +9,17 @@ const QUESTS={
   {t:()=>flags.met_ashlow?'Hear Sister Ashlow out, in her house by the shrine.':'Find Sister Ashlow in Petalfall Grove, west of town.',auto:()=>flags.ashTold||flags.joined_ashlow},
   {t:'In the walled garden, get the three stone faces to look at one another. They turn when you WAIT (Space).',auto:()=>flags.stones_done},
   {t:'Find the Wake-Petal at the bottom of the Sunken Dial, under the garden.',auto:()=>flags.wakepetal},
-  {t:'Use the Wake-Petal on King Grubnose, Still in the plaza.',auto:()=>flags.grub_awake},
-  {t:'Reach Knuckle\'s Keep: break through the Toll Gate on the Petal Road, or ask the Capwood for a back way.',auto:()=>flags.keep_seen},
-  {t:'Get past the Tolling Gate and find Knuckles Mudgrin.',auto:()=>flags.baron_met},
-  {t:'Defeat Knuckles Mudgrin. When his gauntlet glows, he will undo the next hit he takes: bait it.',auto:()=>flags.baron_down},
+  {t:()=>flags.hm===1?'Go up to the King\'s Hall. Nell has the king by the elbow.':'Lay the Wake-Petal on King Grubnose\'s hand, in the plaza.',auto:()=>hmDone()},
+  {t:'Reach Mudgrin\'s Keep: break through the Toll Gate on the Petal Road, or ask the Capwood for a back way.',auto:()=>flags.keep_seen},
+  {t:'Get past the Tolling Gate and find Verek Mudgrin.',auto:()=>flags.baron_met},
+  {t:'Defeat Verek Mudgrin. When his gauntlet glows, he will undo the next hit he takes: bait it.',auto:()=>flags.baron_down},
   {t:'Bring the Hour-Stone home to King Grubnose.',auto:()=>flags.hour_home},
   {t:'Lantern Night: be in the plaza after dark. (Marigold at the inn can let you rest until evening.)',auto:()=>flags.feast_done},
   {t:'Chapter One is done. The well has opened onto the Mistlands. Finish your errands: Chapter Two waits below.'}]},
  goat:{n:'Turnip Is Missing',st:[{t:'Find Pebble\'s goat, Turnip, somewhere in Petalfall Grove.'},{t:'Turnip went home. Tell Pebble.'},{t:'Pebble and Turnip are together again.'}]},
  tin:{n:'Time in a Jar',st:[{t:()=>'Catch 3 Wisp-lights for Professor Tinwhistle: click a wisp when it drifts within 2 tiles. ('+(inv.mat.wisp||0)+'/3)',auto:()=>has('wisp',3)},{t:'Bring the Wisp-lights to Tinwhistle at the inn.'},{t:'Tinwhistle has his wisps, and you have a chronologist.'}]},
  rot:{n:'The Grey Rot',st:[{t:'End the Rot Mother at the bottom of the Rot Below (south-east Capwood).',auto:()=>flags.rot_done},{t:'Tell Mother Rosecap the rot is gone.'},{t:'The Capwood is healing, and its roots have parted.'}]},
- grell:{n:'The Prisoner',st:[{t:'Someone is locked in a cell in Knuckle\'s Keep.'},{t:'Grell is free, and angry at the right people.'}]}};
+ grell:{n:'The Prisoner',st:[{t:'Someone is locked in a cell in Mudgrin\'s Keep.'},{t:'Grell is free, and angry at the right people.'}]}};
 let questBusy=false;
 function questTick(){if(questBusy||!inv)return;questBusy=true;try{
   for(const id in qs){const q=QUESTS[id];if(!q)continue;let g=0;while(qs[id]<q.st.length-1&&q.st[qs[id]].auto&&q.st[qs[id]].auto()&&g++<20){qs[id]++;
@@ -41,15 +41,15 @@ function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT K
     later(.4,()=>story([['baron','So YOU\'RE the one who keeps moving. Do you know what this is? An HOUR. A whole hour, in my fist. And every hour I take back, I keep.'],
      ['baron','You know what that makes me? The only goblin in the world with time to spare. BOYS! Somebody\'s come for my stone!'],
      ['tock','When that gauntlet glows blue, he can take back the very next hit he takes! Make him waste it on something small, then hit him with the big stuff!']]))}}
-SPEAK.baron={name:'Knuckles Mudgrin',img:()=>BARON[0],tint:'#7ae8ff'};
+SPEAK.baron={name:'Baron Verek Mudgrin',img:()=>BARON[0],tint:'#7ae8ff'};
 function bossDown(m){
-  if(m.k==='snag'){flags.snag_down=1;later(.8,()=>{story([['narr','Lieutenant Snag sits down heavily in the road.'],['snag','Tell... Knuckles... I quit. And tell him the toll was MY idea. He never thought of anything.']],()=>{if(cur.sync)cur.sync();bigText('THE TOLL GATE IS OPEN','#ffd23a','The road east leads to Knuckle\'s Keep')})});questTick()}
+  if(m.k==='snag'){flags.snag_down=1;later(.8,()=>{story([['narr','Lieutenant Snag sits down heavily in the road.'],['snag','Tell... Verek... I quit. And tell him the toll was MY idea. He never thought of anything.']],()=>{if(cur.sync)cur.sync();bigText('THE TOLL GATE IS OPEN','#ffd23a','The road east leads to Mudgrin\'s Keep')})});questTick()}
   if(m.k==='rotmother'){flags.rot_done=1;later(.6,()=>{bigText('THE ROT IS ENDED','#9aff9a','The Capwood breathes again');tockSay('Did you feel that? The whole forest just... exhaled. Go and tell Mother Rosecap!')});questTick()}
   if(m.k==='baron'){flags.baron_down=1;flags.hourstone=1;inv.gear.push('gauntlet');for(const o of mons.slice())if(!o.dead&&!o.obj)killMon(o,.2);
     later(.6,()=>story([['baron','No... no, wait, I can take it back, I can TAKE IT BACK...'],
      ['narr','He squeezes the gauntlet. Nothing happens. The Hour-Stone pops out of it and rolls to your feet, glowing like a small morning.'],
      ['baron','I only wanted more turns than everybody else...'],
-     ['narr','Knuckles Mudgrin sits down on his throne. Grey creeps up his boots, slowly, the way it crept over everyone he stole from. He does not try to stop it.'],
+     ['narr','Verek Mudgrin sits down on his throne. Grey creeps up his boots, slowly, the way it crept over everyone he stole from. He does not try to stop it.'],
      ['tock','We got it. The Hour-Stone. Let\'s take it home.']],()=>{bigText('THE HOUR-STONE','#ffd23a','Bring it home to Tumbledown');SFX.level();questTick()}))}}
 SPEAK.snag={name:'Lieutenant Snag',img:()=>MS.bandit[0]};
 // the gauntlet: every few of his turns it glows, and the next hit he takes, he takes back

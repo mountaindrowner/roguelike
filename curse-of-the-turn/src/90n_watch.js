@@ -93,7 +93,8 @@ function wkWalk(){const w=wkNpc('watchman');if(!w)return;const L=leader(),go=wkW
     if(go&&!flags.knockseen){flags.knockseen=1;travel=null;cutscene='watch';later(.9,()=>{cutscene=null;story([['narr','He lifts a hand to knock.'],['narr','The lantern pulls him gently on.']])})}return}
   const j=(i+1)%N,[x,y]=WKPATH[j];if(heroAt(x,y)&&go&&WK.follow){const ox=w.x,oy=w.y;wkMove(w,x,y);turnTo(L,ox-L.x,oy-L.y);L.x=ox;L.y=oy;L.step^=1;fov()}// stand still in his way and he goes round you
   else if(heroAt(x,y)){WK.wait=(WK.wait||0)+1;if(WK.wait===3)cartBark('watchman','Mind the lantern.',4);return}
-  else{WK.wait=0;const o=npcAt(x,y);if(o&&o!==w){if(o.def.still)return;const ox=w.x,oy=w.y;wkMove(w,x,y);wkMove(o,ox,oy)}else{const ox=w.x,oy=w.y;wkMove(w,x,y);
+  else{WK.wait=0;const o=npcAt(x,y);if(o&&o!==w){if(o.def.still){// somebody is standing in the lane (a queue): he goes round them
+      if(!go)for(let s=2;s<=5;s++){const k=(i+s)%N,[ax,ay]=WKPATH[k];if(!entAt(ax,ay)&&!solid(ax,ay)){wkMove(w,ax,ay);flags.wi=k;WK.knock=0;break}}return}const ox=w.x,oy=w.y;wkMove(w,x,y);wkMove(o,ox,oy)}else{const ox=w.x,oy=w.y;wkMove(w,x,y);
     // Wait, or walk into him, and you fall into step behind
     if(go&&WK.follow&&(L.x!==ox||L.y!==oy)){const D=bfs(ox,oy,true);let b=null,v=D[L.y][L.x];if(v<8)for(const[dx,dy]of D4){const a=L.x+dx,c=L.y+dy;if(inb(a,c)&&D[c][a]<v&&!solid(a,c)&&!entAt(a,c)){v=D[c][a];b=[dx,dy]}}if(b){L.lx=L.ly=0;turnTo(L,b[0],b[1]);L.x+=b[0];L.y+=b[1];L.step^=1;SFX.step(surfAt(L.x,L.y),L.step);fov()}}}}
   flags.wi=j;if(j!==WKDOOR)WK.knock=0;if(!go)return;

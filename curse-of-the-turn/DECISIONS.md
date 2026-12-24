@@ -355,6 +355,21 @@ An audit of every menu with screenshots (desktop and phone) found these problems
 - **After.** The grove door then reads "Quiet down there. The storm has finally finished."
 - **Fixed in testing.** A model's bounds are also its click area, so the scarecrow and the straw man have tight bounds or they cover the bed behind them.
 
+## His Majesty resumes (C03.3)
+
+*Code: `src/90z_king.js`. `flags.hm`: 1 he is awake and the hall scene is still to play, 2 he has gone down the hill.*
+
+- **The waking is a scene, not a speech.** The old king explained the plot for four boxes. Now he says "...ip.", looks round, reaches for the other thirty-nine minutes, and Nell takes his elbow. Sixteen short lines in all, across three places.
+- **Nell has a desk.** A new prop in the hall, left of the thrones, opposite her list. It is placed on load; the hall's rows are untouched. The scene changes what is on it: the permit, the page turned over, the relief lantern, the pear tag, and his sash left over the corner afterwards.
+- **The names are shown, not read out.** When he turns the permit over, the back of the page comes up on screen in his hand: five children's names, and "the small one (ask Bramble)". The names are ours; STORY.md only says he wrote them.
+- **One cut down the hill.** The camera goes to the pear house. The watchman leans a step toward his own door and the lantern takes him on. This is the proof that the tag alone relieves nobody while the Hour-Stone is gone.
+- **The king walks the watch.** After the scene he is one step behind the watchman, all the way round, until the Hour-Stone comes home. He can be talked to on the move. In old saves where he was already awake he stays in the plaza.
+- **Nell hands over the blade** and points east. The reward and the next objective are unchanged.
+- **If the game is closed mid-scene**, the hall part starts again on the next visit; from the plaza the king's square says "Nell has him by the elbow" and takes him there.
+- **The baron's name.** Every "Knuckles" in the game's text is now Verek, and "Knuckle's Keep" is Mudgrin's Keep (STORY_GUIDE section 3).
+- **Fixed on the way.** The watchman used to stop for good behind the stew queue. He now steps round anybody standing in his lane.
+- **A rule for scenes.** Never send a walker to a part-tile with `sfGo`: it leaves him at a fraction, and the drawing fails on the next frame. A lean is done with `HMS.lean` instead, which moves only where he is drawn.
+
 ## Camera: lowered to 30°
 
 - **The camera now sits about 30° above the ground, down from about 49°.** A ground tile is still 24 px wide but now 12 px deep instead of 18 (`TH` in `src/10_core.js`). That is the classic 2:1 low view.

@@ -6,7 +6,7 @@ const MD={
  slime:{n:'Bog Slime',hp:9,atk:3,def:0,xp:3,spd:90,split:1,col:'#4ac0a8',weak:['fire'],res:['blunt'],d:'Splits in two when it dies.'},
  mslime:{n:'Slimelet',hp:3,atk:2,def:0,xp:1,spd:110,col:'#4ac0a8',weak:['fire'],d:'A small angry piece of slime.'},
  spore:{n:'Sporeling',hp:11,atk:3,def:1,xp:4,spd:80,tele:'burst',col:'#d86a9a',weak:['fire'],d:'Puffs poison over every tile around it. Hurts its friends too.'},
- bandit:{n:'Mudgrin Cutthroat',hp:10,atk:4,def:1,xp:5,spd:100,tele:'lunge',col:'#6ea842',d:'One of Knuckles\' bandits. Lunges two tiles in a straight line.'},
+ bandit:{n:'Mudgrin Cutthroat',hp:10,atk:4,def:1,xp:5,spd:100,tele:'lunge',col:'#6ea842',d:'One of Verek\'s bandits. Lunges two tiles in a straight line.'},
  slinger:{n:'Mudgrin Slinger',hp:8,atk:4,def:0,xp:5,spd:100,tele:'shot',col:'#8ab842',spr:'bandit',d:'Aims a sling stone down a line. It hits the first thing in its way.'},
  archer:{n:'Bone Archer',hp:8,atk:5,def:0,xp:6,spd:100,tele:'shot',col:'#e8e0c8',weak:['blunt'],res:['pierce'],d:'Aims down a line. The arrow hits the first thing in its way.'},
  skel:{n:'Skeleton',hp:15,atk:6,def:2,xp:8,spd:100,col:'#e8e0c8',weak:['blunt'],res:['pierce'],d:'Slow to die. Smash it.'},
@@ -15,9 +15,9 @@ const MD={
  brute:{n:'Ogre Brute',hp:28,atk:7,def:3,xp:14,spd:75,tele:'pound',col:'#7a9a5e',res:['slash'],d:'Slow. Winds up a ground pound that hits and shoves all four sides.'},
  imp:{n:'Ember Imp',hp:9,atk:5,def:0,xp:6,spd:130,erratic:1,col:'#ff7a20',fly:1,imm:['fire'],d:'Fast and erratic. Fire does nothing to it.'},
  mimic:{n:'Mimic',hp:22,atk:7,def:2,xp:20,spd:100,col:'#a07446',d:'It was never a chest.'},
- snag:{n:'Lieutenant Snag',hp:34,atk:6,def:2,xp:30,spd:110,tele:'lunge',col:'#c8d842',spr:'bandit',d:'Knuckles\' second. Lunges, and hates his boss more than he hates you.'},
+ snag:{n:'Lieutenant Snag',hp:34,atk:6,def:2,xp:30,spd:110,tele:'lunge',col:'#c8d842',spr:'bandit',d:'Verek\'s second. Lunges, and hates his boss more than he hates you.'},
  rotmother:{n:'The Rot Mother',hp:90,atk:6,def:2,xp:60,spd:80,boss:1,col:'#9a9a7a',spr:'rotmother',tele:'burst',res:['nature'],weak:['fire'],d:'The grey heart of the rot. Puffs spores all around her and calls slimes. Too big to push.'},
- baron:{n:'Knuckles Mudgrin',hp:130,atk:8,def:2,xp:0,spd:100,boss:1,col:'#7ae8ff',spr:'baron',tele:'pound',d:'The Bandit Baron. His gauntlet holds the stolen Hour-Stone: once, he can take back a turn. Too big to push.'},
+ baron:{n:'Baron Verek Mudgrin',hp:130,atk:8,def:2,xp:0,spd:100,boss:1,col:'#7ae8ff',spr:'baron',tele:'pound',d:'The Bandit Baron. His gauntlet holds the stolen Hour-Stone: once, he can take back a turn. Too big to push.'},
  barrel:{n:'Powder Barrel',hp:1,atk:0,def:0,xp:0,spd:0,obj:1,col:'#a07446',d:'Explodes in a 3x3 blast when hit, pushed into something, or burned. Chains into other barrels.'},
  turret:{n:'Clockwork Turret',hp:10,atk:3,def:1,xp:0,spd:0,obj:1,ally:1,col:'#c49c42',d:'Tobin\'s turret. Shoots the nearest enemy in sight each turn.'}};
 MS.rotmother=bigShroom('#8a8a76','#5e5e4e','#b8b8a4',34);
@@ -78,7 +78,7 @@ const COMP={
  pip:{hid:'dwarf',name:'Tobin',tag:'tinkerer of Tumbledown'},
  ashlow:{hid:'tiefling',name:'Sister Ashlow',tag:'keeper of the Petal Shrine'},
  moss:{hid:'firbolg',name:'Moss',tag:'druid of the Capwood'},
- grell:{hid:'orc',name:'Grell',tag:'prisoner of Knuckle\'s Keep'},
+ grell:{hid:'orc',name:'Grell',tag:'prisoner of Mudgrin\'s Keep'},
  tin:{hid:'gnome',name:'Professor Tinwhistle',tag:'scholar of the Sun-Clock'}};
 
 // ================= things you carry =================
@@ -123,7 +123,7 @@ const GEAR={
  hidecoat:{n:'Hide Coat',slot:'armor',wt:'medium',ic:'🧥',mod:{def:2,dodge:.02},price:70,d:'+2 defense, +2% dodge. Boar hide, oiled.'},
  nightleathers:{n:'Night Leathers',slot:'armor',wt:'light',ic:'🧥',mod:{def:1,dodge:.06},price:70,d:'+1 defense, +6% dodge. They do not creak.'},
  wardedrobe:{n:'Warded Robe',slot:'armor',wt:'robe',ic:'🧥',mod:{def:2,cdRate:.05},price:70,d:'+2 defense, cooldowns tick 5% faster. Runes stitched inside the hem.'},
- gauntlet:{n:'Hour Gauntlet',slot:'charm',ic:'🧤',mod:{crit:.1,atk:1},price:0,d:'+1 attack, +10% crit. Knuckles\' gauntlet, with its stone taken out.'}};
+ gauntlet:{n:'Hour Gauntlet',slot:'charm',ic:'🧤',mod:{crit:.1,atk:1},price:0,d:'+1 attack, +10% crit. Verek\'s gauntlet, with its stone taken out.'}};
 // Tobin's workbench
 const RECIPES=[
  {id:'pot',n:'Potion',out:['pot',1],need:{capcap:2,petal:1}},
