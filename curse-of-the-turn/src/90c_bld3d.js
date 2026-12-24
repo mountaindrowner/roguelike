@@ -383,7 +383,11 @@ function b3Place(M,x,z,rot,dye){if(!M)return null;const c=Math.cos(rot||0),s=Mat
 function b3Each(I,fn,still){const{pt}=I.mesh,[x,z,c,s]=I.at;for(let k=0;k<pt.length;k+=3){const a=pt[k]/B3Q,b=pt[k+2]/B3Q;fn(x+a*c+b*s,pt[k+1]/B3Q,z-a*s+b*c)}if(I.vx&&!still)for(const p of I.vx)fn(x+p[0]*c+p[2]*s,p[1],z-p[0]*s+p[2]*c)}
 // shapes no place has used since the one before last are let go
 B3.gen=0;function b3Sweep(){B3.gen++;if(!B3.gl)return;for(const[k,M]of B3.mesh)if(M.gen<B3.gen-2){B3.gl.deleteBuffer(M.vb);B3.gl.deleteBuffer(M.ib);if(M.dvb){B3.gl.deleteBuffer(M.dvb);B3.gl.deleteBuffer(M.dib)}B3.mesh.delete(k)}}
+// a house turned to face east (rot 1) or west (rot -1): on the map `w` is then how deep it goes back, and `dep` how wide its front is
+function b3Turned(b,kind,fn){const k=B3.k,s=b.rot>0?1:-1,hw=b.dep*TH*k/2,f={cx:0,dx:0,x0:-hw+3,x1:hw-3,z1:-3,z0:-b.wt*TW+4,flip:0,r:b.r};
+  const I=b3Place(b3Mesh([kind,b.dep,f.z0,0,0,b.r?ktKey(b.r):''].join('|'),fn,f),(s>0?b.x0+b.wt:b.x0)*TW,(b.y0+b.dep/2)*TH*k,s*Math.PI/2,b3Dyes(b.dye||b.r&&b.r.dye));if(I)I.mid=b.px;return I}
 function b3Model(b){const kind=b3Kind(b),fn=B3KIND[kind];if(!fn)return null;
+  if(b.rot)return b3Turned(b,kind,fn);
   const k=B3.k,z=(b.y+1)*TH*k,f={cx:0,dx:TX(b.x)+(b.ddx||0)-b.px,x0:-b.wt*TW/2+3,x1:b.wt*TW/2-3,z1:-3,z0:b.y0*TH*k+4-z,flip:(b.x+b.y)%2,r:b.r};
   return b3Place(b3Mesh([kind,b.wt,f.z0,f.dx,kind==='cottage'?f.flip:0,b.r?ktKey(b.r):''].join('|'),fn,f),b.px,z,0,b3Dyes(b.dye||b.r&&b.r.dye))}
 // ---- dyes: paint a shape's materials another colour as it is drawn; no new picture is made ----
@@ -403,7 +407,7 @@ function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn
 
 // ---------- the flat camera's picture of a model: drawn once, straight on ----------
 // a straight-on picture of a standing model, `z` pixels to one of the game's: at least down to `by`, and even about its middle
-function b3Shot(I,by,pad,z,Lt){const sp=B3.sp,cx=I.at[0];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;b3Each(I,(x,h,z)=>{const Y=z*sp-h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,Y);y1=Math.max(y1,Y)},I.hub?1:0);if(I.dyn&&!I.hub)b3Dyn(I);// the mill's sails are drawn over its picture by the mill itself
+function b3Shot(I,by,pad,z,Lt){const sp=B3.sp,cx=I.mid!=null?I.mid:I.at[0];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;b3Each(I,(x,h,z)=>{const Y=z*sp-h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,Y);y1=Math.max(y1,Y)},I.hub?1:0);if(I.dyn&&!I.hub)b3Dyn(I);// the mill's sails are drawn over its picture by the mill itself
   const hw=Math.ceil(Math.max(cx-x0,x1-cx))+2,W=hw*2,bot=Math.max(by,Math.ceil(y1)+1),H=Math.ceil(bot-y0)+2,ox=cx-hw,oy=bot-H;if(!(W>0&&W<1200&&H<1200))return null;
   const gl=B3.gl,c=B3.cv,cW=c.width,cH=c.height;if(GX.ok)gxLend(null);c.width=W*z;c.height=H*z;gl.viewport(0,0,W*z,H*z);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   b3SetLight(Lt||B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,I.at[1],sp,B3.cp);gl.uniform2f(B3.L.uV,W,H);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(I);

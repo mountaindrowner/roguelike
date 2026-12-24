@@ -144,7 +144,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 | Mill Cellar | First and required; gives the first gear | One of three optional troubles | Keep the Knot; move the lessons and the gear |
 | Town troubles | Fetch scrap; fetch mushrooms; mill | Pump puzzle; feed two queues; mill | Medium |
 | Nell | At the register, in the hall | On the green, in the house with painted doors | Medium: a house, a new portrait |
-| Tumbledown map | Plaza, houses, pond, **orchard, pear house, the watch round** | Also the washing green, Nell's house, and Rowcross with its bridge | **Large.** Add only over bare ground; never move what is there |
+| Tumbledown map | Plaza, houses, pond, **orchard, pear house, the watch round** | **Built:** washing green, Nell's house, and Rowcross (its own place, down the steps in the far meadow) | Done. Add only over bare ground; never move what is there |
 | The Grove | 3D, rebuilt | Fits: house, shrine, garden, Dial | Small: Ashlow outside with a feather and mirror; second cup in the window; the shrine glass |
 | Stone garden | Stones walk onto plates while you Wait | Faces turn while you Wait and pass a ribbon of light; one is blind on one side | Medium, on the same map |
 | Sunken Dial | Two floors, the Stilled Knight | A gardener's storm, water you flee then use, the iron scarecrow | Medium |
@@ -181,6 +181,6 @@ Flags the story reads back much later. Set them from the first scene, even befor
 1. ~~**Names and years** across the game.~~ Done.
 2. **The memory**: the flags in section 5 and the keepsakes page.
 3. ~~**C01**~~ (built).
-4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell.
+4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell. *Rowcross and Nell's house are built. Left: the pump puzzle, the two queues, the mill as a choice, the marks on the mill wall.*
 5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest.
 6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.

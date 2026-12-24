@@ -63,7 +63,7 @@ function thingAt(x,y){if(!inb(x,y))return null;
   const h=heroAt(x,y);if(h)return{t:'hero',h};const m=monAt(x,y);if(m&&vis[y][x])return{t:'mon',m};const n=npcAt(x,y);if(n&&seen[y][x])return{t:'npc',n};
   const it=itemAt(x,y);if(it&&seen[y][x])return{t:'item',it};
   const fp=fprops.find(f=>f.tx===x&&f.ty===y);if(fp&&seen[y][x]&&FL[fp.kind])return{t:'prop',o:fp};
-  const pr=props.find(p=>p.tx===x&&p.ty===y);if(pr&&seen[y][x])return{t:'prop',o:pr};
+  const pr=props.find(p=>p.tx===x&&p.ty===y&&FL[p.kind]);if(pr&&seen[y][x])return{t:'prop',o:pr};
   const b=bldgs.find(b=>x>=b.x0&&x<b.x0+b.wt&&y>=b.y0&&y<=b.y);if(b&&seen[y][x])return{t:'bld',b};
   const ex=exits.find(e=>e.x===x&&e.y===y);if(ex&&seen[y][x])return{t:'exit',ex};
   if(seen[y][x]&&!map[y][x]){if(thorn[y][x]>0)return{t:'ter',k:'thorn'};if(fireG[y][x]>0)return{t:'ter',k:'fire'};if(smoke[y][x]>0)return{t:'ter',k:'smoke'};const tr=traps.find(q=>q.x===x&&q.y===y);if(tr)return{t:'ter',k:tr.k};if(ter[y][x]&&ter[y][x]!=='bridge'&&ter[y][x]!=='plank')return{t:'ter',k:ter[y][x]}}
@@ -83,7 +83,7 @@ function infoHtml(ref,pin){let h='',acts='';const close=pin?'<button class="x" i
   else if(ref.t==='exit'){const ex=ref.ex;h='<b>To '+(ex.to==='@back'?'the surface':esc(mapName(ex.to)))+'</b>'+close+'<div class="dim">'+(ex.to==='@back'?'Step onto the ladder to climb out.':'Step onto the edge to travel.')+'</div>'}
   else if(ref.t==='item'){const it=ref.it,I={hole:['A Crack in the Hour',(HOLES[it.to]?HOLES[it.to].name:'')+(it.fl>1?' (deeper)':'')+'. Step into it to climb down.'],chest:['Treasure Chest','Walk into it to open it.'],gold:['Gold','Shiny.'],potion:['Potion','Heals. Press Q to drink.'],heart:['Heart','Heals a little on pickup.'],mat:[it.m&&MAT[it.m]?MAT[it.m][0]:'',it.m&&MAT[it.m]?MAT[it.m][1]:''],key:[it.n||'Key',''],strat:[it.s&&STRAT[it.s]?STRAT[it.s].n:'',it.s&&STRAT[it.s]?STRAT[it.s].d:'']}[it.k]||['?',''];h='<b>'+I[0]+'</b>'+close+'<div>'+I[1]+'</div>'}
   else if(ref.t==='ter'){const I=TER_INFO[ref.k]||{thorn:['Thorn Wall','Blocks movement and arrows.'],fire:['Fire','Burns whatever stands here. Spreads through grass.'],smoke:['Smoke','Blinds monsters inside. Hides you.'],cal:['Caltrops','3 damage and slow to monsters stepping here.'],snare:['Snare','Roots the first monster to step here.'],water:['Deep Water','Nobody can walk here, but water is Unbound: it still ripples. Shove a foe in: the splash hurts, stuns and puts out fire.']}[ref.k]||['?',''];h='<b>'+I[0]+'</b>'+close+'<div>'+I[1]+'</div>'}
-  else if(ref.t==='prop'){const o=ref.o,f=FL[o.kind]||{n:'?',d:'',acts:[]};const d=cheb(P.x,P.y,o.tx,o.ty),desc=typeof f.d==='function'?f.d():f.d;h='<b>'+f.n+'</b>'+close+'<div class="flav">'+desc+'</div>';
+  else if(ref.t==='prop'){const o=ref.o,f=FL[o.kind]||{n:'?',d:'',acts:[]};const d=cheb(P.x,P.y,o.tx,o.ty),desc=typeof f.d==='function'?f.d(o):f.d;h='<b>'+f.n+'</b>'+close+'<div class="flav">'+desc+'</div>';
     if(o.used||o.freed)h+='<div class="dim">You have already done what you can here. (It may renew after you sleep.)</div>';
     else if(pin){const av=f.acts.map((a,k)=>[a,k]).filter(([a])=>!a.h||a.h.includes(H.id));const others=f.acts.filter(a=>a.h&&!a.h.includes(H.id));
       for(const[a,k]of av)acts+='<button class="act '+a.r+'" data-a="'+k+'">'+a.n+' <small>'+(a.r==='safe'?'safe':'risky')+(a.h?' · '+H.cls:'')+'</small></button>';
@@ -146,7 +146,7 @@ function drawPanel(){const tabs=[['journal','📜 Journal<kbd>J</kbd>'],['party'
   if(panelTab==='jobs')jobsBind();
   if(panelTab==='map')drawBigMap()}
 // the places of Chapter One as they lie: Grove, Tumbledown and the Capwood across the top, the Petal Road and the Keep below
-function worldChart(){const here=(cur&&cur.id||'').split('#')[0],n=id=>{const s=mstates[id]&&mstates[id].seen;return'<span class="wn'+(s?'':' unk')+(here===id||(id==='town'&&['hall','inn','millhouse'].includes(here))?' here':'')+'">'+(s?esc(MAPS[id].name):'?  ?  ?')+'</span>'},h='<i class="wh"></i>',v='<i class="wv"></i>',o='<i></i>';
+function worldChart(){const here=(cur&&cur.id||'').split('#')[0],n=id=>{const s=mstates[id]&&mstates[id].seen;return'<span class="wn'+(s?'':' unk')+(here===id||(id==='town'&&['hall','inn','millhouse','rowcross','nellhouse'].includes(here))?' here':'')+'">'+(s?esc(MAPS[id].name):'?  ?  ?')+'</span>'},h='<i class="wh"></i>',v='<i class="wv"></i>',o='<i></i>';
   return'<div class="wchart">'+n('grove')+h+n('town')+h+n('capwood')+o+o+v+o+v+o+o+n('road')+h+n('keep')+'</div><div class="dim" style="text-align:center">The Petal Road runs east to the Keep, past the Tolling Gate. The Capwood\'s south path comes out there too.</div>'}
 function drawBigMap(){const c=$('bigmap');const s=Math.max(3,Math.min(12,Math.floor(Math.min((innerWidth-80)/MW,(innerHeight*.55)/MH))));c.width=MW*s;c.height=MH*s;const g=c.getContext('2d');g.fillStyle='#0a0705';g.fillRect(0,0,c.width,c.height);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!seen[y][x])continue;const m=map[y][x];g.fillStyle=m===1?'#4a3a2a':m===2?'#2e4a24':m===3?'#2a5a8a':m===4?'#8a5a3a':m===5?'#5a4a3a':pathTiles.some(p=>p[0]===x&&p[1]===y)?'#9a8060':'#4e5e3a';g.fillRect(x*s,y*s,s,s)}

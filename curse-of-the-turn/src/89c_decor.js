@@ -13,7 +13,7 @@
 //  G7  Context: things belong where they are (no hay in caves, no glowcaps in town, no cobwebs in the King's Hall).
 //  G8  Composition: tall things against the wall or corner, small things in front, staggered, mirrored for variety.
 
-const TONE={town:.6,road:.45,grove:.5,capwood:.3,keep:.2,hall:.95,inn:.7,millhouse:.95};// tidiness 0..1
+const TONE={town:.6,road:.45,grove:.5,capwood:.3,keep:.2,hall:.95,inn:.7,millhouse:.95,rowcross:.7,nellhouse:.95};// tidiness 0..1
 const tidy=()=>TONE[cur.id]!=null?TONE[cur.id]:cur.id.includes('#')?.1:.5;
 // ground footprint [width, depth] and height in px
 const DFOOT={barrel:[9,4,11],keg:[11,4,7],wood:[16,4,9],bucket:[6,3,6],sacks:[12,4,9],sackw:[6,3,8],broom:[4,2,15],fork:[4,2,16],basket:[9,3,6],crate:[10,4,9],
@@ -42,8 +42,8 @@ function decorModel(){DECO.occ=[];DECO.log=[];const res=grid(0),lane=grid(0),set
   // walking lanes: from each point of interest, the shortest walk to its three nearest neighbours
   const pass=(x,y)=>map[y][x]===0||map[y][x]===3&&ter[y][x]==='bridge'||exits.some(e=>e.x===x&&e.y===y);
   const poi=[];const add=(x,y)=>{if(inb(x,y)&&pass(x,y)&&!poi.some(p=>p[0]===x&&p[1]===y))poi.push([x,y])};
-  for(const e of exits)add(e.x,e.y);for(const b of bldgs)add(b.x,b.y+1);for(const n of npcs)add(n.x,n.y);for(const it of items)add(it.x,it.y+1);
-  for(const p of props)if(FOCAL.has(p.kind))add(p.tx,p.ty+1);for(const k in cur.spawns||{}){const s=cur.spawns[k];if(Array.isArray(s))add(s[0],s[1])}
+  for(const e of exits)add(e.x,e.y);for(const b of bldgs)if(!b.nolane)add(b.x,b.y+1);for(const n of npcs)if(!n.def.nolane)add(n.x,n.y);for(const it of items)add(it.x,it.y+1);
+  for(const p of props)if(FOCAL.has(p.kind))add(p.tx,p.ty+1);for(const k in cur.spawns||{}){const s=cur.spawns[k];if(Array.isArray(s)&&!(cur.nolane||[]).includes(k))add(s[0],s[1])}
   const fields=poi.map(p=>gridBFS([p],pass));
   for(let i=0;i<poi.length;i++){const near=poi.map((p,j)=>[j,fields[i][p[1]][p[0]]]).filter(a=>a[0]!==i&&a[1]<99).sort((a,b)=>a[1]-b[1]).slice(0,3);
     for(const[j]of near){let[x,y]=poi[j],last=null,guard=0;const F=fields[i];while(F[y][x]>0&&guard++<400){lane[y][x]=1;let best=null;

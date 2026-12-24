@@ -99,7 +99,7 @@ function music(){if(!MUS.iv)MUS.iv=setInterval(musTick,60)}
 const OST={title:{f:'title.mp3'},prologue:{f:'prologue.mp3'},field:{f:'field.mp3',gap:[20,60]},town:{f:'town.mp3',gap:[20,60]},capwood:{f:'capwood.mp3',gap:[15,40]},
   keep:{f:'keep.mp3'},night:{f:'night.mp3',gap:[20,50]},knot:{f:'knot.mp3'},battle:{f:'battle.mp3',ls:6},boss:{f:'boss.mp3',ls:16},
   sting_battle:{f:'sting_battle.mp3',st:1},sting_win:{f:'sting_win.mp3',st:1},sting_knot:{f:'sting_knot.mp3',st:1}};
-const OST_PLACE={road:'field',grove:'field',town:'town',hall:'town',inn:'town',capwood:'capwood',keep:'keep'};
+const OST_PLACE={road:'field',grove:'field',town:'town',hall:'town',inn:'town',rowcross:'town',nellhouse:'town',capwood:'capwood',keep:'keep'};
 const OST_GAIN=.62,OST_FIGHT=k=>k==='battle'||k==='boss';
 // ostSave: where the place track was when a fight took over, so it picks up there afterwards.
 // ostHang: the battle music holds on this long after the last kill. ostQuiet: a stinger has the floor until then.
