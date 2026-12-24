@@ -1,7 +1,7 @@
 # THE CURSE OF THE TURN — Decisions log
 
 The major decisions made so far, in one place, so nothing is lost between sessions.
-Details live in `STORY.md`, `STORY_PRIMER.md`, `WORLD.md`, `SYSTEMS.md` and `PIXELLAB.md`; this file only records what was decided.
+Details live in `STORY.md` (the master story), `STORY_GUIDE.md` (how to build from it), `WORLD.md`, `SYSTEMS.md` and `PIXELLAB.md`; this file only records what was decided.
 Last updated: 2026-12-18.
 
 ## What comes next (agreed order)
@@ -12,7 +12,7 @@ Last updated: 2026-12-18.
 
 ## Story and world
 
-- The story is fixed as written in `STORY_PRIMER.md` (LOCKED / ESTABLISHED / OPEN tags). Other writers may add to OPEN parts, not change LOCKED ones.
+- **The story is `STORY.md`**, the complete game from the white tower to the epilogue, delivered by the user on 2026-12-24. It is kept exactly as written and overrides every older document. `STORY_GUIDE.md` maps it to the game and lists the gaps. The first proposal and the primer are in `archive/`.
 - The game opens with the prologue: the party at the end of their Last Journey, against ???. They lose; the curse takes hold; Chapter One starts with the hero waking from stone.
 - **The prologue party wears legendary gear** (separate `_legend` sprites, used only in that scene).
 - ??? is voiced. The voice is the **dry version**: deeper pitch, half-strength glitch and fuzz, no reverb.

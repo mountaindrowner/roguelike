@@ -1,0 +1,173 @@
+# Story guide
+
+How to build from `STORY.md`. **`STORY.md` is the master and is kept exactly as written.** When any other file, or the game itself, disagrees with it, `STORY.md` wins. This guide only points into it, and lists what is missing.
+
+Spoilers for everything.
+
+## 1. The truth, in order
+
+1. The Twelve built the Sun-Clock to share the sun fairly. It cost each of them a day of life every morning, for over six thousand years. **Orra of the tide**, the last, died in year 7,936, after asking the man on watch to turn it off before it drew on mortal lives.
+2. The man on watch was **Edrin**, a ferryman who lost two fingers holding a chain wheel so his passengers could get out. His office is **the Vigil**. He kept the Clock going by spending the days that subjects already owed their rulers. For 464 years rulers promised days on behalf of people they would never meet.
+3. At **Saltstair**, the courier signed that everyone was safe before the last boat was in. A nine-year-old girl had to raise her hand to say she was alive. A deckhand, **Pell**, died because the courier gave the winch one more pull.
+4. The courier, **Ashlow, Tobin and Grell** spent three years winning twelve releases, so that one witness could cut **the Crown**, the collar that gathers those debts. **Orris** was bringing the survey that showed what else hung from it: streets, a market, a mountain. He was one station late.
+5. In 8,400, at the top of the Gnomon, Vigil warned them about the houses. They took it for a threat. **The courier had already pulled the release when the red line hit him.** Vigil broke the Sun-Clock to stop the blade in mid-fall. That is the Curse of the Turn. The shaving of metal beside the blade is still falling.
+6. A sealed release takes effect when its bearer dies. So Vigil could not kill the courier, and killing Vigil would drop the blade.
+7. 240 years later, in 8,640, a wisp who keeps asking and then waits for an answer gets one. A finger moves.
+8. The ending finishes the stroke safely: every burden gets its own support, run by people who can say stop. The courier gives up his authority. Edrin lets go. He is not killed.
+
+**What it is about:** counting people is not the same as asking them. The answer to the curse is not strength. It is waiting for the second answer.
+
+## 2. Rules that hold everywhere
+
+- **Waiting is an action.** Choosing Wait gives your place in the order to someone else. Standing idle does nothing. The first fight and the last are both won this way.
+- **The Turn-Stone** remembers one action, the latest. Used, it is dark until he sleeps. It cannot take back what other people have done.
+- **Wind, water, fire and wisps** move freely.
+- **Still** people may hear you. They come back when someone asks and then waits.
+- **Nothing advances while a player reads.**
+- **Every fight can be won alone,** with only Ivalis. Companions are optional, and a friend who stays home still sends letters.
+- **Every sound cue also has something to see.**
+- **He is called** "the young man", then "the stranger", then "the courier". His chosen name appears nowhere until Frostbell (C06.3).
+
+**Voice:** short lines, dry jokes, real objects. Feelings are shown with a cup, a sock, a heel of bread. Nobody explains the theme. Only Vigil speaks grandly, and by the end he doesn't either.
+
+## 3. Who is now called what
+
+| In the game now | In the story | Notes |
+|---|---|---|
+| Tock | **Ivalis** | Same wisp, but calmer: asks, then waits. A runaway from the Wisp Court. |
+| Nettle | **Nell** | Bigger change. Painter of scenery, running the kingdom while the king is Still. The heart of the story. |
+| Pip Wickfuse | **Tobin** | Still the tinkerer who bakes. He built the relay that failed at Saltstair. |
+| Knuckles Mudgrin | **Baron Verek Mudgrin** | He tried to give tired men a night off, and could not stop taking. |
+| Cindermaw | **Rauth** | He never broke the Clock. He swallowed its Heart. He talks. |
+| ??? | **Vigil**, born **Edrin** | Named in stages: "the hooded man", "the Keeper", Vigil (C23), Edrin (C23 to C24). |
+| Knuckle's Keep | Mudgrin's keep | |
+
+Unchanged: Ashlow, Grell, Moss, Tinwhistle, Grubnose, Bramble, Dunnet, Tess, Snout, Vale, Snag, Sorrel, Quill, Mother Rosecap, Pebble and Turnip, the Rat King, the Rot Mother.
+
+In the game but not in the story: Fennel, Marigold, Lark, Ser Thorne, Old Wick, Dimble, the Stilled Knight, the Abeyance. Nothing contradicts them. They stay as townsfolk and side stories.
+
+New people: Orris (post inspector), Linn (bell novice), Sella and Dema (pilots), Beren (apprentice), the Master of Seconds, Yara, Acting Governor Mares, Dara, the Keeper of Replies, the Bell Prior, the Last Host, the Pale Sexton, the Gale, the Glass Prince, the pear-house watchman and his daughter, the two bridge keepers.
+
+## 4. Chapter by chapter
+
+**Act I · the Petal Vale**
+
+| | Places | Set pieces and fights | Choices that carry |
+|---|---|---|---|
+| C01 | White tower; Petal Road; orchard; south gate; watch circuit; Nell's register | Reaching for a hand; the cart, where you Wait so the girl can act; orchard thief; walking the watchman home | **Whose hand**; block or chase the thief |
+| C02 | Market crescent, clock tower, pump, kitchen, mill, Rowcross bridge, washing green, Nell's house | Pump puzzle; feeding two queues; Mill Cellar and **Rat King** | **Which two troubles**; first bucket to kitchen or lower lane; bring the sacks or carry the pot; Tobin joins or not |
+| C03 | Shrine road, Ashlow's house, stone garden, Sunken Dial, plaza | Stone faces that pass light when you Wait; **iron scarecrow** that hooks whoever moved last; the king finishes his word | Pebble's notice; Ashlow joins or not; petals (one for the king, one for the travel kit) |
+| C04 | Toll road, Snag's gate, Lantern Stumps, roots, old laundry, cells, throne | The six workers freed; **Snag** on a weighing platform; **Verek** and his one rewind | Gate or roots; free Grell now or later; Grell joins or goes home |
+| C05 | Green, puppet show, clock tower, well | Lantern Night; Rauth's claw takes the Hour-Stone; the well opens | Who holds the scenery |
+
+**Act II · the long way to Heartfall**
+
+| | Places | Set pieces and fights | Choices that carry |
+|---|---|---|---|
+| C06 | Well door, Hushpine, Rimehollow school, Wolfgate, Frostbell Monastery | Wolves and the sled mirror; **the Bell Prior**, won by opening shutters; Linn wakes; **his name appears** | Leave the sled |
+| C07 | Hushpine Hills, coast by packet, Ferrymoor, reed cuts, Sunk Abbey, Glimmerhold | The first bow; following duckweed; **reed stalker** | Rope or boom; **reeds upriver, to the abbey, or split** |
+| C08 | Western Stair, Hollowhearth, air station | Pulling an apprentice clear; **bell golem** that protects any household it can hear | Kitchen or lift; bells (names restored) or force (chalk numbers) |
+| C09 | Seam of Hours, Anvil Deeps foundry, Hemmer's Rest, ice cage | **Master of Seconds** on moving beds; the falling hammer; sending the command back | Beren joins or not |
+| C10 | Emberstead, baths, auction | Rauth's offer in the bathtub | **Press or lift**; who gives the coats |
+| C11 | The Bellows camp, Cinder Crown, Heartfall | **Scarred drake**; **Rauth**, two phases | Kill or drive off the drake; path or slide |
+| C12 | The chairs, the return lift, Tumbledown | Waking Orris by waiting; the girl's mark on the collar; supper | None |
+
+**Act III · the second shift.** C13, then C14, C15 and C16 in any order, one route each. C17, C18 and C19 follow the first, second and third.
+
+| | Places | Set pieces and fights | Choices that carry |
+|---|---|---|---|
+| C13 | Night market, Plumstairs | Saltstair told; moving a family out of a doomed house | Order of the burdens |
+| C14 Water | **A** Brasswater · **B** Gullhaven, Saltstair | A: the market as a counterweight · B: empty the street before the tide; **salt wraiths** | A or B; steel from the school |
+| C15 Earth | **A** Kiteholm, Whitebarrow · **B** Sporemoot, Gill Cathedral | A: **the Gale**, which copies whistles · B: **the Pale Sexton** and folding gills | A or B |
+| C16 Labor | **A** Ambry, the Still Court · **B** Three Cups, Shimmerfall, Sunscar | A: **the Last Host's** toast · B: inside a reflection of a signing | A or B; Mares's escort; call back the shipment; take statements first |
+| C17 | Rowcross shelter in the flood | The two-key bridge; the last pull | **Test the plan or trust it**; wide call or lose the seed cart; **stop in time or late**; stay the watch or go |
+| C18 | Wickstrand, the Hundred Locks, the empty school | Nell's story of the six minutes; **Tobin's machines** and the brass dog | None required |
+| C19 | Rattlegulch, Tallow Steps, the Shadowline | The recording of Orra; moving a shadow without the Heart | Grell goes or stays; when Dara's nursery moves |
+
+**Act IV · the unfinished stroke**
+
+| | Places | Set pieces and fights | Choices that carry |
+|---|---|---|---|
+| C20 | The Hemline, receiving house, under the sea, service floor | Riding across as freight, because he is not on the roll; the riders in the wave | Go early or late; clear the ramp |
+| C21 | Gnomon, guide chamber | The shaving; **both his hands**; Pell's name | None |
+| C22 | Three sight glasses, last camp | Testing each burden; the hand from the light; four breakfasts | Go back for anyone |
+| C23 | Back stair, petitions, watch room | Talk, no fight; the seal pressed face down | Refusing the bargain |
+| C24 | Top of the tower | **Vigil** in three exchanges: Water, Earth, Labor; the last Wait; Release | Shaped by C14 to C17 |
+| END | Every place you helped | Edrin and the linen; Nell's gate; letting go of the washing line | None |
+
+## 5. What the game has to remember
+
+Flags the story reads back much later. Set them from the first scene, even before their payoff exists.
+
+- `hand` ashlow / tobin / grell / unknown. Read in C02, C03, C04 and C22.
+- `firstBucket`, `stewWay`, `troubles` (which two, and whether the third was done), `goatNotice`.
+- For each friend: met, travelling, or home. Never assume travelling.
+- `keepRoute`, `grellFreed`.
+- `reeds` upriver / abbey / split. `bellsWay`. `bathPress`. `drake`.
+- `water`, `earth`, `labor`: A, B or both. The count goes up once per burden, never twice.
+- `bridgeTested`, `wideCall`, `seedCart`, `stopInTime`, `stayedWatch`.
+- `schoolSteel`, `statements`, `nurseryMoved`, `rampClear`, `seenBlade`.
+
+**Things he carries.** Each has a payoff, so the bag needs a page for keepsakes that cannot be sold.
+
+| Thing | From | Pays off |
+|---|---|---|
+| Receipt: three empty squares, HOME; four breakfasts on the back | C01 | C04, C12, C22 |
+| Brass penny, a hand missing two fingers | C01 | C14, C21, C23 |
+| Spare Wake-Petal in the toe of his boot | C03 | C12 |
+| Biscuit wrapper with his address in Nell's hand | C06 | C22 |
+| His name seal | C06 | C10, C17, pressed flat in C23 |
+| Gloves, and pieces of the letter with them | C07 | C09, C10, C11 |
+| The girl's tooth | C07 | C08 |
+| Ore hook | C11 | C11 |
+| The old brass collar | C11 | C12 |
+
+## 6. Act I: the game now against the story
+
+| Part | Now | Story | Work |
+|---|---|---|---|
+| Prologue | Monologue, hopeless fight, beam, shatter, voice | Same shape, plus: choose whose hand; no names on screen; the hand of light that reaches and misses; the shaving beside the guide; the other hand kept out of sight | Medium. Recorded voice stays. |
+| Waking | Alone, in rags. No fight until the mill | Ivalis asks, a finger moves. A cart, bandits, a child with a whip, a missing dog, the ride to town | **Large** |
+| Mill Cellar | First and required; gives the first gear | One of three optional troubles | Keep the Knot; move the lessons and the gear |
+| Town troubles | Fetch scrap; fetch mushrooms; mill | Pump puzzle; feed two queues; mill | Medium |
+| Nell | Nettle, the king's niece, in the hall | At the register, on the green, in the house with painted doors | Medium: words, a house, a new portrait |
+| Tumbledown map | Plaza, houses, pond | Also the pear house, washing green, Nell's house, orchard, and Rowcross with its bridge | **Large.** The map must not change without the user's go-ahead |
+| The Grove | 3D, rebuilt | Fits: house, shrine, garden, Dial | Small: Ashlow outside with a feather and mirror; second cup in the window; the shrine glass |
+| Stone garden | Stones walk onto plates while you Wait | Faces turn while you Wait and pass a ribbon of light; one is blind on one side | Medium, on the same map |
+| Sunken Dial | Two floors, the Stilled Knight | A gardener's storm, water you flee then use, the iron scarecrow | Medium |
+| The king | Woken by the petal, mid-word | Same, then he shows whose names he wrote on the back | Small |
+| Toll gate and roots | Snag; roots opened by killing the Rot Mother | Snag's weighing platform; roots open to anyone, with a drain | Medium. The Rot Mother becomes a side quest |
+| Verek | Takes back the next hit; bait it | The same trick, and it winds again on his next move | Small in play; all new words |
+| Lantern Night | Speech, fireworks, the eye, the well opens | Puppet show, watch handed over, the claw takes the stone back | Medium to large |
+
+## 7. Gaps and clashes
+
+**Needs the user's decision**
+
+1. **Ivalis** sounds just like *Ivalice*, the world of Final Fantasy Tactics, which this game is openly inspired by. Our rule is no borrowed names. *Suggest a small change before any voice is recorded.*
+2. **The sky.** The Vale is "a land of permanent afternoon", and the ending is its first evening in 240 years. The game has day and night. *Suggest each region keeps its own fixed light, sleep marks a watch rather than a morning, and night monsters live in the night regions. Then the last sunset means something.*
+3. **The opening.** The story starts with the cart. The game starts with rails into the mill. *Suggest following the story: it teaches Wait, the Turn-Stone and why he counts people, in one scene.*
+4. **What Nell is.** The story never says. Nettle is a goblin. Nell worked in Wickstrand 22 years ago, so she is about forty, and he is "the young man". *Her look and age set the tone of the whole relationship.*
+
+**We can fill these in; the plan is noted**
+
+5. **Knots, jobs, Echoes and trainers are never mentioned.** They still fit: the mill crack, the Sunken Dial, the bell at Frostbell, the Seam of Hours and the Sunscar are all places where one moment is caught and repeating. That is what a Knot is.
+6. **"Keeper"** now means Vigil. Knot bosses need another word.
+7. **Shards.** The old plan was to win back twelve. The story does not do that. Pieces of the dial become tools that people use.
+8. **How long.** Everything in the game that says a hundred years becomes 240.
+9. **Grell's corner.** Ashlow came from the Godsbones, Tobin from the Ebb, the courier from Rimeglass. The Verdance is left for Grell, but the story does not say so.
+10. **Accepting Vigil's bargain** is offered but not written. As it stands, the only way on is to refuse.
+11. **Losing** is covered only by "the encounter restarts". How that fits falling in a Knot is ours to settle.
+12. **Clothes.** He has gloves, boots and a coat from the start. The game wakes him in rags.
+13. **Most spoken lines are still to be written.** The story gives the key ones. Barks, hints, shop talk, journal text and what people say on a second visit are ours to write in its voice.
+14. **Looks** for nearly every new character are not described.
+15. **Side quests** (the goat, Tinwhistle's jar, the grey rot, bounties) are only touched on. They stay, with their words adjusted.
+
+## 8. Build order
+
+1. **Names and years** across the game, once Ivalis and Nell are settled.
+2. **The memory**: the flags in section 5 and the keepsakes page.
+3. **C01**: prologue changes, the cart, the ride, the tag, the register.
+4. **C02**: Tumbledown's new corners, the three troubles, Rowcross, Nell.
+5. **C03 to C05.** Act I is then a complete game, and the right moment for a playtest.
+6. **Act II**, one chapter at a time. Rimehollow and Frostbell first.
