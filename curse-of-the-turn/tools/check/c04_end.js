@@ -1,0 +1,10 @@
+const H=require('./H.js');
+H.run('kp5',async h=>{await h.start("flags.tollSeen=1;flags.snag_down=1;flags.tut_battle=1;P.xp=-9000",'keep','west');await h.sleep(1500);await h.say();
+ await h.ev(()=>{for(const m of mons.slice())if(!m.obj&&m.k!=='baron'){m.dead=1}mons=mons.filter(m=>m.obj||m.k==='baron');P.max=P.hp=400;P.x=P.rx=20;P.y=P.ry=11;fov();$('toasts').innerHTML=''});await h.sleep(900);await h.shot('hall');
+ await h.ev(()=>{P.x=P.rx=22;P.y=P.ry=8;fov();wake()});await h.sleep(900);await h.say();await h.sleep(300);
+ await h.ev(()=>{const b=mons.find(m=>m.k==='baron');b.wound=0;b.summonT=99;hurtMon(b,999,false,0)});await h.sleep(1800);await h.shot('e1');
+ const a=await h.say();await h.sleep(4500);await h.shot('e2');await h.say();await h.sleep(1200);await h.shot('e3');
+ h.log('END',await h.ev(()=>JSON.stringify({cs:cutscene,dlg:!!dlg,fl:{bd:flags.baron_down,hs:flags.hourstone,vs:flags.verekStill},v:npcs.filter(n=>n.id==='verek').map(n=>[n.x,n.y]),mons:mons.filter(m=>!m.obj).length,a:(a=>({u:a.unruled,v:a.violations&&a.violations.length}))(decorAudit())})));
+ await h.go('keep','west');await h.say();await h.ev(()=>{P.x=P.rx=22;P.y=P.ry=8;fov()});await h.sleep(900);await h.shot('after');
+ h.log('reload',await h.ev(()=>JSON.stringify({v:npcs.filter(n=>n.id==='verek').map(n=>[n.x,n.y]),baron:mons.filter(m=>m.k==='baron').length,mons:mons.filter(m=>!m.obj).length})));
+},{max:80000});

@@ -10413,7 +10413,7 @@ C3MAPS.add('keep');
 
 ktMore({
  // a cell door: iron bars in an oak frame. v1 is the leaf swung out, with the lock on the ground
- kpgrille:{n:'A cell grille',g:'Keep',big:1,vs:2,f(M,{x,z,v}){const c=z-12;M.ref=[x,20,c+60];
+ kpgrille:{n:'A cell grille',g:'Keep',big:1,vs:2,f(M,{x,z,v}){const c=z-12;
    for(const a of[-12.5,12.5])kbx(M,'woodL',x+a,c,4,6,0,47);kbx(M,'woodL',x,c,30,6,47,52);kbx(M,'stone',x,c,25,7,0,1.6);
    if(!v){for(let i=-4;i<=4;i++)kbx(M,'p_iron',x+i*2.35,c,1,1,1.6,47);for(const h of[13,33])kbx(M,'p_iron',x,c+.2,21,1.3,h,h+1.5);kbx(M,'p_iron',x+7.6,c+1,4.6,1.6,19,26);kbx(M,'rt_dark',x+7.6,c+1.9,1.4,.4,21,23)}
    else{for(let i=0;i<=8;i++)kbx(M,'p_iron',x-10.6,c+3+i*2.35,1,1,1.6,47);for(const h of[13,33])kbx(M,'p_iron',x-10.8,c+12.4,1.3,21,h,h+1.5);kbx(M,'p_iron',x+8,c+9,4.6,3,0,1.5)}}},
@@ -10469,6 +10469,82 @@ Object.assign(FL,{kpgrille:{n:'The Cell',d:()=>flags.grellFreed?'The lock is on 
 function kpFrame(dt){if(!kpOn()||state!=='play')return;
  if(!flags.grellV&&!flags.grellLetter&&!cutscene&&!dlg&&canAct()&&kpN('grell')&&Math.abs(P.x-KP.grille[0])<=4&&P.y<=KP.grille[1]&&P.y>=KP.grille[1]-4&&!mons.some(m=>!m.dead&&!m.obj&&m.awake)){flags.grellV=1;if(Q('grell')<0)qset('grell',0);
    story([['grellv','How much paper have you got?']])}}
+
+// ================= C04.2 The last man off duty: the fist =================
+//   He takes back the first hit, whatever it is: the wound closes, the cuff stays torn, the brass hand clicks back a notch.
+//   His next move winds it forward again. Two blows have to land before he moves.
+//   The old gate hangs in his hall. Pushed, it swings, and comes down right after each move you make.
+Object.assign(KP,{throne:[22,4],og:[18,10],tray:[25,5],tags:[19,4]});
+{const t0=p3Textures;p3Textures=function(){t0();b3Tex('kp_gate',b3Paint(24,32,733,({F,P,R})=>{F(0,0,24,32,'#8a6844');for(let x=0;x<24;x+=6)F(x,0,1,32,'#5a4028');for(const y of[4,15,26]){F(0,y,24,3,'#6e727c');F(0,y,24,1,'#9a9ea8');for(let x=2;x<24;x+=6)P(x,y+1,'#c8ccd4')}
+   for(let i=0;i<40;i++)P(R()*24|0,R()*32|0,R()<.5?'#9a7850':'#6e5034');F(0,30,24,2,'#5a5e66')}),1);
+  b3Tex('kp_tag',b3Paint(8,8,91,({F,P})=>{F(0,0,8,8,'#b08a34');F(1,1,6,6,'#d8b050');P(3,1,'#5a4418');F(2,3,4,1,'#8a6a24');F(2,5,3,1,'#8a6a24')}),1)}}
+ktMore({
+ // the gate he lifted off two men, hung up where he can see it. v1 swung away, v2 swung toward you
+ kpgate:{n:'The old gate',g:'Keep',big:1,vs:3,f(M,{x,z,v}){const c=z-12,a=v===1?-.6:v===2?.6:0,L=40,T=58,s=Math.sin(a),k=Math.cos(a);
+   for(const e of[-13,13]){kbx(M,'woodL',x+e,c,4.5,6,0,T+4);kbx(M,'stoneD',x+e,c,7,8,0,3)}kbx(M,'woodL',x,c,32,6,T+4,T+9);
+   const at=d=>[T-d*k,c+d*s];
+   for(let i=0;i<8;i++){const d=8+(i+.5)*L/8,[h,zz]=at(d),hh=L/16*k+.35;kbx(M,'kp_gate',x,zz,20,3.2,h-hh,h+hh)}
+   for(const d of[12,28,44]){const[h,zz]=at(d);kbx(M,'p_iron',x,zz,21,3.8,h-1.3,h+1.3)}
+   for(const e of[-8,8]){const[h0,z0]=at(0),[h1,z1]=at(8);p3Beam(M,'p_iron',[x+e,h0,z0],[x+e,h1,z1],1.1)}
+   {const[h,zz]=at(L+10);for(let i=-4;i<=4;i++)kbx(M,'p_iron',x+i*2.3,zz,1,1,h-2,h+2)}}},
+ // a seat on three steps, and the board the stolen watch tags hang on
+ kpthrone:{n:'Verek\'s seat',g:'Keep',big:1,f(M,{x,z}){const b=z-22;for(const[i,w,d]of[[0,66,30],[1,50,23],[2,36,16]])kbx(M,'stoneD',x,b+d/2-3,w,d,i*4,i*4+4);
+   kbx(M,'wood',x,b+3,18,10,12,22);kbx(M,'rm_velvet',x,b+3.5,14,9,22,23.4);kbx(M,'wood',x,b-1,20,3,12,50);kbx(M,'rm_velvet',x,b+.8,14,.6,26,46);for(const e of[-10,10])kbx(M,'wood',x+e,b+3,2.6,10,22,30);
+   for(const e of[-9.5,9.5])p3Tip(M,'p_iron',x+e,b-1,3,50,57)}},
+ kptags:{n:'The tag board',g:'Keep',big:1,vs:2,f(M,{x,z,v}){const b=z-20;for(const e of[-13,13])kbx(M,'wood',x+e,b,2.6,2.6,0,40);kbx(M,'woodL',x,b,30,1.6,14,40);
+   if(!v)for(let r=0;r<4;r++)for(let i=0;i<7;i++){if((r*7+i)%5===3)continue;kbx(M,'kp_tag',x-10.5+i*3.5,b+1.2,2.4,.5,33-r*5.6,36-r*5.6)}
+   else for(const[i,r]of[[1,0],[5,2],[3,3]])kbx(M,'kp_tag',x-10.5+i*3.5,b+1.2,2.4,.5,33-r*5.6,36-r*5.6)}},
+ // breakfast for one, under a cloth
+ kptray:{n:'A breakfast tray',g:'Keep',f(M,{x,z}){const c=z-9;for(const[a,b]of[[-6,-3],[6,-3],[-6,3],[6,3]])kbx(M,'wood',x+a,c+b,1.4,1.4,0,11);kbx(M,'woodL',x,c,16,9,11,12.2);kbx(M,'sr_linen',x-2,c,9,6,12.2,14.6);p3Drum(M,'p_pot','rt_dark',x+5,c+1,1.6,1.9,12.2,16)}}});
+
+// the gate
+const kpGateP=()=>props.find(p=>p.kind==='kpgate'),kpMark=()=>fprops.find(p=>p.kind==='kpmark');
+const kpMarkImg=(()=>{let c;return()=>{if(c)return c;c=document.createElement('canvas');c.width=24;c.height=12;const g=c.getContext('2d');g.fillStyle='rgba(255,70,40,.34)';g.fillRect(1,1,22,10);g.fillStyle='rgba(255,120,80,.8)';for(let i=0;i<24;i+=4){g.fillRect(i,0,2,1);g.fillRect(i,11,2,1)}g.fillRect(0,0,1,12);g.fillRect(23,0,1,12);return c}})();
+function kpPush(side){const p=kpGateP();if(!p)return;KPS.gate={n:5,side:-side};KPS.sw=.5;rwLook(p,side<0?2:1);tone(70,.5,'sawtooth',.06,48);noise(.3,.05,300);shake(2);kpMarkSet()}
+function kpMarkSet(){const m=kpMark(),g=KPS.gate;if(!m)return;if(!g||g.n<=0){m.x=-99;return}const y=KP.og[1]+g.side;m.x=TX(KP.og[0]);m.y=FY(y)+1;m.tx=KP.og[0];m.ty=y}
+// one beat: it comes down on the side it was leaning to, and leans the other way
+function kpBeat(){const g=KPS.gate,p=kpGateP();if(!g||g.n<=0||!p||!kpOn())return;const x=KP.og[0],y=KP.og[1]+g.side,e=entAt(x,y);rwLook(p,g.side>0?2:1);KPS.sw=.35;SFX.slam&&SFX.slam();shake(4);burst(TX(x),TY(y),'#b8a890',10,80,60,1,.5);
+ if(e){if(e.hero)withP(e,()=>hurtP(5,null,{raw:1,src:'the old gate'}));else if(!e.npc&&!e.obj)hurtMon(e,12,false,0,{src:'gate'});else if(e.obj)hurtMon(e,99,false,0)}
+ g.side=-g.side;g.n--;if(g.n<=0){KPS.gate=null;later(.5,()=>{const q=kpGateP();if(q&&!KPS.gate)rwLook(q,0)})}kpMarkSet()}
+{const f=spend;spend=function(c){if(c>0&&KPS.gate&&kpOn())kpBeat();return f.apply(this,arguments)}}
+// everything that hurts him goes past the fist first
+{const f=hurtMon;hurtMon=function(m,d,crit,delay,o){if(m&&m.k==='baron'&&m.wound&&d>0&&!m.dead&&baronUndo(m,d))return;return f.apply(this,arguments)}}
+baronCharge=function(m){m.prev=[m.x,m.y];if(m.wound==null)m.wound=1;else if(!m.wound){m.wound=1;m.glow=1;tone(520,.05,'square',.04);tone(780,.07,'square',.04);ftext(wx(m),wy(m)-34,'he winds it','#7ae8ff',.8,1)}m.glow=m.wound?1:0};
+baronUndo=function(m,d){if(m.wound==null)m.wound=1;if(!m.wound)return false;m.wound=0;m.glow=0;m.cuff=1;SFX.undo();flash('#7ae8ff',.25);ring(wx(m),wy(m),'#7ae8ff',40,3);ftext(wx(m),wy(m)-32,'TAKEN BACK','#7ae8ff',1,1.2);
+ flags.kpUndo=(flags.kpUndo||0)+1;if(flags.kpUndo===1)later(.9,()=>{if(kpOn()&&!dlg)tockSay('The wound closed. The cuff stayed torn. The brass hand is back a notch, until he moves.')});return true};
+
+Object.assign(FL,{kpgate:{n:'The Old Gate',d:()=>KPS.gate?'Swinging. It comes down after every move you make.':'An oak gate on two chains. Two sets of fingermarks are worn into the bottom rail, from underneath.',renew:1,
+  acts:[{n:'Push it',renew:1,cond:()=>!KPS.gate&&P.x===KP.og[0]&&Math.abs(P.y-KP.og[1])===1,no:'Push it from the front or the back. Not while it swings.',f:()=>{kpPush(Math.sign(P.y-KP.og[1]));return'It goes. It will come back.'}}]},
+ kpthrone:{n:'Verek\'s Seat',d:()=>flags.baron_down?'He is on the top step. He has not sat down.':'A chair on three steps. The arms are worn pale where a fist rests.',acts:[]},
+ kptags:{n:'The Tag Board',d:o=>o.m3o&&o.m3o.v?'Three tags left. The hooks are all bent the same way.':'Watch tags, one to a hook. Every name is a night somebody else will stand.',acts:[]},
+ kptray:{n:'A Breakfast Tray',d:()=>flags.baron_down?'Still warm. Still within reach.':'Covered, and cold. It has gone back to the kitchen before.',acts:[]},
+ kpmark:{n:'',d:()=>'The gate comes down here next.',acts:[]}});
+{const q=QUESTS.main.st.find(s=>typeof s.t==='string'&&s.t.indexOf('Defeat Verek')===0);if(q)q.t='Verek takes back the first hit. Land a second before he moves.'}
+
+// what is said, at the start and at the end
+{const f=bossIntro;bossIntro=function(m){if(m.k!=='baron')return f.apply(this,arguments);flags.baron_met=1;SFX.roar();shake(8);m.wound=1;m.glow=1;questTick();
+  later(.4,()=>story([['baron','An HOUR. A whole hour, in my fist. And every hour I take back, I keep.'],['tock','Watch the brass hand on his fist.']]))}}
+{const f=bossDown;bossDown=function(m){if(m.k!=='baron')return f.apply(this,arguments);flags.baron_down=1;flags.hourstone=1;inv.gear.push('gauntlet');for(const o of mons.slice())if(!o.dead&&!o.obj)killMon(o,.2);KPS.gate=null;kpMarkSet();
+  const at=[m.x,m.y];later(.7,()=>kpEnd(at))}}
+SPEAK.kptrayman={name:'A soldier, with a tray',img:()=>S.gob[1]};
+Object.assign(PX_NPC,{verek:'baron',kptrayman:'tollserg'});
+NPCS.push({id:'verek',name:'Verek Mudgrin',map:'keep',x:22,y:4,still:1,nolane:1,when:()=>!!flags.baron_down,at:()=>KPS.vat||KP.throne,spr:()=>BARON[0],stone:()=>!!flags.verekStill,stoneTxt:'Verek Mudgrin, on the top step. His fist is shut on a handful of names.',talk:()=>({start:'a',a:{who:'narr',t:'He does not look up.'}})},
+ {id:'kptrayman',name:'A soldier, with a tray',map:'keep',x:27,y:5,still:1,nolane:1,face:-1,at:()=>flags.baron_down?[24,5]:[34,11],spr:()=>S.gob[1],
+  talk:()=>({start:'a',a:{t:flags.baron_down?'He liked it hot. I will bring another at noon.':'He has not eaten since the day patrol came in early.'}})});
+function kpTagImg(){const c=document.createElement('canvas');c.width=40;c.height=16;const g=c.getContext('2d');for(let i=0;i<9;i++){const x=2+((i*13)%34),y=2+((i*7)%11);g.fillStyle='#6a5220';g.fillRect(x,y,4,3);g.fillStyle=i%3?'#d8b050':'#b08a34';g.fillRect(x,y,3,2)}return c}
+function kpEnd(at){cutscene='kp';travel=null;hideInfo();const tb=props.find(p=>p.kind==='kptags');if(tb)rwLook(tb,1);fprops.push({img:kpTagImg(),kind:'kploose',x:TX(at[0]),y:FY(at[1])+1,tx:at[0],ty:at[1],ph:0,flat:1});
+ KPS.vat=at;const v=placeNpc(NPCS.find(n=>n.id==='verek'));const T=KP.throne,done=()=>{cutscene=null;KPS.vat=null;flags.verekStill=1;bigText('THE HOUR-STONE','#ffd23a','Bring it home to Tumbledown');SFX.level();questTick();autoSave()};
+ story([['narr','The clasp breaks. The Hour-Stone rolls one way and the watch tags the other. Verek dives for the tags.']],()=>{
+  sfGo('verek',[[T[0],T[1]+1],T],1.3,()=>{turnTo(v,0,1);v.lift=12;story([['narr','His fingers are shut on a handful of names. He goes slowly up the steps.'],['baron','Do you know what happens when you take your name off the top?'],['narr','The man with the tray waits.'],['baron','Somebody puts it at the bottom.'],
+   ['narr','He tries to open his fist. One tag drops. He closes it again.'],['narr','He looks at the stairs. For the first time he can think of nothing he wants to do next. Grey climbs his boots.',()=>{flags.verekStill=1}],
+   ['narr','A soldier bends to take the breakfast tray away. After a moment he puts it back within reach.']],done)})})}
+FL.kploose={n:'Watch Tags',d:()=>'Loose on the floor. HOB. PENNY. TWO-FINGERS. Nobody has picked them up.',acts:[]};
+
+{const M=MAPS.keep,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);KPS.gate=null;KPS.vat=null;KPS.sw=0;
+  const put=(k,x,y,o,w)=>{const p=rtPut(k,x,y,o||{});for(let i=-(w||0);i<=(w||0);i++)map[y][x+i]=5;return p};
+  put('kpthrone',KP.throne[0],KP.throne[1],{lamp:'f',lh:30,r:4,fy:KP.throne[1]-.45},1);put('kptags',KP.tags[0],KP.tags[1],{v:flags.baron_down?1:0});put('kptray',KP.tray[0],KP.tray[1]);put('kpgate',KP.og[0],KP.og[1],{lamp:'w',lh:40,r:3});const vk=npcs.find(n=>n.id==='verek');if(vk)vk.lift=12;
+  fprops.push({img:kpMarkImg(),kind:'kpmark',x:-99,y:0,tx:0,ty:0,ph:0,flat:1});
+  if(flags.baron_down){mons=mons.filter(m=>m.obj);fprops.push({img:kpTagImg(),kind:'kploose',x:TX(22),y:FY(6)+1,tx:22,ty:6,ph:0,flat:1})}}}
 
 // ================= combat feel: every hit should land in the hands =================
 // Squash and stretch on springs, slash arcs and claw marks, blood that sprays away from the blow and stays on the floor,
