@@ -8,28 +8,28 @@ const foe=(x,y)=>{const m=monAt(x,y);return m&&!m.ally?m:null};
 const sqOpen=(x,y)=>sq(x,y).filter(([a,b])=>!opaque(a,b)&&!isWater(a,b));
 const AB={
  bash:{n:'Shield Bash',ic:'🛡',cd:3,t:100,tgt:'dir',tag:'blunt',mult:1,push:2,d:'Hit the tile in front for 100% blunt damage, shove the target 2 tiles and stun it. Shove it into a wall to SLAM it, or into another monster to CRASH them both.',
-  area:(x,y,d)=>[[P.x+d[0],P.y+d[1]]],run(x,y,d){const m=foe(P.x+d[0],P.y+d[1]);if(!m)return say('Nothing there to bash.');P.lx=d[0]*.5;P.ly=d[1]*.5;SFX.slam();strike(m,1,'blunt');if(!m.dead){push(m,d[0],d[1],2);if(!m.dead&&!m.obj)m.stun=Math.max(m.stun,1)}return true}},
+  area:(x,y,d)=>[[P.x+d[0],P.y+d[1]]],run(x,y,d){const m=foe(P.x+d[0],P.y+d[1]);if(!m)return say('Nothing there to bash.');P.lx=d[0]*.5;P.ly=d[1]*.5;SFX.slam();vfx.bash(P,m,d);strike(m,1,'blunt');if(!m.dead){push(m,d[0],d[1],2);if(!m.dead&&!m.obj)m.stun=Math.max(m.stun,1)}return true}},
  whirl:{n:'Whirlwind',ic:'🌀',cd:4,t:100,tgt:'self',tag:'slash',mult:.8,push:1,d:'Spin: 80% slash damage to all 8 tiles around you, and shove everything 1 tile outward.',
-  area:()=>sq(P.x,P.y).filter(([x,y])=>x!==P.x||y!==P.y),run(){const hs=mons.filter(o=>!o.dead&&!o.ally&&cheb(o.x,o.y,P.x,P.y)<=1);if(!hs.length)return say('Nobody close enough to spin at.');SFX.whoosh();ring(wx(P),wy(P),'#e8e0c8',30,3);
+  area:()=>sq(P.x,P.y).filter(([x,y])=>x!==P.x||y!==P.y),run(){const hs=mons.filter(o=>!o.dead&&!o.ally&&cheb(o.x,o.y,P.x,P.y)<=1);if(!hs.length)return say('Nobody close enough to spin at.');SFX.whoosh();vfx.whirl(P);
    hs.forEach((o,i)=>{strike(o,.8,'slash',{delay:i*.03,splash:i>0});if(!o.dead)push(o,Math.sign(o.x-P.x),Math.sign(o.y-P.y),1)});return true}},
  charge:{n:'Charge',ic:'🐎',cd:5,t:100,tgt:'dir',tag:'slash',mult:1.5,push:1,d:'Rush up to 5 tiles in a line and hit the first enemy for 150%, shoving it 1 tile. Stops before hazards.',
   area:(x,y,d)=>{const o=[];for(let i=1;i<=5;i++){const tx=P.x+d[0]*i,ty=P.y+d[1]*i;if(solid(tx,ty))break;o.push([tx,ty]);if(entAt(tx,ty)||hazard(tx,ty))break}return o},
   run(x,y,d){let dest=null,hit=null;for(let i=1;i<=5;i++){const tx=P.x+d[0]*i,ty=P.y+d[1]*i;if(solid(tx,ty)||hazard(tx,ty))break;const e=monAt(tx,ty);if(e){if(!e.ally)hit=e;break}dest=[tx,ty]}
-   if(!dest&&!hit)return say('No room to charge.');if(dest){for(let i=0;i<4;i++)later(i*.03,()=>burst(wx(P),wy(P)+6,'#b8a888',4,40,60));P.x=dest[0];P.y=dest[1];enterTile(P)}SFX.whoosh();if(hit){P.lx=d[0]*.5;P.ly=d[1]*.5;strike(hit,1.5,'slash',{delay:.08});if(!hit.dead)push(hit,d[0],d[1],1)}return true}},
+   if(!dest&&!hit)return say('No room to charge.');const o0=[P.x,P.y];if(dest){P.x=dest[0];P.y=dest[1];enterTile(P)}SFX.whoosh();vfx.charge(P,o0,dest||o0,d,hit);if(hit){P.lx=d[0]*.5;P.ly=d[1]*.5;strike(hit,1.5,'slash',{delay:.08});if(!hit.dead)push(hit,d[0],d[1],1)}return true}},
  shoot:{n:'Aimed Shot',ic:'🏹',cd:3,t:100,tgt:'tile',rng:7,los:1,need:'foe',tag:'pierce',mult:1.6,d:'A slow, careful arrow at an enemy up to 7 tiles away: 160% pierce damage (+2 if you did not move last action).',
-  add:()=>P.still?2:0,run(x,y){const m=foe(x,y);SFX.shoot();arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,col:'#fff2c0'});strike(m,1.6,'pierce',{add:P.still?2:0,delay:.1});return true}},
+  add:()=>P.still?2:0,run(x,y){const m=foe(x,y);SFX.shoot();vfx.shoot(P,m);strike(m,1.6,'pierce',{add:P.still?2:0,delay:.25});return true}},
  pierce:{n:'Piercing Arrow',ic:'➶',cd:4,t:100,tgt:'dir',tag:'pierce',mult:1.2,push:1,d:'An arrow that flies 8 tiles and goes through everything in the line: 120% pierce damage to each, and the last one is knocked back.',
-  area:(x,y,d)=>lineTiles(d,8),run(x,y,d){const L=lineTiles(d,8),hs=L.map(([a,b])=>foe(a,b)).filter(Boolean);const e=L[L.length-1]||[P.x+d[0],P.y+d[1]];SFX.shoot();SFX.whoosh();arrows.push({x1:wx(P),y1:wy(P)-4,x2:TX(e[0]),y2:TY(e[1]),t:0,col:'#fff',big:1});
-   hs.forEach((m,i)=>strike(m,1.2,'pierce',{add:P.still?2:0,delay:.04*i+.06,splash:i>0}));const l=hs[hs.length-1];if(l&&!l.dead)push(l,d[0],d[1],1);return true}},
+  area:(x,y,d)=>lineTiles(d,8),run(x,y,d){const L=lineTiles(d,8),hs=L.map(([a,b])=>foe(a,b)).filter(Boolean);const e=L[L.length-1]||[P.x+d[0],P.y+d[1]];SFX.shoot();SFX.whoosh();vfx.pierce(P,L,hs,d);const dl=m=>.05+.02*cheb(m.x,m.y,P.x,P.y);
+   hs.forEach((m,i)=>strike(m,1.2,'pierce',{add:P.still?2:0,delay:dl(m),splash:i>0}));const l=hs[hs.length-1];if(l&&!l.dead){vfHold(l,dl(l));push(l,d[0],d[1],1)}return true}},
  vault:{n:'Vault',ic:'🦘',cd:4,t:50,tgt:'tile',rng:3,min:2,need:'empty',d:'Leap up to 3 tiles, over anything. You leave a snare behind: the first enemy to step there is rooted for 3 turns. Costs half a turn.',
-  run(x,y){const ox=P.x,oy=P.y;traps.push({k:'snare',x:ox,y:oy,life:30});P.x=x;P.y=y;SFX.whoosh();burst(TX(ox),TY(oy),'#b8a888',10,60,80);enterTile(P);return true}},
+  run(x,y){const ox=P.x,oy=P.y;traps.push({k:'snare',x:ox,y:oy,life:30});P.x=x;P.y=y;SFX.whoosh();vfx.vault(P,[ox,oy],[x,y]);enterTile(P);return true}},
  step:{n:'Shadowstep',ic:'👤',cd:4,t:50,tgt:'tile',rng:4,los:1,need:'foe',tag:'pierce',mult:1,d:'Vanish and reappear BEHIND an enemy up to 4 tiles away, then stab it for 100%. Costs half a turn.',
   run(x,y){const m=foe(x,y),sx=Math.sign(x-P.x),sy=Math.sign(y-P.y);let c=[[x+sx,y+sy]].concat(D8.map(([a,b])=>[x+a,y+b]).sort((a,b)=>manh(a[0],a[1],x+sx,y+sy)-manh(b[0],b[1],x+sx,y+sy)));
-   const dst=c.find(([a,b])=>!solid(a,b)&&!entAt(a,b)&&!hazard(a,b));if(!dst)return say('No shadow to step into.');burst(wx(P),wy(P),'#2e1e3a',16,60,-20,3,.8);P.x=dst[0];P.y=dst[1];turnTo(P,x-P.x,y-P.y);SFX.whoosh();burst(wx(P),wy(P),'#4a3058',16,60,-20,3,.8);strike(m,1,'pierce',{delay:.05});return true}},
+   const dst=c.find(([a,b])=>!solid(a,b)&&!entAt(a,b)&&!hazard(a,b));if(!dst)return say('No shadow to step into.');const o0=[P.x,P.y];P.x=dst[0];P.y=dst[1];turnTo(P,x-P.x,y-P.y);SFX.whoosh();vfx.step(P,o0,dst,m);strike(m,1,'pierce',{delay:.13});return true}},
  smoke:{n:'Smoke Bomb',ic:'💨',cd:6,t:100,tgt:'tile',rng:3,d:'Fill a 3x3 area with smoke for 4 turns. Monsters inside are blinded and forget their attacks. Monsters outside cannot target you while you stand in it, and you dodge 50% more.',
-  area:(x,y)=>sq(x,y),run(x,y){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:BOMBI});for(const[a,b]of sq(x,y)){smoke[b][a]=4;const m=monAt(a,b);if(m&&m.tele){m.tele=null;later(.3,()=>ftext(TX(a),TY(b)-20,'LOST YOU','#aaa',.8))}}later(.25,()=>{SFX.whiff();burst(TX(x),TY(y),'#aaa',40,90,-30,4,1.4)});return true}},
+  area:(x,y)=>sq(x,y),run(x,y){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:BOMBI});for(const[a,b]of sq(x,y)){smoke[b][a]=4;const m=monAt(a,b);if(m&&m.tele){m.tele=null;later(.3,()=>ftext(TX(a),TY(b)-20,'LOST YOU','#aaa',.8))}}later(.25,()=>SFX.whiff());vfx.smoke(x,y);return true}},
  caltrops:{n:'Caltrops',ic:'✳',cd:3,t:50,tgt:'tile',rng:3,d:'Scatter caltrops on 5 tiles in a plus shape for 12 turns. Monsters that step on them take 3 damage and are slowed. Costs half a turn.',
-  area:(x,y)=>[[x,y]].concat(D4.map(([a,b])=>[x+a,y+b])).filter(([a,b])=>!solid(a,b)),run(x,y){for(const[a,b]of this.area(x,y))traps.push({k:'cal',x:a,y:b,life:12});SFX.coin(3);burst(TX(x),TY(y),'#ccc',14,60);return true}},
+  area:(x,y)=>[[x,y]].concat(D4.map(([a,b])=>[x+a,y+b])).filter(([a,b])=>!solid(a,b)),run(x,y){for(const[a,b]of this.area(x,y))traps.push({k:'cal',x:a,y:b,life:12});SFX.coin(3);vfx.caltrops(P,this.area(x,y));return true}},
  bomb:{n:'Bomb',ic:'💣',cd:3,t:100,tgt:'tile',rng:4,vis:1,tag:'fire',mult:1,addN:3,push:1,d:'Lob a bomb up to 4 tiles: 3x3 blast for attack+3 fire damage, everything is blown 1 tile outward, grass catches fire and barrels go off. Hurts you (half) if you are inside.',
   add:()=>3,area:(x,y)=>sq(x,y),run(x,y){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:BOMBI});bombAt(x,y,atkNow()+3,.28);return true}},
  turret:{n:'Turret',ic:'🗼',cd:8,t:100,tgt:'tile',rng:2,need:'empty',d:'Build a clockwork turret on an empty tile within 2. For 12 turns it shoots the nearest enemy in sight within 5 tiles. You can push or swap with it.',
@@ -40,11 +40,11 @@ const AB={
    if(e&&pushable(e)){pull(e,P.x,P.y);ftext(wx(e),wy(e)-20,'GET OVER HERE','#c8c8d0',.8);return true}
    const stop=e?k-1:(solid(end[0],end[1])?k-1:0);if(stop<1)return say(e?'Too big to pull, and too close to zip to.':'Nothing to hook within 6 tiles.');P.x+=d[0]*stop;P.y+=d[1]*stop;enterTile(P);SFX.whoosh();return true}},
  blast:{n:'Eldritch Blast',ic:'🔮',cd:2,t:100,tgt:'tile',rng:5,los:1,need:'foe',tag:'arcane',mult:1,push:1,d:'A bolt of force at an enemy up to 5 tiles away: 100% arcane damage and it is knocked 1 tile away from you.',
-  run(x,y){const m=foe(x,y);bolts.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,c:'#c070ff'});SFX.zap();strike(m,1,'arcane',{delay:.05});if(!m.dead)push(m,Math.sign(x-P.x),Math.sign(y-P.y),1);return true}},
+  run(x,y){const m=foe(x,y),dl=vfx.blast(P,m,x,y);SFX.zap();strike(m,1,'arcane',{delay:dl});if(!m.dead){vfHold(m,dl);push(m,Math.sign(x-P.x),Math.sign(y-P.y),1)}return true}},
  hex:{n:'Hex',ic:'🧿',cd:5,t:50,tgt:'tile',rng:5,los:1,need:'foe',d:'Curse an enemy: it takes 50% more damage from everything. When it dies the hex jumps to the nearest enemy and you heal 4. Costs half a turn.',
-  run(x,y){const m=foe(x,y);if(m.hex)return say('Already hexed.');m.hex=1;bolts.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,c:'#c070ff'});SFX.zap();ring(TX(x),TY(y),'#c070ff',22,2);ftext(TX(x),TY(y)-22,'HEXED','#c070ff',.9);return true}},
+  run(x,y){const m=foe(x,y);if(m.hex)return say('Already hexed.');m.hex=1;vfx.hex(P,m);SFX.zap();later(.5,()=>ftext(TX(x),TY(y)-22,'HEXED','#e070ff',.9));return true}},
  swap:{n:'Infernal Swap',ic:'🔄',cd:5,t:100,tgt:'tile',rng:6,los:1,need:'any',d:'Trade places with any creature or barrel up to 6 tiles away. It arrives burning. Swap a monster into lava, or into another monster\'s attack.',
-  run(x,y){const m=monAt(x,y);if(m.boss)return say(m.n+' is too big to swap.');const ox=P.x,oy=P.y;burst(wx(P),wy(P),'#ff7a20',14,70,-30);P.x=x;P.y=y;m.x=ox;m.y=oy;m.rx=ox;m.ry=oy;P.rx=x;P.ry=y;m.moved=-1;SFX.fire();setBurn(m,3);if(m.k==='barrel')later(.2,()=>{if(!m.dead)hurtMon(m,1,false)});enterTile(m);enterTile(P);burst(wx(P),wy(P),'#ff7a20',14,70,-30);return true}},
+  run(x,y){const m=monAt(x,y);if(m.boss)return say(m.n+' is too big to swap.');const ox=P.x,oy=P.y;vfx.swap(P,[ox,oy],[x,y]);P.x=x;P.y=y;m.x=ox;m.y=oy;m.rx=ox;m.ry=oy;P.rx=x;P.ry=y;m.moved=-1;SFX.fire();setBurn(m,3);if(m.k==='barrel')later(.2,()=>{if(!m.dead)hurtMon(m,1,false)});enterTile(m);enterTile(P);return true}},
  leap:{n:'Leap',ic:'🦅',cd:4,t:100,tgt:'tile',rng:4,need:'empty',tag:'blunt',mult:.7,d:'Jump up to 4 tiles, over anything, and slam down: 70% blunt damage to all 8 tiles around where you land, stunning them.',
   area:(x,y)=>sq(x,y).filter(([a,b])=>a!==x||b!==y),run(x,y){SFX.whoosh();P.x=x;P.y=y;P.rx=x;P.ry=y-1.2;later(.12,()=>{SFX.slam();shake(8);ring(wx(P),wy(P),'#c8a070',34,4);for(const[a,b]of sq(x,y))burst(TX(a),TY(b)+4,'#b8a888',5,50,110)});
    for(const o of mons.filter(o=>!o.dead&&!o.ally&&cheb(o.x,o.y,x,y)===1)){strike(o,.7,'blunt',{delay:.14,splash:1});if(!o.dead&&!o.obj&&!o.boss)o.stun=Math.max(o.stun,1)}enterTile(P);return true}},
@@ -67,7 +67,7 @@ const AB={
  rewind:{n:'Rewind',ic:'⏪',cd:10,t:0,tgt:'self',d:'Free action. Snap back to where you stood 3 turns ago, keeping whichever HP is higher.',
   run(){const h=P.hist[0];if(!h)return say('Not enough history yet.');const e=entAt(h.x,h.y);if(e&&e!==P)return say('Something is standing where you were.');burst(wx(P),wy(P),'#9cf',20,80,-20);P.x=h.x;P.y=h.y;P.hp=Math.max(P.hp,h.hp);SFX.undo();ring(wx(P),wy(P),'#9cf',30,3);P.hist=[];return true}}};
 function say(t){log(t,'#ff8a7a');SFX.deny();return false}
-function bombAt(x,y,dmg,dl){later(dl,()=>{SFX.boom();shake(8);hitstop(.06);ring(TX(x),TY(y),'#ffb040',40,4);burst(TX(x),TY(y),'#ffb040',40,200,120,2.8,.65);burst(TX(x),TY(y),'#555',16,50,-50,4,1.2);flash('#ff8020',.16)});
+function bombAt(x,y,dmg,dl){later(dl,()=>{SFX.boom();shake(8);hitstop(.06);vfx.boom(x,y);burst(TX(x),TY(y),'#ffb040',12,200,120,2.8,.65)});
   for(const[a,b]of sq(x,y)){if(ter[b][a]==='grass')ignite(a,b,3);if(ter[b][a]==='pod'){ter[b][a]=0;later(dl,()=>sporeBurst(a,b))}
     {const hh=heroAt(a,b);if(hh)withP(hh,()=>hurtP(Math.ceil(dmg/2),null,{raw:1,src:'a friendly bomb'}))}
     const m=monAt(a,b);if(m&&!m.ally){if(m.k==='barrel')hurtMon(m,1,false,dl+.1);else{strike(m,0,'fire',{add:dmg,delay:dl,splash:1,quiet:1});if(!m.dead&&(a!==x||b!==y))push(m,Math.sign(a-x),Math.sign(b-y),1)}}}}
@@ -104,7 +104,7 @@ function castSlot(i,x,y,d){const ab=slotAb(i);if(!ab)return;snap();if(d)turnTo(P
   P.still=['vault','charge','step','leap','hook','swap','rewind'].includes(ab.strat?'':P.abs[i]&&P.abs[i].id)?0:1;
   spend(windAbCost(Math.round((ab.t||0)*(ab.t?P.abTime:1))));renderAbil()}
 function useStrat(s,x,y){if((inv[s]||0)<1)return say('None left.');
-  if(s==='flask'){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:FLASK});later(.25,()=>{SFX.fire();flash('#ff6010',.15)});for(const[a,b]of sq(x,y)){ignite(a,b,3);const e=heroAt(a,b)||monAt(a,b);if(e&&e!==P)setBurn(e,3)}}
-  if(s==='blink'){burst(wx(P),wy(P),'#c8a0ff',20,90,-30);P.x=x;P.y=y;P.rx=x;P.ry=y;SFX.zap();burst(wx(P),wy(P),'#c8a0ff',20,90,-30);enterTile(P);pickup()}
-  if(s==='thunder'){SFX.boom();shake(8);ring(wx(P),wy(P),'#8af',40,4);flash('#8af',.2);for(const m of mons.filter(o=>!o.dead&&cheb(o.x,o.y,P.x,P.y)===1))push(m,Math.sign(m.x-P.x),Math.sign(m.y-P.y),2)}
+  if(s==='flask'){lobs.push({x1:wx(P),y1:wy(P),x2:TX(x),y2:TY(y),t:0,img:FLASK});later(.25,()=>SFX.fire());vfx.flask(x,y);for(const[a,b]of sq(x,y)){ignite(a,b,3);const e=heroAt(a,b)||monAt(a,b);if(e&&e!==P)setBurn(e,3)}}
+  if(s==='blink'){vfx.blink([P.x,P.y],[x,y]);P.x=x;P.y=y;P.rx=x;P.ry=y;SFX.zap();enterTile(P);pickup()}
+  if(s==='thunder'){SFX.boom();shake(8);vfx.thunder(P);for(const m of mons.filter(o=>!o.dead&&cheb(o.x,o.y,P.x,P.y)===1))push(m,Math.sign(m.x-P.x),Math.sign(m.y-P.y),2)}
   inv[s]--;return true}

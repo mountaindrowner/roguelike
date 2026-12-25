@@ -786,6 +786,42 @@ C01 was the first (24 December 2026). It found one fault that stopped the story:
 
 Also decided in that check: the clock tower leans left and the King's Hall leans right, as C01.3 says. A model can lean now (`M.lean`, px sideways for each px up; `b3Lean` in `90c_bld3d.js`).
 
+## Ability effects
+
+Everything an ability shows is drawn by one layer, `src/91c_vfx.js` (`VF`, `vf*`, and one function per ability in `vfx`). The old layer (square bits, a thin ellipse, a two-pixel zig-zag) is kept only for plain debris such as dust underfoot and loot.
+
+**How it is drawn.** On top of the finished picture, at the screen's own sharpness and not the world's big pixels, so an effect is the sharpest and brightest thing in the frame. Colour is laid down first and light is added over it, so a violet spell is still violet on bright grass. Points are a place on the ground plus a height, so effects sit right under the 3D camera. Each effect also throws light on the ground around it (drawn with the lamps), and the big ones dip the whole scene for a moment so the spell reads.
+
+**The four beats.** Every ability has them, in this order:
+
+1. Gather, at the caster: 0.1 to 0.25 s. A ring of runes, a sight closing on the mark, shadow pulling in.
+2. Travel, with a trail. Never a teleporting hit.
+3. Impact: a flash, a ring on the ground, sparks, debris that falls and bounces, light, and the camera kick.
+4. Afterglow: 0.4 to 2 s. A scorch, a crack, arrows left standing, sparks crawling on the body.
+
+The blow lands when the effect arrives. `strike(..., {delay})` is set to the travel time, and `vfHold(m, t)` keeps a shoved body where it was until the blow that shoves it has landed.
+
+**One look per job.**
+
+| Job | Idea | Shapes | Colours |
+|---|---|---|---|
+| Warrior | steel and dust | crescents, hoops of knocked air, cracks in the ground, flung stone | white-gold, amber |
+| Archer | wind and feather | thin straight lines, a sight, rings punched through, arrows that stay stuck | gold, leaf green |
+| Thief | shadow and glint | ink smoke, a line too fast to see, one white glint, a fan of blades | violet-black, cold steel |
+| Mage | the arcane | rune circles, orbs wound with threads, forked lightning, standing flame | violet, magenta, storm yellow, ember |
+
+Thrown things and potions use the same layer: bomb, fire flask, blink, thunder, healing.
+
+**Rules for a new ability.**
+
+- Write it as `vfx.<id>` and call it from the ability's `run`. Use the job's colours from `VFC`.
+- All four beats. If it hits, set the strike delay to when the effect arrives.
+- Anything any creature fires as a plain arrow or bolt (`arrows.push`, `bolts.push`) is turned into the new arrow or bolt by itself, so enemies get them too.
+- Counts go through `vfN()`, which halves them under Fast graphics. There is a cap of 900 particles.
+- The rules of the game never read the layer. Nothing in it is saved, and the Turn-Stone does not need to know about it.
+
+**Checking.** `tools/check/fx_gallery.js <job>` casts every ability of a job with the clock held and saves six moments of each; `fx_fight.js` casts all sixteen through the real path in a real fight and confirms damage lands and nothing is left running. Measured with six abilities going at once: about 1.4 ms a frame.
+
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.

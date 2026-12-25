@@ -28,7 +28,7 @@ function jAttack(a,v,dx,dy,kind){if(!a||!v)return;const horiz=Math.abs(dx)>=Math
   jSq(a,horiz?.28:-.24,(dx||0)*.12);
   const img=a.hero?heroImg(a):monImg(a);if(img)JX.gh.push({img,x:(a.rx)*TW+12,y:a.ry*TH+TH-2+(img.fp||0),flip:flipOf(a),t:0,c:a.hero?'#bfe0ff':'#ff8a6a'});
   const ang=Math.atan2(dy||0,dx||0);
-  if(a.hero)JX.sl.push({x:wx(v),y:wy(v)-6,a:ang,t:0,kind:kind||'slash',dir:(a._sd=-(a._sd||1)),big:a.boss||a.elite});
+  if(a.hero)vfx.swing(a,v,dx,dy);
   if(!a.hero)SFX.whiff()}
 // a body takes a blow: it squashes and leans away, blood sprays away from the hit and lands on the floor
 function jHit(m,from,crit,dmg){if(!m)return;const fx=from?wx(from):wx(m)-1,fy=from?wy(from):wy(m),ang=Math.atan2(wy(m)-fy,wx(m)-fx)||0,dir=Math.sign(Math.cos(ang))||1;

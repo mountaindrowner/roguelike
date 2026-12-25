@@ -154,7 +154,7 @@ function hurtMon(m,d,crit,delay=0,o={}){if(m.dead)return;if(m.ally&&o.src==='mon
     if(crit){SFX.crit();shake(5);hitstop(.11);flash('#fff',.16)}else{SFX.hit();shake(2);hitstop(.05)}});
   if(crit)stats.crits++;if(m.hp<=0)killMon(m,dl,o)}
 function explode(x,y,dmg,dl=0){chain++;const d0=dl+chain*.11;
-  later(d0,()=>{SFX.boom();shake(7);hitstop(.05);ring(TX(x),TY(y),'#ffb040',36,3);burst(TX(x),TY(y),'#ffb040',34,190,120,2.6,.6);burst(TX(x),TY(y),'#555',14,50,-50,4,1.1);flash('#ff8020',.14)});
+  later(d0,()=>{SFX.boom();shake(7);hitstop(.05);vfx.boom(x,y);burst(TX(x),TY(y),'#ffb040',10,190,120,2.6,.6)});
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const tx=x+dx,ty=y+dy;if(!inb(tx,ty)||map[ty][tx])continue;if(ter[ty][tx]==='grass')ignite(tx,ty,3);
     const h=heroAt(tx,ty);if(h)withP(h,()=>hurtP(dmg,null,{raw:1,src:'an explosion'}));
     const m=monAt(tx,ty);if(m){if(m.k==='barrel')hurtMon(m,1,false,.12);else{const tm=tagMult(m,'fire');hurtMon(m,Math.max(tm?1:0,Math.round(Math.max(1,dmg-m.def)*tm)),false,.05,{src:'boom'});if(!m.dead&&(dx||dy))push(m,dx,dy,1,false)}}}
@@ -182,7 +182,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(m.split){let made=0;for(const[dx,dy]of D4.slice().sort(()=>rnd()-.5)){const x=m.x+dx,y=m.y+dy;if(made<2&&!solid(x,y)&&!entAt(x,y)&&!itemAt(x,y)&&mons.filter(q=>q.k==='mslime').length<12){const s=spawn('mslime',x,y,false);s.awake=true;s.nt=clock+50;s.temp=1;s.rx=m.x;s.ry=m.y;made++}}}
   if(P.lust)heal(P.lust,true);
   if(P.bomb){const dmg=Math.max(2,Math.ceil(m.max/3))*P.bomb,x=m.x,y=m.y;chain++;
-    later(dl+.1,()=>{SFX.boom();shake(6);ring(TX(x),TY(y),'#ffb040',34,3);burst(TX(x),TY(y),'#ffb040',30,190,120,2.6,.6);flash('#ff8020',.12)});
+    later(dl+.1,()=>{SFX.boom();shake(6);vfx.boom(x,y);burst(TX(x),TY(y),'#ffb040',10,190,120,2.6,.6)});
     for(const q of mons.slice())if(!q.dead&&!q.ally&&cheb(q.x,q.y,x,y)<=1)hurtMon(q,q.k==='barrel'?1:dmg,false,.1);chain--}
   kills[m.k]=(kills[m.k]||0)+1;
   if(m.boss||m.k==='snag')later(dl+.3,()=>bossDown(m));

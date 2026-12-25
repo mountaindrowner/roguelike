@@ -23,6 +23,8 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c01_play.js [phone] [name]` | The chapter from waking to the candle, by real play. Transcript in `<name>.log`, pictures in `cam/`. |
 | `tools/check/c01_ways.js a\|b\|c\|d` | The other ways: a) baskets and the caught thief, b) save and load in the middle of the walk, c) undo, leaving town, falling behind, d) never going to the orchard. |
 | `tools/check/c01_prologue.js [skip]` | The white tower, played through or skipped. Transcript in `pro1.log`. |
+| `tools/check/fx_gallery.js <job>` | Every ability of a job, cast with the clock held, six moments of each in `cam/`. Jobs: `fighter`, `ranger`, `rogue`, `tiefling`, `extra` (bow, staff, bomb, flask, blink, thunder, healing). |
+| `tools/check/fx_fight.js` | All sixteen abilities through the real cast path in a real fight. Damage must land and nothing may be left running. |
 | `tools/check/H.js`, `cl.js` | The harness the others use. |
 
 New chapters get their own `cNN_*.js` beside these.

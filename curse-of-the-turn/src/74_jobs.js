@@ -44,18 +44,18 @@ const AB_TG={bash:['push','melee'],whirl:['area','push','melee'],charge:['push',
 // ---- the four new job abilities (job level 4) ----
 AB.quake={n:'Ground Slam',ic:'🦴',cd:5,t:100,tgt:'dir',tag:'blunt',mult:.9,d:'Crack the ground 3 tiles in a line: 90% blunt damage to everything on it, and each is stunned.',
  area:(x,y,d)=>lineTiles(d,3),run(x,y,d){const L=lineTiles(d,3),hs=L.map(([a,b])=>foe(a,b)).filter(Boolean);if(!hs.length)return say('Nothing in the line.');P.lx=d[0]*.5;P.ly=d[1]*.5;SFX.slam();shake(7);
-  L.forEach(([a,b],i)=>later(i*.05,()=>burst(TX(a),TY(b)+4,'#b8a888',8,60,110)));hs.forEach((m,i)=>{strike(m,.9,'blunt',{delay:i*.05,splash:i>0});if(!m.dead&&!m.obj&&!m.boss)m.stun=Math.max(m.stun,1)});return true}};
+  vfx.quake(P,L,d);hs.forEach((m,i)=>{strike(m,.9,'blunt',{delay:i*.05,splash:i>0});if(!m.dead&&!m.obj&&!m.boss)m.stun=Math.max(m.stun,1)});return true}};
 AB.volley={n:'Volley',ic:'🎯',cd:5,t:100,tgt:'tile',rng:5,vis:1,tag:'pierce',mult:.7,d:'Rain arrows on a 3x3 area up to 5 tiles away: 70% pierce damage to every enemy in it.',
  area:(x,y)=>sq(x,y),run(x,y){const hs=sq(x,y).map(([a,b])=>foe(a,b)).filter(Boolean);if(!hs.length)return say('No one there to hit.');SFX.shoot();SFX.whoosh();
-  for(const[a,b]of sq(x,y))arrows.push({x1:TX(a)-30,y1:TY(b)-90,x2:TX(a),y2:TY(b),t:0,col:'#e8d8b0'});hs.forEach((m,i)=>strike(m,.7,'pierce',{delay:.1+i*.03,splash:i>0}));return true}};
+  vfx.volley(x,y);hs.forEach((m,i)=>strike(m,.7,'pierce',{delay:.2+i*.03,splash:i>0}));return true}};
 AB.knives={n:'Fan of Knives',ic:'🗡',cd:5,t:100,tgt:'self',tag:'pierce',mult:.7,d:'Throw knives at every enemy within 2 tiles for 70% pierce damage.',
  area:()=>{const o=[];for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if((dx||dy)&&inb(P.x+dx,P.y+dy)&&!solid(P.x+dx,P.y+dy))o.push([P.x+dx,P.y+dy]);return o},
- run(){const hs=mons.filter(o=>!o.dead&&!o.ally&&cheb(o.x,o.y,P.x,P.y)<=2);if(!hs.length)return say('Nobody within two tiles.');SFX.whoosh();
-  hs.forEach((m,i)=>{arrows.push({x1:wx(P),y1:wy(P)-4,x2:wx(m),y2:wy(m),t:0,col:'#c8c8d0'});strike(m,.7,'pierce',{delay:.06+i*.02,splash:i>0})});return true}};
+ run(){const hs=mons.filter(o=>!o.dead&&!o.ally&&cheb(o.x,o.y,P.x,P.y)<=2);if(!hs.length)return say('Nobody within two tiles.');SFX.whoosh();vfx.knives(P,hs);
+  hs.forEach((m,i)=>strike(m,.7,'pierce',{delay:.15+i*.03,splash:i>0}));return true}};
 AB.spark={n:'Chain Spark',ic:'⚡',cd:4,t:100,tgt:'tile',rng:5,los:1,need:'foe',tag:'arcane',mult:.9,d:'A spark hits an enemy up to 5 tiles away for 90% arcane damage, then jumps to the 2 nearest enemies within 3 tiles for 60%.',
- run(x,y){const m=foe(x,y);SFX.zap();bolts.push({x1:wx(P),y1:wy(P)-4,x2:TX(x),y2:TY(y),t:0,c:'#ffe060'});
+ run(x,y){const m=foe(x,y);SFX.zap();
   const nx=mons.filter(o=>o!==m&&!o.dead&&!o.ally&&!o.obj&&cheb(o.x,o.y,x,y)<=3).sort((a,b)=>cheb(a.x,a.y,x,y)-cheb(b.x,b.y,x,y)).slice(0,2);
-  strike(m,.9,'arcane',{delay:.05});nx.forEach((o,i)=>{bolts.push({x1:TX(x),y1:TY(y)-4,x2:wx(o),y2:wy(o)-4,t:0,c:'#ffe060'});strike(o,.6,'arcane',{delay:.12+i*.05,splash:1})});return true}};
+  vfx.spark(P,m,x,y,nx);strike(m,.9,'arcane',{delay:.05});nx.forEach((o,i)=>strike(o,.6,'arcane',{delay:.13+i*.05,splash:1}));return true}};
 
 // ---- state on the hero: job (main), sub, jobs {id:{lv,jp,m}}, ps {support,reaction,movement} ----
 const jobMod=(h,mod,s)=>{for(const k in mod||{}){if(k==='max'){h.max+=mod[k]*s;h.hp=Math.max(1,Math.min(h.max,h.hp+(s>0?mod[k]:0)))}else h[k]=+((h[k]||0)+mod[k]*s).toFixed(3)}};
