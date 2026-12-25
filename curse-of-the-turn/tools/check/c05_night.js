@@ -1,0 +1,21 @@
+const H=require('./H.js');const WAY=process.argv[2]||'alone',PH=process.argv[3]==='phone';
+const PRE="P.xp=-9000;flags.tollSeen=1;flags.snag_down=1;flags.baron_down=1;flags.hourstone=1;flags.hour_home=1;flags.grub_awake=1;flags.hm=2;qs.line=4;flags.watch=3;flags.pip_done=1;flags.met_ashlow=1;qs.main=11;";
+H.run('ln3'+WAY+(PH?'p':''),async h=>{await h.start(PRE,'town','start');await h.sleep(1200);await h.say();await h.ev(()=>{qs.main=11;questTick()});
+ await h.ev(()=>{P.x=P.rx=21;P.y=P.ry=10;fov()});
+ const a=await h.talk('grub',['A bath.']);h.log('grub',JSON.stringify(a).slice(0,300));
+ await h.wait(()=>flags.lnBath&&fadeT<=0&&cur.id==='town',80);await h.sleep(1500);
+ h.log('q',await h.ev(()=>JSON.stringify([qs.main,(s=>typeof s.t==='function'?s.t():s.t)(QUESTS.main.st[qs.main])])));
+ h.log('nowords',await h.ev(()=>JSON.stringify([...new Set(props.filter(p=>!FL[p.kind]&&!(typeof PWORDS!=='undefined'&&PWORDS[p.kind])).map(p=>p.kind))].slice(0,30))));
+ await h.ev(()=>{P.x=P.rx=17;P.y=P.ry=16;fov()});await h.sleep(400);
+ const pick={tobin:'Tobin',ashlow:'Ashlow',grell:'Grell',alone:'I will.'}[WAY];
+ const b=await h.talk('lnnell',[pick]);h.log('choice',JSON.stringify(b).slice(0,300));await h.sleep(2500);await h.clean();await h.shot('held');
+ await h.ev(()=>{const n=npcs.find(n=>n.def.id==='lnnell');talkTo(n)});await h.sleep(300);
+ await h.ev(()=>{const b=[...document.querySelectorAll('#dlgO .dopt')].find(b=>/Sit down/.test(b.textContent));b&&b.click()});
+ await h.wait(()=>cutscene==='ln'&&dlg,100);
+ for(let i=0;i<14;i++){await h.sleep(i<2?1500:700);const t=await h.ev(()=>dlg?document.querySelector('#dlg').innerText.replace(/\n+/g,' | ').slice(0,90):null);if(!t)break;if(i===0)h.log('  ',t);if([1,6].includes(i))await h.shot('show'+i);await h.ev(()=>{finishType();const b=[...document.querySelectorAll('#dlgO .dopt')][0];b&&b.click()})}
+ await h.sleep(2500);await h.clean();await h.shot('after');
+ h.log('shown',await h.ev(()=>JSON.stringify({sc:flags.scenery,show:flags.lnShow,lamp:flags.lnLamp,cut:cutscene,q:[qs.main,(s=>typeof s.t==='function'?s.t():s.t)(QUESTS.main.st[qs.main])]})));
+ const c=await h.talk('lnnell');h.log('nell after',JSON.stringify(c).slice(0,200));const d=await h.talk('lnk0');h.log('girl',JSON.stringify(d).slice(0,200));const e=await h.talk('bramble');h.log('bramble',JSON.stringify(e).slice(0,200));
+ await h.ev(()=>{autoSave();loadGame()});await h.sleep(2500);await h.say();await h.clean();await h.shot('reload');
+ h.log('END',await h.ev(()=>JSON.stringify({map:cur.id,pm:LNS.pm,pup:LNS.pup&&LNS.pup.length,kid:(k=>k&&[k.rx,k.ry])(npcs.find(n=>n.def.id==='lnk0')),hold:npcs.filter(n=>n.def.id==='lnhold').length,girl:(g=>g&&[g.x,g.y])(npcs.find(n=>n.def.id==='bootgirl')),a:(a=>({u:a.unruled,v:a.violations&&a.violations.length}))(decorAudit())})));
+},{max:110000,ctx:PH?{viewport:{width:390,height:780},deviceScaleFactor:2,isMobile:true,hasTouch:true}:undefined});

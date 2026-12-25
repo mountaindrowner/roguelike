@@ -76,7 +76,7 @@ function jUpdate(dt,real){jSprings(dt);
       else{JX.cp.splice(i,1);burst(c.x,c.gy-6,c.col,c.big?40:14,c.big?160:110,300,c.big?3:2,.6);burst(c.x,c.gy-6,'#2a1a14',c.big?16:6,80,260,2.5,.7);
         const tx=Math.floor(c.x/TW),ty=Math.floor(c.gy/TH);if(inb(tx,ty))jStain(tx,ty,c.col,c.big?3:1.4,0);continue}}
     if(c.t>1.6)JX.cp.splice(i,1)}
-  const zk=Math.min(1,real*9);JX.zoom-=JX.zoom*zk;JX.kx-=JX.kx*Math.min(1,real*12);JX.ky-=JX.ky*Math.min(1,real*12);JX.hurtV=Math.max(0,JX.hurtV-real*1.6);
+  const zk=Math.min(1,real*9);JX.zoom+=((JX.hold||0)-JX.zoom)*zk;JX.kx-=JX.kx*Math.min(1,real*12);JX.ky-=JX.ky*Math.min(1,real*12);JX.hurtV=Math.max(0,JX.hurtV-real*1.6);
   // dread: a heartbeat when the hero is close to dying in a fight
   if(state==='play'&&combat&&P&&!P.down&&P.hp<=P.max*.3){JX.beatT-=real;if(JX.beatT<=0){JX.beatT=P.hp<=P.max*.15?.62:.9;SFX.beat()}}else JX.beatT=0}
 // world-space effects drawn over the bodies: afterimages, slash arcs, claw marks, impact stars, flung corpses
