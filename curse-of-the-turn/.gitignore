@@ -2,3 +2,6 @@ dist/
 tools/check/cam/
 tools/check/*.log
 tools/check/*.out
+tools/node_modules/
+tools/package.json
+tools/package-lock.json

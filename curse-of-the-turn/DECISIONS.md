@@ -2,7 +2,7 @@
 
 The major decisions made so far, in one place, so nothing is lost between sessions.
 Details live in `STORY.md` (the master story), `STORY_GUIDE.md` (how to build from it), `WORLD.md`, `SYSTEMS.md` and `PIXELLAB.md`; this file only records what was decided.
-Last updated: 2026-12-24.
+Last updated: 2026-12-25.
 
 ## What comes next (agreed order)
 
@@ -886,3 +886,15 @@ Full detail and the working rules are in `VOICES.md`. The records are `voice/cas
 - **A clip is found by who speaks and the exact words** (`voice/<voice>/<key>.mp3`), so there is no list of lines to keep by hand, and a rewritten line falls silent until it is recorded again. `tools/voice.py build` lists both kinds of gap.
 - **Lines are collected by playing the chapter** (`tools/check/c01_play.js` writes every line said and every branch opened), not by reading the source.
 - In the game: words appear at the speed they are spoken, music steps back under a voice, a skipped line cuts the voice, and there is a Voices volume.
+
+## The script
+
+`SCRIPT.md` is the way in. The full lists are in `script/`.
+
+- **Every line is written down in one place**, and the pages are made from the game and the story, not typed. `node tools/lines.js` reads all text out of `src/*.js` with its speaker; `python3 tools/script.py` writes the pages.
+- **Two readings, kept apart.** What the game says (`script/lines.json`) and what `STORY.md` gives word for word (`script/story.json`, 237 lines). `STORY_LINES.md` lays the story out section by section with what is still to write.
+- **`script/people.json` is the roster**: who each speaker id is, the part they play (narration, main, companion, antagonist, boss, vendor, quest giver, background, thing), and whether they are voiced. A new speaker gets an entry there.
+- **Kinds of line**: spoken, narration, passing remark, Inch's note, what the courier says (a choice, never voiced), and text that is only read (looking at things, journal, cards, notes, descriptions).
+- **A chapter's lines are drafted from its "Still to write" list and read before the chapter is built.** The story's own lines go in word for word.
+- **The chapter check now ends with both tools**: every line the story gives for the chapter must be in the game, and no speaker may be without an entry in the roster.
+- Found on the first run (25 Dec 2026): all 65 of the story's Act I lines are in the game; "Cindermaw" is still on screen in four places; 31 old lines in `72_quests.js` are never said; seven speaker ids were missing from their voices (fixed). What to do about the first three waits for the user.

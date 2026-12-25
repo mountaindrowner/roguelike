@@ -1,0 +1,931 @@
+{
+ "note": "Everyone who speaks in the game as built, kept by hand. ids are the speaker ids in the code. role: narration, hero, main, companion, antagonist, boss, vendor, quest, background, object. voiced: yes, done (recorded already), no, blocked (a child), decide (ask), as (in another person's voice). voice is the key in voice/cast.json; null means not designed yet. story lists the names script/story.json uses for the same person.",
+ "rule": "Voiced: narration, main characters, companions, antagonists and bosses, vendors, quest givers. Text only: background and flavour, things that are looked at, and the hero.",
+ "people": [
+  {
+   "key": "narr",
+   "name": "The narrator",
+   "role": "narration",
+   "voiced": "yes",
+   "voice": "narr",
+   "ids": [
+    "narr",
+    "receipt",
+    "kpletter",
+    "kpreceipt",
+    "lwletter",
+    "lngoddess"
+   ],
+   "story": [
+    "narrator"
+   ],
+   "note": "Also reads what is written on things shown in a story scene: the receipt, the letters."
+  },
+  {
+   "key": "hero",
+   "name": "The courier",
+   "role": "hero",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "you"
+   ],
+   "story": [
+    "the courier"
+   ],
+   "note": "Never voiced. His words are choices on screen, or lines shown under his name in a story scene. In a fight he grunts (voice/hero)."
+  },
+  {
+   "key": "inch",
+   "name": "Inch",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": "inch",
+   "ids": [
+    "tock",
+    "wisp0"
+   ],
+   "story": [
+    "Inch"
+   ],
+   "note": "The wisp. STORY.md calls him Ivalis."
+  },
+  {
+   "key": "nell",
+   "name": "Nell",
+   "role": "main",
+   "voiced": "yes",
+   "voice": "nell",
+   "ids": [
+    "nettle",
+    "nellout",
+    "nellgreen",
+    "nellhome",
+    "nellrow",
+    "nellmill",
+    "lnnell",
+    "lwnell"
+   ],
+   "story": [
+    "Nell"
+   ],
+   "note": ""
+  },
+  {
+   "key": "tobin",
+   "name": "Tobin",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "pip",
+    "pipunder",
+    "tobin"
+   ],
+   "story": [
+    "Tobin"
+   ],
+   "note": ""
+  },
+  {
+   "key": "ashlow",
+   "name": "Sister Ashlow",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "ashlow",
+    "ashin"
+   ],
+   "story": [
+    "Ashlow"
+   ],
+   "note": ""
+  },
+  {
+   "key": "grell",
+   "name": "Grell",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "grell",
+    "grellbox",
+    "grellv"
+   ],
+   "story": [
+    "Grell"
+   ],
+   "note": ""
+  },
+  {
+   "key": "moss",
+   "name": "Moss",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "moss",
+    "mossroot"
+   ],
+   "story": [
+    "Moss"
+   ],
+   "note": ""
+  },
+  {
+   "key": "tin",
+   "name": "Professor Tinwhistle",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "tin"
+   ],
+   "story": [
+    "Tinwhistle"
+   ],
+   "note": ""
+  },
+  {
+   "key": "vigil",
+   "name": "??? (the man in the hood)",
+   "role": "antagonist",
+   "voiced": "done",
+   "voice": null,
+   "ids": [
+    "???"
+   ],
+   "story": [
+    "Vigil"
+   ],
+   "note": "The prologue. All eleven lines are recorded already (voice/q01.mp3 to q11.mp3, the ElevenLabs voice \"??? (Curse of the Turn)\") and played by the prologue's own player."
+  },
+  {
+   "key": "rauth",
+   "name": "The eye over the tower",
+   "role": "antagonist",
+   "voiced": "decide",
+   "voice": null,
+   "ids": [
+    "lwvoid",
+    "cinder"
+   ],
+   "story": [
+    "Rauth"
+   ],
+   "note": "One word, \"...TICK.\". Unnamed and faceless in Act I by decision. Rauth talks from C07."
+  },
+  {
+   "key": "verek",
+   "name": "Baron Verek Mudgrin",
+   "role": "boss",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "baron"
+   ],
+   "story": [
+    "Verek"
+   ],
+   "note": ""
+  },
+  {
+   "key": "snag",
+   "name": "Lieutenant Snag",
+   "role": "boss",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "snag",
+    "snagsit"
+   ],
+   "story": [
+    "Snag"
+   ],
+   "note": ""
+  },
+  {
+   "key": "grub",
+   "name": "King Grubnose",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "grub"
+   ],
+   "story": [
+    "the king (Grubnose)"
+   ],
+   "note": ""
+  },
+  {
+   "key": "driver",
+   "name": "The driver",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": "driver",
+   "ids": [
+    "driver"
+   ],
+   "story": [
+    "the driver"
+   ],
+   "note": ""
+  },
+  {
+   "key": "watchman",
+   "name": "The watchman",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": "watchman",
+   "ids": [
+    "watchman",
+    "lwwatch"
+   ],
+   "story": [
+    "the watchman"
+   ],
+   "note": ""
+  },
+  {
+   "key": "snout",
+   "name": "Snout",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": "snout",
+   "ids": [
+    "snout"
+   ],
+   "story": [
+    "Snout"
+   ],
+   "note": ""
+  },
+  {
+   "key": "bramble",
+   "name": "Bramble",
+   "role": "vendor",
+   "voiced": "yes",
+   "voice": "bramble",
+   "ids": [
+    "bramble",
+    "bramq",
+    "bramyard"
+   ],
+   "story": [
+    "Bramble"
+   ],
+   "note": "Cook, and she sells potions. Also gives the stew job."
+  },
+  {
+   "key": "fennel",
+   "name": "Fennel the Trader",
+   "role": "vendor",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "fennel"
+   ],
+   "story": [
+    "Fennel the Trader"
+   ],
+   "note": "Not in STORY.md."
+  },
+  {
+   "key": "marigold",
+   "name": "Marigold",
+   "role": "vendor",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "marigold"
+   ],
+   "story": [
+    "Marigold"
+   ],
+   "note": "Keeps the inn: beds and talk. Not in STORY.md."
+  },
+  {
+   "key": "sorrel",
+   "name": "Sorrel",
+   "role": "vendor",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "sorrel",
+    "sorrelm"
+   ],
+   "story": [
+    "Sorrel"
+   ],
+   "note": "Lends the glow bowl at the Lantern Stumps."
+  },
+  {
+   "key": "rtsal",
+   "name": "The salve woman",
+   "role": "vendor",
+   "voiced": "decide",
+   "voice": null,
+   "ids": [
+    "rtsal"
+   ],
+   "story": [
+    "The salve woman"
+   ],
+   "note": "A stall at the Lantern Stumps. Two lines. She sells nothing yet."
+  },
+  {
+   "key": "rtoilm",
+   "name": "The wick man",
+   "role": "vendor",
+   "voiced": "decide",
+   "voice": null,
+   "ids": [
+    "rtoilm"
+   ],
+   "story": [
+    "The wick man"
+   ],
+   "note": "A stall at the Lantern Stumps. Two lines. He sells nothing yet."
+  },
+  {
+   "key": "tess",
+   "name": "Tess Ratchet",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "tess",
+    "tessin"
+   ],
+   "story": [
+    "Tess"
+   ],
+   "note": ""
+  },
+  {
+   "key": "dunnet",
+   "name": "Old Dunnet",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "dunnet"
+   ],
+   "story": [
+    "Dunnet"
+   ],
+   "note": ""
+  },
+  {
+   "key": "rosecap",
+   "name": "Mother Rosecap",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "rosecap"
+   ],
+   "story": [
+    "Mother Rosecap"
+   ],
+   "note": ""
+  },
+  {
+   "key": "tollserg",
+   "name": "The sergeant",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "tollserg"
+   ],
+   "story": [
+    "a relieved conscript"
+   ],
+   "note": "The toll store. Decides whether the stew is shared."
+  },
+  {
+   "key": "kpcapt",
+   "name": "The relieved captain",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "kpcapt"
+   ],
+   "story": [
+    "the relieved captain"
+   ],
+   "note": ""
+  },
+  {
+   "key": "nearkeep",
+   "name": "The near keeper",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "nearkeep"
+   ],
+   "story": [
+    "the two bridge keepers",
+    "the near keeper",
+    "the near keeper at Rowcross"
+   ],
+   "note": ""
+  },
+  {
+   "key": "farkeep",
+   "name": "The far keeper",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "farkeep"
+   ],
+   "story": [
+    "the two bridge keepers",
+    "the far keeper",
+    "the far keeper at Rowcross"
+   ],
+   "note": ""
+  },
+  {
+   "key": "roadwoman",
+   "name": "A tired woman",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "roadwoman"
+   ],
+   "story": [
+    "a tired woman"
+   ],
+   "note": ""
+  },
+  {
+   "key": "clerk",
+   "name": "The clerk",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "clerk"
+   ],
+   "story": [
+    "the clerk"
+   ],
+   "note": "At the toll. He has the release, and comes back in C13."
+  },
+  {
+   "key": "bootgirl",
+   "name": "The girl on the step",
+   "role": "quest",
+   "voiced": "blocked",
+   "voice": null,
+   "ids": [
+    "bootgirl"
+   ],
+   "story": [
+    "the watchman's daughter",
+    "a girl in watch boots"
+   ],
+   "note": "The watchman's daughter. ElevenLabs will not make a child's voice, so she stays text."
+  },
+  {
+   "key": "girl",
+   "name": "The girl on the cart",
+   "role": "quest",
+   "voiced": "blocked",
+   "voice": null,
+   "ids": [
+    "girl"
+   ],
+   "story": [
+    "the girl"
+   ],
+   "note": "A child: text."
+  },
+  {
+   "key": "pebble",
+   "name": "Pebble",
+   "role": "quest",
+   "voiced": "blocked",
+   "voice": null,
+   "ids": [
+    "pebble"
+   ],
+   "story": [
+    "Pebble"
+   ],
+   "note": "A child: text. Turnip is her goat."
+  },
+  {
+   "key": "vale",
+   "name": "Vale",
+   "role": "background",
+   "voiced": "decide",
+   "voice": null,
+   "ids": [
+    "vale",
+    "cvale"
+   ],
+   "story": [
+    "Vale"
+   ],
+   "note": "Named, with two lines STORY.md gives word for word. Hired to guard the cart."
+  },
+  {
+   "key": "apprentice",
+   "name": "The apprentice",
+   "role": "background",
+   "voiced": "decide",
+   "voice": null,
+   "ids": [
+    "apprentice"
+   ],
+   "story": [
+    "the apprentice"
+   ],
+   "note": "Tobin's. Comes back in C08 and C14."
+  },
+  {
+   "key": "quill",
+   "name": "Quill",
+   "role": "background",
+   "voiced": "decide",
+   "voice": null,
+   "ids": [
+    "quill"
+   ],
+   "story": [
+    "Quill"
+   ],
+   "note": "Background now. STORY.md gives Quill work from C12."
+  },
+  {
+   "key": "lark",
+   "name": "Lark",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "lark"
+   ],
+   "story": [
+    "Lark"
+   ],
+   "note": ""
+  },
+  {
+   "key": "thorne",
+   "name": "Ser Thorne",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "thorne"
+   ],
+   "story": [
+    "Ser Thorne"
+   ],
+   "note": ""
+  },
+  {
+   "key": "wick",
+   "name": "Old Wick",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "wick"
+   ],
+   "story": [
+    "Old Wick"
+   ],
+   "note": ""
+  },
+  {
+   "key": "dimble",
+   "name": "Dimble",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "dimble"
+   ],
+   "story": [
+    "Dimble"
+   ],
+   "note": ""
+  },
+  {
+   "key": "thief",
+   "name": "The bandit with the brass fist",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "thief"
+   ],
+   "story": [
+    "the brass-fist bandit"
+   ],
+   "note": "One shout, when the girl unhooks his fist."
+  },
+  {
+   "key": "riders",
+   "name": "The cart's passengers",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "rider1",
+    "rider2"
+   ],
+   "story": [
+    "the survivors"
+   ],
+   "note": ""
+  },
+  {
+   "key": "lunchman",
+   "name": "An old man at Rowcross",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "lunchman"
+   ],
+   "story": [
+    "an old man"
+   ],
+   "note": ""
+  },
+  {
+   "key": "onions",
+   "name": "The girl with onions and her brother",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "onionsis",
+    "onionboy"
+   ],
+   "story": [
+    "the boy and his sister"
+   ],
+   "note": "Children."
+  },
+  {
+   "key": "cook",
+   "name": "A cook",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "cook"
+   ],
+   "story": [
+    "a cook",
+    "the relief cook"
+   ],
+   "note": ""
+  },
+  {
+   "key": "customers",
+   "name": "Customers in the stew queue",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "bowl1",
+    "bowl2",
+    "bowl3",
+    "bowlman",
+    "yard2",
+    "yard3"
+   ],
+   "story": [
+    "three customers"
+   ],
+   "note": ""
+  },
+  {
+   "key": "buckets",
+   "name": "The pump queue",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "buck1",
+    "buck2",
+    "buck3"
+   ],
+   "story": [
+    "The pump queue"
+   ],
+   "note": ""
+  },
+  {
+   "key": "conscripts",
+   "name": "Conscripts",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "tollboy",
+    "tollorc",
+    "rtsleep"
+   ],
+   "story": [
+    "the conscripts",
+    "a conscript"
+   ],
+   "note": ""
+  },
+  {
+   "key": "travellers",
+   "name": "Travellers at the toll",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "pedlar",
+    "lame",
+    "tq1",
+    "tq2",
+    "tq3"
+   ],
+   "story": [
+    "the travelers"
+   ],
+   "note": ""
+  },
+  {
+   "key": "rtcus",
+   "name": "A customer at the Lantern Stumps",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "rtcus"
+   ],
+   "story": [
+    "A customer at the Lantern Stumps"
+   ],
+   "note": ""
+  },
+  {
+   "key": "patrol",
+   "name": "The night patrol",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "kpm1",
+    "kpm2",
+    "kpm3",
+    "kpm4",
+    "kpm5"
+   ],
+   "story": [
+    "the old night patrol"
+   ],
+   "note": ""
+  },
+  {
+   "key": "trayman",
+   "name": "A soldier, with a tray",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "kptrayman",
+    "kptray2"
+   ],
+   "story": [
+    "the man with the tray",
+    "a soldier"
+   ],
+   "note": ""
+  },
+  {
+   "key": "lnhold",
+   "name": "Whoever holds the scenery",
+   "role": "companion",
+   "voiced": "as",
+   "voice": null,
+   "ids": [
+    "lnhold"
+   ],
+   "story": [
+    "Whoever holds the scenery"
+   ],
+   "note": "Tobin, Ashlow or Grell, each with one line. Recorded in that companion's voice."
+  },
+  {
+   "key": "lnvoice",
+   "name": "The voice behind the sheet",
+   "role": "narration",
+   "voiced": "decide",
+   "voice": null,
+   "ids": [
+    "lnvoice"
+   ],
+   "story": [
+    "the puppeteer"
+   ],
+   "note": "Tells the puppet show when Ashlow does not. Her voice, or the narrator's."
+  },
+  {
+   "key": "lnkids",
+   "name": "Children at the puppet show",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "lnk*",
+    "lnkid"
+   ],
+   "story": [
+    "the thirty children",
+    "the small girl"
+   ],
+   "note": "Children."
+  },
+  {
+   "key": "lwbfast",
+   "name": "A girl selling breakfast",
+   "role": "vendor",
+   "voiced": "blocked",
+   "voice": null,
+   "ids": [
+    "lwbfast"
+   ],
+   "story": [
+    "the breakfast seller"
+   ],
+   "note": "A child: text. She sells nothing yet."
+  },
+  {
+   "key": "lnrelief",
+   "name": "His relief",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "lnrelief"
+   ],
+   "story": [
+    "his relief"
+   ],
+   "note": "Had the watch for a moment. The watchman took it back."
+  },
+  {
+   "key": "lwv",
+   "name": "Volunteers at the well",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "lwv*"
+   ],
+   "story": [
+    "the volunteers"
+   ],
+   "note": ""
+  },
+  {
+   "key": "board",
+   "name": "The notice board",
+   "role": "object",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "board"
+   ],
+   "story": [
+    "The notice board"
+   ],
+   "note": ""
+  },
+  {
+   "key": "bench",
+   "name": "Tobin's workbench",
+   "role": "object",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "bench"
+   ],
+   "story": [
+    "Tobin's workbench"
+   ],
+   "note": ""
+  }
+ ]
+}

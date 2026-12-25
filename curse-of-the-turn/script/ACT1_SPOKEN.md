@@ -1,0 +1,1724 @@
+# The script of what is built: everything said
+
+> Written by `python3 tools/script.py`. Do not edit by hand: change the game or `script/people.json`, then run it again.
+
+Every line the game can say, in the order it is played. Read from the code by `tools/lines.js`.
+
+- **Name**: a spoken line. *Italics alone*: narration. ▸ *He says*: a choice on screen; the courier has no voice.
+- *or*: another wording of the same line; the game picks one, by what has happened or by chance.
+- `{name}` and the like are filled in by the game. The grey line gives the file and line in `src/`.
+
+
+## Prologue
+
+### The Last Turn: the white tower (C01.1)
+
+*11 spoken, 11 narration. To voice: 11 lines, 392 characters.*
+
+`97b_lastturn.js:57 ltScript`
+
+- **??? (the man in the hood)**: You have mistaken motion for progress.
+  - or: Every kingdom you crossed. Every life you spared. Every power you acquired.
+  - or: And still, you arrive here.
+  - or: Tell me...
+  - or: What is freedom, when every road is permitted to end in the same place?
+  - or: I have heard the prayers of dying gods. I have watched eternity consume itself.
+  - or: Time is not your birthright. It is my permission.
+  - or: And I have permitted you enough.
+- *A cut across the old scar on your palm. A taste of hot pennies.*
+
+`97b_lastturn.js:68 ltSovWaits`
+
+- *??? waits.*
+
+`97b_lastturn.js:73 ltAct`
+
+- *The hero's turn comes sooner.*
+- *The party's strength surges.*
+- *You duck before her staff comes down again.*
+
+`97b_lastturn.js:92 ltRevoke`
+
+- *Your turn has been revoked.*
+- *There will be no next turn.*
+- **??? (the man in the hood)**: Now...
+- *Reach for one of them. Tap a friend.*
+  - or: Reach for one of them. Left, right, Enter.
+- **??? (the man in the hood)**: Your turn is over.
+- **??? (the man in the hood)**: Let the whole world wait its turn.
+
+`97b_lastturn.js:121 ltEnding`
+
+- *Stone, scattered to the far corners of the world.*
+- *Time passed. How much, no one can say.*
+
+## C01
+
+### One more passenger: the cart (C01.2 and the ride of C01.3)
+
+*47 spoken, 15 narration, 4 things he can say. To voice: 46 lines, 2340 characters.*
+
+`75b_cart.js:28`
+
+- **The driver**: Walk with us. We only roll when you do.
+  - or: You can put a hand on the rail. She won't mind.
+- **The driver**: He rides up front with me. Under me, mostly.
+- **The driver**: They left the silver. They took the vegetables, and a box of brass tags. You tell me.
+- **The girl on the cart**: We're nearly there. We've been nearly there for a week.
+- **The girl on the cart**: He was looking at you. So I went round.
+- **A passenger**: I was hiding. I'm very good at it.
+- **A passenger**: Somebody has trodden on an onion. I'm not saying it was me.
+- *The pony has been eating the whole time.*
+- *He would like you to know he was here the entire time.*
+- **Vale**: I was hired to guard it. It has been guarded.
+
+`75b_cart.js:68 cartWake`
+
+- **Inch**: I can go, if you like.
+- **Inch**: Or I could stay.
+- ▸ *He says:* Move a finger
+
+`75b_cart.js:70 cartFinger`
+
+- *Stone. Then a crack of light. Then breath.*
+- **Inch**: You MOVED!
+- **Inch**: You're the first I've ever seen come BACK.
+- ▸ *He says:* Where are the others?
+- **Inch**: Who?
+- *There were three. It was too bright to see. You reach for your own name, and that has gone too.*
+- **Inch**: I'm Inch. Mostly I ask people things, and wait.
+
+`75b_cart.js:80 cartTick`
+
+- **Inch** *(in passing)*: You step, and it all steps. You stop, and it stops. Except the rain.
+
+`75b_cart.js:104 cartTurn`
+
+- *You watch your own boot plant itself in the mud. That step was his.*
+- *On the cart behind him, a girl is leaning out with the butt of a whip.*
+- **The girl on the cart**: Psst. Me first.
+
+`75b_cart.js:111 cartYield`
+
+- *She hooks the clasp from behind. The brass fist opens.*
+- **The bandit with the brass fist**: My HAND! Leave it! Leave it, GO!
+
+`75b_cart.js:125 cartGlass`
+
+- **Inch**: Turn-Stone. A chip of the old sundial.
+- *The last thing you did is moving in the glass.*
+- **Inch**: Tip it back, and you can take that one thing back. Then it goes dark until you sleep.
+
+`75b_cart.js:127 cartUndone`
+
+- *You look for the hand you lost in the light. The glass shows you your boot.*
+- *You count the people by the cart. Then you count them again.*
+- ▸ *He says:* We're missing one.
+- **The driver**: That's a dog.
+- ▸ *He says:* Did he get on with you?
+- **The driver**: Yes.
+- ▸ *He says:* Then we're missing one.
+
+`75b_cart.js:131 cartDog`
+
+- *He is asleep under the driver's seat. He has missed the whole thing.*
+- **The girl on the cart**: There you are.
+
+`75b_cart.js:133 cartHand`
+
+- *The girl puts the end of the whip into your shaking hand. She keeps hold of hers.*
+- ▸ *He says:* Hold on a while
+- ▸ *He says:* Let go
+- *You can let go whenever you like. Nobody says anything about it.*
+- ▸ *He says:* Let go
+- **The driver**: There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.
+- **The driver**: So. Where do you want dropping?
+- *You start to give an address. You can feel the shape of the first word.*
+- ▸ *He says:* Wherever you're taking the others.
+
+`75b_cart.js:154 cartOff`
+
+- *When they set the cart back on its wheels, a guard falls out.*
+- **The driver**: What were you doing in there with the luggage?
+- **Vale**: Protecting it.
+- **The driver**: From what?
+- *The guard looks into the ditch.*
+- **Vale**: Damp.
+
+`75b_cart.js:164`
+
+- *Your hand keeps going to your hip, where a leather case ought to be.*
+- **The narrator**: There is a damp receipt in your coat. An order for four breakfasts.
+- *One of them will want the heel of the loaf. You are quite certain of it.*
+- **The narrator**: On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.
+- *You fold it into your glove.*
+- **The driver** *(in passing)*: That shouting is Dunnet, at the mill. He says it's rats. It's always rats.
+- **The girl on the cart** *(in passing)*: They left the silver. They took the onions and a box of brass tags.
+- *Something is stuck in the wheel: a stray brass tag, with a pear on it.*
+- **Inch**: The little holes say which house has the watch.
+
+`75b_cart.js:170 cartRoll`
+
+- **The driver** *(in passing)*: No hurry. We'll wait.
+
+`75b_cart.js:175 cartArrive`
+
+- **The driver**: Tumbledown. Mind the king.
+
+`75b_cart.js:178 cartBump`
+
+- **The driver** *(in passing)*: After you.
+### First steps: what he is told to do, the gear, the first Knot
+
+*13 spoken, 3 narration, 2 things he can say. To voice: 16 lines, 1198 characters.*
+
+`75_tutor.js:28 tutCrack`
+
+- *Under the hatch, the cellar floor is split open. The air above the crack does not move at all.*
+- **Inch**: That is a Knot. The stopped Hour, pulled tight in one place.
+- **Inch**: Things grow fast and strange in there. So will you: every fight you win, it offers you a boon.
+- **Inch**: Boons fade when you climb out. Beat its Keeper, and one piece stays with you for good.
+- **Inch**: And if you fall, the Hour just lets you go. You wake up here. Nothing lost but time.
+- *Out here nothing will move until you come back. Go down?*
+- ▸ *He says:* Go in
+- ▸ *He says:* Not yet
+
+`75_tutor.js:35 enter`
+
+- **Inch**: Pulled tight. Feel it? Find the way down. Whatever is breathing at the bottom keeps this place.
+
+`75_tutor.js:36 fight`
+
+- **Inch** *(a note on screen)*: You act, then they act. Walk into an enemy to hit it. 1, 2, 3 are your abilities.
+
+`75_tutor.js:37 nest`
+
+- **Inch** *(a note on screen)*: That nest breeds a rat every few turns. Break it first.
+
+`75_tutor.js:38 land`
+
+- **Inch** *(a note on screen)*: A landing. Go deeper for more boons, or walk out and keep what you have.
+
+`75_tutor.js:42 tutAfterWind`
+
+- **Inch**: The Hour let you go, and you kept what you learned. It has rearranged itself in there. Go again when you are ready.
+- *Overhead, the great wheel beats. The next beat comes a little sooner.*
+- **Inch**: You untied it! Feel that? Out here, the hour just moved. A little.
+- **Inch**: There are more. They pull tighter every day they are left.
+
+`75_tutor.js:54 firstVisit`
+
+- **Inch**: Warm. Tidy. And somebody who is still moving.
+
+`75_tutor.js:62 I.firstVisit`
+
+- **Inch** *(a note on screen)*: Marigold can train you here: jobs and loadout. Press K to see yours.
+### The Watch (C01.3)
+
+*31 spoken, 7 narration, 6 things he can say. To voice: 31 lines, 1315 characters.*
+
+`90n_watch.js:36`
+
+- **The watchman** *(in passing)*: You're new. Are you my relief?
+- **The watchman** *(in passing)*: She burns the one side. I like that side.
+- **The watchman** *(in passing)*: Nineteen, after this. I only signed for the one.
+- **The watchman** *(in passing)*: There used to be two of us on this stretch.
+- **The watchman** *(in passing)*: I can see my house from everywhere on this hill.
+
+`90n_watch.js:43 talk`
+
+- **The watchman**: That was good bread.
+  - or: She's getting tall. I see her every time round.
+  - or: Evening. I would stop.
+  - or: Eighteen times round. Mind the lantern, it pulls.
+- **The girl on the step**: He's asleep. Don't knock.
+- **The girl on the step**: He ate all of it? Even the burnt side?
+  - or: These are my boots. They nearly fit.
+- **The girl on the step**: He's going round. Keep the plate level.
+- *She is oiling a very small pair of boots. She measures you with a look.*
+- **The girl on the step**: That's my dad, with the lantern. Can you walk at his speed?
+- ▸ *He says:* I could take over from him.
+- ▸ *He says:* I think so.
+- ▸ *He says:* Not now
+- **The girl on the step**: It won't let go of him. Not instead. Next to.
+- *She hands you a plate of fried bread.*
+- **The girl on the step**: He can't stop to eat. So you carry it.
+
+`90n_watch.js:55 n.talk`
+
+- ▸ *He says:* I found this glove.
+- ▸ *He says:* I found this tag.
+- *Snout looks at the brass tag for a very long time.*
+- **Snout**: Was it attached to a man?
+- ▸ *He says:* No.
+- **Snout**: Good. That's the house with the pear over the door. East, past Bramble's. He's halfway round the watch. For the eighteenth time.
+- **Snout**: Brown stripes. That's toll guard. Snag's lot, down the Petal Road. What does a toll want with a lantern?
+
+`90n_watch.js:94 wkWalk`
+
+- **The watchman** *(in passing)*: I'll go slow.
+- *He lifts a hand to knock.*
+- *The lantern pulls him gently on.*
+- **The watchman** *(in passing)*: Mind the lantern.
+
+`90n_watch.js:117 wkAt`
+
+- **The watchman** *(in passing)*: Evening, Dimble.
+
+`90n_watch.js:121 wkDone`
+
+- *Nell takes the empty plate out of your hand.*
+- **Nell**: You did the whole thing.
+- **The watchman**: He kept up.
+- *The lantern pulls him on.*
+- **Nell**: Come up the hill.
+- **Nell**: So that's where you were. He ate?
+- *Two fine buildings on a green hill. The clock tower leans left. The hall leans right.*
+- **Nell**: The king was advised not to mend either one on its own.
+
+`90n_watch.js:144 wkAfter`
+
+- **Inch** *(in passing)*: He has left something behind.
+
+`90n_watch.js:145 wkCaught`
+
+- *You get him by the hand. He leaves without it.*
+- *It is a glove, striped with brown. A good deal of lantern falls out of his coat.*
+
+## C02
+
+### Tobin's pump (C02.1)
+
+*30 spoken, 3 narration, 7 things he can say. To voice: 24 lines, 1238 characters.*
+
+`90q_tobin.js:88 talk`
+
+- **Tobin**: Mind the grate. The water came out of the wrong end last time. I'd like to see it happen again.
+- ▸ *He says:* What do I do?
+- ▸ *He says:* Goodbye
+- **Tobin**: Pull the handle. Four clicks. Tell me which one's wet.
+- **Tobin**: Four clicks to a pull. Water comes on one of them.
+  - or: That loose tooth on the delivery wheel. It makes the water late.
+  - or: There are four gaps on the return wheel. One of them wants that tooth.
+  - or: Blue flag's the water. Copper flag's the tooth. I'd like them to meet.
+- **The apprentice**: I'm ready for it wherever it comes.
+  - or: It came up last time. So I'm holding it upside down.
+- **A cook**: You sent us the first bucket. These are for you.
+
+`90q_tobin.js:96 n.talk`
+
+- **The girl on the step**: There was water, so I washed Dad's lantern. Look what was under the soot.
+- *A mark, stamped in the brass: a fist over a gate.*
+
+`90q_tobin.js:127 tbBark`
+
+- **Tobin** *(in passing)*: Wrong end!
+  - or: Too soon. It came back down.
+- **The apprentice** *(in passing)*: Boot!
+  - or: It's coming out of your good boot!
+- **The apprentice** *(in passing)*: It's in the trough!
+
+`90q_tobin.js:129 tbAfter`
+
+- **Tobin**: Click {TBS.w}. Did you count?
+- **Tobin**: There's a loose tooth on the delivery wheel. It makes the water late. The return wheel could use one.
+- **Tobin**: Those cost more than the pump.
+- **Tobin**: Look at the blue flag. It isn't late any more.
+- **Tobin** *(in passing)*: Water on click {TBS.w}. Put the tooth there.
+
+`90q_tobin.js:133 tbDone`
+
+- *Clean water, right up to the mark. Upstairs, the boot gives back one last cupful.*
+- *A hand comes out from under the grate. You pass it a tool.*
+- **Tobin**: That's the exact one I wanted.
+- *He turns your wrist over and looks at it for a while.*
+- **Tobin**: Do you remember me?
+- ▸ *He says:* No.
+- **Tobin**: Good. I owe somebody an awful lot of money.
+- *The first clean bucket is full. Who gets it?*
+- ▸ *He says:* The kitchen
+- ▸ *He says:* The families on the lower lane
+- **The apprentice**: Kitchen! Right way up!
+- **The apprentice**: Lower lane! Right way up!
+- **Tobin**: I always know what's wrong with a machine. I don't know who taught me. Want company?
+- ▸ *He says:* Come along
+- ▸ *He says:* Stay with the pump
+- **Tobin**: I'll bring something that explodes.
+- **Tobin**: I'll be out front. Use the bench whenever you like.
+### The missing hand: Tess's clock (C02.1)
+
+*8 spoken, 1 narration, 3 things he can say. To voice: 9 lines, 437 characters.*
+
+`90u_clock.js:51 talk`
+
+- **Tess Ratchet**: Two of them now. Look at him go.
+- **Tess Ratchet**: Only the king can say if he signed it. At present he is holding a vegetable.
+  - or: That stretch takes two. He waits every time.
+  - or: The cupboard. Go on, have a look.
+
+`90u_clock.js:54 n.talk`
+
+- ▸ *He says:* Show me the clock again
+- ▸ *He says:* What's wrong with the clock?
+- ▸ *He says:* Goodbye
+- **Tess Ratchet**: Mind your head on the dial.
+  - or: Nothing. Come and look.
+
+`90u_clock.js:57 ckShow`
+
+- *Tess lifts a panel off the side of the clock. Under the dial, a little model of the town is turning.*
+- **Tess Ratchet**: He goes all the way round. Then he stops there.
+- **Tess Ratchet**: That stretch takes two. He's waiting for the other one.
+### Bramble's stew (C02.2)
+
+*50 spoken, 6 narration, 12 things he can say. To voice: 33 lines, 1481 characters.*
+
+`90r_stew.js:61 talk`
+
+- *Bramble takes the empty bowl, looks inside, and passes it back.*
+- **Bramble**: There IS no stew.
+- ▸ *He says:* What happened?
+- ▸ *He says:* Goodbye
+- **Bramble**: Our share was on that cart. The toll store has it now. They call it a levy.
+- **Bramble**: It backs on to my yard. Go through the kitchen.
+
+`90r_stew.js:63`
+
+- **A customer**: It's empty. I've looked twice.
+- **A customer**: I'm holding it for the man in front.
+- **A customer**: Is there anything in it yet?
+
+`90r_stew.js:65 talk`
+
+- **Bramble**: One ladle, two lines. Ready?
+- ▸ *He says:* Ready
+- ▸ *He says:* Not yet
+- **Bramble**: Go.
+- **Bramble**: On the counter. I've got the onions crying already.
+- **Bramble**: I have one pot, and children eat first. Knock on that door.
+
+`90r_stew.js:68`
+
+- **A girl with onions**: We're practising.
+  - or: He came out by the door!
+
+`90r_stew.js:69 talk`
+
+- **A girl with onions**: We're practising.
+  - or: He came out by the DOOR.
+- **A girl with onions**: My brother's in there. He rolls them out to me.
+- ▸ *He says:* How did he get in?
+- ▸ *He says:* Goodbye
+- **A girl with onions**: Under the door. He can't get back. He's eaten.
+
+`90r_stew.js:71`
+
+- **Her brother**: I did forty.
+  - or: I did forty before you knocked.
+- **A man with a bowl**: It's heavier than I remember.
+- **A customer**: I'll hold it for the man behind.
+- **A customer**: So that's what's in it.
+- **A conscript**: Child high. Look for the rag.
+  - or: I'm going home. I think it's that way.
+  - or: Do we still stand here?
+- **A conscript**: I had two bowls. Nobody stopped me.
+  - or: I can lift. Nobody has asked me to.
+
+`90r_stew.js:78 talk`
+
+- *Nothing in there now but a broom.*
+- *Something small and purple rolls out under the door.*
+- **The sergeant**: Toll store. Shut.
+- ▸ *He says:* Who's in there?
+- ▸ *He says:* Goodbye
+- **The sergeant**: A dozen of us. We guard three sacks. Wages when the captain's back.
+- **The sergeant**: Nobody's eaten since he left.
+- ▸ *He says:* The sacks go back to the kitchen
+- ▸ *He says:* The pot comes over here. Everyone eats
+- ▸ *He says:* Let me think
+- **The sergeant**: ...Then there'd be nothing to guard.
+- **The sergeant**: Everyone? We're the toll.
+- ▸ *He says:* Everyone.
+- **The sergeant**: I'll get the door.
+
+`90r_stew.js:99 swChoose`
+
+- **The sergeant** *(in passing)*: Three sacks. Nobody ever signed for them.
+- *The big conscript takes one handle of the pot. You take the other.*
+- **Bramble**: One ladle at a time. The number is how many ladles they can wait.
+- **Bramble**: After that they go grey. So look down the line.
+
+`90r_stew.js:107 swFirst`
+
+- *When you turn round, they have made a line.*
+- **Conscripts**: Go on, then.
+
+`90r_stew.js:109 swFinish`
+
+- *Two bowls come up over the edge of the counter. There are two children somewhere under them.*
+- **Bramble**: Children first.
+- **The sergeant**: No sacks, no store. You heard. Go home, the lot of you.
+- *The relief cook hangs up her apron and takes down a lantern. The watch has her back.*
+- **The girl with onions and her brother**: This one's yours. It's the best one.
+
+`90r_stew.js:124 swLadle`
+
+- **Bramble**: Stop. Everyone gets a turn, or nobody does.
+- **Bramble**: Not just the front one. Look who's behind them.
+- **Bramble**: The little girl first. Whoever's in front of her, be quick.
+- *They hand the bowls back, and the colour returns.*
+
+`90r_stew.js:126 swFed`
+
+- **The sergeant**: That's the first wages we've had.
+- **Conscripts**: There's a drain under the keep. Child high. It comes out in the old laundry.
+- **Conscripts**: I'll hang a rag out, so you can find it.
+- *The relief cook hangs up her apron and takes down a lantern. The watch has her back.*
+
+`90r_stew.js:135 swFrame`
+
+- **Bramble** *(in passing)*: There IS no stew.
+
+`90r_stew.js:149 swNext`
+
+- **The sergeant** *(in passing)*: I'll do the last one.
+### Dunnet's mill (C02.2 and the way home in C02.3)
+
+*24 spoken, 2 narration, 8 things he can say. To voice: 26 lines, 1285 characters.*
+
+`90s_mill.js:81 firstVisit`
+
+- **Old Dunnet** *(in passing)*: Next one. No. That one isn't here yet.
+
+`90s_mill.js:95 M.firstVisit`
+
+- **Inch**: Nobody has slept in that bed for a week.
+
+`90s_mill.js:137 talk`
+
+- *His eyelids are propped open with floury fingers. One thumb has gone grey round the nail.*
+- **Old Dunnet**: Is that sack up? I've started another.
+  - or: Is it up yet? I've started two more.
+- ▸ *He says:* What's wrong?
+- ▸ *He says:* I'll go down
+- ▸ *He says:* Goodbye
+- **Old Dunnet**: Rats. They go between the beats of the wheel. You can't hit a thing that's between.
+- **Old Dunnet**: I daren't sit down.
+- ▸ *He says:* I'll go down
+- ▸ *He says:* Goodbye
+- **Old Dunnet**: The hatch. Follow the grain. It hasn't landed yet.
+- *Dunnet has one eye to a gap in the boards.*
+- **Old Dunnet**: There's daylight down there. That's been underground all my life.
+- *He sits down and eats three spoonfuls of raw flour before he notices the bowl is wrong.*
+- **Old Dunnet**: I'm on watch tonight.
+- ▸ *He says:* Somebody else can cover it
+- **Old Dunnet**: Can they?
+- **Old Dunnet**: Then have this. It was my father's.
+- **Old Dunnet**: One sack at a time. It's much quicker.
+  - or: Nine hours. NINE.
+  - or: I keep looking at that daylight. It doesn't go dark at night.
+- *Gone.*
+- **Nell**: They're only allowed on it when it's empty. Look at the wall while you're here.
+- ▸ *He says:* I will
+- ▸ *He says:* Home first
+- **Nell**: Suit yourself. It has been there longer than me.
+
+`90s_mill.js:147 n.talk`
+
+- **Nell**: You marked the mill wall? My grandfather cut the old one. The shadow used to fit it.
+
+`90s_mill.js:151 mwMark`
+
+- *You chalk a line where the shadow ends. It is a fingernail from the old one.*
+- *You chalk a line where the shadow ends. It is a fingernail from the old one.*
+- **Nell**: My grandfather cut that. The shadow used to fit it.
+- **Nell**: Come on. These sheets won't hang themselves.
+
+`90s_mill.js:154 mwWalk`
+
+- **Nell**: Home by the mill. The children like to see the basket.
+### A shift changes (C02.2)
+
+*17 spoken, 2 narration. To voice: 13 lines, 583 characters.*
+
+`90t_shift.js:55 talk`
+
+- *Fast asleep. She still has hold of the lantern.*
+
+`90t_shift.js:56`
+
+- **A girl with a bucket**: A girl with a bucket
+- **A girl with a bucket**: I turned it over. In case.
+- **A man with a bucket**: A man with a bucket
+- **A man with a bucket**: It was this empty yesterday.
+- **A customer**: I haven't got a bucket. I saw a queue.
+
+`90t_shift.js:58 n.talk`
+
+- **Nell**: All three? Hold on.
+  - or: That's two. Hold on.
+- *She chalks the third mark slowly, so that it will last.*
+- **Nell**: I only asked for two.
+
+`90t_shift.js:75 sfShift`
+
+- *A woman comes in off the shrine road. She knocks on the door from the inside.*
+- **A tired woman**: Is somebody taking the road?
+- **Nell**: Three houses. Sit down.
+- **Nell**: Two houses. Sit down.
+- **A tired woman**: I left a slate at {w[0]}. So they know.
+- **A tired woman**: You want the shrine? West gate, up through the Grove. She'll ask you to hold something. Hold it higher than you think.
+- *She is asleep before the lantern touches the floor.*
+- **Nell**: Sister Ashlow. If anybody can wake the king. Here, for the road.
+
+`90t_shift.js:86 sfFrame`
+
+- **A girl with a bucket** *(in passing)*: Nothing. Still nothing.
+### Rowcross and the washing green (C02.3)
+
+*33 spoken, 6 narration, 13 things he can say. To voice: 37 lines, 1318 characters.*
+
+`90p_rowcross.js:124 firstVisit`
+
+- **Inch**: Two rows of houses, and a clothesline between them. They post letters on it.
+
+`90p_rowcross.js:149 n.talk`
+
+- **Nell**: The new watch beds have no sheets. Rowcross has some, across the river. You carry the basket.
+- **Nell**: Steps go down past the workshop, in the far meadow. I'll be by the line.
+- ▸ *He says:* Anything to do here first?
+- ▸ *He says:* I'll find her.
+- ▸ *He says:* Anything to do here?
+- ▸ *He says:* Goodbye
+
+`90p_rowcross.js:155 talk`
+
+- **The near keeper**: He was late again. You saw him.
+  - or: Works first time, every time. It's him that doesn't.
+- **The near keeper**: We won the footrace. Ask anyone on this side.
+- ▸ *He says:* Where was the finish?
+- ▸ *He says:* Goodbye
+- **The near keeper**: In a boat.
+- **The far keeper**: I pull when I'm ready.
+  - or: I answered, didn't I?
+- **The far keeper**: The boat was on our side when they started.
+- ▸ *He says:* And at the end?
+- ▸ *He says:* Goodbye
+- **The far keeper**: Boats move.
+- **An old man at Rowcross**: The top peg calls out both sides of the bridge.
+- ▸ *He says:* And the bottom one?
+- **An old man at Rowcross**: That's my lunch.
+- **Nell**: They're arguing about the footrace. The finish was in a boat. The boat changed banks.
+- **Nell**: Put this on the line, would you?
+- **Nell**: On the line. It goes over by itself.
+- **Nell**: You tie the ends. I'll hang.
+- ▸ *He says:* Tie them
+- ▸ *He says:* Not yet
+- *You tie both ends of the line.*
+- *She has cut the cake into eight little squares and set them well apart.*
+- ▸ *He says:* What's the table for?
+- **Nell**: Painting seas.
+- **Nell**: I made scenery. Before he went Still.
+- **Nell**: Mind the wet ones.
+  - or: Trees are easy. It's the gaps.
+
+`90p_rowcross.js:184 f`
+
+- **The near keeper** *(in passing)*: Is it up?
+- **The far keeper** *(in passing)*: Is it up?
+
+`90p_rowcross.js:187`
+
+- ▸ *He says:* Goat?
+
+`90p_rowcross.js:187 f`
+
+- **Nell**: King. He wanted a moon as well.
+
+`90p_rowcross.js:197`
+
+- **The near keeper** *(in passing)*: Sheets. Nine.
+- *Nine sheets. "Why don't they pull together?"*
+- **Nell**: Because he's still angry about the boat.
+
+`90p_rowcross.js:204 rwKnots`
+
+- *You tie them so well that Nell has to fetch a knife.*
+- *She pays you with the corner of a broken ginger cake.*
+- *"What did you do, before the king went Still?"*
+- **Nell**: I made scenery. Come and see.
+
+`90p_rowcross.js:205 rwDoor`
+
+- *The price of a room, in a town called Wickstrand.*
+- *Nell turns that one to the wall.*
+
+`90p_rowcross.js:218 rwFrame`
+
+- **The near keeper**: We won.
+- **The far keeper**: You did not.
+- **The near keeper**: It was our boat!
+- **The far keeper**: It was on OUR side.
+
+## C03
+
+### The shrine road (C03.1)
+
+*13 spoken, 9 things he can say. To voice: 13 lines, 585 characters.*
+
+`90v_shrine.js:44 srHedgeEnd`
+
+- **Inch** *(a note on screen)*: Wolves wake as a pack.
+
+`90v_shrine.js:79 talk`
+
+- *A white goat, chewing. The cloth in her mouth is very official.*
+- ▸ *He says:* "Pebble misses you. Go home."
+- ▸ *He says:* Pat the goat
+- ▸ *He says:* Leave her
+- *She eats your sleeve. She keeps the cloth as well.*
+- *She thinks about it. She goes, and takes the cloth.*
+
+`90v_shrine.js:82 h.talk`
+
+- *Turnip is home, eating the fence. The cloth is shorter.*
+
+`90v_shrine.js:84 talk`
+
+- *She is cleaning moss off a man in stone with the soft end of a feather. The eyebrows are done.*
+- **Sister Ashlow**: Hold the mirror, would you?
+- ▸ *He says:* Hold it up for her
+- ▸ *He says:* Hold it up for him
+- **Sister Ashlow**: Not for me.
+- ▸ *He says:* Hold it up for him
+- **Sister Ashlow**: He likes to see how it's going.
+- ▸ *He says:* What if he can't see it?
+- **Sister Ashlow**: Then I've wasted five minutes. Hold it higher.
+- ▸ *He says:* Hold it higher
+- **Sister Ashlow**: Bring the basket in. Before the shower.
+- ▸ *He says:* What shower?
+- *His eyebrows are clean. He has seen them, or he hasn't.*
+  - or: Moss to the collar. A bucket in one hand.
+### The house with the second cup (C03.1, C03.2)
+
+*25 spoken, 6 narration, 7 things he can say. To voice: 30 lines, 1823 characters.*
+
+`90w_ashlow.js:67 talk`
+
+- **Sister Ashlow**: By the stove. Thank you.
+- **Sister Ashlow**: Some come twice a day to talk to someone who's gone Still. Some pay us to come instead.
+- **Sister Ashlow**: One man pays us to leave the room empty on Wednesdays. His wife liked a quiet house.
+- ▸ *He says:* Has anyone ever come back?
+- *She takes a dry cloth off the rack and rubs a corner of the broken pane over the stove.*
+- **Sister Ashlow**: That one did.
+- *She taps her broom on the boards, twice. You have ducked before the second.*
+- **Sister Ashlow**: A caravan carried me out of the Godsbones, in stone. I woke knowing nobody.
+- **Sister Ashlow**: That pane had me in it, handing a parcel to a man with most of his face missing.
+- **Sister Ashlow**: So I paid drivers to bring me stone travellers nobody had claimed.
+- **Sister Ashlow**: Tobin, out of the Ebb. Grell, off a ferry. And a fourth, washed down from Rimeglass.
+- *Four claim forms. Three have a name and a date. The fourth has no place for a name.*
+- ▸ *He says:* Who called me back?
+- **Inch**: I asked. You moved.
+- *She holds an old drawing sideways against your face. "Gloves off." There is a small crescent cut at the edge of your palm.*
+- **Sister Ashlow**: I had a speech.
+- ▸ *He says:* Wait
+- **Sister Ashlow**: Eleven years. You'd think I'd have written it down.
+- **Sister Ashlow**: The cup's in the window.
+  - or: Sit down. It's hot.
+- **Sister Ashlow**: The faces in the garden. Wait, and watch what they do.
+  - or: Your king needs what you were given on the road. A petal with one moment of true morning in it.
+- ▸ *He says:* Come with me after all
+- ▸ *He says:* Goodbye
+- **Sister Ashlow**: They grow under the old dial. The light gets down through three stone faces, and they are not speaking to each other.
+- ▸ *He says:* Come with me
+- ▸ *He says:* Stay. Send word
+- **Sister Ashlow**: Then the Order will find you. Take these.
+- **Sister Ashlow**: I'll get my other broom.
+
+`90w_ashlow.js:91 ahTea`
+
+- *She takes the cup out of the window.*
+- *It is very thoroughly stewed. You have to ask if it was tea.*
+- *You bring out the three squares. She puts her finger in the first.*
+- **Sister Ashlow**: Where was home?
+- ▸ *He says:* I thought you'd know.
+- *She looks round the room. Wet stockings over the stove. A patient's spectacles in the sugar bowl. A square of clean wall.*
+- **Sister Ashlow**: I know where it is now.
+- *She peels the heel off the loaf while it is hot. Your plate is halfway across the table before she asks.*
+- *You reach again. This time she works her sleeve free first.*
+### The stone garden (C03.3)
+
+*3 spoken, 1 narration. To voice: 4 lines, 211 characters.*
+
+`90x_garden.js:60 sgStep`
+
+- **Inch** *(a note on screen)*: The second one can only copy what it sees.
+- **Inch** *(a note on screen)*: The third has one good eye. Stand on that side of it.
+
+`90x_garden.js:64 sgStare`
+
+- *All three are looking at you. It is a long, rather personal silence.*
+
+`90x_garden.js:75 sgFrame`
+
+- **Inch** *(a note on screen)*: Three faces. None of them is looking at another.
+### The Sunken Dial (C03.3)
+
+*12 spoken, 4 narration, 2 things he can say. To voice: 16 lines, 663 characters.*
+
+`90y_sunk.js:31 skCrack`
+
+- **Inch** *(a note on screen)*: Down. Now.
+
+`90y_sunk.js:34 skAgain`
+
+- **Inch** *(a note on screen)*: The low walls hold it a while. Use that.
+
+`90y_sunk.js:38 skBeat2`
+
+- **Inch** *(a note on screen)*: The grate. The float has lifted it.
+
+`90y_sunk.js:40 skWheel`
+
+- **Inch**: We ran from that.
+- **Inch**: Give it time. Wait.
+
+`90y_sunk.js:56 skHookHero`
+
+- **Inch** *(a note on screen)*: It takes whoever moved last. The straw one moves with the wind.
+
+`90y_sunk.js:61 skOpen`
+
+- **Inch** *(a note on screen)*: There. An instant of morning.
+
+`90y_sunk.js:70 skPick`
+
+- **Sister Ashlow**: One for the king.
+- *She folds it into the royal packet.*
+- **Sister Ashlow**: The other stays in your boot until I say. For someone a long way from help.
+- *One for the king. One for the toe of your boot.*
+- **Inch**: Ashlow will want to fold the first one herself.
+
+`90y_sunk.js:83 enterHolePrompt`
+
+- *Quiet down there. The storm has finally finished.*
+- *Rain is falling under the garden. It has been the same hour of rain since the last gardener left.*
+- ▸ *He says:* Go down
+- ▸ *He says:* Not yet
+
+`90y_sunk.js:96 onLoad`
+
+- **Inch** *(a note on screen)*: That tank is weeping at the seam.
+- **Sister Ashlow**: I'll mind the door. Iron has never listened to me.
+### His Majesty resumes (C03.3)
+
+*16 spoken, 10 narration, 4 things he can say. To voice: 26 lines, 1279 characters.*
+
+`90z_king.js:19 hmWake`
+
+- **King Grubnose**: ...ip.
+- *The whole plaza is waiting for the rest of the word.*
+- *He reaches into his coat for the other thirty-nine minutes.*
+- *Nell takes him gently by the elbow.*
+
+`90z_king.js:33 hmHall`
+
+- *The permit. Tess kept a copy.*
+- **King Grubnose**: That is Our thumb. We signed it.
+- **King Grubnose**: Verek asked to borrow the stone for one circuit. To relieve the night patrol at the keep.
+- **King Grubnose**: There was a patrol. We know several of their children.
+- *He turns the page over. He wrote their names on the back.*
+- *Nell puts a lantern on the desk. The king fits the pear tag to it.*
+
+`90z_king.js:47 hmDoor`
+
+- *Down the hill, a man takes one step toward his own front door.*
+- *The lantern drags him back.*
+
+`90z_king.js:59 hmBack`
+
+- *The king takes off his sash.*
+- *He starts down the hill on foot.*
+- **Nell**: The stone is at Mudgrin's keep. East, past the toll gate.
+- **Nell**: Take this. He never could use it.
+
+`90z_king.js:81 g.talk`
+
+- *King Grubnose, Still. The Wake-Petal in your pocket has started to glow.*
+- ▸ *He says:* Use the Wake-Petal
+- ▸ *He says:* Not yet
+- *You lay the petal on his stone hand. It melts like snow on a warm stove.*
+- ▸ *He says:* Continue
+- *Nell has him by the elbow.*
+- ▸ *He says:* Continue
+- **King Grubnose**: We signed for one circuit. We can walk one.
+  - or: He goes round. We go round. It is company.
+  - or: Bring Our stone home, and this man can knock on his own door.
+  - or: Nineteen. He counts them aloud. We have stopped correcting him.
+  - or: Verek is east, at the keep. Mind that glove.
+  - or: We have been Still for three days and We are STARVING. Has anyone seen Our turnip?
+  - or: Our people are still going grey. Hurry. But sleep first.
+
+## C04
+
+### The toll road (C04.1)
+
+*14 spoken, 9 narration. To voice: 18 lines, 863 characters.*
+
+`90zb_toll.js:147`
+
+- **The clerk**: Six out. The book balances. It has never done that.
+  - or: One moment.
+- **A pedlar**: Nine days. There is the root way, past the Stumps. It is black under the keep.
+- **A traveller**: I turned my ankle on the clay. He still wanted fifty.
+- **A traveller**: The cart was here when I came. So was the tree.
+- **A traveller**: We tried paying in rocks. The scale took them. He did not.
+- **A traveller**: Fifty gold, or your teeth. I have counted my teeth.
+- **Lieutenant Snag**: The toll was MY idea. He never thought of anything.
+
+`90zb_toll.js:191 tlRelease`
+
+- *On the verge, a clerk is unchaining six debt labourers.*
+- **The clerk**: The man carrying your release died on the road.
+- **The clerk**: A sealed release takes effect when its bearer dies. A king killed his couriers once. That is the law he got.
+- *One is so glad he leaves with the chain still on his ankle.*
+- *Red wax goes into the press. You see your own hand reaching for it.*
+- *When the paper comes out, six people are already on the bridge.*
+- *Your glass holds the shape of one hand. It has no place to put six people.*
+
+`90zb_toll.js:226 hurtMon`
+
+- **Inch**: He never steps off that platform. What is it holding down?
+
+`90zb_toll.js:245 tlOpen`
+
+- *Lieutenant Snag sits down heavily in the road.*
+- **Lieutenant Snag**: Tell... Verek... I quit.
+- **Lieutenant Snag**: Put me DOWN. You can't all just WALK in.
+- **Lieutenant Snag**: That is MY gate.
+- *Nobody is standing on the scale.*
+
+`90zb_toll.js:257 tlPour`
+
+- *They walk in. Nobody pays.*
+- *The queue does not wait to be told.*
+### Under the roots (C04.1)
+
+*26 spoken, 3 narration, 6 things he can say. To voice: 22 lines, 842 characters.*
+
+`90zc_roots.js:155 firstVisit`
+
+- **Inch**: The Lantern Stumps. They sell light here. The Capwood buys it.
+
+`90zc_roots.js:186 talk`
+
+- **Sorrel**: Keep it. They glow better for a walk.
+- **Sorrel**: Lid on, till it's black.
+  - or: Leave the small caps. They're still deciding what to be.
+- **Sorrel**: Gate, or under?
+- ▸ *He says:* Under
+- ▸ *He says:* Gate
+- **Sorrel**: Then you want a bowl. Lid on, till it's black.
+- **Sorrel**: Bring it back.
+- **Sorrel**: Fifty gold, or your teeth. I'd go under.
+- ▸ *He says:* Under, then
+- ▸ *He says:* Goodbye
+- **The salve woman**: Burns, bites, feet. In that order.
+  - or: The white jar is for roots. Not yours. The wood's.
+- **The wick man**: The barrow took root. So I stayed.
+  - or: It was day here once. My father said.
+- **A customer at the Lantern Stumps**: For my mother's knees. She's Still. I do them anyway.
+- *It has not noticed you.*
+- **Moss**: Mm. The other end. Moss has this one.
+- **Moss**: Moss listens to the wood. The wood has been saying "ow" for a long time.
+- ▸ *He says:* Walk with us
+- ▸ *He says:* Go well
+- **Moss**: Mm. Yes. Moss is slow. Moss is also a bear, sometimes.
+- **Moss**: Mm.
+
+`90zc_roots.js:222 rtStand`
+
+- *The bear stands up, and is somebody.*
+- **Moss**: Mm. Could you take the other end?
+
+`90zc_roots.js:229 rtLift`
+
+- *The caps under it are flat. They are still lit, only just.*
+- **Moss**: Mm. They will stand up by tomorrow.
+
+`90zc_roots.js:259 onLoad`
+
+- **Inch**: Something pale, on the back wall.
+  - or: Black as a boot. Sorrel sells light.
+- *You come up out of a stone sink, into a room that smells of soap.*
+
+`90zc_roots.js:277 talk`
+
+- **A conscript**: Mm? Laundry's shut. Has been for years.
+  - or: Gate's left, out of the door. I didn't see you.
+
+`90zc_roots.js:296 rtInside`
+
+- **Lieutenant Snag**: Fifty gold, or your... You are behind me.
+- **Lieutenant Snag**: How are you BEHIND me?
+### Mudgrin's Keep (C04.1, C04.2)
+
+*45 spoken, 10 narration, 9 things he can say. To voice: 46 lines, 2708 characters.*
+
+`90zd_keep.js:39 kpGrellTalk`
+
+- **Grell**: How much paper have you got?
+- ▸ *He says:* One sheet.
+- ▸ *He says:* Why are you in there?
+- **Grell**: He said to charge the goblin children. I threw the toll box in the river.
+- **Grell**: My family is holding the ferry for me. They should stop.
+- ▸ *He says:* One sheet.
+- *He has charcoal for one message.*
+- **Grell**: I know your hand. I do not know from where.
+  - or: It will get there. Letters do.
+- ▸ *He says:* Break the lock
+- ▸ *He says:* Goodbye
+- *It is a bandit's lock. It was never much.*
+- **Grell**: Out. Good. Where are you going?
+- ▸ *He says:* Walk with us
+- ▸ *He says:* Go home, to the ferry
+- **Grell**: Then the letter goes by cart, and I go with you.
+- **Grell**: I will give it to them myself. I will still knock.
+
+`90zd_keep.js:48 kpLetter`
+
+- **The narrator**: He writes: TAKE THE BOAT OUT.
+- **The narrator**: The rest of the sheet he spends on a loop of rope, drawn large. It is the knot that asks the far bank for a boat.
+- **Grell**: The new deckhand is learning.
+- *The charcoal has left a crescent on his thumb. You hold out the back of the receipt. He looks at the three boxes.*
+- **Grell**: Can I put two addresses?
+- **The narrator**: You have to turn it sideways.
+- *He passes it back, and hooks two fingers through the grille. He looks at them as if somebody else had.*
+
+`90zd_keep.js:54 kpHome`
+
+- **Grell**: Mm. Mind the bell.
+
+`90zd_keep.js:69 kpFrame`
+
+- **Grell**: How much paper have you got?
+
+`90zd_keep.js:112 baronUndo`
+
+- **Inch**: The wound closed. The cuff stayed torn. The brass hand is back a notch, until he moves. Like the model at the tower: two hands, one moment.
+  - or: The wound closed. The cuff stayed torn. The brass hand is back a notch, until he moves.
+
+`90zd_keep.js:124 bossIntro`
+
+- **Baron Verek Mudgrin**: An HOUR. A whole hour, in my fist. And every hour I take back, I keep.
+- **Inch**: Watch the brass hand on his fist.
+
+`90zd_keep.js:129 talk`
+
+- *He does not look up.*
+- **A soldier, with a tray**: He liked it hot. I will bring another at noon.
+  - or: He has not eaten since the day patrol came in early.
+
+`90zd_keep.js:137 kpEnd`
+
+- *The clasp breaks. The Hour-Stone rolls one way and the watch tags the other. Verek dives for the tags.*
+- *His fingers are shut on a handful of names. He goes slowly up the steps.*
+- **Baron Verek Mudgrin**: Do you know what happens when you take your name off the top?
+- *The man with the tray waits.*
+- **Baron Verek Mudgrin**: Somebody puts it at the bottom.
+- *He tries to open his fist. One tag drops. He closes it again.*
+- *He looks at the stairs. For the first time he can think of nothing he wants to do next. Grey climbs his boots.*
+- *A soldier bends to take the breakfast tray away. After a moment he puts it back within reach.*
+
+`90zd_keep.js:171`
+
+- **Night patrol**: We asked to be let off. He let us off.
+- **Night patrol**: Then he had the day patrol in two hours early. Every morning since.
+- **Night patrol**: Those are the day patrol's places. They are on the wall already.
+- **Night patrol**: He lifted a gate off my brother once. With his hands.
+- **Night patrol**: Eat, if you like. Nobody is coming for that one.
+
+`90zd_keep.js:173 talk`
+
+- *He is asleep on his fist.*
+- **A soldier, with a tray**: Untouched. Again.
+  - or: That drawing? I was six. He was taller then.
+- **The relieved captain**: Relieved. I had forgotten the word. Is there anything standing?
+- ▸ *He says:* There is a man in your cell.
+- ▸ *He says:* Goodbye
+- **The relieved captain**: Grell. Yes. I will see to the lock. His letter went out with the bread cart.
+  - or: Grell. Yes. He asks everyone for paper. I will find him some, and see to the lock.
+- **The relieved captain**: The lock is on my list. It is a short list, today.
+  - or: First morning I have not counted heads. I keep starting to.
+- *He turns the watch roster over, for the first time in days. The other side is blank.*
+- *Grell has dug the toll box out of the shallows. There is a small fish living in it.*
+- *He takes the money out, and puts the box back.*
+- **Grell**: The children's is on top. I counted it in, I can count it out.
+- **Grell**: The boat is out. They read the loop before the words.
+
+`90zd_keep.js:211 M.onLoad`
+
+- *Grell wades in and digs the toll box out of the shallows. There is a small fish living in it.*
+- *He takes the money out, and puts the box back.*
+- **Grell**: The children's is on top. I counted it in, I can count it out.
+
+## C05
+
+### Lantern Night (C05.1)
+
+*44 spoken, 4 narration, 5 things he can say. To voice: 33 lines, 1980 characters.*
+
+`90ze_lantern.js:90 talk`
+
+- **Tobin**: It is a hinge. Hinges are meant to move.
+- **Sister Ashlow**: Eleven gods I can do. The youngest one, no. Listen to him.
+- **Grell**: I am a mountain. Mountains do not mind.
+- **Whoever holds the scenery**: It is a hinge. Hinges are meant to move.
+  - or: Eleven gods I can do. The youngest one, no. Listen to him.
+  - or: I am a mountain. Mountains do not mind.
+- **A sticky child**: My arm is tired. Do not tell.
+  - or: Is the sea one coming?
+  - or: She still had her shoes on!
+  - or: The sea got tired again.
+  - or: I had five fried doughs.
+  - or: Shh. It is starting.
+  - or: I had four fried doughs.
+  - or: Which one is the sea?
+- *One front tooth is chipped. Every old picture has it.*
+  - or: It goes round evenly, as long as somebody minds the washers.
+  - or: A brass washer for a face.
+  - or: In bed, to the chin.
+
+`90ze_lantern.js:104 b.talk`
+
+- **Bramble**: Yesterday's bread. Cut it thin enough and a lantern shines through.
+- **The girl on the step**: I said the words. Somebody has to walk it.
+  - or: Past the pear door, down by the kitchen, round.
+- **The girl on the step**: Shh. I am counting doors.
+  - or: It is only a candle stub. It still counts.
+  - or: Past the pear door, down by the kitchen, round. I have it.
+
+`90ze_lantern.js:110 g.talk`
+
+- **King Grubnose**: A reward! Anything in Our treasury. Nell, show him.
+- *You are shown the treasury. It is a short visit.*
+- ▸ *He says:* A bath.
+
+`90ze_lantern.js:143 lnNellTalk`
+
+- ▸ *He says:* I will.
+- **Nell**: The far end will not stay up. Who holds it?
+- *Tobin builds a hinge. The sea gets a slightly alarming swell.*
+- *Ashlow does every voice in the show but the youngest god's. That one makes her laugh.*
+- *Grell plays a mountain. Then the children find out they can climb him.*
+- *You hold a tree. Inch goes from lantern to lantern, being a very undecided star.*
+- **Nell**: Sit. It is starting.
+- ▸ *He says:* Sit down
+- ▸ *He says:* The puppet's tooth?
+- ▸ *He says:* Not yet
+- **The narrator**: The sea goddess has a tiny chipped front tooth.
+- **Nell**: Every old picture has it. I spent the morning breaking it on purpose.
+- **Nell**: Stay as long as you like. The tower will keep.
+  - or: You missed the gods. The far end fell over twice. Take a lantern up to the tower.
+  - or: Take a lantern up to the tower. Tess is waiting on one.
+
+`90ze_lantern.js:163 lnShow`
+
+- **Sister Ashlow / The voice behind the sheet**: Long ago, twelve gods fought over the sun.
+- **Sister Ashlow / The voice behind the sheet**: Where it lingered, the rivers shrank into their beds. Where it never came, whole forests stood upright under ice.
+- **Sister Ashlow / The voice behind the sheet**: For nine winters there were people who could see summer from their front doors, and could never walk far enough to reach it.
+- *The gods give the sun to a clock. The puppeteer puts all twelve to bed.*
+- **Children at the puppet show**: The sea goddess still has her shoes on.
+- *The girl takes off a shoe. Twelve tiny brass washers inside. The puppet lists sideways.*
+- *Nell puts one back. It takes three on the other side before the sun moves evenly again.*
+- **Children at the puppet show**: How often does somebody have to stand behind the sheet and do that?
+- **Nell**: All through the show.
+- *The girl puts a hand under the hem. For the rest of the show, the sea rises and falls whenever she gets tired.*
+- **Nell**: Take a lantern up to the tower when you like. Tess is waiting on one.
+### Something enormous (C05.2)
+
+*36 spoken, 18 narration, 4 things he can say. To voice: 45 lines, 3108 characters.*
+
+`90zf_eye.js:57 talk`
+
+- *Asleep, with his eyes open.*
+- **His relief**: He took it back. I had it. He took it back.
+- *She is sitting on an upturned bucket, looking at her hands.*
+- *He is wringing out his sleeves.*
+- *He is scraping dough off the oven door.*
+- **Nell**: Out from the knee, Your Majesty. You are wearing most of it.
+  - or: Pear House walks with the Mudfoots. Then the inn. Go north.
+  - or: We can manage. Mind the cake.
+- **The watchman**: She did the whole route. Twice. I slept through both.
+  - or: If the glass breaks, bring the brass.
+- **The watchman**: Before you go over. A favour.
+- **The watchman**: There is a brass collar round the stone. Under the lip, where the polish never gets, a row of little marks. Every watchman adds one, the night he first walks the town alone.
+- **The watchman**: My daughter is to make hers this year. If the glass breaks, bring the brass.
+- *You have packed a hook, a coat and a change of socks. In the toe of one boot is a spare Wake-Petal in a folded paper. You write it on the paper and put it back.*
+
+`90zf_eye.js:71`
+
+- **A volunteer**: Is this the queue for the watch or the water?
+- **A volunteer**: Both. It is the one queue.
+- **A volunteer**: I brought my own bucket. It has a hole. I am told that is fine.
+- **A volunteer**: I have never carried anything in my life. I am quite excited.
+
+`90zf_eye.js:72 talk`
+
+- **A girl selling breakfast**: Breakfast. For when it is breakfast.
+  - or: Volunteers eat free. So everybody is a volunteer.
+
+`90zf_eye.js:80 n.talk`
+
+- **Tess Ratchet**: There it is. Bring the light to the well. The stone goes in its cradle tonight.
+- ▸ *He says:* Go with her
+- ▸ *He says:* Not yet
+- **Tess Ratchet**: The lower circuit is cut. It will hold a while.
+  - or: The cradle is empty. I looked twice.
+- ▸ *He says:* Show me the clock
+- ▸ *He says:* Goodbye
+- **Tess Ratchet**: Mind your head on the dial.
+- **King Grubnose**: We are carrying a bucket. We are told We are wearing it.
+  - or: We sat up with him. We peeled him an apple. The sword is not good at apples.
+  - or: The well has become a door. We do not like doors We did not build.
+- **Tess Ratchet**: One of them again. He stops, and he waits.
+- **Tess Ratchet**: Not in here. The well.
+
+`90zf_eye.js:100 lwPlay`
+
+- *Tess fits the Hour-Stone into its cradle, down the well beneath Lantern Square.*
+- *A watchman passes his lantern to his relief. He looks down in delight at his empty fingers.*
+- *Nell takes his cap off for him. He has fallen asleep standing up.*
+- *In the well, the lanterns burn upside down. A gust blows out a row of them. One stays lit.*
+- *Its pupil narrows.*
+- *Over the tower, an eye the size of the moon opens in the sky.*
+- *Far away, in the ashes of the broken Sun-Clock, something enormous has noticed.*
+- **The eye over the tower**: ...TICK.
+- *A counterweight shoots upward. For an instant you can see through the bottom of the cradle, into a furnace a continent away. A claw closes over the stone.*
+- *The watchman stands up in his sleep. He takes the lantern back.*
+- *His daughter has been practising the words for weeks.*
+- **The girl on the step**: I relieve you.
+- *He walks straight through the little forest.*
+- *On the lower street a baker goes back to kneading dough that is already in the oven. Two carriers bring water to a trough that is overflowing into the lane.*
+- *You run to take a bucket from one of them. Her hands keep going.*
+- *The well drains. Cold pine air pours out. A letter comes up the shaft the wrong way, and sticks to the wet rim.*
+- **The narrator**: You know the stamp from Ashlow's drawer. A whole bundle came home with it. On this one, the place of posting can be read.
+- **The narrator**: A blue stamp. On this one, the place of posting can be read.
+- **The narrator**: Frostbell.
+- *Tess cuts the lower circuit. Nell pairs every household with another, to finish the watch by hand.*
+- *The first watchman wakes in his own bed. The king is in a chair beside him, peeling an apple with the ceremonial sword.*
+- **Nell**: We can manage. It costs us the night market, three workshops and most of the next planting. Unless we get the stone back.
+- *Nell sends you north with half a ginger cake. You tell her you will have it back by supper.*
+- **Nell**: Which supper?
+- *You open your mouth, then shut it. She gives you the other half.*
+
+## Any time: not tied to one chapter
+
+### People of the Vale: what they say when he talks to them
+
+*138 spoken, 57 things he can say. To voice: 118 lines, 10632 characters.*
+
+#### Narration
+
+`71_npcs.js:18 talk`
+
+- *Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.*
+
+#### Nell
+
+`71_npcs.js:19 talk`
+
+- **Nell**: Any of them yours?
+- ▸ *He says:* Not yet.
+- **Nell**: They'll keep. The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill. Sort out two of those, and we'll talk about waking the king.
+- ▸ *He says:* Which two?
+- **Nell**: I've had this argument with myself all morning. Enjoy.
+- **Nell**: I'm Nell. I paint scenery. I've been running the kingdom for three days.
+- ▸ *He says:* Three days? But the hour never changes.
+- ▸ *He says:* What happened to the king?
+- **Nell**: He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.
+- ▸ *He says:* Three days? But the hour never changes.
+- **Nell**: Good. You're caught up. Can you cook?
+- ▸ *He says:* I'm looking for some people. Is there a register?
+- **Nell**: Relation?
+- ▸ *He says:* I don't know.
+- *She turns the book round.*
+- **Nell**: Then you'll have to read the whole thing.
+- *You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.*
+- **Nell**: Keep it. You'll lose your place.
+- ▸ *He says:* Read
+- **Nell**: Any two. I'm not fussy.
+- ▸ *He says:* Where are they?
+- ▸ *He says:* Goodbye
+- **Nell**: Tobin's workshop, east of the plaza. Bramble's kitchen, south-east. Dunnet's mill, down the Petal Road.
+- **Nell**: You have a WAKE-PETAL? Don't stand here telling me! The plaza! Go!
+  - or: Ashlow's shrine is north-west, in the Grove. Past the wolves. If anyone knows how to wake the king, it's her.
+- **Nell**: Verek Mudgrin. I should have guessed. The Toll Gate on the Petal Road is his front door, and Lieutenant Snag sits on it. Mother Rosecap in the Capwood knows a back way, if you can get her talking. Either way: come back alive.
+- ▸ *He says:* Any advice?
+- ▸ *He says:* Goodbye
+- **Nell**: Bandits fight in packs, and they love a powder barrel. So do you, if you're clever. Push them into each other. And sleep before you go: you'll want that Turn-Stone full.
+- **Nell**: Is that... the Hour-Stone? Don't show ME. Show the king!
+- **Nell**: Tonight is Lantern Night. The first in two hundred and forty years. Come to the plaza after dark. I've even combed my ears.
+- **Nell**: Tumbledown owes you everything. Even my bad temper is grateful.
+  - or: The clock is ticking again. Do you know how LOUD it is? I love it.
+  - or: If you're going through that well, take Bramble's stew. And a coat.
+- *King Grubnose, Still. Mouth open mid-word, a turnip raised like a sceptre. Stone has crept over him like frost. His eyes are grey, but they seem to follow you.*
+
+#### Inch
+
+`71_npcs.js:41 talk`
+
+- **Inch**: The Still ones can hear, you know. Ashlow says so. Probably. Hello, your Majesty! We're working on it!
+
+#### King Grubnose
+
+`71_npcs.js:43 talk`
+
+- **King Grubnose**: Verek is east. Mind that glove: when it glows, he can take back the next blow. Make him waste it!
+  - or: We have been Still for three days and We are STARVING. Has anyone seen Our turnip?
+  - or: Our people are still going grey. Hurry, traveller. But not TOO much. Sleep. Eat. Hurry after.
+- **King Grubnose**: Is that... THE HOUR-STONE? Oh, you magnificent walker. Come. Come! It belongs at the top of Our tower.
+- ▸ *He says:* Give him the Hour-Stone
+- *Grubnose climbs the clock tower with the stone held over his head like a turnip at harvest. There is a click, very small. Then a TOCK, very large.*
+- **King Grubnose**: The Still ones are waking! Wick! Dimble! The Mudfoots will be furious they missed dinner. Traveller... tonight. Tonight is LANTERN NIGHT! Come to the plaza when the sun goes down.
+- **King Grubnose**: The well has become a door. We do not like doors We did not build.
+  - or: Tick. Tock. Ahh. Listen to it.
+  - or: Whatever is beyond that well, Tumbledown will be here when you get back. Probably at a feast.
+  - or: Tonight! Lantern Night! The plaza, after dark! We have written a speech. It is forty minutes long.
+
+#### Tobin
+
+`71_npcs.js:51 talk`
+
+- **Tobin**: It's still going in the trough. I checked.
+  - or: I made rolls. They're a bit tight.
+- ▸ *He says:* Want to come along?
+- ▸ *He says:* Goodbye
+- **Tobin**: I'll get my coat. And something that explodes.
+
+#### Bramble
+
+`71_npcs.js:54 talk`
+
+- **Bramble**: Hungry? Course you are.
+- ▸ *He says:* A bowl of stew for everyone (5 gold): heals the party
+- ▸ *He says:* Potions?
+- ▸ *He says:* Goodbye
+- **Bramble**: Eat. EAT. You look like a ghost. A ghost who fights things.
+- **Bramble**: My potions. Capcap base, petal finish. Better than Fennel's. Don't tell Fennel.
+
+#### Fennel the Trader
+
+`71_npcs.js:60 talk`
+
+- **Fennel the Trader**: Fennel's Far-Flung Goods! Cursed or not, coin is coin.
+  - or: Ah, a walker! Walkers buy things. Statues never do.
+  - or: Everything is fragile. Everything is a bargain.
+- ▸ *He says:* Buy
+- ▸ *He says:* Sell materials
+- ▸ *He says:* Heard any rumours?
+- ▸ *He says:* Goodbye
+- **Fennel the Trader**: Take a look. Equip gear from the party screen (press I).
+- **Fennel the Trader**: Petals, scrap, ore, capcaps. I buy it all, at a fair price for me.
+- ▸ *He says:* Sell 1 {MAT[k][0]} (have {inv.mat[k]\|\|0}) · {k==='wisp'?8:k==='ore'?5:3} gold
+- ▸ *He says:* Done
+- **Fennel the Trader**: They say Verek Mudgrin can take back a punch. Hit him with something small first, I say.
+  - or: The Capwood rot is spreading. Grey mushrooms, grey frogs. Grey ME, if it gets to my tent.
+  - or: Wolves in the Grove travel in packs. Wake one, wake them all.
+  - or: Dunnet the miller hasn't slept in a week. Rats, he says. I say he drinks too much tea.
+  - or: There's a Champion bandit on the Petal Road. Glowing gold, can't miss him. The notice board has a bounty on him.
+
+#### Snout
+
+`71_npcs.js:66 talk`
+
+- **Snout**: Lanterns are lit. Wolves come closer at night. Things see you from less far away... no, wait, they see you from FURTHER away. One of those.
+  - or: Halt! Who goes... oh, it's you. Carry on.
+  - or: Halt! Who goes... oh. You came in on the cart.
+  - or: I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.
+  - or: South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.
+- ▸ *He says:* Any advice for a newcomer?
+- ▸ *He says:* Goodbye
+- **Snout**: In a fight, the red tiles are where they'll hit next. Don't stand on red. Push THEM onto red.
+  - or: Walls stop arrows. So do your friends, unfortunately.
+  - or: Barrels go boom. Barrels go boom on bandits. Good barrels.
+  - or: Waiting is a move too. The stone faces in the Grove only turn when you wait. Spooky.
+  - or: If you're hurt, sleep at the inn. The Turn-Stone fills back up too.
+
+#### Pebble
+
+`71_npcs.js:71 talk`
+
+- **Pebble**: Are you a HERO? Turnip ran away! She's a goat. She's my goat. She ran into the Grove after the petals and Mum says goats aren't allowed to have adventures.
+- ▸ *He says:* I'll find her.
+- ▸ *He says:* Goats can look after themselves.
+- **Pebble**: She's white and she eats everything and she bites. Not me. Other people.
+- **Pebble**: Not in the Grove! There are WOLVES.
+- **Pebble**: Did you find Turnip? She likes petals. And sleeves.
+- **Pebble**: TURNIP! You found her! She's eating the fence! She's PERFECT. Here. This is my best treasure. It was in Mum's drawer.
+- **Pebble**: Turnip says thank you. She said it with her teeth.
+  - or: When I grow up I'm going to move EVERY turn.
+  - or: Is it true you can take back a move? Can you take back bedtime?
+
+#### Old Wick
+
+`71_npcs.js:77 talk`
+
+- **Old Wick**: I was sweeping. Then I was grey. Then I was sweeping again. You know what? The road is FILTHY. Thank you, hero.
+
+#### Dimble
+
+`71_npcs.js:78 talk`
+
+- **Dimble**: —and then the TURNIP said... wait. Where did everyone go? Why is it Tuesday?
+
+#### Marigold
+
+`71_npcs.js:82 talk`
+
+- **Marigold**: Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.
+  - or: Sit by the fire, love. Watch it move. It's good for you.
+  - or: Stew's Bramble's. Complaints are also Bramble's.
+- ▸ *He says:* Sleep until morning
+- ▸ *He says:* Rest until evening
+- ▸ *He says:* Change who travels with you
+- ▸ *He says:* Train: jobs and loadout
+- ▸ *He says:* Any news?
+- ▸ *He says:* Goodbye
+- **Marigold**: Sleep well. The Turn-Stone drinks from your rest, they say. Mine's just a pebble, but it's a very well-rested pebble.
+- **Marigold**: Put your feet up. I'll wake you when the lanterns are lit.
+- **Marigold**: Tobin went down to look at the pump. That was yesterday. You can hear him humming.
+  - or: Bramble has nothing to cook. The toll store has the onions.
+  - or: There's grain all over the lane, and nobody's dropped it. Dunnet hasn't slept in a week.
+  - or: Little Pebble's been crying about a goat. She's by the pond.
+  - or: The gnome by the window. Professor Something. He wants help with his "research." Bring a jar.
+  - or: Sister Ashlow keeps the shrine in the Grove. Clever. A bit frightening.
+  - or: The Capwood's going grey. Mother Rosecap is fretting, they say, and mushrooms don't fret.
+  - or: Snag's toll gate is the only road east. Fifty gold, or your teeth.
+  - or: Feels different round here lately. Like the air's holding its breath.
+  - or: There's a bounty board in the plaza. Champions are worth good coin.
+  - or: My pebble is still very well rested.
+- **Marigold**: Half the guests here used to be somebody. Pull up a chair and learn a thing or two. Forty gold buys you a new trade.
+- ▸ *He says:* What is the Turn?
+- ▸ *He says:* Who are the Unbound?
+- ▸ *He says:* Why do people go Still?
+
+`71_npcs.js:163 swapNode`
+
+- **Marigold**: Your party: {party.map(h=>h.name).join(', ')}. Waiting here: {inv.bench.map(h=>h.name).join(', ')}.
+  - or: Your party: {party.map(h=>h.name).join(', ')}.
+- ▸ *He says:* Send {h.name} to rest here
+- ▸ *He says:* Bring {h.name} along
+- ▸ *He says:* Done
+
+#### Professor Tinwhistle
+
+`71_npcs.js:91 talk`
+
+- **Professor Tinwhistle**: When Cindermaw broke the Sun-Clock, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.
+- **Professor Tinwhistle**: Wind. Water. Fire. Wisps. Things that were never really alive never learned to wait. They still move in real time. Look at a lantern flame: it doesn't care whose turn it is.
+- **Professor Tinwhistle**: A turn is a kind of... will. Wanting the next thing. Stop wanting, and you stop taking turns, and the stone comes. Or somebody can steal your turns. That's worse. That's what's happening here, I think.
+- **Professor Tinwhistle**: You MOVE! Of course you do. Turnbearers always do. Professor Tinwhistle, chronologist. I study time. Well. What's left of it.
+- ▸ *He says:* Can I help with your studies?
+- ▸ *He says:* Goodbye
+- **Professor Tinwhistle**: Yes! I need Wisp-lights. Three of them. Wisps are Unbound: they drift in real time, even between turns. When one floats close, click it to catch it. Take this jar. Don't open it indoors.
+- **Professor Tinwhistle**: Wisp-lights! Three, if you please. You have {inv.mat.wisp\|\|0}.
+- ▸ *He says:* Hand over 3 Wisp-lights
+- ▸ *He says:* Goodbye
+- **Professor Tinwhistle**: Look at them go! Time, in a jar, moving the old way. Do you know what this means? Neither do I. YET. I'm coming with you. Someone has to take notes. And here: a lantern with a wisp inside. It will light your way.
+
+#### Sister Ashlow
+
+`71_npcs.js:105 talk`
+
+- **Sister Ashlow**: You walked here. Through the wolves. On purpose. How interesting.
+- ▸ *He says:* Nell sent me. I need to wake the king.
+- ▸ *He says:* Who are you?
+- **Sister Ashlow**: Sister Ashlow. I keep the Petal Shrine. The petals here fall from the last true morning, before the curse. I sweep them up. They fall again. It is very calming and I am going slightly mad.
+- **Sister Ashlow**: Wake one of the Stilled? You'd need a Wake-Petal: a petal that still REMEMBERS the morning. The old dial-keepers kept one, down in the Sunken Dial, beneath the stone garden to the south.
+- **Sister Ashlow**: But the garden's door is sealed until its Sleeping Stones wake. They only move when the world is still. When YOU are still. Stand where you want them to come, and wait. Each stone that finds a plate will lock. Three plates, three stones.
+- **Sister Ashlow**: I'm coming with you. I've tended this shrine for eleven years, and nothing interesting has happened in ten of them. Also, I set things on fire. You'll like that.
+- *A white goat chews a petal and stares at you, deeply unbothered by the curse, the wolves, or you.*
+- ▸ *He says:* "Pebble misses you. Go home, Turnip."
+- ▸ *He says:* Pat the goat
+- *Turnip eats your sleeve. It was a good sleeve.*
+- *Turnip considers this. Then she trots off east, towards Tumbledown, eating a bush on the way.*
+- *Turnip is home, eating Pebble's fence. Everyone seems happy about this, even the fence.*
+- *This stone has found its plate. It snores, very faintly.*
+  - or: A sleeping stone face. When you stand still and WAIT (Space), it shuffles one step toward you. It only moves while the world is still.
+
+#### Mother Rosecap
+
+`71_npcs.js:119 talk`
+
+- **Mother Rosecap**: Hmmmmm. A walker. Slow down, little walker. Everything you do... the forest has to do too.
+- ▸ *He says:* What is the grey rot?
+- ▸ *He says:* I need a way into Mudgrin's Keep.
+- ▸ *He says:* Goodbye
+- **Mother Rosecap**: Stillness... with roots. It comes from below. From a crack in the hour, south-east of here. A mother of grey spores lives at the bottom. Everything she breathes on stops. Even me, a little. Even me.
+- **Mother Rosecap**: The roots south of my ring lead to the bandit keep. A back door. But the rot has made my roots grey and deaf. They will not hear me ask.
+- **Mother Rosecap**: End the Rot Mother, little walker. Then I will ask the roots to part.
+- **Mother Rosecap**: The forest... breathes. I can hear my roots again. They have parted for you, south of here. And you... you smell of spores and courage. Take my blessing.
+- **Mother Rosecap**: Hmmm. Still here? Good. Still is good, in small amounts.
+  - or: The roots tell me the keep is noisy. Bandits, and a bell that never stops.
+  - or: Come back when you are old. We will talk properly then.
+
+#### Moss
+
+`71_npcs.js:126 talk`
+
+- **Moss**: Mm. You smell like road.
+- ▸ *He says:* Who are you?
+- ▸ *He says:* Will you help me heal the forest?
+- **Moss**: Moss. Moss listens to the forest. The forest has been saying "ow" for a long time.
+- **Moss**: Mm. Yes. The rot hurt Moss's friends. Moss will walk with you. Moss is slow. Moss is also a bear, sometimes.
+
+#### Grell
+
+`71_npcs.js:132 talk`
+
+- **Grell**: You're not a bandit. Bandits don't look scared AND determined. Get me out of here, and I'll break whatever you point at.
+- ▸ *He says:* Why are you locked up?
+- ▸ *He says:* Break the lock
+- **Grell**: Verek told me to take the toll off a family of goblins. Kids. I took his toll-box and threw it in the river instead. He wanted me to go Still in here. I'm too angry to go Still.
+- **Grell**: CLANG. Ha! Right. Where's Verek? I want to have a WORD. Several words. Mostly with my fists.
+
+#### Lark
+
+`71_npcs.js:138 talk`
+
+- **Lark**: Same song, nine hundred verses. The last note won't come. It's waiting for the hour.
+  - or: Every tavern from here to the sea knows my songs. This one knows one, and it's stuck.
+- ▸ *He says:* Play something.
+- ▸ *He says:* Goodbye
+- *Lark plays. It is lovely, right up until the end, which never comes.*
+
+#### Quill
+
+`71_npcs.js:141 talk`
+
+- **Quill**: I've mapped the Petal Road nine times. Every map is right. They just don't agree.
+  - or: Mark anything odd you find. Odd is how maps start.
+  - or: Somebody hid something in this valley long before the Hour stopped. I'd stake my compass on it.
+
+#### Tess Ratchet
+
+`71_npcs.js:143 talk`
+
+- **Tess Ratchet**: Tick. Tock. Tick. I could listen to that all day. I might.
+  - or: Every gear in that tower is perfect. Oiled, true, fine. It's the HOUR that's stuck, not the clock.
+  - or: Hear that? Neither do I. Worst sound a clock can make.
+
+#### Ser Thorne
+
+`71_npcs.js:145 talk`
+
+- **Ser Thorne**: I swore to reach the Sun-Clock by dawn. Dawn has been... uncooperative.
+  - or: Forty years a knight. Never once had a morning refuse me.
+  - or: Rest your feet. The road isn't going anywhere. Nor is anything else.
+
+#### Vale
+
+`71_npcs.js:147 talk`
+
+- **Vale**: I guarded that cart all the way to Tumbledown. Nobody has said thank you. I have been counting.
+  - or: Mudgrins on the toll road. I'd charge you to come along, but you can't afford me.
+
+#### Sorrel
+
+`71_npcs.js:149 talk`
+
+- **Sorrel**: The petals don't wilt anymore. Lovely. Also terrifying.
+  - or: If you find capcaps, leave the small ones. They're still deciding what to be.
+### Shops, the inn, the bench and the notice board
+
+*5 spoken, 2 narration, 9 things he can say. To voice: 3 lines, 179 characters.*
+
+`65_dialog.js:5 talkTo`
+
+- *{d.name} has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.*
+
+`65_dialog.js:39 shopNode`
+
+- **Bramble / Fennel the Trader**: Take a look. *You have {inv.gold} gold.*
+- ▸ *He says:* {name} · {p} gold (you have {inv.gold})
+- ▸ *He says:* {name} · {p} gold
+- ▸ *He says:* That is all
+
+`65_dialog.js:44 craftNode`
+
+- **Tobin's workbench**: Tobin's workbench. Tools hang in neat rows, except the ones that are on fire.
+- ▸ *He says:* {r.n} ← {Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]\|\|0)+')').join(', ')}
+- ▸ *He says:* {r.n} ← {Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]\|\|0)+')').join(', ')} ✗
+- ▸ *He says:* Done
+
+`65_dialog.js:48 sleep`
+
+- *You cannot sleep with enemies this close.*
+
+`65_dialog.js:60 boardNode`
+
+- **The notice board**: Notices flap in a wind that keeps no turns. Most are about lost goats. Three are bounties:
+  - or: The board is full of thank-you notes. Somebody has drawn you, badly, with a crown.
+- **The notice board**: {b.t} Look for the golden glow. Beat it, then come back.
+- ▸ *He says:* {b.n} · {b.gold} gold ✔ (claim)
+- ▸ *He says:* {b.n} · {b.gold} gold
+- ▸ *He says:* Walk away
+### Bosses, and Inch's hints
+
+*8 spoken, 1 narration. To voice: 9 lines, 567 characters.*
+
+`72_quests.js:37 bossIntro`
+
+- **Inch**: The Keeper! Every nest standing hardens his hide. Break the nests, then him.
+- **Inch**: She's too big to push! Watch the grey burst: it hits everything two tiles around her. Burn her if you can.
+
+`72_quests.js:46 bossDown`
+
+- *Lieutenant Snag sits down heavily in the road.*
+- **Lieutenant Snag**: Tell... Verek... I quit. And tell him the toll was MY idea. He never thought of anything.
+- **Inch**: Did you feel that? The whole forest just... exhaled. Go and tell Mother Rosecap!
+
+`72_quests.js:89 tockHint`
+
+- **Inch**: Our big job: {stepText(s)}
+- **Inch**: I don't know! Let's wander.
+- **Inch**: Also on our list: {side.join(', ')}. Press J for the journal.
+- **Inch**: Press J for the journal, I for the party, M for the map.
+### Places: first visits and the old dungeons
+
+*8 spoken. To voice: 8 lines, 824 characters.*
+
+`70_maps.js:26 firstVisit`
+
+- **Inch**: Goblins built it. They are very good at building things that lean.
+- **Inch**: Everyone is standing so still. No. Some of them ARE still.
+- **Inch**: The Capwood. Mushrooms grow so big here they make their own night. See the grey patch to the south-east? That's the rot. It is the Stillness, eating the forest.
+- **Inch**: Mudgrin's Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Count the bells. Two turns open, two turns shut.
+
+`70_maps.js:82 cellar`
+
+- **Inch**: That's the nest. Dunnet will want to hear.
+
+`70_maps.js:83 dial`
+
+- **Inch**: That's it! A Wake-Petal. Ashlow said it wakes one Stilled soul. Back to Tumbledown: King Grubnose has been waiting a long time.
+
+`70_maps.js:150 stonesStep`
+
+- **Inch**: You did it! You waited, and the world came to YOU. The way down to the Sunken Dial is open.
+
+`90l_grove.js:64 firstVisit`
+
+- **Inch**: Petalfall Grove. The petals here never finish falling. The shrine is at the end of the path, north-west. Mind the wolves: packs wake together.
+### Knots
+
+*1 spoken, 8 narration, 9 things he can say. To voice: 9 lines, 1004 characters.*
+
+`73_winding.js:85 windPrompt`
+
+- *Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)*
+  - or: Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}
+  - or: Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)
+  - or: Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}
+- ▸ *He says:* Go in
+- ▸ *He says:* Not yet
+
+`73_winding.js:94 windLanding`
+
+- *A dry ledge above the deepest room. Below, something large is breathing. No rest here: your wounds come down with you. Go on, or walk out with what you have?*
+  - or: A dry ledge between floors. No rest here: your wounds come down with you. Go on, or walk out with what you have?
+- ▸ *He says:* Go down to the Rat King
+- ▸ *He says:* Go deeper (floor {fl} of {wFl(w)})
+- ▸ *He says:* Walk out
+
+`73_winding.js:148 windKeepEcho`
+
+- **Inch**: An Echo. That one is yours for good, even out in the world. Climb out when you are ready.
+- *You can carry two Echoes at a time. Which one should {b.n} replace? (The others stay in your collection.)*
+- ▸ *He says:* Replace Echo of {boonOf(id).n} ({boonOf(id).ed})
+- ▸ *He says:* Keep it in the collection for now
+
+`73_winding.js:156 windExit`
+
+- *Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.*
+- ▸ *He says:* Climb out
+- ▸ *He says:* Stay
+
+## Left over: in the code, never said
+
+The first version of the keep fight and of Lantern Night. Later files replace these functions whole. 27 lines.
+
+
+`72_quests.js:41 bossIntro`
+
+- **Baron Verek Mudgrin**: So YOU'RE the one who keeps moving. Do you know what this is? An HOUR. A whole hour, in my fist. And every hour I take back, I keep.
+- **Baron Verek Mudgrin**: You know what that makes me? The only goblin in the world with time to spare. BOYS! Somebody's come for my stone!
+- **Inch**: When that gauntlet glows blue, he can take back the very next hit he takes! Make him waste it on something small, then hit him with the big stuff!
+
+`72_quests.js:49 bossDown`
+
+- **Baron Verek Mudgrin**: No... no, wait, I can take it back, I can TAKE IT BACK...
+- *He squeezes the gauntlet. Nothing happens. The Hour-Stone pops out of it and rolls to your feet, glowing like a small morning.*
+- **Baron Verek Mudgrin**: I only wanted more turns than everybody else...
+- *Verek Mudgrin sits down on his throne. Grey creeps up his boots, slowly, the way it crept over everyone he stole from. He does not try to stop it.*
+- **Inch**: We got it. The Hour-Stone. Let's take it home.
+
+`72_quests.js:60 baronUndo`
+
+- **Inch**: Ugh! He took back a big one. Next time it glows, poke him with something small first!
+  - or: Ha! He wasted his undo on a little hit. NOW hit him hard!
+
+`72_quests.js:68 lanternNight`
+
+- *The lanterns of Tumbledown are lit, every single one. Somebody has strung them from the clock tower to the well. Goblins who were stone this morning are dancing badly.*
+- **King Grubnose**: PEOPLE OF TUMBLEDOWN! We had a forty-minute speech. Nell has taken it away from Us. So: thank you. Thank you, walker. Now EAT!
+- **Bramble**: There is stew. There is SO much stew. Nobody ask what's in it.
+- **Nell**: You did it. You actually did it. ...Don't make it weird. Have some stew.
+- **Tobin**: I made the fireworks! Some of them were supposed to be fireworks.
+- **Sister Ashlow**: Eleven years of sweeping petals, and THIS is the interesting thing. Worth it.
+- **Moss**: Mm. Moss likes the lanterns. Moss will dance later. Moss is a bear when Moss dances.
+- **Grell**: Best fight I've had in years. And free stew.
+- **Professor Tinwhistle**: The clock is keeping time again! Real time! Well. Real-ish. I need more notebooks.
+- **Tobin / Sister Ashlow / Moss / Grell / Professor Tinwhistle**: Cheers!
+- **Inch**: Look up.
+- *Above the clock tower, the night sky opens. An eye the size of the moon, ember-red and slit like a cat's, looks down at one small town that has started keeping time again.*
+- *Far away, in the ashes of the broken Sun-Clock, something enormous has noticed.*
+- **The eye over the tower**: ...TICK.
+- *The eye closes. In the plaza, the old well groans. Its water drains away, and cold mist pours out of it, smelling of pine and snow.*
+- **Professor Tinwhistle**: A crack in the hour! A BIG one! It goes north, I think. The Mistlands. Nobody's been to the Mistlands in two hundred and forty years!
+- **King Grubnose**: Then We suppose someone shall have to go. ...Not tonight. Tonight, We feast.
+
+## Elsewhere in the code
+
+
+`40_time.js:61 startCombat`
+
+- **Inch**: Red tiles: that is where they strike next. Step off. Or shove THEM onto one.
+
+`55_act.js:65 useDoor`
+
+- *The door is barred.*
+
+`55_act.js:67 useExit`
+
+- **Inch**: The cart is still coming. You said you would go where they go.
+  - or: Not yet. There are people here.
+
+`55_act.js:72 enterHolePrompt`
+
+- *A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn. (You have already found its treasure. The caves inside change every time.)*
+  - or: A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.
+- ▸ *He says:* Go in
+- ▸ *He says:* Not yet
+
+`80_ui.js:143 drawPanel`
+
+- *Anything since your last save is lost. The game saves itself when you rest and when you change places.*
+  - or: Anything since your last save is lost.
+- ▸ *He says:* Quit to title
+- ▸ *He says:* Keep playing
+
+`95_input.js:48 catchWisp`
+
+- **Inch**: Got one! Poor thing. It's fine, Tinwhistle will let it go after. Probably.

@@ -1,0 +1,1305 @@
+# The script of what is built: everything read
+
+> Written by `python3 tools/script.py`. Do not edit by hand: change the game or `script/people.json`, then run it again.
+
+Words on screen that nobody says: what he sees when he looks at a thing, the journal, the cards, the small notes, and the descriptions in the menus.
+None of this is voiced.
+
+
+## What he sees when he looks at things (469)
+
+
+### `60_interact.js`
+
+- **Blossom Tree**: Pink petals fall on their own clock. Trees are not alive the way we are, so the Curse never caught them: they sway whether you move or not.
+- Ripe fruit falls. Delicious.
+- Gold!
+- Something was roosting up there!
+- From the branches you map the grove.
+- You can see the lay of the land.
+- You fill a pocket with petals.
+- **Thicket**: Brambles and old leaves. Things hide in here.
+- Gold!
+- Nothing but thorns.
+- A rat bursts out!
+- The bush shares its healing herbs with you.
+- **Goblin Totem**: Carved by the goblins of Tumbledown, back before the Curse. The paint still looks wet.
+- Blessed: +1 attack until you next rest.
+- Cursed: -1 defense until you next rest.
+- You drink the totem dry. All cooldowns reset.
+- **Lantern**: It flickers in real time. The flame does not care whose turn it is.
+- Fire in your hand: your next 3 hits set enemies burning.
+- **Candle Pillar**: Wax drips upward here. Someone lights these, but nobody has ever seen who.
+- Fire in your hand: your next 3 hits set enemies burning.
+- **Skull Torch**: Cindermaw's lamps. The skulls watch you while you decide.
+- Fire in your hand: your next 3 hits set enemies burning.
+- **Shadow Tree**: Its branches move when you do not. Look away and it is a little closer.
+- The roots whisper where every monster nearby is hiding.
+- From the branches you map the wood.
+- You can see the lay of the land.
+- **Rosecap Mushroom**: Huge, pink and humming faintly. Goblins say one bite fixes anything, or ends you.
+- Visions! You see far and wide.
+- Sweet! You feel restored.
+- Bitter. You are poisoned.
+- You can see the lay of the land.
+- You feel light as a spore: +20% dodge until you next rest.
+- The mushroom recognises a friend.
+- **Tidecap Mushroom**: Blue-green and cold to the touch. It smells like tomorrow.
+- Time rushes: all cooldowns reset.
+- Your vision swims. You see less for a while.
+- Strange wisdom: +{8*floor} XP.
+- Chronodew. All cooldowns reset.
+- **Little Mushrooms**: A ring of tiny caps. Some are tasty.
+- Tasty.
+- Not that one.
+- You know which ones are good, and pocket one.
+- Capcaps! Bramble will be pleased.
+- **Abandoned Stall**: A goblin trader's stall. The trader left mid-sentence when the Curse fell. Coins still go in the box.
+- A free potion. Nobody saw.
+- The trader's guard was watching!
+- **Bone Pile**: Old adventurers. Some of them are not finished yet.
+- Gold!
+- The bones pull themselves together!
+- The dead thank you. +{5*floor} XP.
+- **Mist Pine**: It creaks in a wind you cannot feel. Snow slides off it even when nothing moves.
+- From the treetop you map the Mistlands.
+- You can see the lay of the land.
+- **Ice Spike**: Frozen mid-fall. Inside you can see a snowflake that is still slowly turning.
+- **Gravestone**: The name has worn away. Fresh flowers, though.
+- Gold!
+- A potion, buried with its owner.
+- The owner wants it back!
+- The dead whisper where the treasure lies.
+- **Standing Stone**: It hums on a note that is just below hearing. Everything near it feels a little out of place.
+- The world folds. You are somewhere else.
+- Nothing happens.
+- The stone lends you time: +1 Turn-Stone charge.
+- **Iron Cage**: A goblin is locked inside, frozen mid-shout by the Curse. Their eyes follow you.
+- The goblin is free! "Thank you, Boss!" They hand you a potion and their savings.
+- The goblin is free! "Thank you, Boss!" They hand you a potion and their savings.
+- CLANG! Everything nearby heard that.
+- **Giant Skull**: Whatever this was, it was bigger than Cindermaw. Something glitters in the eye socket.
+- Treasure!
+- A swarm of bats pours out!
+- **Stalagmite**: Drip by drip, it grows. The drips keep falling even while you think.
+- Gold!
+- **Ore Boulder**: Veins of copper and something clock-blue that hums.
+- Good ore! Gold, and your bombs are ready.
+- A chunk of humming blue ore.
+- Gold!
+- Ow. Your hand.
+- **Skull Pike**: A warning, from someone who wanted you to turn back.
+- +1 attack until you next rest. The noise woke the neighbours.
+- **Broken Pillar**: Part of a hall that is no longer here.
+- **Old Bunk**: A miner's bed. It still looks comfortable.
+- You sleep... and the cave gets three turns while you do.
+- A soldier's rest.
+- **Dusty Rug**: There is a lump under it.
+- Gold!
+- A spike trap!
+- **Burnt Tree**: Cindermaw's breath did this. The embers in the bark have been glowing for two hundred and forty years.
+- **Horn Arch**: Dragon horns, set like a gate. The lair begins here.
+- **Rusted Fence**: Built to keep something in.
+- **Lair Crates**: Stolen goods, stamped with the mark of Tumbledown.
+- Gold!
+- A potion!
+- An imp was napping inside!
+- Useful bits: cooldowns -3.
+- **Rune Door**: It does not open. The runes rearrange themselves when you are not reading them.
+- You understand a little of the Curse. +{12*floor} XP.
+- **Ember Grass**: Grass that grew back as fire.
+- Warm.
+- **Wisp**: A will-o'-wisp drifting in real time, untouched by the Curse of the Turn. Goblins say each one is a hero who refused to wait.
+
+### `65_dialog.js`: Shops, the inn, the bench and the notice board
+
+- You lie down...
+- **Bed**: A real bed. The Turn-Stone in your pocket hums when you look at it: it wants you to sleep.
+
+### `70_maps.js`: Places: first visits and the old dungeons
+
+- **door**: A sign on the door: COOK IS OUTSIDE. STEW IS NOT READY. DO NOT ASK ABOUT THE STEW.
+- **door**: Locked. Through the window you see a family of goblins at dinner, every one of them grey and Still, forks halfway to their mouths.
+- **door**: "MUM SAYS NO HEROES INDOORS," says a note pinned at goblin height.
+- **door**: Fennel's tent. Crates of things from far away, all labelled FRAGILE in five languages.
+- **The Mill Cellar**: A crack in the hour has opened under the mill. Rats pour out of it at night, and the miller has stopped sleeping.
+- **The Sunken Dial**: Under the garden, the old Sun-Clock's twin lies drowned in the dark. Something down there still keeps time.
+- **The Sunken Dial**: A rune door seals the way down.
+- **The Rot Below**: The rot breathes out of this hole. Grey spores. Grey roots. At the bottom, something big is turning everything it touches to stone.
+- **The Old Well**: The water has gone. The well opens onto mist, and the mist opens onto somewhere else. The Mistlands are waiting (Chapter Two).
+- **The Old Well**: The pump runs. People keep trying it, to make sure.
+- **The Old Well**: Plenty of water, and nothing to lift it. The pump is in Tobin's workshop. Buckets are holding places in the queue.
+- Cold mist pours up. Far below, pine trees, and snow falling upward.
+- Your face looks back at you. It blinks a moment after you do.
+- **Notice Board**: Bounties, lost goats, and a rota for who stands guard. The rota stops at the day of the Hour.
+- **The Clock Tower**: Its hands stopped at the Hour, when the curse first fell. Every goblin in Tumbledown sets their day by a clock that does not move.
+- **Bramble's Cauldron**: Something bubbles. It is definitely stew.
+- **Bramble's Cauldron**: Hot water. Very clean hot water.
+- Surprisingly good.
+- Bramble yells "NOT YET!"
+- **Have a taste**: It is water.
+- **Tobin's Workbench**: Tools, gears, and a jar labelled DO NOT LICK.
+- **Craft**: Tobin's bench. Tobin is inside, under the pump.
+- **Turnip Field**: The turnips have been almost ripe for two hundred and forty years.
+- **Haystack**: Warm, dry, and full of mice who do not care about curses.
+- Gold!
+- Not mice. Rats.
+- **Signpost**: TUMBLEDOWN. Population: everyone who stayed.
+- **Signpost**: NORTH: Tumbledown. EAST: Toll (by order of K. Mudgrin). SOUTH: nowhere you want to go.
+- **Dunnet's Windmill**: The sails turn on their own. Wind is Unbound: it never learned to wait.
+- **Broken Cart**: A trader's cart, wheel smashed. The bandits took the horse and left the shopping list.
+- Nails, a hinge, half a gear.
+- **Bandit Barricade**: Sharpened logs and a painted sign: TOLL. 50 GOLD. OR ELSE.
+- **The Toll Gate**: Open. Snag's toll-box lies smashed in the road.
+- **The Toll Gate**: Barred from the far side. Lieutenant Snag takes the toll here, and nobody has ever had enough.
+- **The Petal Shrine**: A shrine to the Morning, the last true hour before the curse. The petals that fall here are always fresh.
+- Warmth like sunrise. The whole party is healed.
+- **Waking Plate**: A stone plate set in the moss. Something heavy is meant to sit here.
+- **The Waking Bell**: Ringing it sends the Sleeping Stones back to where they dream.
+- Bonnng. The Sleeping Stones shuffle home.
+- **Fairy Ring**: Mushrooms in a perfect circle. Wisps dance here when nobody is looking.
+- The ring hums. Everyone feels better.
+- **Stilled Mushroom**: A rosecap turned to grey stone, mid-sway. The rot did this.
+- **Throne**: Carved from one enormous turnip-root and polished by generations of goblin bottoms.
+- **Table**: Scratched with games of noughts and crosses. Nobody ever wins.
+- **Hearth**: The fire moves in real time. Folk sit close to it just to watch something move.
+- Lovely.
+- **Banner of Tumbledown**: A turnip, rampant, on a field of mud.
+- **Shelf**: Jars of pickled things. One of them winks.
+- **Grey Roots**: Thick grey roots knot across the path south. They feel like cold stone. Mother Rosecap could ask them to move, if the rot let her.
+- **Rune Door**: Three empty sockets, shaped like sleeping faces. Wake the stones, and the door will wake too.
+- **The Tolling Gate**: OPEN: {2-k} more turns before it slams.
+- **The Tolling Gate**: OPEN: {2-k} more turn before it slams.
+- **The Tolling Gate**: SHUT: opens in {4-k} turns. Anything standing in it when it slams gets crushed.
+- **The Tolling Gate**: SHUT: opens in {4-k} turn. Anything standing in it when it slams gets crushed.
+- **Reeds**: They rustle in the wind. Wind is Unbound.
+- **Lily Pad**: A frog sits on it, perfectly Still. Then it blinks. Just a frog.
+- **Crate**: Stamped TUMBLEDOWN. FRAGILE. THIS WAY UP. It is upside down.
+- Scrap!
+- Gold!
+- Empty.
+- **Market Stall**: Fennel's stall. Fennel sells to anyone, cursed or not.
+
+### `71_npcs.js`: People of the Vale: what they say when he talks to them
+
+- **Old Wick**: Old Wick, Still, broom in hand. He was sweeping the same patch of road when the grey took him. The patch is very clean.
+- **Dimble**: Dimble, Still. A small goblin caught mid-laugh. Whatever the joke was, nobody remembers it.
+
+### `73_winding.js`: Knots
+
+- **Grain Sacks**: Dunnet's flour, gnawed open. The rats have been eating well.
+- **Old Millstone**: Cracked through the middle. It stopped turning the day the Hour did.
+- **Rusted Gears**: The mill's workings, fallen through the floor above.
+- **Bone Pile**: Small bones, picked clean and stacked neatly. Something here keeps count.
+- **The Junk Throne**: Chairs, cartwheels, a clock face and a goblin's lost hat, all bound together with rat tails.
+- **The Mill Cellar**: A crack in the hour has opened under the mill, and the cellar below it is pulled into a knot. It is never the same twice.
+
+### `75_tutor.js`: First steps: what he is told to do, the gear, the first Knot
+
+- **door**: The mill door is barred from inside. The sails turn anyway: the wind keeps no turns at all.
+
+### `75b_cart.js`: One more passenger: the cart (C01.2 and the ride of C01.3)
+
+- **Overturned Cart**: Something under the driver's seat is snoring.
+- **Overturned Cart**: On its side, one wheel in the air. It turns when you do.
+- Splinters, straw, and somebody's good hat.
+- Nails, a hinge, half a gear.
+- **What the Thieves Left**: A trunk, a split sack, and a lot of little purple onions.
+
+### `90l_grove.js`: Places: first visits and the old dungeons
+
+- **door**: Eleven brooms lean by the door, in order of how worn they are.
+- **door**: Three sleeping faces are cut into the door. None of them stirs.
+- **The Great Sundial**: The shadow on the paving does not match the blade. It has pointed at the same hour for two hundred and forty years.
+
+### `90n_watch.js`: The Watch (C01.3)
+
+- **Orchard Lantern**: Half its brass is gone. The other half is all over the grass.
+- **Orchard Lantern**: Somebody is unscrewing it.
+- **Orchard Wall**: Dry stone, about as high as a goblin.
+- **Apple Baskets**: Five baskets of apples, exactly where the way out used to be.
+- **Apple Baskets**: Full, and heavy. There is a gap in the orchard wall right next to them.
+- They are as high as they go.
+- Too late for that.
+- Something is in the way.
+- Nobody is getting out that way.
+
+### `90p_rowcross.js`: Rowcross and the washing green (C02.3)
+
+- **door**: Cots, blankets and a stove. The sheets go out on the line.
+- **door**: A wood, painted on a door. It is locked.
+- Nell meant the other end.
+- Off it goes.
+- **Put the note on the line**: You have nothing to send.
+- **The line**: The far end. The knot is older than the post.
+- **The line**: Letters, socks and gossip. It goes over by itself.
+- **Keeper's Handle**: It only works if somebody pulls the other one.
+- **Flood Gate**: Two handles, two banks, one gate.
+- **Flood Gate**: It has not moved since the race.
+- **The line**: A loop, so nothing is ever only going one way.
+- **The Gauge Room**: A little room with a red door. The inspector's mark is a hand's width below last summer's stain.
+- Both keepers reach for their handles.
+- **The Race Boat**: The finish line. It has a flag on it, and it is on the far side now.
+- There is writing under the last one.
+- **Look under the paint**: She has turned that one to the wall.
+- **Cupboard Doors**: A whole wood, painted across the backs of four cupboard doors.
+- **A Sun**: The size of a cartwheel, with a bite out of its edge.
+- It seats eight.
+- **Measure it with your forearm**: It is covered in wet sea.
+- **The Long Table**: Two chairs. It seats eight.
+- **The Long Table**: There is room for two chairs in here. The table is a good deal longer than that.
+- **Paint**: Four kinds of green, and one red that has hardly been opened.
+
+### `90q_tobin.js`: Tobin's pump (C02.1)
+
+- It comes away in your hand.
+- **Take out the loose tooth**: Tobin would like to be asked first.
+- **Delivery Wheel**: One tooth is loose. It wobbles a click behind the others.
+- **Delivery Wheel**: Every tooth that is left is tight.
+- It clicks into the gap with .
+- It clicks into the gap with one dot.
+- It clicks into the gap with two dots.
+- It clicks into the gap with three dots.
+- It clicks into the gap with four dots.
+- Wait for the water.
+- **Return Wheel**: Four gaps, marked with dots. All four are empty.
+- **Return Wheel**: Four gaps, marked with dots. The tooth would fit any of them.
+- **Return Wheel**: The tooth is in the gap with .
+- **Return Wheel**: The tooth is in the gap with one dot.
+- **Return Wheel**: The tooth is in the gap with two dots.
+- **Return Wheel**: The tooth is in the gap with three dots.
+- **Return Wheel**: The tooth is in the gap with four dots.
+- Click.
+- **Pull it**: Wait for the water.
+- **Pump Handle**: Four clicks to a pull. The water came on click {TBS.w}.
+- **Pump Handle**: Four clicks to a pull. A flag goes up on each.
+- **The Trough**: Clean water, all the way up to the mark.
+- **The Trough**: Dry as a biscuit.
+- **Baking Tins**: There is a small stamp in the bottom of each: a bite, with the teeth marks drawn in.
+- It runs.
+
+### `90r_stew.js`: Bramble's stew (C02.2)
+
+- COOK IS OUTSIDE. DO NOT ASK ABOUT THE STEW.
+- Heavier than it looks.
+- **Lift a sack**: One at a time.
+- **Lift a sack**: "Oi," says the door.
+- **The Levy**: An empty pallet.
+- **The Levy**: Onions, mostly. The tags have a pear on them.
+- **The Levy**: One sack is in the pot already.
+- **The Levy**: Three sacks, tagged with a pear. The kitchen's share.
+- Thump.
+- **The Counter**: Every bowl has been used, and washed.
+- **The Counter**: Bowls, very clean. They have had nothing to do.
+- **The Yard Fire**: Her only pot.
+- **The Yard Fire**: Cold stones. They used to eat out here together.
+- **The Gutter**: A good straight run.
+- **The Gutter**: Little purple onions, one at a time, from under the toll store's door.
+
+### `90s_mill.js`: Dunnet's mill (C02.2 and the way home in C02.3)
+
+- The mill door is barred from inside.
+- Two marks, a fingernail apart.
+- A very old scratch follows the shadow of the peg. It doesn't quite fit.
+- A very old scratch, under an iron peg. The shadow has gone for the night.
+- Chalk.
+- **Mark where the shadow is**: There is no shadow to mark.
+- **The Mill Sling**: It takes sacks up. It brings children down.
+- **The Mill Sling**: It takes sacks up. It is empty.
+- **The Mill Works**: It beats like a slow heart. Something runs in between.
+- **The Mill Works**: An even beat, with nothing in between.
+- **The Sack Hoist**: It gets to the top. There is nobody there.
+- **The Sack Hoist**: One sack at a time.
+- **Sacks**: All of them started.
+- **The Meal Bin**: There are three scoops in it. He keeps losing them.
+- **A Bowl**: Raw flour. Three spoonfuls gone.
+- **A Bowl**: Raw flour, and a spoon.
+- **Old Dunnet**: Asleep. He still has the spoon.
+
+### `90t_shift.js`: A shift changes (C02.2)
+
+- **A Slate**: "{sfWho[k][1]}. We have your watch. Mend the pump." Under it, in another hand: "{s[1]}"
+- **A Slate**: "{sfWho[k][1]}. We have your watch. Mend the pump."
+- **A Slate**: "{sfWho[k][1]}. Took it back. It works. T." Under it, in another hand: "{s[1]}"
+- **A Slate**: "{sfWho[k][1]}. Took it back. It works. T."
+- **A Slate**: "{sfWho[k][1]}. We have your watch. Feed them first." Under it, in another hand: "{s[1]}"
+- **A Slate**: "{sfWho[k][1]}. We have your watch. Feed them first."
+- **A Slate**: "{sfWho[k][1]}. Took it back. Come and eat." Under it, in another hand: "{s[1]}"
+- **A Slate**: "{sfWho[k][1]}. Took it back. Come and eat."
+- **A Slate**: "{sfWho[k][1]}. We have your watch. Sit down." Under it, in another hand: "{s[1]}"
+- **A Slate**: "{sfWho[k][1]}. We have your watch. Sit down."
+- **A Slate**: "{sfWho[k][1]}. Slept. Mine again tonight." Under it, in another hand: "{s[1]}"
+- **A Slate**: "{sfWho[k][1]}. Slept. Mine again tonight."
+
+### `90u_clock.js`: The missing hand: Tess's clock (C02.1)
+
+- **The Clock's Logbooks**: Forty years of them. The last entry is three days old: "Stone out on permit. One circuit."
+- **Grindstone**: For truing gear teeth. There is nothing left to true.
+- **The Model**: Two brass watchmen walk the short stretch together. The stone is back in its socket.
+- **The Model**: A brass watchman no bigger than a thumb. In the socket in the middle, where the Hour-Stone goes, another lies on his side.
+- Too far down. He rattles. Tess says her fingers don't fit either.
+- **Reach for the one in the socket**: He is standing up.
+- **Tess's Cupboard**: The permit, back on its nail.
+- **Tess's Cupboard**: Oil, rags, and one sheet of paper on a nail.
+- A copy of a permit. It let the toll guard into the tower, three days ago. One circuit, it says.
+- At the bottom is a thumbprint in royal purple.
+
+### `90v_shrine.js`: The shrine road (C03.1)
+
+- **A Hedge**: Something has eaten a goat-sized door in it.
+- **A Hedge**: It is moving more than the wind is.
+- Heavier than feathers ought to be.
+- **Carry it in**: It is hers.
+- **Her Basket**: Feathers, soft brushes, a hand mirror.
+- "Basket," says the house.
+- Eleven brooms lean by the door, in order of wear.
+
+### `90w_ashlow.js`: The house with the second cup (C03.1, C03.2)
+
+- One slip, kept apart. Blank, but for a blue stamp: ANSWERED.
+- Three have a date, from when a brass pointer beside a name began to twitch.
+- **Look at the forms**: They are hers.
+- **Letter Drawers**: Letters, by the drawer. One label is a little sketch of a bell in the snow.
+- **The Stove**: Wet stockings on a line. In the corner of the pane, a horned woman is carrying a parcel.
+- **The Stove**: Wet stockings on a line. Above it, a broken pane of shrine glass, black with soot.
+- **The Window**: The sill is bare, but for the plant. There is a ring where a cup stood.
+- **The Window**: A second cup stands upright in the window. Among her people that means someone is expected.
+- It is spotless. She is watching you. You put it back.
+- She gets there first.
+- **Reach for the cup**: It is on the table.
+- **The Table**: Two cups. The heel is off the loaf.
+- **The Table**: A loaf, still hot. A pair of spectacles in the sugar bowl.
+- **A Clean Square of Wall**: Something hung here for a long time.
+- **A Broom**: The twelfth. The good one.
+- **Eleven Brooms**: In order of wear.
+- **The Order's Books**: Who is Still, where, and who comes to talk to them. The Wednesdays are marked.
+- **Her Bed**: Made. A second blanket, folded, never used.
+- **The Rack**: Dry cloths. One has soot on it.
+
+### `90x_garden.js`: The stone garden (C03.3)
+
+- It does not move.
+- **Turn it by hand**: It is looking where it should.
+- It is looking where it should. Its eyes are open.
+- **A Stone Plate**: Set in the moss, under a face.
+- **The Garden Door**: Three faces are cut into it. Each one lights when a face in the garden finds the next.
+- Bonnng. They look away again.
+- **Ring the bell**: They are where they should be.
+- **The Gardener's Bell**: It sends the faces back to how the last royal gardener left them.
+
+### `90y_sunk.js`: The Sunken Dial (C03.3)
+
+- The wheel gives. Somewhere behind the wall the stair lets go of its water.
+- It comes out dripping. Forty seedlings, none of them torn.
+- The light is on it. Nothing is in it. Everything that grew here has been torn up.
+- You set the tray down in the light.
+- They come away whole.
+- **b.door**: Three faces are cut into the door. None of them is lit.
+- An iron grate lies over the stair. A float chain runs from it up to the tank.
+- **exit**: The slats are shut over it.
+- **The Storm Cistern**: The seam has gone.
+- **The Storm Cistern**: Every drop off the garden ends up in this. It is very full, and weeping at the seam.
+- **A Raised Bed**: Lettuce, labelled in a careful hand. "Do not let these get wet feet."
+- **A Sill**: Worn low in the middle by one pair of boots. Water has to climb the wall beside it.
+- **Steps Down**: Wet, and going somewhere wetter.
+- **The Seedling Tank**: Full. Something small is swimming in it.
+- **The Seedling Tank**: Full. The tray has floated up to the rim.
+- **The Seedling Tank**: The tray is coming up with the water.
+- **The Seedling Tank**: Deep, dry, and glass on this side. A tray of seedlings sits at the bottom, a long arm out of reach.
+- **Lift the tray out**: You have it.
+- **Lift the tray out**: It is at the bottom. Your arm is not that long.
+- **Turn the wheel**: It is open as far as it goes.
+- **The Sluice Wheel**: A brass tag: STAIR WATER. Underneath, scratched with a nail: "only when you MEAN it".
+- **The Grate**: Lifted. The float did it.
+- **The Grate**: Iron, over the stair down. A chain runs from it to a float in the tank.
+- **The Iron Scarecrow**: Its hook is in the straw man, and the straw man is up by the roof. It seems content.
+- **The Iron Scarecrow**: Its chain has gone slack. It hangs its head.
+- **The Iron Scarecrow**: The gardener built it to keep birds off the beds. It has kept everything off the beds. Its head turns to whatever moved last.
+- **The Straw Man**: An old coat on a wire. It only moves when the wind does.
+- **The Pulley Housing**: Split. The wheel is on the floor.
+- **The Pulley Housing**: Old oak round a wheel. The chain from the hook runs through it and up to the slats.
+- **The Slats**: Open. It is morning up there, and has been all along.
+- **The Slats**: Shut against the storm, an hour ago and ever since.
+- **Seedlings**: Out of its reach, and they seem to know it.
+- **The Nursery Bed**: Thirty-eight seedlings in the sun, and two cut stems.
+- **The Nursery Bed**: Two of them have opened.
+- **The Nursery Bed**: A patch of sun on bare soil.
+- **The Nursery Bed**: Dark soil under shut slats. Everything in it has been torn up.
+- **Set the tray in the light**: It is done.
+- **Set the tray in the light**: It is dark here. Nothing would open.
+- **Pick the two flowers**: You have them.
+- **Pick the two flowers**: Nothing has opened.
+
+### `90z_king.js`: His Majesty resumes (C03.3)
+
+- **Nell's Desk**: The relief lantern is lit, with the pear tag on its ring. Nobody can carry it yet. His sash is over the corner.
+- **Nell's Desk**: The register, and everything Tumbledown has asked for in three days.
+
+### `90zb_toll.js`: The toll road (C04.1)
+
+- **The Clay Cut**: Red clay. The road was dug through it, and it has been trying to come back ever since.
+- **A Root**: The first of the Capwood. Thicker than the cart.
+- **The Cart**: One wheel is sunk to the hub. A young tree has come up through the axle.
+- **The Toll Board**: 5. 10. 20. Each one struck out. Then, in red: FIFTY.
+- **The Queue's Fire**: Still warm. Nobody stayed to put it out.
+- **The Queue's Fire**: Nine days of ash.
+- **The Toll Scale**: Nobody is being weighed.
+- **The Toll Scale**: The platform he stands on hangs from the same rope as the pay pan. While he outweighs the pan, the gate is shut.
+- **The Pay Pan**: Rocks on one end. Travellers paid in them when the gold ran out. There is room for one more on the other end.
+- **The Pay Pan**: Empty. It weighs nothing now.
+- **The Clerk's Desk**: A release, sealed in red. The date is scratched in beside it.
+- **The Clerk's Desk**: A ledger, an ink pot and a wax press.
+- **A Stump Lantern**: Blue glass. Somebody from the Lantern Stumps keeps it lit, where the quiet way leaves the road.
+- **The Gang Chain**: Five rings. The sixth walked off.
+- **The Gang Chain**: Six rings, six ankles.
+- **The Outer Bar**: Up, and rusted that way. The toll is taken further on now.
+
+### `90zc_roots.js`: Under the roots (C04.1)
+
+- **A Lantern Stump**: Cut before the wood went dark. Somebody has kept a lantern on it ever since.
+- **A Stump Lantern**: The glass is clean. The stump under it is black with a hundred years of drips.
+- **Sorrel's Bowls**: One gap in the row.
+- **Sorrel's Bowls**: Clay bowls of glowcaps, each with a lid tied down. One is open.
+- **The Salve Stall**: Salves for burns, for bites, and for whatever the Capwood does to feet.
+- **Wicks and Oil**: The barrow has taken root. So has the trade.
+- **The Keep Wall**: The stream used to leave here. One bar is left of the grate.
+- **The Keep Wall**: Mudgrin's Keep, from underneath. Green to the height of a flood.
+- **A Root**: It crosses the bed like a bridge nobody asked for.
+- **FL.sign**: LANTERN STUMPS. Light sold. Dark is free.
+- **FL.sign**: TOLL AHEAD. Stumps, east.
+- **A Fallen Root**: Set down on the bank, where it can do no harm.
+- **A Fallen Root**: As thick as a man. There are glowcaps under it, pressed flat.
+- It is heavier than it looks.
+- **Take the other end**: It will not move for one.
+- **Glowcaps**: Pressed flat. Still lit, a little.
+- **Glowcaps**: Standing again.
+- **Glowcaps**: Coming up. They will stand by tomorrow.
+- **The Back Wall**: A drain, child high. It smells of old soap.
+- **The Back Wall**: A drain, at the height of a child's shoulders. Stopped with a clump of cloth. A striped rag is tied under it.
+- **The Back Wall**: A drain, at the height of a child's shoulders. Stopped with a clump of cloth.
+- **The Back Wall**: It is all one wall in the dark.
+- A sheet, a sock, and eleven years of soap.
+- **Pull out the cloth**: Too dark to tell wall from hole.
+- Elbows first.
+- **Crawl through**: It is stopped up.
+- Feet first.
+- **Go back down**: It is stopped up, on the far side.
+- **The Stone Sink**: The waste goes out through the wall. So, lately, do people.
+- **The Soap Shelf**: Small handprints in the old soap, at the height of the drain. Children were sent down it, to clear it.
+- **The Copper**: Cold. Green round the rim. The fire door has a bird's nest in it.
+- **A Line of Sheets**: Hung out the day the stream stopped. Nobody took them in.
+- **A Laundry Basket**: Wicker. The Baron's mark is on every sheet.
+- **The Mangle**: A sheet is still in it. Somebody stopped turning, half way.
+- **Wash Tubs**: One has a board across it, and a blanket. Somebody sleeps here.
+- **The Laundry Hatch**: Steps down to the old laundry.
+- **The Laundry Hatch**: Barred, from underneath.
+- **Fallen Stone**: Out of the roof. The keep has been settling since the water left.
+- It grows where the big trees leave it room.
+
+### `90zd_keep.js`: Mudgrin's Keep (C04.1, C04.2)
+
+- **The Cell**: The lock is on the ground. It was never much.
+- **The Cell**: Empty.
+- **The Cell**: Iron bars in an oak frame. Somebody is standing well back from them.
+- **Speak through the bars**: Nobody is in there.
+- It was never much.
+- **Break the lock**: He is asking you something.
+- **A Pallet**: Sacking on boards, and a bucket. The sacking is folded.
+- **The Old Gate**: Swinging. It comes down after every move you make.
+- **The Old Gate**: An oak gate on two chains. Two sets of fingermarks are worn into the bottom rail, from underneath.
+- It goes. It will come back.
+- **Push it**: Push it from the front or the back. Not while it swings.
+- **Verek's Seat**: He is on the top step. He has not sat down.
+- **Verek's Seat**: A chair on three steps. The arms are worn pale where a fist rests.
+- **The Tag Board**: Three tags left. The hooks are all bent the same way.
+- **The Tag Board**: Watch tags, one to a hook. Half were lifted on the Petal Road, by men he paid. Every name is a night somebody else stands.
+- **A Breakfast Tray**: Still warm. Still within reach.
+- **A Breakfast Tray**: Covered, and cold. It has gone back to the kitchen before.
+- **kpmark**: The gate comes down here next.
+- **Verek Mudgrin**: Verek Mudgrin, on the top step. His fist is shut on a handful of names.
+- **Watch Tags**: Loose on the floor. HOB. PENNY. TWO-FINGERS. Nobody has picked them up.
+- **The Night Table**: Twelve places. Six bowls in use. The other six are clean, and turned over.
+- **A Stool**: Pushed in. Nobody has sat here today.
+- **A Child's Drawing**: The Baron, lifting a gate off two men. The smaller of the two has drawn him as tall as the gatehouse.
+- **The Kitchen Hatch**: One tray is missing from the stack.
+- **The Kitchen Hatch**: A stack of trays. The top one has been out and back.
+- **A Door**: Bread, and porridge kept too long. Somebody is eating in there.
+- **The Watch Roster**: Turned over. Nobody is written on this side.
+- **The Watch Roster**: Names, and nights. The same names, further and further down.
+
+### `90ze_lantern.js`: Lantern Night (C05.1)
+
+- **The washing post**: The forest starts here. The sheet is off her own bed.
+- **A cupboard door**: Face down in the grass, with a boot print on the back.
+- **A cupboard door**: One wood, painted across every door she owns. It runs from the washing post to the pear tree.
+- **A bedsheet**: The sea rises and falls. Somebody small is getting tired.
+- **A bedsheet**: Pegged along the washing line. Something behind it is whispering.
+- **The far end**: The far end of the scenery, in the grass. Nobody held it.
+- **The far end**: The far end of the scenery. It will not stay up by itself.
+- **The far end**: The sea. Tobin has put it on a hinge. It has a slightly alarming swell.
+- **The far end**: A tree. You held it. It has stayed up since.
+- **The far end**: The sea, held up.
+- **Paper lanterns**: Every house has made two.
+- **Yesterday's bread**: Sliced thin enough to shine a lantern through.
+
+### `90zf_eye.js`: Something enormous (C05.2)
+
+- **A water trough**: Full to the brim, and the lane is wet for six doors down.
+- **A water trough**: For the carriers' round.
+- **A bread board**: Kneaded flat. The loaf it was for is already baked.
+- **A bread board**: Tomorrow's dough, under a cloth.
+- Pine trees, a long way down, and snow.
+- Not yet.
+- **FL.well**: The water has gone. Cold pine air comes up the shaft. A letter is stuck to the wet rim: FROSTBELL.
+- The Hour-Stone has gone north. He said he would have it back by supper.
+
+## The journal (81)
+
+
+### `65_dialog.js`: Shops, the inn, the bench and the notice board
+
+- A Champion bandit has been robbing carts on the Petal Road.
+- Something big prowls the Grove at dusk. Pilgrims are scared to go.
+- A Champion beast has made the Capwood its own.
+
+### `72_quests.js`: Bosses, and Inch's hints
+
+- Follow the Petal Road north to Tumbledown.
+- Find whoever is in charge of Tumbledown. Try the King's Hall, north of the plaza.
+- Help Tumbledown with two of its troubles: Tobin's pump, Bramble's stew, the Mill Cellar. ({townDone()}/2)
+- Tell Nell that Tumbledown is back on its feet (King's Hall).
+- Hear Sister Ashlow out, in her house by the shrine.
+- Find Sister Ashlow in Petalfall Grove, west of town.
+- In the walled garden, get the three stone faces to look at one another. They turn when you WAIT (Space).
+- Find the Wake-Petal at the bottom of the Sunken Dial, under the garden.
+- Go up to the King's Hall. Nell has the king by the elbow.
+- Lay the Wake-Petal on King Grubnose's hand, in the plaza.
+- Take the Petal Road east, to the toll.
+- Go in at the gate, to Mudgrin's Keep.
+- Get past Snag's gate. Or take the quiet way, under the roots.
+- Get past the Tolling Gate and find Verek Mudgrin.
+- Defeat Verek Mudgrin. When his gauntlet glows, he will undo the next hit he takes: bait it.
+- Bring the Hour-Stone home to King Grubnose.
+- Lantern Night: be in the plaza after dark. (Marigold at the inn can let you rest until evening.)
+- Chapter One is done. The well has opened onto the Mistlands. Finish your errands: Chapter Two waits below.
+- Find Pebble's goat, Turnip, somewhere in Petalfall Grove.
+- Turnip went home. Tell Pebble.
+- Pebble and Turnip are together again.
+- Catch 3 Wisp-lights for Professor Tinwhistle: click a wisp when it drifts within 2 tiles. ({inv.mat.wisp\|\|0}/3)
+- Bring the Wisp-lights to Tinwhistle at the inn.
+- Tinwhistle has his wisps, and you have a chronologist.
+- End the Rot Mother at the bottom of the Rot Below (south-east Capwood).
+- Tell Mother Rosecap the rot is gone.
+- The Capwood is healing, and its roots have parted.
+- Someone is locked in a cell in Mudgrin's Keep.
+- Grell is free, and angry at the right people.
+
+### `90n_watch.js`: The Watch (C01.3)
+
+- Somebody took a lantern to pieces in the orchard, north-west of the inn. Look by the gap in the far wall.
+- Someone is taking a lantern to pieces in the orchard, north-west of the inn. There is a gap in the far wall.
+- Show the striped glove to Snout, at the south gate.
+- The thief was a toll guard.
+- Walk the watch beside him, so he can eat. Wait (Space) to keep in step. Bread: {'●'.repeat(wkLeft())+'○'.repeat(5-wkLeft())}
+- Find the house with a pear over its door, in the east of town.
+- Show the brass tag to Snout, at the south gate.
+
+### `90p_rowcross.js`: Rowcross and the washing green (C02.3)
+
+- Carry the basket to Rowcross. The steps down are in the meadow past Tobin's workshop.
+- Put Nell's note on the line, by the near bank.
+- Hang the sheets with Nell, on the green beside the Mudfoot House.
+- Look round the house with the painted doors.
+- Nell paints scenery.
+
+### `90q_tobin.js`: Tobin's pump (C02.1)
+
+- Pull the pump handle in Tobin's workshop. Count the clicks.
+- Get the water into the trough.
+- The pump runs. The lower lane had the first bucket.
+- The pump runs. The kitchen had the first bucket.
+- The pump runs again.
+
+### `90r_stew.js`: Bramble's stew (C02.2)
+
+- Three sacks. Nobody ever signed for them.
+- Ask Bramble about the stew.
+- Go through Bramble's kitchen. Knock at the toll store.
+- Carry the sacks to Bramble's counter.
+- Feed both lines in the yard.
+- Both lines ate from one pot.
+- The sacks are back in the kitchen.
+- Tumbledown eats tonight.
+
+### `90s_mill.js`: Dunnet's mill (C02.2 and the way home in C02.3)
+
+- Go down the hatch in the mill. Follow the grain.
+- Find Dunnet at the mill, on the Petal Road.
+- Tell Dunnet his cellar is quiet.
+- Dunnet can sleep.
+
+### `90zc_roots.js`: Under the roots (C04.1)
+
+- The conscript's drain is under the keep. The way is east off the toll road, past the Lantern Stumps.
+- A quiet way round the toll gate, east off the road. Ask at the Lantern Stumps.
+- Follow the dry stream to the foot of the keep.
+- There is a drain under the keep, child high.
+- It is black under the keep. The Lantern Stumps sell light.
+- You came up in the old laundry.
+
+### `90zd_keep.js`: Mudgrin's Keep (C04.1, C04.2)
+
+- A voice in the keep's cell is asking for paper.
+- Grell's letter is written. He is still behind the bars.
+- Grell is out. He has not said where he is going.
+- Grell has gone home to the ferry, with his own letter.
+- Grell walks with you. His letter goes out by the next cart.
+- Verek takes back the first hit. Land a second before he moves.
+- Blank. I do not know who is on tonight. Nobody, I think.
+
+### `90ze_lantern.js`: Lantern Night (C05.1)
+
+- King Grubnose is offering a reward.
+- Lantern Night. Nell is on the green, south of the well.
+- Lantern Night. Sit down for the show.
+- Take the lantern up to the clock tower. No hurry.
+
+### `90zf_eye.js`: Something enormous (C05.2)
+
+- The Hour-Stone has gone north, to Frostbell. If the glass breaks, bring the brass.
+- The Hour-Stone has gone north, to Frostbell. The watchman by the well wants a word.
+- Chapter One is done. The well has opened. Finish your errands.
+
+## Cards: the big words across the screen (94)
+
+
+### `30_world.js`
+
+- A NEW PLACE
+
+### `40_time.js`
+
+- {c.name.toUpperCase()} WAITS AT THE INN
+- Your party is full (4). Swap at the inn.
+- {c.name.toUpperCase()} JOINS!
+- {HD(c.hid).race} {HD(c.hid).cls}
+- UNDONE
+- The Turn-Stone bends the hour back... {inv.stones} charge left
+- The Turn-Stone bends the hour back... {inv.stones} charges left
+- BATTLE
+- Every hero takes their own turn. Watch the red tiles.
+- VICTORY
+- {n} foes beaten
+- {n} foe beaten
+- CHAMPION BEATEN
+- It dropped a chest
+- RELENTLESS
+- {P.name} refuses to fall
+- REBORN
+- The phoenix feather burns away
+- LEVEL UP!
+- {h.name} is now level {lv}
+
+### `50_abilities.js`
+
+- RAGE!
+- +3 ATK, fast attacks
+- WILD SHAPE
+- +15 HP, +3 ATK, maul everything
+
+### `55_act.js`
+
+- IT'S A MIMIC!
+- TREASURE!
+
+### `65_dialog.js`: Shops, the inn, the bench and the notice board
+
+- DAY {dayNum()}
+- You wake rested. The Turn-Stone glows again ({inv.stones}).
+
+### `70_maps.js`: Places: first visits and the old dungeons
+
+- THE CELLAR IS QUIET
+- 3 Scrap
+- THE WAKE-PETAL
+- A petal that still remembers the morning
+- BARKSKIN CLOAK
+- A gift of the healed Capwood
+- THE BANDIT ARMORY
+- {GEAR[w].n} and {GEAR[a].n}
+- THE STONES ARE AWAKE
+- The rune door grinds open
+
+### `71_npcs.js`: People of the Vale: what they say when he talks to them
+
+- THE CLOCK STRIKES
+- For the first time in two hundred and forty years
+- {String(Math.floor(m/60)).padStart(2,'0')}:{String(m%60).padStart(2,'0')}
+- The lanterns are lit
+
+### `72_quests.js`: Bosses, and Inch's hints
+
+- THE RAT KING
+- Keeper of the Mill Cellar
+- THE ROT MOTHER
+- Fire hurts her. Spores do not.
+- THE TOLL GATE IS OPEN
+- The road east leads to Mudgrin's Keep
+- THE ROT IS ENDED
+- The Capwood breathes again
+- THE HOUR-STONE
+- Bring it home to Tumbledown
+
+### `73_winding.js`: Knots
+
+- KNOT LEVEL {lv}
+- +3 max HP, +1 attack · gone when you leave
+- +3 max HP · gone when you leave
+- THE KNOT IS UNTIED
+- THE HOUR LETS YOU GO
+- YOU WALK OUT
+- You wake at the entrance, unhurt. Experience and gold kept; {n} boon gone.
+- You wake at the entrance, unhurt. Experience and gold kept; {n} boons gone.
+- {w.name} cleared. {n} boon fade; the Echo stays.
+- {w.name} cleared. {n} boons fade; the Echo stays.
+- Reached floor {Math.min(fl,wFl(w))}. {n} boon fade.
+- Reached floor {Math.min(fl,wFl(w))}. {n} boons fade.
+
+### `74_jobs.js`
+
+- {J.n.toUpperCase()} · JOB LEVEL {lv}
+
+### `75_tutor.js`: First steps: what he is told to do, the gear, the first Knot
+
+- BORROWED CLOTHES
+- A sword and a mail coat. They nearly fit.
+- A bow and a green cloak. They nearly fit.
+- Two knives and a dark hood. They nearly fit.
+- A walking staff and a winter robe. They nearly fit.
+- Arms and armor. They nearly fit.
+
+### `75b_cart.js`: One more passenger: the cart (C01.2 and the ride of C01.3)
+
+- The Petal Road
+- South of Tumbledown
+- THE BRASS FIST
+- It closes when you move
+- TURN-STONE
+- ⌛ takes back your last action. One charge.
+- U takes back your last action. One charge.
+- THE STOPPED HOUR
+- CHAPTER ONE
+
+### `90x_garden.js`: The stone garden (C03.3)
+
+- A RIBBON OF MORNING
+- It goes down through the soil
+
+### `90y_sunk.js`: The Sunken Dial (C03.3)
+
+- THE HOUR STARTS OVER
+- TWO WAKE-PETALS
+- Each still holds an instant of true morning
+
+### `90zb_toll.js`: The toll road (C04.1)
+
+- THE TOLL GATE IS OPEN
+- Mudgrin's Keep is through it
+
+### `90zd_keep.js`: Mudgrin's Keep (C04.1, C04.2)
+
+- THE HOUR-STONE
+- Bring it home to Tumbledown
+
+### `90ze_lantern.js`: Lantern Night (C05.1)
+
+- LANTERN NIGHT
+- Nell has taken every door off her cupboards
+
+### `90zf_eye.js`: Something enormous (C05.2)
+
+- FROSTBELL
+- The place of posting
+
+## Notes and refusals: the small words the game says (205)
+
+
+### `40_time.js`
+
+- {JOBS[myJob(h)].n}s cannot use {gearKind(id).toLowerCase()}. {GEAR[id].n} suits: {gearWho(id)}.
+- Your Turn-Stone is dim. It drinks from your rest: sleep to refill it.
+- Nothing to take back.
+- BORROWED TIME
+- back up
+- {P.name}'s rage fades.
+- {P.name} returns to their own shape.
+- SLOWED
+- SNARED!
+- POISONED
+- SPLASH!
+- FIZZLE
+- SLAM!
+- "Hey!"
+- CRASH!
+- +{g} RALLY
+- IMMUNE
+- WEAK!
+- FRIENDLY FIRE!
+- +{xp} XP
+- OVERCLOCK!
+- HEX JUMPS
+- DODGE
+- DOWN!
+- {P.name} is down! Beat the battle and they will get back up.
+
+### `45_ai.js`
+
+- INTERRUPTED
+- stunned
+- miss
+- RIPOSTE READY
+- BOYS! TO ME!
+- ...rise...
+
+### `50_abilities.js`
+
+- Nothing there to bash.
+- Nobody close enough to spin at.
+- No room to charge.
+- No shadow to step into.
+- LOST YOU
+- GET OVER HERE
+- Too big to pull, and too close to zip to.
+- Nothing to hook within 6 tiles.
+- Already hexed.
+- HEXED
+- {m.n} is too big to swap.
+- Nothing to cleave.
+- No room for thorns there.
+- -½ TURN
+- Not enough history yet.
+- Something is standing where you were.
+- {ab.n} is cooling down ({Math.ceil(a.cd)} turns).
+- Bears cannot cast that.
+- You have no {ab.n}.
+- No enemy in sight.
+- No enemy in range.
+- No valid target.
+- ECHO!
+- None left.
+
+### `55_act.js`
+
+- No potions left! Tobin can brew more from capcaps and petals.
+- {P.name} drinks a potion.
+- wait
+- ON YOUR FEET!
+- Deep water. Nobody here can swim, but shove a foe in and the splash stuns them.
+- You cannot leave in the middle of a battle!
+- DANGER! again to step
+- That tile will hurt. Press the same direction again to step on it anyway.
+- TWIN!
+- No time to climb down: you are in a battle!
+- +1 POTION
+- Found: {s.n}. {s.d}
+- Found: {it.n}.
+- +{n} Blossom Petal
+- +{n} Soft, pink, and it still smells of a morning that never ended.
+- +{n} Capcap
+- +{n} A fat little mushroom. Bramble swears it is edible.
+- +{n} Scrap
+- +{n} Bent nails, gears and hinges. Tobin will want these.
+- +{n} Blue Ore
+- +{n} Rock with a vein of clock-blue. It hums when you hold it.
+- +{n} Wisp-light
+- +{n} A pinch of Unbound light, still moving in your hand.
+- SEALED
+- The chest is held shut by the hour. {MD[bk].n} still has a turn to take.
+- +1 POTION
+
+### `56_weapons.js`
+
+- TWIN!
+- Walk into a foe to attack it.
+- No foe within {WPN[wpnOf(P)].rng} tiles in sight.
+
+### `60_interact.js`
+
+- Not now.
+- Not enough gold ({c}).
+- You drop {c} gold in the box.
+- You cannot reach it.
+
+### `65_dialog.js`: Shops, the inn, the bench and the notice board
+
+- Not enough gold.
+- Bought {GEAR[k].n}. Equip it from the party screen (I).
+- Not enough materials.
+- Crafted: {r.n}.
+- Bounty claimed: +{b.gold} gold.
+
+### `70_maps.js`: Places: first visits and the old dungeons
+
+- Found {GEAR[w].n} and {GEAR[a].n}. Equip them from the party screen (I).
+- TOLL! open
+- SLAM
+- CLUNK
+
+### `71_npcs.js`: People of the Vale: what they say when he talks to them
+
+- New quest: {q.n}
+- Quest complete: {q.n}
+- **QUEST COMPLETE**: {q.n}. {stepText(q.st[n])}
+- Journal updated: {q.n}
+- The party eats. Everyone is healed.
+- Pebble gives you a Blink Scroll and 25 gold.
+- Mother Rosecap's blessing: +4 max HP for everyone in the party.
+- {h.name} will wait at the inn.
+- Your party is full (4).
+
+### `72_quests.js`: Bosses, and Inch's hints
+
+- Quest complete: {q.n}
+- Journal: {stepText(q.st[qs[id]])}
+- TOLL'S FIFTY GOLD. OR YOUR TEETH.
+- UNDONE! (-{d} taken back)
+- turn stolen
+- the gauntlet glows...
+
+### `73_winding.js`: Knots
+
+- OPENING MOVE
+- BORROWED TURN
+- HIS HIDE SOFTENS
+- empty
+- squeak!
+- No time to climb out: you are in a battle!
+
+### `74_jobs.js`
+
+- Nothing in the line.
+- No one there to hit.
+- Nobody within two tiles.
+- {J.n} reaches job level {lv}. {tt}
+- You learn the ways of the {JOBS[id].n}.
+- Main job: {JOBS[id].n}.
+- COUNTER
+- RETURN FIRE
+- SMOKE
+- HEXED
+
+### `74b_hero.js`
+
+- {GEAR[id].n} goes back in your pack: an {w} cannot use Sword.
+- {GEAR[id].n} goes back in your pack: an {w} cannot use Bow.
+- {GEAR[id].n} goes back in your pack: an {w} cannot use Daggers.
+- {GEAR[id].n} goes back in your pack: an {w} cannot use Staff.
+- {GEAR[id].n} goes back in your pack: an {w} cannot use .
+- {GEAR[id].n} goes back in your pack: an {w} cannot use {ARM_WT[g.wt]\|\|''} armor.
+- {GEAR[id].n} goes back in your pack: an {w} cannot use Charm.
+- {GEAR[id].n} goes back in your pack: a {w} cannot use Sword.
+- {GEAR[id].n} goes back in your pack: a {w} cannot use Bow.
+- {GEAR[id].n} goes back in your pack: a {w} cannot use Daggers.
+- {GEAR[id].n} goes back in your pack: a {w} cannot use Staff.
+- {GEAR[id].n} goes back in your pack: a {w} cannot use .
+- You put on the {GEAR[c].n}.
+
+### `75_tutor.js`: First steps: what he is told to do, the gear, the first Knot
+
+- Move a finger.
+- Walk to the cart. Arrow keys, WASD, or click the ground.
+- He takes every turn you spend. Give yours away: tap ⏳.
+- He takes every turn you spend. Give yours away: press Space.
+- Get past the brass fist.
+- Something fell from the cart. Pick it up.
+- Take a step, then take it back: tap ⌛.
+- Take a step, then take it back: press U.
+- Someone is missing. Look under the cart.
+- Stay a moment.
+- Walk with the cart to Tumbledown.
+- Equipped: {K.map(id=>GEAR[id].n).join(', ')}. See your gear in the party panel.
+- Inch: {t}
+
+### `75b_cart.js`: One more passenger: the cart (C01.2 and the ride of C01.3)
+
+- TURN TAKEN
+- wait
+- CLICK
+- **KEPT**: A damp receipt
+
+### `80_ui.js`
+
+- The party gains {p.n} ({p.d})
+- {h.name} learns {p.n} ({p.d})
+- You stop: battle!
+- Game saved.
+
+### `90n_watch.js`: The Watch (C01.3)
+
+- **KEPT**: A brass tag
+- **CARRYING**: A plate of fried bread
+- munch
+- krrk
+- Baskets?!
+- rrrip
+- hup
+- **KEPT**: A striped glove
+
+### `90p_rowcross.js`: Rowcross and the washing green (C02.3)
+
+- **CARRYING**: A basket of sheets
+
+### `90q_tobin.js`: Tobin's pump (C02.1)
+
+- **A PACKET OF ROLLS**: Everyone eats. And 2 potions in the bottom.
+- **A LOOSE TOOTH**: From the delivery wheel
+
+### `90r_stew.js`: Bramble's stew (C02.2)
+
+- **A LITTLE PURPLE ONION**: The best one
+- Everyone eats. Bramble gives you 3 potions.
+
+### `90s_mill.js`: Dunnet's mill (C02.2 and the way home in C02.3)
+
+- HIS ARMOUR BREAKS
+- **THE RAT KING**: His armour drops between the boards. There is daylight under them.
+- Dunnet gives you a Padded Jacket and 40 gold.
+- **A PADDED JACKET**: And 40 gold
+
+### `90t_shift.js`: A shift changes (C02.2)
+
+- Nell gives you a potion.
+- Nell gives you 40 gold and 2 potions.
+
+### `90w_ashlow.js`: The house with the second cup (C03.1, C03.2)
+
+- Sister Ashlow gives you 2 potions.
+
+### `90y_sunk.js`: The Sunken Dial (C03.3)
+
+- SEEDLING TRAY
+- THROWN CLEAR
+
+### `90z_king.js`: His Majesty resumes (C03.3)
+
+- Nell gives you the {GEAR[g].n}.
+
+### `90zb_toll.js`: The toll road (C04.1)
+
+- PUT. IT. DOWN.
+- RIGHT.
+- MY GATE!
+- LEAVE THOSE!
+- MY SHIELD!
+- creak
+- **THE TOLL GATE**: Shut. Snag is standing on the other side of it.
+
+### `90zc_roots.js`: Under the roots (C04.1)
+
+- **GLOW BOWL**: Lent by Sorrel. The lid is tied down.
+- **THE DRAIN**: Open. It is a tight fit.
+
+### `90zd_keep.js`: Mudgrin's Keep (C04.1, C04.2)
+
+- **A LETTER**: For the ferry. Two addresses.
+- he winds it
+- TAKEN BACK
+
+### `90ze_lantern.js`: Lantern Night (C05.1)
+
+- **A LANTERN**: For the clock tower. No hurry.
+- **LANTERN NIGHT**: The show has started.
+
+### `90zf_eye.js`: Something enormous (C05.2)
+
+- **WRITTEN DOWN**: If the glass breaks, bring the brass.
+- **A GINGER CAKE**: From Nell, in two halves. For the road north.
+- **NOT YET**: The way north comes with Chapter Two.
+
+### `95_input.js`
+
+- {nx.name} leads the way.
+- You have no {STRAT[s].n}.
+- Too far. Wait for it to drift within 2 tiles.
+
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (158)
+
+
+### `20_data.js`
+
+- **Hollow Rat**: Quick and hungry. They have learned to move when you move.
+- **Cave Bat**: Flutters at random. Flies over hazards and water.
+- **Bog Slime**: Splits in two when it dies.
+- **Slimelet**: A small angry piece of slime.
+- **Sporeling**: Puffs poison over every tile around it. Hurts its friends too.
+- **Mudgrin Cutthroat**: One of Verek's bandits. Lunges two tiles in a straight line.
+- **Mudgrin Slinger**: Aims a sling stone down a line. It hits the first thing in its way.
+- **Bone Archer**: Aims down a line. The arrow hits the first thing in its way.
+- **Skeleton**: Slow to die. Smash it.
+- **Stilled Knight**: A soldier who stopped taking turns long ago. The Stillness still moves him.
+- **Grey Wolf**: Fast. It will close the gap.
+- **Ogre Brute**: Slow. Winds up a ground pound that hits and shoves all four sides.
+- **Ember Imp**: Fast and erratic. Fire does nothing to it.
+- **Mimic**: It was never a chest.
+- **Lieutenant Snag**: Verek's second. Lunges, and hates his boss more than he hates you.
+- **The Rot Mother**: The grey heart of the rot. Puffs spores all around her and calls slimes. Too big to push.
+- **Baron Verek Mudgrin**: The Bandit Baron. His gauntlet holds the stolen Hour-Stone: once, he can take back a turn. Too big to push.
+- **Powder Barrel**: Explodes in a 3x3 blast when hit, pushed into something, or burned. Chains into other barrels.
+- **Clockwork Turret**: Tobin's turret. Shoots the nearest enemy in sight each turn.
+- **Tough**: +8 max HP
+- **Keen Eye**: +8% crit chance
+- **Brewer**: +1 potion now, potions heal 30% more
+- **Focus**: Cooldowns tick 15% faster
+- **Fleet Foot**: Moving costs 15 less time
+- **Quick Hands**: Abilities cost 25% less time
+- **Bone Breaker**: Slams into walls and crashes into creatures deal +4 damage
+- **Momentum Shift**: Everything you push flies 1 tile further
+- **Hazard Master**: Immune to spikes, spore pods and ice. Lava hurts half as much
+- **Vampiric**: Heal 1 HP on every hit
+- **Cleave**: Bump attacks splash 50% damage to all enemies around you
+- **Thorns**: Enemies that hit you take 3 damage
+- **Nimble**: +12% chance to dodge
+- **Executioner**: Crits deal +100% damage
+- **Bloodlust**: Every kill heals 3 HP
+- **Magnet**: Loot within 3 tiles flies to you
+- **Momentum**: +1 attack for each step of your combo
+- **Arcane Echo**: 30% chance an ability skips its cooldown
+- **Bent Hourglass**: +1 Turn-Stone charge, refilled every rest (and one right now)
+- **Volatile Corpses**: Kills explode and hurt everything nearby. Chain reactions!
+- **Twin Strike**: 35% chance to strike twice
+- **Storm Antlers**: 25% chance on hit: lightning jumps to 3 enemies
+- **Phoenix Feather**: The first time you die, revive at full HP
+- **Giant Blood**: +20 max HP and +2 attack
+- **Midas Touch**: Every kill drops gold, +50% gold
+- **Fire Flask**: Throw: sets a 3x3 area on fire for 3 turns. Burns grass, pops barrels.
+- **Blink Scroll**: Teleport to any open tile you can see within 5.
+- **Thunder Stone**: Shove every creature around you 2 tiles away.
+- **Rusty Blade**: +1 attack.
+- **Goodsteel Edge**: +2 attack.
+- **Emberfang**: +2 attack, +6% crit. Still warm from the bandit forge.
+- **Padded Jacket**: +1 defense.
+- **Ring Mail**: +2 defense. Heavy: moving costs 10 more time.
+- **Barkskin Cloak**: +1 defense, +6 max HP. A gift of the Capwood.
+- **Wisp Lantern**: +1 sight. A wisp lives inside and chats at night.
+- **Lucky Cap**: +6% dodge.
+- **Petal Charm**: +6 max HP.
+- **Tick-Tock Bell**: Cooldowns tick 15% faster.
+- **Unclaimed Sword**: +1 attack. Notched, oiled, loved.
+- **Patched Mail Coat**: +1 defense. Mended at the elbows, twice.
+- **Hunting Bow**: +1 attack. The string still smells of beeswax.
+- **Green Cloak**: +1 defense, +3% dodge.
+- **Two Kitchen Knives**: +1 attack, +4% crit. Very sharp. Very borrowed.
+- **Dark Hood**: +1 defense, +3% dodge.
+- **Walking Staff**: +1 attack. Worn smooth where a hand goes, and it hums a little.
+- **Winter Robe**: +1 defense, cooldowns tick 5% faster. Heavy wool, patched at the hem.
+- **Short Bow**: +1 attack. Light, and quick to string.
+- **Yew Longbow**: +2 attack. Bends without a creak.
+- **Cinder Bow**: +2 attack, +6% crit. The string glows when drawn.
+- **Shiv**: +1 attack. Ugly, and it works.
+- **Night Needle**: +2 attack. So thin it hardly casts a shadow.
+- **Ember Kris**: +2 attack, +6% crit. A wavy blade, warm from the bandit forge.
+- **Ash Staff**: +1 attack. Straight, pale and light.
+- **Old Oak Staff**: +2 attack. Acorns still sprout from it in spring.
+- **Ember Staff**: +2 attack, +6% crit. A coal burns in its head and never goes out.
+- **Hide Coat**: +2 defense, +2% dodge. Boar hide, oiled.
+- **Night Leathers**: +1 defense, +6% dodge. They do not creak.
+- **Warded Robe**: +2 defense, cooldowns tick 5% faster. Runes stitched inside the hem.
+- **Hour Gauntlet**: +1 attack, +10% crit. Verek's gauntlet, with its stone taken out.
+
+### `50_abilities.js`
+
+- **Shield Bash**: Hit the tile in front for 100% blunt damage, shove the target 2 tiles and stun it. Shove it into a wall to SLAM it, or into another monster to CRASH them both.
+- **Whirlwind**: Spin: 80% slash damage to all 8 tiles around you, and shove everything 1 tile outward.
+- **Charge**: Rush up to 5 tiles in a line and hit the first enemy for 150%, shoving it 1 tile. Stops before hazards.
+- **Aimed Shot**: A slow, careful arrow at an enemy up to 7 tiles away: 160% pierce damage (+2 if you did not move last action).
+- **Piercing Arrow**: An arrow that flies 8 tiles and goes through everything in the line: 120% pierce damage to each, and the last one is knocked back.
+- **Vault**: Leap up to 3 tiles, over anything. You leave a snare behind: the first enemy to step there is rooted for 3 turns. Costs half a turn.
+- **Shadowstep**: Vanish and reappear BEHIND an enemy up to 4 tiles away, then stab it for 100%. Costs half a turn.
+- **Smoke Bomb**: Fill a 3x3 area with smoke for 4 turns. Monsters inside are blinded and forget their attacks. Monsters outside cannot target you while you stand in it, and you dodge 50% more.
+- **Caltrops**: Scatter caltrops on 5 tiles in a plus shape for 12 turns. Monsters that step on them take 3 damage and are slowed. Costs half a turn.
+- **Bomb**: Lob a bomb up to 4 tiles: 3x3 blast for attack+3 fire damage, everything is blown 1 tile outward, grass catches fire and barrels go off. Hurts you (half) if you are inside.
+- **Turret**: Build a clockwork turret on an empty tile within 2. For 12 turns it shoots the nearest enemy in sight within 5 tiles. You can push or swap with it.
+- **Grappling Hook**: Fire a hook 6 tiles. It drags the first creature it hits to you (through whatever is in between: lava, spikes...). If it hits a wall instead, it zips YOU there.
+- **Eldritch Blast**: A bolt of force at an enemy up to 5 tiles away: 100% arcane damage and it is knocked 1 tile away from you.
+- **Hex**: Curse an enemy: it takes 50% more damage from everything. When it dies the hex jumps to the nearest enemy and you heal 4. Costs half a turn.
+- **Infernal Swap**: Trade places with any creature or barrel up to 6 tiles away. It arrives burning. Swap a monster into lava, or into another monster's attack.
+- **Leap**: Jump up to 4 tiles, over anything, and slam down: 70% blunt damage to all 8 tiles around where you land, stunning them.
+- **Rage**: Free action. For 6 turns: +3 attack and bump attacks take 40% less time, but you take +1 damage from every hit.
+- **Bloody Cleave**: Hack the 3 tiles in front of you (front and both front corners) for 120% slash. Heal 2 for every monster hit.
+- **Thorn Wall**: Raise a 3-tile wall of thorns 2 tiles away, across the direction you pick. It blocks movement and arrows for 8 turns and pricks enemies next to it for 2 a turn. Monsters standing there are rooted instead.
+- **Entangle**: Roots burst from a 3x3 area: enemies there take 2 damage and cannot move for 3 turns. The ground turns to tall grass.
+- **Wild Shape**: Become a bear for 8 turns: +15 temporary HP, +3 attack, and your bump attacks maul every enemy around you. Your other two spells are locked while you are a bear.
+- **Time Bolt**: 80% arcane damage to an enemy up to 6 tiles away, and knock it back in time: it loses half a turn.
+- **Stasis**: Freeze time in a 3x3 area for 3 turns. Frozen monsters bank no time, so they cannot act, and their announced attacks hang in the air until it ends.
+- **Rewind**: Free action. Snap back to where you stood 3 turns ago, keeping whichever HP is higher.
+
+### `73_winding.js`: Knots
+
+- **Spitting Rat**: Hangs back and spits down a line. The spit hits the first thing in its way.
+- **Cellar Spider**: Fast. Its bite poisons.
+- **Iron Roach**: A walking shell. Slow, and hard to cut.
+- **Rat Piper**: Plays the swarm in. Every few turns it pipes two more rats out of the walls. Kill it first.
+- **Rat Nest**: While a fight goes on, a rat crawls out every few turns, up to three. Smash it first.
+- **The Rat King**: Keeper of the mill cellar. Every nest still standing hardens his hide. Too big to push.
+- **Rat-Catcher**: Every kill heals 2 HP
+- **Cellar Hide**: +1 defense and +6 max HP
+- **Lucky Whisker**: +10% chance to dodge
+- **Keen Whiskers**: +12% crit chance
+- **Quick Wind**: Moving costs 15 less time
+- **Tied Tight**: Abilities cost 20% less time
+- **Mainspring**: Cooldowns tick 30% faster
+- **Swarm Breaker**: Bump attacks splash 35% damage to every enemy around you
+- **Bristle**: Enemies that hit you take 2 damage
+- **Blood Price**: Heal 1 HP on every hit
+- **Twin Bite**: 25% chance to strike twice
+- **Storm in the Gears**: 15% chance on hit: lightning jumps to 2 enemies
+- **Plague Blood**: Kills explode for a third of the victim's max HP
+- **Second Wind**: 20% chance an ability skips its cooldown
+- **Opening Move**: Each hero's first ability in every fight costs no time
+- **Borrowed Turn**: The first kill of every fight refills one Turn-Stone charge
+- {b.ed}. Permanent.
+
+### `74_jobs.js`
+
+- **Bulwark**: +1 defense and +6 max HP
+- **Counter**: When an enemy next to you hits you, hit it back for 60%
+- **Sure Footing**: Immune to spikes, spore pods and ice. Lava hurts half as much
+- **Bone Breaker**: Slams into walls and crashes deal +4 damage
+- **Warmaster**: Everything you push flies 1 tile further, and bump attacks splash 50% around you
+- **Keen Eye**: +10% crit chance
+- **Return Fire**: When an enemy within 6 tiles hits you, shoot it for 60%
+- **Light Foot**: Moving costs 15 less time
+- **Steady Hands**: Abilities cost 15% less time
+- **Deadeye**: Crits deal +100% damage, and 20% chance to strike twice
+- **Slippery**: +10% chance to dodge
+- **Smoke Reflex**: When an enemy hits you, smoke fills your tile for 2 turns: enemies outside lose sight of you and you dodge 50% more
+- **Shadow Foot**: Moving costs 10 less time and +5% dodge
+- **Quick Hands**: Abilities cost 20% less time
+- **Cutthroat**: Heal 1 HP on every hit and +10% crit chance
+- **Attuned**: Cooldowns tick 20% faster
+- **Hex Back**: When an enemy hits you, it is hexed: it takes 50% more damage from everything
+- **Far Sight**: +1 sight and moving costs 10 less time
+- **Surge**: 20% chance on hit: lightning jumps to 3 enemies
+- **Resonance**: 30% chance an ability skips its cooldown
+- **Warrior**: Front line. Shoves, slams and holds ground.
+- **Archer**: Fights from range and keeps moving.
+- **Thief**: Quick, hard to hit, strikes from behind.
+- **Mage**: Bolts, curses and swapped places.
+- **Ground Slam**: Crack the ground 3 tiles in a line: 90% blunt damage to everything on it, and each is stunned.
+- **Volley**: Rain arrows on a 3x3 area up to 5 tiles away: 70% pierce damage to every enemy in it.
+- **Fan of Knives**: Throw knives at every enemy within 2 tiles for 70% pierce damage.
+- **Chain Spark**: A spark hits an enemy up to 5 tiles away for 90% arcane damage, then jumps to the 2 nearest enemies within 3 tiles for 60%.
+
+### `90x_garden.js`: The stone garden (C03.3)
+
+- **The First Face**: It turns a little whenever you wait. Never while you stand thinking.
+- **The Second Face**: It watches the first. It turns when it sees the first turn.
+- **The Third Face**: One eye is under moss. The other follows Inch.
+
+### `90y_sunk.js`: The Sunken Dial (C03.3)
+
+- **The Pulley Housing**: A box of old oak round a wheel. The chain from the hook runs through it and up to the slats.
+
+### `90zb_toll.js`: The toll road (C04.1)
+
+- **The rock stack**: Rocks, paid in place of gold. Their weight holds his shield up.

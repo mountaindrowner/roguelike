@@ -14,7 +14,8 @@ A deep check, done at the end of every chapter before the next one is built. It 
 6. **Look at it.** Read the pictures from the run, on a desktop screen and on a phone. Look for text over text, anything showing that should be hidden, anything cut off.
 7. **The world goes on.** For each person in the chapter ask: what are they doing when he is not there, and what happens if he never comes? (See DECISIONS.md, "The world goes on without you".)
 8. **Housekeeping.** `decorAudit()` gives 0 unruled and no violations on each place touched. No page errors in any run. The older checks still pass.
-9. **Write it down.** Add what was found and fixed to the table below, and any decision to `DECISIONS.md`.
+9. **The script.** `node tools/lines.js`, then `python3 tools/script.py`. In `script/GAPS.md`: every line the story gives for the chapter is in the game (section 1), no old name is on screen (2), and no speaker is without an entry in `script/people.json` (4).
+10. **Write it down.** Add what was found and fixed to the table below, and any decision to `DECISIONS.md`.
 
 ## What a run gives
 

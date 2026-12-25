@@ -19,7 +19,11 @@
    "name": "The narrator",
    "ids": [
     "narr",
-    "receipt"
+    "receipt",
+    "kpletter",
+    "kpreceipt",
+    "lwletter",
+    "lngoddess"
    ],
    "role": "narration",
    "voice_id": null,
@@ -154,7 +158,8 @@
     "nellgreen",
     "nellhome",
     "lnnell",
-    "lwnell"
+    "lwnell",
+    "nellmill"
    ],
    "role": "main: runs the kingdom",
    "voice_id": null,
@@ -330,7 +335,9 @@
    "name": "Bramble",
    "ids": [
     "bramble",
-    "toast:BRAMBLE"
+    "toast:BRAMBLE",
+    "bramq",
+    "bramyard"
    ],
    "role": "quest giver: the stew",
    "voice_id": null,
