@@ -1,14 +1,15 @@
 // ================= conversations =================
 // A conversation is a set of nodes: {t:text, who:speaker, do:fn, o:[[label, next|fn, cond?], ...], go:next}.
 // next is a node id, a function (run it, it may return a node id), or null to end.
-let dlgNode=null,dlgTxt='',dlgShown=0,dlgDone=false;
+// tail: words on the card that nobody says (a count of gold). mute: words that are only read, never spoken.
+let dlgNode=null,dlgTxt='',dlgSay='',dlgShown=0,dlgDone=false;
 function talkTo(n){if(!canAct()&&!dlg)return;if(CSC.fight){cartTurn(Math.sign(n.x-P.x),Math.sign(n.y-P.y));return}const d=n.def;if(d.stone&&d.stone()&&!d.talkStone){showLine(d.stoneTxt||d.name+' has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.');return}
   if(!(d.stone&&d.stone()))turnTo(n,P.x-n.x,P.y-n.y);turnTo(P,n.x-P.x,n.y-P.y);openDlg(d,n)}
 function openDlg(def,obj,after){if($('perks').classList.contains('on')&&perkCur){$('perks').classList.remove('on');modal=false;perkQ.unshift(perkCur);perkCur=null}const conv=def.talk?def.talk(obj):{start:'a',a:{t:'...'}};dlg={def,obj,conv,after};SFX.info();hideInfo();targeting=null;travel=null;showNode(conv.start||'a')}
 function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=typeof id==='object'?id:dlg.conv[id];if(!node){closeDlg();return}
   if(node.do){const r=node.do();if(typeof r==='string'&&r!==id){showNode(r);return}}
   dlgNode=node;const sp=dlgWho();
-  $('dlgN').textContent=typeof sp.name==='function'?sp.name():sp.name;dlgTxt=fill(typeof node.t==='function'?node.t():node.t||'');dlgShown=0;dlgDone=false;$('dlgT').innerHTML='';
+  $('dlgN').textContent=typeof sp.name==='function'?sp.name():sp.name;dlgSay=fill(typeof node.t==='function'?node.t():node.t||'');dlgTxt=dlgSay+(node.tail?' '+fill(typeof node.tail==='function'?node.tail():node.tail):'');dlgShown=0;dlgDone=false;$('dlgT').innerHTML='';
   dlgPort();$('dlg').classList.add('on');document.body.classList.add('talking');$('dlgO').innerHTML='';hud()}
 function dlgWho(){const who=dlgNode.who||dlg.def.id;return SPEAK[who]||npcSpeak(who)||{name:dlg.def.name,img:()=>dlg.def.spr()}}
 function dlgPort(){const sp=dlgWho();drawPortrait($('dlgP'),typeof sp.img==='function'?sp.img():sp.img,sp.tint)}
@@ -22,11 +23,12 @@ function finishType(){dlgShown=dlgTxt.length;$('dlgT').innerHTML=fmt(dlgTxt);dlg
 function fmt(t){return esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 function closeDlg(){if(!dlg)return;const after=dlg.after;dlg=null;dlgNode=null;$('dlg').classList.remove('on');document.body.classList.remove('talking');questTick();hud();if(after)after();if(perkQ.length&&!dlg&&!modal)later(.35,nextPerk)}
 function typeTick(dt){if(!dlg||dlgDone)return;$('dlgP').classList.add('speak');dlgShown=Math.min(dlgTxt.length,dlgShown+dt*vcRate());$('dlgT').innerHTML=fmt(dlgTxt.slice(0,Math.floor(dlgShown)));if(dlgShown>=dlgTxt.length)dlgOpts();else if(Math.floor(dlgShown)%3===0&&!VC.rate)tone(600+fr()*200,.012,'square',.012)}
-// a line from the narrator, from Tock, or a yes/no question
-function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t}})};openDlg(def,null,after)}
+// what he sees or cannot do (showLine), a line from Inch, or a yes/no question. The first and the last are read, not spoken:
+// the narrator is only heard telling the story.
+function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t,mute:1}})};openDlg(def,null,after)}
 function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:WISP,talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null,after)}
 let pendingTock=null;
-function ask(title,t,opts){const def={id:'narr',name:title,talk:()=>({start:'a',a:{who:'narr',t,o:opts.map(o=>[o[0],()=>{if(o[1])o[1]();return null}])}})};openDlg(def,null);$('dlgN').textContent=title}
+function ask(title,t,opts){const def={id:'narr',name:title,talk:()=>({start:'a',a:{who:'narr',t,mute:1,o:opts.map(o=>[o[0],()=>{if(o[1])o[1]();return null}])}})};openDlg(def,null);$('dlgN').textContent=title}
 // who is speaking: portrait sprites for the special voices
 const SPEAK={
  narr:{name:'',img:()=>SCROLL},
@@ -36,11 +38,27 @@ function drawPortrait(c,img,tint){const g=c.getContext('2d');g.clearRect(0,0,c.w
   if(!img)return;img=Array.isArray(img)?img[0]:img;if(img.port)img=img.port;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}
 
 // ================= shops, the workbench, beds =================
-function shopNode(back,list,greet){return{t:()=>(greet||'Take a look.')+' *You have '+inv.gold+' gold.*',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
+// What a seller says around a sale. back: he has been here before. ok: sold. no: not enough gold. bye: called after him as he goes.
+// Marigold's beds are free, so hers are the two wakings (morn, eve). Sorrel lends her bowl, so she has no sale to speak of.
+const VEND={
+ bramble:{back:'Back again. I kept your bowl.',ok:'There. Don\'t waste it.',no:'Count again. I\'ll wait.',bye:'Go on. Eat something.'},
+ fennel:{back:'The walker returns! With coin, I trust.',ok:'Sold. Don\'t look too closely.',no:'You\'re short. The price isn\'t.',bye:'Come back richer!'},
+ marigold:{back:'Your bed\'s as you left it, love. Everything is.',morn:'Morning, love. Kettle\'s on.',eve:'There. Told you I\'d wake you.',bye:'Door sticks, love. Shove it.'},
+ sorrelm:{back:'Still got the bowl? Good.',bye:'Mind your teeth.'}};
+// has he been to this one before? Asked once each time he comes up to talk.
+function vendBack(id){const k='met_'+id,was=!!flags[k];flags[k]=1;return was}
+// the last word is called after him: nothing more to click
+function vendBye(id){const v=VEND[id];if(v&&v.bye)later(.35,()=>{if(!dlg&&state==='play')cartBark(id,v.bye,3.4)});return null}
+// Marigold, once he is up again
+function vendWake(id,k){later(2.6,()=>{if(cur&&cur.id==='inn'&&!dlg&&!combat&&state==='play'&&cnpc(id))cartBark(id,VEND[id][k],4)})}
+const shopGold=()=>'*You have '+inv.gold+' gold.*';
+function shopNode(back,list,greet,id){const says=VEND[id]||{},o=[];
+  for(const[k,price]of list)o.push([()=>shopLabel(k,price),()=>{const l=says[buyThing(k,price)?'ok':'no'];return l?{t:l,tail:shopGold,o}:'shop'},()=>!(GEAR[k]&&ownsGear(k))]);
+  o.push(['That is all',back]);return{t:greet||'Take a look.',tail:shopGold,o}}
 function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k].d.replace(/\.$/,'')+')':k==='pot'?'⚱ Potion':STRAT[k]?STRAT[k].i+' '+STRAT[k].n:MAT[k]?MAT[k][0]:k;return name+' · '+p+' gold'+(inv.gold<p?' (you have '+inv.gold+')':'')}
 function ownsGear(k){return inv.gear.includes(k)||party.some(h=>Object.values(h.gear).includes(k))||inv.bench.some(h=>Object.values(h.gear).includes(k))}
-function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return}inv.gold-=p;dispGold=inv.gold;SFX.buy();
-  if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud()}
+function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return false}inv.gold-=p;dispGold=inv.gold;SFX.buy();
+  if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud();return true}
 function craftNode(back){return{t:'Tobin\'s workbench. Tools hang in neat rows, except the ones that are on fire.',o:[...RECIPES.map(r=>[()=>r.n+' ← '+Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]||0)+')').join(', ')+(canCraft(r)?'':' ✗'),()=>{craft(r);return'craft'}]),['Done',back]]}}
 const canCraft=r=>Object.entries(r.need).every(([k,n])=>(inv.mat[k]||0)>=n);
 function craft(r){if(!canCraft(r)){SFX.deny();log('Not enough materials.','#ff8a7a');return}for(const[k,n]of Object.entries(r.need))inv.mat[k]-=n;inv[r.out[0]]=(inv[r.out[0]]||0)+r.out[1];SFX.grow();log('Crafted: '+r.n+'.','#9aff9a');stats.crafted++;questTick();hud()}

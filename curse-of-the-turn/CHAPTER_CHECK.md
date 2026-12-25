@@ -33,6 +33,7 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c05_night.js tobin\|ashlow\|grell\|alone [phone]` | Lantern Night: the choice, the show, afterwards, save and load. |
 | `tools/check/c05_eye.js [phone]` | The lantern to Tess, the whole scene at the well, the end card, the town afterwards, the watchman's favour. |
 | `tools/check/c05_missed.js`, `c05_oldsave.js`, `c05_party.js [fast]` | The show starting without him; old saves and a late bath; friends in the party, and Fast graphics. |
+| `tools/check/vend.js` | Every seller: the first greeting, a sale, too little gold, coming back, the word called after him, and what the voice player was asked to say. |
 | `tools/check/H.js`, `cl.js` | The harness the others use. |
 
 New chapters get their own `cNN_*.js` beside these.
@@ -96,3 +97,19 @@ Played: Tobin and Grell holding the far end from the king's reward onward, Ashlo
 
 Not done by real keys: the walk from the keep back to the king (the run starts with the Hour-Stone in hand at the king's feet).
 
+
+### After the script was written down (25 Dec 2026)
+
+Not a chapter, but the same check on what it touched in Act I.
+
+| Found | Now |
+|---|---|
+| "Cindermaw" on screen in four places. Act I never names a dragon. | Tinwhistle names nobody; the burnt tree is hearsay; the keep's lamps are the Baron's. |
+| 31 lines in `72_quests.js` that a later file replaced, so nobody could hear them. | Deleted. `baronCharge` and `baronUndo` have one definition each. |
+| No seller said anything on a sale, a short purse, a return or a goodbye. | Bramble, Fennel, Marigold and Sorrel do. |
+| Bramble's stew was hidden when he had under five gold. | Always offered; she says he is short. |
+| A sign or a barred door read in the speech box would have been recorded as the narrator. | Shown, never spoken. |
+| A shop's first line was said again every time he bought something. | Once in a conversation. |
+| The game's list of who has which voice was kept by hand beside the roster. | Made from the roster. |
+
+Played after the change: the keep fight and its ending, Lantern Night, the well and the end card, and Chapter 1 from waking to the candle. The Chapter 1 run says the same 435 lines as before. Every seller by `tools/check/vend.js`. No page errors.

@@ -170,7 +170,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **The driver** *(in passing)*: After you.
 ### First steps: what he is told to do, the gear, the first Knot
 
-*13 spoken, 3 narration, 2 things he can say. To voice: 16 lines, 1198 characters.*
+*13 spoken, 2 narration, 2 things he can say. To voice: 15 lines, 1142 characters.*
 
 `75_tutor.js:28 tutCrack`
 
@@ -179,7 +179,6 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: Things grow fast and strange in there. So will you: every fight you win, it offers you a boon.
 - **Inch**: Boons fade when you climb out. Beat its Keeper, and one piece stays with you for good.
 - **Inch**: And if you fall, the Hour just lets you go. You wake up here. Nothing lost but time.
-- *Out here nothing will move until you come back. Go down?*
 - ▸ *He says:* Go in
 - ▸ *He says:* Not yet
 
@@ -764,7 +763,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch** *(a note on screen)*: Three faces. None of them is looking at another.
 ### The Sunken Dial (C03.3)
 
-*12 spoken, 4 narration, 2 things he can say. To voice: 16 lines, 663 characters.*
+*12 spoken, 2 narration, 2 things he can say. To voice: 14 lines, 517 characters.*
 
 `90y_sunk.js:31 skCrack`
 
@@ -799,10 +798,8 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *One for the king. One for the toe of your boot.*
 - **Inch**: Ashlow will want to fold the first one herself.
 
-`90y_sunk.js:83 enterHolePrompt`
+`90y_sunk.js:84 enterHolePrompt`
 
-- *Quiet down there. The storm has finally finished.*
-- *Rain is falling under the garden. It has been the same hour of rain since the last gardener left.*
 - ▸ *He says:* Go down
 - ▸ *He says:* Not yet
 
@@ -912,6 +909,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 `90zc_roots.js:186 talk`
 
+- ▸ *He says:* Goodbye
 - **Sorrel**: Keep it. They glow better for a walk.
 - **Sorrel**: Lid on, till it's black.
   - or: Leave the small caps. They're still deciding what to be.
@@ -922,7 +920,6 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Sorrel**: Bring it back.
 - **Sorrel**: Fifty gold, or your teeth. I'd go under.
 - ▸ *He says:* Under, then
-- ▸ *He says:* Goodbye
 - **The salve woman**: Burns, bites, feet. In that order.
   - or: The white jar is for roots. Not yours. The wood's.
 - **The wick man**: The barrow took root. So I stayed.
@@ -936,28 +933,28 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Moss**: Mm. Yes. Moss is slow. Moss is also a bear, sometimes.
 - **Moss**: Mm.
 
-`90zc_roots.js:222 rtStand`
+`90zc_roots.js:223 rtStand`
 
 - *The bear stands up, and is somebody.*
 - **Moss**: Mm. Could you take the other end?
 
-`90zc_roots.js:229 rtLift`
+`90zc_roots.js:230 rtLift`
 
 - *The caps under it are flat. They are still lit, only just.*
 - **Moss**: Mm. They will stand up by tomorrow.
 
-`90zc_roots.js:259 onLoad`
+`90zc_roots.js:260 onLoad`
 
 - **Inch**: Something pale, on the back wall.
   - or: Black as a boot. Sorrel sells light.
 - *You come up out of a stone sink, into a room that smells of soap.*
 
-`90zc_roots.js:277 talk`
+`90zc_roots.js:278 talk`
 
 - **A conscript**: Mm? Laundry's shut. Has been for years.
   - or: Gate's left, out of the door. I didn't see you.
 
-`90zc_roots.js:296 rtInside`
+`90zc_roots.js:297 rtInside`
 
 - **Lieutenant Snag**: Fifty gold, or your... You are behind me.
 - **Lieutenant Snag**: How are you BEHIND me?
@@ -1066,7 +1063,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 ### Lantern Night (C05.1)
 
-*44 spoken, 4 narration, 5 things he can say. To voice: 33 lines, 1980 characters.*
+*44 spoken, 4 narration, 9 things he can say. To voice: 33 lines, 1980 characters.*
 
 `90ze_lantern.js:90 talk`
 
@@ -1106,7 +1103,11 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 `90ze_lantern.js:143 lnNellTalk`
 
+- ▸ *He says:* Tobin
+- ▸ *He says:* Ashlow
+- ▸ *He says:* Grell
 - ▸ *He says:* I will.
+- ▸ *He says:* Not yet
 - **Nell**: The far end will not stay up. Who holds it?
 - *Tobin builds a hinge. The sea gets a slightly alarming swell.*
 - *Ashlow does every voice in the show but the youngest god's. That one makes her laugh.*
@@ -1137,7 +1138,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Nell**: Take a lantern up to the tower when you like. Tess is waiting on one.
 ### Something enormous (C05.2)
 
-*36 spoken, 18 narration, 4 things he can say. To voice: 45 lines, 3108 characters.*
+*36 spoken, 18 narration, 4 things he can say. To voice: 46 lines, 3116 characters.*
 
 `90zf_eye.js:57 talk`
 
@@ -1216,7 +1217,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 ### People of the Vale: what they say when he talks to them
 
-*138 spoken, 57 things he can say. To voice: 118 lines, 10632 characters.*
+*138 spoken, 57 things he can say. To voice: 121 lines, 10804 characters.*
 
 #### Narration
 
@@ -1295,30 +1296,30 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Want to come along?
 - ▸ *He says:* Goodbye
 - **Tobin**: I'll get my coat. And something that explodes.
-
-#### Bramble
-
-`71_npcs.js:54 talk`
-
-- **Bramble**: Hungry? Course you are.
 - ▸ *He says:* A bowl of stew for everyone (5 gold): heals the party
 - ▸ *He says:* Potions?
 - ▸ *He says:* Goodbye
+
+#### Bramble
+
+`71_npcs.js:55 talk`
+
+- **Bramble**: Hungry? Course you are.
 - **Bramble**: Eat. EAT. You look like a ghost. A ghost who fights things.
 - **Bramble**: My potions. Capcap base, petal finish. Better than Fennel's. Don't tell Fennel.
 
 #### Fennel the Trader
 
-`71_npcs.js:60 talk`
+`71_npcs.js:62 talk`
 
-- **Fennel the Trader**: Fennel's Far-Flung Goods! Cursed or not, coin is coin.
-  - or: Ah, a walker! Walkers buy things. Statues never do.
+- **Fennel the Trader**: Ah, a walker! Walkers buy things. Statues never do.
   - or: Everything is fragile. Everything is a bargain.
+  - or: Fennel's Far-Flung Goods! Cursed or not, coin is coin.
 - ▸ *He says:* Buy
 - ▸ *He says:* Sell materials
 - ▸ *He says:* Heard any rumours?
 - ▸ *He says:* Goodbye
-- **Fennel the Trader**: Take a look. Equip gear from the party screen (press I).
+- **Fennel the Trader**: Take a look.
 - **Fennel the Trader**: Petals, scrap, ore, capcaps. I buy it all, at a fair price for me.
 - ▸ *He says:* Sell 1 {MAT[k][0]} (have {inv.mat[k]\|\|0}) · {k==='wisp'?8:k==='ore'?5:3} gold
 - ▸ *He says:* Done
@@ -1330,7 +1331,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Snout
 
-`71_npcs.js:66 talk`
+`71_npcs.js:68 talk`
 
 - **Snout**: Lanterns are lit. Wolves come closer at night. Things see you from less far away... no, wait, they see you from FURTHER away. One of those.
   - or: Halt! Who goes... oh, it's you. Carry on.
@@ -1347,7 +1348,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Pebble
 
-`71_npcs.js:71 talk`
+`71_npcs.js:73 talk`
 
 - **Pebble**: Are you a HERO? Turnip ran away! She's a goat. She's my goat. She ran into the Grove after the petals and Mum says goats aren't allowed to have adventures.
 - ▸ *He says:* I'll find her.
@@ -1362,23 +1363,23 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Old Wick
 
-`71_npcs.js:77 talk`
+`71_npcs.js:79 talk`
 
 - **Old Wick**: I was sweeping. Then I was grey. Then I was sweeping again. You know what? The road is FILTHY. Thank you, hero.
 
 #### Dimble
 
-`71_npcs.js:78 talk`
+`71_npcs.js:80 talk`
 
 - **Dimble**: —and then the TURNIP said... wait. Where did everyone go? Why is it Tuesday?
 
 #### Marigold
 
-`71_npcs.js:82 talk`
+`71_npcs.js:84 talk`
 
-- **Marigold**: Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.
-  - or: Sit by the fire, love. Watch it move. It's good for you.
+- **Marigold**: Sit by the fire, love. Watch it move. It's good for you.
   - or: Stew's Bramble's. Complaints are also Bramble's.
+  - or: Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.
 - ▸ *He says:* Sleep until morning
 - ▸ *He says:* Rest until evening
 - ▸ *He says:* Change who travels with you
@@ -1403,7 +1404,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Who are the Unbound?
 - ▸ *He says:* Why do people go Still?
 
-`71_npcs.js:163 swapNode`
+`71_npcs.js:165 swapNode`
 
 - **Marigold**: Your party: {party.map(h=>h.name).join(', ')}. Waiting here: {inv.bench.map(h=>h.name).join(', ')}.
   - or: Your party: {party.map(h=>h.name).join(', ')}.
@@ -1413,9 +1414,9 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Professor Tinwhistle
 
-`71_npcs.js:91 talk`
+`71_npcs.js:93 talk`
 
-- **Professor Tinwhistle**: When Cindermaw broke the Sun-Clock, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.
+- **Professor Tinwhistle**: When the Sun-Clock broke, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.
 - **Professor Tinwhistle**: Wind. Water. Fire. Wisps. Things that were never really alive never learned to wait. They still move in real time. Look at a lantern flame: it doesn't care whose turn it is.
 - **Professor Tinwhistle**: A turn is a kind of... will. Wanting the next thing. Stop wanting, and you stop taking turns, and the stone comes. Or somebody can steal your turns. That's worse. That's what's happening here, I think.
 - **Professor Tinwhistle**: You MOVE! Of course you do. Turnbearers always do. Professor Tinwhistle, chronologist. I study time. Well. What's left of it.
@@ -1429,7 +1430,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Sister Ashlow
 
-`71_npcs.js:105 talk`
+`71_npcs.js:107 talk`
 
 - **Sister Ashlow**: You walked here. Through the wolves. On purpose. How interesting.
 - ▸ *He says:* Nell sent me. I need to wake the king.
@@ -1449,7 +1450,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Mother Rosecap
 
-`71_npcs.js:119 talk`
+`71_npcs.js:121 talk`
 
 - **Mother Rosecap**: Hmmmmm. A walker. Slow down, little walker. Everything you do... the forest has to do too.
 - ▸ *He says:* What is the grey rot?
@@ -1465,7 +1466,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Moss
 
-`71_npcs.js:126 talk`
+`71_npcs.js:128 talk`
 
 - **Moss**: Mm. You smell like road.
 - ▸ *He says:* Who are you?
@@ -1475,7 +1476,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Grell
 
-`71_npcs.js:132 talk`
+`71_npcs.js:134 talk`
 
 - **Grell**: You're not a bandit. Bandits don't look scared AND determined. Get me out of here, and I'll break whatever you point at.
 - ▸ *He says:* Why are you locked up?
@@ -1485,7 +1486,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Lark
 
-`71_npcs.js:138 talk`
+`71_npcs.js:140 talk`
 
 - **Lark**: Same song, nine hundred verses. The last note won't come. It's waiting for the hour.
   - or: Every tavern from here to the sea knows my songs. This one knows one, and it's stuck.
@@ -1495,7 +1496,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Quill
 
-`71_npcs.js:141 talk`
+`71_npcs.js:143 talk`
 
 - **Quill**: I've mapped the Petal Road nine times. Every map is right. They just don't agree.
   - or: Mark anything odd you find. Odd is how maps start.
@@ -1503,7 +1504,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Tess Ratchet
 
-`71_npcs.js:143 talk`
+`71_npcs.js:145 talk`
 
 - **Tess Ratchet**: Tick. Tock. Tick. I could listen to that all day. I might.
   - or: Every gear in that tower is perfect. Oiled, true, fine. It's the HOUR that's stuck, not the clock.
@@ -1511,7 +1512,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Ser Thorne
 
-`71_npcs.js:145 talk`
+`71_npcs.js:147 talk`
 
 - **Ser Thorne**: I swore to reach the Sun-Clock by dawn. Dawn has been... uncooperative.
   - or: Forty years a knight. Never once had a morning refuse me.
@@ -1519,44 +1520,53 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 #### Vale
 
-`71_npcs.js:147 talk`
+`71_npcs.js:149 talk`
 
 - **Vale**: I guarded that cart all the way to Tumbledown. Nobody has said thank you. I have been counting.
   - or: Mudgrins on the toll road. I'd charge you to come along, but you can't afford me.
 
 #### Sorrel
 
-`71_npcs.js:149 talk`
+`71_npcs.js:151 talk`
 
 - **Sorrel**: The petals don't wilt anymore. Lovely. Also terrifying.
   - or: If you find capcaps, leave the small ones. They're still deciding what to be.
 ### Shops, the inn, the bench and the notice board
 
-*5 spoken, 2 narration, 9 things he can say. To voice: 3 lines, 179 characters.*
+*19 spoken, 9 things he can say. To voice: 15 lines, 394 characters.*
 
-`65_dialog.js:5 talkTo`
+`65_dialog.js:44`
 
-- *{d.name} has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.*
+- **Bramble** *(when he comes back)*: Back again. I kept your bowl.
+- **Bramble** *(after a sale)*: There. Don't waste it.
+- **Bramble** *(not enough gold)*: Count again. I'll wait.
+- **Bramble** *(called after him as he goes)*: Go on. Eat something.
+- **Fennel the Trader** *(when he comes back)*: The walker returns! With coin, I trust.
+- **Fennel the Trader** *(after a sale)*: Sold. Don't look too closely.
+- **Fennel the Trader** *(not enough gold)*: You're short. The price isn't.
+- **Fennel the Trader** *(called after him as he goes)*: Come back richer!
+- **Marigold** *(when he comes back)*: Your bed's as you left it, love. Everything is.
+- **Marigold** *(when he wakes in the morning)*: Morning, love. Kettle's on.
+- **Marigold** *(when she wakes him at evening)*: There. Told you I'd wake you.
+- **Marigold** *(called after him as he goes)*: Door sticks, love. Shove it.
+- **Sorrel** *(when he comes back)*: Still got the bowl? Good.
+- **Sorrel** *(called after him as he goes)*: Mind your teeth.
 
-`65_dialog.js:39 shopNode`
+`65_dialog.js:56 shopNode`
 
-- **Bramble / Fennel the Trader**: Take a look. *You have {inv.gold} gold.*
 - ▸ *He says:* {name} · {p} gold (you have {inv.gold})
 - ▸ *He says:* {name} · {p} gold
 - ▸ *He says:* That is all
+- **Bramble / Fennel the Trader**: Take a look.
 
-`65_dialog.js:44 craftNode`
+`65_dialog.js:62 craftNode`
 
 - **Tobin's workbench**: Tobin's workbench. Tools hang in neat rows, except the ones that are on fire.
 - ▸ *He says:* {r.n} ← {Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]\|\|0)+')').join(', ')}
 - ▸ *He says:* {r.n} ← {Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]\|\|0)+')').join(', ')} ✗
 - ▸ *He says:* Done
 
-`65_dialog.js:48 sleep`
-
-- *You cannot sleep with enemies this close.*
-
-`65_dialog.js:60 boardNode`
+`65_dialog.js:78 boardNode`
 
 - **The notice board**: Notices flap in a wind that keeps no turns. Most are about lost goats. Three are bounties:
   - or: The board is full of thank-you notes. Somebody has drawn you, badly, with a crown.
@@ -1568,18 +1578,18 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 *8 spoken, 1 narration. To voice: 9 lines, 567 characters.*
 
-`72_quests.js:37 bossIntro`
+`72_quests.js:36 bossIntro`
 
 - **Inch**: The Keeper! Every nest standing hardens his hide. Break the nests, then him.
 - **Inch**: She's too big to push! Watch the grey burst: it hits everything two tiles around her. Burn her if you can.
 
-`72_quests.js:46 bossDown`
+`72_quests.js:41 bossDown`
 
 - *Lieutenant Snag sits down heavily in the road.*
 - **Lieutenant Snag**: Tell... Verek... I quit. And tell him the toll was MY idea. He never thought of anything.
 - **Inch**: Did you feel that? The whole forest just... exhaled. Go and tell Mother Rosecap!
 
-`72_quests.js:89 tockHint`
+`72_quests.js:57 tockHint`
 
 - **Inch**: Our big job: {stepText(s)}
 - **Inch**: I don't know! Let's wander.
@@ -1613,21 +1623,15 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: Petalfall Grove. The petals here never finish falling. The shrine is at the end of the path, north-west. Mind the wolves: packs wake together.
 ### Knots
 
-*1 spoken, 8 narration, 9 things he can say. To voice: 9 lines, 1004 characters.*
+*1 spoken, 9 things he can say. To voice: 1 lines, 89 characters.*
 
-`73_winding.js:85 windPrompt`
+`73_winding.js:86 windPrompt`
 
-- *Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)*
-  - or: Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}
-  - or: Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)
-  - or: Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}
 - ▸ *He says:* Go in
 - ▸ *He says:* Not yet
 
-`73_winding.js:94 windLanding`
+`73_winding.js:95 windLanding`
 
-- *A dry ledge above the deepest room. Below, something large is breathing. No rest here: your wounds come down with you. Go on, or walk out with what you have?*
-  - or: A dry ledge between floors. No rest here: your wounds come down with you. Go on, or walk out with what you have?
 - ▸ *He says:* Go down to the Rat King
 - ▸ *He says:* Go deeper (floor {fl} of {wFl(w)})
 - ▸ *He says:* Walk out
@@ -1635,59 +1639,13 @@ Every line the game can say, in the order it is played. Read from the code by `t
 `73_winding.js:148 windKeepEcho`
 
 - **Inch**: An Echo. That one is yours for good, even out in the world. Climb out when you are ready.
-- *You can carry two Echoes at a time. Which one should {b.n} replace? (The others stay in your collection.)*
 - ▸ *He says:* Replace Echo of {boonOf(id).n} ({boonOf(id).ed})
 - ▸ *He says:* Keep it in the collection for now
 
 `73_winding.js:156 windExit`
 
-- *Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.*
 - ▸ *He says:* Climb out
 - ▸ *He says:* Stay
-
-## Left over: in the code, never said
-
-The first version of the keep fight and of Lantern Night. Later files replace these functions whole. 27 lines.
-
-
-`72_quests.js:41 bossIntro`
-
-- **Baron Verek Mudgrin**: So YOU'RE the one who keeps moving. Do you know what this is? An HOUR. A whole hour, in my fist. And every hour I take back, I keep.
-- **Baron Verek Mudgrin**: You know what that makes me? The only goblin in the world with time to spare. BOYS! Somebody's come for my stone!
-- **Inch**: When that gauntlet glows blue, he can take back the very next hit he takes! Make him waste it on something small, then hit him with the big stuff!
-
-`72_quests.js:49 bossDown`
-
-- **Baron Verek Mudgrin**: No... no, wait, I can take it back, I can TAKE IT BACK...
-- *He squeezes the gauntlet. Nothing happens. The Hour-Stone pops out of it and rolls to your feet, glowing like a small morning.*
-- **Baron Verek Mudgrin**: I only wanted more turns than everybody else...
-- *Verek Mudgrin sits down on his throne. Grey creeps up his boots, slowly, the way it crept over everyone he stole from. He does not try to stop it.*
-- **Inch**: We got it. The Hour-Stone. Let's take it home.
-
-`72_quests.js:60 baronUndo`
-
-- **Inch**: Ugh! He took back a big one. Next time it glows, poke him with something small first!
-  - or: Ha! He wasted his undo on a little hit. NOW hit him hard!
-
-`72_quests.js:68 lanternNight`
-
-- *The lanterns of Tumbledown are lit, every single one. Somebody has strung them from the clock tower to the well. Goblins who were stone this morning are dancing badly.*
-- **King Grubnose**: PEOPLE OF TUMBLEDOWN! We had a forty-minute speech. Nell has taken it away from Us. So: thank you. Thank you, walker. Now EAT!
-- **Bramble**: There is stew. There is SO much stew. Nobody ask what's in it.
-- **Nell**: You did it. You actually did it. ...Don't make it weird. Have some stew.
-- **Tobin**: I made the fireworks! Some of them were supposed to be fireworks.
-- **Sister Ashlow**: Eleven years of sweeping petals, and THIS is the interesting thing. Worth it.
-- **Moss**: Mm. Moss likes the lanterns. Moss will dance later. Moss is a bear when Moss dances.
-- **Grell**: Best fight I've had in years. And free stew.
-- **Professor Tinwhistle**: The clock is keeping time again! Real time! Well. Real-ish. I need more notebooks.
-- **Tobin / Sister Ashlow / Moss / Grell / Professor Tinwhistle**: Cheers!
-- **Inch**: Look up.
-- *Above the clock tower, the night sky opens. An eye the size of the moon, ember-red and slit like a cat's, looks down at one small town that has started keeping time again.*
-- *Far away, in the ashes of the broken Sun-Clock, something enormous has noticed.*
-- **The eye over the tower**: ...TICK.
-- *The eye closes. In the plaza, the old well groans. Its water drains away, and cold mist pours out of it, smelling of pine and snow.*
-- **Professor Tinwhistle**: A crack in the hour! A BIG one! It goes north, I think. The Mistlands. Nobody's been to the Mistlands in two hundred and forty years!
-- **King Grubnose**: Then We suppose someone shall have to go. ...Not tonight. Tonight, We feast.
 
 ## Elsewhere in the code
 
@@ -1696,10 +1654,6 @@ The first version of the keep fight and of Lantern Night. Later files replace th
 
 - **Inch**: Red tiles: that is where they strike next. Step off. Or shove THEM onto one.
 
-`55_act.js:65 useDoor`
-
-- *The door is barred.*
-
 `55_act.js:67 useExit`
 
 - **Inch**: The cart is still coming. You said you would go where they go.
@@ -1707,15 +1661,11 @@ The first version of the keep fight and of Lantern Night. Later files replace th
 
 `55_act.js:72 enterHolePrompt`
 
-- *A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn. (You have already found its treasure. The caves inside change every time.)*
-  - or: A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.
 - ▸ *He says:* Go in
 - ▸ *He says:* Not yet
 
 `80_ui.js:143 drawPanel`
 
-- *Anything since your last save is lost. The game saves itself when you rest and when you change places.*
-  - or: Anything since your last save is lost.
 - ▸ *He says:* Quit to title
 - ▸ *He says:* Keep playing
 

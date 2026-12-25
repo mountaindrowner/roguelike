@@ -2645,13 +2645,14 @@
   {
    "file": "55_act.js",
    "line": 65,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "useDoor",
    "text": "The door is barred.",
-   "alt": null
+   "alt": null,
+   "key": "seen"
   },
   {
    "file": "55_act.js",
@@ -2680,26 +2681,28 @@
   {
    "file": "55_act.js",
    "line": 72,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "enterHolePrompt",
    "text": "A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn. (You have already found its treasure. The caves inside change every time.)",
    "alt": "55_act.js:3",
-   "how": "or"
+   "how": "or",
+   "key": "asked"
   },
   {
    "file": "55_act.js",
    "line": 72,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "enterHolePrompt",
    "text": "A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.",
    "alt": "55_act.js:3",
-   "how": "or"
+   "how": "or",
+   "key": "asked"
   },
   {
    "file": "55_act.js",
@@ -3031,7 +3034,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Cindermaw's lamps. The skulls watch you while you decide.",
+   "text": "The Baron's lamps. The skulls watch you while you decide.",
    "alt": null,
    "key": "d",
    "of": "Skull Torch"
@@ -3638,7 +3641,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Whatever this was, it was bigger than Cindermaw. Something glitters in the eye socket.",
+   "text": "Whatever this was, it was bigger than any dragon. Something glitters in the eye socket.",
    "alt": null,
    "key": "d",
    "of": "Giant Skull"
@@ -3853,7 +3856,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Cindermaw's breath did this. The embers in the bark have been glowing for two hundred and forty years.",
+   "text": "They say a dragon's breath did this. The embers in the bark have glowed for two hundred and forty years.",
    "alt": null,
    "key": "d",
    "of": "Burnt Tree"
@@ -4061,30 +4064,199 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 5,
-   "kind": "narr",
+   "line": 6,
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "talkTo",
    "text": "{d.name} has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.",
-   "alt": null
+   "alt": null,
+   "key": "seen"
   },
   {
    "file": "65_dialog.js",
-   "line": 39,
+   "line": 44,
    "kind": "line",
-   "who": "bramble|fennel",
+   "who": "bramble",
+   "name": "Bramble",
+   "map": "town",
+   "fn": "",
+   "text": "Back again. I kept your bowl.",
+   "alt": null,
+   "key": "back"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 44,
+   "kind": "line",
+   "who": "bramble",
+   "name": "Bramble",
+   "map": "town",
+   "fn": "",
+   "text": "There. Don't waste it.",
+   "alt": null,
+   "key": "ok"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 44,
+   "kind": "line",
+   "who": "bramble",
+   "name": "Bramble",
+   "map": "town",
+   "fn": "",
+   "text": "Count again. I'll wait.",
+   "alt": null,
+   "key": "no"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 44,
+   "kind": "pass",
+   "who": "bramble",
+   "name": "Bramble",
+   "map": "town",
+   "fn": "",
+   "text": "Go on. Eat something.",
+   "alt": null,
+   "key": "bye"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 45,
+   "kind": "line",
+   "who": "fennel",
+   "name": "Fennel the Trader",
+   "map": "town",
+   "fn": "",
+   "text": "The walker returns! With coin, I trust.",
+   "alt": null,
+   "key": "back"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 45,
+   "kind": "line",
+   "who": "fennel",
+   "name": "Fennel the Trader",
+   "map": "town",
+   "fn": "",
+   "text": "Sold. Don't look too closely.",
+   "alt": null,
+   "key": "ok"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 45,
+   "kind": "line",
+   "who": "fennel",
+   "name": "Fennel the Trader",
+   "map": "town",
+   "fn": "",
+   "text": "You're short. The price isn't.",
+   "alt": null,
+   "key": "no"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 45,
+   "kind": "pass",
+   "who": "fennel",
+   "name": "Fennel the Trader",
+   "map": "town",
+   "fn": "",
+   "text": "Come back richer!",
+   "alt": null,
+   "key": "bye"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 46,
+   "kind": "line",
+   "who": "marigold",
+   "name": "Marigold",
+   "map": "inn",
+   "fn": "",
+   "text": "Your bed's as you left it, love. Everything is.",
+   "alt": null,
+   "key": "back"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 46,
+   "kind": "pass",
+   "who": "marigold",
+   "name": "Marigold",
+   "map": "inn",
+   "fn": "",
+   "text": "Morning, love. Kettle's on.",
+   "alt": null,
+   "key": "morn"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 46,
+   "kind": "pass",
+   "who": "marigold",
+   "name": "Marigold",
+   "map": "inn",
+   "fn": "",
+   "text": "There. Told you I'd wake you.",
+   "alt": null,
+   "key": "eve"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 46,
+   "kind": "pass",
+   "who": "marigold",
+   "name": "Marigold",
+   "map": "inn",
+   "fn": "",
+   "text": "Door sticks, love. Shove it.",
+   "alt": null,
+   "key": "bye"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 47,
+   "kind": "line",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "",
+   "text": "Still got the bowl? Good.",
+   "alt": null,
+   "key": "back"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 47,
+   "kind": "pass",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "",
+   "text": "Mind your teeth.",
+   "alt": null,
+   "key": "bye"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 56,
+   "kind": "sys",
+   "who": "sys",
    "name": null,
    "map": null,
    "fn": "shopNode",
-   "text": "Take a look. *You have {inv.gold} gold.*",
+   "text": "*You have {inv.gold} gold.*",
    "alt": null,
-   "via": "fn"
+   "key": "tail"
   },
   {
    "file": "65_dialog.js",
-   "line": 39,
+   "line": 56,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4096,7 +4268,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 39,
+   "line": 56,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4108,7 +4280,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 39,
+   "line": 57,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4119,7 +4291,19 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 42,
+   "line": 57,
+   "kind": "line",
+   "who": "bramble|fennel",
+   "name": null,
+   "map": null,
+   "fn": "shopNode",
+   "text": "Take a look.",
+   "alt": null,
+   "via": "fn"
+  },
+  {
+   "file": "65_dialog.js",
+   "line": 60,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -4131,7 +4315,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 43,
+   "line": 61,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -4143,7 +4327,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 44,
+   "line": 62,
    "kind": "line",
    "who": "bench",
    "name": "Workbench",
@@ -4155,7 +4339,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 44,
+   "line": 62,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4167,7 +4351,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 44,
+   "line": 62,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4179,7 +4363,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 44,
+   "line": 62,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4190,7 +4374,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 46,
+   "line": 64,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -4202,7 +4386,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 46,
+   "line": 64,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -4214,18 +4398,19 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 48,
-   "kind": "narr",
+   "line": 66,
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "sleep",
    "text": "You cannot sleep with enemies this close.",
-   "alt": null
+   "alt": null,
+   "key": "seen"
   },
   {
    "file": "65_dialog.js",
-   "line": 53,
+   "line": 71,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -4236,7 +4421,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 53,
+   "line": 71,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -4248,7 +4433,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 54,
+   "line": 72,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -4260,7 +4445,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 54,
+   "line": 72,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -4273,7 +4458,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 57,
+   "line": 75,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -4284,7 +4469,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 58,
+   "line": 76,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -4295,7 +4480,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 59,
+   "line": 77,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -4306,7 +4491,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 61,
+   "line": 79,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -4318,7 +4503,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 61,
+   "line": 79,
    "kind": "line",
    "who": "board",
    "name": "Notice Board",
@@ -4330,7 +4515,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 60,
+   "line": 78,
    "kind": "line",
    "who": "board",
    "name": "Notice Board",
@@ -4343,7 +4528,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 60,
+   "line": 78,
    "kind": "line",
    "who": "board",
    "name": "Notice Board",
@@ -4356,7 +4541,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 61,
+   "line": 79,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4368,7 +4553,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 61,
+   "line": 79,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -4380,7 +4565,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 61,
+   "line": 79,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -6136,7 +6321,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 54,
+   "line": 55,
    "kind": "line",
    "who": "bramble",
    "name": "Bramble",
@@ -6183,7 +6368,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 55,
+   "line": 56,
    "kind": "sys",
    "who": "sys",
    "name": "Bramble",
@@ -6196,7 +6381,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 55,
+   "line": 56,
    "kind": "line",
    "who": "bramble",
    "name": "Bramble",
@@ -6207,7 +6392,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 56,
+   "line": 58,
    "kind": "line",
    "who": "bramble",
    "name": "Bramble",
@@ -6219,19 +6404,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 60,
-   "kind": "line",
-   "who": "fennel",
-   "name": "Fennel the Trader",
-   "map": "town",
-   "fn": "talk",
-   "text": "Fennel's Far-Flung Goods! Cursed or not, coin is coin.",
-   "alt": "71_npcs.js:6",
-   "how": "or"
-  },
-  {
-   "file": "71_npcs.js",
-   "line": 60,
+   "line": 62,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6243,7 +6416,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 60,
+   "line": 62,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6255,7 +6428,19 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 60,
+   "line": 62,
+   "kind": "line",
+   "who": "fennel",
+   "name": "Fennel the Trader",
+   "map": "town",
+   "fn": "talk",
+   "text": "Fennel's Far-Flung Goods! Cursed or not, coin is coin.",
+   "alt": "71_npcs.js:6",
+   "how": "or"
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 62,
    "kind": "choice",
    "who": "you",
    "name": "Fennel the Trader",
@@ -6267,7 +6452,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 60,
+   "line": 62,
    "kind": "choice",
    "who": "you",
    "name": "Fennel the Trader",
@@ -6279,7 +6464,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 60,
+   "line": 62,
    "kind": "choice",
    "who": "you",
    "name": "Fennel the Trader",
@@ -6291,7 +6476,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 60,
+   "line": 62,
    "kind": "choice",
    "who": "you",
    "name": "Fennel the Trader",
@@ -6303,19 +6488,19 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 61,
+   "line": 63,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
    "map": "town",
    "fn": "talk",
-   "text": "Take a look. Equip gear from the party screen (press I).",
+   "text": "Take a look.",
    "alt": null,
    "key": "greet"
   },
   {
    "file": "71_npcs.js",
-   "line": 62,
+   "line": 64,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6326,7 +6511,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 62,
+   "line": 64,
    "kind": "choice",
    "who": "you",
    "name": "Fennel the Trader",
@@ -6338,7 +6523,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 62,
+   "line": 64,
    "kind": "choice",
    "who": "you",
    "name": "Fennel the Trader",
@@ -6350,7 +6535,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 63,
+   "line": 65,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6362,7 +6547,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 63,
+   "line": 65,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6374,7 +6559,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 63,
+   "line": 65,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6386,7 +6571,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 63,
+   "line": 65,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6398,7 +6583,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 63,
+   "line": 65,
    "kind": "line",
    "who": "fennel",
    "name": "Fennel the Trader",
@@ -6410,7 +6595,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 66,
+   "line": 68,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6422,7 +6607,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 66,
+   "line": 68,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6434,7 +6619,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 66,
+   "line": 68,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6446,7 +6631,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 66,
+   "line": 68,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6458,7 +6643,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 66,
+   "line": 68,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6470,7 +6655,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 67,
+   "line": 69,
    "kind": "choice",
    "who": "you",
    "name": "Snout",
@@ -6482,7 +6667,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 67,
+   "line": 69,
    "kind": "choice",
    "who": "you",
    "name": "Snout",
@@ -6494,7 +6679,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 68,
+   "line": 70,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6506,7 +6691,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 68,
+   "line": 70,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6518,7 +6703,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 68,
+   "line": 70,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6530,7 +6715,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 68,
+   "line": 70,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6542,7 +6727,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 68,
+   "line": 70,
    "kind": "line",
    "who": "snout",
    "name": "Snout",
@@ -6554,7 +6739,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 71,
+   "line": 73,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6565,7 +6750,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 71,
+   "line": 73,
    "kind": "choice",
    "who": "you",
    "name": "Pebble",
@@ -6577,7 +6762,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 71,
+   "line": 73,
    "kind": "choice",
    "who": "you",
    "name": "Pebble",
@@ -6589,7 +6774,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 72,
+   "line": 74,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6600,7 +6785,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 72,
+   "line": 74,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6611,7 +6796,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 73,
+   "line": 75,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6622,7 +6807,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 74,
+   "line": 76,
    "kind": "sys",
    "who": "sys",
    "name": "Pebble",
@@ -6635,7 +6820,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 74,
+   "line": 76,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6646,7 +6831,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 75,
+   "line": 77,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6658,7 +6843,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 75,
+   "line": 77,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6670,7 +6855,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 75,
+   "line": 77,
    "kind": "line",
    "who": "pebble",
    "name": "Pebble",
@@ -6682,7 +6867,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 77,
+   "line": 79,
    "kind": "line",
    "who": "wick",
    "name": "Old Wick",
@@ -6693,7 +6878,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 77,
+   "line": 79,
    "kind": "look",
    "who": "narr",
    "name": "Old Wick",
@@ -6707,7 +6892,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 78,
+   "line": 80,
    "kind": "line",
    "who": "dimble",
    "name": "Dimble",
@@ -6718,7 +6903,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 78,
+   "line": 80,
    "kind": "look",
    "who": "narr",
    "name": "Dimble",
@@ -6732,19 +6917,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 82,
-   "kind": "line",
-   "who": "marigold",
-   "name": "Marigold",
-   "map": "inn",
-   "fn": "talk",
-   "text": "Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.",
-   "alt": "71_npcs.js:11",
-   "how": "or"
-  },
-  {
-   "file": "71_npcs.js",
-   "line": 82,
+   "line": 84,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6756,7 +6929,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 82,
+   "line": 84,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6768,7 +6941,19 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 83,
+   "line": 84,
+   "kind": "line",
+   "who": "marigold",
+   "name": "Marigold",
+   "map": "inn",
+   "fn": "talk",
+   "text": "Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.",
+   "alt": "71_npcs.js:11",
+   "how": "or"
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 85,
    "kind": "choice",
    "who": "you",
    "name": "Marigold",
@@ -6780,7 +6965,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 83,
+   "line": 85,
    "kind": "choice",
    "who": "you",
    "name": "Marigold",
@@ -6792,7 +6977,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 83,
+   "line": 85,
    "kind": "choice",
    "who": "you",
    "name": "Marigold",
@@ -6804,7 +6989,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 83,
+   "line": 85,
    "kind": "choice",
    "who": "you",
    "name": "Marigold",
@@ -6816,7 +7001,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 83,
+   "line": 85,
    "kind": "choice",
    "who": "you",
    "name": "Marigold",
@@ -6828,7 +7013,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 83,
+   "line": 85,
    "kind": "choice",
    "who": "you",
    "name": "Marigold",
@@ -6840,7 +7025,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 84,
+   "line": 86,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6851,7 +7036,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 85,
+   "line": 87,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6862,7 +7047,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6874,7 +7059,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6886,7 +7071,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6898,7 +7083,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6910,7 +7095,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6922,7 +7107,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6934,7 +7119,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6946,7 +7131,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6958,7 +7143,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6970,7 +7155,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6982,7 +7167,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 86,
+   "line": 88,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -6994,7 +7179,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 87,
+   "line": 89,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -7005,35 +7190,13 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 91,
-   "kind": "line",
-   "who": "tin",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "talk",
-   "text": "When Cindermaw broke the Sun-Clock, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.",
-   "alt": null
-  },
-  {
-   "file": "71_npcs.js",
-   "line": 92,
-   "kind": "line",
-   "who": "tin",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "talk",
-   "text": "Wind. Water. Fire. Wisps. Things that were never really alive never learned to wait. They still move in real time. Look at a lantern flame: it doesn't care whose turn it is.",
-   "alt": null
-  },
-  {
-   "file": "71_npcs.js",
    "line": 93,
    "kind": "line",
    "who": "tin",
    "name": "Professor Tinwhistle",
    "map": "inn",
    "fn": "talk",
-   "text": "A turn is a kind of... will. Wanting the next thing. Stop wanting, and you stop taking turns, and the stone comes. Or somebody can steal your turns. That's worse. That's what's happening here, I think.",
+   "text": "When the Sun-Clock broke, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.",
    "alt": null
   },
   {
@@ -7044,12 +7207,34 @@
    "name": "Professor Tinwhistle",
    "map": "inn",
    "fn": "talk",
+   "text": "Wind. Water. Fire. Wisps. Things that were never really alive never learned to wait. They still move in real time. Look at a lantern flame: it doesn't care whose turn it is.",
+   "alt": null
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 95,
+   "kind": "line",
+   "who": "tin",
+   "name": "Professor Tinwhistle",
+   "map": "inn",
+   "fn": "talk",
+   "text": "A turn is a kind of... will. Wanting the next thing. Stop wanting, and you stop taking turns, and the stone comes. Or somebody can steal your turns. That's worse. That's what's happening here, I think.",
+   "alt": null
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 96,
+   "kind": "line",
+   "who": "tin",
+   "name": "Professor Tinwhistle",
+   "map": "inn",
+   "fn": "talk",
    "text": "You MOVE! Of course you do. Turnbearers always do. Professor Tinwhistle, chronologist. I study time. Well. What's left of it.",
    "alt": null
   },
   {
    "file": "71_npcs.js",
-   "line": 90,
+   "line": 92,
    "kind": "choice",
    "who": "you",
    "name": "Professor Tinwhistle",
@@ -7061,7 +7246,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 90,
+   "line": 92,
    "kind": "choice",
    "who": "you",
    "name": "Professor Tinwhistle",
@@ -7073,7 +7258,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 90,
+   "line": 92,
    "kind": "choice",
    "who": "you",
    "name": "Professor Tinwhistle",
@@ -7085,59 +7270,13 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 94,
+   "line": 96,
    "kind": "choice",
    "who": "you",
    "name": "Professor Tinwhistle",
    "map": "inn",
    "fn": "talk",
    "text": "Can I help with your studies?",
-   "alt": null,
-   "in": "tin"
-  },
-  {
-   "file": "71_npcs.js",
-   "line": 94,
-   "kind": "choice",
-   "who": "you",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "talk",
-   "text": "Goodbye",
-   "alt": null,
-   "in": "tin"
-  },
-  {
-   "file": "71_npcs.js",
-   "line": 95,
-   "kind": "line",
-   "who": "tin",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "talk",
-   "text": "Yes! I need Wisp-lights. Three of them. Wisps are Unbound: they drift in real time, even between turns. When one floats close, click it to catch it. Take this jar. Don't open it indoors.",
-   "alt": null
-  },
-  {
-   "file": "71_npcs.js",
-   "line": 96,
-   "kind": "line",
-   "who": "tin",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "talk",
-   "text": "Wisp-lights! Three, if you please. You have {inv.mat.wisp||0}.",
-   "alt": null
-  },
-  {
-   "file": "71_npcs.js",
-   "line": 96,
-   "kind": "choice",
-   "who": "you",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "talk",
-   "text": "Hand over 3 Wisp-lights",
    "alt": null,
    "in": "tin"
   },
@@ -7161,12 +7300,58 @@
    "name": "Professor Tinwhistle",
    "map": "inn",
    "fn": "talk",
+   "text": "Yes! I need Wisp-lights. Three of them. Wisps are Unbound: they drift in real time, even between turns. When one floats close, click it to catch it. Take this jar. Don't open it indoors.",
+   "alt": null
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 98,
+   "kind": "line",
+   "who": "tin",
+   "name": "Professor Tinwhistle",
+   "map": "inn",
+   "fn": "talk",
+   "text": "Wisp-lights! Three, if you please. You have {inv.mat.wisp||0}.",
+   "alt": null
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 98,
+   "kind": "choice",
+   "who": "you",
+   "name": "Professor Tinwhistle",
+   "map": "inn",
+   "fn": "talk",
+   "text": "Hand over 3 Wisp-lights",
+   "alt": null,
+   "in": "tin"
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 98,
+   "kind": "choice",
+   "who": "you",
+   "name": "Professor Tinwhistle",
+   "map": "inn",
+   "fn": "talk",
+   "text": "Goodbye",
+   "alt": null,
+   "in": "tin"
+  },
+  {
+   "file": "71_npcs.js",
+   "line": 99,
+   "kind": "line",
+   "who": "tin",
+   "name": "Professor Tinwhistle",
+   "map": "inn",
+   "fn": "talk",
    "text": "Look at them go! Time, in a jar, moving the old way. Do you know what this means? Neither do I. YET. I'm coming with you. Someone has to take notes. And here: a lantern with a wisp inside. It will light your way.",
    "alt": null
   },
   {
    "file": "71_npcs.js",
-   "line": 105,
+   "line": 107,
    "kind": "line",
    "who": "ashlow",
    "name": "Sister Ashlow",
@@ -7177,7 +7362,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 105,
+   "line": 107,
    "kind": "choice",
    "who": "you",
    "name": "Sister Ashlow",
@@ -7189,7 +7374,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 105,
+   "line": 107,
    "kind": "choice",
    "who": "you",
    "name": "Sister Ashlow",
@@ -7201,7 +7386,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 106,
+   "line": 108,
    "kind": "line",
    "who": "ashlow",
    "name": "Sister Ashlow",
@@ -7212,7 +7397,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 107,
+   "line": 109,
    "kind": "line",
    "who": "ashlow",
    "name": "Sister Ashlow",
@@ -7223,7 +7408,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 108,
+   "line": 110,
    "kind": "line",
    "who": "ashlow",
    "name": "Sister Ashlow",
@@ -7234,7 +7419,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 109,
+   "line": 111,
    "kind": "line",
    "who": "ashlow",
    "name": "Sister Ashlow",
@@ -7245,7 +7430,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 111,
+   "line": 113,
    "kind": "line",
    "who": "narr",
    "name": "Turnip the Goat",
@@ -7257,7 +7442,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 111,
+   "line": 113,
    "kind": "choice",
    "who": "you",
    "name": "Turnip the Goat",
@@ -7269,7 +7454,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 111,
+   "line": 113,
    "kind": "choice",
    "who": "you",
    "name": "Turnip the Goat",
@@ -7281,7 +7466,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 112,
+   "line": 114,
    "kind": "line",
    "who": "narr",
    "name": "Turnip the Goat",
@@ -7293,7 +7478,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 113,
+   "line": 115,
    "kind": "line",
    "who": "narr",
    "name": "Turnip the Goat",
@@ -7305,7 +7490,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 114,
+   "line": 116,
    "kind": "line",
    "who": "narr",
    "name": "Turnip the Goat",
@@ -7317,7 +7502,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 115,
+   "line": 117,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -7329,7 +7514,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 115,
+   "line": 117,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -7341,7 +7526,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 119,
+   "line": 121,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7352,7 +7537,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 119,
+   "line": 121,
    "kind": "choice",
    "who": "you",
    "name": "Mother Rosecap",
@@ -7364,7 +7549,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 119,
+   "line": 121,
    "kind": "choice",
    "who": "you",
    "name": "Mother Rosecap",
@@ -7376,7 +7561,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 119,
+   "line": 121,
    "kind": "choice",
    "who": "you",
    "name": "Mother Rosecap",
@@ -7388,7 +7573,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 120,
+   "line": 122,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7399,7 +7584,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 121,
+   "line": 123,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7410,7 +7595,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 122,
+   "line": 124,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7421,7 +7606,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 123,
+   "line": 125,
    "kind": "sys",
    "who": "sys",
    "name": "Mother Rosecap",
@@ -7434,7 +7619,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 123,
+   "line": 125,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7445,7 +7630,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 124,
+   "line": 126,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7457,7 +7642,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 124,
+   "line": 126,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7469,7 +7654,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 124,
+   "line": 126,
    "kind": "line",
    "who": "rosecap",
    "name": "Mother Rosecap",
@@ -7481,7 +7666,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 126,
+   "line": 128,
    "kind": "line",
    "who": "moss",
    "name": "Moss",
@@ -7492,7 +7677,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 126,
+   "line": 128,
    "kind": "choice",
    "who": "you",
    "name": "Moss",
@@ -7504,7 +7689,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 126,
+   "line": 128,
    "kind": "choice",
    "who": "you",
    "name": "Moss",
@@ -7516,7 +7701,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 127,
+   "line": 129,
    "kind": "line",
    "who": "moss",
    "name": "Moss",
@@ -7527,7 +7712,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 128,
+   "line": 130,
    "kind": "line",
    "who": "moss",
    "name": "Moss",
@@ -7538,7 +7723,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 132,
+   "line": 134,
    "kind": "line",
    "who": "grell",
    "name": "Grell",
@@ -7549,7 +7734,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 132,
+   "line": 134,
    "kind": "choice",
    "who": "you",
    "name": "Grell",
@@ -7561,7 +7746,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 132,
+   "line": 134,
    "kind": "choice",
    "who": "you",
    "name": "Grell",
@@ -7573,7 +7758,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 133,
+   "line": 135,
    "kind": "line",
    "who": "grell",
    "name": "Grell",
@@ -7584,7 +7769,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 134,
+   "line": 136,
    "kind": "line",
    "who": "grell",
    "name": "Grell",
@@ -7595,7 +7780,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 138,
+   "line": 140,
    "kind": "line",
    "who": "lark",
    "name": "Lark",
@@ -7607,7 +7792,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 138,
+   "line": 140,
    "kind": "line",
    "who": "lark",
    "name": "Lark",
@@ -7619,7 +7804,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 138,
+   "line": 140,
    "kind": "choice",
    "who": "you",
    "name": "Lark",
@@ -7631,7 +7816,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 138,
+   "line": 140,
    "kind": "choice",
    "who": "you",
    "name": "Lark",
@@ -7643,7 +7828,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 139,
+   "line": 141,
    "kind": "line",
    "who": "narr",
    "name": "Lark",
@@ -7655,7 +7840,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 141,
+   "line": 143,
    "kind": "line",
    "who": "quill",
    "name": "Quill",
@@ -7667,7 +7852,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 141,
+   "line": 143,
    "kind": "line",
    "who": "quill",
    "name": "Quill",
@@ -7679,7 +7864,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 141,
+   "line": 143,
    "kind": "line",
    "who": "quill",
    "name": "Quill",
@@ -7691,7 +7876,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 143,
+   "line": 145,
    "kind": "line",
    "who": "tess",
    "name": "Tess Ratchet",
@@ -7703,7 +7888,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 143,
+   "line": 145,
    "kind": "line",
    "who": "tess",
    "name": "Tess Ratchet",
@@ -7715,7 +7900,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 143,
+   "line": 145,
    "kind": "line",
    "who": "tess",
    "name": "Tess Ratchet",
@@ -7727,7 +7912,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 145,
+   "line": 147,
    "kind": "line",
    "who": "thorne",
    "name": "Ser Thorne",
@@ -7739,7 +7924,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 145,
+   "line": 147,
    "kind": "line",
    "who": "thorne",
    "name": "Ser Thorne",
@@ -7751,7 +7936,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 145,
+   "line": 147,
    "kind": "line",
    "who": "thorne",
    "name": "Ser Thorne",
@@ -7763,7 +7948,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 147,
+   "line": 149,
    "kind": "line",
    "who": "vale",
    "name": "Vale",
@@ -7775,7 +7960,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 147,
+   "line": 149,
    "kind": "line",
    "who": "vale",
    "name": "Vale",
@@ -7787,7 +7972,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 149,
+   "line": 151,
    "kind": "line",
    "who": "sorrel",
    "name": "Sorrel",
@@ -7799,7 +7984,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 149,
+   "line": 151,
    "kind": "line",
    "who": "sorrel",
    "name": "Sorrel",
@@ -7811,7 +7996,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 162,
+   "line": 164,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -7822,7 +8007,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 162,
+   "line": 164,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -7834,7 +8019,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 164,
+   "line": 166,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -7846,7 +8031,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 165,
+   "line": 167,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -7858,7 +8043,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 163,
+   "line": 165,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -7871,7 +8056,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 163,
+   "line": 165,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -7884,7 +8069,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 164,
+   "line": 166,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -7895,7 +8080,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 165,
+   "line": 167,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -7906,7 +8091,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 165,
+   "line": 167,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -8267,7 +8452,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 37,
+   "line": 36,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8278,7 +8463,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 37,
+   "line": 36,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8290,7 +8475,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 37,
+   "line": 36,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -8301,7 +8486,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 38,
+   "line": 37,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -8313,7 +8498,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 39,
+   "line": 38,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8324,7 +8509,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 39,
+   "line": 38,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8336,7 +8521,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 39,
+   "line": 38,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -8348,39 +8533,6 @@
   {
    "file": "72_quests.js",
    "line": 41,
-   "kind": "line",
-   "who": "baron",
-   "name": null,
-   "map": null,
-   "fn": "bossIntro",
-   "text": "So YOU'RE the one who keeps moving. Do you know what this is? An HOUR. A whole hour, in my fist. And every hour I take back, I keep.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 42,
-   "kind": "line",
-   "who": "baron",
-   "name": null,
-   "map": null,
-   "fn": "bossIntro",
-   "text": "You know what that makes me? The only goblin in the world with time to spare. BOYS! Somebody's come for my stone!",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 43,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "bossIntro",
-   "text": "When that gauntlet glows blue, he can take back the very next hit he takes! Make him waste it on something small, then hit him with the big stuff!",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 46,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -8391,7 +8543,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 46,
+   "line": 41,
    "kind": "line",
    "who": "snag",
    "name": null,
@@ -8402,7 +8554,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 46,
+   "line": 41,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8413,7 +8565,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 46,
+   "line": 41,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8425,7 +8577,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 47,
+   "line": 42,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8436,7 +8588,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 47,
+   "line": 42,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -8448,7 +8600,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 47,
+   "line": 42,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -8459,364 +8611,50 @@
   },
   {
    "file": "72_quests.js",
-   "line": 49,
-   "kind": "line",
-   "who": "baron",
-   "name": null,
-   "map": null,
-   "fn": "bossDown",
-   "text": "No... no, wait, I can take it back, I can TAKE IT BACK...",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 50,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "bossDown",
-   "text": "He squeezes the gauntlet. Nothing happens. The Hour-Stone pops out of it and rolls to your feet, glowing like a small morning.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 51,
-   "kind": "line",
-   "who": "baron",
-   "name": null,
-   "map": null,
-   "fn": "bossDown",
-   "text": "I only wanted more turns than everybody else...",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 52,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "bossDown",
-   "text": "Verek Mudgrin sits down on his throne. Grey creeps up his boots, slowly, the way it crept over everyone he stole from. He does not try to stop it.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 53,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "bossDown",
-   "text": "We got it. The Hour-Stone. Let's take it home.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 53,
-   "kind": "card",
-   "who": "card",
-   "name": null,
-   "map": null,
-   "fn": "bossDown",
-   "text": "THE HOUR-STONE",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 53,
-   "kind": "card",
-   "who": "card",
-   "name": null,
-   "map": null,
-   "fn": "bossDown",
-   "text": "Bring it home to Tumbledown",
-   "alt": null,
-   "key": "sub"
-  },
-  {
-   "file": "72_quests.js",
-   "line": 58,
-   "kind": "sys",
-   "who": "sys",
-   "name": null,
-   "map": null,
-   "fn": "baronUndo",
-   "text": "UNDONE! (-{d} taken back)",
-   "alt": null,
-   "key": "float"
-  },
-  {
-   "file": "72_quests.js",
-   "line": 59,
-   "kind": "sys",
-   "who": "sys",
-   "name": null,
-   "map": null,
-   "fn": "baronUndo",
-   "text": "turn stolen",
-   "alt": null,
-   "key": "float"
-  },
-  {
-   "file": "72_quests.js",
-   "line": 60,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "baronUndo",
-   "text": "Ugh! He took back a big one. Next time it glows, poke him with something small first!",
-   "alt": "72_quests.js:4",
-   "how": "or"
-  },
-  {
-   "file": "72_quests.js",
-   "line": 60,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "baronUndo",
-   "text": "Ha! He wasted his undo on a little hit. NOW hit him hard!",
-   "alt": "72_quests.js:4",
-   "how": "or"
-  },
-  {
-   "file": "72_quests.js",
-   "line": 62,
-   "kind": "sys",
-   "who": "sys",
-   "name": null,
-   "map": null,
-   "fn": "baronCharge",
-   "text": "the gauntlet glows...",
-   "alt": null,
-   "key": "float"
-  },
-  {
-   "file": "72_quests.js",
-   "line": 68,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "lanternNight",
-   "text": "The lanterns of Tumbledown are lit, every single one. Somebody has strung them from the clock tower to the well. Goblins who were stone this morning are dancing badly.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 69,
-   "kind": "line",
-   "who": "grub",
-   "name": "King Grubnose",
-   "map": "town",
-   "fn": "lanternNight",
-   "text": "PEOPLE OF TUMBLEDOWN! We had a forty-minute speech. Nell has taken it away from Us. So: thank you. Thank you, walker. Now EAT!",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 70,
-   "kind": "line",
-   "who": "bramble",
-   "name": "Bramble",
-   "map": "town",
-   "fn": "lanternNight",
-   "text": "There is stew. There is SO much stew. Nobody ask what's in it.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 71,
-   "kind": "line",
-   "who": "nettle",
-   "name": "Nell",
-   "map": "hall",
-   "fn": "lanternNight",
-   "text": "You did it. You actually did it. ...Don't make it weird. Have some stew.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 72,
-   "kind": "line",
-   "who": "pip",
-   "name": "Tobin",
-   "map": "town",
-   "fn": "lanternNight",
-   "text": "I made the fireworks! Some of them were supposed to be fireworks.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 72,
-   "kind": "line",
-   "who": "ashlow",
-   "name": "Sister Ashlow",
-   "map": "grove",
-   "fn": "lanternNight",
-   "text": "Eleven years of sweeping petals, and THIS is the interesting thing. Worth it.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 72,
-   "kind": "line",
-   "who": "moss",
-   "name": "Moss",
-   "map": "capwood",
-   "fn": "lanternNight",
-   "text": "Mm. Moss likes the lanterns. Moss will dance later. Moss is a bear when Moss dances.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 72,
-   "kind": "line",
-   "who": "grell",
-   "name": "Grell",
-   "map": "keep",
-   "fn": "lanternNight",
-   "text": "Best fight I've had in years. And free stew.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 72,
-   "kind": "line",
-   "who": "tin",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "lanternNight",
-   "text": "The clock is keeping time again! Real time! Well. Real-ish. I need more notebooks.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 73,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "lanternNight",
-   "text": "Look up.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 74,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "lanternNight",
-   "text": "Above the clock tower, the night sky opens. An eye the size of the moon, ember-red and slit like a cat's, looks down at one small town that has started keeping time again.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 75,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "lanternNight",
-   "text": "Far away, in the ashes of the broken Sun-Clock, something enormous has noticed.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 76,
-   "kind": "line",
-   "who": "cinder",
-   "name": null,
-   "map": null,
-   "fn": "lanternNight",
-   "text": "...TICK.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 77,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "lanternNight",
-   "text": "The eye closes. In the plaza, the old well groans. Its water drains away, and cold mist pours out of it, smelling of pine and snow.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 78,
-   "kind": "line",
-   "who": "tin",
-   "name": "Professor Tinwhistle",
-   "map": "inn",
-   "fn": "lanternNight",
-   "text": "A crack in the hour! A BIG one! It goes north, I think. The Mistlands. Nobody's been to the Mistlands in two hundred and forty years!",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 79,
-   "kind": "line",
-   "who": "grub",
-   "name": "King Grubnose",
-   "map": "town",
-   "fn": "lanternNight",
-   "text": "Then We suppose someone shall have to go. ...Not tonight. Tonight, We feast.",
-   "alt": null
-  },
-  {
-   "file": "72_quests.js",
-   "line": 89,
+   "line": 57,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
    "map": null,
    "fn": "tockHint",
    "text": "Our big job: {stepText(s)}",
-   "alt": "72_quests.js:5",
+   "alt": "72_quests.js:4",
    "how": "list"
   },
   {
    "file": "72_quests.js",
-   "line": 89,
+   "line": 57,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
    "map": null,
    "fn": "tockHint",
    "text": "I don't know! Let's wander.",
-   "alt": "72_quests.js:5",
+   "alt": "72_quests.js:4",
    "how": "list"
   },
   {
    "file": "72_quests.js",
-   "line": 89,
+   "line": 57,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
    "map": null,
    "fn": "tockHint",
    "text": "Also on our list: {side.join(', ')}. Press J for the journal.",
-   "alt": "72_quests.js:6",
+   "alt": "72_quests.js:5",
    "how": "list"
   },
   {
    "file": "72_quests.js",
-   "line": 89,
+   "line": 57,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
    "map": null,
    "fn": "tockHint",
    "text": "Press J for the journal, I for the party, M for the map.",
-   "alt": "72_quests.js:6",
+   "alt": "72_quests.js:5",
    "how": "list"
   },
   {
@@ -9248,50 +9086,54 @@
   {
    "file": "73_winding.js",
    "line": 85,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "windPrompt",
    "text": "Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)",
    "alt": "73_winding.js:2",
-   "how": "or"
+   "how": "or",
+   "key": "asked"
   },
   {
    "file": "73_winding.js",
    "line": 85,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "windPrompt",
    "text": "Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}",
    "alt": "73_winding.js:2",
-   "how": "or"
+   "how": "or",
+   "key": "asked"
   },
   {
    "file": "73_winding.js",
    "line": 85,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "windPrompt",
    "text": "Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)",
    "alt": "73_winding.js:2",
-   "how": "or"
+   "how": "or",
+   "key": "asked"
   },
   {
    "file": "73_winding.js",
    "line": 85,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "windPrompt",
    "text": "Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}",
    "alt": "73_winding.js:2",
-   "how": "or"
+   "how": "or",
+   "key": "asked"
   },
   {
    "file": "73_winding.js",
@@ -9318,7 +9160,7 @@
   {
    "file": "73_winding.js",
    "line": 94,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
@@ -9326,12 +9168,13 @@
    "text": "A dry ledge above the deepest room. Below, something large is breathing. No rest here: your wounds come down with you. Go on, or walk out with what you have?",
    "alt": "73_winding.js:3",
    "how": "or",
+   "key": "asked",
    "title": "The Landing"
   },
   {
    "file": "73_winding.js",
    "line": 94,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
@@ -9339,6 +9182,7 @@
    "text": "A dry ledge between floors. No rest here: your wounds come down with you. Go on, or walk out with what you have?",
    "alt": "73_winding.js:3",
    "how": "or",
+   "key": "asked",
    "title": "The Landing"
   },
   {
@@ -9439,13 +9283,14 @@
   {
    "file": "73_winding.js",
    "line": 149,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "windKeepEcho",
    "text": "You can carry two Echoes at a time. Which one should {b.n} replace? (The others stay in your collection.)",
    "alt": null,
+   "key": "asked",
    "title": "Two Echoes at once"
   },
   {
@@ -9485,13 +9330,14 @@
   {
    "file": "73_winding.js",
    "line": 156,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "windExit",
    "text": "Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.",
    "alt": null,
+   "key": "asked",
    "title": "Climb out?"
   },
   {
@@ -10588,13 +10434,14 @@
   {
    "file": "75_tutor.js",
    "line": 33,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "tutCrack",
    "text": "Out here nothing will move until you come back. Go down?",
-   "alt": null
+   "alt": null,
+   "key": "asked"
   },
   {
    "file": "75_tutor.js",
@@ -11728,7 +11575,7 @@
   {
    "file": "80_ui.js",
    "line": 143,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
@@ -11736,12 +11583,13 @@
    "text": "Anything since your last save is lost. The game saves itself when you rest and when you change places.",
    "alt": "80_ui.js:2",
    "how": "or",
+   "key": "asked",
    "title": "Quit to the title?"
   },
   {
    "file": "80_ui.js",
    "line": 143,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
@@ -11749,6 +11597,7 @@
    "text": "Anything since your last save is lost.",
    "alt": "80_ui.js:2",
    "how": "or",
+   "key": "asked",
    "title": "Quit to the title?"
   },
   {
@@ -18375,24 +18224,26 @@
   {
    "file": "90y_sunk.js",
    "line": 83,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "enterHolePrompt",
    "text": "Quiet down there. The storm has finally finished.",
-   "alt": null
+   "alt": null,
+   "key": "seen"
   },
   {
    "file": "90y_sunk.js",
    "line": 84,
-   "kind": "narr",
+   "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "enterHolePrompt",
    "text": "Rain is falling under the garden. It has been the same hour of rain since the last gardener left.",
    "alt": null,
+   "key": "asked",
    "title": "The Sunken Dial"
   },
   {
@@ -20045,7 +19896,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 186,
+   "line": 187,
    "kind": "line",
    "who": "sorrelm",
    "name": "Sorrel",
@@ -20056,111 +19907,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 187,
-   "kind": "line",
-   "who": "sorrelm",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Lid on, till it's black.",
-   "alt": "90zc_roots.js:3",
-   "how": "or"
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 187,
-   "kind": "line",
-   "who": "sorrelm",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Leave the small caps. They're still deciding what to be.",
-   "alt": "90zc_roots.js:3",
-   "how": "or"
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 188,
-   "kind": "line",
-   "who": "sorrelm",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Gate, or under?",
-   "alt": null
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 188,
-   "kind": "choice",
-   "who": "you",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Under",
-   "alt": null,
-   "in": "sorrelm"
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 188,
-   "kind": "choice",
-   "who": "you",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Gate",
-   "alt": null,
-   "in": "sorrelm"
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 189,
-   "kind": "line",
-   "who": "sorrelm",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Then you want a bowl. Lid on, till it's black.",
-   "alt": null
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 189,
-   "kind": "line",
-   "who": "sorrelm",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Bring it back.",
-   "alt": null
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 190,
-   "kind": "line",
-   "who": "sorrelm",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Fifty gold, or your teeth. I'd go under.",
-   "alt": null
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 190,
-   "kind": "choice",
-   "who": "you",
-   "name": "Sorrel",
-   "map": "roots",
-   "fn": "talk",
-   "text": "Under, then",
-   "alt": null,
-   "in": "sorrelm"
-  },
-  {
-   "file": "90zc_roots.js",
-   "line": 190,
+   "line": 186,
    "kind": "choice",
    "who": "you",
    "name": "Sorrel",
@@ -20172,7 +19919,111 @@
   },
   {
    "file": "90zc_roots.js",
+   "line": 188,
+   "kind": "line",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Lid on, till it's black.",
+   "alt": "90zc_roots.js:3",
+   "how": "or"
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 188,
+   "kind": "line",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Leave the small caps. They're still deciding what to be.",
+   "alt": "90zc_roots.js:3",
+   "how": "or"
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 189,
+   "kind": "line",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Gate, or under?",
+   "alt": null
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 189,
+   "kind": "choice",
+   "who": "you",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Under",
+   "alt": null,
+   "in": "sorrelm"
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 189,
+   "kind": "choice",
+   "who": "you",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Gate",
+   "alt": null,
+   "in": "sorrelm"
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 190,
+   "kind": "line",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Then you want a bowl. Lid on, till it's black.",
+   "alt": null
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 190,
+   "kind": "line",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Bring it back.",
+   "alt": null
+  },
+  {
+   "file": "90zc_roots.js",
    "line": 191,
+   "kind": "line",
+   "who": "sorrelm",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Fifty gold, or your teeth. I'd go under.",
+   "alt": null
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 191,
+   "kind": "choice",
+   "who": "you",
+   "name": "Sorrel",
+   "map": "roots",
+   "fn": "talk",
+   "text": "Under, then",
+   "alt": null,
+   "in": "sorrelm"
+  },
+  {
+   "file": "90zc_roots.js",
+   "line": 192,
    "kind": "line",
    "who": "rtsal",
    "name": "The salve woman",
@@ -20184,7 +20035,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 191,
+   "line": 192,
    "kind": "line",
    "who": "rtsal",
    "name": "The salve woman",
@@ -20196,7 +20047,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 192,
+   "line": 193,
    "kind": "line",
    "who": "rtoilm",
    "name": "The wick man",
@@ -20208,7 +20059,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 192,
+   "line": 193,
    "kind": "line",
    "who": "rtoilm",
    "name": "The wick man",
@@ -20220,7 +20071,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 193,
+   "line": 194,
    "kind": "line",
    "who": "rtcus",
    "name": "A customer",
@@ -20231,7 +20082,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 195,
+   "line": 196,
    "kind": "line",
    "who": "narr",
    "name": "A bear",
@@ -20243,7 +20094,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 197,
+   "line": 198,
    "kind": "line",
    "who": "mossroot",
    "name": "Moss",
@@ -20254,7 +20105,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 198,
+   "line": 199,
    "kind": "line",
    "who": "mossroot",
    "name": "Moss",
@@ -20265,7 +20116,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 198,
+   "line": 199,
    "kind": "choice",
    "who": "you",
    "name": "Moss",
@@ -20277,7 +20128,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 198,
+   "line": 199,
    "kind": "choice",
    "who": "you",
    "name": "Moss",
@@ -20289,7 +20140,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 199,
+   "line": 200,
    "kind": "line",
    "who": "mossroot",
    "name": "Moss",
@@ -20300,7 +20151,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 200,
+   "line": 201,
    "kind": "line",
    "who": "mossroot",
    "name": "Moss",
@@ -20311,7 +20162,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 204,
+   "line": 205,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -20323,7 +20174,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 204,
+   "line": 205,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -20335,7 +20186,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 204,
+   "line": 205,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -20346,7 +20197,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 204,
+   "line": 205,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -20358,7 +20209,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 204,
+   "line": 205,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -20370,7 +20221,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 204,
+   "line": 205,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -20381,7 +20232,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 205,
+   "line": 206,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20395,7 +20246,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 205,
+   "line": 206,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20409,7 +20260,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 216,
+   "line": 217,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20421,7 +20272,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 216,
+   "line": 217,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20434,7 +20285,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 215,
+   "line": 216,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20448,7 +20299,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 215,
+   "line": 216,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20462,7 +20313,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 217,
+   "line": 218,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20476,7 +20327,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 217,
+   "line": 218,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20490,7 +20341,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 217,
+   "line": 218,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20504,7 +20355,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 222,
+   "line": 223,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -20515,7 +20366,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 222,
+   "line": 223,
    "kind": "line",
    "who": "mossroot",
    "name": "Moss",
@@ -20526,7 +20377,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 229,
+   "line": 230,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -20537,7 +20388,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 229,
+   "line": 230,
    "kind": "line",
    "who": "mossroot",
    "name": "Moss",
@@ -20548,7 +20399,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 259,
+   "line": 260,
    "kind": "line",
    "who": "tock",
    "name": "Under the Keep",
@@ -20561,7 +20412,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 259,
+   "line": 260,
    "kind": "line",
    "who": "tock",
    "name": "Under the Keep",
@@ -20574,7 +20425,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 265,
+   "line": 266,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -20587,7 +20438,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 265,
+   "line": 266,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20599,7 +20450,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 265,
+   "line": 266,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20612,7 +20463,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 266,
+   "line": 267,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20624,7 +20475,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 266,
+   "line": 267,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20637,7 +20488,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 264,
+   "line": 265,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20651,7 +20502,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 264,
+   "line": 265,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20665,7 +20516,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 264,
+   "line": 265,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20679,7 +20530,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 264,
+   "line": 265,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20693,7 +20544,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 274,
+   "line": 275,
    "kind": "narr",
    "who": "narr",
    "name": "The Old Laundry",
@@ -20705,7 +20556,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 277,
+   "line": 278,
    "kind": "line",
    "who": "rtsleep",
    "name": "A conscript",
@@ -20717,7 +20568,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 277,
+   "line": 278,
    "kind": "line",
    "who": "rtsleep",
    "name": "A conscript",
@@ -20729,7 +20580,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 278,
+   "line": 279,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20741,7 +20592,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 278,
+   "line": 279,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20754,7 +20605,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 278,
+   "line": 279,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20767,7 +20618,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 279,
+   "line": 280,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20780,7 +20631,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 280,
+   "line": 281,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20793,7 +20644,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 281,
+   "line": 282,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20806,7 +20657,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 282,
+   "line": 283,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20819,7 +20670,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 283,
+   "line": 284,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20832,7 +20683,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 284,
+   "line": 285,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20845,7 +20696,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 293,
+   "line": 294,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20859,7 +20710,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 293,
+   "line": 294,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20873,7 +20724,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 296,
+   "line": 297,
    "kind": "line",
    "who": "snag",
    "name": null,
@@ -20884,7 +20735,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 296,
+   "line": 297,
    "kind": "line",
    "who": "snag",
    "name": null,
@@ -20895,7 +20746,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 299,
+   "line": 300,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -20908,7 +20759,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 300,
+   "line": 301,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -22688,6 +22539,61 @@
   },
   {
    "file": "90ze_lantern.js",
+   "line": 143,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "lnNellTalk",
+   "text": "Tobin",
+   "alt": null
+  },
+  {
+   "file": "90ze_lantern.js",
+   "line": 143,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "lnNellTalk",
+   "text": "Ashlow",
+   "alt": null
+  },
+  {
+   "file": "90ze_lantern.js",
+   "line": 143,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "lnNellTalk",
+   "text": "Grell",
+   "alt": null
+  },
+  {
+   "file": "90ze_lantern.js",
+   "line": 143,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "lnNellTalk",
+   "text": "I will.",
+   "alt": null
+  },
+  {
+   "file": "90ze_lantern.js",
+   "line": 143,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "lnNellTalk",
+   "text": "Not yet",
+   "alt": null
+  },
+  {
+   "file": "90ze_lantern.js",
    "line": 145,
    "kind": "line",
    "who": "lnnell",
@@ -22998,7 +22904,7 @@
   },
   {
    "file": "90ze_lantern.js",
-   "line": 218,
+   "line": 217,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -23010,7 +22916,7 @@
   },
   {
    "file": "90ze_lantern.js",
-   "line": 218,
+   "line": 217,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -23022,7 +22928,7 @@
   },
   {
    "file": "90ze_lantern.js",
-   "line": 218,
+   "line": 217,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -23034,7 +22940,7 @@
   },
   {
    "file": "90ze_lantern.js",
-   "line": 219,
+   "line": 218,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -24178,18 +24084,6 @@
    "alt": null
   },
   {
-   "file": "72_quests.js",
-   "line": 72,
-   "kind": "line",
-   "who": "pip|ashlow|moss|grell|tin",
-   "name": null,
-   "map": null,
-   "fn": "lanternNight",
-   "text": "Cheers!",
-   "alt": null,
-   "where": "party.slice(1).map()"
-  },
-  {
    "file": "75b_cart.js",
    "line": 68,
    "kind": "choice",
@@ -24346,18 +24240,6 @@
    "where": "skDown()"
   },
   {
-   "file": "90ze_lantern.js",
-   "line": 143,
-   "kind": "choice",
-   "who": "you",
-   "name": null,
-   "map": null,
-   "fn": "lnNellTalk",
-   "text": "I will.",
-   "alt": null,
-   "where": "o.push()"
-  },
-  {
    "file": "90zf_eye.js",
    "line": 146,
    "kind": "look",
@@ -24398,7 +24280,7 @@
   "narr": [
    {
     "file": "65_dialog.js",
-    "line": 26,
+    "line": 28,
     "names": [
      ""
     ],
@@ -24406,7 +24288,7 @@
    },
    {
     "file": "65_dialog.js",
-    "line": 29,
+    "line": 31,
     "names": [],
     "map": null
    },
@@ -24430,7 +24312,7 @@
   "tock": [
    {
     "file": "65_dialog.js",
-    "line": 27,
+    "line": 29,
     "names": [
      "Inch"
     ],
@@ -24500,7 +24382,7 @@
   "fennel": [
    {
     "file": "71_npcs.js",
-    "line": 58,
+    "line": 60,
     "names": [
      "Fennel the Trader"
     ],
@@ -24510,7 +24392,7 @@
   "snout": [
    {
     "file": "71_npcs.js",
-    "line": 65,
+    "line": 67,
     "names": [
      "Snout"
     ],
@@ -24520,7 +24402,7 @@
   "pebble": [
    {
     "file": "71_npcs.js",
-    "line": 70,
+    "line": 72,
     "names": [
      "Pebble"
     ],
@@ -24530,7 +24412,7 @@
   "wick": [
    {
     "file": "71_npcs.js",
-    "line": 77,
+    "line": 79,
     "names": [
      "Old Wick"
     ],
@@ -24540,7 +24422,7 @@
   "dimble": [
    {
     "file": "71_npcs.js",
-    "line": 78,
+    "line": 80,
     "names": [
      "Dimble"
     ],
@@ -24550,7 +24432,7 @@
   "marigold": [
    {
     "file": "71_npcs.js",
-    "line": 81,
+    "line": 83,
     "names": [
      "Marigold"
     ],
@@ -24560,7 +24442,7 @@
   "tin": [
    {
     "file": "71_npcs.js",
-    "line": 89,
+    "line": 91,
     "names": [
      "Professor Tinwhistle"
     ],
@@ -24570,7 +24452,7 @@
   "ashlow": [
    {
     "file": "71_npcs.js",
-    "line": 104,
+    "line": 106,
     "names": [
      "Sister Ashlow"
     ],
@@ -24588,7 +24470,7 @@
   "turnip": [
    {
     "file": "71_npcs.js",
-    "line": 110,
+    "line": 112,
     "names": [
      "Turnip the Goat"
     ],
@@ -24606,7 +24488,7 @@
   "turnip2": [
    {
     "file": "71_npcs.js",
-    "line": 114,
+    "line": 116,
     "names": [
      "Turnip the Goat"
     ],
@@ -24616,7 +24498,7 @@
   "rosecap": [
    {
     "file": "71_npcs.js",
-    "line": 118,
+    "line": 120,
     "names": [
      "Mother Rosecap"
     ],
@@ -24626,7 +24508,7 @@
   "moss": [
    {
     "file": "71_npcs.js",
-    "line": 125,
+    "line": 127,
     "names": [
      "Moss"
     ],
@@ -24636,7 +24518,7 @@
   "grell": [
    {
     "file": "71_npcs.js",
-    "line": 131,
+    "line": 133,
     "names": [
      "Grell"
     ],
@@ -24654,7 +24536,7 @@
   "lark": [
    {
     "file": "71_npcs.js",
-    "line": 137,
+    "line": 139,
     "names": [
      "Lark"
     ],
@@ -24664,7 +24546,7 @@
   "quill": [
    {
     "file": "71_npcs.js",
-    "line": 140,
+    "line": 142,
     "names": [
      "Quill"
     ],
@@ -24674,7 +24556,7 @@
   "tess": [
    {
     "file": "71_npcs.js",
-    "line": 142,
+    "line": 144,
     "names": [
      "Tess Ratchet"
     ],
@@ -24684,7 +24566,7 @@
   "thorne": [
    {
     "file": "71_npcs.js",
-    "line": 144,
+    "line": 146,
     "names": [
      "Ser Thorne"
     ],
@@ -24694,7 +24576,7 @@
   "vale": [
    {
     "file": "71_npcs.js",
-    "line": 146,
+    "line": 148,
     "names": [
      "Vale"
     ],
@@ -24704,7 +24586,7 @@
   "sorrel": [
    {
     "file": "71_npcs.js",
-    "line": 148,
+    "line": 150,
     "names": [
      "Sorrel"
     ],
@@ -25042,7 +24924,7 @@
   "rtsal": [
    {
     "file": "90zc_roots.js",
-    "line": 191,
+    "line": 192,
     "names": [
      "The salve woman"
     ],
@@ -25052,7 +24934,7 @@
   "rtoilm": [
    {
     "file": "90zc_roots.js",
-    "line": 192,
+    "line": 193,
     "names": [
      "The wick man"
     ],
@@ -25062,7 +24944,7 @@
   "rtcus": [
    {
     "file": "90zc_roots.js",
-    "line": 193,
+    "line": 194,
     "names": [
      "A customer"
     ],
@@ -25072,7 +24954,7 @@
   "mossbear": [
    {
     "file": "90zc_roots.js",
-    "line": 195,
+    "line": 196,
     "names": [
      "A bear"
     ],
@@ -25082,7 +24964,7 @@
   "mossroot": [
    {
     "file": "90zc_roots.js",
-    "line": 196,
+    "line": 197,
     "names": [
      "Moss"
     ],
@@ -25092,7 +24974,7 @@
   "rtsleep": [
    {
     "file": "90zc_roots.js",
-    "line": 277,
+    "line": 278,
     "names": [
      "A conscript"
     ],
@@ -27242,7 +27124,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 40,
+   "line": 58,
    "where": "fn shopLabel",
    "ui": false,
    "text": "(you have",
@@ -27251,7 +27133,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 57,
+   "line": 75,
    "where": ".n",
    "ui": true,
    "text": "Champion on the Petal Road",
@@ -27260,7 +27142,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 58,
+   "line": 76,
    "where": ".n",
    "ui": true,
    "text": "Champion in Petalfall Grove",
@@ -27269,7 +27151,7 @@
   },
   {
    "file": "65_dialog.js",
-   "line": 59,
+   "line": 77,
    "where": ".n",
    "ui": true,
    "text": "Champion of the Capwood",
@@ -27728,7 +27610,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 58,
+   "line": 60,
    "where": ".name",
    "ui": true,
    "text": "Fennel the Trader",
@@ -27737,7 +27619,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 77,
+   "line": 79,
    "where": ".name",
    "ui": true,
    "text": "Old Wick",
@@ -27746,7 +27628,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 104,
+   "line": 106,
    "where": ".name",
    "ui": true,
    "text": "Sister Ashlow",
@@ -27755,7 +27637,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 110,
+   "line": 112,
    "where": ".name",
    "ui": true,
    "text": "Turnip the Goat",
@@ -27764,7 +27646,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 114,
+   "line": 116,
    "where": ".name",
    "ui": true,
    "text": "Turnip the Goat",
@@ -27773,7 +27655,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 115,
+   "line": 117,
    "where": ".name",
    "ui": true,
    "text": "Sleeping Stone",
@@ -27782,7 +27664,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 118,
+   "line": 120,
    "where": ".name",
    "ui": true,
    "text": "Mother Rosecap",
@@ -27791,7 +27673,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 142,
+   "line": 144,
    "where": ".name",
    "ui": true,
    "text": "Tess Ratchet",
@@ -27800,7 +27682,7 @@
   },
   {
    "file": "71_npcs.js",
-   "line": 144,
+   "line": 146,
    "where": ".name",
    "ui": true,
    "text": "Ser Thorne",
@@ -27854,7 +27736,7 @@
   },
   {
    "file": "72_quests.js",
-   "line": 44,
+   "line": 39,
    "where": ".name",
    "ui": true,
    "text": "Baron Verek Mudgrin",
@@ -33506,7 +33388,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 191,
+   "line": 192,
    "where": ".name",
    "ui": true,
    "text": "The salve woman",
@@ -33515,7 +33397,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 192,
+   "line": 193,
    "where": ".name",
    "ui": true,
    "text": "The wick man",
@@ -33524,7 +33406,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 204,
+   "line": 205,
    "where": ".n",
    "ui": true,
    "text": "Under the Roots",
@@ -33533,7 +33415,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 215,
+   "line": 216,
    "where": ".n",
    "ui": true,
    "text": "A Fallen Root",
@@ -33542,7 +33424,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 216,
+   "line": 217,
    "where": ".n",
    "ui": true,
    "text": "Take the other end",
@@ -33551,7 +33433,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 253,
+   "line": 254,
    "where": ".name",
    "ui": true,
    "text": "Under the Keep",
@@ -33560,7 +33442,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 253,
+   "line": 254,
    "where": ".sub",
    "ui": true,
    "text": "Where the stream used to go",
@@ -33569,7 +33451,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 264,
+   "line": 265,
    "where": ".n",
    "ui": true,
    "text": "The Back Wall",
@@ -33578,7 +33460,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 265,
+   "line": 266,
    "where": ".n",
    "ui": true,
    "text": "Pull out the cloth",
@@ -33587,7 +33469,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 266,
+   "line": 267,
    "where": ".n",
    "ui": true,
    "text": "Crawl through",
@@ -33596,7 +33478,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 269,
+   "line": 270,
    "where": ".name",
    "ui": true,
    "text": "The Old Laundry",
@@ -33605,7 +33487,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 269,
+   "line": 270,
    "where": ".sub",
    "ui": true,
    "text": "Nobody has washed here since the stream went",
@@ -33614,7 +33496,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 278,
+   "line": 279,
    "where": ".n",
    "ui": true,
    "text": "The Stone Sink",
@@ -33623,7 +33505,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 278,
+   "line": 279,
    "where": ".n",
    "ui": true,
    "text": "Go back down",
@@ -33632,7 +33514,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 279,
+   "line": 280,
    "where": ".n",
    "ui": true,
    "text": "The Soap Shelf",
@@ -33641,7 +33523,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 280,
+   "line": 281,
    "where": ".n",
    "ui": true,
    "text": "The Copper",
@@ -33650,7 +33532,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 281,
+   "line": 282,
    "where": ".n",
    "ui": true,
    "text": "A Line of Sheets",
@@ -33659,7 +33541,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 282,
+   "line": 283,
    "where": ".n",
    "ui": true,
    "text": "A Laundry Basket",
@@ -33668,7 +33550,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 283,
+   "line": 284,
    "where": ".n",
    "ui": true,
    "text": "The Mangle",
@@ -33677,7 +33559,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 284,
+   "line": 285,
    "where": ".n",
    "ui": true,
    "text": "Wash Tubs",
@@ -33686,7 +33568,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 293,
+   "line": 294,
    "where": ".n",
    "ui": true,
    "text": "The Laundry Hatch",
@@ -33695,7 +33577,7 @@
   },
   {
    "file": "90zc_roots.js",
-   "line": 299,
+   "line": 300,
    "where": ".n",
    "ui": true,
    "text": "Fallen Stone",

@@ -54,11 +54,12 @@ TEXT = ('look', 'journal', 'card', 'sys', 'desc')
 KIND = {'look': 'What he sees when he looks at things', 'journal': 'The journal', 'card': 'Cards: the big words across the screen',
         'sys': 'Notes and refusals: the small words the game says', 'desc': 'Descriptions: abilities, jobs, gear, monsters, Knot gifts'}
 
-# the old story is still in the code in a few places. Later files replace these functions, so the words are never said.
+# Words still in the code that a later file replaces, so they are never said: (file, function, first line, last line).
+# None now: the first keep fight and the first Lantern Night were taken out of 72_quests.js on 25 Dec 2026.
+DEAD = []
 def dead(l):
-    if l['file'] != '72_quests.js': return False
     fn = l.get('fn', '').split('>')[0]
-    return fn == 'lanternNight' or fn == 'baronUndo' or (fn == 'bossIntro' and l['line'] >= 40) or (fn == 'bossDown' and l['line'] >= 48)
+    return any(l['file'] == f and fn == n and a <= l['line'] <= b for f, n, a, b in DEAD)
 
 # ---------------------------------------------------------------- who is who
 BYID, PAT = {}, []
@@ -85,6 +86,8 @@ def md(t): return t.replace('|', '\\|').replace('<', '&lt;').replace('\n', ' ')
 FILES = sorted({l['file'] for l in LINES})
 for n, l in enumerate(LINES): l['_n'] = n
 order = lambda l: (l['file'], l['line'], l['_n'])
+import voice as VOICE
+WM = VOICE.who_map(CAST)          # speaker id -> voice, exactly as tools/voice.py build gives it to the game
 HAVE = {plain(v['text']) for v in VSCRIPT}
 CLIPS = {v['key'] for v in VSCRIPT if os.path.exists(J('voice', v['voice'], v['key'] + '.mp3'))}
 
@@ -109,6 +112,7 @@ def bullets(ls):
         elif l['who'] == 'narr' and k in ('narr', 'line', 'other'): out.append('- *%s*' % t)
         else:
             tag = {'pass': ' *(in passing)*', 'tip': ' *(a note on screen)*'}.get(k, '')
+            if l['file'] == '65_dialog.js' and l.get('key') in VENDK: tag = ' *(%s)*' % VENDK[l['key']]
             out.append('- **%s**%s: %s' % (md(name_of(l)), tag, t))
         last = l
     return out
@@ -141,7 +145,7 @@ def spoken():
             for n, g in groups.items(): o += ['', '#### ' + n] + bullets(g)
         else: o += bullets(ls)
     d = sorted([l for l in LINES if dead(l) and l['kind'] in SPOKEN], key=order)
-    o += ['', '## Left over: in the code, never said', '', 'The first version of the keep fight and of Lantern Night. Later files replace these functions whole. %d lines.' % len(d), ''] + bullets(d)
+    if d: o += ['', '## Left over: in the code, never said', '', 'Later files replace these functions whole. %d lines.' % len(d), ''] + bullets(d)
     rest = sorted([l for l in LINES if l['file'] not in PLACED and l['kind'] in SPOKEN], key=order)
     if rest: o += ['', '## Elsewhere in the code', ''] + bullets(rest)
     return write('ACT1_SPOKEN.md', o)
@@ -177,6 +181,9 @@ ROLE = ['narration', 'main', 'companion', 'antagonist', 'boss', 'vendor', 'quest
 ROLEN = {'narration': 'Narration', 'main': 'Main', 'companion': 'Companion', 'antagonist': 'Antagonist', 'boss': 'Boss', 'vendor': 'Vendor',
          'quest': 'Quest giver', 'hero': 'The hero', 'background': 'Background', 'object': 'A thing'}
 SAYV = {'done': 'yes, recorded', 'yes': 'yes', 'no': 'text', 'blocked': 'text (a child)', 'decide': '**to decide**', 'as': "yes, in the companion's voice"}
+def sayv(p): return 'yes, in the voice of `%s`' % p['voice'] if p['voiced'] == 'as' and p.get('voice') else SAYV[p['voiced']]
+# when a seller says it (the keys of VEND in src/65_dialog.js)
+VENDK = {'back': 'when he comes back', 'ok': 'after a sale', 'no': 'not enough gold', 'bye': 'called after him as he goes', 'morn': 'when he wakes in the morning', 'eve': 'when she wakes him at evening'}
 
 def cast():
     rows = roster()
@@ -189,7 +196,7 @@ def cast():
         v = p['voice']
         st = CAST['voices'].get(v, {}).get('status') if v else None
         voice = ('`%s` (%s)' % (v, st or '?')) if v else ('**none yet**' if p['voiced'] == 'yes' else '')
-        o.append('| %s | %s | %s | %s | %d | %s | %s | %s |' % (md(p['name']), ROLEN[p['role']], SAYV[p['voiced']], voice, n, c or '', ', '.join(maps[:4]), md(p['note'])))
+        o.append('| %s | %s | %s | %s | %d | %s | %s | %s |' % (md(p['name']), ROLEN[p['role']], sayv(p), voice, n, c or '', ', '.join(maps[:4]), md(p['note'])))
         if p['voiced'] in ('yes', 'as'): tot['lines'] += n; tot['ch'] += c; tot['have' if v else 'need'] += c; tot['nv' if v else 'nn'] += 1
     o += ['', 'The hero\'s count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.', '',
           '**To voice in Act I: %d lines, %d characters.** %d characters belong to the %d voices already designed; %d characters belong to %d people who have no voice yet.'
@@ -288,31 +295,32 @@ def gaps(tot, stat, sg):
     o += ['- `%s:%d` (%s): %s' % (l['file'], l['line'], l['kind'], md(l['text'])) for l in hits]
     d = [l for l in LINES if dead(l)]
     o += ['', '## 3. Lines in the code that are never said', '',
-          '%d entries in `src/72_quests.js`: the first keep fight and the first Lantern Night. `90zd_keep.js` and `90ze_lantern.js` replace them. They are listed at the end of `ACT1_SPOKEN.md`.' % len(d), '']
+          ('%d entries. They are listed at the end of `ACT1_SPOKEN.md`.' % len(d)) if d else 'None. The first keep fight and the first Lantern Night (31 entries in `src/72_quests.js`) were taken out on 25 Dec 2026.', '']
     # speakers nobody has classed, and voices that do not know all their ids
     un = sorted({w for l in LINES if l['kind'] in SPOKEN for w in l['who'].split('|') if not person(w)})
     o += ['## 4. Speakers', '', 'Speaker ids in the code with no entry in `script/people.json`: %s.' % (', '.join('`%s`' % u for u in un) or 'none'), '']
     miss = []
     for p in PEOPLE['people']:
-        if p['voice'] and p['voice'] in CAST['voices']:
-            ids = set(CAST['voices'][p['voice']].get('ids', []))
-            m = [i for i in p['ids'] if '*' not in i and i not in ids]
+        if p['voice'] and p['voice'] in CAST['voices'] and p['voiced'] in ('yes', 'as'):
+            m = [i for i in p['ids'] if '*' not in i and WM.get(i) != p['voice']]
             if m: miss.append('%s: %s' % (p['name'], ', '.join('`%s`' % i for i in m)))
-    o += ['Ids a voice in `voice/cast.json` does not know yet, so those lines would be silent: ' + ('; '.join(miss) or 'none') + '.', '']
+    o += ['Speaker ids the game would not find a voice for, though the roster gives them one: ' + ('; '.join(miss) or 'none') + '. (The game\'s list of who has which voice is made from the roster by `tools/voice.py build`.)', '']
     need = sorted([r for r in roster() if r[0]['voiced'] == 'yes' and not r[0]['voice']], key=lambda r: -r[2])
     o += ['## 5. Voiced by the rule, no voice yet', '', '| Who | Part | Lines | Characters |', '|---|---|---:|---:|']
     o += ['| %s | %s | %d | %d |' % (p['name'], ROLEN[p['role']], n, c) for p, n, c, _ in need]
     dec = [r for r in roster() if r[0]['voiced'] == 'decide']
     o += ['', '## 6. To decide: voiced or text', '', '| Who | Lines | Characters | Why it is a question |', '|---|---:|---:|---|']
-    o += ['| %s | %d | %d | %s |' % (p['name'], n, c, md(p['note'])) for p, n, c, _ in dec]
+    o += ['| %s | %d | %d | %s |' % (p['name'], n, c, md(p['note'])) for p, n, c, _ in dec] or ['| nobody | | | Settled 25 Dec 2026: see the notes in `CAST.md`. |']
     # vendors: what a shop has to say
-    o += ['', '## 7. Vendors: what each one says', '', '| Vendor | Lines | Sells | What is there |', '|---|---:|---|---|']
+    o += ['', '## 7. Vendors: what each one says around a sale', '', '| Vendor | Lines | Sells | Coming back | After a sale | Not enough gold | Called after him |', '|---|---:|---|---|---|---|---|']
     for p, n, c, _ in roster():
         if p['role'] != 'vendor': continue
-        ls = [l for l in LINES if l['kind'] == 'line' and p in people_of(l)]
-        shop = any('shop' in (l.get('fn') or '') or 'Take a look' in l['text'] or 'gold' in l['text'].lower() for l in ls)
-        o.append('| %s | %d | %s | %s |' % (p['name'], n, 'yes' if shop else 'no', md('; '.join(l['text'][:60] for l in ls[:3]))))
-    o += ['', 'No vendor has a line for: thanks after a sale, not enough gold, nothing left, or goodbye. The game says those in small notes (`ACT1_TEXT.md`, notes and refusals).', '']
+        ls = [l for l in LINES if l['kind'] in ('line', 'pass') and p in people_of(l)]
+        vk = {l['key']: l['text'] for l in ls if l['file'] == '65_dialog.js' and l.get('key') in VENDK}
+        shop = bool(vk.get('ok'))
+        cell = lambda *ks: md('; '.join(vk[k] for k in ks if k in vk)) or '—'
+        o.append('| %s | %d | %s | %s | %s | %s | %s |' % (p['name'], n, 'yes' if shop else 'no', cell('back'), cell('ok', 'morn', 'eve'), cell('no'), cell('bye')))
+    o += ['', 'Marigold\'s beds are free, so in place of a sale she has what she says when he wakes. Sorrel lends her bowl and sells nothing. The salve woman and the wick man sell nothing yet and stay text.', '']
     # later acts
     o += ['## 8. Chapter by chapter: lines given, and kinds of line to write', '', 'C01 to C05 are built, so their last column is mostly written already; it is there to check the script against. From C06 on it is the work ahead.', '', '| Chapter | Sections | People who speak | Lines given | Kinds of line still to write |', '|---|---:|---:|---:|---:|']
     T = collections.Counter()

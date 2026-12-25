@@ -212,8 +212,7 @@ function lnFrame(dt){{const want=cutscene==='ln'&&LNS.pm&&cur&&cur.id==='town'?.
 // a puppet shows the picture its part of the story calls for
 LNPUP.forEach((k,i)=>{const d=NPCS.find(q=>q.id==='lnp'+i);d.spr=()=>{const n=LNS.pup&&LNS.pup[i];return lnPup(k==='sea'&&LNS.pm==='list'?'sea1':k,n&&n.pim||'')}});
 
-// ---------- the old feast is replaced ----------
-lanternNight=function(){};
+// ---------- the journal: the night's two steps ----------
 {const st=QUESTS.main.st,i=st.findIndex(s=>typeof s.t==='string'&&/Lantern Night/.test(s.t));
  if(i>=0)st.splice(i,1,{t:()=>!flags.lnBath?'King Grubnose is offering a reward.':!flags.scenery?'Lantern Night. Nell is on the green, south of the well.':'Lantern Night. Sit down for the show.',auto:()=>!!flags.lnShow||!!flags.feast_done},
    {t:'Take the lantern up to the clock tower. No hurry.',auto:()=>!!flags.feast_done})}

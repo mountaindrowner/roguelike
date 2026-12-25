@@ -51,14 +51,16 @@ const NPCS=[
   return{start:'a',a:{t:pick(['It\'s still going in the trough. I checked.','I made rolls. They\'re a bit tight.']),o:[['Want to come along?','j'],['Goodbye',null]]},j:{t:'I\'ll get my coat. And something that explodes.',do:tbJoin}}}},
 
 {id:'bramble',name:'Bramble',map:'town',x:32,y:20,spr:()=>S.gob[0],wander:1,talk(){
-  return{start:'a',a:{t:'Hungry? Course you are.',o:[['A bowl of stew for everyone (5 gold): heals the party','s',()=>inv.gold>=5],['Potions?','shop'],['Goodbye',null]]},
+  const o=[['A bowl of stew for everyone (5 gold): heals the party',()=>inv.gold>=5?'s':'no'],['Potions?','shop'],['Goodbye',()=>vendBye('bramble')]];
+  return{start:'a',a:{t:vendBack('bramble')?pick(['Hungry? Course you are.',VEND.bramble.back]):'Hungry? Course you are.',o},
    s:{t:'Eat. EAT. You look like a ghost. A ghost who fights things.',do:()=>{inv.gold-=5;for(const h of party){h.down=false;h.hp=h.max}SFX.heal();log('The party eats. Everyone is healed.','#9aff9a')}},
-   shop:shopNode('a',[['pot',15],['capcap',4]],'My potions. Capcap base, petal finish. Better than Fennel\'s. Don\'t tell Fennel.')}}},
+   no:{t:VEND.bramble.no,tail:shopGold,o},
+   shop:shopNode('a',[['pot',15],['capcap',4]],'My potions. Capcap base, petal finish. Better than Fennel\'s. Don\'t tell Fennel.','bramble')}}},
 
 {id:'fennel',name:'Fennel the Trader',map:'town',x:19,y:18,spr:()=>S.gob[4],still:1,talk(){
   const wares=[['pot',20],['flask',25],['blink',30],['thunder',30],[gearPick('w',1),18],['padded',22],['luckycap',35]];if(Q('main')>=4)wares.push([gearPick('w',2),65]);if(flags.baron_met||flags.grub_awake)wares.push([gearPick('a',2),70]);
-  return{start:'a',a:{t:pick(['Fennel\'s Far-Flung Goods! Cursed or not, coin is coin.','Ah, a walker! Walkers buy things. Statues never do.','Everything is fragile. Everything is a bargain.']),o:[['Buy','shop'],['Sell materials','sell'],['Heard any rumours?','r'],['Goodbye',null]]},
-   shop:shopNode('a',wares,'Take a look. Equip gear from the party screen (press I).'),
+  return{start:'a',a:{t:vendBack('fennel')?pick(['Ah, a walker! Walkers buy things. Statues never do.','Everything is fragile. Everything is a bargain.',VEND.fennel.back]):'Fennel\'s Far-Flung Goods! Cursed or not, coin is coin.',o:[['Buy','shop'],['Sell materials','sell'],['Heard any rumours?','r'],['Goodbye',()=>vendBye('fennel')]]},
+   shop:shopNode('a',wares,'Take a look.','fennel'),
    sell:{t:'Petals, scrap, ore, capcaps. I buy it all, at a fair price for me.',o:[...Object.keys(MAT).map(k=>[()=>'Sell 1 '+MAT[k][0]+' (have '+(inv.mat[k]||0)+') · '+(k==='wisp'?8:k==='ore'?5:3)+' gold',()=>{if(!has(k,1)){SFX.deny();return'sell'}inv.mat[k]--;const g=k==='wisp'?8:k==='ore'?5:3;inv.gold+=g;SFX.coin(1);return'sell'},()=>has(k,1)]),['Done','a']]},
    r:{t:()=>pick(['They say Verek Mudgrin can take back a punch. Hit him with something small first, I say.','The Capwood rot is spreading. Grey mushrooms, grey frogs. Grey ME, if it gets to my tent.','Wolves in the Grove travel in packs. Wake one, wake them all.','Dunnet the miller hasn\'t slept in a week. Rats, he says. I say he drinks too much tea.','There\'s a Champion bandit on the Petal Road. Glowing gold, can\'t miss him. The notice board has a bounty on him.']),go:'a'}}}},
 
@@ -79,16 +81,16 @@ const NPCS=[
 
 // ---------------- the inn ----------------
 {id:'marigold',name:'Marigold',map:'inn',x:13,y:4,spr:()=>S.gob[4],wander:1,talk(){
-  return{start:'a',a:{t:pick(['Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.','Sit by the fire, love. Watch it move. It\'s good for you.','Stew\'s Bramble\'s. Complaints are also Bramble\'s.']),
-   o:[['Sleep until morning','sl'],['Rest until evening','ev',()=>{const h=(minuteOf()%1440)/60;return h>=6&&h<19}],['Change who travels with you','sw',()=>inv.bench.length||party.length>2],['Train: jobs and loadout','jb'],['Any news?','n'],['Goodbye',null]]},
-   sl:{t:'Sleep well. The Turn-Stone drinks from your rest, they say. Mine\'s just a pebble, but it\'s a very well-rested pebble.',do:()=>{dlg.after=()=>sleep()}},
-   ev:{t:'Put your feet up. I\'ll wake you when the lanterns are lit.',do:()=>{dlg.after=()=>restUntil(20)}},
+  return{start:'a',a:{t:vendBack('marigold')?pick(['Sit by the fire, love. Watch it move. It\'s good for you.','Stew\'s Bramble\'s. Complaints are also Bramble\'s.',VEND.marigold.back]):'Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.',
+   o:[['Sleep until morning','sl'],['Rest until evening','ev',()=>{const h=(minuteOf()%1440)/60;return h>=6&&h<19}],['Change who travels with you','sw',()=>inv.bench.length||party.length>2],['Train: jobs and loadout','jb'],['Any news?','n'],['Goodbye',()=>vendBye('marigold')]]},
+   sl:{t:'Sleep well. The Turn-Stone drinks from your rest, they say. Mine\'s just a pebble, but it\'s a very well-rested pebble.',do:()=>{dlg.after=()=>{sleep();vendWake('marigold','morn')}}},
+   ev:{t:'Put your feet up. I\'ll wake you when the lanterns are lit.',do:()=>{dlg.after=()=>{restUntil(20);vendWake('marigold','eve')}}},
    n:{t:()=>newsLine(),go:'a'},
    jb:{t:'Half the guests here used to be somebody. Pull up a chair and learn a thing or two. Forty gold buys you a new trade.',do:()=>{dlg.after=()=>openPanel('jobs')}},
    sw:swapNode('a')}}},
 {id:'tin',name:'Professor Tinwhistle',map:'inn',x:4,y:6,when:()=>!flags.joined_tin,spr:()=>look('gnome'),still:1,talk(){
   const lore=[['What is the Turn?','t1'],['Who are the Unbound?','t2'],['Why do people go Still?','t3']];
-  const base={t1:{t:'When Cindermaw broke the Sun-Clock, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.',go:'a'},
+  const base={t1:{t:'When the Sun-Clock broke, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.',go:'a'},
    t2:{t:'Wind. Water. Fire. Wisps. Things that were never really alive never learned to wait. They still move in real time. Look at a lantern flame: it doesn\'t care whose turn it is.',go:'a'},
    t3:{t:'A turn is a kind of... will. Wanting the next thing. Stop wanting, and you stop taking turns, and the stone comes. Or somebody can steal your turns. That\'s worse. That\'s what\'s happening here, I think.',go:'a'}};
   if(Q('tin')<0)return Object.assign({start:'a',a:{t:'You MOVE! Of course you do. Turnbearers always do. Professor Tinwhistle, chronologist. I study time. Well. What\'s left of it.',o:[...lore,['Can I help with your studies?','q'],['Goodbye',null]]},

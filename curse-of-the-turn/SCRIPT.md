@@ -14,9 +14,10 @@ Last counted: 2026-12-25.
 | `script/CAST.md` | Everyone who speaks in the game (part, voiced or not, which voice, how much they say), then everyone in the story across all four acts. | `tools/script.py` |
 | `script/STORY_LINES.md` | `STORY.md` section by section: where, who speaks, what happens, every line the story writes out word for word, and what is still to write. For Act I each line is checked against the game. | `tools/script.py` |
 | `script/GAPS.md` | What comes up when the game and the story are laid side by side. | `tools/script.py` |
-| `script/lines.json` | The game's text as data: 2,013 entries with file, line, kind and speaker. | `node tools/lines.js` |
+| `script/lines.json` | The game's text as data: 2,000 entries with file, line, kind and speaker. | `node tools/lines.js` |
 | `script/story.json` | The story's 237 quoted lines as data, with speaker, cast, beats and needs for each section. | by hand, from `STORY.md` |
-| `script/people.json` | Who each speaker id in the code is, the part they play, and whether they are voiced. | by hand |
+| `script/people.json` | Who each speaker id in the code is, the part they play, whether they are voiced, and in which voice. The game's voice table is made from it. | by hand |
+| `script/drafts/` | A chapter's lines, drafted for reading before the chapter is built. `C06.md` is the first. | by hand |
 | `voice/cast.json`, `voice/script.json` | The voices and the recording script. See `VOICES.md`. | `tools/voice.py` |
 
 ## Keeping it true
@@ -55,17 +56,17 @@ python3 tools/script.py                  # writes the five pages in script/
 
 **In the game (Act I, C01 to C05, and the prologue)**
 
-- 2,013 pieces of text.
-- Said: 826. That is 641 spoken lines, 143 lines of narration, 28 passing remarks, 14 notes from Inch.
-- The courier's choices: 180.
-- Read: 1,007. That is 469 for looking at things, 81 journal, 94 cards, 205 small notes, 158 descriptions.
-- 62 people and groups speak, under 110 ids in the code.
+- 2,000 pieces of text.
+- Said: 795. That is 628 spoken lines, 119 lines of narration, 34 passing remarks, 14 notes from Inch.
+- The courier's choices: 184.
+- Read: 1,021. That is 487 for looking at things, 81 journal, 92 cards, 203 small notes, 158 descriptions.
+- 62 people and groups speak, under 109 ids in the code.
 
 **To voice in Act I**
 
-- 656 lines, 39,574 characters. The narrator alone is 215 lines and 14,162 characters.
-- The seven voices being chosen now cover 25,036 characters.
-- Twenty people are voiced by the rule and have no voice yet: 14,538 characters. The longest are Ashlow, King Grubnose, Marigold, Tinwhistle, Tobin and Grell. The list is in `GAPS.md` section 5.
+- 659 lines, 38,667 characters. The narrator alone is 200 lines and 12,745 characters.
+- The seven voices being chosen now cover 23,688 characters.
+- Twenty-two people are voiced by the rule and have no voice yet: 14,979 characters. The longest are Ashlow, King Grubnose, Marigold, Tinwhistle, Tobin and Grell. The list is in `GAPS.md` section 5.
 - The recording script so far is Chapter 1 only: 77 lines, 4,075 characters, none recorded.
 - The eleven prologue lines of the man in the hood are recorded.
 
@@ -79,19 +80,17 @@ python3 tools/script.py                  # writes the five pages in script/
 
 1. **All 65 of the story's Act I lines are in the game**, word for word. A few are split across two or three lines.
 2. **Every line caught in the Chapter 1 playthrough is found by the code reader**, with the same speaker.
-3. **"Cindermaw" is still on screen in four places**: three things he can look at and one line of Tinwhistle's. The story's name is Rauth, and nobody in the Vale knows it in Act I.
-4. **31 lines in the code are never said.** They are the first version of the keep fight and of Lantern Night, in `src/72_quests.js`. Later files replace them.
-5. **Seven speaker ids were unknown to their voices** and would have been silent: four for the narrator, one for Nell, two for Bramble. Fixed in `voice/cast.json`.
-6. **No vendor says anything about a sale.** Thanks, not enough gold, and goodbye are small notes, not spoken lines.
-7. **Three sellers sell nothing yet**: the salve woman, the wick man, the girl selling breakfast.
+3. **"Cindermaw" was on screen in four places.** Gone. Act I never says who broke the Sun-Clock, and its first dragon is a drawing in C07. So Tinwhistle names nobody, and a dragon is only hearsay on the burnt tree. `DECISIONS.md`, "Nobody in Act I names the dragon".
+4. **31 lines in the code were never said**: the first keep fight and the first Lantern Night. Deleted.
+5. **Seven speaker ids were unknown to their voices** and would have been silent. Fixed, and the game's voice table is now made from the roster, so it cannot fall behind again.
+6. **No vendor said anything about a sale.** Bramble, Fennel, Marigold and Sorrel now each have a line for his coming back and one called after him; the two who sell have one for a sale and one for too little gold; Marigold has two for when he wakes. `GAPS.md` section 7 lists them.
+7. **Three sellers sell nothing yet**: the salve woman, the wick man, the girl selling breakfast. They stay text.
 8. **Five people who matter are children**, so they stay text: the girl on the step, the girl on the cart, Pebble, the onion children, the girl selling breakfast.
+9. **The narrator is not heard when the courier looks at a thing.** Only the story's narration is his. Signs, doors and questions are text.
+10. **The seven who sat on the line are settled.** Voiced: the eye over the tower (when Rauth speaks, in C07), Quill (from C12), and the story behind the puppet sheet (in the narrator's voice). Text: the Vale's crowd, Tobin's apprentice, the salve woman, the wick man.
 
 ## Waiting for a decision
 
-1. **The seven voices.** One preview each for the narrator, Inch, Nell, the driver, the watchman, Snout and Bramble.
-2. **Voiced or text**, for seven who sit on the line. They are in `GAPS.md` section 6: the eye over the tower (one word), Vale, Tobin's apprentice, Quill, the salve woman, the wick man, and the voice behind the puppet sheet.
-3. **"Cindermaw".** Proposed: in the Vale he is "the dragon" until the name Rauth is found in C07.
-4. **The 31 dead lines.** Proposed: delete them from the code.
-5. **Vendor lines.** Proposed: four short lines each for Bramble, Fennel, Marigold and Sorrel (welcome back, thanks, not enough, goodbye).
-6. **Is the narrator heard when he looks at things?** Proposed: no. It is 469 more entries, and silence there keeps the narrator for the story.
-7. **Order of recording.** Proposed: Chapter 1 first, as planned, then the rest of Act I one chapter at a time, designing each new voice when its chapter comes up.
+1. **The seven voices.** One preview each for the narrator, Inch, Nell, the driver, the watchman, Snout and Bramble. The page of previews has been sent.
+2. **The draft of C06**, `script/drafts/C06.md`: read it, change what is wrong, and say when it can be built.
+3. **Order of recording.** Proposed: Chapter 1 first, as planned, then the rest of Act I one chapter at a time, designing each new voice when its chapter comes up.

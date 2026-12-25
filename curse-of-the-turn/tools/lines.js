@@ -26,7 +26,7 @@ for(const F of files){F.consts={};
   walk.simple(F.ast,{ObjectExpression(n){const id=lit(prop(n,'id'));if(id&&prop(n,'talk'))people.add(id)},CallExpression(n){if(n.callee.type==='Identifier'&&['tlLine','swLine','cartNpc'].includes(n.callee.name)&&n.arguments[0]&&n.arguments[0].type==='Literal')people.add(n.arguments[0].value)}});
   // "const n=NPCS.find(q=>q.id==='x')": later lines hung on n belong to x
   F.found=[];const re=/\b(\w+)=NPCS\.find\(\w+=>\w+\.id===['"](\w+)['"]\)/g;let m;while((m=re.exec(F.src)))F.found.push({at:m.index,v:m[1],id:m[2]})}
-const out=[],left=[];
+const out=[],left=[],tails=new Set();
 // the names people go by, in capitals, as they appear on a note said in passing
 const NAMES=new Set(['INCH','THE DRIVER','THE GIRL','THE WATCHMAN']);
 for(const F of files){const re=/name:'([^']+)'/g;let m;while((m=re.exec(F.src)))if(/talk|spr:/.test(F.src.slice(m.index,m.index+400)))NAMES.add(m[1].replace(/\\/g,'').toUpperCase())}
@@ -83,7 +83,7 @@ for(const F of files){const f=F.f;const used=new Set();
       if(ks.length>=2&&ks.every(k=>people.has(k))&&!prop(n,'t')&&n.properties.every(p=>texts(p.value).some(texty)||!texts(p.value).length)&&n.properties.some(p=>texts(p.value).some(texty)))for(const p of n.properties){const ts=texts(p.value);if(ts.length){emit('line',p.key.name||p.key.value,ts,p,anc0);use(p.value)}}
       // what a thing says when it is looked at
       {const p=prop(n,'n'),v=lit(p);if(v&&/^"/.test(v)&&(prop(n,'f')||prop(n,'r'))){out.push({file:f,line:p.loc.start.line,kind:'choice',who:'you',name:null,map:null,fn:ctx(anc0).fn,text:v.replace(/"/g,''),alt:null});use(p.value)}}
-      for(const k of['d','say','no','stoneTxt','desc','lock','text']){const p=prop(n,k);if(p){const ts=texts(p.value).filter(texty);if(ts.length){const thing=!!prop(n,'acts')||k!=='d'||/interact|kitprops|rooms|maps/.test(f);emit(thing?'look':'desc',thing?'narr':'ui',ts,p,anc0,{key:k,of:lit(prop(n,'n'))||lit(prop(n,'name'))||(par&&par.type==='Property'?(par.key.name||par.key.value):null)});use(p.value)}}}}
+      if(!anc0.some(a=>a.type==='VariableDeclarator'&&a.id.type==='Identifier'&&a.id.name==='VEND'))for(const k of['d','say','no','stoneTxt','desc','lock','text']){const p=prop(n,k);if(p){const ts=texts(p.value).filter(texty);if(ts.length){const thing=!!prop(n,'acts')||k!=='d'||/interact|kitprops|rooms|maps/.test(f);emit(thing?'look':'desc',thing?'narr':'ui',ts,p,anc0,{key:k,of:lit(prop(n,'n'))||lit(prop(n,'name'))||(par&&par.type==='Property'?(par.key.name||par.key.value):null)});use(p.value)}}}}
     if(n.type==='ArrayExpression'&&n.elements.length>=2&&n.elements[0]&&n.elements[1]&&n.elements[0].type!=='SpreadElement'&&par&&(par.type==='ArrayExpression'||par.type==='ConditionalExpression'||par.type==='CallExpression'&&/push|unshift|story|Say$/.test(code(par.callee)))){
       // [who, what they say] in a list of lines
       const inO=anc.some(a=>a.type==='Property'&&(a.key.name==='o'||a.key.name==='acts'));const w=whoOf(n.elements[0]),ts=texts(n.elements[1]);
@@ -104,23 +104,28 @@ for(const F of files){const f=F.f;const used=new Set();
         if(who||texts(tx[0]).some(t=>/[.!?]$/.test(t))){for(const e of tx){emit(kind,who,texts(e),e,anc0,name?{name2:name}:null);use(e)}}}}
     if(n.type==='CallExpression'&&n.callee.type==='Identifier'){const a=n.arguments,nm=n.callee.name,T=i=>a[i]?texts(a[i]):[];
       const put=(kind,who,i,extra)=>{const ts=T(i);if(ts.some(wordy)){emit(kind,who,ts,n,anc0,extra);use(a[i])}};
-      if(nm==='tockSay')put('line','tock',0);else if(nm==='tockTip')put('tip','tock',0);else if(nm==='showLine')put('narr','narr',0);
+      if(nm==='tockSay')put('line','tock',0);else if(nm==='tockTip')put('tip','tock',0);else if(nm==='showLine')put('look','narr',0,{key:'seen'});
       else if(nm==='cartBark'){put('pass',whoOf(a[0])||'{'+code(a[0])+'}',1);use(a[0])}
       else if(nm==='cartSay'){const ts=a.flatMap(x=>texts(x));if(ts.some(wordy)){emit('line',null,ts,n,anc0);a.forEach(use)}}
       else if(nm==='toast'){const k=T(0);const sys=!k.length||!k.every(x=>NAMES.has(x.toUpperCase()));put(sys?'sys':'pass',sys?'sys':'toast:'+k.join('|'),1,sys?{key:'note',title:k[0]||'{'+code(a[0])+'}'}:null);use(a[0])}
-      else if(nm==='ask'){put('narr','narr',1,{title:T(0)[0]});use(a[0]);choices(a[2],anc0)}
+      else if(nm==='ask'){put('look','narr',1,{key:'asked',title:T(0)[0]});use(a[0]);choices(a[2],anc0)}
       else if(nm==='say')put('sys','sys',0,{key:'refusal'});else if(nm==='log')put('sys','sys',0,{key:'log'});
       else if(nm==='bigText'){put('card','card',0);put('card','card',2,{key:'sub'});put('card','card',3,{key:'kick'})}
       else if(nm==='ltSay')put('line',whoOf(a[1])||'???',0);
       else if(nm==='tlLine'){put('line',T(0)[0],5);use(a[0]);use(a[1])}else if(nm==='swLine'){put('line',T(0)[0],2);use(a[0]);use(a[1])}
       else if(nm==='shopNode')put('line',null,2,{key:'greet'});else if(nm==='reveal')put('look','narr',1);else if(nm==='outcome'){for(let i=0;i<a.length;i++)if(T(i).some(texty))put('look','narr',i,{key:'act'})}
       else if(nm==='ftext')put('sys','sys',2,{key:'float'})}
+    // the sellers' table: VEND={bramble:{back:'…',ok:'…',no:'…',bye:'…'}}. The last word is called after him, so it is said in passing.
+    if(n.type==='VariableDeclarator'&&n.id.type==='Identifier'&&n.id.name==='VEND'&&n.init&&n.init.type==='ObjectExpression')for(const p of n.init.properties)if(p.value.type==='ObjectExpression')for(const q of p.value.properties){
+      const ts=texts(q.value),k=q.key.name||q.key.value;if(ts.length){emit(['bye','morn','eve'].includes(k)?'pass':'line',p.key.name||p.key.value,ts,q,anc0,{key:k});use(q.value)}}
+    // words on a conversation card that nobody says: a count of gold
+    if(n.type==='Property'&&!n.computed&&n.key.name==='tail'){const g=n.value.type==='Identifier'?look(n.value.name,F):null,v=g?g.n:n.value,ts=texts(v,0,g?g.S:F).filter(t=>wordy(t)&&!tails.has(t));if(ts.length){ts.forEach(t=>tails.add(t));emit('sys','sys',ts,n,anc0,{key:'tail'});if(!g||g.S===F)use(v)}}
     // words put on a conversation after it is made: c.a.t='…', c.a.o=[…], a.o.push([…])
     if(n.type==='AssignmentExpression'&&n.left.type==='MemberExpression'&&!n.left.computed){const k=n.left.property.name;
       if(k==='t'){const ts=texts(n.right);if(ts.some(texty)){const q=/^(s|q|l)\b/.test(code(n.left));emit(q?'journal':'line',q?'journal':null,ts,n,anc0);use(n.right)}}
       else if(k==='o')choices(n.right,anc0);
       else if(['d','no','say'].includes(k)){const ts=texts(n.right).filter(texty);if(ts.length){emit('look','narr',ts,n,anc0,{key:k,of:code(n.left.object)});use(n.right)}}}
-    if(n.type==='CallExpression'&&n.callee.type==='MemberExpression'&&/\.o\.(push|unshift|splice)$/.test(code(n.callee)))n.arguments.forEach(a=>{if(a.type==='ArrayExpression'){const l=texts(a.elements[0]);if(l.some(wordy)){emit('choice','you',l,a,anc0);use(a.elements[0])}}});
+    if(n.type==='CallExpression'&&n.callee.type==='MemberExpression'&&/(^|\.)o\.(push|unshift|splice)$/.test(code(n.callee)))n.arguments.forEach(a=>{if(a.type==='ArrayExpression'){const l=texts(a.elements[0]);if(l.some(wordy)){emit('choice','you',l,a,anc0);use(a.elements[0])}}});
     // words given back by something you can do to a thing
     if(n.type==='Property'&&!n.computed&&['f','use','h'].includes(n.key.name)&&/Function/.test(n.value.type)){const ts=texts(n.value).filter(texty);if(ts.length){emit('look','narr',ts,n,anc0,{key:'act'});
       walk.recursive(n.value.body,null,{ReturnStatement(q){if(q.argument)use(q.argument)},FunctionDeclaration(){},FunctionExpression(){},ArrowFunctionExpression(){}});if(n.value.body.type!=='BlockStatement')use(n.value.body)}}

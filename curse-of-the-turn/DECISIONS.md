@@ -886,6 +886,10 @@ Full detail and the working rules are in `VOICES.md`. The records are `voice/cas
 - **A clip is found by who speaks and the exact words** (`voice/<voice>/<key>.mp3`), so there is no list of lines to keep by hand, and a rewritten line falls silent until it is recorded again. `tools/voice.py build` lists both kinds of gap.
 - **Lines are collected by playing the chapter** (`tools/check/c01_play.js` writes every line said and every branch opened), not by reading the source.
 - In the game: words appear at the speed they are spoken, music steps back under a voice, a skipped line cuts the voice, and there is a Voices volume.
+- **The roster says who has which voice** (25 Dec 2026). `script/people.json` is the one list of people. `tools/voice.py build` makes the game's speaker-to-voice table from it; `voice/cast.json` holds only the voices themselves (prompt, id, settings).
+- **What is only read is never spoken.** The narrator reads the story's narration and nothing else. Text from looking at a thing goes to the card and the log. The two helpers that put such text in the speech box (`showLine`, `ask`) mark it `mute`, and the voice player skips a `mute` line and never asks for a recording of it.
+- **A line is spoken once in a conversation.** Coming back to a shopkeeper's first line after buying does not say it again. Words on the card that nobody says (the gold count) go in a node's `tail`, which is shown and not spoken.
+- **The seven that were in doubt** (settled by the user's rule, 25 Dec 2026): the eye over the tower is voiced, and its voice is designed when Rauth speaks in C07; Quill is a quest giver from C12 and is voiced then; the story the Vale tells at the puppet show is spoken by the narrator; the Vale's crowd, the apprentice, the salve woman and the wick man stay text.
 
 ## The script
 
@@ -897,4 +901,27 @@ Full detail and the working rules are in `VOICES.md`. The records are `voice/cas
 - **Kinds of line**: spoken, narration, passing remark, Inch's note, what the courier says (a choice, never voiced), and text that is only read (looking at things, journal, cards, notes, descriptions).
 - **A chapter's lines are drafted from its "Still to write" list and read before the chapter is built.** The story's own lines go in word for word.
 - **The chapter check now ends with both tools**: every line the story gives for the chapter must be in the game, and no speaker may be without an entry in the roster.
-- Found on the first run (25 Dec 2026): all 65 of the story's Act I lines are in the game; "Cindermaw" is still on screen in four places; 31 old lines in `72_quests.js` are never said; seven speaker ids were missing from their voices (fixed). What to do about the first three waits for the user.
+- Found on the first run (25 Dec 2026): all 65 of the story's Act I lines are in the game; "Cindermaw" was still on screen in four places; 31 old lines in `72_quests.js` were never said; seven speaker ids were missing from their voices. All four are dealt with (the user said go, the same day): see the next two sections.
+- **The first draft of a chapter is kept in `script/drafts/`.** `script/drafts/C06.md` is the first. A draft is for reading and changing; nothing in it is in the game until the chapter is built.
+
+## Nobody in Act I names the dragon
+
+`STORY.md` never says in Act I who broke the Sun-Clock, and the first dragon in it is a drawing on a freight sheet in C07 with RAUTH written under it. The game had "Cindermaw" on screen in four places from the first design. So:
+
+- **Tinwhistle names nobody**: "When the Sun-Clock broke, time stopped flowing and started TAKING TURNS."
+- **A dragon is hearsay.** The burnt tree: "They say a dragon's breath did this." The great skull is "bigger than any dragon". The keep's skull lamps are "The Baron's lamps."
+- **The name Rauth is not on screen before C07.** In the code the eye's comment says whose it is; no text does.
+- **The old keep fight and the old Lantern Night are deleted** from `src/72_quests.js` (31 lines nobody could reach). `baronCharge` and `baronUndo` now have one definition each, in `src/90zd_keep.js`.
+
+## What a seller says
+
+Code: the `VEND` table and `shopNode` in `src/65_dialog.js`. Checked by `tools/check/vend.js`.
+
+- **Four moments, one short line each**: when he comes back, after a sale, when he is short of gold, and a word called after him as he goes. The first visit keeps the seller's own greeting.
+- **The words are in one table** (`VEND`), one row per seller, so a line can be changed in one place. A seller with no row still works and says nothing extra.
+- **The goodbye is a passing remark**, not a card to press through: it appears over the seller as he walks off, and it waits if someone else is talking.
+- **Marigold's beds are free**, so in place of a sale she has what she says when he wakes: one line for morning, one for evening. She says it only if he is still in the inn.
+- **Sorrel lends, she does not sell.** She has a line for his return and one called after him.
+- **Bramble's stew is always offered.** With under five gold she says her "short" line; before, the choice was hidden and he could not tell why.
+- **The gold count is not spoken.** It is the card's `tail`.
+- Remembered in the save: `met_bramble`, `met_fennel`, `met_marigold`, `sorrelKept`.

@@ -236,7 +236,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
 function gradePass(x,y,w,h,amb0){ctx.globalCompositeOperation='multiply';ctx.fillStyle=BIOME[B.biome].grade;ctx.fillRect(x,y,w,h);
   if(!cur.dark&&!cur.indoor&&amb0<1){const dusk=minuteOf()%1440<12*60?'#d8b8c8':'#e0a070';ctx.fillStyle=amb0>.7?dusk:'#5a6aa8';ctx.globalAlpha=amb0>.7?(1-amb0)*2:1;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1}
   ctx.globalCompositeOperation='source-over'}
-// Cindermaw's eye opens over the clock tower
+// The eye (Rauth's; nobody in Act I knows the name) opens over the clock tower
 function drawEye(){const k=Math.min(1,eyeT/1.5),W=Math.min(cw,ch)*.5,cx=cw/2,cy=ch*.22,op=Math.min(1,eyeT*.8);ctx.save();ctx.globalAlpha=op*.85;
   const g=ctx.createRadialGradient(cx,cy,W*.05,cx,cy,W*.8);g.addColorStop(0,'rgba(255,90,20,.5)');g.addColorStop(1,'rgba(80,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
   ctx.globalAlpha=op;ctx.beginPath();ctx.ellipse(cx,cy,W*.5,W*.22*k,0,0,6.283);ctx.fillStyle='#ffb040';ctx.fill();ctx.strokeStyle='#300';ctx.lineWidth=6*dpr;ctx.stroke();

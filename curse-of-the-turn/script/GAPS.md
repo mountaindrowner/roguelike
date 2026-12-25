@@ -11,22 +11,18 @@ Of the 65 lines `STORY.md` writes out for Act I: 65 are in the game word for wor
 
 ## 2. Old names still on screen
 
-4 places. `STORY_GUIDE.md` section 3 has the names that changed.
+0 places. `STORY_GUIDE.md` section 3 has the names that changed.
 
-- `60_interact.js:25` (look): Cindermaw's lamps. The skulls watch you while you decide.
-- `60_interact.js:57` (look): Whatever this was, it was bigger than Cindermaw. Something glitters in the eye socket.
-- `60_interact.js:73` (look): Cindermaw's breath did this. The embers in the bark have been glowing for two hundred and forty years.
-- `71_npcs.js:91` (line): When Cindermaw broke the Sun-Clock, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.
 
 ## 3. Lines in the code that are never said
 
-31 entries in `src/72_quests.js`: the first keep fight and the first Lantern Night. `90zd_keep.js` and `90ze_lantern.js` replace them. They are listed at the end of `ACT1_SPOKEN.md`.
+None. The first keep fight and the first Lantern Night (31 entries in `src/72_quests.js`) were taken out on 25 Dec 2026.
 
 ## 4. Speakers
 
 Speaker ids in the code with no entry in `script/people.json`: none.
 
-Ids a voice in `voice/cast.json` does not know yet, so those lines would be silent: none.
+Speaker ids the game would not find a voice for, though the roster gives them one: none. (The game's list of who has which voice is made from the roster by `tools/voice.py build`.)
 
 ## 5. Voiced by the rule, no voice yet
 
@@ -34,50 +30,46 @@ Ids a voice in `voice/cast.json` does not know yet, so those lines would be sile
 |---|---|---:|---:|
 | Sister Ashlow | Companion | 36 | 2461 |
 | King Grubnose | Quest giver | 24 | 1661 |
-| Marigold | Vendor | 19 | 1396 |
-| Professor Tinwhistle | Companion | 7 | 1165 |
+| Marigold | Vendor | 23 | 1527 |
+| Professor Tinwhistle | Companion | 7 | 1155 |
 | Tobin | Companion | 23 | 1115 |
 | Grell | Companion | 19 | 1063 |
 | Mother Rosecap | Quest giver | 8 | 831 |
 | Tess Ratchet | Quest giver | 17 | 800 |
-| Fennel the Trader | Vendor | 11 | 748 |
+| Fennel the Trader | Vendor | 15 | 793 |
 | Old Dunnet | Quest giver | 13 | 510 |
 | Moss | Companion | 9 | 448 |
-| Sorrel | Vendor | 9 | 364 |
+| Sorrel | Vendor | 11 | 405 |
 | The sergeant | Quest giver | 10 | 342 |
 | The relieved captain | Quest giver | 5 | 330 |
 | Lieutenant Snag | Boss | 7 | 283 |
+| Quill | Quest giver | 3 | 226 |
 | The clerk | Quest giver | 4 | 217 |
 | A tired woman | Quest giver | 3 | 185 |
 | The near keeper | Quest giver | 8 | 183 |
 | Baron Verek Mudgrin | Boss | 3 | 162 |
 | The far keeper | Quest giver | 7 | 137 |
+| The eye over the tower | Antagonist | 1 | 8 |
 
 ## 6. To decide: voiced or text
 
 | Who | Lines | Characters | Why it is a question |
 |---|---:|---:|---|
-| The eye over the tower | 1 | 8 | One word, "...TICK.". Unnamed and faceless in Act I by decision. Rauth talks from C07. |
-| The salve woman | 2 | 84 | A stall at the Lantern Stumps. Two lines. She sells nothing yet. |
-| The wick man | 2 | 71 | A stall at the Lantern Stumps. Two lines. He sells nothing yet. |
-| Vale | 5 | 240 | Named, with two lines STORY.md gives word for word. Hired to guard the cart. |
-| The apprentice | 7 | 192 | Tobin's. Comes back in C08 and C14. |
-| Quill | 3 | 226 | Background now. STORY.md gives Quill work from C12. |
-| The voice behind the sheet | 3 | 279 | Tells the puppet show when Ashlow does not. Her voice, or the narrator's. |
+| nobody | | | Settled 25 Dec 2026: see the notes in `CAST.md`. |
 
-## 7. Vendors: what each one says
+## 7. Vendors: what each one says around a sale
 
-| Vendor | Lines | Sells | What is there |
-|---|---:|---|---|
-| Bramble | 19 | yes | Take a look. *You have {inv.gold} gold.*; Hungry? Course you are.; Eat. EAT. You look like a ghost. A ghost who fights things. |
-| Fennel the Trader | 11 | yes | Take a look. *You have {inv.gold} gold.*; Fennel's Far-Flung Goods! Cursed or not, coin is coin.; Ah, a walker! Walkers buy things. Statues never do. |
-| Marigold | 19 | yes | Welcome to the Sleeping Turn! Beds are free for whoever is f; Sit by the fire, love. Watch it move. It's good for you.; Stew's Bramble's. Complaints are also Bramble's. |
-| Sorrel | 9 | yes | The petals don't wilt anymore. Lovely. Also terrifying.; If you find capcaps, leave the small ones. They're still dec; Keep it. They glow better for a walk. |
-| The salve woman | 2 | no | Burns, bites, feet. In that order.; The white jar is for roots. Not yours. The wood's. |
-| The wick man | 2 | no | The barrow took root. So I stayed.; It was day here once. My father said. |
-| A girl selling breakfast | 2 | no | Breakfast. For when it is breakfast.; Volunteers eat free. So everybody is a volunteer. |
+| Vendor | Lines | Sells | Coming back | After a sale | Not enough gold | Called after him |
+|---|---:|---|---|---|---|---|
+| Bramble | 23 | yes | Back again. I kept your bowl. | There. Don't waste it. | Count again. I'll wait. | Go on. Eat something. |
+| Fennel the Trader | 15 | yes | The walker returns! With coin, I trust. | Sold. Don't look too closely. | You're short. The price isn't. | Come back richer! |
+| Marigold | 23 | no | Your bed's as you left it, love. Everything is. | Morning, love. Kettle's on.; There. Told you I'd wake you. | — | Door sticks, love. Shove it. |
+| Sorrel | 11 | no | Still got the bowl? Good. | — | — | Mind your teeth. |
+| The salve woman | 2 | no | — | — | — | — |
+| The wick man | 2 | no | — | — | — | — |
+| A girl selling breakfast | 2 | no | — | — | — | — |
 
-No vendor has a line for: thanks after a sale, not enough gold, nothing left, or goodbye. The game says those in small notes (`ACT1_TEXT.md`, notes and refusals).
+Marigold's beds are free, so in place of a sale she has what she says when he wakes. Sorrel lends her bowl and sells nothing. The salve woman and the wick man sell nothing yet and stay text.
 
 ## 8. Chapter by chapter: lines given, and kinds of line to write
 

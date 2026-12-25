@@ -30,11 +30,14 @@ function vcSay(who,text,opt){opt=opt||{};const voice=vcVoice(who);if(VC.rec)VC.r
 const vcTalking=()=>!!(AC&&VC.cur&&AC.currentTime<VC.until);
 // the words appear at the speed they are spoken
 function vcRate(){return VC.rate||90}
-// every dialog line goes through here
+// every dialog line goes through here. What is spoken is dlgSay: the line without its tail (a count of gold is read, not said).
+// A node marked mute is only read: what he sees when he looks, what he cannot do, a yes or no.
+// A line he can answer is spoken once in a conversation: come back to it from the shelves and the words are there, but nobody says them twice.
 {const f=showNode;showNode=function(id){f(id);if(!dlg||!dlgNode){VC.node=null;return}if(VC.node===dlgNode&&VC.txt===dlgTxt)return;VC.node=dlgNode;VC.txt=dlgTxt;VC.rate=0;VC.key=null;
-  const who=dlgNode.who||dlg.def.id,r=dlgTxt?vcSay(who,dlgTxt):null;if(!r)vcStop(.1);if(r){VC.rate=Math.max(22,Math.min(90,vcNorm(dlgTxt).length/Math.max(.4,r.dur*.94)))}
+  const who=dlgNode.who||dlg.def.id,once=dlg.vcOnce||(dlg.vcOnce=new Set()),sk=who+'|'+dlgSay,again=!!dlgNode.o&&once.has(sk);once.add(sk);
+  const r=dlgSay&&!dlgNode.mute&&!again?vcSay(who,dlgSay):null;if(!r)vcStop(.1);if(r){VC.rate=Math.max(22,Math.min(90,vcNorm(dlgTxt).length/Math.max(.4,r.dur*.94)))}
   // the lines this conversation can go to next are fetched now, so they start on time
-  try{for(const k in dlg.conv){const n=dlg.conv[k];if(n&&typeof n.t==='string'){const w=n.who||dlg.def.id,v=vcVoice(w),t=fill(n.t);if(v)vcFetch(vcKey(v,t));if(VC.rec&&n!==dlgNode&&t)VC.rec.push({who:w,voice:v,text:vcNorm(t),map:cur?cur.id:'',kind:'branch'})}}}catch(e){}}}
+  try{for(const k in dlg.conv){const n=dlg.conv[k];if(n&&typeof n.t==='string'&&!n.mute){const w=n.who||dlg.def.id,v=vcVoice(w),t=fill(n.t);if(v)vcFetch(vcKey(v,t));if(VC.rec&&n!==dlgNode&&t)VC.rec.push({who:w,voice:v,text:vcNorm(t),map:cur?cur.id:'',kind:'branch'})}}}catch(e){}}}
 {const f=closeDlg;closeDlg=function(){VC.node=null;VC.rate=0;vcStop(.12);return f.apply(this,arguments)}}
 {const f=finishType;finishType=function(){VC.rate=0;return f.apply(this,arguments)}}
 // lines said in passing arrive as small notes with the speaker's name on them (Inch, the watchman on his round, the driver on the road)

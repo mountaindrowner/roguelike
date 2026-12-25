@@ -183,11 +183,12 @@ const rtAfter=(t,f)=>{const m=npcs;later(t,()=>{if(npcs===m&&state==='play')f()}
 const rtLimb=()=>props.find(p=>p.kind==='rtlimb');
 function rtBowl(){if(flags.bowl)return;flags.bowl=1;const p=props.find(q=>q.kind==='rtbowls');if(p)rwLook(p,1);tone(660,.12,'sine',.04);tone(990,.3,'sine',.03,1320,.1);toast('GLOW BOWL','Lent by Sorrel. The lid is tied down.');qset('roots',1);questTick()}
 NPCS.push({id:'sorrelm',name:'Sorrel',map:'roots',x:RT.sorrel[0],y:RT.sorrel[1],still:1,spr:()=>look('ranger'),talk(){
-  if(flags.rtOut)return{start:'a',a:{t:'Keep it. They glow better for a walk.'}};
-  if(flags.bowl)return{start:'a',a:{t:pick(['Lid on, till it\'s black.','Leave the small caps. They\'re still deciding what to be.'])}};
+  const bye=[['Goodbye',()=>vendBye('sorrelm')]];
+  if(flags.rtOut){const back=flags.sorrelKept;flags.sorrelKept=1;return{start:'a',a:{t:back?VEND.sorrelm.back:'Keep it. They glow better for a walk.',o:bye}}}
+  if(flags.bowl)return{start:'a',a:{t:pick(['Lid on, till it\'s black.','Leave the small caps. They\'re still deciding what to be.']),o:bye}};
   return{start:'a',a:{t:'Gate, or under?',o:[['Under','b'],['Gate','g']]},
-   b:{t:'Then you want a bowl. Lid on, till it\'s black.',do:rtBowl,go:'c'},c:{t:'Bring it back.'},
-   g:{t:'Fifty gold, or your teeth. I\'d go under.',o:[['Under, then','b'],['Goodbye',null]]}}}},
+   b:{t:'Then you want a bowl. Lid on, till it\'s black.',do:rtBowl,go:'c'},c:{t:'Bring it back.',o:bye},
+   g:{t:'Fifty gold, or your teeth. I\'d go under.',o:[['Under, then','b'],bye[0]]}}}},
  {id:'rtsal',name:'The salve woman',map:'roots',x:7,y:9,still:1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:pick(['Burns, bites, feet. In that order.','The white jar is for roots. Not yours. The wood\'s.'])}}}},
  {id:'rtoilm',name:'The wick man',map:'roots',x:17,y:9,still:1,face:-1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:pick(['The barrow took root. So I stayed.','It was day here once. My father said.'])}}}},
  {id:'rtcus',name:'A customer',map:'roots',x:8,y:11,still:1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:'For my mother\'s knees. She\'s Still. I do them anyway.'}}}},

@@ -22,7 +22,7 @@ const FL={
   {n:'Drink the flame',h:['tiefling'],r:'safe',f:o=>{heal(4);P.flameHand=3;return'Fire in your hand: your next 3 hits set enemies burning.'}}]},
  candle:{n:'Candle Pillar',d:'Wax drips upward here. Someone lights these, but nobody has ever seen who.',acts:[
   {n:'Drink the flame',h:['tiefling'],r:'safe',f:o=>{heal(4);P.flameHand=3;return'Fire in your hand: your next 3 hits set enemies burning.'}}]},
- torch:{n:'Skull Torch',d:'Cindermaw\'s lamps. The skulls watch you while you decide.',acts:[
+ torch:{n:'Skull Torch',d:'The Baron\'s lamps. The skulls watch you while you decide.',acts:[
   {n:'Drink the flame',h:['tiefling'],r:'safe',f:o=>{heal(4);P.flameHand=3;return'Fire in your hand: your next 3 hits set enemies burning.'}}]},
  shadowtree:{n:'Shadow Tree',d:'Its branches move when you do not. Look away and it is a little closer.',acts:[
   {n:'Speak with the tree',h:['firbolg'],r:'safe',f:o=>{P.sense=cur.id;return'The roots whisper where every monster nearby is hiding.'}},
@@ -54,7 +54,7 @@ const FL={
  cage:{n:'Iron Cage',d:'A goblin is locked inside, frozen mid-shout by the Curse. Their eyes follow you.',acts:[
   {n:'Pick the lock',h:['rogue'],r:'safe',f:o=>freeGob(o)},
   {n:'Bash it open',r:'risky',f:o=>chance(.6)?freeGob(o):(wakeAll(o,9),'CLANG! Everything nearby heard that.')}]},
- skull:{n:'Giant Skull',d:'Whatever this was, it was bigger than Cindermaw. Something glitters in the eye socket.',acts:[
+ skull:{n:'Giant Skull',d:'Whatever this was, it was bigger than any dragon. Something glitters in the eye socket.',acts:[
   {n:'Search the eye socket',r:'risky',f:o=>outcome([[.5,()=>{queuePerk('THE SKULL\'S EYE','A rare talent or better',1,P);return'Treasure!'}],[.5,()=>{rise('bat',o,3);return'A swarm of bats pours out!'}]])}]},
  stalag:{n:'Stalagmite',d:'Drip by drip, it grows. The drips keep falling even while you think.',acts:[
   {n:'Mine it',h:['dwarf'],r:'safe',f:o=>goldO(o,rr(3,6)*floor)}]},
@@ -70,7 +70,7 @@ const FL={
   {n:'Rest with one eye open',h:['fighter','dwarf'],r:'safe',f:o=>{heal(Math.ceil(P.max*.2));return'A soldier\'s rest.'}}]},
  rug:{n:'Dusty Rug',d:'There is a lump under it.',acts:[
   {n:'Lift it',r:'risky',f:o=>outcome([[.5,()=>goldO(o,rr(6,12)*floor)],[.5,()=>{hurtP(4,null,{raw:1,src:'a hidden spike trap'});return'A spike trap!'}]])}]},
- deadtree:{n:'Burnt Tree',d:'Cindermaw\'s breath did this. The embers in the bark have been glowing for two hundred and forty years.',acts:[]},
+ deadtree:{n:'Burnt Tree',d:'They say a dragon\'s breath did this. The embers in the bark have glowed for two hundred and forty years.',acts:[]},
  arch:{n:'Horn Arch',d:'Dragon horns, set like a gate. The lair begins here.',acts:[]},
  fence:{n:'Rusted Fence',d:'Built to keep something in.',acts:[]},
  crates:{n:'Lair Crates',d:'Stolen goods, stamped with the mark of Tumbledown.',acts:[

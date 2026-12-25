@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The voice records. See VOICES.md.
 
-  voice/cast.json    who has a voice, which speaker ids are theirs, how the voice was designed, its id and settings
+  voice/cast.json    who has a voice, how the voice was designed, its id and settings
+  script/people.json which speaker ids are whose (the roster): a voice gets its ids from there
   voice/script.json  every line to be spoken: who, the words as shown, the words as sent (with direction), where, and the take kept
   voice/<voice>/<key>.mp3   one clip per line.  key = fnv1a32(voice + '|' + words)   (the game finds a clip the same way)
   voice/hero/<kind>_<n>.mp3 the hero's breath in a fight
@@ -43,11 +44,33 @@ def cast(): return load(CAST, {'voices': {}})
 def script(): return load(SCRIPT, {'lines': []})
 
 
-def who_map(c):
+def who_map(c, warn=None):
+    """speaker id -> voice. The roster (script/people.json) says whose voice each speaker id uses, so there is one list of people.
+    A line said in passing arrives as a note with the speaker's name on it; the game looks it up as toast:NAME, so each name
+    the code gives an id is added too. cast.json may still list ids of its own; the roster wins where they disagree."""
     m = {}
+    P = load(os.path.join(ROOT, 'script', 'people.json'), {'people': []})
+    N = load(os.path.join(ROOT, 'script', 'lines.json'), {}).get('npcs', {})
+    for p in P['people']:
+        v = p.get('voice')
+        if not v or v not in c['voices'] or p.get('voiced') not in ('yes', 'as'):
+            continue
+        ids = []
+        for i in p['ids']:
+            ids += [k for k in N if re.match('^' + re.escape(i).replace(r'\*', '.*') + '$', k)] if '*' in i else [i]
+        for i in ids:
+            m[i] = v
+            for e in N.get(i, []):
+                for nm in e.get('names', []):
+                    if nm.strip():
+                        m.setdefault('toast:' + nm.upper(), v)
+        if p['voiced'] == 'yes' and p.get('role') != 'narration':
+            m.setdefault('toast:' + p['name'].upper(), v)
     for k, v in c['voices'].items():
         for i in v.get('ids', []):
-            m[i] = k
+            if i in m and m[i] != k and warn is not None:
+                warn.append('%s: cast.json says %s, the roster says %s' % (i, k, m[i]))
+            m.setdefault(i, k)
     return m
 
 
@@ -94,7 +117,10 @@ def main():
     a = sys.argv[1:]
     cmd = a.pop(0) if a else 'build'
     c, s = cast(), script()
-    wm = who_map(c)
+    clash = []
+    wm = who_map(c, clash)
+    for x in clash:
+        print('  check:', x)
     if cmd == 'who':
         rec = json.load(open(a[0]))
         n = {}

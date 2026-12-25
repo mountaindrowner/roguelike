@@ -8,26 +8,26 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 | Who | Part | Voiced | Voice | Lines | Characters | Where | Note |
 |---|---|---|---|---:|---:|---|---|
-| The narrator | Narration | yes | `narr` (designing) | 215 | 14162 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
-| The voice behind the sheet | Narration | **to decide** |  | 3 | 279 |  | Tells the puppet show when Ashlow does not. Her voice, or the narrator's. |
+| The narrator | Narration | yes | `narr` (designing) | 197 | 12466 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
+| The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (designing) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
 | Nell | Main | yes | `nell` (designing) | 64 | 3556 | hall, town, rowcross, nellhouse |  |
 | Inch | Companion | yes | `inch` (designing) | 68 | 4118 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
 | Sister Ashlow | Companion | yes | **none yet** | 36 | 2461 | grove, ashhouse, town |  |
 | Tobin | Companion | yes | **none yet** | 23 | 1115 | town, tobinshop |  |
 | Grell | Companion | yes | **none yet** | 19 | 1063 | keep, toll, town |  |
 | Moss | Companion | yes | **none yet** | 9 | 448 | capwood, roots |  |
-| Professor Tinwhistle | Companion | yes | **none yet** | 7 | 1165 | inn |  |
+| Professor Tinwhistle | Companion | yes | **none yet** | 7 | 1155 | inn |  |
 | Whoever holds the scenery | Companion | yes, in the companion's voice |  | 3 | 137 | town | Tobin, Ashlow or Grell, each with one line. Recorded in that companion's voice. |
 | ??? (the man in the hood) | Antagonist | yes, recorded |  | 11 | 439 |  | The prologue. All eleven lines are recorded already (voice/q01.mp3 to q11.mp3, the ElevenLabs voice "??? (Curse of the Turn)") and played by the prologue's own player. |
-| The eye over the tower | Antagonist | **to decide** |  | 1 | 8 |  | One word, "...TICK.". Unnamed and faceless in Act I by decision. Rauth talks from C07. |
+| The eye over the tower | Antagonist | yes | **none yet** | 1 | 8 |  | One word in Act I, "...TICK.". Unnamed and faceless there by decision. An antagonist, so voiced: his voice is designed when he talks, in C07, and the one word is recorded then. |
 | Lieutenant Snag | Boss | yes | **none yet** | 7 | 283 |  |  |
 | Baron Verek Mudgrin | Boss | yes | **none yet** | 3 | 162 |  |  |
-| Bramble | Vendor | yes | `bramble` (designing) | 19 | 839 | town, tollyard | Cook, and she sells potions. Also gives the stew job. |
-| Marigold | Vendor | yes | **none yet** | 19 | 1396 | inn | Keeps the inn: beds and talk. Not in STORY.md. |
-| Fennel the Trader | Vendor | yes | **none yet** | 11 | 748 | town | Not in STORY.md. |
-| Sorrel | Vendor | yes | **none yet** | 9 | 364 | grove, roots | Lends the glow bowl at the Lantern Stumps. |
-| The salve woman | Vendor | **to decide** |  | 2 | 84 | roots | A stall at the Lantern Stumps. Two lines. She sells nothing yet. |
-| The wick man | Vendor | **to decide** |  | 2 | 71 | roots | A stall at the Lantern Stumps. Two lines. He sells nothing yet. |
+| Bramble | Vendor | yes | `bramble` (designing) | 23 | 908 | town, tollyard | Cook, and she sells potions. Also gives the stew job. |
+| Marigold | Vendor | yes | **none yet** | 23 | 1527 | inn | Keeps the inn: beds (free), jobs and talk. Not in STORY.md. |
+| Fennel the Trader | Vendor | yes | **none yet** | 15 | 793 | town | Not in STORY.md. |
+| Sorrel | Vendor | yes | **none yet** | 11 | 405 | roots, grove | Lends the glow bowl at the Lantern Stumps. She sells nothing, so she has no lines about a sale. |
+| The salve woman | Vendor | text |  | 2 | 84 | roots | A stall at the Lantern Stumps. Two lines. She sells nothing yet: text until she does. |
+| The wick man | Vendor | text |  | 2 | 71 | roots | A stall at the Lantern Stumps. Two lines. He sells nothing yet: text until he does. |
 | A girl selling breakfast | Vendor | text (a child) |  | 2 | 85 | town | A child: text. She sells nothing yet. |
 | King Grubnose | Quest giver | yes | **none yet** | 24 | 1661 | town |  |
 | The watchman | Quest giver | yes | `watchman` (designing) | 18 | 773 | town |  |
@@ -45,19 +45,19 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The girl on the cart | Quest giver | text (a child) |  | 5 | 190 |  | A child: text. |
 | The clerk | Quest giver | yes | **none yet** | 4 | 217 |  | At the toll. He has the release, and comes back in C13. |
 | A tired woman | Quest giver | yes | **none yet** | 3 | 185 | hall |  |
+| Quill | Quest giver | yes | **none yet** | 3 | 226 | inn | Two lines now. STORY.md gives Quill work to hand out from C12, so a quest giver: voiced, and the voice is designed then. |
 | The courier | The hero | text |  | 6 | 140 |  | Never voiced. His words are choices on screen, or lines shown under his name in a story scene. In a fight he grunts (voice/hero). |
 | Conscripts | Background | text |  | 10 | 374 | laundry |  |
 | Children at the puppet show | Background | text |  | 10 | 297 | town | Children. |
 | The girl with onions and her brother | Background | text |  | 9 | 254 |  | Children. |
-| The apprentice | Background | **to decide** |  | 7 | 192 | tobinshop | Tobin's. Comes back in C08 and C14. |
+| The apprentice | Background | text |  | 7 | 192 | tobinshop | Tobin's. Text for now. Look again in C08 and C14, when he comes back. |
 | Customers in the stew queue | Background | text |  | 6 | 178 |  |  |
 | The pump queue | Background | text |  | 6 | 154 |  |  |
-| Vale | Background | **to decide** |  | 5 | 240 | road | Named, with two lines STORY.md gives word for word. Hired to guard the cart. |
+| Vale | Background | text |  | 5 | 240 | road | Named, with two lines STORY.md gives word for word. Hired to guard the cart. Background by the rule, so text. |
 | Travellers at the toll | Background | text |  | 5 | 287 |  |  |
 | The night patrol | Background | text |  | 5 | 270 |  |  |
 | A soldier, with a tray | Background | text |  | 4 | 159 | keep, mess |  |
 | Volunteers at the well | Background | text |  | 4 | 195 | town |  |
-| Quill | Background | **to decide** |  | 3 | 226 | inn | Background now. STORY.md gives Quill work from C12. |
 | Ser Thorne | Background | text |  | 3 | 196 | road |  |
 | Lark | Background | text |  | 2 | 169 | inn |  |
 | The cart's passengers | Background | text |  | 2 | 93 |  |  |
@@ -73,7 +73,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 656 lines, 39574 characters.** 25036 characters belong to the 7 voices already designed; 14538 characters belong to 21 people who have no voice yet.
+**To voice in Act I: 659 lines, 38667 characters.** 23688 characters belong to the 8 voices already designed; 14979 characters belong to 23 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 0 recorded.
 
 ## Everyone in the story, all four acts

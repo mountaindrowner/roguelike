@@ -6,8 +6,14 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (469)
+## What he sees when he looks at things (487)
 
+
+### `55_act.js`
+
+- The door is barred.
+- A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn. (You have already found its treasure. The caves inside change every time.)
+- A crack in the hour. Cold air pours out of it, and somewhere below, something is waiting for its turn.
 
 ### `60_interact.js`
 
@@ -31,7 +37,7 @@ None of this is voiced.
 - Fire in your hand: your next 3 hits set enemies burning.
 - **Candle Pillar**: Wax drips upward here. Someone lights these, but nobody has ever seen who.
 - Fire in your hand: your next 3 hits set enemies burning.
-- **Skull Torch**: Cindermaw's lamps. The skulls watch you while you decide.
+- **Skull Torch**: The Baron's lamps. The skulls watch you while you decide.
 - Fire in your hand: your next 3 hits set enemies burning.
 - **Shadow Tree**: Its branches move when you do not. Look away and it is a little closer.
 - The roots whisper where every monster nearby is hiding.
@@ -78,7 +84,7 @@ None of this is voiced.
 - The goblin is free! "Thank you, Boss!" They hand you a potion and their savings.
 - The goblin is free! "Thank you, Boss!" They hand you a potion and their savings.
 - CLANG! Everything nearby heard that.
-- **Giant Skull**: Whatever this was, it was bigger than Cindermaw. Something glitters in the eye socket.
+- **Giant Skull**: Whatever this was, it was bigger than any dragon. Something glitters in the eye socket.
 - Treasure!
 - A swarm of bats pours out!
 - **Stalagmite**: Drip by drip, it grows. The drips keep falling even while you think.
@@ -97,7 +103,7 @@ None of this is voiced.
 - **Dusty Rug**: There is a lump under it.
 - Gold!
 - A spike trap!
-- **Burnt Tree**: Cindermaw's breath did this. The embers in the bark have been glowing for two hundred and forty years.
+- **Burnt Tree**: They say a dragon's breath did this. The embers in the bark have glowed for two hundred and forty years.
 - **Horn Arch**: Dragon horns, set like a gate. The lair begins here.
 - **Rusted Fence**: Built to keep something in.
 - **Lair Crates**: Stolen goods, stamped with the mark of Tumbledown.
@@ -113,6 +119,8 @@ None of this is voiced.
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
 
+- {d.name} has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.
+- You cannot sleep with enemies this close.
 - You lie down...
 - **Bed**: A real bed. The Turn-Stone in your pocket hums when you look at it: it wants you to sleep.
 
@@ -193,9 +201,18 @@ None of this is voiced.
 - **Bone Pile**: Small bones, picked clean and stacked neatly. Something here keeps count.
 - **The Junk Throne**: Chairs, cartwheels, a clock face and a goblin's lost hat, all bound together with rat tails.
 - **The Mill Cellar**: A crack in the hour has opened under the mill, and the cellar below it is pulled into a knot. It is never the same twice.
+- Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)
+- Three floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}
+- Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule} (Runs: {st.runs}, cleared: {st.clears}.)
+- Two floors, then its Keeper. It has rearranged itself. The rule down there: {w.rule}
+- **The Landing**: A dry ledge above the deepest room. Below, something large is breathing. No rest here: your wounds come down with you. Go on, or walk out with what you have?
+- **The Landing**: A dry ledge between floors. No rest here: your wounds come down with you. Go on, or walk out with what you have?
+- **Two Echoes at once**: You can carry two Echoes at a time. Which one should {b.n} replace? (The others stay in your collection.)
+- **Climb out?**: Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.
 
 ### `75_tutor.js`: First steps: what he is told to do, the gear, the first Knot
 
+- Out here nothing will move until you come back. Go down?
 - **door**: The mill door is barred from inside. The sails turn anyway: the wind keeps no turns at all.
 
 ### `75b_cart.js`: One more passenger: the cart (C01.2 and the ride of C01.3)
@@ -205,6 +222,11 @@ None of this is voiced.
 - Splinters, straw, and somebody's good hat.
 - Nails, a hinge, half a gear.
 - **What the Thieves Left**: A trunk, a split sack, and a lot of little purple onions.
+
+### `80_ui.js`
+
+- **Quit to the title?**: Anything since your last save is lost. The game saves itself when you rest and when you change places.
+- **Quit to the title?**: Anything since your last save is lost.
 
 ### `90l_grove.js`: Places: first visits and the old dungeons
 
@@ -394,6 +416,8 @@ None of this is voiced.
 - The light is on it. Nothing is in it. Everything that grew here has been torn up.
 - You set the tray down in the light.
 - They come away whole.
+- Quiet down there. The storm has finally finished.
+- **The Sunken Dial**: Rain is falling under the garden. It has been the same hour of rain since the last gardener left.
 - **b.door**: Three faces are cut into the door. None of them is lit.
 - An iron grate lies over the stair. A float chain runs from it up to the tank.
 - **exit**: The slats are shut over it.
@@ -670,7 +694,7 @@ None of this is voiced.
 - The Hour-Stone has gone north, to Frostbell. The watchman by the well wants a word.
 - Chapter One is done. The well has opened. Finish your errands.
 
-## Cards: the big words across the screen (94)
+## Cards: the big words across the screen (92)
 
 
 ### `30_world.js`
@@ -747,8 +771,6 @@ None of this is voiced.
 - The road east leads to Mudgrin's Keep
 - THE ROT IS ENDED
 - The Capwood breathes again
-- THE HOUR-STONE
-- Bring it home to Tumbledown
 
 ### `73_winding.js`: Knots
 
@@ -821,7 +843,7 @@ None of this is voiced.
 - FROSTBELL
 - The place of posting
 
-## Notes and refusals: the small words the game says (205)
+## Notes and refusals: the small words the game says (203)
 
 
 ### `40_time.js`
@@ -932,6 +954,7 @@ None of this is voiced.
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
 
+- *You have {inv.gold} gold.*
 - Not enough gold.
 - Bought {GEAR[k].n}. Equip it from the party screen (I).
 - Not enough materials.
@@ -962,9 +985,6 @@ None of this is voiced.
 - Quest complete: {q.n}
 - Journal: {stepText(q.st[qs[id]])}
 - TOLL'S FIFTY GOLD. OR YOUR TEETH.
-- UNDONE! (-{d} taken back)
-- turn stolen
-- the gauntlet glows...
 
 ### `73_winding.js`: Knots
 

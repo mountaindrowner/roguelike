@@ -1,7 +1,7 @@
 # Voices
 
 How the game's voices are made, so that the hundredth line sounds like the first.
-The records are `voice/cast.json` (who, and how each voice was made) and `voice/script.json` (every line, and the take that was kept).
+The records are `script/people.json` (who each speaker is and whether they are voiced), `voice/cast.json` (how each voice was made) and `voice/script.json` (every line, and the take that was kept).
 The tool is `tools/voice.py`. The player is `src/98_voice.js`.
 
 ## Who is voiced
@@ -11,6 +11,8 @@ The tool is `tools/voice.py`. The player is `src/98_voice.js`.
 - **The hero never speaks a line.** His own lines stay as text. In a fight he makes wordless sounds (below).
 - Goblins are played as ordinary voices, not put-on goblin voices. The joke is that they are ordinary people.
 - A child's voice cannot be made: ElevenLabs refuses it. The girl on the step stays as text.
+- **The narrator reads the story's narration and nothing else.** What he reads off a sign, a door or a thing he looks at is text. So is a question the game puts to him.
+- **Who has which voice comes from the roster.** `script/people.json` gives each person a part, says whether they are voiced, and names their voice. `tools/voice.py build` turns that into the table the game uses. To give someone a voice, write it there; `cast.json` needs no list of ids.
 
 ## Accents
 
@@ -71,6 +73,8 @@ Lines with the hero's name in them are left as text (the name is the player's).
 - A line said in passing (a small note with a name on it) is quieter and never talks over a conversation.
 - A place's clips are fetched when he gets there. Each is a few kilobytes.
 - Options have a **Voices** volume, on the title screen and in the pause menu.
+- A line is spoken once in a conversation. If the same line comes up again (a shop's first line, after buying), it is shown and not said again.
+- Words on a card that nobody says, such as how much gold he has, are shown after the line and never spoken (`tail`). A card nobody speaks at all is marked `mute`.
 
 ## The hero in a fight
 

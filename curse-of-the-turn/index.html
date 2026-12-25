@@ -1608,7 +1608,7 @@ for(const k of['hero_archer','hero_thief','hero_mage'])if(typeof HSPR!=='undefin
 pxWant(['fighter','hero_archer','hero_thief','hero_mage']);
 
 // written by tools/voice.py build: do not edit
-const VCD={"w":{"narr":"narr","receipt":"narr","kpletter":"narr","kpreceipt":"narr","lwletter":"narr","lngoddess":"narr","tock":"inch","wisp0":"inch","toast:INCH":"inch","nettle":"nell","nellout":"nell","nellrow":"nell","nellgreen":"nell","nellhome":"nell","lnnell":"nell","lwnell":"nell","nellmill":"nell","driver":"driver","toast:THE DRIVER":"driver","watchman":"watchman","toast:THE WATCHMAN":"watchman","lwwatch":"watchman","snout":"snout","bramble":"bramble","toast:BRAMBLE":"bramble","bramq":"bramble","bramyard":"bramble"},"v":["bootgirl","bramble","driver","inch","narr","narr_b","nell","snout","watchman"],"p":[],"k":{},"fx":{"hurtbig":3,"down":3,"hurt":5,"win":3,"atk":5,"low":3,"heavy":3,"dodge":3,"relief":3}};
+const VCD={"w":{"narr":"narr","receipt":"narr","kpletter":"narr","kpreceipt":"narr","lwletter":"narr","lngoddess":"narr","tock":"inch","toast:INCH":"inch","wisp0":"inch","nettle":"nell","toast:NELL":"nell","nellout":"nell","nellgreen":"nell","nellhome":"nell","nellrow":"nell","nellmill":"nell","lnnell":"nell","lwnell":"nell","driver":"driver","toast:THE DRIVER":"driver","watchman":"watchman","toast:THE WATCHMAN":"watchman","lwwatch":"watchman","snout":"snout","toast:SNOUT":"snout","bramble":"bramble","toast:BRAMBLE":"bramble","bramq":"bramble","bramyard":"bramble","lnvoice":"narr"},"v":["bootgirl","bramble","driver","inch","narr","narr_b","nell","snout","watchman"],"p":[],"k":{},"fx":{"hurtbig":3,"down":3,"hurt":5,"win":3,"atk":5,"low":3,"heavy":3,"dodge":3,"relief":3}};
 
 // ================= soundscape: the world keeps making its own small noises under the music =================
 // Beds (wind, leaves, water, room tone, hearth, a temple's hum) are looped noise through filters, faded by place,
@@ -2582,7 +2582,7 @@ const FL={
   {n:'Drink the flame',h:['tiefling'],r:'safe',f:o=>{heal(4);P.flameHand=3;return'Fire in your hand: your next 3 hits set enemies burning.'}}]},
  candle:{n:'Candle Pillar',d:'Wax drips upward here. Someone lights these, but nobody has ever seen who.',acts:[
   {n:'Drink the flame',h:['tiefling'],r:'safe',f:o=>{heal(4);P.flameHand=3;return'Fire in your hand: your next 3 hits set enemies burning.'}}]},
- torch:{n:'Skull Torch',d:'Cindermaw\'s lamps. The skulls watch you while you decide.',acts:[
+ torch:{n:'Skull Torch',d:'The Baron\'s lamps. The skulls watch you while you decide.',acts:[
   {n:'Drink the flame',h:['tiefling'],r:'safe',f:o=>{heal(4);P.flameHand=3;return'Fire in your hand: your next 3 hits set enemies burning.'}}]},
  shadowtree:{n:'Shadow Tree',d:'Its branches move when you do not. Look away and it is a little closer.',acts:[
   {n:'Speak with the tree',h:['firbolg'],r:'safe',f:o=>{P.sense=cur.id;return'The roots whisper where every monster nearby is hiding.'}},
@@ -2614,7 +2614,7 @@ const FL={
  cage:{n:'Iron Cage',d:'A goblin is locked inside, frozen mid-shout by the Curse. Their eyes follow you.',acts:[
   {n:'Pick the lock',h:['rogue'],r:'safe',f:o=>freeGob(o)},
   {n:'Bash it open',r:'risky',f:o=>chance(.6)?freeGob(o):(wakeAll(o,9),'CLANG! Everything nearby heard that.')}]},
- skull:{n:'Giant Skull',d:'Whatever this was, it was bigger than Cindermaw. Something glitters in the eye socket.',acts:[
+ skull:{n:'Giant Skull',d:'Whatever this was, it was bigger than any dragon. Something glitters in the eye socket.',acts:[
   {n:'Search the eye socket',r:'risky',f:o=>outcome([[.5,()=>{queuePerk('THE SKULL\'S EYE','A rare talent or better',1,P);return'Treasure!'}],[.5,()=>{rise('bat',o,3);return'A swarm of bats pours out!'}]])}]},
  stalag:{n:'Stalagmite',d:'Drip by drip, it grows. The drips keep falling even while you think.',acts:[
   {n:'Mine it',h:['dwarf'],r:'safe',f:o=>goldO(o,rr(3,6)*floor)}]},
@@ -2630,7 +2630,7 @@ const FL={
   {n:'Rest with one eye open',h:['fighter','dwarf'],r:'safe',f:o=>{heal(Math.ceil(P.max*.2));return'A soldier\'s rest.'}}]},
  rug:{n:'Dusty Rug',d:'There is a lump under it.',acts:[
   {n:'Lift it',r:'risky',f:o=>outcome([[.5,()=>goldO(o,rr(6,12)*floor)],[.5,()=>{hurtP(4,null,{raw:1,src:'a hidden spike trap'});return'A spike trap!'}]])}]},
- deadtree:{n:'Burnt Tree',d:'Cindermaw\'s breath did this. The embers in the bark have been glowing for two hundred and forty years.',acts:[]},
+ deadtree:{n:'Burnt Tree',d:'They say a dragon\'s breath did this. The embers in the bark have glowed for two hundred and forty years.',acts:[]},
  arch:{n:'Horn Arch',d:'Dragon horns, set like a gate. The lair begins here.',acts:[]},
  fence:{n:'Rusted Fence',d:'Built to keep something in.',acts:[]},
  crates:{n:'Lair Crates',d:'Stolen goods, stamped with the mark of Tumbledown.',acts:[
@@ -2657,14 +2657,15 @@ function goNear(o){const c=D8.map(([a,b])=>[o.tx+a,o.ty+b]).filter(([a,b])=>inb(
 // ================= conversations =================
 // A conversation is a set of nodes: {t:text, who:speaker, do:fn, o:[[label, next|fn, cond?], ...], go:next}.
 // next is a node id, a function (run it, it may return a node id), or null to end.
-let dlgNode=null,dlgTxt='',dlgShown=0,dlgDone=false;
+// tail: words on the card that nobody says (a count of gold). mute: words that are only read, never spoken.
+let dlgNode=null,dlgTxt='',dlgSay='',dlgShown=0,dlgDone=false;
 function talkTo(n){if(!canAct()&&!dlg)return;if(CSC.fight){cartTurn(Math.sign(n.x-P.x),Math.sign(n.y-P.y));return}const d=n.def;if(d.stone&&d.stone()&&!d.talkStone){showLine(d.stoneTxt||d.name+' has gone Still. Stone creeps over them, caught in the middle of a turn they never finished.');return}
   if(!(d.stone&&d.stone()))turnTo(n,P.x-n.x,P.y-n.y);turnTo(P,n.x-P.x,n.y-P.y);openDlg(d,n)}
 function openDlg(def,obj,after){if($('perks').classList.contains('on')&&perkCur){$('perks').classList.remove('on');modal=false;perkQ.unshift(perkCur);perkCur=null}const conv=def.talk?def.talk(obj):{start:'a',a:{t:'...'}};dlg={def,obj,conv,after};SFX.info();hideInfo();targeting=null;travel=null;showNode(conv.start||'a')}
 function showNode(id){if(!dlg)return;if(id==null){closeDlg();return}const node=typeof id==='object'?id:dlg.conv[id];if(!node){closeDlg();return}
   if(node.do){const r=node.do();if(typeof r==='string'&&r!==id){showNode(r);return}}
   dlgNode=node;const sp=dlgWho();
-  $('dlgN').textContent=typeof sp.name==='function'?sp.name():sp.name;dlgTxt=fill(typeof node.t==='function'?node.t():node.t||'');dlgShown=0;dlgDone=false;$('dlgT').innerHTML='';
+  $('dlgN').textContent=typeof sp.name==='function'?sp.name():sp.name;dlgSay=fill(typeof node.t==='function'?node.t():node.t||'');dlgTxt=dlgSay+(node.tail?' '+fill(typeof node.tail==='function'?node.tail():node.tail):'');dlgShown=0;dlgDone=false;$('dlgT').innerHTML='';
   dlgPort();$('dlg').classList.add('on');document.body.classList.add('talking');$('dlgO').innerHTML='';hud()}
 function dlgWho(){const who=dlgNode.who||dlg.def.id;return SPEAK[who]||npcSpeak(who)||{name:dlg.def.name,img:()=>dlg.def.spr()}}
 function dlgPort(){const sp=dlgWho();drawPortrait($('dlgP'),typeof sp.img==='function'?sp.img():sp.img,sp.tint)}
@@ -2678,11 +2679,12 @@ function finishType(){dlgShown=dlgTxt.length;$('dlgT').innerHTML=fmt(dlgTxt);dlg
 function fmt(t){return esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 function closeDlg(){if(!dlg)return;const after=dlg.after;dlg=null;dlgNode=null;$('dlg').classList.remove('on');document.body.classList.remove('talking');questTick();hud();if(after)after();if(perkQ.length&&!dlg&&!modal)later(.35,nextPerk)}
 function typeTick(dt){if(!dlg||dlgDone)return;$('dlgP').classList.add('speak');dlgShown=Math.min(dlgTxt.length,dlgShown+dt*vcRate());$('dlgT').innerHTML=fmt(dlgTxt.slice(0,Math.floor(dlgShown)));if(dlgShown>=dlgTxt.length)dlgOpts();else if(Math.floor(dlgShown)%3===0&&!VC.rate)tone(600+fr()*200,.012,'square',.012)}
-// a line from the narrator, from Tock, or a yes/no question
-function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t}})};openDlg(def,null,after)}
+// what he sees or cannot do (showLine), a line from Inch, or a yes/no question. The first and the last are read, not spoken:
+// the narrator is only heard telling the story.
+function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t,mute:1}})};openDlg(def,null,after)}
 function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:WISP,talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null,after)}
 let pendingTock=null;
-function ask(title,t,opts){const def={id:'narr',name:title,talk:()=>({start:'a',a:{who:'narr',t,o:opts.map(o=>[o[0],()=>{if(o[1])o[1]();return null}])}})};openDlg(def,null);$('dlgN').textContent=title}
+function ask(title,t,opts){const def={id:'narr',name:title,talk:()=>({start:'a',a:{who:'narr',t,mute:1,o:opts.map(o=>[o[0],()=>{if(o[1])o[1]();return null}])}})};openDlg(def,null);$('dlgN').textContent=title}
 // who is speaking: portrait sprites for the special voices
 const SPEAK={
  narr:{name:'',img:()=>SCROLL},
@@ -2692,11 +2694,27 @@ function drawPortrait(c,img,tint){const g=c.getContext('2d');g.clearRect(0,0,c.w
   if(!img)return;img=Array.isArray(img)?img[0]:img;if(img.port)img=img.port;g.imageSmoothingEnabled=false;const s=Math.max(1,Math.floor(Math.min((c.width-8)/img.width,(c.height-8)/img.height)));g.drawImage(img,(c.width-img.width*s)/2|0,(c.height-img.height*s)/2|0,img.width*s,img.height*s)}
 
 // ================= shops, the workbench, beds =================
-function shopNode(back,list,greet){return{t:()=>(greet||'Take a look.')+' *You have '+inv.gold+' gold.*',o:[...list.map(([k,price])=>[()=>shopLabel(k,price),()=>{buyThing(k,price);return'shop'},()=>!(GEAR[k]&&ownsGear(k))]),['That is all',back]]}}
+// What a seller says around a sale. back: he has been here before. ok: sold. no: not enough gold. bye: called after him as he goes.
+// Marigold's beds are free, so hers are the two wakings (morn, eve). Sorrel lends her bowl, so she has no sale to speak of.
+const VEND={
+ bramble:{back:'Back again. I kept your bowl.',ok:'There. Don\'t waste it.',no:'Count again. I\'ll wait.',bye:'Go on. Eat something.'},
+ fennel:{back:'The walker returns! With coin, I trust.',ok:'Sold. Don\'t look too closely.',no:'You\'re short. The price isn\'t.',bye:'Come back richer!'},
+ marigold:{back:'Your bed\'s as you left it, love. Everything is.',morn:'Morning, love. Kettle\'s on.',eve:'There. Told you I\'d wake you.',bye:'Door sticks, love. Shove it.'},
+ sorrelm:{back:'Still got the bowl? Good.',bye:'Mind your teeth.'}};
+// has he been to this one before? Asked once each time he comes up to talk.
+function vendBack(id){const k='met_'+id,was=!!flags[k];flags[k]=1;return was}
+// the last word is called after him: nothing more to click
+function vendBye(id){const v=VEND[id];if(v&&v.bye)later(.35,()=>{if(!dlg&&state==='play')cartBark(id,v.bye,3.4)});return null}
+// Marigold, once he is up again
+function vendWake(id,k){later(2.6,()=>{if(cur&&cur.id==='inn'&&!dlg&&!combat&&state==='play'&&cnpc(id))cartBark(id,VEND[id][k],4)})}
+const shopGold=()=>'*You have '+inv.gold+' gold.*';
+function shopNode(back,list,greet,id){const says=VEND[id]||{},o=[];
+  for(const[k,price]of list)o.push([()=>shopLabel(k,price),()=>{const l=says[buyThing(k,price)?'ok':'no'];return l?{t:l,tail:shopGold,o}:'shop'},()=>!(GEAR[k]&&ownsGear(k))]);
+  o.push(['That is all',back]);return{t:greet||'Take a look.',tail:shopGold,o}}
 function shopLabel(k,p){const name=GEAR[k]?GEAR[k].ic+' '+GEAR[k].n+' ('+GEAR[k].d.replace(/\.$/,'')+')':k==='pot'?'⚱ Potion':STRAT[k]?STRAT[k].i+' '+STRAT[k].n:MAT[k]?MAT[k][0]:k;return name+' · '+p+' gold'+(inv.gold<p?' (you have '+inv.gold+')':'')}
 function ownsGear(k){return inv.gear.includes(k)||party.some(h=>Object.values(h.gear).includes(k))||inv.bench.some(h=>Object.values(h.gear).includes(k))}
-function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return}inv.gold-=p;dispGold=inv.gold;SFX.buy();
-  if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud()}
+function buyThing(k,p){if(inv.gold<p){SFX.deny();log('Not enough gold.','#ff8a7a');return false}inv.gold-=p;dispGold=inv.gold;SFX.buy();
+  if(GEAR[k]){inv.gear.push(k);log('Bought '+GEAR[k].n+'. Equip it from the party screen (I).','#9cf')}else if(k==='pot')inv.pot++;else if(STRAT[k])inv[k]++;else if(MAT[k])inv.mat[k]=(inv.mat[k]||0)+1;hud();return true}
 function craftNode(back){return{t:'Tobin\'s workbench. Tools hang in neat rows, except the ones that are on fire.',o:[...RECIPES.map(r=>[()=>r.n+' ← '+Object.entries(r.need).map(([k,n])=>n+' '+MAT[k][0]+' ('+(inv.mat[k]||0)+')').join(', ')+(canCraft(r)?'':' ✗'),()=>{craft(r);return'craft'}]),['Done',back]]}}
 const canCraft=r=>Object.entries(r.need).every(([k,n])=>(inv.mat[k]||0)>=n);
 function craft(r){if(!canCraft(r)){SFX.deny();log('Not enough materials.','#ff8a7a');return}for(const[k,n]of Object.entries(r.need))inv.mat[k]-=n;inv[r.out[0]]=(inv[r.out[0]]||0)+r.out[1];SFX.grow();log('Crafted: '+r.n+'.','#9aff9a');stats.crafted++;questTick();hud()}
@@ -3143,14 +3161,16 @@ const NPCS=[
   return{start:'a',a:{t:pick(['It\'s still going in the trough. I checked.','I made rolls. They\'re a bit tight.']),o:[['Want to come along?','j'],['Goodbye',null]]},j:{t:'I\'ll get my coat. And something that explodes.',do:tbJoin}}}},
 
 {id:'bramble',name:'Bramble',map:'town',x:32,y:20,spr:()=>S.gob[0],wander:1,talk(){
-  return{start:'a',a:{t:'Hungry? Course you are.',o:[['A bowl of stew for everyone (5 gold): heals the party','s',()=>inv.gold>=5],['Potions?','shop'],['Goodbye',null]]},
+  const o=[['A bowl of stew for everyone (5 gold): heals the party',()=>inv.gold>=5?'s':'no'],['Potions?','shop'],['Goodbye',()=>vendBye('bramble')]];
+  return{start:'a',a:{t:vendBack('bramble')?pick(['Hungry? Course you are.',VEND.bramble.back]):'Hungry? Course you are.',o},
    s:{t:'Eat. EAT. You look like a ghost. A ghost who fights things.',do:()=>{inv.gold-=5;for(const h of party){h.down=false;h.hp=h.max}SFX.heal();log('The party eats. Everyone is healed.','#9aff9a')}},
-   shop:shopNode('a',[['pot',15],['capcap',4]],'My potions. Capcap base, petal finish. Better than Fennel\'s. Don\'t tell Fennel.')}}},
+   no:{t:VEND.bramble.no,tail:shopGold,o},
+   shop:shopNode('a',[['pot',15],['capcap',4]],'My potions. Capcap base, petal finish. Better than Fennel\'s. Don\'t tell Fennel.','bramble')}}},
 
 {id:'fennel',name:'Fennel the Trader',map:'town',x:19,y:18,spr:()=>S.gob[4],still:1,talk(){
   const wares=[['pot',20],['flask',25],['blink',30],['thunder',30],[gearPick('w',1),18],['padded',22],['luckycap',35]];if(Q('main')>=4)wares.push([gearPick('w',2),65]);if(flags.baron_met||flags.grub_awake)wares.push([gearPick('a',2),70]);
-  return{start:'a',a:{t:pick(['Fennel\'s Far-Flung Goods! Cursed or not, coin is coin.','Ah, a walker! Walkers buy things. Statues never do.','Everything is fragile. Everything is a bargain.']),o:[['Buy','shop'],['Sell materials','sell'],['Heard any rumours?','r'],['Goodbye',null]]},
-   shop:shopNode('a',wares,'Take a look. Equip gear from the party screen (press I).'),
+  return{start:'a',a:{t:vendBack('fennel')?pick(['Ah, a walker! Walkers buy things. Statues never do.','Everything is fragile. Everything is a bargain.',VEND.fennel.back]):'Fennel\'s Far-Flung Goods! Cursed or not, coin is coin.',o:[['Buy','shop'],['Sell materials','sell'],['Heard any rumours?','r'],['Goodbye',()=>vendBye('fennel')]]},
+   shop:shopNode('a',wares,'Take a look.','fennel'),
    sell:{t:'Petals, scrap, ore, capcaps. I buy it all, at a fair price for me.',o:[...Object.keys(MAT).map(k=>[()=>'Sell 1 '+MAT[k][0]+' (have '+(inv.mat[k]||0)+') · '+(k==='wisp'?8:k==='ore'?5:3)+' gold',()=>{if(!has(k,1)){SFX.deny();return'sell'}inv.mat[k]--;const g=k==='wisp'?8:k==='ore'?5:3;inv.gold+=g;SFX.coin(1);return'sell'},()=>has(k,1)]),['Done','a']]},
    r:{t:()=>pick(['They say Verek Mudgrin can take back a punch. Hit him with something small first, I say.','The Capwood rot is spreading. Grey mushrooms, grey frogs. Grey ME, if it gets to my tent.','Wolves in the Grove travel in packs. Wake one, wake them all.','Dunnet the miller hasn\'t slept in a week. Rats, he says. I say he drinks too much tea.','There\'s a Champion bandit on the Petal Road. Glowing gold, can\'t miss him. The notice board has a bounty on him.']),go:'a'}}}},
 
@@ -3171,16 +3191,16 @@ const NPCS=[
 
 // ---------------- the inn ----------------
 {id:'marigold',name:'Marigold',map:'inn',x:13,y:4,spr:()=>S.gob[4],wander:1,talk(){
-  return{start:'a',a:{t:pick(['Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.','Sit by the fire, love. Watch it move. It\'s good for you.','Stew\'s Bramble\'s. Complaints are also Bramble\'s.']),
-   o:[['Sleep until morning','sl'],['Rest until evening','ev',()=>{const h=(minuteOf()%1440)/60;return h>=6&&h<19}],['Change who travels with you','sw',()=>inv.bench.length||party.length>2],['Train: jobs and loadout','jb'],['Any news?','n'],['Goodbye',null]]},
-   sl:{t:'Sleep well. The Turn-Stone drinks from your rest, they say. Mine\'s just a pebble, but it\'s a very well-rested pebble.',do:()=>{dlg.after=()=>sleep()}},
-   ev:{t:'Put your feet up. I\'ll wake you when the lanterns are lit.',do:()=>{dlg.after=()=>restUntil(20)}},
+  return{start:'a',a:{t:vendBack('marigold')?pick(['Sit by the fire, love. Watch it move. It\'s good for you.','Stew\'s Bramble\'s. Complaints are also Bramble\'s.',VEND.marigold.back]):'Welcome to the Sleeping Turn! Beds are free for whoever is fixing this town.',
+   o:[['Sleep until morning','sl'],['Rest until evening','ev',()=>{const h=(minuteOf()%1440)/60;return h>=6&&h<19}],['Change who travels with you','sw',()=>inv.bench.length||party.length>2],['Train: jobs and loadout','jb'],['Any news?','n'],['Goodbye',()=>vendBye('marigold')]]},
+   sl:{t:'Sleep well. The Turn-Stone drinks from your rest, they say. Mine\'s just a pebble, but it\'s a very well-rested pebble.',do:()=>{dlg.after=()=>{sleep();vendWake('marigold','morn')}}},
+   ev:{t:'Put your feet up. I\'ll wake you when the lanterns are lit.',do:()=>{dlg.after=()=>{restUntil(20);vendWake('marigold','eve')}}},
    n:{t:()=>newsLine(),go:'a'},
    jb:{t:'Half the guests here used to be somebody. Pull up a chair and learn a thing or two. Forty gold buys you a new trade.',do:()=>{dlg.after=()=>openPanel('jobs')}},
    sw:swapNode('a')}}},
 {id:'tin',name:'Professor Tinwhistle',map:'inn',x:4,y:6,when:()=>!flags.joined_tin,spr:()=>look('gnome'),still:1,talk(){
   const lore=[['What is the Turn?','t1'],['Who are the Unbound?','t2'],['Why do people go Still?','t3']];
-  const base={t1:{t:'When Cindermaw broke the Sun-Clock, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.',go:'a'},
+  const base={t1:{t:'When the Sun-Clock broke, time stopped flowing and started TAKING TURNS. You act, the world answers. Every heartbeat is a move on a board nobody can see. Fascinating. Terrible. Mostly fascinating.',go:'a'},
    t2:{t:'Wind. Water. Fire. Wisps. Things that were never really alive never learned to wait. They still move in real time. Look at a lantern flame: it doesn\'t care whose turn it is.',go:'a'},
    t3:{t:'A turn is a kind of... will. Wanting the next thing. Stop wanting, and you stop taking turns, and the stone comes. Or somebody can steal your turns. That\'s worse. That\'s what\'s happening here, I think.',go:'a'}};
   if(Q('tin')<0)return Object.assign({start:'a',a:{t:'You MOVE! Of course you do. Turnbearers always do. Professor Tinwhistle, chronologist. I study time. Well. What\'s left of it.',o:[...lore,['Can I help with your studies?','q'],['Goodbye',null]]},
@@ -3283,7 +3303,6 @@ function questTick(){if(questBusy||!inv)return;questBusy=true;try{
   for(const id in qs){const q=QUESTS[id];if(!q)continue;let g=0;while(qs[id]<q.st.length-1&&q.st[qs[id]].auto&&q.st[qs[id]].auto()&&g++<20){qs[id]++;
     if(q.main){toast('NEW OBJECTIVE',stepText(q.st[qs[id]]),'gold',5.5);SFX.perk(1)}else if(qs[id]>=q.st.length-1){log('Quest complete: '+q.n,'#9aff9a');SFX.level();toast('QUEST COMPLETE',q.n,'green',4.5)}else{log('Journal: '+stepText(q.st[qs[id]]),'#ffd080');toast('JOURNAL · '+q.n,stepText(q.st[qs[id]]))}}}
   if(flags.rot_done&&qs.rot==null)qs.rot=1;
-  if(flags.hour_home&&!flags.feast_done&&cur&&cur.id==='town'&&isNight()&&!dlg&&!combat&&state==='play')later(1,lanternNight);
   }finally{questBusy=false}renderQuestHud()}
 const stepText=s=>typeof s.t==='function'?s.t():s.t;
 function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=q.st[Q('main')],tt=tutText();if(tt){e.innerHTML='<b>Waking</b>'+esc(tt);return}e.innerHTML=s?'<b>'+q.n+'</b>'+esc(stepText(s)):''}
@@ -3294,48 +3313,17 @@ function prologue(){flags.prologue=2;qs.main=0;cartWake()}
 // ================= bosses =================
 function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Keeper of the Mill Cellar');later(1.4,()=>tockSay('The Keeper! Every nest standing hardens his hide. Break the nests, then him.'));return}
   if(m.k==='snag'){ftext(wx(m),wy(m)-30,'TOLL\'S FIFTY GOLD. OR YOUR TEETH.','#c8d842',.9,2.2);SFX.roar();return}
-  if(m.k==='rotmother'){SFX.roar();shake(6);bigText('THE ROT MOTHER','#b8b8a4','Fire hurts her. Spores do not.');later(1.4,()=>tockSay('She\'s too big to push! Watch the grey burst: it hits everything two tiles around her. Burn her if you can.'));return}
-  if(m.k==='baron'){flags.baron_met=1;SFX.roar();shake(8);m.gc=0;questTick();
-    later(.4,()=>story([['baron','So YOU\'RE the one who keeps moving. Do you know what this is? An HOUR. A whole hour, in my fist. And every hour I take back, I keep.'],
-     ['baron','You know what that makes me? The only goblin in the world with time to spare. BOYS! Somebody\'s come for my stone!'],
-     ['tock','When that gauntlet glows blue, he can take back the very next hit he takes! Make him waste it on something small, then hit him with the big stuff!']]))}}
+  if(m.k==='rotmother'){SFX.roar();shake(6);bigText('THE ROT MOTHER','#b8b8a4','Fire hurts her. Spores do not.');later(1.4,()=>tockSay('She\'s too big to push! Watch the grey burst: it hits everything two tiles around her. Burn her if you can.'));return}}
 SPEAK.baron={name:'Baron Verek Mudgrin',img:()=>BARON[0],tint:'#7ae8ff'};
 function bossDown(m){
   if(m.k==='snag'){flags.snag_down=1;later(.8,()=>{story([['narr','Lieutenant Snag sits down heavily in the road.'],['snag','Tell... Verek... I quit. And tell him the toll was MY idea. He never thought of anything.']],()=>{if(cur.sync)cur.sync();bigText('THE TOLL GATE IS OPEN','#ffd23a','The road east leads to Mudgrin\'s Keep')})});questTick()}
-  if(m.k==='rotmother'){flags.rot_done=1;later(.6,()=>{bigText('THE ROT IS ENDED','#9aff9a','The Capwood breathes again');tockSay('Did you feel that? The whole forest just... exhaled. Go and tell Mother Rosecap!')});questTick()}
-  if(m.k==='baron'){flags.baron_down=1;flags.hourstone=1;inv.gear.push('gauntlet');for(const o of mons.slice())if(!o.dead&&!o.obj)killMon(o,.2);
-    later(.6,()=>story([['baron','No... no, wait, I can take it back, I can TAKE IT BACK...'],
-     ['narr','He squeezes the gauntlet. Nothing happens. The Hour-Stone pops out of it and rolls to your feet, glowing like a small morning.'],
-     ['baron','I only wanted more turns than everybody else...'],
-     ['narr','Verek Mudgrin sits down on his throne. Grey creeps up his boots, slowly, the way it crept over everyone he stole from. He does not try to stop it.'],
-     ['tock','We got it. The Hour-Stone. Let\'s take it home.']],()=>{bigText('THE HOUR-STONE','#ffd23a','Bring it home to Tumbledown');SFX.level();questTick()}))}}
+  if(m.k==='rotmother'){flags.rot_done=1;later(.6,()=>{bigText('THE ROT IS ENDED','#9aff9a','The Capwood breathes again');tockSay('Did you feel that? The whole forest just... exhaled. Go and tell Mother Rosecap!')});questTick()}}
 SPEAK.snag={name:'Lieutenant Snag',img:()=>MS.bandit[0]};
-// the gauntlet: every few of his turns it glows, and the next hit he takes, he takes back
+// Verek's fist (baronCharge, baronUndo), what he says and how he ends are in 90zd_keep.js
 function baronTick(){}
-function baronUndo(m,d){if(!m.glow)return false;m.glow=0;const back=m.prev;if(back&&!solid(back[0],back[1])&&!entAt(back[0],back[1])){m.x=back[0];m.y=back[1]}
-  SFX.undo();flash('#7ae8ff',.3);ring(wx(m),wy(m),'#7ae8ff',40,3);ftext(wx(m),wy(m)-30,'UNDONE! (-'+d+' taken back)','#7ae8ff',1,1.4);
-  for(const h of alive())if(cheb(h.x,h.y,m.x,m.y)<=3){h.nt+=60;ftext(wx(h),wy(h)-20,'turn stolen','#7ae8ff',.7)}
-  if(!flags.tut_glow){flags.tut_glow=1;later(1,()=>tockSay(d>=8?'Ugh! He took back a big one. Next time it glows, poke him with something small first!':'Ha! He wasted his undo on a little hit. NOW hit him hard!'))}return true}
-// called from the AI each time the baron acts
-function baronCharge(m){m.prev=[m.x,m.y];m.gc=(m.gc||0)+1;if(!m.glow&&m.gc%4===0){m.glow=1;ftext(wx(m),wy(m)-30,'the gauntlet glows...','#7ae8ff',.85,1.4);SFX.freeze()}}
 
-// ================= Lantern Night: the end of Chapter One =================
+// ================= the end of Chapter One (Lantern Night is 90ze_lantern.js; the well and the eye are 90zf_eye.js) =================
 let eyeT=0;
-function lanternNight(){if(flags.feast_done||flags.feast_on||dlg||state!=='play')return;flags.feast_on=1;
-  for(let i=0;i<14;i++)later(i*.35,()=>{const x=TX(rr(16,29)),y=TY(rr(6,12))-30;burst(x,y,pick(['#ffd23a','#ff6a8a','#8ac8ff','#9aff9a','#f8cad6']),40,160,60,2.4,1.1);SFX.boom()});
-  later(1.5,()=>story([['narr','The lanterns of Tumbledown are lit, every single one. Somebody has strung them from the clock tower to the well. Goblins who were stone this morning are dancing badly.'],
-   ['grub','PEOPLE OF TUMBLEDOWN! We had a forty-minute speech. Nell has taken it away from Us. So: thank you. Thank you, walker. Now EAT!'],
-   ['bramble','There is stew. There is SO much stew. Nobody ask what\'s in it.'],
-   ['nettle','You did it. You actually did it. ...Don\'t make it weird. Have some stew.'],
-   ...party.slice(1).map(h=>[h.cid,{pip:'I made the fireworks! Some of them were supposed to be fireworks.',ashlow:'Eleven years of sweeping petals, and THIS is the interesting thing. Worth it.',moss:'Mm. Moss likes the lanterns. Moss will dance later. Moss is a bear when Moss dances.',grell:'Best fight I\'ve had in years. And free stew.',tin:'The clock is keeping time again! Real time! Well. Real-ish. I need more notebooks.'}[h.cid]||'Cheers!']),
-   ['tock','Look up.',()=>{eyeT=.01;SFX.roar();shake(6)}],
-   ['narr','Above the clock tower, the night sky opens. An eye the size of the moon, ember-red and slit like a cat\'s, looks down at one small town that has started keeping time again.'],
-   ['narr','Far away, in the ashes of the broken Sun-Clock, something enormous has noticed.'],
-   ['cinder','...TICK.',()=>{flash('#ff5010',.5);shake(12)}],
-   ['narr','The eye closes. In the plaza, the old well groans. Its water drains away, and cold mist pours out of it, smelling of pine and snow.',()=>{eyeT=0;flags.portal=1;const w=props.find(p=>p.kind==='well');if(w){burst(w.x,w.y-20,'#cdf',60,120,-40,2.4,1.4);ring(w.x,w.y-10,'#cdf',50,3)}}],
-   ['tin','A crack in the hour! A BIG one! It goes north, I think. The Mistlands. Nobody\'s been to the Mistlands in two hundred and forty years!'],
-   ['grub','Then We suppose someone shall have to go. ...Not tonight. Tonight, We feast.']],()=>{flags.feast_done=1;questTick();later(1,endCard)}))}
-SPEAK.cinder={name:'Cindermaw',img:()=>pxGet('cindermaw')?PX.cindermaw.port:cindermaw[0],tint:'#f40'};
 function endCard(){modal=true;const days=dayNum(),lv=Math.max(...party.map(h=>h.lv));
   $('endBox').innerHTML='<div class="kick">END OF CHAPTER ONE</div><h1>THE STOPPED HOUR</h1><div class="sub">Tumbledown keeps time again. Something in the ashes is counting.</div>'+
    '<div class="sum"><div><small>DAYS</small><b>'+days+'</b></div><div><small>TURNS</small><b>'+stats.turns+'</b></div><div><small>BATTLES</small><b>'+stats.battles+'</b></div><div><small>FOES BEATEN</small><b>'+stats.kills+'</b></div><div><small>PARTY LEVEL</small><b>'+lv+'</b></div><div><small>PLAY TIME</small><b>'+Math.round(playT/60)+'m</b></div></div>'+
@@ -5907,7 +5895,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
 function gradePass(x,y,w,h,amb0){ctx.globalCompositeOperation='multiply';ctx.fillStyle=BIOME[B.biome].grade;ctx.fillRect(x,y,w,h);
   if(!cur.dark&&!cur.indoor&&amb0<1){const dusk=minuteOf()%1440<12*60?'#d8b8c8':'#e0a070';ctx.fillStyle=amb0>.7?dusk:'#5a6aa8';ctx.globalAlpha=amb0>.7?(1-amb0)*2:1;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1}
   ctx.globalCompositeOperation='source-over'}
-// Cindermaw's eye opens over the clock tower
+// The eye (Rauth's; nobody in Act I knows the name) opens over the clock tower
 function drawEye(){const k=Math.min(1,eyeT/1.5),W=Math.min(cw,ch)*.5,cx=cw/2,cy=ch*.22,op=Math.min(1,eyeT*.8);ctx.save();ctx.globalAlpha=op*.85;
   const g=ctx.createRadialGradient(cx,cy,W*.05,cx,cy,W*.8);g.addColorStop(0,'rgba(255,90,20,.5)');g.addColorStop(1,'rgba(80,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
   ctx.globalAlpha=op;ctx.beginPath();ctx.ellipse(cx,cy,W*.5,W*.22*k,0,0,6.283);ctx.fillStyle='#ffb040';ctx.fill();ctx.strokeStyle='#300';ctx.lineWidth=6*dpr;ctx.stroke();
@@ -10288,11 +10276,12 @@ const rtAfter=(t,f)=>{const m=npcs;later(t,()=>{if(npcs===m&&state==='play')f()}
 const rtLimb=()=>props.find(p=>p.kind==='rtlimb');
 function rtBowl(){if(flags.bowl)return;flags.bowl=1;const p=props.find(q=>q.kind==='rtbowls');if(p)rwLook(p,1);tone(660,.12,'sine',.04);tone(990,.3,'sine',.03,1320,.1);toast('GLOW BOWL','Lent by Sorrel. The lid is tied down.');qset('roots',1);questTick()}
 NPCS.push({id:'sorrelm',name:'Sorrel',map:'roots',x:RT.sorrel[0],y:RT.sorrel[1],still:1,spr:()=>look('ranger'),talk(){
-  if(flags.rtOut)return{start:'a',a:{t:'Keep it. They glow better for a walk.'}};
-  if(flags.bowl)return{start:'a',a:{t:pick(['Lid on, till it\'s black.','Leave the small caps. They\'re still deciding what to be.'])}};
+  const bye=[['Goodbye',()=>vendBye('sorrelm')]];
+  if(flags.rtOut){const back=flags.sorrelKept;flags.sorrelKept=1;return{start:'a',a:{t:back?VEND.sorrelm.back:'Keep it. They glow better for a walk.',o:bye}}}
+  if(flags.bowl)return{start:'a',a:{t:pick(['Lid on, till it\'s black.','Leave the small caps. They\'re still deciding what to be.']),o:bye}};
   return{start:'a',a:{t:'Gate, or under?',o:[['Under','b'],['Gate','g']]},
-   b:{t:'Then you want a bowl. Lid on, till it\'s black.',do:rtBowl,go:'c'},c:{t:'Bring it back.'},
-   g:{t:'Fifty gold, or your teeth. I\'d go under.',o:[['Under, then','b'],['Goodbye',null]]}}}},
+   b:{t:'Then you want a bowl. Lid on, till it\'s black.',do:rtBowl,go:'c'},c:{t:'Bring it back.',o:bye},
+   g:{t:'Fifty gold, or your teeth. I\'d go under.',o:[['Under, then','b'],bye[0]]}}}},
  {id:'rtsal',name:'The salve woman',map:'roots',x:7,y:9,still:1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:pick(['Burns, bites, feet. In that order.','The white jar is for roots. Not yours. The wood\'s.'])}}}},
  {id:'rtoilm',name:'The wick man',map:'roots',x:17,y:9,still:1,face:-1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:pick(['The barrow took root. So I stayed.','It was day here once. My father said.'])}}}},
  {id:'rtcus',name:'A customer',map:'roots',x:8,y:11,still:1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:'For my mother\'s knees. She\'s Still. I do them anyway.'}}}},
@@ -10513,8 +10502,8 @@ function kpBeat(){const g=KPS.gate,p=kpGateP();if(!g||g.n<=0||!p||!kpOn())return
 {const f=spend;spend=function(c){if(c>0&&KPS.gate&&kpOn())kpBeat();return f.apply(this,arguments)}}
 // everything that hurts him goes past the fist first
 {const f=hurtMon;hurtMon=function(m,d,crit,delay,o){if(m&&m.k==='baron'&&m.wound&&d>0&&!m.dead&&baronUndo(m,d))return;return f.apply(this,arguments)}}
-baronCharge=function(m){m.prev=[m.x,m.y];if(m.wound==null)m.wound=1;else if(!m.wound){m.wound=1;m.glow=1;tone(520,.05,'square',.04);tone(780,.07,'square',.04);ftext(wx(m),wy(m)-34,'he winds it','#7ae8ff',.8,1)}m.glow=m.wound?1:0};
-baronUndo=function(m,d){if(m.wound==null)m.wound=1;if(!m.wound)return false;m.wound=0;m.glow=0;m.cuff=1;SFX.undo();flash('#7ae8ff',.25);ring(wx(m),wy(m),'#7ae8ff',40,3);ftext(wx(m),wy(m)-32,'TAKEN BACK','#7ae8ff',1,1.2);
+function baronCharge(m){m.prev=[m.x,m.y];if(m.wound==null)m.wound=1;else if(!m.wound){m.wound=1;m.glow=1;tone(520,.05,'square',.04);tone(780,.07,'square',.04);ftext(wx(m),wy(m)-34,'he winds it','#7ae8ff',.8,1)}m.glow=m.wound?1:0};
+function baronUndo(m,d){if(m.wound==null)m.wound=1;if(!m.wound)return false;m.wound=0;m.glow=0;m.cuff=1;SFX.undo();flash('#7ae8ff',.25);ring(wx(m),wy(m),'#7ae8ff',40,3);ftext(wx(m),wy(m)-32,'TAKEN BACK','#7ae8ff',1,1.2);
  flags.kpUndo=(flags.kpUndo||0)+1;if(flags.kpUndo===1)later(.9,()=>{if(kpOn()&&!dlg)tockSay('The wound closed. The cuff stayed torn. The brass hand is back a notch, until he moves.'+(flags.clockSeen?' Like the model at the tower: two hands, one moment.':''))});return true};
 
 Object.assign(FL,{kpgate:{n:'The Old Gate',d:()=>KPS.gate?'Swinging. It comes down after every move you make.':'An oak gate on two chains. Two sets of fingermarks are worn into the bottom rail, from underneath.',renew:1,
@@ -10833,8 +10822,7 @@ function lnFrame(dt){{const want=cutscene==='ln'&&LNS.pm&&cur&&cur.id==='town'?.
 // a puppet shows the picture its part of the story calls for
 LNPUP.forEach((k,i)=>{const d=NPCS.find(q=>q.id==='lnp'+i);d.spr=()=>{const n=LNS.pup&&LNS.pup[i];return lnPup(k==='sea'&&LNS.pm==='list'?'sea1':k,n&&n.pim||'')}});
 
-// ---------- the old feast is replaced ----------
-lanternNight=function(){};
+// ---------- the journal: the night's two steps ----------
 {const st=QUESTS.main.st,i=st.findIndex(s=>typeof s.t==='string'&&/Lantern Night/.test(s.t));
  if(i>=0)st.splice(i,1,{t:()=>!flags.lnBath?'King Grubnose is offering a reward.':!flags.scenery?'Lantern Night. Nell is on the green, south of the well.':'Lantern Night. Sit down for the show.',auto:()=>!!flags.lnShow||!!flags.feast_done},
    {t:'Take the lantern up to the clock tower. No hurry.',auto:()=>!!flags.feast_done})}
@@ -12512,11 +12500,14 @@ function vcSay(who,text,opt){opt=opt||{};const voice=vcVoice(who);if(VC.rec)VC.r
 const vcTalking=()=>!!(AC&&VC.cur&&AC.currentTime<VC.until);
 // the words appear at the speed they are spoken
 function vcRate(){return VC.rate||90}
-// every dialog line goes through here
+// every dialog line goes through here. What is spoken is dlgSay: the line without its tail (a count of gold is read, not said).
+// A node marked mute is only read: what he sees when he looks, what he cannot do, a yes or no.
+// A line he can answer is spoken once in a conversation: come back to it from the shelves and the words are there, but nobody says them twice.
 {const f=showNode;showNode=function(id){f(id);if(!dlg||!dlgNode){VC.node=null;return}if(VC.node===dlgNode&&VC.txt===dlgTxt)return;VC.node=dlgNode;VC.txt=dlgTxt;VC.rate=0;VC.key=null;
-  const who=dlgNode.who||dlg.def.id,r=dlgTxt?vcSay(who,dlgTxt):null;if(!r)vcStop(.1);if(r){VC.rate=Math.max(22,Math.min(90,vcNorm(dlgTxt).length/Math.max(.4,r.dur*.94)))}
+  const who=dlgNode.who||dlg.def.id,once=dlg.vcOnce||(dlg.vcOnce=new Set()),sk=who+'|'+dlgSay,again=!!dlgNode.o&&once.has(sk);once.add(sk);
+  const r=dlgSay&&!dlgNode.mute&&!again?vcSay(who,dlgSay):null;if(!r)vcStop(.1);if(r){VC.rate=Math.max(22,Math.min(90,vcNorm(dlgTxt).length/Math.max(.4,r.dur*.94)))}
   // the lines this conversation can go to next are fetched now, so they start on time
-  try{for(const k in dlg.conv){const n=dlg.conv[k];if(n&&typeof n.t==='string'){const w=n.who||dlg.def.id,v=vcVoice(w),t=fill(n.t);if(v)vcFetch(vcKey(v,t));if(VC.rec&&n!==dlgNode&&t)VC.rec.push({who:w,voice:v,text:vcNorm(t),map:cur?cur.id:'',kind:'branch'})}}}catch(e){}}}
+  try{for(const k in dlg.conv){const n=dlg.conv[k];if(n&&typeof n.t==='string'&&!n.mute){const w=n.who||dlg.def.id,v=vcVoice(w),t=fill(n.t);if(v)vcFetch(vcKey(v,t));if(VC.rec&&n!==dlgNode&&t)VC.rec.push({who:w,voice:v,text:vcNorm(t),map:cur?cur.id:'',kind:'branch'})}}}catch(e){}}}
 {const f=closeDlg;closeDlg=function(){VC.node=null;VC.rate=0;vcStop(.12);return f.apply(this,arguments)}}
 {const f=finishType;finishType=function(){VC.rate=0;return f.apply(this,arguments)}}
 // lines said in passing arrive as small notes with the speaker's name on them (Inch, the watchman on his round, the driver on the road)

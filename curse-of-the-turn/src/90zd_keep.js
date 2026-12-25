@@ -107,8 +107,8 @@ function kpBeat(){const g=KPS.gate,p=kpGateP();if(!g||g.n<=0||!p||!kpOn())return
 {const f=spend;spend=function(c){if(c>0&&KPS.gate&&kpOn())kpBeat();return f.apply(this,arguments)}}
 // everything that hurts him goes past the fist first
 {const f=hurtMon;hurtMon=function(m,d,crit,delay,o){if(m&&m.k==='baron'&&m.wound&&d>0&&!m.dead&&baronUndo(m,d))return;return f.apply(this,arguments)}}
-baronCharge=function(m){m.prev=[m.x,m.y];if(m.wound==null)m.wound=1;else if(!m.wound){m.wound=1;m.glow=1;tone(520,.05,'square',.04);tone(780,.07,'square',.04);ftext(wx(m),wy(m)-34,'he winds it','#7ae8ff',.8,1)}m.glow=m.wound?1:0};
-baronUndo=function(m,d){if(m.wound==null)m.wound=1;if(!m.wound)return false;m.wound=0;m.glow=0;m.cuff=1;SFX.undo();flash('#7ae8ff',.25);ring(wx(m),wy(m),'#7ae8ff',40,3);ftext(wx(m),wy(m)-32,'TAKEN BACK','#7ae8ff',1,1.2);
+function baronCharge(m){m.prev=[m.x,m.y];if(m.wound==null)m.wound=1;else if(!m.wound){m.wound=1;m.glow=1;tone(520,.05,'square',.04);tone(780,.07,'square',.04);ftext(wx(m),wy(m)-34,'he winds it','#7ae8ff',.8,1)}m.glow=m.wound?1:0};
+function baronUndo(m,d){if(m.wound==null)m.wound=1;if(!m.wound)return false;m.wound=0;m.glow=0;m.cuff=1;SFX.undo();flash('#7ae8ff',.25);ring(wx(m),wy(m),'#7ae8ff',40,3);ftext(wx(m),wy(m)-32,'TAKEN BACK','#7ae8ff',1,1.2);
  flags.kpUndo=(flags.kpUndo||0)+1;if(flags.kpUndo===1)later(.9,()=>{if(kpOn()&&!dlg)tockSay('The wound closed. The cuff stayed torn. The brass hand is back a notch, until he moves.'+(flags.clockSeen?' Like the model at the tower: two hands, one moment.':''))});return true};
 
 Object.assign(FL,{kpgate:{n:'The Old Gate',d:()=>KPS.gate?'Swinging. It comes down after every move you make.':'An oak gate on two chains. Two sets of fingermarks are worn into the bottom rail, from underneath.',renew:1,
