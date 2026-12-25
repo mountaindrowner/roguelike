@@ -10,7 +10,7 @@ const QUESTS={
   {t:'In the walled garden, get the three stone faces to look at one another. They turn when you WAIT (Space).',auto:()=>flags.stones_done},
   {t:'Find the Wake-Petal at the bottom of the Sunken Dial, under the garden.',auto:()=>flags.wakepetal},
   {t:()=>flags.hm===1?'Go up to the King\'s Hall. Nell has the king by the elbow.':'Lay the Wake-Petal on King Grubnose\'s hand, in the plaza.',auto:()=>hmDone()},
-  {t:()=>!flags.tollSeen?'Take the Petal Road east, to the toll.':flags.snag_down?'Go in at the gate, to Mudgrin\'s Keep.':'Get past Snag\'s gate. Or ask the Capwood for a way under the roots.',auto:()=>flags.keep_seen},
+  {t:()=>!flags.tollSeen?'Take the Petal Road east, to the toll.':flags.snag_down?'Go in at the gate, to Mudgrin\'s Keep.':'Get past Snag\'s gate. Or take the quiet way, under the roots.',auto:()=>flags.keep_seen},
   {t:'Get past the Tolling Gate and find Verek Mudgrin.',auto:()=>flags.baron_met},
   {t:'Defeat Verek Mudgrin. When his gauntlet glows, he will undo the next hit he takes: bait it.',auto:()=>flags.baron_down},
   {t:'Bring the Hour-Stone home to King Grubnose.',auto:()=>flags.hour_home},

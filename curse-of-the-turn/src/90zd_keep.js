@@ -32,8 +32,8 @@ PX_NPC.grell='orc';
 // ---- Grell ----
 {const i=NPCS.findIndex(n=>n.id==='grell'),def={id:'grell',name:'Grell',map:'keep',x:8,y:26,still:1,nolane:1,when:()=>!flags.joined_grell&&!flags.grellHome,at:()=>flags.grellFreed?KP.free:KP.in,spr:()=>look('orc'),talk:()=>kpGrellTalk()};
  if(i>=0)NPCS[i]=def;else NPCS.push(def)}
-QUESTS.grell={n:'A Letter for the Ferry',st:[{t:'A voice in the keep\'s cell is asking for paper.'},{t:'Grell\'s letter is written. He is still behind the bars.'},
- {t:'Grell is out. He has not said where he is going.'},{t:()=>flags.grellHome?'Grell has gone home to the ferry, with his own letter.':'Grell walks with you. His letter goes out by the next cart.'}]};
+QUESTS.grell={n:'A Letter for the Ferry',st:[{t:'A voice in the keep\'s cell is asking for paper.',auto:()=>!!(flags.grellLetter||flags.joined_grell||flags.grellHome)},{t:'Grell\'s letter is written. He is still behind the bars.',auto:()=>!!(flags.grellFreed||flags.joined_grell||flags.grellHome)},
+ {t:'Grell is out. He has not said where he is going.',auto:()=>!!(flags.joined_grell||flags.grellHome)},{t:()=>flags.grellHome?'Grell has gone home to the ferry, with his own letter.':'Grell walks with you. His letter goes out by the next cart.'}]};
 
 function kpGrellTalk(){
  if(!flags.grellLetter)return{start:'a',a:{t:'How much paper have you got?',o:[['One sheet.','p'],['Why are you in there?','w']]},
@@ -109,12 +109,12 @@ function kpBeat(){const g=KPS.gate,p=kpGateP();if(!g||g.n<=0||!p||!kpOn())return
 {const f=hurtMon;hurtMon=function(m,d,crit,delay,o){if(m&&m.k==='baron'&&m.wound&&d>0&&!m.dead&&baronUndo(m,d))return;return f.apply(this,arguments)}}
 baronCharge=function(m){m.prev=[m.x,m.y];if(m.wound==null)m.wound=1;else if(!m.wound){m.wound=1;m.glow=1;tone(520,.05,'square',.04);tone(780,.07,'square',.04);ftext(wx(m),wy(m)-34,'he winds it','#7ae8ff',.8,1)}m.glow=m.wound?1:0};
 baronUndo=function(m,d){if(m.wound==null)m.wound=1;if(!m.wound)return false;m.wound=0;m.glow=0;m.cuff=1;SFX.undo();flash('#7ae8ff',.25);ring(wx(m),wy(m),'#7ae8ff',40,3);ftext(wx(m),wy(m)-32,'TAKEN BACK','#7ae8ff',1,1.2);
- flags.kpUndo=(flags.kpUndo||0)+1;if(flags.kpUndo===1)later(.9,()=>{if(kpOn()&&!dlg)tockSay('The wound closed. The cuff stayed torn. The brass hand is back a notch, until he moves.')});return true};
+ flags.kpUndo=(flags.kpUndo||0)+1;if(flags.kpUndo===1)later(.9,()=>{if(kpOn()&&!dlg)tockSay('The wound closed. The cuff stayed torn. The brass hand is back a notch, until he moves.'+(flags.clockSeen?' Like the model at the tower: two hands, one moment.':''))});return true};
 
 Object.assign(FL,{kpgate:{n:'The Old Gate',d:()=>KPS.gate?'Swinging. It comes down after every move you make.':'An oak gate on two chains. Two sets of fingermarks are worn into the bottom rail, from underneath.',renew:1,
   acts:[{n:'Push it',renew:1,cond:()=>!KPS.gate&&P.x===KP.og[0]&&Math.abs(P.y-KP.og[1])===1,no:'Push it from the front or the back. Not while it swings.',f:()=>{kpPush(Math.sign(P.y-KP.og[1]));return'It goes. It will come back.'}}]},
  kpthrone:{n:'Verek\'s Seat',d:()=>flags.baron_down?'He is on the top step. He has not sat down.':'A chair on three steps. The arms are worn pale where a fist rests.',acts:[]},
- kptags:{n:'The Tag Board',d:o=>o.m3o&&o.m3o.v?'Three tags left. The hooks are all bent the same way.':'Watch tags, one to a hook. Every name is a night somebody else will stand.',acts:[]},
+ kptags:{n:'The Tag Board',d:o=>o.m3o&&o.m3o.v?'Three tags left. The hooks are all bent the same way.':'Watch tags, one to a hook. Half were lifted on the Petal Road, by men he paid. Every name is a night somebody else stands.',acts:[]},
  kptray:{n:'A Breakfast Tray',d:()=>flags.baron_down?'Still warm. Still within reach.':'Covered, and cold. It has gone back to the kitchen before.',acts:[]},
  kpmark:{n:'',d:()=>'The gate comes down here next.',acts:[]}});
 {const q=QUESTS.main.st.find(s=>typeof s.t==='string'&&s.t.indexOf('Defeat Verek')===0);if(q)q.t='Verek takes back the first hit. Land a second before he moves.'}
@@ -131,7 +131,9 @@ NPCS.push({id:'verek',name:'Verek Mudgrin',map:'keep',x:22,y:4,still:1,nolane:1,
   talk:()=>({start:'a',a:{t:flags.baron_down?'He liked it hot. I will bring another at noon.':'He has not eaten since the day patrol came in early.'}})});
 function kpTagImg(){const c=document.createElement('canvas');c.width=40;c.height=16;const g=c.getContext('2d');for(let i=0;i<9;i++){const x=2+((i*13)%34),y=2+((i*7)%11);g.fillStyle='#6a5220';g.fillRect(x,y,4,3);g.fillStyle=i%3?'#d8b050':'#b08a34';g.fillRect(x,y,3,2)}return c}
 function kpEnd(at){cutscene='kp';travel=null;hideInfo();const tb=props.find(p=>p.kind==='kptags');if(tb)rwLook(tb,1);fprops.push({img:kpTagImg(),kind:'kploose',x:TX(at[0]),y:FY(at[1])+1,tx:at[0],ty:at[1],ph:0,flat:1});
- KPS.vat=at;const v=placeNpc(NPCS.find(n=>n.id==='verek'));const T=KP.throne,done=()=>{cutscene=null;KPS.vat=null;flags.verekStill=1;bigText('THE HOUR-STONE','#ffd23a','Bring it home to Tumbledown');SFX.level();questTick();autoSave()};
+ KPS.vat=at;const v=placeNpc(NPCS.find(n=>n.id==='verek'));
+ {const tm=placeNpc(NPCS.find(n=>n.id==='kptrayman'));tm.x=tm.rx=22;tm.y=tm.ry=12;sfGo('kptrayman',[[22,8],[24,7],[24,5]],2.2,()=>{tm.x=24;tm.y=5;turnTo(tm,-1,0)})}
+const T=KP.throne,done=()=>{cutscene=null;KPS.vat=null;flags.verekStill=1;for(const id of['kpcapt','kpguard'])if(!npcs.some(n=>n.id===id))placeNpc(NPCS.find(n=>n.id===id));bigText('THE HOUR-STONE','#ffd23a','Bring it home to Tumbledown');SFX.level();questTick();autoSave()};
  story([['narr','The clasp breaks. The Hour-Stone rolls one way and the watch tags the other. Verek dives for the tags.']],()=>{
   sfGo('verek',[[T[0],T[1]+1],T],1.3,()=>{turnTo(v,0,1);v.lift=12;story([['narr','His fingers are shut on a handful of names. He goes slowly up the steps.'],['baron','Do you know what happens when you take your name off the top?'],['narr','The man with the tray waits.'],['baron','Somebody puts it at the bottom.'],
    ['narr','He tries to open his fist. One tag drops. He closes it again.'],['narr','He looks at the stairs. For the first time he can think of nothing he wants to do next. Grey climbs his boots.',()=>{flags.verekStill=1}],
