@@ -765,6 +765,23 @@ Decided 24 December 2026. All in `src/90p_rowcross.js`. Only bare grass in Tumbl
 - **Models are built once and placed.** A model's shape must be written from its own `x,z`, never from map tiles. The clay bank was wrong until this was done.
 - **Six new people** (clerk, three labourers, pedlar, lame traveller): 86 PixelLab generations.
 
+## Under the roots (C04.1)
+
+The quiet way into the keep. Code: `src/90zc_roots.js`. Check: `node tools/check/c04_roots.js bowl|rag|alone`.
+
+- **Three new places, none of them the user's maps.** `roots` (the Lantern Stumps, the dry stream, the foot of the keep wall), `culvert` (under the keep, dark) and `laundry` (the old laundry). The Capwood is not touched. The keep gets one hatch on the west of the courtyard, put down when it loads; its rows are unchanged.
+- **How he gets there.** The toll road's path now runs on east past the gate, under the first roots. A blue stump lantern stands where it leaves the road.
+- **The Lantern Stumps** are stumps (painted, like the trees) with lanterns on them (models). Under the canopy it is always evening; out on the stream bed the sky is open (`fov` is dimmed by column on this map only).
+- **Sorrel has moved** from the grove to her stall once the toll road has been seen. She lends the covered glow bowl (`flags.bowl`).
+- **The bear is on a clock** (`flags.rtT`, `RT_WAIT`). It is lifting the root from the moment he first comes in. If he comes near, it stands up, is Moss, and asks him to take the other end (`flags.mossMet`). If he takes too long, or never comes, it gets the root off alone and goes (`flags.mossRoot` is `'helped'` or `'alone'`). The caps under it are flat that day and standing the next (`flags.rootDay`).
+- **Moss may join, or not.** After the lift he stands a while (`RT_ASK`), then walks off down the bed. If he did not join here he is in the Capwood as before.
+- **The stream came out of the keep.** The dry bed leads to the culvert it used to leave by; the laundry's drain empties into that culvert, and the laundry went quiet when the water did. That is why the cloth is laundry cloth and the drain is child high: children were sent down it.
+- **Finding the drain.** With the bowl, he can see (blue light, full sight). With the conscript's rag (`flags.drain`, from the stew) he cannot see far, but the rag is on the wall to be found. With neither, the wall is one wall, and Inch sends him back for a bowl.
+- **Coming up in the laundry** sets `flags.rtOut`, and `flags.keepRoute='roots'` if he has not been in the keep before. The hatch in the courtyard is barred from underneath until then.
+- **The gate from inside.** If he walks out of the keep's west side while Snag is still on the scale, he comes up behind him. Snag steps off to argue, and the gate opens (`flags.tollWay='inside'`). The queue walks in as it does for the other ways.
+- **No fight on this route.** It is the quiet way.
+- For a dark room that still uses the stage-set walls: `indoor:1, dark:1`, a row in `RMSET`, and add it to `C3MAPS`. The front row of the plan must be more than half wall.
+
 ## The world goes on without you
 
 A rule for every scene and every person from now on. The user's words: "the carriage moves on its own and leaves... the function of something existing despite us being there... things happen even when we're not there."

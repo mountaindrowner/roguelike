@@ -114,10 +114,10 @@ MAPS.toll=(()=>{const W=38,H=24,g=[];for(let y=0;y<H;y++)g.push([...'T'.repeat(W
  for(let y=0;y<H;y++){const x=y>13?6:7;put(x,y,'~');put(x+1,y,'~')}
  for(let x=0;x<28;x++)put(x,11,'=');put(7,11,'b');put(8,11,'b');for(const y of[10,11,12])put(0,y,'W');for(let y=7;y<11;y++)put(27,y,'=');put(27,6,'_');put(27,5,'E');
  for(const x of[23,24,25,29,30,31])put(x,6,'F');put(26,6,'i');put(28,6,'i');
- for(let x=28;x<37;x++)put(x,11,'=');put(37,11,'X');for(let x=33;x<37;x++){put(x,10,'R');put(x,12,'R')}
+ for(let x=28;x<37;x++)put(x,11,'=');put(37,11,'X');put(29,12,'l');for(let x=32;x<37;x++){put(x,12,'u');put(x,13,'u');if(x>33)put(x,14,'u')}
  put(12,14,'f');put(18,15,'t');put(11,15,'e');put(13,16,'e');put(10,13,'u');put(19,13,'r');put(22,9,'P');put(29,7,'n');put(4,9,'s');put(30,9,'z');put(31,13,'i');put(30,14,'i');put(32,9,'i');
  return{id:'toll',name:'The Toll Road',sub:'Where the road pinches',bio:'blossom',tier:2,key:1,wisps:2,rows:g.map(r=>r.join('')),
- legend:{T:ktTree('blossom','plum','oak','blossom','maple'),R:ktTree('shade','plum','shade','bloodwood'),c:{m:5},i:{m:5},W:exitTo('road','east'),E:exitTo('keep','west'),X:exitTo('roots','west'),
+ legend:{T:ktTree('blossom','plum','oak','blossom','maple'),R:ktTree('shade','plum','shade','bloodwood'),c:{m:5},i:{m:5},W:exitTo('road','east'),E:exitTo('keep','west'),X:exitTo('roots','west'),u:ktPlant(['bramble','shrub','holly','juniper'],{solid:1}),l:ktProp('stonelamp',{as:'tlway',v:2,lamp:'i',lh:26,r:3}),
   b:Object.assign({t:'bridge',path:1},ktProp('bridge')),F:ktProp('fortwall'),f:ktProp('campfire',{as:'tlfire',lamp:'f',lh:10,r:4}),t:ktProp('tent',{v:1}),e:ktProp('bedroll',{solid:0}),u:ktProp('barrels'),r:ktProp('barrow'),
   P:ktProp('tlboard'),n:ktProp('bannerpole'),z:ktProp('crates'),s:pr(SIGN,'sign')},
  bld:[ktHouse('gatehouse',28,4,{n:'Mudgrin\'s Keep',lit:1,kind:'keepwall'}),ktHouse('watchtower',22,4,{n:'Mudgrin\'s Keep',kind:'keepwall'})],
@@ -138,6 +138,7 @@ Object.assign(FL,{tlclay:{n:'The Clay Cut',d:()=>'Red clay. The road was dug thr
  tlgate:{n:'The Toll Scale',d:()=>flags.snag_down?'Nobody is being weighed.':'The platform he stands on hangs from the same rope as the pay pan. While he outweighs the pan, the gate is shut.',acts:[]},
  tlpan:{n:'The Pay Pan',d:()=>TLS.n?'Rocks on one end. Travellers paid in them when the gold ran out. There is room for one more on the other end.':'Empty. It weighs nothing now.',acts:[]},
  tldesk:{n:'The Clerk\'s Desk',d:()=>flags.tollSeen?'A release, sealed in red. The date is scratched in beside it.':'A ledger, an ink pot and a wax press.',acts:[]},
+ tlway:{n:'A Stump Lantern',d:()=>'Blue glass. Somebody from the Lantern Stumps keeps it lit, where the quiet way leaves the road.',acts:[]},
  tlchain:{n:'The Gang Chain',d:()=>flags.tollSeen?'Five rings. The sixth walked off.':'Six rings, six ankles.',acts:[]}});
 
 // ---------- who is here ----------

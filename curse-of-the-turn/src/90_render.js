@@ -182,7 +182,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   if(on3)c3Cut('D');
   ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;const nightK=cur.dark||cur.indoor?1:Math.max(.25,1-amb0*.85);
   for(const l of lamps){if(l.tx<x0-3||l.tx>x1+3||l.ty<y0-3||l.ty>y1+3||!seen[l.ty][l.tx])continue;const im=LT[l.k],f=.88+.12*Math.sin(T*9+l.tx*3)+.05*Math.sin(T*23+l.ty),s=1.8;ctx.globalAlpha=Math.min(1,f*nightK);ctx.drawImage(im,l.x-im.width*s/2,l.y-im.height*s/2,im.width*s,im.height*s)}
-  if(state!=='title'){ctx.globalAlpha=.45*nightK;const pl=LT.w;for(const h of alive())ctx.drawImage(pl,h.rx*TW+12-pl.width*1.5,h.ry*TH+2-pl.height*1.5,pl.width*3,pl.height*3)}
+  if(state!=='title'){const uk=cur.id==='culvert';ctx.globalAlpha=(uk&&!flags.bowl?.07:.45)*nightK;const pl=uk?LT.i:LT.w;for(const h of alive())ctx.drawImage(pl,h.rx*TW+12-pl.width*1.5,h.ry*TH+2-pl.height*1.5,pl.width*3,pl.height*3)}
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(fireG[y][x]>0&&vis[y][x]){ctx.globalAlpha=.5+.2*Math.sin(T*13+x);const im=LT.f;ctx.drawImage(im,TX(x)-im.width/2,TY(y)-im.height/2)}
   for(const m of mons)if((m.boss||m.glow)&&vis[m.y][m.x]){ctx.globalAlpha=.7;const im=m.glow?LT.p:LT.f;ctx.drawImage(im,wx(m)-im.width,wy(m)-14-im.height,im.width*2,im.height*2)}
   for(const w of wisps){const tx=Math.floor(w.x/TW),ty=Math.floor((w.y+6)/TH);if(!inb(tx,ty)||!vis[ty][tx])continue;const im=LT[B.biome==='blossom'||B.biome==='village'?'w':'b']||LT.p;ctx.globalAlpha=.55+.25*Math.sin(T*3+w.ph);ctx.drawImage(im,w.x-im.width*.4,w.y-im.height*.4,im.width*.8,im.height*.8);ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.fillRect(Math.round(w.x)-1,Math.round(w.y)-1,2,2);hits.push({x:w.x-7,y:w.y-7,w:14,h:14,ref:{t:'wisp',w}})}
