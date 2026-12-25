@@ -208,3 +208,5 @@ PX_NPC.grellbox='orc';
 {const M=MAPS.toll,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);if(!flags.baron_down||!flags.grellFreed)return;rtPut('kptollbox',9,12,{v:1});map[12][9]=5;
   if(flags.joined_grell&&!flags.grellBox){const m=npcs;later(1.2,()=>{if(npcs!==m||dlg||cutscene)return;flags.grellBox=1;story([['narr','Grell wades in and digs the toll box out of the shallows. There is a small fish living in it.'],['narr','He takes the money out, and puts the box back.'],['grell','The children\'s is on top. I counted it in, I can count it out.']],()=>autoSave())})}}}
 SPEAK.grell=SPEAK.grell||{name:'Grell',img:()=>look('orc')};
+// any move of his winds it, a blow he had already begun included
+{const f=monTurn;monTurn=function(m){if(m&&m.k==='baron'&&!m.dead)baronCharge(m);return f.apply(this,arguments)}}
