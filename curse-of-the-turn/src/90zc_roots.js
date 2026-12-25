@@ -254,7 +254,7 @@ MAPS.culvert={id:'culvert',name:'Under the Keep',sub:'Where the stream used to g
  rows:["####################","####################","#..................#","#..................#","#..................#","#..................#","#..................#","#........dd........#","#######......#######"],
  legend:{d:exitTo('roots','arch')},spawns:{start:[9,6]},firstVisit(){},
  onLoad(){const open=!!flags.drainOpen,sees=!!(flags.bowl||flags.drain);rtPut('rtdrain',RT.drain[0],RT.drain[1],{v:open?2:sees?1:0,s:flags.drain?1:0});map[RT.drain[1]][RT.drain[0]]=5;
-  for(const[x,y,k]of[[3,3,'rubble'],[16,5,'rubble'],[15,2,'rockpile']]){rtPut(k,x,y);map[y][x]=5}
+  for(const[x,y,k]of[[3,3,'rubble'],[16,5,'rubble'],[15,2,'rockpile']]){rtPut(k,x,y,{as:'rtrubble'});map[y][x]=5}
   if(flags.bowl){lamps.push({x:TX(P.x),y:FY(P.y)-16,k:'i',tx:P.x,ty:P.y,r:4,_bowl:1});if(!RTS.lid){RTS.lid=1;tone(520,.1,'sine',.03);tone(1040,.5,'sine',.03,1300,.1)}}
   qset('roots',2);const said=flags.bowl?null:flags.drain?'Something pale, on the back wall.':'Black as a boot. Sorrel sells light.';if(said&&!open)later(.9,()=>{if(rtOn('culvert'))tockSay(said)});fov()}};
 RMSET.culvert={H:62,rail:16,low:'rm_cellar',up:'rm_cellar',post:[],beams:0,floor:'flag',win:[],lamps:[]};
@@ -296,3 +296,5 @@ function rtInside(){if(fadeT>0)return;pxWant(pxNeeds('toll'));fadeT=1;fadeFn=()=
   tlThen(1,()=>{const s=tlSnag();if(s)turnTo(s,0,-1);tlSay([['snag','Fifty gold, or your... You are behind me.'],['snag','How are you BEHIND me?']],()=>tlOpen('inside'))})}}
 {const f=useExit;useExit=function(ex){if(rtOn('keep')&&ex.to==='toll'&&!flags.snag_down&&MAPS.toll.spawns.inside){rtInside();return}return f.apply(this,arguments)}}
 {const M=MAPS.toll,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);if(flags.drain&&flags.tollSeen&&Q('roots')<0)qset('roots',0)}}
+FL.rtrubble={n:'Fallen Stone',d:()=>'Out of the roof. The keep has been settling since the water left.',acts:[]};
+for(const[k,n]of[['bramble','Bramble'],['shrub','A Shrub'],['holly','Holly'],['juniper','Juniper']])if(!FL['g_'+k])FL['g_'+k]={n,d:()=>'It grows where the big trees leave it room.',acts:[]};
