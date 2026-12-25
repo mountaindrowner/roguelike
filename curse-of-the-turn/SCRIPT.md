@@ -87,7 +87,7 @@ python3 tools/script.py                  # writes the five pages in script/
 7. **Three sellers sell nothing yet**: the salve woman, the wick man, the girl selling breakfast. They stay text.
 8. **Five people who matter are children**, so they stay text: the girl on the step, the girl on the cart, Pebble, the onion children, the girl selling breakfast.
 9. **The narrator is not heard when the courier looks at a thing.** Only the story's narration is his. Signs, doors and questions are text.
-10. **The seven who sat on the line are settled.** Voiced: the eye over the tower (when Rauth speaks, in C07), Quill (from C12), and the story behind the puppet sheet (in the narrator's voice). Text: the Vale's crowd, Tobin's apprentice, the salve woman, the wick man.
+10. **The seven who sat on the line are settled.** Voiced: the eye over the tower (when Rauth speaks, in C07), Quill (from C12), and the story behind the puppet sheet (in the narrator's voice). Text: Vale (the guard hired for the cart), Tobin's apprentice, the salve woman, the wick man.
 
 ## Waiting for a decision
 

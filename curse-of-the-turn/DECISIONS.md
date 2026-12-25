@@ -889,7 +889,7 @@ Full detail and the working rules are in `VOICES.md`. The records are `voice/cas
 - **The roster says who has which voice** (25 Dec 2026). `script/people.json` is the one list of people. `tools/voice.py build` makes the game's speaker-to-voice table from it; `voice/cast.json` holds only the voices themselves (prompt, id, settings).
 - **What is only read is never spoken.** The narrator reads the story's narration and nothing else. Text from looking at a thing goes to the card and the log. The two helpers that put such text in the speech box (`showLine`, `ask`) mark it `mute`, and the voice player skips a `mute` line and never asks for a recording of it.
 - **A line is spoken once in a conversation.** Coming back to a shopkeeper's first line after buying does not say it again. Words on the card that nobody says (the gold count) go in a node's `tail`, which is shown and not spoken.
-- **The seven that were in doubt** (settled by the user's rule, 25 Dec 2026): the eye over the tower is voiced, and its voice is designed when Rauth speaks in C07; Quill is a quest giver from C12 and is voiced then; the story the Vale tells at the puppet show is spoken by the narrator; the Vale's crowd, the apprentice, the salve woman and the wick man stay text.
+- **The seven that were in doubt** (settled by the user's rule, 25 Dec 2026): the eye over the tower is voiced, and its voice is designed when Rauth speaks in C07; Quill is a quest giver from C12 and is voiced then; the story the Vale tells at the puppet show is spoken by the narrator; Vale (the guard hired for the cart), the apprentice, the salve woman and the wick man stay text.
 
 ## The script
 
