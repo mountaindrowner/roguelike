@@ -56,15 +56,15 @@ python3 tools/script.py                  # writes the five pages in script/
 **In the game (Act I, C01 to C05, and the prologue)**
 
 - 2,013 pieces of text.
-- Said: 827. That is 642 spoken lines, 143 lines of narration, 28 passing remarks, 14 notes from Inch.
-- The courier's choices: 179.
+- Said: 826. That is 641 spoken lines, 143 lines of narration, 28 passing remarks, 14 notes from Inch.
+- The courier's choices: 180.
 - Read: 1,007. That is 469 for looking at things, 81 journal, 94 cards, 205 small notes, 158 descriptions.
 - 62 people and groups speak, under 110 ids in the code.
 
 **To voice in Act I**
 
-- 657 lines, 39,587 characters. The narrator alone is 215 lines and 14,162 characters.
-- The seven voices being chosen now cover 25,049 characters.
+- 656 lines, 39,574 characters. The narrator alone is 215 lines and 14,162 characters.
+- The seven voices being chosen now cover 25,036 characters.
 - Twenty people are voiced by the rule and have no voice yet: 14,538 characters. The longest are Ashlow, King Grubnose, Marigold, Tinwhistle, Tobin and Grell. The list is in `GAPS.md` section 5.
 - The recording script so far is Chapter 1 only: 77 lines, 4,075 characters, none recorded.
 - The eleven prologue lines of the man in the hood are recorded.
