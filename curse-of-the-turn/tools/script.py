@@ -2,7 +2,7 @@
 """Writes the script down: every line the game has, every line the story gives, and what is still to write.
 
     node tools/lines.js        reads src/*.js            -> script/lines.json   (every piece of text in the game)
-    python3 tools/script.py    reads the three records   -> script/*.md
+    python3 tools/script.py    reads the three records   -> script/*.md, and counts each draft in script/drafts/
 
 Kept by hand: script/people.json (who each speaker id is, what part they play, whether they are voiced)
 and script/story.json (every quoted line in STORY.md, with who says it and what each section still needs).
@@ -333,6 +333,63 @@ def gaps(tot, stat, sg):
     o += ['', 'All four acts: %d lines given word for word, %d kinds of line still to write (each is a person and a purpose, usually several lines).' % (T['g'], T['n']), '']
     return write('GAPS.md', o)
 
+# ---------------------------------------------------------------- drafts: a chapter's lines before it is built
+DTAG = r'\s+`(story \d+|prose|new)`(?:\s+\*\(.*?\)\*)?\s*$'
+DKIND = [('narr', 'Narration'), ('line', 'Spoken lines'), ('pass', 'Passing remarks'), ('tip', "Inch's notes")]
+def draft_rows(f):
+    """One draft, read: (kind, who, text, where it came from) for every line, and who is voiced in which voice."""
+    s = open(f, encoding='utf-8').read(); name = os.path.basename(f)
+    voiced, voice = {}, {}
+    for m in re.finditer(r'^\| ([^|\n]+?) \| [^|\n]* \| (yes|text) \| ([^|\n]*)\|', s, re.M):
+        voiced[m.group(1).strip()] = m.group(2) == 'yes'
+        v = re.search(r'`(\w+)`', m.group(3)); voice[m.group(1).strip()] = v.group(1) if v else None
+    rows, read = [], False
+    for l in s.split('<!-- /counts -->', 1)[-1].split('\n'):          # the lines start after the count
+        if l.startswith('#') or l.startswith('---'): read = False
+        if l.strip() == '**Read**': read = True; continue
+        if not l.startswith('- '): continue
+        t = re.search(DTAG, l)
+        if not t: raise SystemExit('%s: a line with no tag: %s' % (name, l[:90]))
+        src, body = t.group(1).split()[0], l[2:t.start()]
+        if read: rows.append(('read', None, body.split(': ', 1)[-1], src)); continue
+        m = re.match(r'▸ \*He (says|can):\* (.+)', body)
+        if m: rows.append(('say' if m.group(1) == 'says' else 'can', None, m.group(2), src)); continue
+        m = re.match(r'\*\*(.+?)\*\*(?: \*\((in passing|a note on screen)\)\*)?: (.+)', body)
+        if m:
+            if m.group(1) not in voiced: raise SystemExit('%s: %s is not in the "Who speaks" table' % (name, m.group(1)))
+            rows.append(({'in passing': 'pass', 'a note on screen': 'tip', None: 'line'}[m.group(2)], m.group(1), m.group(3), src)); continue
+        m = re.match(r'\*(.+)\*$', body)
+        if m: rows.append(('narr', 'The narrator', m.group(1), src)); continue
+        raise SystemExit('%s: cannot read: %s' % (name, l[:90]))
+    return s, rows, voiced, voice
+
+def drafts():
+    """Counts each draft in script/drafts/ and writes the numbers into it, between the two count marks."""
+    import glob
+    res = []
+    for f in sorted(glob.glob(J('script', 'drafts', '*.md'))):
+        s, rows, voiced, voice = draft_rows(f)
+        if '<!-- counts -->' not in s: continue
+        n = lambda k: sum(1 for r in rows if r[0] == k)
+        ch = lambda k: sum(len(plain(r[2])) for r in rows if r[0] == k)
+        said = [r for r in rows if r[0] in ('narr', 'line', 'pass', 'tip')]
+        o = ['| | Lines | Characters |', '|---|---:|---:|']
+        o += ['| %s | %d | %d |' % (lab, n(k), ch(k)) for k, lab in DKIND]
+        o += ['| **Said** | **%d** | **%d** |' % (len(said), sum(len(plain(r[2])) for r in said)),
+              '| What the courier says | %d | %d |' % (n('say'), ch('say')), '| What he can do | %d | |' % n('can'), '| Read, never spoken | %d | %d |' % (n('read'), ch('read')), '']
+        own = said + [r for r in rows if r[0] == 'say']; src = collections.Counter(r[3] for r in own)
+        o += ['Of the %d lines that are said, his own included: %d are the story word for word, %d are cut from the story\'s telling, and %d are new.' % (len(own), src['story'], src['prose'], src['new']), '']
+        tv = [r for r in said if voiced.get(r[1])]; by = collections.OrderedDict()
+        for r in tv:
+            k = voice.get(r[1]) or r[1]; e = by.setdefault(k, [set(), 0, 0]); e[0].add(r[1]); e[1] += 1; e[2] += len(plain(r[2]))
+        o += ['**To voice: %d lines, %d characters.** The rest of what is said is background and stays text.' % (len(tv), sum(len(plain(r[2])) for r in tv)), '',
+              '| Voice | Who | Lines | Characters |', '|---|---|---:|---:|']
+        o += ['| %s | %s | %d | %d |' % ('`%s`' % k if voice.get(sorted(e[0])[0]) else 'none yet', ', '.join(sorted(e[0])), e[1], e[2]) for k, e in sorted(by.items(), key=lambda x: -x[1][2])]
+        s = re.sub(r'<!-- counts -->.*?<!-- /counts -->', lambda _: '<!-- counts -->\n' + '\n'.join(o) + '\n<!-- /counts -->', s, flags=re.S)
+        open(f, 'w', encoding='utf-8').write(s)
+        res.append('%s: %d said (%d to voice, %d characters), %d read' % (os.path.basename(f), len(said), len(tv), sum(len(plain(r[2])) for r in tv), n('read')))
+    return res
+
 if __name__ == '__main__':
     a = spoken(); b = text(); (c, tot, C) = cast(); (d, stat, sg) = story(); e = gaps(tot, stat, sg)
     k = collections.Counter(l['kind'] for l in LINES)
@@ -340,4 +397,5 @@ if __name__ == '__main__':
     print('in the game: %d entries; said %d (lines %d, narration %d, passing %d, tips %d), choices %d; read %d' % (
         len(LINES), k['line'] + k['narr'] + k['pass'] + k['tip'] + k['other'], k['line'] + k['other'], k['narr'], k['pass'], k['tip'], k['choice'], sum(k[x] for x in TEXT)))
     print('to voice in Act I: %d lines, %d characters (%d with a voice designed, %d without)' % (tot['lines'], tot['ch'], tot['have'], tot['need']))
+    for d in drafts(): print('draft ' + d)
     print('story: %d lines given; Act I against the game: %s' % (sum(len(s['lines']) for a in STORY for c in a['chapters'] for s in c['sections']), dict(stat)))

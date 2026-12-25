@@ -903,6 +903,7 @@ Full detail and the working rules are in `VOICES.md`. The records are `voice/cas
 - **The chapter check now ends with both tools**: every line the story gives for the chapter must be in the game, and no speaker may be without an entry in the roster.
 - Found on the first run (25 Dec 2026): all 65 of the story's Act I lines are in the game; "Cindermaw" was still on screen in four places; 31 old lines in `72_quests.js` were never said; seven speaker ids were missing from their voices. All four are dealt with (the user said go, the same day): see the next two sections.
 - **The first draft of a chapter is kept in `script/drafts/`.** `script/drafts/C06.md` is the first. A draft is for reading and changing; nothing in it is in the game until the chapter is built.
+- **How a draft is written.** Every line says where it came from: `story N` (the story's words, never changed), `prose` (cut from the story's telling and turned to "you") or `new`. Narration is kept to what cannot be seen, as in Act I; what the picture has to carry is listed under each scene as "Shown, not told". The draft ends with what the story leaves open. `python3 tools/script.py` counts each draft and writes the numbers into it.
 
 ## Nobody in Act I names the dragon
 
