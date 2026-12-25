@@ -29,6 +29,9 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c04_grell.js join\|home\|later` | Grell's letter, the lock, and both ways out of the cell. |
 | `tools/check/c04_fist.js`, `c04_end.js` | Verek takes back the first hit and the gate lands the second; the ending on the steps, and the keep afterwards. |
 | `tools/check/c04_mess.js`, `c04_outside.js home\|join\|locked` | The Night Table and the soldier's round; the roster, the captain, and the toll box. |
+| `tools/check/c05_night.js tobin\|ashlow\|grell\|alone [phone]` | Lantern Night: the choice, the show, afterwards, save and load. |
+| `tools/check/c05_eye.js [phone]` | The lantern to Tess, the whole scene at the well, the end card, the town afterwards, the watchman's favour. |
+| `tools/check/c05_missed.js`, `c05_oldsave.js`, `c05_party.js [fast]` | The show starting without him; old saves and a late bath; friends in the party, and Fast graphics. |
 | `tools/check/H.js`, `cl.js` | The harness the others use. |
 
 New chapters get their own `cNN_*.js` beside these.
@@ -69,4 +72,26 @@ Beats from `STORY.md`: 31. All there. Found and fixed during the check:
 | The roster board showed the child's drawing. | Plain sheet, with tags. |
 
 Not done by real keys this time: the walk from the toll gate into the keep and the fight itself were set up by placing the hero (the fight was run with the real enemy turn loop, `c04_fight_sim.js`). Phone pictures were read for the cell, the night table, the hall and the toll box.
+
+## C05 (25 December 2026)
+
+Beats from `STORY.md`: 55 (24 in C05.1, 31 in C05.2). 53 there, 2 there but different. Found and fixed during the check:
+
+| Found | Fixed |
+|---|---|
+| The ending stopped at the ginger cake. "Which supper?", the other half, the watchman's favour, the packed boot, Nell teaching the king to carry a bucket, the queue of volunteers and the breakfast stall were missing. | All built. The favour is asked by the watchman at the well afterwards and is remembered (`flags.brass`). |
+| The show waited for him for ever. | It starts at dusk without him, and is found going. |
+| A bath taken late in the evening would have ended after the show's hour. | The show starts fifty minutes after a late bath. |
+| A friend travelling in the party was named as holding the far end but stood with the audience. | He walks round to the far end for the show. |
+| Nell's cupboards at home still had their doors on. | Off for the night. |
+| After the claw, the tower's model still showed the stone in its socket, and the king still said "Tick. Tock." | Socket empty; the king and Tess have new lines. |
+| The well still spoke of mist and the Mistlands. | Pine air, the letter, Frostbell. |
+| A save with the old feast already had loaded into a town that knew nothing of the night. | Carried over as if the stone had been taken. |
+| The scene at the well was too dark to see the watchman. | It is played at 19:25, and the lantern poles give a wider light. |
+
+There but different: the story has thirty children at the show, the game has six and Pebble; the courier "goes over the edge" in the story, and in the game the well answers "Not yet" until C06 is built.
+
+Played: Tobin and Grell holding the far end from the king's reward onward, Ashlow and alone from Nell's question onward; the show missed from another place and missed while standing in the town; friends in the party; the well scene on a desktop and a phone, and under Fast graphics; save and load after the show and after the ending; an old save from before the chapter, with the feast had and not had. `decorAudit()` 0 unruled and no violations in every run, no page errors.
+
+Not done by real keys: the walk from the keep back to the king (the run starts with the Hour-Stone in hand at the king's feet).
 

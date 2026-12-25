@@ -159,7 +159,8 @@ function lnPupSet(mode){if(!LNS.pup){LNS.pup=LNPUP.map((k,i)=>{let n=lnN('lnp'+i
 function lnShow(){if(cutscene||flags.lnShow)return;cutscene='ln';travel=null;hideInfo();
   const V=flags.scenery==='ashlow'?'ashlow':'lnvoice',kid=lnN('lnk0'),nell=lnN('lnnell');
   const done=()=>{flags.lnShow=1;cutscene=null;lnLampGive();questTick();autoSave()};
-  const play=()=>{lnPupSet('rise');story([[V,'Long ago, twelve gods fought over the sun.',()=>{LNS.pm='fight';LNS.t=0}],
+  // a friend who is travelling with him goes round to the far end for the show
+  const play=()=>{{const hm=party.find(h=>h.cid&&h.cid===flags.scenery&&h!==P);if(hm&&!hm.down){hm.x=LN.hold[0];hm.y=LN.hold[1];turnTo(hm,1,0)}}lnPupSet('rise');story([[V,'Long ago, twelve gods fought over the sun.',()=>{LNS.pm='fight';LNS.t=0}],
     [V,'Where it lingered, the rivers shrank into their beds. Where it never came, whole forests stood upright under ice.'],
     [V,'For nine winters there were people who could see summer from their front doors, and could never walk far enough to reach it.'],
     ['narr','The gods give the sun to a clock. The puppeteer puts all twelve to bed.',()=>{LNS.pm='bed';LNS.t=0}],

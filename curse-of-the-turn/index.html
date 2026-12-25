@@ -10776,7 +10776,8 @@ function lnPupSet(mode){if(!LNS.pup){LNS.pup=LNPUP.map((k,i)=>{let n=lnN('lnp'+i
 function lnShow(){if(cutscene||flags.lnShow)return;cutscene='ln';travel=null;hideInfo();
   const V=flags.scenery==='ashlow'?'ashlow':'lnvoice',kid=lnN('lnk0'),nell=lnN('lnnell');
   const done=()=>{flags.lnShow=1;cutscene=null;lnLampGive();questTick();autoSave()};
-  const play=()=>{lnPupSet('rise');story([[V,'Long ago, twelve gods fought over the sun.',()=>{LNS.pm='fight';LNS.t=0}],
+  // a friend who is travelling with him goes round to the far end for the show
+  const play=()=>{{const hm=party.find(h=>h.cid&&h.cid===flags.scenery&&h!==P);if(hm&&!hm.down){hm.x=LN.hold[0];hm.y=LN.hold[1];turnTo(hm,1,0)}}lnPupSet('rise');story([[V,'Long ago, twelve gods fought over the sun.',()=>{LNS.pm='fight';LNS.t=0}],
     [V,'Where it lingered, the rivers shrank into their beds. Where it never came, whole forests stood upright under ice.'],
     [V,'For nine winters there were people who could see summer from their front doors, and could never walk far enough to reach it.'],
     ['narr','The gods give the sun to a clock. The puppeteer puts all twelve to bed.',()=>{LNS.pm='bed';LNS.t=0}],
@@ -10838,7 +10839,7 @@ lanternNight=function(){};
 // ================= Something enormous (C05.2): the well, the eye, Frostbell =================
 // Bringing the lantern to Tess, by the tower, starts it. Nothing in the town's rows is changed.
 //   flags.hour_taken  the claw has the Hour-Stone · flags.feast_done the night is over (the end of Act I's first chapter)
-//   flags.gcake       half a ginger cake, from Nell
+//   flags.gcake       a ginger cake from Nell, in two halves · flags.brass he has written down the watchman's favour ("bring the brass")
 const LW={well:[19,11],hero:[19,12],tess:[18,11],nell:[20,12],watch:[21,12],relief:[22,12],girl:[22,13],walk:[[21,13],[20,14],[20,16],[21,19],[22,21],[22,27]],
   trough:[30,23],car:[[24,23],[29,23]],carEnd:[[28,23],[29,24]],baker:[27,20],dough:[26,20],bucket:[25,22],street:[26,20.5]};
 const LWS={inset:null,iv:0,mode:'',t:0,lamp:null,loop:0,cam:null,car:null,knead:0,pupil:1};
@@ -10896,16 +10897,29 @@ NPCS.push({id:'lnwatch',name:'The watchman',map:'town',x:21,y:12,still:1,nolane:
  {id:'lncar1',name:'A water carrier',map:'town',x:28,y:23,still:1,nolane:1,when:()=>lwAfter(),spr:()=>S.gob[1],talk:()=>({start:'a',a:{who:'narr',t:'She is sitting on an upturned bucket, looking at her hands.'}})},
  {id:'lncar2',name:'A water carrier',map:'town',x:29,y:24,still:1,nolane:1,face:-1,when:()=>lwAfter(),spr:()=>S.gob[2],talk:()=>({start:'a',a:{who:'narr',t:'He is wringing out his sleeves.'}})},
  {id:'lnbaker',name:'A baker',map:'town',x:27,y:20,still:1,nolane:1,face:-1,when:()=>lwAfter(),spr:()=>S.gob[0],talk:()=>({start:'a',a:{who:'narr',t:'He is scraping dough off the oven door.'}})},
- {id:'lwnell',name:'Nell',map:'town',x:20,y:12,still:1,nolane:1,when:()=>lwAfter(),spr:()=>S.gob[3],talk:()=>({start:'a',a:{t:pick(['Pear House walks with the Mudfoots. Then the inn. Go north.','We can manage. Mind the cake.'])}})});
+ {id:'lwnell',name:'Nell',map:'town',x:26,y:12,still:1,nolane:1,face:1,when:()=>lwAfter(),spr:()=>S.gob[3],talk:()=>({start:'a',a:{t:pick(['Out from the knee, Your Majesty. You are wearing most of it.','Pear House walks with the Mudfoots. Then the inn. Go north.','We can manage. Mind the cake.'])}})},
+ // the watchman who fell asleep standing up, awake, with a favour to ask
+ {id:'lwwatch',name:'The watchman',map:'town',x:20,y:12,still:1,nolane:1,face:-1,when:()=>lwAfter(),spr:()=>S.gob[2],talk(){
+   if(flags.brass)return{start:'a',a:{t:pick(['She did the whole route. Twice. I slept through both.','If the glass breaks, bring the brass.'])}};
+   return{start:'a',a:{t:'Before you go over. A favour.',go:'b'},
+    b:{t:'There is a brass collar round the stone. Under the lip, where the polish never gets, a row of little marks. Every watchman adds one, the night he first walks the town alone.',go:'c'},
+    c:{t:'My daughter is to make hers this year. If the glass breaks, bring the brass.',go:'d'},
+    d:{who:'narr',t:'You have packed a hook, a coat and a change of socks. In the toe of one boot is a spare Wake-Petal in a folded paper. You write it on the paper and put it back.',do:()=>{flags.brass=1;toast('WRITTEN DOWN','If the glass breaks, bring the brass.');questTick();autoSave()}}}}},
+ // a queue of volunteers, from the well down to the washing green, and somebody selling them breakfast
+ ...[['queuer',21,12,'Is this the queue for the watch or the water?'],['villager2',21,14,'Both. It is the one queue.'],['bucketman',20,15,'I brought my own bucket. It has a hole. I am told that is fine.'],['villager1',20,16,'I have never carried anything in my life. I am quite excited.']].map(([sh,x,y,t],i)=>(PX_NPC['lwv'+i]=sh,{id:'lwv'+i,name:'A volunteer',map:'town',x,y,still:1,nolane:1,face:i<2?-1:1,when:()=>lwAfter(),spr:()=>S.gob[i%3],talk:()=>({start:'a',a:{t}})})),
+ {id:'lwbfast',name:'A girl selling breakfast',map:'town',x:20,y:17,still:1,nolane:1,face:1,when:()=>lwAfter(),spr:()=>S.gob[1],talk:()=>({start:'a',a:{t:pick(['Breakfast. For when it is breakfast.','Volunteers eat free. So everybody is a volunteer.'])}})});
+PX_NPC.lwbfast='onionsis';
+// the king is across the square, learning to carry a bucket
+{const g=NPCS.find(q=>q.id==='grub'),a=g.at;g.at=function(){return lwAfter()?[27,12]:a?a.call(this):[g.x,g.y]}}
 // while the night is not over, Nell is the one by the sheet; after it she is by the well
 {const f=nellAt;nellAt=function(){return lwAfter()?'well':f()}}
 {const n=NPCS.find(q=>q.id==='nettle'),w=n.when;n.when=function(){return!lwAfter()&&(!w||w.call(this))}}
 // Tess, by the tower, is waiting on a light
 {const n=NPCS.find(q=>q.id==='tess'),t0=n.talk;n.talk=function(o){if(cur.id==='town'&&lnSet()&&flags.lnLamp&&!flags.hour_taken)return{start:'a',a:{t:'There it is. Bring the light to the well. The stone goes in its cradle tonight.',o:[['Go with her',()=>{lwStart();return null}],['Not yet',null]]}};
   if(lwAfter()&&cur.id==='town')return{start:'a',a:{t:pick(['The lower circuit is cut. It will hold a while.','The cradle is empty. I looked twice.']),o:[['Show me the clock','ck'],['Goodbye',null]]},ck:{t:'Mind your head on the dial.',do:()=>{later(.15,()=>goMap('clockroom','start'))}}};return t0.call(this,o)}}
-{const n=NPCS.find(q=>q.id==='grub'),t0=n.talk;n.talk=function(o){return lwAfter()?{start:'a',a:{t:pick(['We sat up with him. We peeled him an apple. The sword is not good at apples.','The well has become a door. We do not like doors We did not build.','Tumbledown will be here when you get back. By supper, you said.'])}}:t0.call(this,o)}}
+{const n=NPCS.find(q=>q.id==='grub'),t0=n.talk;n.talk=function(o){return lwAfter()?{start:'a',a:{t:pick(['We are carrying a bucket. We are told We are wearing it.','We sat up with him. We peeled him an apple. The sword is not good at apples.','The well has become a door. We do not like doors We did not build.'])}}:t0.call(this,o)}}
 {const n=NPCS.find(q=>q.id==='tessin'),t0=n.talk;n.talk=function(o){return lwAfter()?{start:'a',a:{t:'One of them again. He stops, and he waits.'}}:lnSet()&&flags.lnLamp?{start:'a',a:{t:'Not in here. The well.'}}:t0.call(this,o)}}
-{const f=npcMark;npcMark=function(n){if(n.id==='tess'&&cur.id==='town'&&lnSet()&&flags.lnLamp&&!flags.hour_taken)return['ex','#ffd23a',1];return f(n)}}
+{const f=npcMark;npcMark=function(n){if(n.id==='tess'&&cur.id==='town'&&lnSet()&&flags.lnLamp&&!flags.hour_taken)return['ex','#ffd23a',1];if(n.id==='lwwatch'&&!flags.brass)return['ex','#ffd23a',1];return f(n)}}
 
 // ---------- the scene ----------
 function lwCam(){return cutscene==='lw'&&LWS.cam?{rx:LWS.cam[0],ry:LWS.cam[1]}:null}
@@ -10919,8 +10933,8 @@ function lwStart(){if(cutscene||flags.hour_taken||!cur||cur.id!=='town')return;c
   LWS.lamp={x:TX(w.x),y:FY(w.y)-14,k:'w',tx:w.x,ty:w.y,r:3};lamps.push(LWS.lamp);LWS.who=w;LWS.cam=[19.5,11];LWS.pupil=1;fov();lnThen(.7,lwPlay)}}
 function lwPlay(){const w=lnN('lnwatch'),r=lnN('lnrelief'),nell=lnN('lnnell'),girl=lnN('bootgirl'),well=props.find(p=>p.kind==='well'),seen=typeof ms==='function'&&ms('ashhouse').seen;
   const fall=()=>{const p=props.find(q=>q.kind==='lnflat'&&q.tx===LN.down[0]&&q.ty===LN.down[1]);if(p&&p.m3o.v!==4){rwLook(p,4);if(p.m0!=null)map[p.ty][p.tx]=p.m0;SFX.crash&&SFX.crash();burst(p.x,p.y-10,'#c8b890',10,60,40)}};
-  const done=()=>{lwInset(null);eyeT=0;LWS.cam=null;LWS.loop=0;cutscene=null;flags.feast_done=1;flags.gcake=1;for(const id of['lnwatch','lnrelief']){const n=lnN(id);if(n)n.gone=true}if(LWS.lamp){LWS.lamp.x=LWS.lamp.y=-999}LNS.girlHold=0;
-    toast('HALF A GINGER CAKE','From Nell. For the road north.');questTick();autoSave();later(1.6,endCard)};
+  const done=()=>{lwInset(null);eyeT=0;LWS.cam=null;LWS.loop=0;cutscene=null;flags.feast_done=1;flags.gcake=2;for(const id of['lnwatch','lnrelief']){const n=lnN(id);if(n)n.gone=true}if(LWS.lamp){LWS.lamp.x=LWS.lamp.y=-999}LNS.girlHold=0;
+    fadeT=1;fadeFn=()=>{loadMap('town',LW.hero);turnTo(P,0,-1);toast('A GINGER CAKE','From Nell, in two halves. For the road north.');questTick();autoSave();later(1.8,endCard)}};
   story([['narr','Tess fits the Hour-Stone into its cradle, down the well beneath Lantern Square.',()=>{lwInset('lit');SFX.pick&&SFX.pick()}],
    ['narr','A watchman passes his lantern to his relief. He looks down in delight at his empty fingers.',()=>{lwInset(null);if(w&&r){swing(w,1,0,3);LWS.who=r}}],
    ['narr','Nell takes his cap off for him. He has fallen asleep standing up.',()=>{if(nell&&w)swing(nell,1,0,3)}],
@@ -10942,7 +10956,9 @@ function lwPlay(){const w=lnN('lnwatch'),r=lnN('lnrelief'),nell=lnN('lnnell'),gi
    ['narr','Tess cuts the lower circuit. Nell pairs every household with another, to finish the watch by hand.',()=>{lwLoop(0)}],
    ['narr','The first watchman wakes in his own bed. The king is in a chair beside him, peeling an apple with the ceremonial sword.',()=>{const k=lnN('grub');if(k)k.gone=true}],
    ['nettle','We can manage. It costs us the night market, three workshops and most of the next planting. Unless we get the stone back.'],
-   ['narr','Nell sends you north with half a ginger cake. You tell her you will have it back by supper.']],done)}
+   ['narr','Nell sends you north with half a ginger cake. You tell her you will have it back by supper.'],
+   ['nettle','Which supper?'],
+   ['narr','You open your mouth, then shut it. She gives you the other half.']],done)}
 // the lower street, stuck: two carriers and a baker, round and round
 function lwLoop(on){if(on){LWS.loop=1;LWS.car=['lncar1','lncar2'].map((id,i)=>{let n=lnN(id);if(!n)n=placeNpc(NPCS.find(q=>q.id===id));n.x=n.rx=LW.car[i][0];n.y=n.ry=LW.car[i][1];lwCarGo(n,i?0:1);return n});if(!lnN('lnbaker'))placeNpc(NPCS.find(q=>q.id==='lnbaker'));const b=lnN('lnbaker');if(b)turnTo(b,-1,0);return}
   LWS.loop=0;if(LWS.car)LWS.car.forEach((n,i)=>{n._sf=null;n.x=LW.carEnd[i][0];n.y=LW.carEnd[i][1];n.rx=n.x;n.ry=n.y;turnTo(n,i?-1:1,0)})}
@@ -10957,14 +10973,17 @@ function lwFrame(dt){if(!cur||cur.id!=='town'||state==='title')return;
   rtPut('lwdough',LW.dough[0],LW.dough[1],{});if(map[LW.dough[1]])map[LW.dough[1]][LW.dough[0]]=5}}
 Object.assign(FL,{lwtrough:{n:'A water trough',d:()=>flags.hour_taken?'Full to the brim, and the lane is wet for six doors down.':'For the carriers\' round.',acts:[]},
  lwdough:{n:'A bread board',d:()=>flags.hour_taken?'Kneaded flat. The loaf it was for is already baked.':'Tomorrow\'s dough, under a cloth.',acts:[]}});
-{const d=FL.well.d;FL.well.d=function(o){return flags.hour_taken?'The water has gone. Cold pine air comes up the shaft. A letter is stuck to the wet rim: FROSTBELL.':d.call(this,o)}}
+{const d=FL.well.d,a0=FL.well.acts,a1=[{n:'Look down',r:'safe',renew:1,f:()=>'Pine trees, a long way down, and snow.'},{n:'Go over the edge',r:'safe',renew:1,f:()=>{toast('NOT YET','The way north comes with Chapter Two.');return'Not yet.'}}];
+ FL.well.d=function(o){return flags.hour_taken?'The water has gone. Cold pine air comes up the shaft. A letter is stuck to the wet rim: FROSTBELL.':d.call(this,o)};
+ Object.defineProperty(FL.well,'acts',{get:()=>flags&&flags.hour_taken?a1:a0,configurable:true})}
 
-// a save from before this night was built, with the old feast already had: the stone went the same way
-{const f=loadGame;loadGame=function(){const r=f.apply(this,arguments);if(r&&flags&&flags.feast_done&&!flags.hour_taken){flags.hour_taken=1;flags.gcake=1;if(cur&&cur.id==='town')loadMap('town',[leader().x,leader().y])}return r}}
+// a save from before this night was built, with the old feast already had: the stone went the same way.
+// (and a sitting that was shut in the middle of the scene at the well: the night is over all the same)
+{const f=loadGame;loadGame=function(){const r=f.apply(this,arguments);if(r&&flags&&(!!flags.feast_done)!==(!!flags.hour_taken)){flags.hour_taken=flags.feast_done=flags.portal=1;flags.gcake=2;if(cur&&cur.id==='town')loadMap('town',[leader().x,leader().y])}return r}}
 // ---------- the last card, and the last line of the quest ----------
 {const f=endCard;endCard=function(){f();if(!flags.hour_taken)return;const b=$('endBox'),s=b.querySelectorAll('.sub');if(s[0])s[0].textContent='The Hour-Stone has gone north. He said he would have it back by supper.';
   if(s[1])s[1].innerHTML='Next: north, through the well, to <b>Frostbell</b>.<br>You can keep exploring: finish your errands, hunt champions, clear clockholes.'}}
-{const st=QUESTS.main.st,l=st[st.length-1];l.t=()=>flags.hour_taken?'The Hour-Stone has gone north, to Frostbell. The well is open. Finish your errands first.':'Chapter One is done. The well has opened. Finish your errands.'}
+{const st=QUESTS.main.st,l=st[st.length-1];l.t=()=>flags.hour_taken?(flags.brass?'The Hour-Stone has gone north, to Frostbell. If the glass breaks, bring the brass.':'The Hour-Stone has gone north, to Frostbell. The watchman by the well wants a word.'):'Chapter One is done. The well has opened. Finish your errands.'}
 
 // ================= combat feel: every hit should land in the hands =================
 // Squash and stretch on springs, slash arcs and claw marks, blood that sprays away from the blow and stays on the floor,

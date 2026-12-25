@@ -794,6 +794,25 @@ Code: `src/90zd_keep.js`. Checks: `tools/check/c04_grell.js join|home|later`, `c
 - **The Night Table.** Six men at a table laid for twelve: the other six places are the day patrol's, who are called in two hours early. The soldier with the tray brings the Baron's breakfast back to the hatch every half minute or so, whether anyone is in the room or not; he drew the drawing on the wall. After the fight he waits by the throne instead.
 - **Outside.** After the fight the gate guard turns the roster over when spoken to (`flags.rosterT`), and a relieved captain stands in the courtyard. If Grell is still locked in, word can be left with the captain (`flags.grellWord`) and Grell can still be let out. If Grell is out, the toll box is back on the bank at the toll road, with the fish in it (`flags.grellBox`): Grell is there himself if he went home, and wades in for it on arrival if he is in the party.
 
+## Lantern Night and the well (C05)
+
+Code: `src/90ze_lantern.js` (the festival, prefix `LN`/`ln`) and `src/90zf_eye.js` (the well and after, prefix `LW`/`lw`). No row of the town map is changed: everything is put down when the town loads.
+
+- **The old feast is gone.** One dialog in the plaza used to end the chapter. Now the king offers a reward, the stranger is shown the treasury and chooses a bath, and the green is dressed from then on (`flags.lnBath`).
+- **The little forest** is Nell's cupboard doors: thirteen flats from the washing post to the pear tree, painted with one picture across four door shapes. Her cupboards at home have no doors that night.
+- **Who holds the far end** is asked once (`flags.scenery`: tobin / ashlow / grell / alone, or `none` if nobody did). It is kept for later chapters. A friend who is travelling with him walks round to the far end for the show; one who is not is found there by himself.
+- **The show does not wait.** It starts at 19:40, or fifty minutes after a late bath (`flags.lnAt`). If he has not sat down, it is found already going, the far end lies in the grass, and Nell says so (`flags.lnMissed`). He still gets the lantern.
+- **The show is watched close.** The camera goes to the sheet and pushes in (`JX.hold`), and the house in front of the green thins while it does.
+- **The puppets are drawn, not generated.** Fourteen small canvases; no PixelLab was used for C05.
+- **The lantern starts the ending, and only when he brings it.** Tess stands by the tower; "Go with her" is the one step he has to choose. "Not yet" is always there.
+- **What is seen down the well is a round picture over the scene** (a small canvas above the game, like the page in the hall): the lanterns upside down, the row going out, the pupil, and for one line the furnace and the claw.
+- **The eye is not named.** The speaker of "...TICK." has no name and no portrait. Rauth is not said anywhere in C05.
+- **The stamp is only known if he saw it.** The line about Ashlow's drawer is shown only if he has been inside her house.
+- **Afterwards the town is left as the night left it** (`flags.hour_taken` with `flags.feast_done`): one flat trampled, the sheet up, the children gone, the trough full, the baker and two carriers stopped on the lower street, Nell teaching the king to carry a bucket, a queue from the well to the washing green, a girl selling breakfast, and the watchman's daughter still walking the route with the lantern. The stone's socket in the tower is empty again; nobody turns back to stone.
+- **Remembered:** `flags.gcake` (2: both halves), `flags.brass` (he wrote down "If the glass breaks, bring the brass"), `flags.scenery`, `flags.lnMissed`.
+- **The well is the door north, and it is shut for now.** "Go over the edge" answers "Not yet". C06 opens it.
+- **Old saves.** A save with the old feast already had is carried over as if the stone had been taken. A sitting closed in the middle of the scene at the well loads with the night over.
+
 ## The world goes on without you
 
 A rule for every scene and every person from now on. The user's words: "the carriage moves on its own and leaves... the function of something existing despite us being there... things happen even when we're not there."
