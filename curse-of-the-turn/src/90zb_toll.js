@@ -114,14 +114,15 @@ MAPS.toll=(()=>{const W=38,H=24,g=[];for(let y=0;y<H;y++)g.push([...'T'.repeat(W
  for(let y=0;y<H;y++){const x=y>13?6:7;put(x,y,'~');put(x+1,y,'~')}
  for(let x=0;x<28;x++)put(x,11,'=');put(7,11,'b');put(8,11,'b');for(const y of[10,11,12])put(0,y,'W');for(let y=7;y<11;y++)put(27,y,'=');put(27,6,'_');put(27,5,'E');
  for(const x of[23,24,25,29,30,31])put(x,6,'F');put(26,6,'i');put(28,6,'i');
+ for(let x=28;x<37;x++)put(x,11,'=');put(37,11,'X');for(let x=33;x<37;x++){put(x,10,'R');put(x,12,'R')}
  put(12,14,'f');put(18,15,'t');put(11,15,'e');put(13,16,'e');put(10,13,'u');put(19,13,'r');put(22,9,'P');put(29,7,'n');put(4,9,'s');put(30,9,'z');put(31,13,'i');put(30,14,'i');put(32,9,'i');
  return{id:'toll',name:'The Toll Road',sub:'Where the road pinches',bio:'blossom',tier:2,key:1,wisps:2,rows:g.map(r=>r.join('')),
- legend:{T:ktTree('blossom','plum','oak','blossom','maple'),R:ktTree('shade','plum','shade','bloodwood'),c:{m:5},i:{m:5},W:exitTo('road','east'),E:exitTo('keep','west'),
+ legend:{T:ktTree('blossom','plum','oak','blossom','maple'),R:ktTree('shade','plum','shade','bloodwood'),c:{m:5},i:{m:5},W:exitTo('road','east'),E:exitTo('keep','west'),X:exitTo('roots','west'),
   b:Object.assign({t:'bridge',path:1},ktProp('bridge')),F:ktProp('fortwall'),f:ktProp('campfire',{as:'tlfire',lamp:'f',lh:10,r:4}),t:ktProp('tent',{v:1}),e:ktProp('bedroll',{solid:0}),u:ktProp('barrels'),r:ktProp('barrow'),
   P:ktProp('tlboard'),n:ktProp('bannerpole'),z:ktProp('crates'),s:pr(SIGN,'sign')},
  bld:[ktHouse('gatehouse',28,4,{n:'Mudgrin\'s Keep',lit:1,kind:'keepwall'}),ktHouse('watchtower',22,4,{n:'Mudgrin\'s Keep',kind:'keepwall'})],
  grow:[['meadow',1,4,5,5,1.1],['meadow',1,13,5,4,1],['marsh',5,14,2,3,.8],['meadow',10,6,5,2,.5],['meadow',9,16,9,2,.7],['meadow',20,13,6,3,.6]],
- spawns:{start:[1,11],west:[1,11],east:TL.neck},
+ spawns:{start:[1,11],west:[1,11],east:TL.neck,roots:[36,11],inside:TL.exit},
  ground(g){// red clay washed down off the cut, and the ruts of everything that turned round here
    for(let x=9;x<32;x++){const fr=x>22?6:tlBank(x);if(fr<0)continue;for(let i=0;i<40;i++){const h=hash(x*17+i,i*5),h2=hash(i*3,x*11+i),X=x*24+h*24,Y=(fr+1)*12+h2*h2*(x>22?46:30);g.fillStyle=['rgba(164,80,58,.5)','rgba(142,62,46,.45)','rgba(196,120,88,.4)'][i%3];g.fillRect(X|0,Y|0,2+(h2*3|0),1)}}
    g.fillStyle='rgba(60,36,26,.28)';for(let x=230;x<640;x+=3){g.fillRect(x,139+Math.sin(x*.045)*2|0,2,1);g.fillRect(x,146+Math.sin(x*.045+1)*2|0,2,1)}},
@@ -144,7 +145,7 @@ Object.assign(PX_NPC,{clerk:'clerk',dbt1:'debtor3',dbt2:'debtor1',dbt3:'debtor2'
 const tlLine=(id,name,x,y,when,say,o)=>NPCS.push(Object.assign({id,name,map:'toll',x,y,still:1,when,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:typeof say==='function'?say():say}}}},o||{}));
 tlLine('clerk','The clerk',TL.desk[0],TL.desk[1]-1,()=>true,()=>flags.tollSeen?'Six out. The book balances. It has never done that.':'One moment.');
 for(let i=0;i<6;i++)tlLine('dbt'+(i+1),'A labourer',10+i,7,()=>!flags.tollSeen,'...',{face:i%2?-1:1});
-tlLine('pedlar','A pedlar',13,13,()=>!flags.snag_down,'Nine days. I have sold this queue everything I was carrying.',{face:-1});
+tlLine('pedlar','A pedlar',13,13,()=>!flags.snag_down,()=>{if(Q('roots')<0)qset('roots',0);return'Nine days. There is the root way, past the Stumps. It is black under the keep.'},{face:-1});
 tlLine('lame','A traveller',11,14,()=>!flags.snag_down,'I turned my ankle on the clay. He still wanted fifty.');
 tlLine('tq1','A traveller',16,13,()=>!flags.snag_down,'The cart was here when I came. So was the tree.',{face:-1});
 tlLine('tq2','A traveller',17,14,()=>!flags.snag_down,'We tried paying in rocks. The scale took them. He did not.');
@@ -240,7 +241,7 @@ function tlOpen(way,at){if(TLS.st)return;TLS.st=1;const s=tlSnag(),sx=s?[s.x,s.y
   // where he ends up: on the platform as it goes, or wherever he was standing
   const g=placeNpc(NPCS.find(q=>q.id==='snagsit'));if(way==='stand'){g.x=g.rx=TL.gate[0];g.y=g.ry=TL.gate[1];g.lift=TLS.u*46+2.6;g.up=1;turnTo(g,0,1)}else{let p=sx||[26,8];if(tlAt({x:p[0],y:p[1]},TL.gate)||tlAt({x:p[0],y:p[1]},TL.neck)||entAt(p[0],p[1]))p=[[28,7],[26,7],[28,8],[26,8]].find(q=>!entAt(q[0],q[1])&&!solid(q[0],q[1]))||[28,7];g.x=g.rx=p[0];g.y=g.ry=p[1];turnTo(g,0,-1)}
   tone(110,.9,'sawtooth',.06,60);noise(.9,.1,700);shake(6);TLS.sh=1.2;
-  tlThen(beat?.9:1.5,()=>tlSay(beat?[['narr','Lieutenant Snag sits down heavily in the road.'],['snagsit','Tell... Verek... I quit.']]:way==='stand'?[['snagsit','Put me DOWN. You can\'t all just WALK in.']]:[['snagsit','That is MY gate.'],['narr','Nobody is standing on the scale.']],()=>tlPour(way,g)))}
+  tlThen(beat?.9:1.5,()=>tlSay(beat?[['narr','Lieutenant Snag sits down heavily in the road.'],['snagsit','Tell... Verek... I quit.']]:way==='stand'?[['snagsit','Put me DOWN. You can\'t all just WALK in.']]:[['snagsit','That is MY gate.'],['narr','Nobody is standing on the scale.']],()=>way==='inside'?(party.forEach((h,i)=>{if(h!==P){h.x=h.rx=25;h.y=h.ry=8+i}}),sfGo('hero',[TL.gate,TL.neck,[26,8]],4,()=>{turnTo(P,1,-1);tlPour(way,g)})):tlPour(way,g)))}
 const tlAfter=(t,f)=>{const m=npcs;later(t,()=>{if(npcs===m&&state==='play')f()})};
 function tlPour(way,g){const N=TL.neck,G=TL.gate,E=TL.exit,q=['tq3','tq1','pedlar','tq2'];let last=0;
   // off the platform, so the road is clear under it
