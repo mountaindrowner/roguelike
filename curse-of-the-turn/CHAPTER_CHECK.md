@@ -26,6 +26,9 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/fx_gallery.js <job>` | Every ability of a job, cast with the clock held, six moments of each in `cam/`. Jobs: `fighter`, `ranger`, `rogue`, `tiefling`, `extra` (bow, staff, bomb, flask, blink, thunder, healing). |
 | `tools/check/fx_fight.js` | All sixteen abilities through the real cast path in a real fight. Damage must land and nothing may be left running. |
 | `tools/check/c04_roots.js bowl\|rag\|alone` | The way under the roots, three ways: with the bowl, with only the conscript's rag, and with the bear left to it. Ends with the toll gate opened from inside. |
+| `tools/check/c04_grell.js join\|home\|later` | Grell's letter, the lock, and both ways out of the cell. |
+| `tools/check/c04_fist.js`, `c04_end.js` | Verek takes back the first hit and the gate lands the second; the ending on the steps, and the keep afterwards. |
+| `tools/check/c04_mess.js`, `c04_outside.js home\|join\|locked` | The Night Table and the soldier's round; the roster, the captain, and the toll box. |
 | `tools/check/H.js`, `cl.js` | The harness the others use. |
 
 New chapters get their own `cNN_*.js` beside these.

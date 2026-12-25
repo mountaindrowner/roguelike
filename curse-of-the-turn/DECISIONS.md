@@ -782,6 +782,18 @@ The quiet way into the keep. Code: `src/90zc_roots.js`. Check: `node tools/check
 - **No fight on this route.** It is the quiet way.
 - For a dark room that still uses the stage-set walls: `indoor:1, dark:1`, a row in `RMSET`, and add it to `C3MAPS`. The front row of the plan must be more than half wall.
 
+## The keep (C04.1-2): the letter, the night table, the fist
+
+Code: `src/90zd_keep.js`. Checks: `tools/check/c04_grell.js join|home|later`, `c04_fist.js`, `c04_end.js`, `c04_mess.js`, `c04_outside.js home|join|locked`.
+
+- **The keep's rows are unchanged.** It is now on the low camera. The cell grille, the throne and its steps, the tag board, the old gate, the roster and a door on the north wall are put down when it loads. The one new place is `mess` (the Night Table), a room of its own behind that door.
+- **Grell is behind a real grille** at the mouth of the cell the map already had. He asks whoever comes near how much paper they have (`flags.grellV`). The letter scene sets `flags.grellLetter`. The lock can be broken then or at any later visit (`flags.grellFreed`). Out of the cell he either walks with the party (`flags.joined_grell`) or goes home to the ferry by himself, out of the west gate (`flags.grellHome`). If `flags.hand==='grell'`, he hooks two fingers through the grille.
+- **The fist.** Verek takes back the first hit that reaches him, from anything: a blade, a burn, a barrel, the gate (`m.wound`). The hand then stays back a notch until his next move, which winds it. So two blows have to land between two of his moves. Nothing else about him changed: he still pounds, lunges and calls bandits. He no longer steals turns or steps back.
+- **The old gate** is the one in the child's drawing, hung on chains in his hall. Pushed from the front or the back it swings five times, coming down on one side and then the other, once after each move the player makes; the tile it will hit next is marked. It hits heroes as well. It is there so a traveller alone has a second blow.
+- **The ending is a scene, not a death.** When the clasp breaks he goes for the watch tags, climbs the steps, says his two lines, and goes Still on the top step (`flags.verekStill`). He stays there. The hired bandits leave the keep.
+- **The Night Table.** Six men at a table laid for twelve: the other six places are the day patrol's, who are called in two hours early. The soldier with the tray brings the Baron's breakfast back to the hatch every half minute or so, whether anyone is in the room or not; he drew the drawing on the wall. After the fight he waits by the throne instead.
+- **Outside.** After the fight the gate guard turns the roster over when spoken to (`flags.rosterT`), and a relieved captain stands in the courtyard. If Grell is still locked in, word can be left with the captain (`flags.grellWord`) and Grell can still be let out. If Grell is out, the toll box is back on the bank at the toll road, with the fish in it (`flags.grellBox`): Grell is there himself if he went home, and wades in for it on arrival if he is in the party.
+
 ## The world goes on without you
 
 A rule for every scene and every person from now on. The user's words: "the carriage moves on its own and leaves... the function of something existing despite us being there... things happen even when we're not there."

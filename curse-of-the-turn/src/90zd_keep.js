@@ -127,7 +127,7 @@ Object.assign(FL,{kpgate:{n:'The Old Gate',d:()=>KPS.gate?'Swinging. It comes do
 SPEAK.kptrayman={name:'A soldier, with a tray',img:()=>S.gob[1]};
 Object.assign(PX_NPC,{verek:'baron',kptrayman:'tollserg'});
 NPCS.push({id:'verek',name:'Verek Mudgrin',map:'keep',x:22,y:4,still:1,nolane:1,when:()=>!!flags.baron_down,at:()=>KPS.vat||KP.throne,spr:()=>BARON[0],stone:()=>!!flags.verekStill,stoneTxt:'Verek Mudgrin, on the top step. His fist is shut on a handful of names.',talk:()=>({start:'a',a:{who:'narr',t:'He does not look up.'}})},
- {id:'kptrayman',name:'A soldier, with a tray',map:'keep',x:27,y:5,still:1,nolane:1,face:-1,at:()=>flags.baron_down?[24,5]:[34,11],spr:()=>S.gob[1],
+ {id:'kptrayman',name:'A soldier, with a tray',map:'keep',x:27,y:5,still:1,nolane:1,face:-1,when:()=>!!flags.baron_down,at:()=>[24,5],spr:()=>S.gob[1],
   talk:()=>({start:'a',a:{t:flags.baron_down?'He liked it hot. I will bring another at noon.':'He has not eaten since the day patrol came in early.'}})});
 function kpTagImg(){const c=document.createElement('canvas');c.width=40;c.height=16;const g=c.getContext('2d');for(let i=0;i<9;i++){const x=2+((i*13)%34),y=2+((i*7)%11);g.fillStyle='#6a5220';g.fillRect(x,y,4,3);g.fillStyle=i%3?'#d8b050':'#b08a34';g.fillRect(x,y,3,2)}return c}
 function kpEnd(at){cutscene='kp';travel=null;hideInfo();const tb=props.find(p=>p.kind==='kptags');if(tb)rwLook(tb,1);fprops.push({img:kpTagImg(),kind:'kploose',x:TX(at[0]),y:FY(at[1])+1,tx:at[0],ty:at[1],ph:0,flat:1});
@@ -143,3 +143,68 @@ FL.kploose={n:'Watch Tags',d:()=>'Loose on the floor. HOB. PENNY. TWO-FINGERS. N
   put('kpthrone',KP.throne[0],KP.throne[1],{lamp:'f',lh:30,r:4,fy:KP.throne[1]-.45},1);put('kptags',KP.tags[0],KP.tags[1],{v:flags.baron_down?1:0});put('kptray',KP.tray[0],KP.tray[1]);put('kpgate',KP.og[0],KP.og[1],{lamp:'w',lh:40,r:3});const vk=npcs.find(n=>n.id==='verek');if(vk)vk.lift=12;
   fprops.push({img:kpMarkImg(),kind:'kpmark',x:-99,y:0,tx:0,ty:0,ph:0,flat:1});
   if(flags.baron_down){mons=mons.filter(m=>m.obj);fprops.push({img:kpTagImg(),kind:'kploose',x:TX(22),y:FY(6)+1,tx:22,ty:6,ph:0,flat:1})}}}
+
+// ================= the night table: men let off duty, at a table laid for twice their number =================
+{const t0=p3Textures;p3Textures=function(){t0();b3Tex('kp_draw',b3Paint(16,20,517,({F,P})=>{F(0,0,16,20,'#e4dcc4');F(0,0,16,1,'#cfc6aa');F(0,19,16,1,'#cfc6aa');
+   F(2,3,12,2,'#5a4a3a');for(const x of[3,6,9,12])F(x,5,1,4,'#5a4a3a');F(7,5,3,9,'#5a9a3a');F(6,3,1,3,'#5a9a3a');F(10,3,1,3,'#5a9a3a');F(7,3,3,3,'#6aae46');P(8,4,'#2a2a2a');F(7,14,1,3,'#5a9a3a');F(9,14,1,3,'#5a9a3a');
+   F(3,13,1,3,'#8a5a3a');P(3,12,'#c89a70');F(12,14,1,2,'#8a5a3a');P(12,13,'#c89a70');F(1,17,14,1,'#7a9a4a');P(13,2,'#e8c040');P(14,1,'#e8c040');P(14,3,'#e8c040')}),0)}}
+const KPSEAT={n:[4,5,7,8,10,11],men:{5:1,8:1,11:1,24:1,27:1,30:1}};   // men: north seats by x, south seats by x+20
+ktMore({
+ // four tiles of table. Where a man sits there is a bowl in use; where nobody sits, a clean one turned over
+ kpmess:{n:'The night table',g:'Keep',big:1,vs:2,f(M,{x,z,v}){const c=z-10,x0=v?8:4;for(const a of[-1,1]){for(const q of[-7,7])kbx(M,'wood',x+a*42,c+q,3,3,0,13);kbx(M,'wood',x+a*42,c,2.4,14,3,5)}kbx(M,'woodL',x,c,96,20,13,15);
+   for(let i=0;i<4;i++){const tx=x0+i,px=x-36+i*24;if(KPSEAT.n.indexOf(tx)<0){if(i===2){kbx(M,'wood',px,c,12,7,15,15.8);kbx(M,'p_brew',px-1,c,6,4,15.8,18)}continue}
+    for(const[side,key]of[[-1,tx],[1,tx+20]]){const zz=c+side*6.4;if(KPSEAT.men[key]){p3Drum(M,'p_pot','p_brew',px,zz,1.6,2.6,15,17.2);kbx(M,'p_iron',px+4,zz,.7,4,15,15.5)}else p3Drum(M,'p_pot','p_pot',px,zz,2.6,1.5,15,17)}}}},
+ kpstool:{n:'A stool',g:'Keep',f(M,{x,z}){const c=z-8;for(const[a,b]of[[-3,-3],[3,-3],[-3,3],[3,3]])kbx(M,'wood',x+a,c+b,1.3,1.3,0,8);p3Drum(M,'woodL','p_logE',x,c,4.6,4.6,8,9.6)}},
+ // on the back wall: the drawing; the kitchen hatch; and a door, for the courtyard side
+ kpdraw:{n:'A drawing',g:'Keep',f(M,{x,z}){const w=z-22;kbx(M,'kp_draw',x,w,16,.5,30,50);kbx(M,'p_iron',x-6,w+.3,.8,.4,48,49);kbx(M,'p_iron',x+6,w+.3,.8,.4,48,49)}},
+ kphatch:{n:'The kitchen hatch',g:'Keep',big:1,f(M,{x,z}){const w=z-22;kbx(M,'rt_dark',x,w,40,1,20,44);kbx(M,'woodL',x,w+.4,44,1.6,17,20);kbx(M,'woodL',x,w+.4,44,1.6,44,47);for(const a of[-21,21])kbx(M,'woodL',x+a,w+.4,2.4,1.6,17,47);
+   kbx(M,'wood',x,w+5,42,10,18.4,20);for(const a of[-18,18])kbx(M,'wood',x+a,w+8,2,2,0,18.4);for(let i=0;i<3;i++)kbx(M,'woodL',x-12,w+5,13,8,20+i*1.3,21+i*1.3)}},
+ kpdoor:{n:'A door',g:'Keep',big:1,f(M,{x,z}){const w=z-3;kbx(M,'stoneD',x,w,34,5,0,50);kbx(M,'doorA',x,w+2.8,24,.8,0,44);kbx(M,'p_iron',x+8,w+3.4,2,.5,20,23);kbx(M,'stoneD',x,w+4,28,6,0,1.6)}}});
+MAPS.mess={id:'mess',name:'The Night Table',sub:'Off duty',bio:'inside',indoor:1,tier:4,key:4,wisps:0,
+ rows:["####################","####################","#.D...H%...........#","#..................#","#...s..s..s........#","#...L%%%M%%%.......#","#....s..s..s.......#","#........dd........#","######........######"],
+ legend:{'%':{m:5},D:ktProp('kpdraw',{solid:1}),H:ktProp('kphatch',{big:1,dx:12}),L:ktProp('kpmess',{big:1,dx:36,lamp:'w',lh:22,r:4}),M:ktProp('kpmess',{v:1,big:1,dx:36,lamp:'w',lh:22,r:4}),s:ktProp('kpstool'),d:exitTo('keep','mess')},
+ spawns:{start:[9,6],door:[9,6]},firstVisit(){},onLoad(){KPS.tm=4;KPS.tp=0}};
+C3MAPS.add('mess');RMSET.mess={H:84,rail:26,low:'stone',up:'plaster',post:[1,10,19],beams:1,floor:'flag',win:[[15.5,2]],lamps:[]};
+INDOOR.mess={windows:[[15,2]],lanes:[[9.5,7,9.5,6],[2,3,17,3]]};TONE.mess=.5;OST_PLACE.mess=OST_PLACE.keep;
+{const men=[['kpm1',5,4,'tollorc','We asked to be let off. He let us off.'],['kpm2',8,4,'tollserg','Then he had the day patrol in two hours early. Every morning since.'],['kpm3',11,4,'watchman','Those are the day patrol\'s places. They are on the wall already.'],
+  ['kpm4',4,6,'queuer','He lifted a gate off my brother once. With his hands.'],['kpm5',7,6,'tollboy','Eat, if you like. Nobody is coming for that one.'],['kpm6',10,6,'tollorc',null]];
+ for(const[id,x,y,px,t]of men){PX_NPC[id]=px;NPCS.push({id,name:'Night patrol',map:'mess',x,y,still:1,nolane:1,face:y===4?1:-1,spr:()=>S.gob[1],talk:()=>({start:'a',a:t?{t}:{who:'narr',t:'He is asleep on his fist.'}})})}}
+PX_NPC.kptray2='tollserg';
+const KPTRAY2={id:'kptray2',name:'A soldier, with a tray',map:'mess',x:9,y:7,when:()=>false,nolane:1,spr:()=>S.gob[1],talk(){const n=flags.kpTrayT=(flags.kpTrayT||0)+1;return{start:'a',a:{t:n===1?'Untouched. Again.':'That drawing? I was six. He was taller then.'}}}};
+NPCS.push(KPTRAY2);
+// he brings the Baron's breakfast back to the hatch whether or not anybody is here to see it
+function kpTrayTick(dt){if(!cur||cur.id!=='mess'||flags.baron_down||cutscene||dlg)return;KPS.tm-=dt;if(KPS.tm>0)return;const m=npcs;
+ if(!KPS.tp){KPS.tp=1;KPS.tm=99;const n=placeNpc(KPTRAY2);n.tray=1;sfGo('kptray2',[[9,6],[13,6],[13,3],[7,3]],2.6,()=>{if(npcs!==m)return;turnTo(n,0,-1);noise(.1,.04,500);KPS.tp=2;KPS.tm=5})}
+ else if(KPS.tp===2){KPS.tp=3;KPS.tm=99;sfGo('kptray2',[[13,3],[13,6],[9,6],[9,7]],2.6,()=>{if(npcs!==m)return;const n=npcs.find(q=>q.id==='kptray2');if(n)n.gone=1;npcs=npcs.filter(q=>q.id!=='kptray2');KPS.tp=0;KPS.tm=26})}}
+{const f=kpFrame;kpFrame=function(dt){f(dt);if(state==='play')kpTrayTick(dt)}}
+Object.assign(FL,{kpmess:{n:'The Night Table',d:()=>'Twelve places. Six bowls in use. The other six are clean, and turned over.',acts:[]},kpstool:{n:'A Stool',d:()=>'Pushed in. Nobody has sat here today.',acts:[]},
+ kpdraw:{n:'A Child\'s Drawing',d:()=>'The Baron, lifting a gate off two men. The smaller of the two has drawn him as tall as the gatehouse.',acts:[]},
+ kphatch:{n:'The Kitchen Hatch',d:()=>flags.baron_down?'One tray is missing from the stack.':'A stack of trays. The top one has been out and back.',acts:[]},
+ kpdoor:{n:'A Door',d:()=>'Bread, and porridge kept too long. Somebody is eating in there.',acts:[]}});
+// the door, on the courtyard's north wall
+{const M=MAPS.keep,ol=M.onLoad;M.spawns.mess=[4,16];M.onLoad=function(){ol&&ol.call(this);const p=rtPut('kpdoor',4,14,{fy:14.6});exits.push({x:4,y:15,to:'mess',at:'door'})}}
+
+// ================= Outside: what the keep does once the fist is open =================
+//   The guard at the entrance turns the roster over. If Grell is out, he digs the toll box out of the shallows.
+//   If the cell is still locked, word is left with the relieved captain, and Grell can still be let out.
+PX_NPC.kpcapt='knight';
+NPCS.push({id:'kpcapt',name:'The relieved captain',map:'keep',x:20,y:16,still:1,nolane:1,when:()=>!!flags.baron_down,spr:()=>S.gob[1],talk(){
+  if(!flags.grellFreed&&!flags.grellWord)return{start:'a',a:{t:'Relieved. I had forgotten the word. Is there anything standing?',o:[['There is a man in your cell.','w'],['Goodbye',null]]},
+    w:{t:flags.grellLetter?'Grell. Yes. I will see to the lock. His letter went out with the bread cart.':'Grell. Yes. He asks everyone for paper. I will find him some, and see to the lock.',do:()=>{flags.grellWord=1;autoSave()}}};
+  return{start:'a',a:{t:flags.grellWord&&!flags.grellFreed?'The lock is on my list. It is a short list, today.':'First morning I have not counted heads. I keep starting to.'}}}});
+PX_NPC.kpguard='tollorc';
+NPCS.push({id:'kpguard',name:'The gate guard',map:'keep',x:3,y:30,still:1,nolane:1,face:1,when:()=>!!flags.baron_down,spr:()=>S.gob[1],talk:()=>{const first=!flags.rosterT;flags.rosterT=1;if(first){const p=props.find(q=>q.kind==='kproster');if(p)rwLook(p,1)}
+  return{start:'a',a:first?{who:'narr',t:'He turns the watch roster over, for the first time in days. The other side is blank.'}:{t:'Blank. I do not know who is on tonight. Nobody, I think.'}}}});
+ktMore({kproster:{n:'The watch roster',g:'Keep',vs:2,f(M,{x,z,v}){const c=z-8;for(const a of[-7,7])kbx(M,'wood',x+a,c,2,2,0,30);kbx(M,'woodL',x,c,16,1.4,12,30);kbx(M,v?'sr_linen':'kp_draw',x,c+.9,12,.4,14,28);if(!v)for(let i=0;i<5;i++)kbx(M,'kp_tag',x-3.5+(i%2)*4,c+1.3,2.4,.4,25-i*2.4,26.6-i*2.4)}},
+ // the toll box, back out of the river. v1 is open
+ kptollbox:{n:'The toll box',g:'Keep',vs:2,f(M,{x,z,v}){const c=z-8;kbx(M,'p_iron',x,c,13,9,0,7);kbx(M,'rt_copper',x,c,13.4,9.4,2.4,3.4);if(v){kbx(M,'p_iron',x,c-5,13,1.2,7,14);kbx(M,'rt_dark',x,c,11,7,6.6,7)}else kbx(M,'p_iron',x,c,13.6,9.6,7,8.4)}}});
+Object.assign(FL,{kproster:{n:'The Watch Roster',d:o=>o.m3o&&o.m3o.v?'Turned over. Nobody is written on this side.':'Names, and nights. The same names, further and further down.',acts:[]},
+ kptollbox:{n:'The Toll Box',d:()=>'Green from the river. There is a small fish living in it. The money is out; the fish is not.',acts:[]}});
+{const M=MAPS.keep,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);rtPut('kproster',2,30,{v:flags.rosterT?1:0});map[30][2]=5}}
+// at the toll: Grell, if he is out, with the box he threw in
+NPCS.push({id:'grellbox',name:'Grell',map:'toll',x:10,y:12,still:1,nolane:1,face:-1,when:()=>!!flags.baron_down&&!!flags.grellHome,spr:()=>look('orc'),talk(){const n=flags.grellBox=(flags.grellBox||0)+1;
+  return n===1?{start:'a',a:{who:'narr',t:'Grell has dug the toll box out of the shallows. There is a small fish living in it.',go:'b'},b:{who:'narr',t:'He takes the money out, and puts the box back.',go:'c'},c:{t:'The children\'s is on top. I counted it in, I can count it out.'}}:{start:'a',a:{t:'The boat is out. They read the loop before the words.'}}}});
+PX_NPC.grellbox='orc';
+{const M=MAPS.toll,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);if(!flags.baron_down||!flags.grellFreed)return;rtPut('kptollbox',9,12,{v:1});map[12][9]=5;
+  if(flags.joined_grell&&!flags.grellBox){const m=npcs;later(1.2,()=>{if(npcs!==m||dlg||cutscene)return;flags.grellBox=1;story([['narr','Grell wades in and digs the toll box out of the shallows. There is a small fish living in it.'],['narr','He takes the money out, and puts the box back.'],['grell','The children\'s is on top. I counted it in, I can count it out.']],()=>autoSave())})}}}
+SPEAK.grell=SPEAK.grell||{name:'Grell',img:()=>look('orc')};
