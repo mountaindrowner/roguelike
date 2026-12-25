@@ -25,7 +25,7 @@ ktMore({
    // the side Tess opened: a panel lifted off and stood against the post
    p3Q(M,'woodL',[x+47,0,c+46],[x+64,0,c+38],[x+64,40,c+32],[x+47,40,c+40],{ref:[x+50,10,c-20]});
    M.vx=[[x-66,92,c-48],[x+66,0,c+48]];
-   M.dyn=D=>{D.ref=[x,40,c-40];const done=!!(flags&&flags.hour_home),a0=T*.09,at=(a,r)=>[x+Math.cos(a)*r,c+Math.sin(a)*r];
+   M.dyn=D=>{D.ref=[x,40,c-40];const done=!!(flags&&flags.hour_home&&!flags.hour_taken),a0=T*.09,at=(a,r)=>[x+Math.cos(a)*r,c+Math.sin(a)*r];
      // the houses go round with the town
      for(let i=0;i<11;i++){const[hx,hz]=at(a0+i*.571+(i%2)*.16,i%3===0?15:31-(i%2)*5),w=5+(i%3),h=4+(i%2)*2;kbx(D,'plaster',hx,hz,w,w,H,H+h);kbx(D,i%4===1?'slate':i%2?'tile':'thatch',hx,hz,w+1.6,w+1.6,H+h,H+h+2.2)}
      // the stretch that takes two, between two little posts

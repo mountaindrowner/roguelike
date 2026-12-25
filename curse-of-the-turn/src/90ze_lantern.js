@@ -3,12 +3,14 @@
 //   flags.lnBath   he chose a bath; the green is dressed from then on
 //   flags.scenery  who holds the far end: 'tobin' | 'ashlow' | 'grell' | 'alone'  (read again much later)
 //   flags.lnShow   the show has been seen · flags.lnLamp he has a lantern for the tower
-const LN={sheet:[17,15],seat:[17,16],nell:[16,16],end:[15,15],hold:[14,15],post:[13,15],bread:[25,15],
+//   flags.lnMissed the show began without him (it starts at dusk whether he has sat down or not); flags.scenery is then 'none'
+const LN={down:[20,14],sheet:[17,15],seat:[17,16],nell:[16,16],end:[15,15],hold:[14,15],post:[13,15],bread:[25,15],
   flats:[[12,14,0],[13,14,1],[14,14,2],[15,14,3],[16,14,0],[17,14,1],[18,14,2],[19,14,3],[20,14,0],[24,14,1],[27,14,2],[30,14,3],[33,15,0]],
-  poles:[[13,17],[20,16,1],[23,15],[9,12,1],[25,12],[31,14,1],[16,11,1]],
+  poles:[[13,17],[21,16,1],[23,15],[9,12,1],[25,12],[31,14,1],[16,11,1]],
   kids:[[15,16,'slinggirl'],[14,16,'onionboy'],[14,17,'onionsis'],[15,17,'slingboy'],[16,17,'cartgirl'],[17,17,'bucketgirl']]};
 const LNS={pm:0,t:0,pup:null,sea:0,seaT:0,gi:0,gt:0,star:0,starT:0,lamp:null};
 const lnSet=()=>!!flags&&!!flags.lnBath&&!flags.feast_done;
+const lnAfter=()=>!!flags&&!!flags.hour_taken&&!!flags.feast_done,lnWalk=()=>lnSet()||lnAfter();
 const lnN=id=>npcs.find(n=>n.def.id===id&&!n.gone);
 const lnWith=cid=>party.some(h=>h.cid===cid);
 const lnThen=(t,f)=>{const m=npcs;later(t,()=>{if(npcs===m&&state==='play')f()})};
@@ -81,10 +83,10 @@ SPEAK.lngoddess={name:'',img:()=>lnPup('sea')};
 // ---------- who is here ----------
 Object.assign(PX_NPC,{lnnell:'nettle',lnhold:'dwarf'});LN.kids.forEach((k,i)=>{PX_NPC['lnk'+i]=k[2]});
 {const f=pxNeeds;pxNeeds=function(id){const s=f(id);if(id==='town'&&!lnSet()){const keep=new Set();for(const n of NPCS)if(n.map==='town'&&!/^ln/.test(n.id)&&PX_NPC[n.id])keep.add(PX_NPC[n.id]);for(const k of LN.kids)if(!keep.has(k[2]))s.delete(k[2])}
-  if(id==='town'&&lnSet()&&flags.scenery&&flags.scenery!=='alone')s.add({tobin:'dwarf',ashlow:'tiefling',grell:'orc'}[flags.scenery]);return s}}
+  if(id==='town'&&lnSet()&&flags.scenery&&flags.scenery!=='alone'&&flags.scenery!=='none')s.add({tobin:'dwarf',ashlow:'tiefling',grell:'orc'}[flags.scenery]);return s}}
 const LNKID=['Shh. It is starting.','I had four fried doughs.','Which one is the sea?'],LNKID2=['She still had her shoes on!','The sea got tired again.','I had five fried doughs.'];
 NPCS.push({id:'lnnell',name:'Nell',map:'town',x:16,y:16,still:1,nolane:1,when:()=>lnSet(),at:()=>LN.nell,spr:()=>S.gob[3],talk:()=>lnNellTalk()},
- {id:'lnhold',name:'',map:'town',x:14,y:15,still:1,nolane:1,when:()=>lnSet()&&!!flags.scenery&&flags.scenery!=='alone'&&!lnWith({tobin:'pip',ashlow:'ashlow',grell:'grell'}[flags.scenery]),spr:()=>look({tobin:'dwarf',ashlow:'tiefling',grell:'orc'}[flags.scenery]||'dwarf'),
+ {id:'lnhold',name:'',map:'town',x:14,y:15,still:1,nolane:1,when:()=>lnSet()&&!!flags.scenery&&flags.scenery!=='alone'&&flags.scenery!=='none'&&!lnWith({tobin:'pip',ashlow:'ashlow',grell:'grell'}[flags.scenery]),spr:()=>look({tobin:'dwarf',ashlow:'tiefling',grell:'orc'}[flags.scenery]||'dwarf'),
   talk:()=>({start:'a',a:{t:{tobin:'It is a hinge. Hinges are meant to move.',ashlow:'Eleven gods I can do. The youngest one, no. Listen to him.',grell:'I am a mountain. Mountains do not mind.'}[flags.scenery]||'...'}})},
  ...LN.kids.map((k,i)=>({id:'lnk'+i,name:i?'A sticky child':'A very small girl',map:'town',x:k[0],y:k[1],still:1,nolane:1,when:()=>lnSet(),spr:()=>S.gob[1],
    talk:()=>({start:'a',a:{t:!i?(flags.lnShow?'My arm is tired. Do not tell.':'Is the sea one coming?'):(flags.lnShow?LNKID2:LNKID)[i%3]}})})),
@@ -101,34 +103,38 @@ NPCS.push({id:'lnnell',name:'Nell',map:'town',x:16,y:16,still:1,nolane:1,when:()
 {const b=NPCS.find(q=>q.id==='bramble'),t0=b.talk,a=b.at;b.at=function(){return lnSet()?[26,15]:a?a.call(this):[b.x,b.y]};Object.defineProperty(b,'wander',{get:()=>!lnSet(),configurable:true});
  b.talk=function(o){return lnSet()?{start:'a',a:{t:'Yesterday\'s bread. Cut it thin enough and a lantern shines through.'}}:t0.call(this,o)}}
 // the girl with the small boots walks the watch with a candle stub, on her own clock
-{const b=NPCS.find(q=>q.id==='bootgirl'),t0=b.talk,a=b.at;b.at=function(){if(!lnSet())return a?a.call(this):[b.x,b.y];LNS.gi=Math.floor(Date.now()/520)%WKPATH.length;return WKPATH[LNS.gi]};
- b.talk=function(o){return lnSet()?{start:'a',a:{t:pick(['Shh. I am counting doors.','It is only a candle stub. It still counts.','Past the pear door, down by the kitchen, round. I have it.'])}}:t0.call(this,o)}}
+{const b=NPCS.find(q=>q.id==='bootgirl'),t0=b.talk,a=b.at;b.at=function(){if(!lnWalk())return a?a.call(this):[b.x,b.y];LNS.gi=Math.floor(Date.now()/520)%WKPATH.length;return WKPATH[LNS.gi]};
+ b.talk=function(o){return lnAfter()?{start:'a',a:{t:pick(['I said the words. Somebody has to walk it.','Past the pear door, down by the kitchen, round.'])}}:lnSet()?{start:'a',a:{t:pick(['Shh. I am counting doors.','It is only a candle stub. It still counts.','Past the pear door, down by the kitchen, round. I have it.'])}}:t0.call(this,o)}}
 
 // ---------- the reward ----------
 {const g=NPCS.find(q=>q.id==='grub'),t0=g.talk;g.talk=function(o){const c=t0.call(this,o),RW={rw:{t:'A reward! Anything in Our treasury. Nell, show him.',go:'rw2'},rw2:{who:'narr',t:'You are shown the treasury. It is a short visit.',o:[['A bath.',()=>{lnBath();return null}]]}};
   if(!flags.hourstone||flags.feast_done||flags.lnBath)return c;
   if(c&&c.g&&c.h){c.h.go='rw';return Object.assign(c,RW)}
   if(flags.hour_home)return Object.assign({start:'rw'},RW);return c}}
-function lnBath(){if(flags.lnBath)return;flags.lnBath=1;travel=null;hideInfo();fadeT=1;fadeFn=()=>{const m=minuteOf()%1440,to=m>=17*60&&m<20*60?m+40:18*60,add=(to-m+1440)%1440;clock+=add*100;nextTick=Math.ceil(clock/100)*100+100;
+function lnBath(){if(flags.lnBath)return;flags.lnBath=1;travel=null;hideInfo();fadeT=1;fadeFn=()=>{const m=minuteOf()%1440,to=m>=17*60&&m<20*60?m+40:18*60,add=(to-m+1440)%1440;clock+=add*100;nextTick=Math.ceil(clock/100)*100+100;{const now=minuteOf();flags.lnAt=Math.max(Math.floor(now/1440)*1440+19*60+40,now+50)}
   for(const p of party){p.down=false;p.hp=p.max}loadMap('town','inn');questTick();bigText('LANTERN NIGHT','#ffd080','Nell has taken every door off her cupboards');autoSave()}}
+// the show does not wait for somebody who is in another place: it is found already going
+{const f=loadMap;loadMap=function(...a){const r=f.apply(this,a);if(flags&&lnSet()&&!flags.lnShow&&state==='play'&&!cutscene){if(lnDue()){lnMiss();if(cur.id==='town')loadMap('town',[leader().x,leader().y])}}return r}}
+// her cupboards at home have no doors on them tonight
+{const M=MAPS.nellhouse,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);if(flags&&lnWalk()&&state!=='title')props=props.filter(p=>p.kind!=='pdoor')}}
 
 // ---------- the green, dressed ----------
-function lnSeaV(){return!flags.scenery?2:flags.scenery==='alone'?3:flags.scenery==='tobin'&&LNS.sea?1:0}
-{const M=MAPS.town,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);LNS.pm=0;LNS.lamp=null;LNS.pup=null;LNS.climb=LNS.mount=LNS.kid=null;LNS.hem=0;if(!lnSet()||state==='title')return;
-  const block=(x,y)=>{if(map[y]&&map[y][x]!=null)map[y][x]=5};
+function lnSeaV(){return!flags.scenery||flags.scenery==='none'?2:flags.scenery==='alone'?3:flags.scenery==='tobin'&&LNS.sea?1:0}
+{const M=MAPS.town,ol=M.onLoad;M.onLoad=function(){ol&&ol.call(this);LNS.pm=0;LNS.girlHold=0;LNS.lamp=null;LNS.pup=null;LNS.climb=LNS.mount=LNS.kid=null;LNS.hem=0;if(!lnWalk()||state==='title')return;const aft=!lnSet();
+  const block=(x,y,p)=>{if(map[y]&&map[y][x]!=null){if(p)p.m0=map[y][x];map[y][x]=5}};
   rtPut('rwpost',LN.post[0],LN.post[1],{as:'lnpost'});block(LN.post[0],LN.post[1]);
-  for(const[x,y,v]of LN.flats){rtPut('lnflat',x,y,{v});block(x,y)}
+  for(const[x,y,v]of LN.flats){const dn=flags.hour_taken&&x===LN.down[0]&&y===LN.down[1],p=rtPut('lnflat',x,y,{v:dn?4:v});if(!dn)block(x,y,p)}
   const s=rtPut('lnsheet',LN.sheet[0],LN.sheet[1],{v:0});s.fy=LN.sheet[1]+.55;for(const a of[-1,0,1])block(LN.sheet[0]+a,LN.sheet[1]);
   rtPut('lnsea',LN.end[0],LN.end[1],{v:lnSeaV()});block(LN.end[0],LN.end[1]);
-  for(const[x,y,v]of LN.poles){rtPut('lnpole',x,y,{v:v||0,lamp:'f',lh:30,r:3});block(x,y)}
-  rtPut('lnbread',LN.bread[0],LN.bread[1],{lamp:'f',lh:16,r:2});block(LN.bread[0],LN.bread[1]);
+  for(const[x,y,v]of LN.poles){rtPut('lnpole',x,y,{v:v||0,lamp:'w',lh:30,r:2});block(x,y)}
+  if(!aft){rtPut('lnbread',LN.bread[0],LN.bread[1],{lamp:'f',lh:16,r:2});block(LN.bread[0],LN.bread[1])}
   for(const n of npcs){const id=n.def.id;if(/^lnk/.test(id)||id==='pebble')turnTo(n,0,-1);if(id==='bramble')turnTo(n,-1,0);if(id==='lnnell')turnTo(n,flags.lnShow?0:1,flags.lnShow?-1:1);if(id==='lnhold')turnTo(n,1,0);if(id==='lnk0'&&flags.lnShow){n.nudge=17;n.lift=5;turnTo(n,1,0)}}
-  const g=lnN('bootgirl');if(g){LNS.lamp={x:TX(g.x),y:FY(g.y)-10,k:'f',tx:g.x,ty:g.y,r:2};lamps.push(LNS.lamp)}
-  if(flags.scenery==='grell')lnClimb();if(flags.lnShow)lnPupSet('even')}}
+  const g=lnN('bootgirl');if(g){LNS.lamp={x:TX(g.x),y:FY(g.y)-10,k:aft?'w':'f',tx:g.x,ty:g.y,r:aft?3:2};lamps.push(LNS.lamp)}
+  if(aft)return;if(flags.scenery==='grell')lnClimb();if(flags.lnShow)lnPupSet('even')}}
 Object.assign(FL,{lnpost:{n:'The washing post',d:()=>'The forest starts here. The sheet is off her own bed.',acts:[]},
  lnflat:{n:'A cupboard door',d:o=>o.m3o&&o.m3o.v===4?'Face down in the grass, with a boot print on the back.':'One wood, painted across every door she owns. It runs from the washing post to the pear tree.',acts:[]},
  lnsheet:{n:'A bedsheet',d:()=>flags.lnShow?'The sea rises and falls. Somebody small is getting tired.':'Pegged along the washing line. Something behind it is whispering.',acts:[]},
- lnsea:{n:'The far end',d:()=>!flags.scenery?'The far end of the scenery. It will not stay up by itself.':flags.scenery==='tobin'?'The sea. Tobin has put it on a hinge. It has a slightly alarming swell.':flags.scenery==='alone'?'A tree. You held it. It has stayed up since.':'The sea, held up.',acts:[]},
+ lnsea:{n:'The far end',d:()=>flags.scenery==='none'?'The far end of the scenery, in the grass. Nobody held it.':!flags.scenery?'The far end of the scenery. It will not stay up by itself.':flags.scenery==='tobin'?'The sea. Tobin has put it on a hinge. It has a slightly alarming swell.':flags.scenery==='alone'?'A tree. You held it. It has stayed up since.':'The sea, held up.',acts:[]},
  lnpole:{n:'Paper lanterns',d:()=>'Every house has made two.',acts:[]},
  lnbread:{n:'Yesterday\'s bread',d:()=>'Sliced thin enough to shine a lantern through.',acts:[]}});
 
@@ -143,7 +149,7 @@ function lnNellTalk(){
      i:{who:'narr',t:'You hold a tree. Inch goes from lantern to lantern, being a very undecided star.',do:set('alone',()=>{LNS.star=1})}}}
   if(!flags.lnShow)return{start:'q',q:{t:'Sit. It is starting.',o:[['Sit down',()=>{lnShow();return null}],['The puppet\'s tooth?','p'],['Not yet',null]]},
     p:{who:'lngoddess',t:'The sea goddess has a tiny chipped front tooth.',go:'p2'},p2:{t:'Every old picture has it. I spent the morning breaking it on purpose.'}};
-  return{start:'q',q:{t:flags.lnLamp?'Stay as long as you like. The tower will keep.':'Take a lantern up to the tower. Tess is waiting on one.',do:()=>{if(!flags.lnLamp)lnLampGive()}}}}
+  return{start:'q',q:{t:flags.lnLamp?'Stay as long as you like. The tower will keep.':flags.lnMissed?'You missed the gods. The far end fell over twice. Take a lantern up to the tower.':'Take a lantern up to the tower. Tess is waiting on one.',do:()=>{if(!flags.lnLamp)lnLampGive()}}}}
 function lnLampGive(){if(flags.lnLamp)return;flags.lnLamp=1;toast('A LANTERN','For the clock tower. No hurry.');SFX.buy&&SFX.buy();questTick();autoSave()}
 // two of them go up the mountain
 function lnClimb(){const g=lnN('lnhold')||party.find(h=>h.cid==='grell');LNS.climb=g?[lnN('lnk4'),lnN('lnk5')].filter(Boolean):null;LNS.mount=g||null}
@@ -170,12 +176,18 @@ function lnShow(){if(cutscene||flags.lnShow)return;cutscene='ln';travel=null;hid
 // the house in front of the green goes thin while the show is on, so the roof is not in the audience
 {const f=b3Fade;b3Fade=function(b,H,fy){const a=f(b,H,fy);return LNS.zoom>.02&&b&&b.n==='Pebble\'s House'?Math.min(a,1-Math.min(1,LNS.zoom/.4)*.9):a}}
 function lnCam(){return cutscene==='ln'&&cur&&cur.id==='town'&&LNS.pm?{rx:17,ry:14.3}:null}
+// the show starts at dusk (or a little after his bath, if that ran late), whether he has sat down or not
+function lnDue(){if(flags.lnAt)return minuteOf()>=flags.lnAt;const m=minuteOf()%1440;return m>=19*60+40||m<5*60}
+function lnMiss(){if(flags.lnShow||!lnSet())return;flags.lnShow=1;flags.lnMissed=1;if(!flags.scenery)flags.scenery='none';questTick();
+  if(cur&&cur.id==='town'&&state==='play'){lnPupSet('even');const k=lnN('lnk0');if(k){k.nudge=17;k.lift=5;turnTo(k,1,0)}const n=lnN('lnnell');if(n)turnTo(n,0,-1);toast('LANTERN NIGHT','The show has started.')}}
 // ---------- every frame ----------
 function lnFrame(dt){{const want=cutscene==='ln'&&LNS.pm&&cur&&cur.id==='town'?.4:0;LNS.zoom=(LNS.zoom||0)+(want-(LNS.zoom||0))*Math.min(1,dt*1.6);if(LNS.zoom<.004&&!want)LNS.zoom=0;if(LNS.zoom||JX.hold)JX.hold=LNS.zoom}
-  if(!cur||cur.id!=='town'||!lnSet()||state==='title')return;
+  if(!cur||cur.id!=='town'||!lnWalk()||state==='title')return;
   // the girl on the watch route
-  const g=lnN('bootgirl');if(g){LNS.gt+=dt;if(LNS.gt>.52){LNS.gt=0;const N=WKPATH.length,nx=WKPATH[(LNS.gi+1)%N];if(!(heroAt(nx[0],nx[1])||npcAt(nx[0],nx[1])||map[nx[1]][nx[0]]===5)){LNS.gi=(LNS.gi+1)%N;wkMove(g,nx[0],nx[1])}else if(map[nx[1]][nx[0]]===5)LNS.gi=(LNS.gi+1)%N}
+  const g=LNS.girlHold?null:lnN('bootgirl');if(g){LNS.gt+=dt;if(LNS.gt>.52){LNS.gt=0;const N=WKPATH.length,nx=WKPATH[(LNS.gi+1)%N];if(!(heroAt(nx[0],nx[1])||npcAt(nx[0],nx[1])||map[nx[1]][nx[0]]===5)){LNS.gi=(LNS.gi+1)%N;wkMove(g,nx[0],nx[1])}else if(map[nx[1]][nx[0]]===5)LNS.gi=(LNS.gi+1)%N}
     if(LNS.lamp){LNS.lamp.x=TX(0)+g.rx*TW+(g.face||1)*5;LNS.lamp.y=FY(0)+g.ry*TH-10;LNS.lamp.tx=g.x;LNS.lamp.ty=g.y}}
+  if(!lnSet())return;
+  if(!flags.lnShow&&!cutscene&&!dlg&&fadeT<=0&&state==='play'){if(lnDue())lnMiss()}
   // Tobin's hinge
   if(flags.scenery==='tobin'){LNS.seaT+=dt;if(LNS.seaT>.8){LNS.seaT=0;LNS.sea^=1;const s=props.find(p=>p.kind==='lnsea');if(s)rwLook(s,lnSeaV())}}
   // Inch, an undecided star
