@@ -54,3 +54,19 @@ New chapters get their own `cNN_*.js` beside these.
 | The thief pried at the lantern for ever until the hero came. | If the register is read first, he has finished and gone, and his glove is caught on the wall. |
 
 Checked and sound: the skip (hand unknown, name kept, the invitation and the finger still happen), both orchard endings, the glove at the gate, save and load mid-walk, undo mid-walk, leaving town mid-walk, the phone layout, no page errors, decorAudit clean.
+
+## C04 (24 December 2026)
+
+Beats from `STORY.md`: 31. All there. Found and fixed during the check:
+
+| Found | Fixed |
+|---|---|
+| A companion standing on a doorway blocked it: changing places with them did not go through the door. Every room had this. | Changing places onto an exit now uses it (`src/55_act.js`). |
+| The soldier with the tray was not in the hall for the ending; he and the captain only appeared after leaving and coming back. | They are put in place as the scene runs. |
+| Verek did not wind the fist on a move that finished a blow he had already begun. | Any move of his winds it. |
+| The main quest still said to ask the Capwood for the root way. | It names the quiet way under the roots. |
+| Old saves with Grell already in the party sat on the wrong stage of his quest. | The stages move on by what is true (`auto`). |
+| The roster board showed the child's drawing. | Plain sheet, with tags. |
+
+Not done by real keys this time: the walk from the toll gate into the keep and the fight itself were set up by placing the hero (the fight was run with the real enemy turn loop, `c04_fight_sim.js`). Phone pictures were read for the cell, the night table, the hall and the toll box.
+
