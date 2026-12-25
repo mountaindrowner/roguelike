@@ -99,3 +99,16 @@ They are made with the sound effects model, every prompt ending in the same spea
 
 See `voice/cast.json` for each voice's design prompt, preview text, the three previews made, which was kept, and its tags.
 `voice/audition/` holds the previews.
+
+## Hearing them
+
+`voice/index.html` plays every voice. First the voices still to be chosen: three takes each, a Keep button, "None of these", and a note. Then every voice already in the game, with the take that was kept and each line as it is recorded. Then the hero's fight sounds.
+
+`python3 tools/voice.py page` writes it from `tools/voice_page.html` and the records. Do not edit `voice/index.html` by hand. The same command writes `dist/voices_page_files.json`, the list of every file the page needs.
+
+- The user hears it as a private artifact, "Curse of the Turn voices". After `voice.py page`, send that artifact the files in the list again.
+- A pick is saved by the page in its own store, as `picks/<slot>` = `{take, note, at}`. `take` is the take's id (`narr_b_2`), or `none` for "None of these". Read the picks from the store; the user does not type them out. If saving fails the page says so, and "Copy picks" gives the same picks as text.
+- Two candidates for one part share a slot. A voice in `cast.json` with a `slot` joins that slot, and `candidate` is what each is called on the page ("a woman", "a man").
+- A voice leaves "To choose" when it has a `voice_id`.
+- The pictures of each take are its measured loudness, five bars a second, so a shorter take has a shorter picture. "Deepest" and "highest" are measured too, and shown only where the takes differ by 8% or more.
+- To see the page here, serve the folder: `python3 -m http.server --directory voice`.

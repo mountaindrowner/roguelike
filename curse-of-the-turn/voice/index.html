@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curse of the Turn voices</title>
+<meta name="claude:search" content="Casting page for the voices of the game The Curse of the Turn. Play the audition takes for each character, mark the one to keep and leave a note; the picks are saved. It also plays the lines and fight sounds already recorded for the game. A call sheet with waveforms, also called voice auditions.">
+<style>
+:root {
+  /* layout: one ruled sheet, 880px wide. Each voice is a band: who it is on the left; the line it reads, then its takes stacked on one time scale, on the right. */
+  --paper: #f2eff5;
+  --sheet: #ffffff;
+  --ink: #1e1426;
+  --ink-2: #655a70;
+  --rule: #d8d0e0;
+  --brass: #8a5e10;
+  --on-brass: #ffffff;
+  --wave: #b3a8c0;
+  --alert: #a3341f;
+  --display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "DejaVu Serif", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #120a19;
+    --sheet: #1d1228;
+    --ink: #efe6d2;
+    --ink-2: #a898b0;
+    --rule: #3a2a4c;
+    --brass: #e8b84a;
+    --on-brass: #1b1403;
+    --wave: #74608c;
+    --alert: #ff9b85;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #120a19;
+  --sheet: #1d1228;
+  --ink: #efe6d2;
+  --ink-2: #a898b0;
+  --rule: #3a2a4c;
+  --brass: #e8b84a;
+  --on-brass: #1b1403;
+  --wave: #74608c;
+  --alert: #ff9b85;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--body); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; }
+p, blockquote { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; }
+
+/* the top of the sheet */
+.top { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+h1 { font-size: 40px; line-height: 1.1; }
+.lead { color: var(--ink-2); max-width: 60ch; text-wrap: balance; }
+
+/* what has been chosen so far */
+.tally { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.tally h2 { font-size: 20px; }
+.slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.slot { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; cursor: pointer; font-size: 15px; }
+.slot .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink-2); flex: none; }
+.slot .what { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.slot.is-chosen { border-color: var(--brass); }
+.slot.is-chosen .dot { background: var(--brass); border-color: var(--brass); }
+.slot.is-chosen .what { color: var(--brass); font-weight: 600; }
+.slot.is-none { border-style: dashed; border-color: var(--ink-2); }
+.saverow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.save { color: var(--ink-2); font-size: 15px; }
+.save.is-alert { color: var(--alert); font-weight: 600; }
+.btn { min-height: 36px; padding: 6px 14px; border: 1px solid var(--ink-2); border-radius: 8px; background: transparent; cursor: pointer; font-size: 15px; }
+.btn.is-main { background: var(--brass); border-color: var(--brass); color: var(--on-brass); font-weight: 600; }
+#copy-text { width: 100%; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); font-size: 15px; line-height: 1.45; resize: vertical; }
+
+/* the two parts of the sheet */
+.part { display: flex; flex-direction: column; }
+.part > h2 { font-size: 28px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.voice { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 28px; padding: 28px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 12px; }
+.voice:focus { outline: none; }
+.who h3 { font-size: 28px; line-height: 1.15; }
+.who .role { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.line { font-family: var(--display); font-style: italic; font-size: 20px; line-height: 1.45; border-left: 3px solid var(--brass); padding-left: 14px; max-width: 62ch; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.ghead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.ghead h4 { margin: 0; font: 600 13px/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.brief { color: var(--ink-2); font-size: 15px; max-width: 65ch; }
+
+/* one take: play, its picture, keep */
+.takes, .lines, .kinds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.takes, .lines { gap: 6px; }
+.take, .said { display: grid; align-items: center; gap: 12px; padding: 8px 10px 8px 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
+.take { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.said { grid-template-columns: 44px minmax(0, 1fr); }
+.take.is-kept { border-color: var(--brass); box-shadow: inset 4px 0 0 var(--brass); }
+.play { width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.play.is-on, .fxb.is-on { background: var(--brass); border-color: var(--brass); color: var(--on-brass); }
+.play.is-bad, .fxb.is-bad { border-style: dashed; border-color: var(--alert); color: var(--alert); }
+.mid { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.wave { position: relative; height: 36px; min-width: 20px; cursor: pointer; }
+.bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; }
+.bars i { flex: 1 1 0; min-width: 1px; border-radius: 1px; background: var(--wave); }
+.bars.on { clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+.bars.on i { background: var(--brass); }
+.meta { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.meta b { color: var(--ink); font-weight: 600; }
+.meta .tag { color: var(--brass); font-weight: 600; }
+.meta .bad { color: var(--alert); font-weight: 600; }
+.words { font-family: var(--display); font-size: 17px; line-height: 1.4; }
+
+.keep { position: relative; }
+.keep label { display: inline-flex; align-items: center; justify-content: center; min-width: 104px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 600; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.keep input:checked + label { background: var(--brass); border-color: var(--brass); color: var(--on-brass); }
+.keep input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: 2px; }
+.keep .k1 { display: none; }
+.keep input:checked + label .k0 { display: none; }
+.keep input:checked + label .k1 { display: inline; }
+.other { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.other .keep label { border-color: var(--ink-2); font-weight: 400; }
+.note { flex: 1 1 220px; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet); font-size: 15px; }
+.note::placeholder { color: var(--ink-2); opacity: 1; }
+
+/* the hero's fight sounds: a row for each kind, a button for each take */
+.kind { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.kind:first-child { border-top: 0; padding-top: 0; }
+.kind .label { font-weight: 600; }
+.kind .when { color: var(--ink-2); font-size: 15px; }
+.fx { display: flex; flex-wrap: wrap; gap: 6px; }
+.fxb { width: 40px; height: 40px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.foot { color: var(--ink-2); font-size: 13px; }
+
+@media (max-width: 640px) {
+  main { padding: 24px 16px 56px; gap: 32px; }
+  h1 { font-size: 32px; }
+  .voice { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
+  .who h3 { font-size: 24px; }
+  .line { font-size: 18px; }
+  .take { gap: 10px; }
+  .bars { gap: 1px; }
+  .keep label { min-width: 92px; padding: 8px 10px; }
+  .kind { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <p class="eyebrow">The Curse of the Turn</p>
+    <h1>The voices</h1>
+    <p class="lead">Three takes of each voice, reading that character’s own lines. Keep one of each.</p>
+  </header>
+
+  <section class="tally" id="tally" aria-labelledby="tally-n">
+    <h2 id="tally-n">None chosen yet</h2>
+    <ul class="slots" id="slots"></ul>
+    <div class="saverow">
+      <p class="save" id="save" role="status"></p>
+      <button class="btn" type="button" id="copy-btn">Copy picks</button>
+      <span class="save" id="copy-said" role="status"></span>
+    </div>
+    <label class="vh" for="copy-text">Your picks as text</label>
+    <textarea id="copy-text" rows="9" readonly hidden></textarea>
+  </section>
+
+  <section class="part" id="part-choose" aria-labelledby="h-choose">
+    <h2 id="h-choose">To choose</h2>
+    <div id="choose"></div>
+  </section>
+
+  <section class="part" aria-labelledby="h-said">
+    <h2 id="h-said">Already in the game</h2>
+    <div id="said"></div>
+  </section>
+
+  <p class="foot">The clips are in <code>voice/</code> in the repository. <code>python3 tools/voice.py page</code> writes this page.</p>
+</main>
+
+<script type="module">
+// Written into this page by tools/voice.py page, from voice/cast.json:
+//   pick: the voices still to choose, each with its candidates and their takes
+//   said: the voices already recorded, each with its lines
+//   hero: the hero's fight sounds
+const DATA = {"pick": [{"slot": "narr", "name": "The narrator", "role": "Narration", "line": "Stone. Then a crack of light. Then breath. There were three. It was too bright to see. You reach for your own name, and that has gone too. You count the people by the cart. Then you count them again.", "groups": [{"label": "A woman", "brief": "A woman in her fifties with a low, warm, slightly husky voice. Soft Northern English accent. Unhurried, close and quiet, like someone reading to one person by a fire late at night. Dry humour underneath, tender, never theatrical.", "takes": [{"id": "narr_1", "src": "audition/narr_1.mp3", "secs": 16.22, "w": [7, 88, 84, 39, 0, 0, 1, 97, 91, 76, 74, 73, 78, 45, 22, 0, 0, 86, 85, 0, 66, 68, 11, 2, 0, 0, 0, 80, 66, 73, 63, 0, 0, 12, 81, 72, 87, 92, 56, 71, 68, 0, 0, 0, 0, 100, 100, 66, 98, 96, 97, 87, 72, 0, 83, 77, 69, 81, 69, 64, 0, 0, 0, 90, 99, 89, 87, 74, 83, 72, 81, 32, 0, 0, 76, 87, 81, 79, 79, 66, 0], "n": 1, "hz": 167}, {"id": "narr_2", "src": "audition/narr_2.mp3", "secs": 15.75, "w": [11, 88, 94, 59, 0, 0, 40, 97, 87, 74, 77, 77, 92, 57, 8, 0, 0, 90, 83, 0, 83, 53, 0, 0, 0, 0, 0, 93, 61, 89, 67, 0, 0, 70, 68, 80, 80, 74, 68, 75, 62, 0, 0, 58, 100, 78, 94, 97, 99, 91, 68, 0, 90, 77, 74, 83, 72, 66, 0, 0, 0, 80, 91, 70, 88, 82, 89, 73, 85, 16, 0, 0, 87, 85, 86, 89, 85, 71, 0], "n": 2, "hz": 160}, {"id": "narr_3", "src": "audition/narr_3.mp3", "secs": 16.14, "w": [2, 88, 87, 46, 0, 0, 83, 93, 83, 74, 85, 82, 90, 69, 28, 0, 0, 88, 86, 64, 85, 50, 11, 0, 0, 0, 0, 91, 77, 86, 79, 3, 0, 77, 76, 73, 83, 81, 72, 77, 70, 0, 0, 77, 100, 78, 92, 93, 98, 89, 76, 1, 91, 82, 76, 84, 78, 69, 0, 0, 0, 85, 92, 80, 88, 85, 86, 74, 85, 44, 0, 0, 74, 84, 62, 79, 86, 86, 87, 63, 0], "n": 3, "hz": 162}]}, {"label": "A man", "brief": "A man in his sixties with a deep, warm, worn, gentle voice. Soft Northern English accent. Unhurried, close and quiet, like a grandfather reading to one person by a fire late at night. Dry humour underneath, tender, never theatrical.", "takes": [{"id": "narr_b_1", "src": "audition/narr_b_1.mp3", "secs": 16.22, "w": [59, 88, 72, 20, 0, 0, 64, 86, 64, 66, 75, 73, 75, 36, 0, 0, 0, 72, 80, 39, 67, 68, 10, 0, 0, 0, 0, 86, 76, 75, 65, 2, 0, 0, 65, 59, 78, 82, 44, 53, 65, 33, 0, 0, 61, 100, 82, 80, 99, 95, 94, 66, 25, 70, 84, 61, 80, 60, 69, 36, 0, 0, 46, 82, 86, 76, 78, 73, 70, 70, 68, 27, 0, 0, 75, 87, 83, 78, 81, 66, 0], "n": 1, "hz": 107}, {"id": "narr_b_2", "src": "audition/narr_b_2.mp3", "secs": 16.8, "w": [25, 94, 78, 15, 0, 0, 77, 100, 79, 53, 72, 79, 84, 76, 21, 0, 0, 81, 88, 59, 73, 73, 0, 0, 0, 0, 72, 92, 32, 84, 62, 0, 0, 52, 67, 76, 77, 82, 49, 62, 72, 0, 0, 0, 92, 89, 40, 92, 91, 98, 91, 72, 0, 0, 73, 81, 52, 70, 81, 73, 63, 0, 0, 0, 83, 94, 75, 85, 71, 78, 69, 81, 40, 0, 0, 68, 80, 79, 78, 75, 86, 89, 49, 0], "n": 2, "hz": 116}, {"id": "narr_b_3", "src": "audition/narr_b_3.mp3", "secs": 17.19, "w": [53, 93, 92, 48, 0, 0, 61, 95, 96, 65, 74, 79, 87, 77, 22, 0, 0, 92, 92, 0, 78, 80, 7, 0, 0, 0, 71, 97, 61, 83, 76, 2, 0, 37, 85, 69, 88, 88, 66, 67, 79, 71, 0, 0, 0, 95, 94, 46, 94, 95, 100, 92, 83, 20, 49, 87, 78, 67, 77, 92, 73, 77, 6, 0, 0, 86, 85, 94, 78, 85, 85, 90, 76, 84, 52, 6, 0, 78, 94, 88, 81, 89, 89, 89, 66, 0], "n": 3, "hz": 123}]}]}, {"slot": "inch", "name": "Inch", "role": "Main · the wisp", "line": "I'm Inch. Mostly I ask people things, and wait. You step, and it all steps. You stop, and it stops. Except the rain. I can go, if you like. Or I could stay.", "groups": [{"label": "", "brief": "A young adult male with a small, light, airy tenor voice, gentle and clear, like a very small creature speaking close to your ear. Soft neutral English accent. Unhurried and curious. He asks a question and then waits. Calm, kind, never squeaky, never cartoonish.", "takes": [{"id": "inch_1", "src": "audition/inch_1.mp3", "secs": 14.86, "w": [96, 78, 91, 56, 39, 0, 63, 95, 91, 82, 86, 84, 53, 76, 78, 69, 24, 0, 76, 88, 64, 17, 0, 0, 88, 86, 85, 0, 0, 78, 80, 88, 65, 64, 27, 0, 0, 0, 82, 93, 78, 0, 0, 92, 22, 74, 2, 0, 0, 0, 81, 86, 94, 67, 37, 0, 0, 80, 91, 100, 84, 74, 90, 72, 22, 0, 0, 94, 74, 68, 73, 89, 71, 0, 0], "n": 1, "hz": 180}, {"id": "inch_2", "src": "audition/inch_2.mp3", "secs": 13.43, "w": [88, 67, 72, 33, 0, 0, 82, 55, 67, 75, 83, 66, 59, 54, 51, 5, 0, 57, 58, 74, 0, 0, 33, 76, 77, 64, 0, 66, 70, 84, 52, 34, 0, 0, 60, 46, 92, 64, 0, 64, 70, 67, 7, 0, 0, 49, 81, 72, 70, 41, 0, 0, 78, 74, 100, 63, 45, 78, 64, 0, 0, 80, 72, 49, 66, 55, 0, 0], "n": 2, "hz": 235}, {"id": "inch_3", "src": "audition/inch_3.mp3", "secs": 14.86, "w": [90, 89, 93, 52, 21, 0, 59, 90, 87, 82, 12, 89, 80, 85, 80, 80, 29, 0, 67, 90, 74, 7, 0, 0, 89, 77, 88, 24, 0, 90, 75, 90, 77, 68, 0, 0, 0, 82, 80, 94, 13, 0, 75, 81, 81, 43, 0, 0, 0, 58, 85, 83, 96, 71, 0, 0, 0, 59, 88, 100, 95, 70, 81, 84, 41, 0, 0, 71, 75, 61, 74, 80, 82, 0, 0], "n": 3, "hz": 149}]}]}, {"slot": "nell", "name": "Nell", "role": "Main · runs the kingdom", "line": "I'm Nell. I paint scenery. I've been running the kingdom for three days. Good. You're caught up. Can you cook? The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill.", "groups": [{"label": "", "brief": "A woman in her late thirties with a brisk, dry, slightly tired alto voice. Yorkshire accent. Quick and practical. She says funny things completely flat. Overworked and unsentimental, kind underneath.", "takes": [{"id": "nell_1", "src": "audition/nell_1.mp3", "secs": 12.3, "w": [95, 97, 87, 35, 0, 81, 85, 75, 83, 51, 0, 0, 77, 95, 94, 73, 76, 70, 23, 77, 77, 57, 16, 0, 0, 93, 67, 0, 69, 88, 76, 14, 0, 0, 81, 84, 77, 4, 0, 68, 98, 84, 88, 77, 38, 100, 97, 88, 78, 86, 71, 74, 76, 94, 95, 35, 76, 78, 58, 73, 35, 0], "n": 1, "hz": 213}, {"id": "nell_2", "src": "audition/nell_2.mp3", "secs": 11.68, "w": [100, 100, 84, 38, 48, 87, 79, 89, 79, 45, 0, 84, 92, 86, 74, 80, 71, 45, 81, 76, 65, 16, 0, 86, 75, 29, 78, 87, 88, 13, 54, 88, 89, 62, 0, 69, 95, 78, 89, 84, 66, 93, 99, 82, 76, 82, 82, 75, 73, 87, 84, 95, 66, 76, 83, 70, 80, 40, 0], "n": 2, "hz": 208}, {"id": "nell_3", "src": "audition/nell_3.mp3", "secs": 12.15, "w": [94, 100, 88, 33, 54, 88, 83, 90, 86, 53, 0, 25, 89, 98, 96, 82, 87, 75, 81, 84, 84, 51, 25, 0, 80, 81, 8, 72, 89, 92, 30, 0, 14, 92, 87, 63, 0, 0, 86, 95, 79, 94, 79, 69, 99, 90, 89, 86, 87, 89, 76, 93, 90, 95, 69, 82, 88, 78, 87, 44, 0], "n": 3, "hz": 211}]}]}, {"slot": "driver", "name": "The driver", "role": "Opening · gives the ride and the trunk", "line": "That's a dog. There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that. So. Where do you want dropping? Tumbledown. Mind the king.", "groups": [{"label": "", "brief": "A man in his fifties with a low, gravelly, unbothered voice. Rural West Country English accent. Slow, flat and economical. A carter who has seen everything and is surprised by none of it.", "takes": [{"id": "driver_1", "src": "audition/driver_1.mp3", "secs": 12.46, "w": [89, 79, 85, 92, 47, 0, 0, 82, 85, 96, 78, 89, 92, 87, 89, 97, 78, 80, 55, 0, 92, 94, 63, 66, 48, 0, 68, 89, 86, 92, 85, 73, 86, 90, 86, 91, 40, 0, 0, 77, 93, 17, 0, 96, 96, 94, 85, 64, 46, 0, 36, 97, 86, 82, 56, 0, 49, 98, 89, 100, 91, 0, 0], "n": 1, "hz": 137}, {"id": "driver_2", "src": "audition/driver_2.mp3", "secs": 11.18, "w": [87, 79, 86, 96, 57, 17, 0, 95, 95, 89, 85, 98, 93, 92, 94, 64, 82, 32, 83, 100, 89, 79, 40, 21, 72, 88, 94, 99, 92, 79, 97, 98, 94, 79, 17, 0, 93, 95, 43, 76, 99, 94, 93, 90, 15, 0, 99, 93, 83, 64, 0, 89, 89, 94, 87, 0], "n": 2, "hz": 129}, {"id": "driver_3", "src": "audition/driver_3.mp3", "secs": 13.04, "w": [79, 75, 77, 93, 57, 41, 0, 0, 86, 86, 96, 76, 89, 90, 84, 88, 90, 51, 69, 11, 27, 87, 91, 80, 55, 31, 0, 53, 76, 85, 86, 85, 84, 78, 84, 87, 86, 68, 0, 0, 0, 41, 94, 64, 26, 24, 95, 100, 78, 86, 67, 0, 0, 91, 85, 78, 61, 0, 0, 85, 93, 90, 99, 86, 0, 0], "n": 3, "hz": 177}]}]}, {"slot": "watchman", "name": "The watchman", "role": "Quest giver · the watch", "line": "You're new. Are you my relief? She burns the one side. I like that side. Nineteen, after this. I only signed for the one. There used to be two of us on this stretch. I can see my house from everywhere on this hill.", "groups": [{"label": "", "brief": "A man in his forties with a gentle, tired, slightly breathy mid-range voice. Soft Lancashire accent. He speaks quietly while walking, a little out of breath, mild and patient, half asleep on his feet.", "takes": [{"id": "watchman_1", "src": "audition/watchman_1.mp3", "secs": 15.83, "w": [85, 99, 89, 65, 0, 0, 85, 91, 85, 77, 11, 0, 0, 0, 81, 95, 100, 89, 97, 65, 56, 0, 0, 0, 89, 89, 64, 86, 70, 0, 0, 0, 94, 94, 84, 52, 0, 86, 78, 82, 13, 0, 0, 20, 87, 80, 87, 85, 83, 79, 16, 0, 71, 81, 79, 77, 84, 91, 90, 25, 64, 21, 0, 0, 0, 82, 83, 93, 90, 87, 85, 25, 89, 97, 86, 87, 73, 73, 0, 0], "n": 1, "hz": 172}, {"id": "watchman_2", "src": "audition/watchman_2.mp3", "secs": 15.1, "w": [83, 96, 90, 51, 0, 0, 84, 93, 94, 86, 28, 0, 0, 49, 84, 100, 85, 86, 72, 66, 30, 0, 0, 77, 84, 74, 54, 74, 30, 0, 0, 60, 97, 88, 79, 0, 78, 72, 73, 33, 0, 0, 83, 91, 85, 89, 71, 82, 20, 0, 79, 83, 88, 89, 93, 82, 68, 75, 57, 19, 0, 0, 76, 82, 90, 87, 75, 78, 82, 93, 88, 80, 61, 78, 0, 0], "n": 2, "hz": 131}, {"id": "watchman_3", "src": "audition/watchman_3.mp3", "secs": 14.79, "w": [77, 93, 92, 64, 0, 0, 78, 94, 86, 86, 27, 0, 0, 27, 84, 100, 84, 91, 70, 67, 23, 0, 66, 86, 77, 61, 75, 27, 0, 0, 90, 93, 94, 61, 69, 68, 70, 18, 0, 29, 82, 78, 83, 67, 68, 63, 0, 0, 83, 73, 76, 89, 84, 77, 57, 72, 43, 1, 0, 39, 83, 77, 95, 86, 77, 77, 55, 80, 86, 74, 66, 70, 54, 0], "n": 3, "hz": 145}]}]}, {"slot": "snout", "name": "Snout", "role": "Quest · the gate, takes the tag and the glove", "line": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now. Was it attached to a man? Good. That's the house with the pear over the door.", "groups": [{"label": "", "brief": "A man in his thirties with a slow, thick, slightly nasal baritone voice. Rural Northern English accent. A gate guard who thinks before every sentence and pauses before stating the obvious. Deadpan and literal. Not stupid, only in no hurry.", "takes": [{"id": "snout_1", "src": "audition/snout_1.mp3", "secs": 13.58, "w": [10, 98, 74, 67, 65, 88, 74, 61, 26, 0, 64, 86, 22, 81, 88, 68, 52, 0, 0, 95, 80, 61, 64, 91, 73, 17, 0, 0, 100, 95, 77, 90, 68, 7, 72, 67, 70, 55, 89, 66, 67, 67, 45, 0, 61, 86, 88, 54, 86, 90, 25, 0, 5, 94, 17, 0, 89, 85, 94, 73, 71, 79, 95, 74, 55, 59, 38, 0], "n": 1, "hz": 162}, {"id": "snout_2", "src": "audition/snout_2.mp3", "secs": 12.85, "w": [14, 96, 63, 63, 64, 81, 69, 63, 23, 0, 87, 78, 74, 70, 84, 56, 29, 0, 88, 68, 65, 64, 84, 82, 28, 0, 82, 100, 85, 74, 89, 49, 67, 78, 67, 62, 81, 63, 67, 64, 54, 0, 70, 86, 87, 84, 97, 82, 39, 0, 91, 80, 0, 87, 82, 88, 73, 65, 85, 84, 68, 55, 56, 0, 0], "n": 2, "hz": 166}, {"id": "snout_3", "src": "audition/snout_3.mp3", "secs": 13.9, "w": [34, 98, 74, 83, 77, 88, 83, 73, 36, 0, 0, 89, 69, 73, 77, 90, 64, 69, 0, 0, 87, 89, 29, 79, 82, 96, 61, 20, 0, 38, 100, 80, 76, 92, 66, 15, 82, 63, 82, 77, 83, 78, 69, 83, 0, 0, 65, 82, 88, 63, 92, 90, 51, 0, 0, 97, 70, 0, 0, 92, 88, 90, 83, 82, 97, 85, 68, 74, 36, 0], "n": 3, "hz": 144}]}]}, {"slot": "bramble", "name": "Bramble", "role": "Quest giver · the stew", "line": "There IS no stew. I have one pot, and children eat first. Knock on that door. Our share was on that cart. The toll store has it now. They call it a levy. One ladle, two lines. Ready?", "groups": [{"label": "", "brief": "A woman in her fifties with a big, rough, warm contralto voice. Broad Lancashire accent. A cook who runs her kitchen by shouting. Loud, blunt, impatient and generous.", "takes": [{"id": "bramble_1", "src": "audition/bramble_1.mp3", "secs": 14.86, "w": [74, 83, 72, 72, 79, 36, 55, 41, 0, 0, 80, 90, 93, 65, 94, 13, 62, 66, 75, 66, 61, 81, 16, 3, 0, 63, 100, 99, 89, 88, 57, 0, 0, 0, 97, 68, 86, 70, 81, 80, 56, 70, 29, 0, 63, 89, 69, 78, 68, 50, 55, 56, 0, 59, 79, 75, 73, 74, 23, 0, 0, 100, 95, 92, 88, 0, 73, 82, 51, 13, 0, 85, 84, 0, 0], "n": 1, "hz": 232}, {"id": "bramble_2", "src": "audition/bramble_2.mp3", "secs": 14.32, "w": [81, 93, 98, 75, 86, 32, 69, 42, 0, 89, 93, 85, 97, 97, 86, 9, 57, 80, 76, 64, 50, 82, 56, 19, 0, 20, 90, 85, 80, 75, 69, 9, 0, 99, 87, 100, 81, 86, 73, 76, 68, 4, 0, 78, 98, 87, 81, 58, 57, 54, 0, 63, 83, 67, 75, 66, 7, 0, 94, 97, 100, 93, 0, 77, 94, 70, 48, 0, 85, 95, 63, 0], "n": 2, "hz": 225}, {"id": "bramble_3", "src": "audition/bramble_3.mp3", "secs": 14.86, "w": [72, 94, 72, 59, 73, 11, 59, 30, 0, 82, 83, 84, 87, 93, 42, 60, 43, 74, 61, 29, 76, 39, 0, 0, 0, 0, 44, 87, 86, 87, 83, 64, 0, 0, 89, 71, 100, 76, 79, 61, 82, 64, 0, 0, 57, 83, 49, 82, 63, 56, 56, 0, 0, 51, 79, 70, 74, 73, 44, 0, 0, 80, 87, 75, 73, 0, 70, 81, 73, 36, 0, 78, 85, 0, 0], "n": 3, "hz": 225}]}]}], "said": [{"name": "???", "id": "vox", "role": "The prologue", "note": "Recorded, and in the game.", "lines": [{"id": "q01", "src": "q01.mp3", "secs": 4.28, "w": [0, 89, 100, 92, 94, 94, 97, 91, 100, 97, 94, 78, 73, 63, 21, 79, 86, 94, 91, 85, 73, 6], "text": "You have mistaken motion for progress."}, {"id": "q02", "src": "q02.mp3", "secs": 8.72, "w": [52, 99, 87, 79, 90, 87, 83, 74, 67, 81, 83, 78, 72, 28, 0, 0, 0, 88, 91, 92, 94, 77, 72, 76, 77, 85, 82, 69, 0, 0, 0, 9, 90, 99, 86, 100, 82, 72, 83, 74, 90, 80, 75, 31], "text": "Every kingdom you crossed. Every life you spared. Every power you acquired."}, {"id": "q03", "src": "q03.mp3", "secs": 3.47, "w": [5, 89, 86, 94, 98, 88, 76, 22, 0, 39, 88, 90, 100, 83, 85, 91, 75, 0], "text": "And still, you arrive here."}, {"id": "q04", "src": "q04.mp3", "secs": 1.25, "w": [0, 98, 100, 100, 92, 55, 0], "text": "Tell me..."}, {"id": "q05", "src": "q05.mp3", "secs": 6.4, "w": [0, 88, 91, 76, 91, 83, 93, 87, 79, 56, 0, 0, 73, 86, 95, 100, 94, 90, 78, 75, 83, 79, 77, 84, 72, 68, 75, 72, 70, 76, 65, 54], "text": "What is freedom, when every road is permitted to end in the same place?"}, {"id": "q06", "src": "q06.mp3", "secs": 8.8, "w": [61, 100, 93, 82, 96, 79, 77, 85, 92, 83, 78, 62, 95, 86, 70, 89, 89, 55, 57, 48, 0, 0, 0, 88, 91, 78, 92, 92, 80, 87, 80, 82, 74, 0, 0, 77, 78, 90, 77, 70, 77, 84, 67, 48], "text": "I have heard the prayers of dying gods. I have watched eternity consume itself."}, {"id": "q07", "src": "q07.mp3", "secs": 5.85, "w": [27, 92, 90, 89, 81, 90, 89, 97, 87, 86, 87, 85, 86, 91, 88, 55, 0, 0, 0, 80, 92, 91, 99, 89, 86, 90, 100, 83, 65, 0], "text": "Time is not your birthright. It is my permission."}, {"id": "q08", "src": "q08.mp3", "secs": 3.27, "w": [33, 87, 100, 96, 76, 99, 96, 86, 84, 78, 9, 47, 91, 87, 80, 68, 0], "text": "And I have permitted you enough."}, {"id": "q09", "src": "q09.mp3", "secs": 1.52, "w": [0, 70, 78, 100, 89, 82, 61, 0], "text": "Now..."}, {"id": "q10", "src": "q10.mp3", "secs": 2.85, "w": [0, 85, 100, 95, 92, 87, 68, 0, 78, 79, 94, 81, 96, 79, 0], "text": "Your turn is over."}, {"id": "q11", "src": "q11.mp3", "secs": 3.84, "w": [3, 91, 88, 88, 100, 98, 98, 92, 73, 69, 12, 42, 76, 66, 62, 79, 74, 56, 57], "text": "Let the whole world wait its turn."}]}], "hero": {"note": "He never speaks a line. In a fight he makes these.", "kinds": [{"kind": "atk", "label": "A basic attack", "when": "6 times in 10", "takes": [{"id": "hero_atk_1", "src": "hero/atk_1.mp3", "secs": 0.29, "n": 1}, {"id": "hero_atk_2", "src": "hero/atk_2.mp3", "secs": 0.24, "n": 2}, {"id": "hero_atk_3", "src": "hero/atk_3.mp3", "secs": 0.26, "n": 3}, {"id": "hero_atk_4", "src": "hero/atk_4.mp3", "secs": 0.24, "n": 4}, {"id": "hero_atk_5", "src": "hero/atk_5.mp3", "secs": 0.29, "n": 5}]}, {"kind": "heavy", "label": "A big ability", "when": "Always", "takes": [{"id": "hero_heavy_1", "src": "hero/heavy_1.mp3", "secs": 0.63, "n": 1}, {"id": "hero_heavy_2", "src": "hero/heavy_2.mp3", "secs": 0.73, "n": 2}, {"id": "hero_heavy_3", "src": "hero/heavy_3.mp3", "secs": 0.65, "n": 3}]}, {"kind": "hurt", "label": "Hit", "when": "8 times in 10", "takes": [{"id": "hero_hurt_1", "src": "hero/hurt_1.mp3", "secs": 0.44, "n": 1}, {"id": "hero_hurt_2", "src": "hero/hurt_2.mp3", "secs": 0.44, "n": 2}, {"id": "hero_hurt_3", "src": "hero/hurt_3.mp3", "secs": 0.39, "n": 3}, {"id": "hero_hurt_4", "src": "hero/hurt_4.mp3", "secs": 0.63, "n": 4}, {"id": "hero_hurt_5", "src": "hero/hurt_5.mp3", "secs": 0.68, "n": 5}]}, {"kind": "hurtbig", "label": "A heavy blow", "when": "Always; also when he loses a quarter of his health at once", "takes": [{"id": "hero_hurtbig_1", "src": "hero/hurtbig_1.mp3", "secs": 0.94, "n": 1}, {"id": "hero_hurtbig_2", "src": "hero/hurtbig_2.mp3", "secs": 1.07, "n": 2}, {"id": "hero_hurtbig_3", "src": "hero/hurtbig_3.mp3", "secs": 1.1, "n": 3}]}, {"kind": "dodge", "label": "A dodge", "when": "6 times in 10", "takes": [{"id": "hero_dodge_1", "src": "hero/dodge_1.mp3", "secs": 0.34, "n": 1}, {"id": "hero_dodge_2", "src": "hero/dodge_2.mp3", "secs": 0.5, "n": 2}, {"id": "hero_dodge_3", "src": "hero/dodge_3.mp3", "secs": 0.37, "n": 3}]}, {"kind": "low", "label": "Badly hurt", "when": "Once, when his health drops under three tenths", "takes": [{"id": "hero_low_1", "src": "hero/low_1.mp3", "secs": 1.99, "n": 1}, {"id": "hero_low_2", "src": "hero/low_2.mp3", "secs": 1.52, "n": 2}, {"id": "hero_low_3", "src": "hero/low_3.mp3", "secs": 2.06, "n": 3}]}, {"kind": "down", "label": "Going down", "when": "Always", "takes": [{"id": "hero_down_1", "src": "hero/down_1.mp3", "secs": 1.1, "n": 1}, {"id": "hero_down_2", "src": "hero/down_2.mp3", "secs": 0.86, "n": 2}, {"id": "hero_down_3", "src": "hero/down_3.mp3", "secs": 0.91, "n": 3}]}, {"kind": "relief", "label": "Healed", "when": "A real heal: an eighth of his health or more", "takes": [{"id": "hero_relief_1", "src": "hero/relief_1.mp3", "secs": 0.71, "n": 1}, {"id": "hero_relief_2", "src": "hero/relief_2.mp3", "secs": 0.76, "n": 2}, {"id": "hero_relief_3", "src": "hero/relief_3.mp3", "secs": 0.55, "n": 3}]}, {"kind": "win", "label": "A fight won", "when": "A second after", "takes": [{"id": "hero_win_1", "src": "hero/win_1.mp3", "secs": 1.65, "n": 1}, {"id": "hero_win_2", "src": "hero/win_2.mp3", "secs": 0.99, "n": 2}, {"id": "hero_win_3", "src": "hero/win_3.mp3", "secs": 1.36, "n": 3}]}]}};
+
+// ---------- small helpers ----------
+const $ = (id) => document.getElementById(id);
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c);
+  return n;
+}
+const secs = (s) => (s < 10 ? s.toFixed(1) : String(Math.round(s))) + ' s';
+const count = (n) => ['none', 'one', 'two', 'three', 'four', 'five', 'six'][n] || String(n);
+const ICON = { play: 'M4 2.5v11l9.5-5.5z', pause: 'M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z' };
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+  s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICON[name]); s.append(p);
+  return s;
+}
+
+// ---------- the player: one clip at a time ----------
+const audio = new Audio();
+audio.preload = 'auto';
+const clips = {};        // id -> the clip, with its button (btn), its picture (wave) and its small print (meta)
+const viaBlob = {};      // id -> an address made from the clip's own bytes, once they have been fetched
+let cur = null;          // the clip that is loaded
+let queue = [];          // clips still to play in a row
+let seekTo = null;       // where to start, as a part of the whole, once the clip is loaded
+let raf = 0;
+
+function total() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (cur ? cur.secs : 0); }
+function sounding(c) { return c === cur && !audio.paused && !audio.ended; }
+function draw() {
+  if (!cur) return;
+  const d = total(), p = d ? Math.min(1, audio.currentTime / d) : 0;
+  if (cur.wave) cur.wave.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+  if (sounding(cur)) raf = requestAnimationFrame(draw);
+}
+function mark() {
+  for (const id in clips) {
+    const c = clips[id], on = sounding(c);
+    c.btn.classList.toggle('is-on', on);
+    c.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (c.ico) c.ico.setAttribute('d', ICON[on ? 'pause' : 'play']);
+  }
+}
+function go() { const p = audio.play(); if (p && p.catch) p.catch(() => { queue = []; mark(); }); }
+function begin(c, from) {
+  if (cur && cur !== c && cur.wave) cur.wave.style.setProperty('--p', '0%');
+  cur = c; seekTo = from || null;
+  audio.src = viaBlob[c.id] || c.src;
+  go();
+}
+function toggle(c) {
+  queue = [];
+  if (cur === c && !audio.ended && audio.currentTime > 0) { if (audio.paused) go(); else audio.pause(); return; }
+  begin(c);
+}
+function seek(c, from) {
+  queue = [];
+  if (cur === c && audio.readyState > 0) { audio.currentTime = from * total(); go(); return; }
+  begin(c, from);
+}
+function playAll(list) { queue = list.slice(1); begin(list[0]); }
+function broken(c) {
+  c.btn.classList.add('is-bad');
+  if (c.meta && !c.meta.querySelector('.bad')) c.meta.append(el('span', { class: 'bad', text: 'would not load' }));
+}
+audio.addEventListener('loadedmetadata', () => { if (seekTo != null && cur) { audio.currentTime = seekTo * total(); seekTo = null; } });
+audio.addEventListener('play', () => { mark(); cancelAnimationFrame(raf); draw(); });
+audio.addEventListener('pause', () => { mark(); draw(); });
+audio.addEventListener('ended', () => {
+  if (cur && cur.wave) cur.wave.style.setProperty('--p', '0%');
+  mark();
+  const next = queue.shift();
+  if (next) begin(next);
+});
+audio.addEventListener('error', () => {
+  const c = cur;
+  if (!c) return;
+  if (viaBlob[c.id]) { queue = []; mark(); broken(c); return; }
+  // the plain address would not play: fetch the bytes and play those
+  grab(c).then(() => { if (cur === c) begin(c, seekTo); }, () => { queue = []; mark(); broken(c); });
+});
+
+// Each clip is fetched whole, ahead of time, and played from memory: it starts at once and can be moved through freely.
+// Until its bytes are here it plays from its address (always, when the page is opened from a folder, where nothing can be fetched).
+function grab(c) {
+  return c.got || (c.got = fetch(c.src).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then((a) => { viaBlob[c.id] = URL.createObjectURL(new Blob([a], { type: 'audio/mpeg' })); }));
+}
+function fetchAhead() {
+  if (location.protocol === 'file:') return;
+  const list = Object.values(clips);
+  let i = 0;
+  const next = () => { const c = list[i++]; if (c) grab(c).then(next, next); };
+  next(); next(); next();
+}
+
+// The picture of a clip: its loudness, five bars to the second, five pixels to the bar where there is room.
+// `longest` is the longest clip beside it: where there is not room, a shorter take is still a shorter picture.
+function waveOf(c, longest) {
+  const w = el('div', { class: 'wave', 'aria-hidden': 'true' });
+  w.style.width = 'min(' + c.w.length * 5 + 'px, ' + (c.secs / longest * 100).toFixed(1) + '%)';
+  const layer = (cls) => {
+    const l = el('span', { class: cls });
+    for (const v of c.w) { const b = document.createElement('i'); b.style.height = Math.max(6, v) + '%'; l.append(b); }
+    return l;
+  };
+  w.append(layer('bars'), layer('bars on'));
+  w.addEventListener('click', (e) => { const r = w.getBoundingClientRect(); seek(c, Math.max(0, Math.min(.98, (e.clientX - r.left) / r.width))); });
+  return w;
+}
+function playButton(c, label) {
+  const i = icon('play');
+  c.ico = i.firstChild;
+  c.btn = el('button', { class: 'play', type: 'button', id: 'play-' + c.id, 'aria-label': label, 'aria-pressed': 'false', onclick: () => toggle(c) }, i);
+  return c.btn;
+}
+
+// ---------- what has been chosen ----------
+const SLOT = {};         // slot -> the voice, with .all = every take of every candidate
+for (const v of DATA.pick) {
+  v.all = [];
+  for (const g of v.groups) for (const t of g.takes) { t.group = g; v.all.push(t); }
+  SLOT[v.slot] = v;
+}
+const STORE = 'cott-voices';
+const state = {};        // slot -> { take: a take's id, or 'none', or '';  note;  at: when it was last changed }
+
+function valid(slot, x) {   // anything read back is checked before it is used
+  const v = SLOT[slot];
+  if (!v || !x || typeof x !== 'object') return null;
+  const take = String(x.take || '');
+  return { take: take === 'none' || v.all.some((t) => t.id === take) ? take : '', note: String(x.note || '').slice(0, 300), at: String(x.at || '') };
+}
+function adopt(all) {
+  for (const slot in all || {}) {
+    const x = valid(slot, all[slot]);
+    if (x && (!state[slot] || x.at > state[slot].at)) state[slot] = x;
+  }
+}
+function saveLocal() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function loadLocal() { try { adopt(JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {} }
+function touch(slot) {
+  const s = state[slot] || (state[slot] = { take: '', note: '', at: '' });
+  s.at = new Date().toISOString();
+  return s;
+}
+function choose(slot, take) { touch(slot).take = take; saveLocal(); paint(slot); unsent[slot] = true; push(slot); }
+function note(slot, text) {
+  touch(slot).note = text.slice(0, 300); saveLocal(); tally();
+  unsent[slot] = true; clearTimeout(noteTimer[slot]); noteTimer[slot] = setTimeout(() => push(slot), 900);   // one save for each pause in the typing
+}
+function flush(slot) { clearTimeout(noteTimer[slot]); if (unsent[slot]) push(slot); }
+
+function chosenTake(v) { const s = state[v.slot]; return s ? v.all.find((t) => t.id === s.take) : null; }
+function paint(slot) {
+  const v = SLOT[slot], s = state[slot] || {};
+  for (const t of v.all) { $('pick-' + t.id).checked = s.take === t.id; t.row.classList.toggle('is-kept', s.take === t.id); }
+  $('pick-' + slot + '-none').checked = s.take === 'none';
+  const n = $('note-' + slot);
+  if (document.activeElement !== n && n.value !== (s.note || '')) n.value = s.note || '';
+  tally();
+}
+function picksText() {
+  const rows = DATA.pick.map((v) => {
+    const s = state[v.slot] || {}, t = chosenTake(v);
+    const what = t ? t.id.replace(/_(\d+)$/, ' take $1') + (t.group.label ? ' (' + t.group.label.toLowerCase() + ')' : '') : s.take === 'none' ? 'none of these' : 'not chosen yet';
+    return v.name + ': ' + what + (s.note ? '. Note: ' + s.note : '');
+  });
+  return ['Voice picks for The Curse of the Turn'].concat(rows).join('\n');
+}
+function tally() {
+  let chosen = 0, redo = 0;
+  for (const v of DATA.pick) {
+    const s = state[v.slot] || {}, t = chosenTake(v), b = $('slot-' + v.slot);
+    b.classList.toggle('is-chosen', !!t);
+    b.classList.toggle('is-none', s.take === 'none');
+    b.querySelector('.what').textContent = t ? (t.group.label ? t.group.label.toLowerCase() + ', ' : '') + 'take ' + t.n : s.take === 'none' ? 'none of these' : 'not chosen';
+    if (t) chosen++; else if (s.take === 'none') redo++;
+  }
+  $('tally-n').textContent = chosen + ' of ' + DATA.pick.length + ' chosen' + (redo ? ', ' + redo + ' to try again' : '');
+  $('copy-text').value = picksText();
+  showSaved();
+}
+function copyPicks() {
+  const box = $('copy-text'), said = $('copy-said');
+  const byHand = () => { box.hidden = false; box.focus(); box.select(); said.textContent = 'Copying is not allowed here. The text is selected below.'; };
+  try { navigator.clipboard.writeText(picksText()).then(() => { said.textContent = 'Copied.'; }, byHand); } catch (e) { byHand(); }
+}
+
+// ---------- keeping the picks where Claude can read them ----------
+// One small document for each voice, picks/<slot>, in the page's own store. If there is no store here, the picks stay in this browser and are copied by hand.
+let db = null, dbState = 'wait';      // wait: not answered yet.  on: there is a store.  off: there is none here
+let slow = false, stale = false, failed = false, firm = false, busy = 0;
+const unsent = {}, writing = {}, again = {}, offered = {}, noteTimer = {};
+
+function push(slot) {
+  if (!db || !state[slot]) return;
+  if (writing[slot]) { again[slot] = true; return; }    // one write at a time for each document
+  writing[slot] = true; delete unsent[slot]; busy++; showSaved();
+  const s = state[slot], body = { take: s.take, note: s.note, at: s.at };
+  const send = (retry) => {
+    let p;
+    try { p = db.doc('picks/' + slot).set(body); } catch (e) { p = Promise.reject(e); }
+    return p.catch((e) => {
+      const final = ['invalid_argument', 'quota_exceeded', 'resource_exhausted', 'revoked', 'not_granted'].includes(e && e.code);
+      if (!retry || final) throw e;
+      return new Promise((r) => setTimeout(r, 500 + Math.random() * 700)).then(() => send(false));
+    });
+  };
+  send(true).then(() => { failed = false; }, () => { failed = true; }).then(() => {
+    writing[slot] = false; busy--;
+    if (again[slot]) { again[slot] = false; push(slot); }
+    showSaved();
+  });
+}
+function heard(snap) {
+  const there = {};
+  for (const d of snap.docs) {
+    there[d.id] = true;
+    if (d.metadata.hasPendingWrites || unsent[d.id] || writing[d.id]) continue;
+    const x = valid(d.id, d.data()), mine = state[d.id];
+    if (!x) continue;
+    if (!mine || x.at > mine.at) { state[d.id] = x; saveLocal(); paint(d.id); }                    // chosen on another device
+    else if (firm && mine.at > x.at && !offered[d.id]) { offered[d.id] = true; push(d.id); }       // this device has the later choice
+  }
+  if (!firm) return;
+  for (const slot in state) {      // chosen while the store could not be reached
+    const s = state[slot];
+    if (!there[slot] && !offered[slot] && s.at && (s.take || s.note)) { offered[slot] = true; push(slot); }
+  }
+}
+function connect() {
+  if (!window.claude || !window.claude.use) { dbState = 'off'; showSaved(); return; }
+  const wait = setTimeout(() => { slow = true; showSaved(); }, 10000);
+  Promise.resolve().then(() => window.claude.use('db')).then((d) => {
+    clearTimeout(wait); slow = false;
+    if (!d) { dbState = 'off'; showSaved(); return; }
+    db = d; dbState = 'on';
+    const wait2 = setTimeout(() => { if (!firm) { stale = true; showSaved(); } }, 10000);
+    db.collection('picks').onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { firm = true; stale = false; clearTimeout(wait2); }
+      heard(snap); showSaved();
+    }, () => { clearTimeout(wait2); stale = false; failed = true; showSaved(); });
+    for (const slot in unsent) push(slot);
+    showSaved();
+  }).catch(() => { clearTimeout(wait); slow = false; dbState = 'off'; showSaved(); });
+}
+function showSaved() {
+  const any = DATA.pick.some((v) => state[v.slot] && (state[v.slot].take || state[v.slot].note));
+  let text, alert = false;
+  if (!any) text = dbState === 'off' ? 'Your picks stay on this device. Copy them to Claude when you are done.' : 'Your picks are saved as you make them.';
+  else if (dbState === 'on' && !failed && !stale) text = busy ? 'Saving\u2026' : 'Saved. Tell Claude when you are done.';
+  else if (dbState === 'wait' && !slow) text = 'Saved on this device.';
+  else { text = 'Saved on this device only. Copy your picks and paste them to Claude.'; alert = true; }
+  const s = $('save');
+  if (s.textContent !== text) s.textContent = text;
+  s.classList.toggle('is-alert', alert);
+  $('copy-btn').classList.toggle('is-main', alert);
+}
+
+// ---------- the sheet ----------
+function who(id, name, role) { return el('div', { class: 'who' }, el('h3', { id: 'h-' + id, text: name }), el('p', { class: 'role', text: role })); }
+
+function voiceToChoose(v) {
+  const name = 'pick-' + v.slot;
+  const body = el('div', { class: 'body' }, el('blockquote', { class: 'line', text: '\u201c' + v.line + '\u201d' }));
+  for (const g of v.groups) {
+    const longest = Math.max(...g.takes.map((t) => t.secs));
+    const lo = Math.min(...g.takes.map((t) => t.hz)), hi = Math.max(...g.takes.map((t) => t.hz));
+    const apart = hi / lo >= 1.08;      // closer than that and no take is worth calling deeper
+    const list = el('ol', { class: 'takes' });
+    for (const t of g.takes) {
+      clips[t.id] = t;
+      const say = (g.label ? g.label + ', ' : '') + 'take ' + t.n + ', ' + v.name;
+      t.wave = waveOf(t, longest);
+      t.meta = el('div', { class: 'meta' }, el('b', { text: 'Take ' + t.n }), el('span', { text: secs(t.secs) }), el('span', { text: t.hz + ' Hz' }),
+        apart && t.hz === lo ? el('span', { class: 'tag', text: 'deepest' }) : null,
+        apart && t.hz === hi ? el('span', { class: 'tag', text: 'highest' }) : null);
+      t.row = el('li', { class: 'take' },
+        playButton(t, 'Play ' + say),
+        el('div', { class: 'mid' }, t.wave, t.meta),
+        el('span', { class: 'keep' },
+          el('input', { class: 'vh', type: 'radio', name, id: 'pick-' + t.id, value: t.id, onchange: () => choose(v.slot, t.id) }),
+          el('label', { for: 'pick-' + t.id }, el('span', { class: 'k0', text: 'Keep' }), el('span', { class: 'k1', text: '\u2713 Chosen' }), el('span', { class: 'vh', text: ': ' + say }))));
+      list.append(t.row);
+    }
+    body.append(el('div', { class: 'group' },
+      el('div', { class: 'ghead' },
+        g.label ? el('h4', { text: g.label }) : el('span'),
+        el('button', { class: 'btn', type: 'button', id: 'all-' + g.takes[0].id, text: 'Play all ' + count(g.takes.length), onclick: () => playAll(g.takes) })),
+      el('p', { class: 'brief', text: g.brief }),
+      list));
+  }
+  body.append(el('div', { class: 'other' },
+    el('span', { class: 'keep' },
+      el('input', { class: 'vh', type: 'radio', name, id: name + '-none', value: 'none', onchange: () => choose(v.slot, 'none') }),
+      el('label', { for: name + '-none', text: 'None of these' })),
+    el('label', { class: 'vh', for: 'note-' + v.slot, text: 'A note about ' + v.name }),
+    el('input', { class: 'note', type: 'text', id: 'note-' + v.slot, maxlength: '300', autocomplete: 'off', placeholder: 'A note, if you like',
+      oninput: (e) => note(v.slot, e.target.value), onchange: () => flush(v.slot), onblur: () => paint(v.slot) })));
+  return el('section', { class: 'voice', id: 'v-' + v.slot, tabindex: '-1', 'aria-labelledby': 'h-' + v.slot }, who(v.slot, v.name, v.role), body);
+}
+
+function voiceSaid(v) {
+  const longest = Math.max(...v.lines.map((l) => l.secs));
+  const list = el('ol', { class: 'lines' });
+  for (const l of v.lines) {
+    clips[l.id] = l;
+    l.wave = waveOf(l, longest);
+    l.meta = el('div', { class: 'meta' }, el('span', { text: secs(l.secs) }));
+    list.append(el('li', { class: 'said' }, playButton(l, 'Play: ' + l.text), el('div', { class: 'mid' }, el('p', { class: 'words', text: l.text }), l.wave, l.meta)));
+  }
+  return el('section', { class: 'voice', id: 'v-' + v.id, 'aria-labelledby': 'h-' + v.id }, who(v.id, v.name, v.role),
+    el('div', { class: 'body' },
+      el('div', { class: 'ghead' },
+        el('p', { class: 'brief', text: v.note }),
+        v.lines.length > 1 ? el('button', { class: 'btn', type: 'button', id: 'all-' + v.id, text: 'Play all in order', onclick: () => playAll(v.lines) }) : null),
+      list));
+}
+
+function heroSounds(h) {
+  const list = el('ul', { class: 'kinds' });
+  for (const k of h.kinds) {
+    const fx = el('div', { class: 'fx' });
+    for (const t of k.takes) {
+      clips[t.id] = t;
+      t.btn = el('button', { class: 'fxb', type: 'button', id: 'play-' + t.id, 'aria-label': 'Play ' + k.label.toLowerCase() + ', take ' + t.n, 'aria-pressed': 'false', text: String(t.n), onclick: () => toggle(t) });
+      fx.append(t.btn);
+    }
+    list.append(el('li', { class: 'kind' }, el('div', {}, el('p', { class: 'label', text: k.label }), el('p', { class: 'when', text: k.when })), fx));
+  }
+  return el('section', { class: 'voice', id: 'v-hero', 'aria-labelledby': 'h-hero' }, who('hero', 'The hero', 'Fight sounds'),
+    el('div', { class: 'body' }, el('p', { class: 'brief', text: h.note }), list));
+}
+
+function build() {
+  if (DATA.pick.length) {
+    for (const v of DATA.pick) {
+      $('slots').append(el('li', {}, el('button', { class: 'slot', type: 'button', id: 'slot-' + v.slot,
+        onclick: () => { const s = $('v-' + v.slot); s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); s.focus({ preventScroll: true }); } },
+        el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { class: 'who-name', text: v.name }), el('span', { class: 'what' }))));
+      $('choose').append(voiceToChoose(v));
+    }
+  } else {
+    $('tally').hidden = true; $('part-choose').hidden = true;
+  }
+  for (const v of DATA.said) $('said').append(voiceSaid(v));
+  if (DATA.hero.kinds.length) $('said').append(heroSounds(DATA.hero));
+  $('copy-btn').addEventListener('click', copyPicks);
+}
+
+// If a new version of the page arrives while it is open, what was chosen is handed across.
+function start(saved) {
+  loadLocal(); adopt(saved);
+  build();
+  for (const v of DATA.pick) paint(v.slot);
+  showSaved();
+  connect();
+  fetchAhead();
+}
+window.claude?.hot?.snapshot(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

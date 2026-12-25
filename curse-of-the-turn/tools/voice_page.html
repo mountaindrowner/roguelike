@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curse of the Turn voices</title>
+<meta name="claude:search" content="Casting page for the voices of the game The Curse of the Turn. Play the audition takes for each character, mark the one to keep and leave a note; the picks are saved. It also plays the lines and fight sounds already recorded for the game. A call sheet with waveforms, also called voice auditions.">
+<style>
+:root {
+  /* layout: one ruled sheet, 880px wide. Each voice is a band: who it is on the left; the line it reads, then its takes stacked on one time scale, on the right. */
+  --paper: #f2eff5;
+  --sheet: #ffffff;
+  --ink: #1e1426;
+  --ink-2: #655a70;
+  --rule: #d8d0e0;
+  --brass: #8a5e10;
+  --on-brass: #ffffff;
+  --wave: #b3a8c0;
+  --alert: #a3341f;
+  --display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "DejaVu Serif", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #120a19;
+    --sheet: #1d1228;
+    --ink: #efe6d2;
+    --ink-2: #a898b0;
+    --rule: #3a2a4c;
+    --brass: #e8b84a;
+    --on-brass: #1b1403;
+    --wave: #74608c;
+    --alert: #ff9b85;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #120a19;
+  --sheet: #1d1228;
+  --ink: #efe6d2;
+  --ink-2: #a898b0;
+  --rule: #3a2a4c;
+  --brass: #e8b84a;
+  --on-brass: #1b1403;
+  --wave: #74608c;
+  --alert: #ff9b85;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--body); }
+main { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; }
+p, blockquote { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; }
+
+/* the top of the sheet */
+.top { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+h1 { font-size: 40px; line-height: 1.1; }
+.lead { color: var(--ink-2); max-width: 60ch; text-wrap: balance; }
+
+/* what has been chosen so far */
+.tally { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.tally h2 { font-size: 20px; }
+.slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.slot { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; cursor: pointer; font-size: 15px; }
+.slot .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink-2); flex: none; }
+.slot .what { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.slot.is-chosen { border-color: var(--brass); }
+.slot.is-chosen .dot { background: var(--brass); border-color: var(--brass); }
+.slot.is-chosen .what { color: var(--brass); font-weight: 600; }
+.slot.is-none { border-style: dashed; border-color: var(--ink-2); }
+.saverow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.save { color: var(--ink-2); font-size: 15px; }
+.save.is-alert { color: var(--alert); font-weight: 600; }
+.btn { min-height: 36px; padding: 6px 14px; border: 1px solid var(--ink-2); border-radius: 8px; background: transparent; cursor: pointer; font-size: 15px; }
+.btn.is-main { background: var(--brass); border-color: var(--brass); color: var(--on-brass); font-weight: 600; }
+#copy-text { width: 100%; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); font-size: 15px; line-height: 1.45; resize: vertical; }
+
+/* the two parts of the sheet */
+.part { display: flex; flex-direction: column; }
+.part > h2 { font-size: 28px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.voice { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 28px; padding: 28px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 12px; }
+.voice:focus { outline: none; }
+.who h3 { font-size: 28px; line-height: 1.15; }
+.who .role { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.line { font-family: var(--display); font-style: italic; font-size: 20px; line-height: 1.45; border-left: 3px solid var(--brass); padding-left: 14px; max-width: 62ch; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.ghead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.ghead h4 { margin: 0; font: 600 13px/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.brief { color: var(--ink-2); font-size: 15px; max-width: 65ch; }
+
+/* one take: play, its picture, keep */
+.takes, .lines, .kinds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.takes, .lines { gap: 6px; }
+.take, .said { display: grid; align-items: center; gap: 12px; padding: 8px 10px 8px 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
+.take { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.said { grid-template-columns: 44px minmax(0, 1fr); }
+.take.is-kept { border-color: var(--brass); box-shadow: inset 4px 0 0 var(--brass); }
+.play { width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.play.is-on, .fxb.is-on { background: var(--brass); border-color: var(--brass); color: var(--on-brass); }
+.play.is-bad, .fxb.is-bad { border-style: dashed; border-color: var(--alert); color: var(--alert); }
+.mid { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.wave { position: relative; height: 36px; min-width: 20px; cursor: pointer; }
+.bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; }
+.bars i { flex: 1 1 0; min-width: 1px; border-radius: 1px; background: var(--wave); }
+.bars.on { clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+.bars.on i { background: var(--brass); }
+.meta { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.meta b { color: var(--ink); font-weight: 600; }
+.meta .tag { color: var(--brass); font-weight: 600; }
+.meta .bad { color: var(--alert); font-weight: 600; }
+.words { font-family: var(--display); font-size: 17px; line-height: 1.4; }
+
+.keep { position: relative; }
+.keep label { display: inline-flex; align-items: center; justify-content: center; min-width: 104px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 600; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.keep input:checked + label { background: var(--brass); border-color: var(--brass); color: var(--on-brass); }
+.keep input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: 2px; }
+.keep .k1 { display: none; }
+.keep input:checked + label .k0 { display: none; }
+.keep input:checked + label .k1 { display: inline; }
+.other { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.other .keep label { border-color: var(--ink-2); font-weight: 400; }
+.note { flex: 1 1 220px; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet); font-size: 15px; }
+.note::placeholder { color: var(--ink-2); opacity: 1; }
+
+/* the hero's fight sounds: a row for each kind, a button for each take */
+.kind { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.kind:first-child { border-top: 0; padding-top: 0; }
+.kind .label { font-weight: 600; }
+.kind .when { color: var(--ink-2); font-size: 15px; }
+.fx { display: flex; flex-wrap: wrap; gap: 6px; }
+.fxb { width: 40px; height: 40px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.foot { color: var(--ink-2); font-size: 13px; }
+
+@media (max-width: 640px) {
+  main { padding: 24px 16px 56px; gap: 32px; }
+  h1 { font-size: 32px; }
+  .voice { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
+  .who h3 { font-size: 24px; }
+  .line { font-size: 18px; }
+  .take { gap: 10px; }
+  .bars { gap: 1px; }
+  .keep label { min-width: 92px; padding: 8px 10px; }
+  .kind { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <p class="eyebrow">The Curse of the Turn</p>
+    <h1>The voices</h1>
+    <p class="lead">Three takes of each voice, reading that character’s own lines. Keep one of each.</p>
+  </header>
+
+  <section class="tally" id="tally" aria-labelledby="tally-n">
+    <h2 id="tally-n">None chosen yet</h2>
+    <ul class="slots" id="slots"></ul>
+    <div class="saverow">
+      <p class="save" id="save" role="status"></p>
+      <button class="btn" type="button" id="copy-btn">Copy picks</button>
+      <span class="save" id="copy-said" role="status"></span>
+    </div>
+    <label class="vh" for="copy-text">Your picks as text</label>
+    <textarea id="copy-text" rows="9" readonly hidden></textarea>
+  </section>
+
+  <section class="part" id="part-choose" aria-labelledby="h-choose">
+    <h2 id="h-choose">To choose</h2>
+    <div id="choose"></div>
+  </section>
+
+  <section class="part" aria-labelledby="h-said">
+    <h2 id="h-said">Already in the game</h2>
+    <div id="said"></div>
+  </section>
+
+  <p class="foot">The clips are in <code>voice/</code> in the repository. <code>python3 tools/voice.py page</code> writes this page.</p>
+</main>
+
+<script type="module">
+// Written into this page by tools/voice.py page, from voice/cast.json:
+//   pick: the voices still to choose, each with its candidates and their takes
+//   said: the voices already recorded, each with its lines
+//   hero: the hero's fight sounds
+const DATA = /*DATA*/null;
+
+// ---------- small helpers ----------
+const $ = (id) => document.getElementById(id);
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c);
+  return n;
+}
+const secs = (s) => (s < 10 ? s.toFixed(1) : String(Math.round(s))) + ' s';
+const count = (n) => ['none', 'one', 'two', 'three', 'four', 'five', 'six'][n] || String(n);
+const ICON = { play: 'M4 2.5v11l9.5-5.5z', pause: 'M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z' };
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+  s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICON[name]); s.append(p);
+  return s;
+}
+
+// ---------- the player: one clip at a time ----------
+const audio = new Audio();
+audio.preload = 'auto';
+const clips = {};        // id -> the clip, with its button (btn), its picture (wave) and its small print (meta)
+const viaBlob = {};      // id -> an address made from the clip's own bytes, once they have been fetched
+let cur = null;          // the clip that is loaded
+let queue = [];          // clips still to play in a row
+let seekTo = null;       // where to start, as a part of the whole, once the clip is loaded
+let raf = 0;
+
+function total() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (cur ? cur.secs : 0); }
+function sounding(c) { return c === cur && !audio.paused && !audio.ended; }
+function draw() {
+  if (!cur) return;
+  const d = total(), p = d ? Math.min(1, audio.currentTime / d) : 0;
+  if (cur.wave) cur.wave.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+  if (sounding(cur)) raf = requestAnimationFrame(draw);
+}
+function mark() {
+  for (const id in clips) {
+    const c = clips[id], on = sounding(c);
+    c.btn.classList.toggle('is-on', on);
+    c.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (c.ico) c.ico.setAttribute('d', ICON[on ? 'pause' : 'play']);
+  }
+}
+function go() { const p = audio.play(); if (p && p.catch) p.catch(() => { queue = []; mark(); }); }
+function begin(c, from) {
+  if (cur && cur !== c && cur.wave) cur.wave.style.setProperty('--p', '0%');
+  cur = c; seekTo = from || null;
+  audio.src = viaBlob[c.id] || c.src;
+  go();
+}
+function toggle(c) {
+  queue = [];
+  if (cur === c && !audio.ended && audio.currentTime > 0) { if (audio.paused) go(); else audio.pause(); return; }
+  begin(c);
+}
+function seek(c, from) {
+  queue = [];
+  if (cur === c && audio.readyState > 0) { audio.currentTime = from * total(); go(); return; }
+  begin(c, from);
+}
+function playAll(list) { queue = list.slice(1); begin(list[0]); }
+function broken(c) {
+  c.btn.classList.add('is-bad');
+  if (c.meta && !c.meta.querySelector('.bad')) c.meta.append(el('span', { class: 'bad', text: 'would not load' }));
+}
+audio.addEventListener('loadedmetadata', () => { if (seekTo != null && cur) { audio.currentTime = seekTo * total(); seekTo = null; } });
+audio.addEventListener('play', () => { mark(); cancelAnimationFrame(raf); draw(); });
+audio.addEventListener('pause', () => { mark(); draw(); });
+audio.addEventListener('ended', () => {
+  if (cur && cur.wave) cur.wave.style.setProperty('--p', '0%');
+  mark();
+  const next = queue.shift();
+  if (next) begin(next);
+});
+audio.addEventListener('error', () => {
+  const c = cur;
+  if (!c) return;
+  if (viaBlob[c.id]) { queue = []; mark(); broken(c); return; }
+  // the plain address would not play: fetch the bytes and play those
+  grab(c).then(() => { if (cur === c) begin(c, seekTo); }, () => { queue = []; mark(); broken(c); });
+});
+
+// Each clip is fetched whole, ahead of time, and played from memory: it starts at once and can be moved through freely.
+// Until its bytes are here it plays from its address (always, when the page is opened from a folder, where nothing can be fetched).
+function grab(c) {
+  return c.got || (c.got = fetch(c.src).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then((a) => { viaBlob[c.id] = URL.createObjectURL(new Blob([a], { type: 'audio/mpeg' })); }));
+}
+function fetchAhead() {
+  if (location.protocol === 'file:') return;
+  const list = Object.values(clips);
+  let i = 0;
+  const next = () => { const c = list[i++]; if (c) grab(c).then(next, next); };
+  next(); next(); next();
+}
+
+// The picture of a clip: its loudness, five bars to the second, five pixels to the bar where there is room.
+// `longest` is the longest clip beside it: where there is not room, a shorter take is still a shorter picture.
+function waveOf(c, longest) {
+  const w = el('div', { class: 'wave', 'aria-hidden': 'true' });
+  w.style.width = 'min(' + c.w.length * 5 + 'px, ' + (c.secs / longest * 100).toFixed(1) + '%)';
+  const layer = (cls) => {
+    const l = el('span', { class: cls });
+    for (const v of c.w) { const b = document.createElement('i'); b.style.height = Math.max(6, v) + '%'; l.append(b); }
+    return l;
+  };
+  w.append(layer('bars'), layer('bars on'));
+  w.addEventListener('click', (e) => { const r = w.getBoundingClientRect(); seek(c, Math.max(0, Math.min(.98, (e.clientX - r.left) / r.width))); });
+  return w;
+}
+function playButton(c, label) {
+  const i = icon('play');
+  c.ico = i.firstChild;
+  c.btn = el('button', { class: 'play', type: 'button', id: 'play-' + c.id, 'aria-label': label, 'aria-pressed': 'false', onclick: () => toggle(c) }, i);
+  return c.btn;
+}
+
+// ---------- what has been chosen ----------
+const SLOT = {};         // slot -> the voice, with .all = every take of every candidate
+for (const v of DATA.pick) {
+  v.all = [];
+  for (const g of v.groups) for (const t of g.takes) { t.group = g; v.all.push(t); }
+  SLOT[v.slot] = v;
+}
+const STORE = 'cott-voices';
+const state = {};        // slot -> { take: a take's id, or 'none', or '';  note;  at: when it was last changed }
+
+function valid(slot, x) {   // anything read back is checked before it is used
+  const v = SLOT[slot];
+  if (!v || !x || typeof x !== 'object') return null;
+  const take = String(x.take || '');
+  return { take: take === 'none' || v.all.some((t) => t.id === take) ? take : '', note: String(x.note || '').slice(0, 300), at: String(x.at || '') };
+}
+function adopt(all) {
+  for (const slot in all || {}) {
+    const x = valid(slot, all[slot]);
+    if (x && (!state[slot] || x.at > state[slot].at)) state[slot] = x;
+  }
+}
+function saveLocal() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function loadLocal() { try { adopt(JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {} }
+function touch(slot) {
+  const s = state[slot] || (state[slot] = { take: '', note: '', at: '' });
+  s.at = new Date().toISOString();
+  return s;
+}
+function choose(slot, take) { touch(slot).take = take; saveLocal(); paint(slot); unsent[slot] = true; push(slot); }
+function note(slot, text) {
+  touch(slot).note = text.slice(0, 300); saveLocal(); tally();
+  unsent[slot] = true; clearTimeout(noteTimer[slot]); noteTimer[slot] = setTimeout(() => push(slot), 900);   // one save for each pause in the typing
+}
+function flush(slot) { clearTimeout(noteTimer[slot]); if (unsent[slot]) push(slot); }
+
+function chosenTake(v) { const s = state[v.slot]; return s ? v.all.find((t) => t.id === s.take) : null; }
+function paint(slot) {
+  const v = SLOT[slot], s = state[slot] || {};
+  for (const t of v.all) { $('pick-' + t.id).checked = s.take === t.id; t.row.classList.toggle('is-kept', s.take === t.id); }
+  $('pick-' + slot + '-none').checked = s.take === 'none';
+  const n = $('note-' + slot);
+  if (document.activeElement !== n && n.value !== (s.note || '')) n.value = s.note || '';
+  tally();
+}
+function picksText() {
+  const rows = DATA.pick.map((v) => {
+    const s = state[v.slot] || {}, t = chosenTake(v);
+    const what = t ? t.id.replace(/_(\d+)$/, ' take $1') + (t.group.label ? ' (' + t.group.label.toLowerCase() + ')' : '') : s.take === 'none' ? 'none of these' : 'not chosen yet';
+    return v.name + ': ' + what + (s.note ? '. Note: ' + s.note : '');
+  });
+  return ['Voice picks for The Curse of the Turn'].concat(rows).join('\n');
+}
+function tally() {
+  let chosen = 0, redo = 0;
+  for (const v of DATA.pick) {
+    const s = state[v.slot] || {}, t = chosenTake(v), b = $('slot-' + v.slot);
+    b.classList.toggle('is-chosen', !!t);
+    b.classList.toggle('is-none', s.take === 'none');
+    b.querySelector('.what').textContent = t ? (t.group.label ? t.group.label.toLowerCase() + ', ' : '') + 'take ' + t.n : s.take === 'none' ? 'none of these' : 'not chosen';
+    if (t) chosen++; else if (s.take === 'none') redo++;
+  }
+  $('tally-n').textContent = chosen + ' of ' + DATA.pick.length + ' chosen' + (redo ? ', ' + redo + ' to try again' : '');
+  $('copy-text').value = picksText();
+  showSaved();
+}
+function copyPicks() {
+  const box = $('copy-text'), said = $('copy-said');
+  const byHand = () => { box.hidden = false; box.focus(); box.select(); said.textContent = 'Copying is not allowed here. The text is selected below.'; };
+  try { navigator.clipboard.writeText(picksText()).then(() => { said.textContent = 'Copied.'; }, byHand); } catch (e) { byHand(); }
+}
+
+// ---------- keeping the picks where Claude can read them ----------
+// One small document for each voice, picks/<slot>, in the page's own store. If there is no store here, the picks stay in this browser and are copied by hand.
+let db = null, dbState = 'wait';      // wait: not answered yet.  on: there is a store.  off: there is none here
+let slow = false, stale = false, failed = false, firm = false, busy = 0;
+const unsent = {}, writing = {}, again = {}, offered = {}, noteTimer = {};
+
+function push(slot) {
+  if (!db || !state[slot]) return;
+  if (writing[slot]) { again[slot] = true; return; }    // one write at a time for each document
+  writing[slot] = true; delete unsent[slot]; busy++; showSaved();
+  const s = state[slot], body = { take: s.take, note: s.note, at: s.at };
+  const send = (retry) => {
+    let p;
+    try { p = db.doc('picks/' + slot).set(body); } catch (e) { p = Promise.reject(e); }
+    return p.catch((e) => {
+      const final = ['invalid_argument', 'quota_exceeded', 'resource_exhausted', 'revoked', 'not_granted'].includes(e && e.code);
+      if (!retry || final) throw e;
+      return new Promise((r) => setTimeout(r, 500 + Math.random() * 700)).then(() => send(false));
+    });
+  };
+  send(true).then(() => { failed = false; }, () => { failed = true; }).then(() => {
+    writing[slot] = false; busy--;
+    if (again[slot]) { again[slot] = false; push(slot); }
+    showSaved();
+  });
+}
+function heard(snap) {
+  const there = {};
+  for (const d of snap.docs) {
+    there[d.id] = true;
+    if (d.metadata.hasPendingWrites || unsent[d.id] || writing[d.id]) continue;
+    const x = valid(d.id, d.data()), mine = state[d.id];
+    if (!x) continue;
+    if (!mine || x.at > mine.at) { state[d.id] = x; saveLocal(); paint(d.id); }                    // chosen on another device
+    else if (firm && mine.at > x.at && !offered[d.id]) { offered[d.id] = true; push(d.id); }       // this device has the later choice
+  }
+  if (!firm) return;
+  for (const slot in state) {      // chosen while the store could not be reached
+    const s = state[slot];
+    if (!there[slot] && !offered[slot] && s.at && (s.take || s.note)) { offered[slot] = true; push(slot); }
+  }
+}
+function connect() {
+  if (!window.claude || !window.claude.use) { dbState = 'off'; showSaved(); return; }
+  const wait = setTimeout(() => { slow = true; showSaved(); }, 10000);
+  Promise.resolve().then(() => window.claude.use('db')).then((d) => {
+    clearTimeout(wait); slow = false;
+    if (!d) { dbState = 'off'; showSaved(); return; }
+    db = d; dbState = 'on';
+    const wait2 = setTimeout(() => { if (!firm) { stale = true; showSaved(); } }, 10000);
+    db.collection('picks').onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { firm = true; stale = false; clearTimeout(wait2); }
+      heard(snap); showSaved();
+    }, () => { clearTimeout(wait2); stale = false; failed = true; showSaved(); });
+    for (const slot in unsent) push(slot);
+    showSaved();
+  }).catch(() => { clearTimeout(wait); slow = false; dbState = 'off'; showSaved(); });
+}
+function showSaved() {
+  const any = DATA.pick.some((v) => state[v.slot] && (state[v.slot].take || state[v.slot].note));
+  let text, alert = false;
+  if (!any) text = dbState === 'off' ? 'Your picks stay on this device. Copy them to Claude when you are done.' : 'Your picks are saved as you make them.';
+  else if (dbState === 'on' && !failed && !stale) text = busy ? 'Saving\u2026' : 'Saved. Tell Claude when you are done.';
+  else if (dbState === 'wait' && !slow) text = 'Saved on this device.';
+  else { text = 'Saved on this device only. Copy your picks and paste them to Claude.'; alert = true; }
+  const s = $('save');
+  if (s.textContent !== text) s.textContent = text;
+  s.classList.toggle('is-alert', alert);
+  $('copy-btn').classList.toggle('is-main', alert);
+}
+
+// ---------- the sheet ----------
+function who(id, name, role) { return el('div', { class: 'who' }, el('h3', { id: 'h-' + id, text: name }), el('p', { class: 'role', text: role })); }
+
+function voiceToChoose(v) {
+  const name = 'pick-' + v.slot;
+  const body = el('div', { class: 'body' }, el('blockquote', { class: 'line', text: '\u201c' + v.line + '\u201d' }));
+  for (const g of v.groups) {
+    const longest = Math.max(...g.takes.map((t) => t.secs));
+    const lo = Math.min(...g.takes.map((t) => t.hz)), hi = Math.max(...g.takes.map((t) => t.hz));
+    const apart = hi / lo >= 1.08;      // closer than that and no take is worth calling deeper
+    const list = el('ol', { class: 'takes' });
+    for (const t of g.takes) {
+      clips[t.id] = t;
+      const say = (g.label ? g.label + ', ' : '') + 'take ' + t.n + ', ' + v.name;
+      t.wave = waveOf(t, longest);
+      t.meta = el('div', { class: 'meta' }, el('b', { text: 'Take ' + t.n }), el('span', { text: secs(t.secs) }), el('span', { text: t.hz + ' Hz' }),
+        apart && t.hz === lo ? el('span', { class: 'tag', text: 'deepest' }) : null,
+        apart && t.hz === hi ? el('span', { class: 'tag', text: 'highest' }) : null);
+      t.row = el('li', { class: 'take' },
+        playButton(t, 'Play ' + say),
+        el('div', { class: 'mid' }, t.wave, t.meta),
+        el('span', { class: 'keep' },
+          el('input', { class: 'vh', type: 'radio', name, id: 'pick-' + t.id, value: t.id, onchange: () => choose(v.slot, t.id) }),
+          el('label', { for: 'pick-' + t.id }, el('span', { class: 'k0', text: 'Keep' }), el('span', { class: 'k1', text: '\u2713 Chosen' }), el('span', { class: 'vh', text: ': ' + say }))));
+      list.append(t.row);
+    }
+    body.append(el('div', { class: 'group' },
+      el('div', { class: 'ghead' },
+        g.label ? el('h4', { text: g.label }) : el('span'),
+        el('button', { class: 'btn', type: 'button', id: 'all-' + g.takes[0].id, text: 'Play all ' + count(g.takes.length), onclick: () => playAll(g.takes) })),
+      el('p', { class: 'brief', text: g.brief }),
+      list));
+  }
+  body.append(el('div', { class: 'other' },
+    el('span', { class: 'keep' },
+      el('input', { class: 'vh', type: 'radio', name, id: name + '-none', value: 'none', onchange: () => choose(v.slot, 'none') }),
+      el('label', { for: name + '-none', text: 'None of these' })),
+    el('label', { class: 'vh', for: 'note-' + v.slot, text: 'A note about ' + v.name }),
+    el('input', { class: 'note', type: 'text', id: 'note-' + v.slot, maxlength: '300', autocomplete: 'off', placeholder: 'A note, if you like',
+      oninput: (e) => note(v.slot, e.target.value), onchange: () => flush(v.slot), onblur: () => paint(v.slot) })));
+  return el('section', { class: 'voice', id: 'v-' + v.slot, tabindex: '-1', 'aria-labelledby': 'h-' + v.slot }, who(v.slot, v.name, v.role), body);
+}
+
+function voiceSaid(v) {
+  const longest = Math.max(...v.lines.map((l) => l.secs));
+  const list = el('ol', { class: 'lines' });
+  for (const l of v.lines) {
+    clips[l.id] = l;
+    l.wave = waveOf(l, longest);
+    l.meta = el('div', { class: 'meta' }, el('span', { text: secs(l.secs) }));
+    list.append(el('li', { class: 'said' }, playButton(l, 'Play: ' + l.text), el('div', { class: 'mid' }, el('p', { class: 'words', text: l.text }), l.wave, l.meta)));
+  }
+  return el('section', { class: 'voice', id: 'v-' + v.id, 'aria-labelledby': 'h-' + v.id }, who(v.id, v.name, v.role),
+    el('div', { class: 'body' },
+      el('div', { class: 'ghead' },
+        el('p', { class: 'brief', text: v.note }),
+        v.lines.length > 1 ? el('button', { class: 'btn', type: 'button', id: 'all-' + v.id, text: 'Play all in order', onclick: () => playAll(v.lines) }) : null),
+      list));
+}
+
+function heroSounds(h) {
+  const list = el('ul', { class: 'kinds' });
+  for (const k of h.kinds) {
+    const fx = el('div', { class: 'fx' });
+    for (const t of k.takes) {
+      clips[t.id] = t;
+      t.btn = el('button', { class: 'fxb', type: 'button', id: 'play-' + t.id, 'aria-label': 'Play ' + k.label.toLowerCase() + ', take ' + t.n, 'aria-pressed': 'false', text: String(t.n), onclick: () => toggle(t) });
+      fx.append(t.btn);
+    }
+    list.append(el('li', { class: 'kind' }, el('div', {}, el('p', { class: 'label', text: k.label }), el('p', { class: 'when', text: k.when })), fx));
+  }
+  return el('section', { class: 'voice', id: 'v-hero', 'aria-labelledby': 'h-hero' }, who('hero', 'The hero', 'Fight sounds'),
+    el('div', { class: 'body' }, el('p', { class: 'brief', text: h.note }), list));
+}
+
+function build() {
+  if (DATA.pick.length) {
+    for (const v of DATA.pick) {
+      $('slots').append(el('li', {}, el('button', { class: 'slot', type: 'button', id: 'slot-' + v.slot,
+        onclick: () => { const s = $('v-' + v.slot); s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); s.focus({ preventScroll: true }); } },
+        el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { class: 'who-name', text: v.name }), el('span', { class: 'what' }))));
+      $('choose').append(voiceToChoose(v));
+    }
+  } else {
+    $('tally').hidden = true; $('part-choose').hidden = true;
+  }
+  for (const v of DATA.said) $('said').append(voiceSaid(v));
+  if (DATA.hero.kinds.length) $('said').append(heroSounds(DATA.hero));
+  $('copy-btn').addEventListener('click', copyPicks);
+}
+
+// If a new version of the page arrives while it is open, what was chosen is handed across.
+function start(saved) {
+  loadLocal(); adopt(saved);
+  build();
+  for (const v of DATA.pick) paint(v.slot);
+  showSaved();
+  connect();
+  fetchAhead();
+}
+window.claude?.hot?.snapshot(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

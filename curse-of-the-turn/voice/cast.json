@@ -53,7 +53,8 @@
     "picked": null
    },
    "direction": "Mostly no tags. [softly] for the two black cards and for loss. Never [dramatically].",
-   "notes": "Second person, present tense. She is on his side. A second candidate, narr_b, is a man."
+   "notes": "Second person, present tense. She is on his side. A second candidate, narr_b, is a man.",
+   "candidate": "a woman"
   },
   "narr_b": {
    "name": "The narrator (second candidate)",
@@ -93,7 +94,9 @@
     "picked": null
    },
    "direction": "As narr.",
-   "notes": "Only one of narr and narr_b is kept."
+   "notes": "Only one of narr and narr_b is kept.",
+   "slot": "narr",
+   "candidate": "a man"
   },
   "inch": {
    "name": "Inch",
@@ -373,48 +376,54 @@
   "speaker": "Young man, light tenor voice, wordless, close-mic, dry, no reverb",
   "kinds": {
    "atk": {
+    "name": "A basic attack",
     "prompts": [
      "Young man's short sharp effort grunt as he swings a sword, one quick \"hah\", light tenor voice, wordless, close-mic, dry, no reverb",
      "Young man's short clipped effort breath as he thrusts with a blade, one quick \"hup\", light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 1,
-    "when": "a basic attack, 6 times in 10",
+    "when": "6 times in 10",
     "level_db": -19
    },
    "heavy": {
+    "name": "A big ability",
     "prompts": [
      "Young man's strained heavy effort shout as he swings a heavy weapon with all his strength, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 1.2,
-    "when": "a big ability, always",
+    "when": "always",
     "level_db": -18
    },
    "hurt": {
+    "name": "Hit",
     "prompts": [
      "Young man's short pained grunt as he is hit, one quick \"ugh\", light tenor voice, wordless, close-mic, dry, no reverb",
      "Young man's sharp wince, a quick hiss of breath through his teeth as he is cut, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 1,
-    "when": "hit, 8 times in 10",
+    "when": "8 times in 10",
     "level_db": -19
    },
    "hurtbig": {
+    "name": "A heavy blow",
     "prompts": [
      "Young man's loud pained cry as he takes a heavy blow and is winded, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 1.2,
-    "when": "a heavy blow, or a quarter of his health at once; always",
+    "when": "always; also when he loses a quarter of his health at once",
     "level_db": -18
    },
    "dodge": {
+    "name": "A dodge",
     "prompts": [
      "Young man's quick startled breath as he ducks out of the way, a short light gasp, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 0.8,
-    "when": "a dodge, 6 times in 10",
+    "when": "6 times in 10",
     "level_db": -27
    },
    "low": {
+    "name": "Badly hurt",
     "prompts": [
      "Young man panting, hurt and exhausted, three ragged breaths, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
@@ -423,27 +432,30 @@
     "level_db": -27
    },
    "down": {
+    "name": "Going down",
     "prompts": [
      "Young man's weak falling groan as he collapses, the breath leaving him, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 1.6,
-    "when": "he goes down; always",
+    "when": "always",
     "level_db": -22
    },
    "relief": {
+    "name": "Healed",
     "prompts": [
      "Young man's relieved sigh, one soft breath out as pain eases, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 1.3,
-    "when": "a real heal (an eighth of his health or more)",
+    "when": "a real heal: an eighth of his health or more",
     "level_db": -27
    },
    "win": {
+    "name": "A fight won",
     "prompts": [
      "Young man catching his breath after a fight, one long steadying exhale, light tenor voice, wordless, close-mic, dry, no reverb"
     ],
     "secs": 1.8,
-    "when": "a second after a fight is won",
+    "when": "a second after",
     "level_db": -27
    }
   }
