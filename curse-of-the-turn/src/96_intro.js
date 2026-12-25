@@ -105,8 +105,8 @@ function inPageMain(){const I=INTRO,{ccx,TF,MF,t1y,t2y,my,rows,mw,labels}=I,t0=I
   const a=inWord('THE CURSE',ccx,t1y,TF,1,2,10,3,null,'c',{start:t0,spd:1.6}),b=inWord('OF THE TURN',ccx,t2y,TF,1,2,10,3,null,'c',{start:t0+.3,spd:1.6});I.t1=a.box;I.t2=b.box;
   const ms=I.t<4?4:t0+.25;I.layers.push(a,b);I.items=[];
   rows.forEach((row,r)=>{const tw=row.reduce((s,k,j)=>s+mw[k]+(j?16:0),0);let x=ccx-tw/2;row.forEach(k=>{const l=inWord(labels[k],x,my+r*(MF+8)+MF/2,MF,1.5,6,5,2,k,'l',{start:ms+k*.07});I.layers.push(l);I.items[k]={k:labels[k],box:l.box};x+=mw[k]+16})})}
-const IN_OPTS=[['mus','MUSIC'],['amb','AMBIENCE'],['sfx','EFFECTS'],['tilt','TILT-SHIFT'],['shake','SCREEN SHAKE'],['nums','COMBAT TEXT'],['log','MESSAGES'],['back','BACK']];
-const inOptVal=k=>k==='back'?'':k==='mus'||k==='amb'||k==='sfx'?String(Math.round(SND[k]*100)):k==='tilt'?(tiltOn?'ON':'OFF'):(GOPT[k]?'ON':'OFF');
+const IN_OPTS=[['mus','MUSIC'],['amb','AMBIENCE'],['sfx','EFFECTS'],['vox','VOICES'],['tilt','TILT-SHIFT'],['shake','SCREEN SHAKE'],['nums','COMBAT TEXT'],['log','MESSAGES'],['back','BACK']];
+const inOptVal=k=>k==='back'?'':k==='mus'||k==='amb'||k==='sfx'||k==='vox'?String(Math.round(SND[k]*100)):k==='tilt'?(tiltOn?'ON':'OFF'):(GOPT[k]?'ON':'OFF');
 function inPageOptions(){const I=INTRO,t0=I.t,n=IN_OPTS.length,top=Math.max(I.cTop,I.ccy+I.R+6),avail=I.cBot-top,wd=(s,F,sp)=>{const T=inText(s,F,sp);return T.x1-T.x0+1};let F=I.MF,colW,rowH,cols,nr;
   for(;F>=8;F--){colW=Math.max(...IN_OPTS.map(o=>wd(o[1],F,1.5)))+14+wd('100',F,1);rowH=F+(F>9?6:5);cols=Math.ceil(n/Math.max(1,Math.floor(avail/rowH)));if(cols*colW+(cols-1)*24<=I.safeW)break}
   nr=Math.ceil(n/cols);cols=Math.ceil(n/nr);const tw=cols*colW+(cols-1)*24,x0=Math.round(I.ccx-tw/2),y0=Math.round(top+(avail-nr*rowH)/2+rowH/2);I.optF=F;
@@ -116,7 +116,7 @@ function inOptValLayer(it,q,start){const I=INTRO,v=inOptVal(it.k);if(it.vl)inDro
   const l=inWord(v,it.vx,it.vy,I.optF,1,2,6,2,q,'r',{start:start==null?I.t:start,rise:start==null?.3:0,spd:6});I.layers.push(l);it.vl=l;const b=it.lab.box;
   it.box={x0:Math.min(b.x0,l.box.x0),x1:Math.max(b.x1,l.box.x1),y0:Math.min(b.y0,l.box.y0),y1:Math.max(b.y1,l.box.y1)};inDirty(l.box)}
 function inOptSet(q,dir){const I=INTRO,it=I.items[q];if(!it)return;const k=it.k;if(k==='back'){if(!dir)inPage('main');return}
-  if(k==='mus'||k==='amb'||k==='sfx'){let v=Math.round(SND[k]*10);v=dir?Math.max(0,Math.min(10,v+dir)):(v>=10?0:v+1);SND[k]=v/10;try{applyVol();localStorage.setItem('cott_vol',JSON.stringify(SND))}catch(e){}}
+  if(k==='mus'||k==='amb'||k==='sfx'||k==='vox'){let v=Math.round(SND[k]*10);v=dir?Math.max(0,Math.min(10,v+dir)):(v>=10?0:v+1);SND[k]=v/10;try{applyVol();localStorage.setItem('cott_vol',JSON.stringify(SND))}catch(e){}}
   else if(k==='tilt')toggleTilt();else{GOPT[k]=GOPT[k]?0:1;try{localStorage.setItem('cott_opt',JSON.stringify(GOPT))}catch(e){}if(k==='shake'&&GOPT.shake)I.shake=.15}
   audio();try{SFX.tick()}catch(e){}inOptValLayer(it,q)}
 const inTrim=img=>{const w=img.width,h=img.height,d=img.getContext?img.getContext('2d').getImageData(0,0,w,h).data:null;if(!d)return img;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)return img;const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(img,-x0,-y0);return c};

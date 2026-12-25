@@ -21,7 +21,7 @@ function choose(i){if(!dlg)return;if(!dlgDone){finishType();return}const o=dlg.o
 function finishType(){dlgShown=dlgTxt.length;$('dlgT').innerHTML=fmt(dlgTxt);dlgOpts()}
 function fmt(t){return esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 function closeDlg(){if(!dlg)return;const after=dlg.after;dlg=null;dlgNode=null;$('dlg').classList.remove('on');document.body.classList.remove('talking');questTick();hud();if(after)after();if(perkQ.length&&!dlg&&!modal)later(.35,nextPerk)}
-function typeTick(dt){if(!dlg||dlgDone)return;$('dlgP').classList.add('speak');dlgShown=Math.min(dlgTxt.length,dlgShown+dt*90);$('dlgT').innerHTML=fmt(dlgTxt.slice(0,Math.floor(dlgShown)));if(dlgShown>=dlgTxt.length)dlgOpts();else if(Math.floor(dlgShown)%3===0)tone(600+fr()*200,.012,'square',.012)}
+function typeTick(dt){if(!dlg||dlgDone)return;$('dlgP').classList.add('speak');dlgShown=Math.min(dlgTxt.length,dlgShown+dt*vcRate());$('dlgT').innerHTML=fmt(dlgTxt.slice(0,Math.floor(dlgShown)));if(dlgShown>=dlgTxt.length)dlgOpts();else if(Math.floor(dlgShown)%3===0&&!VC.rate)tone(600+fr()*200,.012,'square',.012)}
 // a line from the narrator, from Tock, or a yes/no question
 function showLine(t,after){const def={id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t}})};openDlg(def,null,after)}
 function tockSay(t,after){if(dlg){(pendingTock=pendingTock||[]).push([t,after]);return}const def={id:'tock',name:WISP,talk:()=>({start:'a',a:{who:'tock',t}})};openDlg(def,null,after)}

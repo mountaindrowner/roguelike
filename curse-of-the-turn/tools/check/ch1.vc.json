@@ -1,0 +1,3047 @@
+[
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "I can go, if you like.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "Or I could stay.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": ". . .",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "Or I could stay.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "I can go, if you like.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": ". . .",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": ". . .",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "I can go, if you like.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "Or I could stay.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:NEXT",
+  "voice": null,
+  "text": "Walk to the cart. Arrow keys, WASD, or click the ground.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:INCH",
+  "voice": "inch",
+  "text": "You step, and it all steps. You stop, and it stops. Except the rain.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You watch your own boot plant itself in the mud. That step was his.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "On the cart behind him, a girl is leaning out with the butt of a whip.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "girl",
+  "voice": null,
+  "text": "Psst. Me first.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "On the cart behind him, a girl is leaning out with the butt of a whip.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You watch your own boot plant itself in the mud. That step was his.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "girl",
+  "voice": null,
+  "text": "Psst. Me first.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "girl",
+  "voice": null,
+  "text": "Psst. Me first.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You watch your own boot plant itself in the mud. That step was his.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "On the cart behind him, a girl is leaning out with the butt of a whip.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She hooks the clasp from behind. The brass fist opens.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "thief",
+  "voice": null,
+  "text": "My HAND! Leave it! Leave it, GO!",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "thief",
+  "voice": null,
+  "text": "My HAND! Leave it! Leave it, GO!",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She hooks the clasp from behind. The brass fist opens.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:NEXT",
+  "voice": null,
+  "text": "Something fell from the cart. Pick it up.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Turn-Stone. A chip of the old sundial.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The last thing you did is moving in the glass.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The last thing you did is moving in the glass.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Turn-Stone. A chip of the old sundial.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Turn-Stone. A chip of the old sundial.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The last thing you did is moving in the glass.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:NEXT",
+  "voice": null,
+  "text": "Take a step, then take it back: press U.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You count the people by the cart. Then you count them again.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "We're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "That's a dog.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Did he get on with you?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Yes.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Then we're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You count the people by the cart. Then you count them again.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "We're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "That's a dog.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Did he get on with you?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Yes.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Then we're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "We're missing one.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You count the people by the cart. Then you count them again.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "That's a dog.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Did he get on with you?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Yes.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Then we're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "That's a dog.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You count the people by the cart. Then you count them again.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "We're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Did he get on with you?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Yes.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Then we're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Did he get on with you?",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You count the people by the cart. Then you count them again.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "We're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "That's a dog.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Yes.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Then we're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Yes.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You count the people by the cart. Then you count them again.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "We're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "That's a dog.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Did he get on with you?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Then we're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Then we're missing one.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You count the people by the cart. Then you count them again.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "We're missing one.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "That's a dog.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Did he get on with you?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Yes.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:NEXT",
+  "voice": null,
+  "text": "Someone is missing. Look under the cart.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "He is asleep under the driver's seat. He has missed the whole thing.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "girl",
+  "voice": null,
+  "text": "There you are.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "girl",
+  "voice": null,
+  "text": "There you are.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "He is asleep under the driver's seat. He has missed the whole thing.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You can let go whenever you like. Nobody says anything about it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "So. Where do you want dropping?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You start to give an address. You can feel the shape of the first word.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Wherever you're taking the others.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You can let go whenever you like. Nobody says anything about it.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "So. Where do you want dropping?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You start to give an address. You can feel the shape of the first word.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Wherever you're taking the others.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You can let go whenever you like. Nobody says anything about it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "So. Where do you want dropping?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You start to give an address. You can feel the shape of the first word.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Wherever you're taking the others.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "So. Where do you want dropping?",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You can let go whenever you like. Nobody says anything about it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You start to give an address. You can feel the shape of the first word.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Wherever you're taking the others.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You start to give an address. You can feel the shape of the first word.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You can let go whenever you like. Nobody says anything about it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "So. Where do you want dropping?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Wherever you're taking the others.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Wherever you're taking the others.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You can let go whenever you like. Nobody says anything about it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "So. Where do you want dropping?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You start to give an address. You can feel the shape of the first word.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "When they set the cart back on its wheels, a guard falls out.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "What were you doing in there with the luggage?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Protecting it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "From what?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The guard looks into the ditch.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Damp.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "What were you doing in there with the luggage?",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "When they set the cart back on its wheels, a guard falls out.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Protecting it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "From what?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The guard looks into the ditch.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Damp.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Protecting it.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "When they set the cart back on its wheels, a guard falls out.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "What were you doing in there with the luggage?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "From what?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The guard looks into the ditch.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Damp.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "From what?",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "When they set the cart back on its wheels, a guard falls out.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "What were you doing in there with the luggage?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Protecting it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The guard looks into the ditch.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Damp.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The guard looks into the ditch.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "When they set the cart back on its wheels, a guard falls out.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "What were you doing in there with the luggage?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Protecting it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "From what?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Damp.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Damp.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "When they set the cart back on its wheels, a guard falls out.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "What were you doing in there with the luggage?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "cvale",
+  "voice": null,
+  "text": "Protecting it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "From what?",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The guard looks into the ditch.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:NEXT",
+  "voice": null,
+  "text": "Walk with the cart to Tumbledown.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Your hand keeps going to your hip, where a leather case ought to be.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "There is a damp receipt in your coat. An order for four breakfasts.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "One of them will want the heel of the loaf. You are quite certain of it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You fold it into your glove.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "There is a damp receipt in your coat. An order for four breakfasts.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Your hand keeps going to your hip, where a leather case ought to be.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "One of them will want the heel of the loaf. You are quite certain of it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You fold it into your glove.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "One of them will want the heel of the loaf. You are quite certain of it.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Your hand keeps going to your hip, where a leather case ought to be.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "There is a damp receipt in your coat. An order for four breakfasts.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You fold it into your glove.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Your hand keeps going to your hip, where a leather case ought to be.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "There is a damp receipt in your coat. An order for four breakfasts.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "One of them will want the heel of the loaf. You are quite certain of it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You fold it into your glove.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You fold it into your glove.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Your hand keeps going to your hip, where a leather case ought to be.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "There is a damp receipt in your coat. An order for four breakfasts.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "One of them will want the heel of the loaf. You are quite certain of it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "receipt",
+  "voice": "narr",
+  "text": "On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:KEPT",
+  "voice": null,
+  "text": "A damp receipt",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:THE DRIVER",
+  "voice": "driver",
+  "text": "That shouting is Dunnet, at the mill. He says it's rats. It's always rats.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:THE GIRL",
+  "voice": null,
+  "text": "They left the silver. They took the onions and a box of brass tags.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Something is stuck in the wheel: a stray brass tag, with a pear on it.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "The little holes say which house has the watch.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "The little holes say which house has the watch.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Something is stuck in the wheel: a stray brass tag, with a pear on it.",
+  "map": "road",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:KEPT",
+  "voice": null,
+  "text": "A brass tag",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
+  "who": "driver",
+  "voice": "driver",
+  "text": "Tumbledown. Mind the king.",
+  "map": "road",
+  "kind": "line"
+ },
+ {
+  "who": "toast:NEW OBJECTIVE",
+  "voice": null,
+  "text": "Show the brass tag to Snout, at the south gate.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Goblins built it. They are very good at building things that lean.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Everyone is standing so still. No. Some of them ARE still.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Everyone is standing so still. No. Some of them ARE still.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Goblins built it. They are very good at building things that lean.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Snout looks at the brass tag for a very long time.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Was it attached to a man?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Good. That's the house with the pear over the door. East, past Bramble's. He's halfway round the watch. For the eighteenth time.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Brown stripes. That's toll guard. Snag's lot, down the Petal Road. What does a toll want with a lantern?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Snout looks at the brass tag for a very long time.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Was it attached to a man?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Good. That's the house with the pear over the door. East, past Bramble's. He's halfway round the watch. For the eighteenth time.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Brown stripes. That's toll guard. Snag's lot, down the Petal Road. What does a toll want with a lantern?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Was it attached to a man?",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Snout looks at the brass tag for a very long time.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Good. That's the house with the pear over the door. East, past Bramble's. He's halfway round the watch. For the eighteenth time.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Brown stripes. That's toll guard. Snag's lot, down the Petal Road. What does a toll want with a lantern?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Good. That's the house with the pear over the door. East, past Bramble's. He's halfway round the watch. For the eighteenth time.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Snout looks at the brass tag for a very long time.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Was it attached to a man?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "snout",
+  "voice": "snout",
+  "text": "Brown stripes. That's toll guard. Snag's lot, down the Petal Road. What does a toll want with a lantern?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:NEW QUEST · The Orchard Lantern",
+  "voice": null,
+  "text": "Someone is taking a lantern to pieces in the orchard, north-west of the inn. There is a gap in the far wall.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:JOURNAL · The Orchard Lantern",
+  "voice": null,
+  "text": "Show the striped glove to Snout, at the south gate.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:INCH",
+  "voice": "inch",
+  "text": "He has left something behind.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She is oiling a very small pair of boots. She measures you with a look.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "That's my dad, with the lantern. Can you walk at his speed?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "It won't let go of him. Not instead. Next to.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She hands you a plate of fried bread.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "He can't stop to eat. So you carry it.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "That's my dad, with the lantern. Can you walk at his speed?",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She is oiling a very small pair of boots. She measures you with a look.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "It won't let go of him. Not instead. Next to.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She hands you a plate of fried bread.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "He can't stop to eat. So you carry it.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "It won't let go of him. Not instead. Next to.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She is oiling a very small pair of boots. She measures you with a look.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "That's my dad, with the lantern. Can you walk at his speed?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She hands you a plate of fried bread.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "He can't stop to eat. So you carry it.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She hands you a plate of fried bread.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She is oiling a very small pair of boots. She measures you with a look.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "That's my dad, with the lantern. Can you walk at his speed?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "It won't let go of him. Not instead. Next to.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "He can't stop to eat. So you carry it.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "He can't stop to eat. So you carry it.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She is oiling a very small pair of boots. She measures you with a look.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "That's my dad, with the lantern. Can you walk at his speed?",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "bootgirl",
+  "voice": null,
+  "text": "It won't let go of him. Not instead. Next to.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She hands you a plate of fried bread.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:CARRYING",
+  "voice": null,
+  "text": "A plate of fried bread",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:BRAMBLE",
+  "voice": "bramble",
+  "text": "There IS no stew.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "He lifts a hand to knock.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him gently on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him gently on.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "He lifts a hand to knock.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:THE WATCHMAN",
+  "voice": "watchman",
+  "text": "You're new. Are you my relief?",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:THE WATCHMAN",
+  "voice": "watchman",
+  "text": "Evening, Dimble.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:THE WATCHMAN",
+  "voice": "watchman",
+  "text": "She burns the one side. I like that side.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:THE WATCHMAN",
+  "voice": "watchman",
+  "text": "Nineteen, after this. I only signed for the one.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:THE WATCHMAN",
+  "voice": "watchman",
+  "text": "There used to be two of us on this stretch.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:THE WATCHMAN",
+  "voice": "watchman",
+  "text": "I can see my house from everywhere on this hill.",
+  "map": "town",
+  "kind": "pass"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Nell takes the empty plate out of your hand.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "You did the whole thing.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "watchman",
+  "voice": "watchman",
+  "text": "He kept up.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "Come up the hill.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "The king was advised not to mend either one on its own.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "You did the whole thing.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Nell takes the empty plate out of your hand.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "watchman",
+  "voice": "watchman",
+  "text": "He kept up.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "Come up the hill.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "The king was advised not to mend either one on its own.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "watchman",
+  "voice": "watchman",
+  "text": "He kept up.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Nell takes the empty plate out of your hand.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "You did the whole thing.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "Come up the hill.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "The king was advised not to mend either one on its own.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him on.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Nell takes the empty plate out of your hand.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "You did the whole thing.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "watchman",
+  "voice": "watchman",
+  "text": "He kept up.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "Come up the hill.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "The king was advised not to mend either one on its own.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "Come up the hill.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Nell takes the empty plate out of your hand.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "You did the whole thing.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "watchman",
+  "voice": "watchman",
+  "text": "He kept up.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "The king was advised not to mend either one on its own.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Nell takes the empty plate out of your hand.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "You did the whole thing.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "watchman",
+  "voice": "watchman",
+  "text": "He kept up.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "Come up the hill.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "The king was advised not to mend either one on its own.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "The king was advised not to mend either one on its own.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Nell takes the empty plate out of your hand.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "You did the whole thing.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "watchman",
+  "voice": "watchman",
+  "text": "He kept up.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nellout",
+  "voice": "nell",
+  "text": "Come up the hill.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Good. You're caught up. Can you cook?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Relation?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She turns the book round.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Then you'll have to read the whole thing.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Keep it. You'll lose your place.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Good. You're caught up. Can you cook?",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Relation?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She turns the book round.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Then you'll have to read the whole thing.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Keep it. You'll lose your place.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Relation?",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Good. You're caught up. Can you cook?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She turns the book round.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Then you'll have to read the whole thing.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Keep it. You'll lose your place.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She turns the book round.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Good. You're caught up. Can you cook?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Relation?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Then you'll have to read the whole thing.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Keep it. You'll lose your place.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Then you'll have to read the whole thing.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Good. You're caught up. Can you cook?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Relation?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She turns the book round.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Keep it. You'll lose your place.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Good. You're caught up. Can you cook?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Relation?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She turns the book round.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Then you'll have to read the whole thing.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Keep it. You'll lose your place.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Keep it. You'll lose your place.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Good. You're caught up. Can you cook?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Relation?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "She turns the book round.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Then you'll have to read the whole thing.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Any of them yours?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "They'll keep. The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill. Sort out two of those, and we'll talk about waking the king.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I've had this argument with myself all morning. Enjoy.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Any of them yours?",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "They'll keep. The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill. Sort out two of those, and we'll talk about waking the king.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I've had this argument with myself all morning. Enjoy.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "toast:NEW QUEST · Tobin's Pump",
+  "voice": null,
+  "text": "Pull the pump handle in Tobin's workshop. Count the clicks.",
+  "map": "hall",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:NEW OBJECTIVE",
+  "voice": null,
+  "text": "Help Tumbledown with two of its troubles: Tobin's pump, Bramble's stew, the Mill Cellar. (0/2)",
+  "map": "hall",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:NEW QUEST · No Stew Today",
+  "voice": null,
+  "text": "Ask Bramble about the stew.",
+  "map": "hall",
+  "kind": "pass"
+ },
+ {
+  "who": "toast:NEW QUEST · Between the Beats",
+  "voice": null,
+  "text": "Find Dunnet at the mill, on the Petal Road.",
+  "map": "hall",
+  "kind": "pass"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "They'll keep. The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill. Sort out two of those, and we'll talk about waking the king.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Any of them yours?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I've had this argument with myself all morning. Enjoy.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "I've had this argument with myself all morning. Enjoy.",
+  "map": "hall",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "Any of them yours?",
+  "map": "hall",
+  "kind": "branch"
+ },
+ {
+  "who": "nettle",
+  "voice": "nell",
+  "text": "They'll keep. The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill. Sort out two of those, and we'll talk about waking the king.",
+  "map": "hall",
+  "kind": "branch"
+ }
+]

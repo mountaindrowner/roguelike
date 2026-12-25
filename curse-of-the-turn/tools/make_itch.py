@@ -8,6 +8,8 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT)
 subprocess.run([sys.executable,'build.py'],check=True)
 KEEP={'px':'.png','music':'.mp3','sfx':'.mp3','voice':'.mp3'}
 files=['index.html']+[f'{d}/{f}' for d,e in KEEP.items() for f in sorted(os.listdir(d)) if f.endswith(e)]
+# each voice has a folder of its own; the auditions are not part of the game
+files+=sorted(os.path.join(r,f) for r,_,fs in os.walk('voice') if r!='voice' and 'audition' not in r for f in fs if f.endswith('.mp3'))
 # stop if the page names a folder this script does not know about
 page=open('index.html').read();new={m for m in re.findall(r"['\"`]([a-z]+)/(?:[\w-]*['\"`]\s*\+|[\w-]+\.(?:png|mp3|ogg|json))",page)}-set(KEEP)
 if new:sys.exit('the page also fetches from: '+', '.join(sorted(new)))

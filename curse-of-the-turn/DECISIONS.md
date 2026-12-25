@@ -873,3 +873,16 @@ Thrown things and potions use the same layer: bomb, fire flask, blink, thunder, 
 ## Camera
 
 - **Drawn back 15% everywhere** (`VIEW=.85` in `src/90_render.js`), both cameras and the phone. 1 is the old distance.
+
+## Voices
+
+Full detail and the working rules are in `VOICES.md`. The records are `voice/cast.json` and `voice/script.json`.
+
+- **Who is voiced** (the user, 25 Dec 2026): the narration, main characters, vendors and quest givers. People who are only background and colour are not. The hero never speaks a line.
+- **The hero makes sounds in a fight** (the user, same day): wordless efforts, as Link and Byleth do. Nine kinds, 31 takes, `voice/hero/`. Only the hero; companions keep quiet.
+- **Goblins are ordinary voices**, not put-on goblin voices. Accents are English regional: Tumbledown is Northern, the road is West Country, the narrator and Inch are placeless.
+- **No child's voice.** ElevenLabs refuses to design one, and it was not worked around. The girl on the step stays as text.
+- **One voice per character, designed once**, saved, and its id written in `cast.json`. Model `eleven_v4`, the same settings for every line, one line per call, two takes.
+- **A clip is found by who speaks and the exact words** (`voice/<voice>/<key>.mp3`), so there is no list of lines to keep by hand, and a rewritten line falls silent until it is recorded again. `tools/voice.py build` lists both kinds of gap.
+- **Lines are collected by playing the chapter** (`tools/check/c01_play.js` writes every line said and every branch opened), not by reading the source.
+- In the game: words appear at the speed they are spoken, music steps back under a voice, a skipped line cuts the voice, and there is a Voices volume.

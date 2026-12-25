@@ -99,6 +99,7 @@ const AB_SWING=new Set(['bash','whirl','charge','quake','shoot','pierce','volley
 function castSlot(i,x,y,d){const ab=slotAb(i);if(!ab)return;snap();if(d)turnTo(P,d[0],d[1]);else turnTo(P,x-P.x,y-P.y);
   let ok;if(ab.strat)ok=useStrat(ab.strat,x,y);else ok=ab.run.call(ab,x,y,d||abDir(x,y));
   targeting=null;tPrompt();if(!ok){renderAbil();return}if(!ab.strat&&AB_SWING.has(P.abs[i].id)){P._atk=T;P._al=1}
+  if(!ab.strat&&typeof vcCast==='function')vcCast(P.abs[i]&&P.abs[i].id);
   if(typeof i==='number'){P.abs[i].cd=ab.cd;if(ab.cd&&P.echo&&chance(P.echo)){P.abs[i].cd=0;later(.2,()=>ftext(wx(P),wy(P)-34,'ECHO!','#d070ff',.9))}}
   later(0,()=>ftext(wx(P),wy(P)-26,ab.n.toUpperCase(),'#e8e0c8',.65,.6));
   P.still=['vault','charge','step','leap','hook','swap','rewind'].includes(ab.strat?'':P.abs[i]&&P.abs[i].id)?0:1;

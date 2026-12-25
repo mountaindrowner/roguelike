@@ -6,7 +6,7 @@ The game is in `curse-of-the-turn/`. Before any work on story, dialogue, charact
 2. `curse-of-the-turn/STORY_GUIDE.md`: the truth in order, the rules, who was renamed, what each chapter needs, what the game must remember, the gaps, and the build order.
 3. `curse-of-the-turn/DECISIONS.md`: what has been decided, and how things are built. Add to it with each major decision.
 
-Then, as needed: `WORLD.md` (geography), `SYSTEMS.md` (game systems), `PIXELLAB.md` (sprites). `archive/` holds superseded story drafts.
+Then, as needed: `WORLD.md` (geography), `SYSTEMS.md` (game systems), `PIXELLAB.md` (sprites), `VOICES.md` (voices). `archive/` holds superseded story drafts.
 
 - Build with `python3 build.py` from `curse-of-the-turn/`. Do not edit `goblin-town/`; the build reads from it.
 - Trees and plants stay 2D. Man-made things are 3D models.

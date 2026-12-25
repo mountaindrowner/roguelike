@@ -1,0 +1,487 @@
+{
+ "rule": "Voiced: main characters, vendors, quest givers, and the narration. Not voiced: people who are only background and colour, and the hero's own lines.",
+ "model": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity": 0.85
+ },
+ "post": {
+  "mean_db": -21.0,
+  "fx_mean_db": -22.0,
+  "peak_db": -1.5,
+  "bitrate": "80k",
+  "rate": 44100,
+  "channels": 1
+ },
+ "accents": "English regional. Goblins of Tumbledown speak Northern English. Road people speak West Country. The narrator and Inch are soft and placeless.",
+ "voices": {
+  "narr": {
+   "name": "The narrator",
+   "ids": [
+    "narr",
+    "receipt"
+   ],
+   "role": "narration",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A woman in her fifties with a low, warm, slightly husky voice. Soft Northern English accent. Unhurried, close and quiet, like someone reading to one person by a fire late at night. Dry humour underneath, tender, never theatrical. Clean studio recording, close microphone, no reverb.",
+    "text": "Stone. Then a crack of light. Then breath. There were three. It was too bright to see. You reach for your own name, and that has gone too. You count the people by the cart. Then you count them again.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1101,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "5z0ODTVqisCMy52zIYvz",
+      "f0_hz": 167,
+      "secs": 16.2,
+      "file": "voice/audition/narr_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "iJEKH4FpQ4d2q0giNash",
+      "f0_hz": 160,
+      "secs": 15.7,
+      "file": "voice/audition/narr_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "1JwZLE9vyAYkfRV0lPli",
+      "f0_hz": 162,
+      "secs": 16.1,
+      "file": "voice/audition/narr_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "Mostly no tags. [softly] for the two black cards and for loss. Never [dramatically].",
+   "notes": "Second person, present tense. She is on his side. A second candidate, narr_b, is a man."
+  },
+  "narr_b": {
+   "name": "The narrator (second candidate)",
+   "ids": [],
+   "role": "narration, candidate only",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A man in his sixties with a deep, warm, worn, gentle voice. Soft Northern English accent. Unhurried, close and quiet, like a grandfather reading to one person by a fire late at night. Dry humour underneath, tender, never theatrical. Clean studio recording, close microphone, no reverb.",
+    "text": "Stone. Then a crack of light. Then breath. There were three. It was too bright to see. You reach for your own name, and that has gone too. You count the people by the cart. Then you count them again.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1102,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "tdDRp79nl8h10wE7JxlK",
+      "f0_hz": 107,
+      "secs": 16.2,
+      "file": "voice/audition/narr_b_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "A3mrA9Mxjm3pSscQWWeW",
+      "f0_hz": 116,
+      "secs": 16.8,
+      "file": "voice/audition/narr_b_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "DTUcNmAR7MdanuOb8wdF",
+      "f0_hz": 123,
+      "secs": 17.2,
+      "file": "voice/audition/narr_b_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "As narr.",
+   "notes": "Only one of narr and narr_b is kept."
+  },
+  "inch": {
+   "name": "Inch",
+   "ids": [
+    "tock",
+    "wisp0",
+    "toast:INCH"
+   ],
+   "role": "main: the wisp",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A young adult male with a small, light, airy tenor voice, gentle and clear, like a very small creature speaking close to your ear. Soft neutral English accent. Unhurried and curious. He asks a question and then waits. Calm, kind, never squeaky, never cartoonish. Clean studio recording, close microphone, no reverb.",
+    "text": "I'm Inch. Mostly I ask people things, and wait. You step, and it all steps. You stop, and it stops. Except the rain. I can go, if you like. Or I could stay.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1103,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "lwHrSxqw7OUg0afECQG9",
+      "f0_hz": 180,
+      "secs": 14.8,
+      "file": "voice/audition/inch_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
+      "f0_hz": 235,
+      "secs": 13.4,
+      "file": "voice/audition/inch_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "VnhKNMAzXtUSUKTVJ2jc",
+      "f0_hz": 149,
+      "secs": 14.8,
+      "file": "voice/audition/inch_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "[curious] on questions. [softly] by default. One shout in the whole chapter: You MOVED! takes [excited].",
+   "notes": "A faint bell is laid under him in the game, so he sounds like a light and not a person in the room."
+  },
+  "nell": {
+   "name": "Nell",
+   "ids": [
+    "nettle",
+    "nellout",
+    "nellrow",
+    "nellgreen",
+    "nellhome",
+    "lnnell",
+    "lwnell"
+   ],
+   "role": "main: runs the kingdom",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A woman in her late thirties with a brisk, dry, slightly tired alto voice. Yorkshire accent. Quick and practical. She says funny things completely flat. Overworked and unsentimental, kind underneath. Clean studio recording, close microphone, no reverb.",
+    "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days. Good. You're caught up. Can you cook? The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1104,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "nxI0jxwkKkqt5QdAYTjj",
+      "f0_hz": 213,
+      "secs": 12.3,
+      "file": "voice/audition/nell_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "oQDj0Z4lVH5J5mDXoRHw",
+      "f0_hz": 208,
+      "secs": 11.7,
+      "file": "voice/audition/nell_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "kDPdU18YrQAkDaKEnsIj",
+      "f0_hz": 211,
+      "secs": 12.1,
+      "file": "voice/audition/nell_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "Mostly no tags: the flatness is the joke. [tired] late at night. [warmly] is rare and earned.",
+   "notes": "A goblin, played as an ordinary voice."
+  },
+  "driver": {
+   "name": "The driver",
+   "ids": [
+    "driver",
+    "toast:THE DRIVER"
+   ],
+   "role": "opening: gives the ride and the trunk",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A man in his fifties with a low, gravelly, unbothered voice. Rural West Country English accent. Slow, flat and economical. A carter who has seen everything and is surprised by none of it. Clean studio recording, close microphone, no reverb.",
+    "text": "That's a dog. There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that. So. Where do you want dropping? Tumbledown. Mind the king.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1105,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "wSzFLUoTKfFxrvLMU3mw",
+      "f0_hz": 137,
+      "secs": 12.4,
+      "file": "voice/audition/driver_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "P69nGOoGIlyW9ZvrjhNU",
+      "f0_hz": 129,
+      "secs": 11.2,
+      "file": "voice/audition/driver_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "ZBFfYmTSadagMHvlPIbs",
+      "f0_hz": 177,
+      "secs": 13.0,
+      "file": "voice/audition/driver_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "No tags. Short answers stay short.",
+   "notes": ""
+  },
+  "watchman": {
+   "name": "The watchman",
+   "ids": [
+    "watchman",
+    "toast:THE WATCHMAN",
+    "lwwatch"
+   ],
+   "role": "quest giver: the watch",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A man in his forties with a gentle, tired, slightly breathy mid-range voice. Soft Lancashire accent. He speaks quietly while walking, a little out of breath, mild and patient, half asleep on his feet. Clean studio recording, close microphone, no reverb.",
+    "text": "You're new. Are you my relief? She burns the one side. I like that side. Nineteen, after this. I only signed for the one. There used to be two of us on this stretch. I can see my house from everywhere on this hill.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1106,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "OhKDSkx7gcRmlxwShooy",
+      "f0_hz": 172,
+      "secs": 15.8,
+      "file": "voice/audition/watchman_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "8AmW1MW5knLf8kAJNHkv",
+      "f0_hz": 131,
+      "secs": 15.1,
+      "file": "voice/audition/watchman_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "HVv3s2wZBfjZCKiO3ppw",
+      "f0_hz": 145,
+      "secs": 14.8,
+      "file": "voice/audition/watchman_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "[tired] [breathless] lightly. Said in passing, while walking.",
+   "notes": "A goblin, played as an ordinary voice."
+  },
+  "snout": {
+   "name": "Snout",
+   "ids": [
+    "snout"
+   ],
+   "role": "quest: the gate, takes the tag and the glove",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A man in his thirties with a slow, thick, slightly nasal baritone voice. Rural Northern English accent. A gate guard who thinks before every sentence and pauses before stating the obvious. Deadpan and literal. Not stupid, only in no hurry. Clean studio recording, close microphone, no reverb.",
+    "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now. Was it attached to a man? Good. That's the house with the pear over the door.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1107,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "5B0plN6tjEnAEvREShDm",
+      "f0_hz": 162,
+      "secs": 13.6,
+      "file": "voice/audition/snout_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "aGwoK3A2uRsEAauEZYfk",
+      "f0_hz": 166,
+      "secs": 12.8,
+      "file": "voice/audition/snout_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "IlmKZOs9kKuxAefnhWHF",
+      "f0_hz": 144,
+      "secs": 13.9,
+      "file": "voice/audition/snout_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "[slowly]. A [pause] before the obvious.",
+   "notes": "A goblin, played as an ordinary voice."
+  },
+  "bramble": {
+   "name": "Bramble",
+   "ids": [
+    "bramble",
+    "toast:BRAMBLE"
+   ],
+   "role": "quest giver: the stew",
+   "voice_id": null,
+   "status": "designing",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A woman in her fifties with a big, rough, warm contralto voice. Broad Lancashire accent. A cook who runs her kitchen by shouting. Loud, blunt, impatient and generous. Clean studio recording, close microphone, no reverb.",
+    "text": "There IS no stew. I have one pot, and children eat first. Knock on that door. Our share was on that cart. The toll store has it now. They call it a levy. One ladle, two lines. Ready?",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1108,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "j3XHsdJ5204SMIDDkKdv",
+      "f0_hz": 232,
+      "secs": 14.8,
+      "file": "voice/audition/bramble_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "k0FdMguOgivwwAI2V4Vm",
+      "f0_hz": 225,
+      "secs": 14.3,
+      "file": "voice/audition/bramble_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "vWwzqdWDb3xOVQ32rkbg",
+      "f0_hz": 225,
+      "secs": 14.8,
+      "file": "voice/audition/bramble_3.mp3"
+     }
+    ],
+    "picked": null
+   },
+   "direction": "[shouting] for the window. Otherwise blunt, no tags.",
+   "notes": "A goblin, played as an ordinary voice."
+  },
+  "bootgirl": {
+   "name": "The girl on the step",
+   "ids": [],
+   "role": "quest: hands over the watch",
+   "voice_id": null,
+   "status": "text only",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A girl of about ten with a clear, steady, serious voice. Soft Lancashire accent. A child doing an adult's job, practical and matter of fact, not cute. Clean studio recording, close microphone, no reverb.",
+    "text": "That's my dad, with the lantern. Can you walk at his speed? It won't let go of him. Not instead. Next to. He can't stop to eat. So you carry it.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1109,
+    "previews": [],
+    "picked": null,
+    "blocked": "Voice Design refused a child's voice (safety guidelines), 25 Dec 2026. Not worked around. She stays as text."
+   },
+   "direction": "No tags.",
+   "notes": "If a child's voice cannot be made well, she stays as text."
+  }
+ },
+ "flow": {
+  "id": "8Ko7Lu2lxS9GT6MC5SlM",
+  "name": "Curse of the Turn: voices",
+  "note": "Every generation for the game goes on this one flow."
+ },
+ "takes": {
+  "lines": 2,
+  "note": "Two takes of each line. The take kept is the one whose length is nearest the middle for that voice's pace, unless the user picks."
+ },
+ "hero": {
+  "rule": "The hero never speaks a line. In a fight he is a body: wordless efforts only.",
+  "model": "eleven_text_to_sound_v3",
+  "settings": {
+   "prompt_influence": 0.6
+  },
+  "speaker": "Young man, light tenor voice, wordless, close-mic, dry, no reverb",
+  "kinds": {
+   "atk": {
+    "prompts": [
+     "Young man's short sharp effort grunt as he swings a sword, one quick \"hah\", light tenor voice, wordless, close-mic, dry, no reverb",
+     "Young man's short clipped effort breath as he thrusts with a blade, one quick \"hup\", light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 1,
+    "when": "a basic attack, 6 times in 10",
+    "level_db": -19
+   },
+   "heavy": {
+    "prompts": [
+     "Young man's strained heavy effort shout as he swings a heavy weapon with all his strength, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 1.2,
+    "when": "a big ability, always",
+    "level_db": -18
+   },
+   "hurt": {
+    "prompts": [
+     "Young man's short pained grunt as he is hit, one quick \"ugh\", light tenor voice, wordless, close-mic, dry, no reverb",
+     "Young man's sharp wince, a quick hiss of breath through his teeth as he is cut, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 1,
+    "when": "hit, 8 times in 10",
+    "level_db": -19
+   },
+   "hurtbig": {
+    "prompts": [
+     "Young man's loud pained cry as he takes a heavy blow and is winded, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 1.2,
+    "when": "a heavy blow, or a quarter of his health at once; always",
+    "level_db": -18
+   },
+   "dodge": {
+    "prompts": [
+     "Young man's quick startled breath as he ducks out of the way, a short light gasp, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 0.8,
+    "when": "a dodge, 6 times in 10",
+    "level_db": -27
+   },
+   "low": {
+    "prompts": [
+     "Young man panting, hurt and exhausted, three ragged breaths, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 2.2,
+    "when": "once, when his health drops under three tenths",
+    "level_db": -27
+   },
+   "down": {
+    "prompts": [
+     "Young man's weak falling groan as he collapses, the breath leaving him, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 1.6,
+    "when": "he goes down; always",
+    "level_db": -22
+   },
+   "relief": {
+    "prompts": [
+     "Young man's relieved sigh, one soft breath out as pain eases, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 1.3,
+    "when": "a real heal (an eighth of his health or more)",
+    "level_db": -27
+   },
+   "win": {
+    "prompts": [
+     "Young man catching his breath after a fight, one long steadying exhale, light tenor voice, wordless, close-mic, dry, no reverb"
+    ],
+    "secs": 1.8,
+    "when": "a second after a fight is won",
+    "level_db": -27
+   }
+  }
+ }
+}

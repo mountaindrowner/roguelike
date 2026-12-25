@@ -1,0 +1,97 @@
+# Voices
+
+How the game's voices are made, so that the hundredth line sounds like the first.
+The records are `voice/cast.json` (who, and how each voice was made) and `voice/script.json` (every line, and the take that was kept).
+The tool is `tools/voice.py`. The player is `src/98_voice.js`.
+
+## Who is voiced
+
+- **Voiced:** the narration, main characters, vendors, quest givers.
+- **Not voiced:** people who are only background and colour. They stay as text with the old blips.
+- **The hero never speaks a line.** His own lines stay as text. In a fight he makes wordless sounds (below).
+- Goblins are played as ordinary voices, not put-on goblin voices. The joke is that they are ordinary people.
+- A child's voice cannot be made: ElevenLabs refuses it. The girl on the step stays as text.
+
+## Accents
+
+English regional, so a place can be heard.
+
+| Who | Accent |
+|---|---|
+| Narrator, Inch | soft, placeless |
+| Tumbledown (Nell, the watchman, Snout, Bramble) | Northern English: Yorkshire and Lancashire |
+| Road people (the driver) | West Country |
+
+New places get their own region when they are first voiced. Write it here.
+
+## The rules (from ElevenLabs' own guides, checked 25 Dec 2026)
+
+1. **One voice per character, made once.** Design it, pick one of the three previews, save it, and write its `voice_id` in `cast.json`. Never redesign a voice in the middle of the project.
+2. **A design prompt** leads with age, gender and tone, then accent, pace and character, and ends with "Clean studio recording, close microphone, no reverb." The preview text is that character's own lines, 100 characters or more.
+3. **Model `eleven_v4`** for every line. Settings stay the same for every line of the game: stability 0.5, similarity 0.85.
+4. **One line per call.** The prompt is the words as they appear in the game.
+5. **Direction is in the words first.** Punctuate for delivery: commas, full stops, an ellipsis for a trailing thought, CAPITALS for one stressed word (the game's text already does this: "You MOVED!").
+6. **Tags are rare.** A tag in square brackets, right before the words it colours: `[softly]`, `[tired]`, `[whispers]`, `[shouting]`, `[pause]`. Plain words, how it is said and not what he is doing. Most lines have none. Each voice's own few tags are in `cast.json` under `direction`.
+7. v4 has no speed setting and no break tag. Pace with `[slowly]`, `[pause]` and punctuation.
+8. A name it says wrong is fixed with IPA between slashes in `say` (the text sent), never in `text` (the text shown).
+9. **Two takes of each line.** Very short lines (one to five words) are where takes differ most, so those are always compared.
+10. **Never call a generation twice to retry.** It is charged twice.
+11. Everything goes on one flow: `Curse of the Turn: voices`.
+
+## Finishing a take
+
+`python3 tools/voice.py take <key> <file>` does all of it, the same way each time:
+silence trimmed from both ends, brought to one level (mean −21 dB, peaks under −1.5 dB), 6 ms fade in and 40 ms out, mono, 44.1 kHz, 80 kbps mp3.
+The record keeps the generation id, the voice id, the model, the settings and the date.
+
+## How lines are found
+
+A clip is `voice/<voice>/<key>.mp3`. The key is made from the voice and the exact words.
+So the game needs no list of lines by hand: it says a line, looks for a clip with that key, and plays it if there is one.
+**If a line is rewritten it falls silent** until it is recorded again. `python3 tools/voice.py build` lists every line with no clip and every clip with no line.
+
+To collect a chapter's lines, play it with the chapter check: it writes `tools/check/<name>.vc.json`, every line said and every branch of each conversation opened. Then:
+
+```
+python3 tools/voice.py who  tools/check/ch1.vc.json     # who speaks, and how much
+python3 tools/voice.py add  tools/check/ch1.vc.json --ch C01
+python3 tools/voice.py todo                             # what is still to record
+python3 tools/voice.py take <key> <file.mp3> --gen <generation id> --take 1
+python3 tools/voice.py build                            # writes src/03v_vcdata.js
+python3 build.py
+```
+
+Lines with the hero's name in them are left as text (the name is the player's).
+
+## In the game
+
+- The words appear at the speed they are spoken. The blips are off while a voice speaks.
+- Music steps back to about six tenths under a voice.
+- Skipping the line cuts the voice.
+- A line said in passing (a small note with a name on it) is quieter and never talks over a conversation.
+- A place's clips are fetched when he gets there. Each is a few kilobytes.
+- Options have a **Voices** volume, on the title screen and in the pause menu.
+
+## The hero in a fight
+
+He does not speak, but he is a body. Compare Link, and Byleth in Fire Emblem: Three Houses: silent in talk, heard in a fight.
+
+| Sound | When | Takes |
+|---|---|---|
+| `atk` | a basic attack, 6 in 10 | 5 |
+| `heavy` | a big ability, always | 3 |
+| `hurt` | hit, 8 in 10 | 5 |
+| `hurtbig` | a heavy blow or a quarter of his health; always | 3 |
+| `dodge` | a dodge, 6 in 10 | 3 |
+| `low` | once, on dropping under three tenths | 3 |
+| `down` | he falls; always | 3 |
+| `relief` | a real heal | 3 |
+| `win` | a second after a fight is won | 3 |
+
+Never the same take twice running. Pitch moves 3% either way. They sit under the weapon's sound. Only the hero: the people with him keep quiet.
+They are made with the sound effects model, every prompt ending in the same speaker words (in `cast.json` under `hero`), four takes a call, the best kept by `tools/voice.py fx`.
+
+## The cast
+
+See `voice/cast.json` for each voice's design prompt, preview text, the three previews made, which was kept, and its tags.
+`voice/audition/` holds the previews.

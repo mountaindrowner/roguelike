@@ -2,7 +2,7 @@
 // node c01_play.js [phone] [name]   -> <name>.log (transcript, default ch1.log), cam/<name>_*.png
 const fs=require('fs');const phone=process.argv[2]==='phone';const OUT=process.argv[3]||'ch1';
 require('./cl.js')(async t=>{const p=t.p,L=[];const say=s=>{L.push(s);fs.writeFileSync(OUT+'.log',L.join('\n')+'\n')};
- const hook=()=>p.evaluate(()=>{window.REC=[];const R=(k,...a)=>REC.push(k+' | '+a.filter(x=>typeof x==='string'&&x).join(' | '));
+ const hook=()=>p.evaluate(()=>{window.REC=[];if(typeof VC!=='undefined'&&!VC.rec)VC.rec=[];const R=(k,...a)=>REC.push(k+' | '+a.filter(x=>typeof x==='string'&&x).join(' | '));
    for(const n of['toast','bigText','ftext','log']){const f=window[n];if(typeof f==='function'&&!f._r){const g=function(...a){R(n,...a);return f.apply(this,a)};g._r=1;window[n]=g}}});
  const drain=async()=>{for(const s of await p.evaluate(()=>REC.splice(0)))if(!/^ftext \| \d+$|^log \| \s*$/.test(s))say('    '+s)};
  // every dialog, read then answered (first choice unless a pick matches)
@@ -40,5 +40,6 @@ require('./cl.js')(async t=>{const p=t.p,L=[];const say=s=>{L.push(s);fs.writeFi
  say('== THE WALK');let n=0,kn=0;for(;n<240;n++){const r=await p.evaluate(()=>{lastAct=0;const w=npcs.find(n=>n.id==='watchman');if(!dlg&&flags.watch===2)act(0,0);return[flags.watch,flags.wi-WKDOOR,!!dlg,w?cheb(P.x,P.y,w.x,w.y):-1]});if(r[2]){if(kn<2)await shot('41_walk_dlg'+(kn++));await talk()}if(r[0]===3)break;if(n===20)await shot('42_walk');await p.waitForTimeout(60);if(n%10===0)await drain()}say('  turns '+n+' '+await st());await p.waitForTimeout(900);await shot('43_walk_end');await talk();
  await p.waitForTimeout(3500);await talk();say('== THE HALL '+await st());await shot('50_hall');await wd(4000);await talk(['whole','register','Relation','chair']);await p.waitForTimeout(3500);await shot('51_candle');await talk();say('  '+await st());
  await p.waitForTimeout(2500);await talk();await shot('52_after');say('== AFTER '+await st());
+ fs.writeFileSync(OUT+'.vc.json',JSON.stringify(await p.evaluate(()=>typeof VC!=='undefined'&&VC.rec||[]),null,1)); // every line said, with who said it, for tools/voice.py
  say('  keepsakes: '+await p.evaluate(()=>JSON.stringify({receipt:flags.receipt,tag:flags.tag,penny:flags.penny,glove:flags.glove,heldOn:flags.heldOn,hand:flags.hand,name:flags.name,hero:P.name})));
 },{n:OUT,phone})

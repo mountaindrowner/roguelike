@@ -1,0 +1,1024 @@
+{
+ "lines": [
+  {
+   "key": "b437e2e5",
+   "voice": "inch",
+   "who": "wisp0",
+   "text": "I can go, if you like.",
+   "say": "I can go, if you like.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "808ec361",
+   "voice": "inch",
+   "who": "wisp0",
+   "text": "Or I could stay.",
+   "say": "Or I could stay.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "cb8a0b57",
+   "voice": "narr",
+   "who": "narr",
+   "text": "Stone. Then a crack of light. Then breath.",
+   "say": "Stone. Then a crack of light. Then breath.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "ef3c90bc",
+   "voice": "inch",
+   "who": "tock",
+   "text": "You MOVED!",
+   "say": "You MOVED!",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "a20bf536",
+   "voice": "inch",
+   "who": "tock",
+   "text": "You're the first I've ever seen come BACK.",
+   "say": "You're the first I've ever seen come BACK.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "c53faef2",
+   "voice": "inch",
+   "who": "tock",
+   "text": "Who?",
+   "say": "Who?",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "e1d775c7",
+   "voice": "narr",
+   "who": "narr",
+   "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+   "say": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "b27c3062",
+   "voice": "inch",
+   "who": "tock",
+   "text": "I'm Inch. Mostly I ask people things, and wait.",
+   "say": "I'm Inch. Mostly I ask people things, and wait.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "95479aee",
+   "voice": "inch",
+   "who": "tock",
+   "text": "You step, and it all steps. You stop, and it stops. Except the rain.",
+   "say": "You step, and it all steps. You stop, and it stops. Except the rain.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "pass"
+  },
+  {
+   "key": "836765a7",
+   "voice": "narr",
+   "who": "narr",
+   "text": "You watch your own boot plant itself in the mud. That step was his.",
+   "say": "You watch your own boot plant itself in the mud. That step was his.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "25cb6e57",
+   "voice": "narr",
+   "who": "narr",
+   "text": "On the cart behind him, a girl is leaning out with the butt of a whip.",
+   "say": "On the cart behind him, a girl is leaning out with the butt of a whip.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "8c1b6f1f",
+   "voice": "narr",
+   "who": "narr",
+   "text": "She hooks the clasp from behind. The brass fist opens.",
+   "say": "She hooks the clasp from behind. The brass fist opens.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "58f9adc6",
+   "voice": "inch",
+   "who": "tock",
+   "text": "Turn-Stone. A chip of the old sundial.",
+   "say": "Turn-Stone. A chip of the old sundial.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "6f0134a3",
+   "voice": "narr",
+   "who": "narr",
+   "text": "The last thing you did is moving in the glass.",
+   "say": "The last thing you did is moving in the glass.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "c6dbc41d",
+   "voice": "inch",
+   "who": "tock",
+   "text": "Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
+   "say": "Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "44d6b39b",
+   "voice": "narr",
+   "who": "narr",
+   "text": "You look for the hand you lost in the light. The glass shows you your boot.",
+   "say": "You look for the hand you lost in the light. The glass shows you your boot.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "dca04cbf",
+   "voice": "narr",
+   "who": "narr",
+   "text": "You count the people by the cart. Then you count them again.",
+   "say": "You count the people by the cart. Then you count them again.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "046a836b",
+   "voice": "driver",
+   "who": "driver",
+   "text": "That's a dog.",
+   "say": "That's a dog.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "b6097d3e",
+   "voice": "driver",
+   "who": "driver",
+   "text": "Yes.",
+   "say": "Yes.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "02edbd3d",
+   "voice": "narr",
+   "who": "narr",
+   "text": "He is asleep under the driver's seat. He has missed the whole thing.",
+   "say": "He is asleep under the driver's seat. He has missed the whole thing.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "3696e06c",
+   "voice": "narr",
+   "who": "narr",
+   "text": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+   "say": "The girl puts the end of the whip into your shaking hand. She keeps hold of hers.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "a13ddd03",
+   "voice": "narr",
+   "who": "narr",
+   "text": "You can let go whenever you like. Nobody says anything about it.",
+   "say": "You can let go whenever you like. Nobody says anything about it.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "bde5d0ff",
+   "voice": "driver",
+   "who": "driver",
+   "text": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+   "say": "There's a trunk here nobody came back for. Take what fits. Can't have you walking into town like that.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "5dfa1fe6",
+   "voice": "driver",
+   "who": "driver",
+   "text": "So. Where do you want dropping?",
+   "say": "So. Where do you want dropping?",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "4d63adeb",
+   "voice": "narr",
+   "who": "narr",
+   "text": "You start to give an address. You can feel the shape of the first word.",
+   "say": "You start to give an address. You can feel the shape of the first word.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "3aa49c57",
+   "voice": "narr",
+   "who": "narr",
+   "text": "When they set the cart back on its wheels, a guard falls out.",
+   "say": "When they set the cart back on its wheels, a guard falls out.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "3d0797d9",
+   "voice": "driver",
+   "who": "driver",
+   "text": "What were you doing in there with the luggage?",
+   "say": "What were you doing in there with the luggage?",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "225dbf62",
+   "voice": "driver",
+   "who": "driver",
+   "text": "From what?",
+   "say": "From what?",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "fc66afc5",
+   "voice": "narr",
+   "who": "narr",
+   "text": "The guard looks into the ditch.",
+   "say": "The guard looks into the ditch.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "02280b89",
+   "voice": "narr",
+   "who": "narr",
+   "text": "Your hand keeps going to your hip, where a leather case ought to be.",
+   "say": "Your hand keeps going to your hip, where a leather case ought to be.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "8b963b8c",
+   "voice": "narr",
+   "who": "receipt",
+   "text": "There is a damp receipt in your coat. An order for four breakfasts.",
+   "say": "There is a damp receipt in your coat. An order for four breakfasts.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "807bf373",
+   "voice": "narr",
+   "who": "narr",
+   "text": "One of them will want the heel of the loaf. You are quite certain of it.",
+   "say": "One of them will want the heel of the loaf. You are quite certain of it.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "6e60ef81",
+   "voice": "narr",
+   "who": "receipt",
+   "text": "On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.",
+   "say": "On the back you draw three empty squares, one for each person in the light. Over them you write HOME. You underline it twice.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "9756765f",
+   "voice": "narr",
+   "who": "narr",
+   "text": "You fold it into your glove.",
+   "say": "You fold it into your glove.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "58643739",
+   "voice": "driver",
+   "who": "toast:THE DRIVER",
+   "text": "That shouting is Dunnet, at the mill. He says it's rats. It's always rats.",
+   "say": "That shouting is Dunnet, at the mill. He says it's rats. It's always rats.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "toast"
+  },
+  {
+   "key": "fa01714b",
+   "voice": "narr",
+   "who": "narr",
+   "text": "Something is stuck in the wheel: a stray brass tag, with a pear on it.",
+   "say": "Something is stuck in the wheel: a stray brass tag, with a pear on it.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "e5595c9b",
+   "voice": "inch",
+   "who": "tock",
+   "text": "The little holes say which house has the watch.",
+   "say": "The little holes say which house has the watch.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "b75f49a4",
+   "voice": "driver",
+   "who": "driver",
+   "text": "Tumbledown. Mind the king.",
+   "say": "Tumbledown. Mind the king.",
+   "ch": "C01",
+   "place": "road",
+   "kind": "line"
+  },
+  {
+   "key": "ff95403a",
+   "voice": "inch",
+   "who": "tock",
+   "text": "Goblins built it. They are very good at building things that lean.",
+   "say": "Goblins built it. They are very good at building things that lean.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "93d875ae",
+   "voice": "inch",
+   "who": "tock",
+   "text": "Everyone is standing so still. No. Some of them ARE still.",
+   "say": "Everyone is standing so still. No. Some of them ARE still.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "8c87f9dc",
+   "voice": "snout",
+   "who": "snout",
+   "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+   "say": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "e4104345",
+   "voice": "narr",
+   "who": "narr",
+   "text": "Snout looks at the brass tag for a very long time.",
+   "say": "Snout looks at the brass tag for a very long time.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "ded40829",
+   "voice": "snout",
+   "who": "snout",
+   "text": "Was it attached to a man?",
+   "say": "Was it attached to a man?",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "d526c89a",
+   "voice": "snout",
+   "who": "snout",
+   "text": "Good. That's the house with the pear over the door. East, past Bramble's. He's halfway round the watch. For the eighteenth time.",
+   "say": "Good. That's the house with the pear over the door. East, past Bramble's. He's halfway round the watch. For the eighteenth time.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "686e664b",
+   "voice": "inch",
+   "who": "tock",
+   "text": "He has left something behind.",
+   "say": "He has left something behind.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "pass"
+  },
+  {
+   "key": "1f9e6f8e",
+   "voice": "narr",
+   "who": "narr",
+   "text": "She is oiling a very small pair of boots. She measures you with a look.",
+   "say": "She is oiling a very small pair of boots. She measures you with a look.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "29fab459",
+   "voice": "narr",
+   "who": "narr",
+   "text": "She hands you a plate of fried bread.",
+   "say": "She hands you a plate of fried bread.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "294f2c3e",
+   "voice": "bramble",
+   "who": "toast:BRAMBLE",
+   "text": "There IS no stew.",
+   "say": "There IS no stew.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "toast"
+  },
+  {
+   "key": "327004f6",
+   "voice": "narr",
+   "who": "narr",
+   "text": "He lifts a hand to knock.",
+   "say": "He lifts a hand to knock.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "60fd7e53",
+   "voice": "narr",
+   "who": "narr",
+   "text": "The lantern pulls him gently on.",
+   "say": "The lantern pulls him gently on.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "47e76bea",
+   "voice": "watchman",
+   "who": "toast:THE WATCHMAN",
+   "text": "You're new. Are you my relief?",
+   "say": "You're new. Are you my relief?",
+   "ch": "C01",
+   "place": "town",
+   "kind": "toast"
+  },
+  {
+   "key": "1727bb53",
+   "voice": "watchman",
+   "who": "toast:THE WATCHMAN",
+   "text": "Evening, Dimble.",
+   "say": "Evening, Dimble.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "toast"
+  },
+  {
+   "key": "e51fa588",
+   "voice": "watchman",
+   "who": "toast:THE WATCHMAN",
+   "text": "She burns the one side. I like that side.",
+   "say": "She burns the one side. I like that side.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "toast"
+  },
+  {
+   "key": "029b9cc5",
+   "voice": "watchman",
+   "who": "toast:THE WATCHMAN",
+   "text": "Nineteen, after this. I only signed for the one.",
+   "say": "Nineteen, after this. I only signed for the one.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "toast"
+  },
+  {
+   "key": "06987624",
+   "voice": "watchman",
+   "who": "toast:THE WATCHMAN",
+   "text": "There used to be two of us on this stretch.",
+   "say": "There used to be two of us on this stretch.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "toast"
+  },
+  {
+   "key": "c45edcba",
+   "voice": "watchman",
+   "who": "toast:THE WATCHMAN",
+   "text": "I can see my house from everywhere on this hill.",
+   "say": "I can see my house from everywhere on this hill.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "toast"
+  },
+  {
+   "key": "0f10b716",
+   "voice": "narr",
+   "who": "narr",
+   "text": "Nell takes the empty plate out of your hand.",
+   "say": "Nell takes the empty plate out of your hand.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "58d41108",
+   "voice": "nell",
+   "who": "nellout",
+   "text": "You did the whole thing.",
+   "say": "You did the whole thing.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "c50de2a0",
+   "voice": "watchman",
+   "who": "watchman",
+   "text": "He kept up.",
+   "say": "He kept up.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "5347df98",
+   "voice": "narr",
+   "who": "narr",
+   "text": "The lantern pulls him on.",
+   "say": "The lantern pulls him on.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "b999f4e5",
+   "voice": "nell",
+   "who": "nellout",
+   "text": "Come up the hill.",
+   "say": "Come up the hill.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "4dc242da",
+   "voice": "narr",
+   "who": "narr",
+   "text": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+   "say": "Two fine buildings on a green hill. The clock tower leans left. The hall leans right.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "5c2744c1",
+   "voice": "nell",
+   "who": "nellout",
+   "text": "The king was advised not to mend either one on its own.",
+   "say": "The king was advised not to mend either one on its own.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "d1157ef2",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+   "say": "I'm Nell. I paint scenery. I've been running the kingdom for three days.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "548bb067",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "Good. You're caught up. Can you cook?",
+   "say": "Good. You're caught up. Can you cook?",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "69c7c899",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "Relation?",
+   "say": "Relation?",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "c73b2e98",
+   "voice": "narr",
+   "who": "narr",
+   "text": "She turns the book round.",
+   "say": "She turns the book round.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "4557a35c",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "Then you'll have to read the whole thing.",
+   "say": "Then you'll have to read the whole thing.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "fd0d17b8",
+   "voice": "narr",
+   "who": "narr",
+   "text": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+   "say": "You pull up a chair. She gives you a brass penny to run down the columns. The little hand stamped on it is missing two fingers.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "63d8c5fb",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "Keep it. You'll lose your place.",
+   "say": "Keep it. You'll lose your place.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "dcfdc2e6",
+   "voice": "narr",
+   "who": "narr",
+   "text": "Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.",
+   "say": "Much later she comes back with a candle. You are on the second page, reading the names aloud to see if you know how to say them.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "6a84c4e8",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "Any of them yours?",
+   "say": "Any of them yours?",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "1b87de13",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "They'll keep. The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill. Sort out two of those, and we'll talk about waking the king.",
+   "say": "They'll keep. The pump is dry, Bramble can't feed anyone, and there are rats under Dunnet's mill. Sort out two of those, and we'll talk about waking the king.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "12c6f219",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "I've had this argument with myself all morning. Enjoy.",
+   "say": "I've had this argument with myself all morning. Enjoy.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "line"
+  },
+  {
+   "key": "5b8a76d7",
+   "voice": "snout",
+   "who": "snout",
+   "text": "Halt! Who goes... oh. You came in on the cart.",
+   "say": "Halt! Who goes... oh. You came in on the cart.",
+   "ch": "C01",
+   "place": "town",
+   "kind": "line"
+  },
+  {
+   "key": "17b965f5",
+   "voice": "snout",
+   "who": "snout",
+   "text": "Brown stripes. That's toll guard. Snag's lot, down the Petal Road. What does a toll want with a lantern?",
+   "say": "Brown stripes. That's toll guard. Snag's lot, down the Petal Road. What does a toll want with a lantern?",
+   "ch": "C01",
+   "place": "town",
+   "kind": "branch"
+  },
+  {
+   "key": "23df127b",
+   "voice": "nell",
+   "who": "nettle",
+   "text": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+   "say": "He was announcing the longest turnip. He's in the plaza, grey to the tip of his tongue.",
+   "ch": "C01",
+   "place": "hall",
+   "kind": "branch"
+  }
+ ],
+ "fx": {
+  "atk_1": {
+   "dur": 0.29,
+   "gen": "yEOldVVVfAmduJnASqUy",
+   "take": "atk_1.mp3",
+   "cut": "0.20:0.53",
+   "gain_db": -0.5,
+   "date": "2026-12-25"
+  },
+  "atk_2": {
+   "dur": 0.24,
+   "gen": "5jjTRQpK6MUg8rVPde8H",
+   "take": "atk_3.mp3",
+   "cut": "0.16:0.48",
+   "gain_db": 0.6,
+   "date": "2026-12-25"
+  },
+  "atk_3": {
+   "dur": 0.26,
+   "gen": "O9J0mAE4MxmgUtUjBBN6",
+   "take": "atk_4.mp3",
+   "cut": "0.21:0.51",
+   "gain_db": -0.7,
+   "date": "2026-12-25"
+  },
+  "atk_4": {
+   "dur": 0.24,
+   "gen": "Mo93uBityuEZNPn57bKw",
+   "take": "atk_6.mp3",
+   "cut": "0.18:0.48",
+   "gain_db": -0.5,
+   "date": "2026-12-25"
+  },
+  "atk_5": {
+   "dur": 0.29,
+   "gen": "yqPiSquQZcp4u5eAKW1E",
+   "take": "atk_8.mp3",
+   "cut": "0.00:0.27",
+   "gain_db": 0.6,
+   "date": "2026-12-25"
+  },
+  "heavy_1": {
+   "dur": 0.63,
+   "gen": "UEiinKJ601kqq6Qbmp8M",
+   "take": "heavy_1.mp3",
+   "cut": "0.39:0.97",
+   "gain_db": 2.3,
+   "date": "2026-12-25"
+  },
+  "heavy_2": {
+   "dur": 0.73,
+   "gen": "rfzbulZBvzHf9qAQntbz",
+   "take": "heavy_2.mp3",
+   "cut": "0.30:0.98",
+   "gain_db": 3.6,
+   "date": "2026-12-25"
+  },
+  "heavy_3": {
+   "dur": 0.65,
+   "gen": "K54uouFNVpl0Zcjf5vpa",
+   "take": "heavy_3.mp3",
+   "cut": "0.35:0.98",
+   "gain_db": 5.4,
+   "date": "2026-12-25"
+  },
+  "hurt_1": {
+   "dur": 0.44,
+   "gen": "iAOfx37w19EwhXFNt6xk",
+   "take": "hurt_1.mp3",
+   "cut": "0.00:0.41",
+   "gain_db": -2.6,
+   "date": "2026-12-25"
+  },
+  "hurt_2": {
+   "dur": 0.44,
+   "gen": "UAX4hHilcPhcCROUP592",
+   "take": "hurt_2.mp3",
+   "cut": "0.02:0.52",
+   "gain_db": -2.6,
+   "date": "2026-12-25"
+  },
+  "hurt_3": {
+   "dur": 0.39,
+   "gen": "QjsKJteFh0xonVqZTvBQ",
+   "take": "hurt_4.mp3",
+   "cut": "0.05:0.45",
+   "gain_db": 0.4,
+   "date": "2026-12-25"
+  },
+  "hurt_4": {
+   "dur": 0.63,
+   "gen": "D2kJxpHDnMVarDdHp9El",
+   "take": "hurt_5.mp3",
+   "cut": "0.15:0.78",
+   "gain_db": 8.9,
+   "date": "2026-12-25"
+  },
+  "hurt_5": {
+   "dur": 0.68,
+   "gen": "QdBGw3JX95DvbckvtMnK",
+   "take": "hurt_7.mp3",
+   "cut": "0.08:0.77",
+   "gain_db": 3.7,
+   "date": "2026-12-25"
+  },
+  "hurtbig_1": {
+   "dur": 0.94,
+   "gen": "s5xgg1Wgpaue3ZCgPyzB",
+   "take": "hurtbig_1.mp3",
+   "cut": "0.10:1.03",
+   "gain_db": -1.4,
+   "date": "2026-12-25"
+  },
+  "hurtbig_2": {
+   "dur": 1.07,
+   "gen": "f2o97jbBR8Q9yITZHSlK",
+   "take": "hurtbig_3.mp3",
+   "cut": "0.00:1.04",
+   "gain_db": 1.4,
+   "date": "2026-12-25"
+  },
+  "hurtbig_3": {
+   "dur": 1.1,
+   "gen": "RT3OPHCrWBvRLXpHQH2v",
+   "take": "hurtbig_4.mp3",
+   "cut": "0.00:1.07",
+   "gain_db": 0.3,
+   "date": "2026-12-25"
+  },
+  "dodge_1": {
+   "dur": 0.34,
+   "gen": "sxyByZimHLUZiS93G2VI",
+   "take": "dodge_1.mp3",
+   "cut": "0.03:0.44",
+   "gain_db": 1.0,
+   "date": "2026-12-25"
+  },
+  "dodge_2": {
+   "dur": 0.5,
+   "gen": "r1jUZU1JXnKVdffNZAFk",
+   "take": "dodge_2.mp3",
+   "cut": "0.00:0.47",
+   "gain_db": -2.4,
+   "date": "2026-12-25"
+  },
+  "dodge_3": {
+   "dur": 0.37,
+   "gen": "j3q2sF1dwm29DQ7bWvzn",
+   "take": "dodge_4.mp3",
+   "cut": "0.12:0.57",
+   "gain_db": -4.0,
+   "date": "2026-12-25"
+  },
+  "low_1": {
+   "dur": 1.99,
+   "gen": "O5BWGhFKiqigUQc0oswY",
+   "take": "low_4.mp3",
+   "cut": null,
+   "gain_db": 17.3,
+   "date": "2026-12-25"
+  },
+  "low_2": {
+   "dur": 1.52,
+   "gen": "FFbXBqDMkyYntvf0flln",
+   "take": "low_2.mp3",
+   "cut": null,
+   "gain_db": 6.0,
+   "date": "2026-12-25"
+  },
+  "low_3": {
+   "dur": 2.06,
+   "gen": "mXF1H2eiOCY2fc9eEqd3",
+   "take": "low_3.mp3",
+   "cut": null,
+   "gain_db": 4.2,
+   "date": "2026-12-25"
+  },
+  "down_1": {
+   "dur": 1.1,
+   "gen": "IQnYM5a5UsHxlxtfDa6X",
+   "take": "down_1.mp3",
+   "cut": "0.15:1.27",
+   "gain_db": 8.3,
+   "date": "2026-12-25"
+  },
+  "down_2": {
+   "dur": 0.86,
+   "gen": "1RHY5MURd8rFBwbLmNZD",
+   "take": "down_2.mp3",
+   "cut": "0.00:0.81",
+   "gain_db": 1.5,
+   "date": "2026-12-25"
+  },
+  "down_3": {
+   "dur": 0.91,
+   "gen": "H9CTCI9Y3tMr8AgPqbRX",
+   "take": "down_3.mp3",
+   "cut": "0.00:0.87",
+   "gain_db": -3.3,
+   "date": "2026-12-25"
+  },
+  "relief_1": {
+   "dur": 0.71,
+   "gen": "bRc5zjVmjZ4agnFirj2K",
+   "take": "relief_1.mp3",
+   "cut": "0.04:0.71",
+   "gain_db": 0.9,
+   "date": "2026-12-25"
+  },
+  "relief_2": {
+   "dur": 0.76,
+   "gen": "ZkTJ4Tq1MrK5iWzJyD9u",
+   "take": "relief_2.mp3",
+   "cut": "0.00:0.72",
+   "gain_db": 1.3,
+   "date": "2026-12-25"
+  },
+  "relief_3": {
+   "dur": 0.55,
+   "gen": "9wKogN2k49d3zOCSBSyP",
+   "take": "relief_4.mp3",
+   "cut": "0.07:0.64",
+   "gain_db": 4.8,
+   "date": "2026-12-25"
+  },
+  "win_1": {
+   "dur": 1.65,
+   "gen": "vGOG8ihKcODLvY5N9nWC",
+   "take": "win_3.mp3",
+   "cut": null,
+   "gain_db": 7.2,
+   "date": "2026-12-25"
+  },
+  "win_2": {
+   "dur": 0.99,
+   "gen": "OXdTzv3zl6tQXDc3OyvK",
+   "take": "win_2.mp3",
+   "cut": null,
+   "gain_db": 10.7,
+   "date": "2026-12-25"
+  },
+  "win_3": {
+   "dur": 1.36,
+   "gen": "FCuHYEVKLLc4dH39aGUL",
+   "take": "win_4.mp3",
+   "cut": null,
+   "gain_db": 13.1,
+   "date": "2026-12-25"
+  }
+ }
+}
