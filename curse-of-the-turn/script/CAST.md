@@ -8,11 +8,11 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 | Who | Part | Voiced | Voice | Lines | Characters | Where | Note |
 |---|---|---|---|---:|---:|---|---|
-| The narrator | Narration | yes | `narr` (chosen) | 197 | 12466 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
+| The narrator | Narration | yes | `narr` (chosen) | 240 | 15319 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
-| Nell | Main | yes | `nell` (chosen) | 64 | 3556 | hall, town, rowcross, nellhouse |  |
-| Inch | Companion | yes | `inch` (being remade) | 68 | 4118 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
-| Sister Ashlow | Companion | yes | **none yet** | 36 | 2461 | grove, ashhouse, town |  |
+| Nell | Main | yes | `nell` (chosen) | 69 | 3688 | hall, town, rowcross, nellhouse |  |
+| Inch | Companion | yes | `inch` (being remade) | 95 | 5290 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
+| Sister Ashlow | Companion | yes | **none yet** | 37 | 2503 | grove, ashhouse, town |  |
 | Tobin | Companion | yes | **none yet** | 23 | 1115 | town, tobinshop |  |
 | Grell | Companion | yes | **none yet** | 19 | 1063 | keep, toll, town |  |
 | Moss | Companion | yes | **none yet** | 9 | 448 | capwood, roots |  |
@@ -30,8 +30,8 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The wick man | Vendor | text |  | 2 | 71 | roots | A stall at the Lantern Stumps. Two lines. He sells nothing yet: text until he does. |
 | A girl selling breakfast | Vendor | text (a child) |  | 2 | 85 | town | A child: text. She sells nothing yet. |
 | King Grubnose | Quest giver | yes | **none yet** | 24 | 1661 | town |  |
+| Tess Ratchet | Quest giver | yes | **none yet** | 19 | 912 | town, clockroom |  |
 | The watchman | Quest giver | yes | `watchman` (chosen) | 18 | 773 | town |  |
-| Tess Ratchet | Quest giver | yes | **none yet** | 17 | 800 | town, clockroom |  |
 | The driver | Quest giver | yes | `driver` (chosen) | 14 | 552 |  |  |
 | The girl on the step | Quest giver | text (a child) |  | 14 | 581 | town | The watchman's daughter. ElevenLabs will not make a child's voice, so she stays text. |
 | Snout | Quest giver | yes | `snout` (chosen) | 13 | 1036 | town |  |
@@ -73,7 +73,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 659 lines, 38667 characters.** 23688 characters belong to the 8 voices already designed; 14979 characters belong to 23 people who have no voice yet.
+**To voice in Act I: 737 lines, 42978 characters.** 27845 characters belong to the 8 voices already designed; 15133 characters belong to 23 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 64 recorded.
 
 ## Everyone in the story, all four acts

@@ -934,3 +934,21 @@ Code: the `VEND` table and `shopNode` in `src/65_dialog.js`. Checked by `tools/c
 - **Bramble's stew is always offered.** With under five gold she says her "short" line; before, the choice was hidden and he could not tell why.
 - **The gold count is not spoken.** It is the card's `tail`.
 - Remembered in the save: `met_bramble`, `met_fennel`, `met_marigold`, `sorrelKept`.
+
+## C06, The wrong side of winter (29 Dec 2026)
+
+Code: `src/90zg_post.js` (the well, the sorting house, shared tools), `90zh_hush.js` (Hushpine), `90zi_rime.js` (Rimehollow), `90zj_school.js` (school, night, drawer), `90zk_gate.js` (ridge and Wolfgate), `90zl_bell.js` (Frostbell), `90zm_dispatch.js` (his name), `90zn_north.js` (afterwards). Checked by `tools/check/c06_*.js`.
+
+- **The words are the draft's** (`script/drafts/C06.md`), changed only where the staging needed it. Linn wakes in the choir with her hand at the rope, so the line says "in the present" and not "at the back of the shed".
+- **Snow is part of the light, not a coat of paint.** In a place with snow every man-made roof and ledge gets it from one switch in the 3D shader (`uSnow`), and rooms in the north are lit by the snow outside (`C6COLD`).
+- **Light holds wolves.** Winter wolves will not step into a lamp's reach. The sled throws the guard's lamp round the woodpile for as long as it is left there. Take it (it is a good shield) and the wolves are back on the road within the hour.
+- **The Wolfgate shuts by the step, not by the clock.** Each step into the pass slides one sheet of ice. The third step sends him back. It cannot be passed in C06.
+- **The Frostbell fight is won by not fighting.** The Prior cannot be killed: at no health he kneels five turns and the minute stands him up again. Winning is four shutters open and three turns spent waiting beside Linn. Her count is three pulls, and each needs one of his turns.
+- **Everything that can be lost there is told a turn ahead.** THE KNIFE! before the rope is cut, THE BAR! before a shutter is shut. A blow or a shove stays either. A cut rope is back in four turns.
+- **Ring it first and nine people fall**, on screen, and the room goes back to the start. He keeps his wounds.
+- **In a fight he will walk to a thing he is told to use** (click a shutter across the room) and stops when something hits him. This holds in every fight.
+- **His name is the one typed before the first battle** (`flags.name`). Until `flags.named` the game calls him Stranger; after it, the name is on the health bar, in the messages and at the top of the journal.
+- **Linn's students take a day to find**, wherever he is. The bell is rung for practice whether he is listening or not.
+- **What he keeps cannot be sold.** The wrapper, the seal, the parcel and the six addresses are under "Kept" in the party page. The parcel stays wrapped until C07.
+- **The map page has a second row** for the north, once he has been down the well.
+- **Open for C07:** the six children crossed two hundred and forty years ago, and Linn brings their addresses. The game says only that they are addresses. Whether they are the children's or their families' must be settled before C07 uses them.

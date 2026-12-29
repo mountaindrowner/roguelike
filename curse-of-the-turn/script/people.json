@@ -925,6 +925,67 @@
     "Tobin's workbench"
    ],
    "note": ""
+  },
+  {
+   "key": "linn",
+   "name": "Linn",
+   "role": "main",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "linn",
+    "novice",
+    "linnb",
+    "linnd"
+   ],
+   "story": [
+    "Linn"
+   ],
+   "note": "The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself."
+  },
+  {
+   "key": "prior",
+   "name": "The Bell Prior",
+   "role": "boss",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "prior",
+    "fbprior"
+   ],
+   "story": [
+    "the Bell Prior"
+   ],
+   "note": "Old, certain, has counted the same nine people every minute for 240 years."
+  },
+  {
+   "key": "fbkid",
+   "name": "The last child",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "fbkid"
+   ],
+   "story": [
+    "the last child"
+   ],
+   "note": "On the roof of the postal shed."
+  },
+  {
+   "key": "bellstudents",
+   "name": "The bell students",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "rbellg",
+    "rbellb"
+   ],
+   "story": [
+    "A bell student"
+   ],
+   "note": "Two of them, on a later visit."
   }
  ]
 }

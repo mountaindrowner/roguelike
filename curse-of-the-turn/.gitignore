@@ -6,3 +6,4 @@ tools/node_modules/
 tools/package.json
 tools/package-lock.json
 tools/__pycache__/
+tools/check/log/

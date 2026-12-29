@@ -20,7 +20,7 @@ None. The first keep fight and the first Lantern Night (31 entries in `src/72_qu
 
 ## 4. Speakers
 
-Speaker ids in the code with no entry in `script/people.json`: none.
+Speaker ids in the code with no entry in `script/people.json`: `?`, `fbkid`, `fbprior`, `linn`, `novice`, `prior`, `rbellb`, `rbellg`.
 
 Speaker ids the game would not find a voice for, though the roster gives them one: none. (The game's list of who has which voice is made from the roster by `tools/voice.py build`.)
 
@@ -28,14 +28,14 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 
 | Who | Part | Lines | Characters |
 |---|---|---:|---:|
-| Sister Ashlow | Companion | 36 | 2461 |
+| Sister Ashlow | Companion | 37 | 2503 |
 | King Grubnose | Quest giver | 24 | 1661 |
 | Marigold | Vendor | 23 | 1527 |
 | Professor Tinwhistle | Companion | 7 | 1155 |
 | Tobin | Companion | 23 | 1115 |
 | Grell | Companion | 19 | 1063 |
+| Tess Ratchet | Quest giver | 19 | 912 |
 | Mother Rosecap | Quest giver | 8 | 831 |
-| Tess Ratchet | Quest giver | 17 | 800 |
 | Fennel the Trader | Vendor | 15 | 793 |
 | Old Dunnet | Quest giver | 13 | 510 |
 | Moss | Companion | 9 | 448 |

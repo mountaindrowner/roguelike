@@ -131,3 +131,7 @@ PixelLab has an **experimental equipment system**, so the hero can wear differen
 4. **Ability VFX** for the 24 existing abilities.
 5. **Sound effects** pass.
 6. **Music**, once a style is picked.
+
+## C06 batch (29 Dec 2026)
+
+Twelve characters for the north: `linn`, `prior`, `stonemonk` (idle, walk, attack), the fox, the guard, the teacher, three townsfolk, a kneeling monk and two bell students. Buildings and furniture are our own 3D models. The account showed **952 of 10,000 generations left** on 29 Dec.

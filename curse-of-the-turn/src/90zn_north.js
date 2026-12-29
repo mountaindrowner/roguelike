@@ -11,16 +11,17 @@ let fbStu=0;
 // they go on with it whether he is listening or not
 C6.fr.push(dt=>{if(!fbOn()||!fbLater()||cutscene||dlg||combat)return;fbStu+=dt;const a=fbStu-dt,at=t=>a<t&&fbStu>=t;if(at(2.5))cartBark('rbellg','Is it one pull for supper, or two?',4.5);if(at(8))cartBark('rbellb','We\'re not to touch a rope till we can do it asleep.',4.5);if(at(16)){const l=fbN('linnb');if(l)swing(l,1,0,3);fbRope(2);later(.35,()=>{if(fbOn())fbRope(1)});fbToll(1,.45)}if(fbStu>46)fbStu=9});
 // the dispatch door has lost its hinges to six letters
-{const k=KTPROP.fbdesk,f0=k.f;k.vs=3;k.f=function(M,o){if(o.v!==2)return f0(M,o);const{x,z}=o,b=z-21;f0(M,Object.assign({},o,{v:1}));KTPROP.chair.f(M,Object.assign({},o,{x:x-13,z:b+42,v:0}))}}
+{const k=KTPROP.fbdesk,f0=k.f;k.vs=3;P3KIND.fbdesk=k.f=function(M,o){if(o.v!==2)return f0(M,o);const{x,z}=o,b=z-21;f0(M,Object.assign({},o,{v:1}));KTPROP.chair.f(M,Object.assign({},o,{x:x-9,z:b+38,v:0}))}}
 for(const k of['fbrope',...FBX.map((_,i)=>'fbshut'+i)]){const a=FL[k].acts;Object.defineProperty(FL[k],'acts',{get:()=>FB.on?a:[],configurable:true})}
 {const d=FL.fbrope.d;FL.fbrope.d=()=>fbLater()?'New rope. Two pairs of small hands have been at it.':d()}
 {const d=FL.fbdesk;d.d=()=>fbLater()?'Propped shut with a chair. Its hinges have gone south.':'DISPATCH. The brass tube goes in over it.'}
 
 // ---------- a friend, if one came ----------
-function nthSay(cid,t){const h=party.find(h=>h.cid===cid&&!h.down);if(!h)return 0;toast(h.name.toUpperCase(),t,'',5);return 1}
-const NTHL=[['nSled','tobin','rimehollow','Polish. I always said polish was structural.',()=>typeof RIM!=='undefined'&&!!flags.rimeWon,5],['nGateT','tobin','frostbell','A gate that opens a finger a turn. Somebody was proud of that.',()=>!!flags.bellWon,5],['nYard','grell','rimehollow','I\'d have gone in too.',()=>!!flags.rimeWon,9],['nBell','grell','frostbell','Mm. Mind the bell.',()=>!flags.bellWon,2.5],['nStool','ashlow','rimeschool','I\'d put a stool under her heels, if it helped.',()=>true,4]];
+const nthWith=cid=>party.some(h=>h.cid===cid&&!h.down);
+const NTHL=[['nSled','pip','rimehollow',()=>!!flags.rimeWon,5,()=>cartBark('pip','Polish. I always said polish was structural.',5)],['nGateT','pip','frostbell',()=>!!flags.bellWon,5,()=>cartBark('pip','A gate that opens a finger a turn. Somebody was proud of that.',5)],
+ ['nYard','grell','rimehollow',()=>!!flags.rimeWon,9,()=>cartBark('grell','I\'d have gone in too.',5)],['nBell','grell','frostbell',()=>!flags.bellWon,2.5,()=>cartBark('grell','Mm. Mind the bell.',5)],['nStool','ashlow','rimeschool',()=>true,4,()=>cartBark('ashlow','I\'d put a stool under her heels, if it helped.',5)]];
 let nthT=0,nthMap='';
-C6.fr.push(dt=>{if(!cur||state!=='play')return;if(cur.id!==nthMap){nthMap=cur.id;nthT=0}if(cutscene||dlg||combat||fadeT>0)return;nthT+=dt;for(const[k,c,m,t,w,s]of NTHL)if(m===cur.id&&!flags[k]&&nthT>s&&party.length>1&&w()&&nthSay(c,t)){flags[k]=1;nthT=-4;break}});
+C6.fr.push(dt=>{if(!cur||state!=='play')return;if(cur.id!==nthMap){nthMap=cur.id;nthT=0}if(cutscene||dlg||combat||fadeT>0)return;nthT+=dt;for(const[k,c,m,w,s,say]of NTHL)if(m===cur.id&&!flags[k]&&nthT>s&&nthWith(c)&&w()){flags[k]=1;nthT=-4;say();break}});
 
 // ---------- what he keeps, and nobody can buy ----------
 const nthKeep=()=>[flags.wrapper&&['A biscuit wrapper','Addressed to you, at the house with the painted doors. Nell\'s hand.'],flags.seal&&['A little brass seal on a cord','A replacement. It waited here for you.'],flags.parcel&&['A parcel','Your name on the front. Still wrapped.'],flags.sixAddr&&['Six addresses','They cost a hinge each.']].filter(Boolean);

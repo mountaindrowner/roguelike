@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (487)
+## What he sees when he looks at things (641)
 
 
 ### `55_act.js`
@@ -577,7 +577,185 @@ None of this is voiced.
 - **FL.well**: The water has gone. Cold pine air comes up the shaft. A letter is stuck to the wet rim: FROSTBELL.
 - The Hour-Stone has gone north. He said he would have it back by supper.
 
-## The journal (81)
+### `90zg_post.js`
+
+- **exit**: Not yet. Mark it first, or you will never find it again.
+- An iron door, three rungs down. Chalk on the jamb.
+- Pine trees, a long way down, and snow.
+- Over the edge.
+- **FL.well**: Dry, and warm for three rungs. There is a chalk mark on the door.
+- **The Marked Door**: Chalk on the jamb, on both sides. Home.
+- **The Marked Door**: Iron, with a brass letter slot. It opens inward.
+- **The Other Door**: Punched inward by a landslide. The landslide is still standing in it.
+- **Brass Lines**: Two brass lines. They disappear through a crack in the hour. A fresh gouge runs up the copper tube, the width of the missing cradle.
+- **The Sorting Rack**: Every hole has a place written under it. Most of the letters are for one place.
+- **The Return Drawers**: Little brass drawers for post sent back. Yours is empty.
+- **The Return Drawers**: Little brass drawers for post sent back. One still opens on the well side of the crack.
+- **Odd Mittens**: Yellow, all of them. None of them a pair.
+- **A Lantern**: Still burning. Nobody has filled it.
+
+### `90zh_hush.js`
+
+- **A Yellow Mitten**: The last porters at this station kept an emergency trail. Yellow mittens, hung in the branches.
+- **A Yellow Mitten**: Yellow. It would fit you.
+- **A Yellow Mitten**: Yellow. A child's.
+- **A Yellow Mitten**: Yellow. You could not get two fingers in it.
+- **A Den**: A white fox has been stealing them. There are five in its den, and a sleeping litter on top.
+- **A Drift**: Up to the knee, and no footprints in it but yours.
+- **A Signpost**: POST, back the way you came. RIMEHOLLOW, ahead. Somebody has knitted it a sleeve.
+- It is holding up more snow than it looks.
+- A Snowy Bush
+- A Bare Bush
+
+### `90zi_rime.js`
+
+- Nobody has lived here for a long time.
+- **exit**: Not yet. Find a room first.
+- **exit**: It is getting dark. Find a room first.
+- Two cups on the table. The snow has got as far as the stairs.
+- **The Six Bells**: The chairs are up on the tables. One is not.
+- The bed is stripped. The kettle is packed. The coats are still here.
+- **The Mail Shed**: Shut, and frozen shut.
+- The light goes down the road.
+- **A Polished Sled**: It throws the lantern down the road as far as the woodpile.
+- **A Polished Sled**: A polished sled. You can see the lantern in it.
+- **Turn it to the guard**: It is already turned.
+- Left.
+- **Leave it where it is**: Not while they are still here.
+- Taken.
+- **Take it**: Not while they are still here.
+- **A Signpost**: SCHOOL, left. MAIL RAIL, right. Under it somebody has added: IF LOST, RING.
+- **A Woodpile**: Split pine, stacked for one winter.
+- **An Open Door**: Snow has built up against the outer face of it.
+- **A Cart**: Half packed. Somebody meant to come back for the other half.
+- **In The Water**: Willow strips and wool, coming apart.
+- **In The Water**: A winter frame. Willow strips and old wool, the size of a child.
+- Turn the next one over
+
+### `90zj_school.js`
+
+- the house with
+- A few crumbs.
+- Empty, and very clean.
+- It slides.
+- There is a right sock in the drawer. The heel is full of biscuit crumbs.
+- Crumbs in the heel. She read it over a biscuit.
+- You keep the wrapper. It is addressed to you at the same house.
+- **The Board**: {SCH.names.join('. ')}. Beside the names a child has drawn the teacher holding hands with a very tall man in a hat. Somebody has added a much shorter man in a much better hat.
+- **A Door**: A card on it: A ROOM TO SPEND THE NIGHT
+- **A Desk**: One desk has boot marks on the lid.
+- **A Desk**: A name is cut into the lid, very small, where she would not see.
+- Page by page.
+- **Dry the book**: It is dry.
+- **Her Desk**: The book is dry. No new snow.
+- **Her Desk**: No new snow. The book is still wet.
+- **Her Desk**: The book is dry. There is snow on the blotter.
+- **Her Desk**: Snow on the blotter, and on the book.
+- **The Last Evacuation Book**: Southern landing, last day. Crossed: Brin, Juna, Marit, Odo, Sannet, Teal. Schoolmistress: gone back for the class register. Landing closed.
+- The draught stops.
+- **Fit a strip of felt in the crack**: It holds.
+- **The Seventh Window**: A strip of felt in the crack. It holds.
+- **The Seventh Window**: The catch is a hand's width past her fingers. Snow comes in at the crack.
+- **Chalk Footprints**: Seven rows. Six in small feet. The seventh is a bigger shoe.
+- **The Last Row**: A bigger shoe. Beside it: IN A FIRE YOU MAY STAND ON THE DESKS.
+- **The Stove**: Iron. The kindling in the box is cut small and dry.
+- **The Kindling Box**: Cut small and dry. Enough for one more morning.
+- **The Boot Shelf**: A long shelf for boots. The smallest pair is stuffed with paper to keep its shape.
+- **The Pegs**: Numbered pegs. Six have a second hook, lower down.
+- **A Drying Rack**: Six pairs of stockings. Dry.
+- **A Notice**: THE VEY CHILDREN HAVE SHED THEIR WINTER FRAMES. WOULD THE PARENTS WHO BORROWED THE DRYING ROOM PLEASE COME AND COLLECT THEM.
+- **A Table**: The ink has not quite dried.
+- **A Table**: Paper, a pen and a candle.
+- Not yet.
+- **A Cot**: Made, because somebody would have minded.
+- **A Cot**: Somebody has left it made.
+
+### `90zk_gate.js`
+
+- The ice has closed. You are back where you started.
+- It is a good one.
+- **Throw a pinecone**: Three pieces is enough.
+- **The Wolfgate**: Two stone wolves. A wall of loose snow hangs over the Wolfgate.
+- **The Snow**: A wall of loose snow hangs over the Wolfgate. It has been about to land for two hundred and forty years.
+- **The Orange Seam**: Thin and orange, low in the sky. It only looks close.
+- **Throw a pinecone**: Three pieces is enough.
+- **The Gap**: A little less of it than there was.
+- **A Tunnel**: Somebody has already tried to dig a tunnel. The last six feet contain a shovel, beautifully preserved.
+- **The Freight Tube**: Empty brass. It knocks on its brackets, and something knocks back.
+- **The Freight Tube**: The hatch for sending. Empty brass, and it knocks, and something knocks back.
+- Somebody's lunch, once. And two potions.
+- **Look under the sacks**: Nothing else.
+- **A Mail Truck**: The upper trail follows the old iron mail rail. This is as far as the last truck got.
+- **A Signpost**: FROSTBELL MONASTERY, down. Follow the tube.
+
+### `90zl_bell.js`
+
+- **exit**: Locked. A brass plate says POST, and to ring.
+- **exit**: The minute is not over.
+- **The novice**: A novice, one hand up for a rope that is not there.
+- A voice in the crowd
+- The gate! It only opens a finger!
+- Don't push. Don't push.
+- Leave the shutters. The snow gets in.
+- Brothers. The aisle.
+- She does not pull.
+- She takes it.
+- A woman on the roof
+- One at a time. It's a shed, not a road.
+- A man on the roof
+- Pass her up. I have her.
+- Snow comes in, and air.
+- **Prop the shutter open**: Not now.
+- **A Shutter**: Open. Snow is coming in.
+- **A Shutter**: Barred on the inside. It opens onto the roof of the postal shed.
+- **The Bell Rope**: Whole, and in her hand.
+- **The Bell Rope**: Cut. The loose end leads down through a hole in the choir floor.
+- You hold it out to her.
+- **Give her the rope**: There is no rope yet.
+- You take it out of her hand.
+- **Ring it yourself**: There is no rope yet.
+- **The Bell**: Green in the folds and bright where the clapper lands.
+- **The Gate, Below**: It opens a finger's width a turn. Nobody made it for a crowd.
+- **The Lower Dormitory**: Dark down there. Nobody has woken them.
+- **The Lower Dormitory**: Forty beds, and the blankets thrown back.
+- **A Stone**: LOST AT THE GATE. Annet Hale. Brother Ossel. Corwen Dray. Dalla Marsh. Emmet Marsh. Garrow Tull. Isa Fell. Old Mabry. Sister Wend.
+- **A Door**: DISPATCH. The brass tube goes in over it.
+- **A Candle Stand**: Lit. All of them, for once.
+- **A Candle Stand**: Burned down to the iron.
+- **The Knife**: On the sill, handle outward.
+
+### `90zm_dispatch.js`
+
+- On the wall a hooded keeper holds the sun in both hands. Someone has gone to considerable trouble to remove his name.
+- He's had no name since before my time. We dust round where it was.
+- The circle behind his head is a dial. It takes you longer than it should.
+- A parcel lies in the tray for a travelling witness. A little brass seal hangs on a cord around it.
+- The glass keeps the last hand that used a seal. It's how we check a signature.
+- Linn fits the seal to the frame. The mirror shows the hand that last used it. Across the palm runs a scar like yours.
+- The old glass repeats the hand's last action. You angle your palm to meet it.
+- The mirror hand lowers first. It has gone on to sign something.
+- Across the top of the frame are the words REPLACEMENT SEAL. The seal was waiting here for its owner when the dial broke.
+- She points to the print left on the waybill. Twelve fine strokes make a circle round your thumb.
+- You sign before it occurs to you to look.
+- On the front, in an impatient hand, is your name.
+- **A Picture**: A hooded keeper, holding the sun in both hands. Where his name was, the plaster is a newer white.
+- **The Dispatch Mirror**: REPLACEMENT SEAL. Cut in the last autumn of the old calendar.
+- **A Tray**: TRAVELLING WITNESS. Empty now.
+- **Pigeonholes**: Letters, squared off and sorted. The last collection was two hundred and forty years ago.
+- **A Desk**: The waybill. Received by: .
+- **A Desk**: Frostbell dispatch. One parcel, with seal. For a travelling witness, to be called for. Received by:
+
+### `90zn_north.js`
+
+- **FL.fbrope**: New rope. Two pairs of small hands have been at it.
+- **d**: Propped shut with a chair. Its hinges have gone south.
+- **d**: DISPATCH. The brass tube goes in over it.
+- Addressed to you, at the house with the painted doors. Nell's hand.
+- A little brass seal on a cord
+- A replacement. It waited here for you.
+- Your name on the front. Still wrapped.
+
+## The journal (93)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -694,7 +872,25 @@ None of this is voiced.
 - The Hour-Stone has gone north, to Frostbell. The watchman by the well wants a word.
 - Chapter One is done. The well has opened. Finish your errands.
 
-## Cards: the big words across the screen (92)
+### `90zg_post.js`
+
+- Go over the edge of the well.
+- Follow the yellow mittens.
+- Rimehollow. Find a room for the night.
+- Take the mail rail up to the Wolfgate.
+- The Wolfgate shuts a little with every step. Something is knocking under Frostbell.
+- Frostbell. Her rope is cut.
+- Open the shutters. Hold the aisle. Let her ring it.
+- Sign for it.
+- The marked door home stays open.
+- Chapter One is done. The Hour-Stone has gone north, and so have you.
+
+### `90zj_school.js`
+
+- One of the return drawers at the sorting house still opens on the well side. There may be an answer.
+- A pair, and a spare left.
+
+## Cards: the big words across the screen (101)
 
 
 ### `30_world.js`
@@ -843,7 +1039,34 @@ None of this is voiced.
 - FROSTBELL
 - The place of posting
 
-## Notes and refusals: the small words the game says (203)
+### `90zg_post.js`
+
+- THE WRONG SIDE OF WINTER
+
+### `90zi_rime.js`
+
+- RIMEHOLLOW
+
+### `90zj_school.js`
+
+- MORNING
+- {String(Math.floor(m/60)).padStart(2,'0')}:{String(m%60).padStart(2,'0')}
+
+### `90zk_gate.js`
+
+- THE WOLFGATE
+
+### `90zl_bell.js`
+
+- THE BELL PRIOR
+- One minute, two hundred and forty years
+
+### `90zm_dispatch.js`
+
+- THE WRONG SIDE OF WINTER
+- The end of the chapter
+
+## Notes and refusals: the small words the game says (228)
 
 
 ### `40_time.js`
@@ -1136,13 +1359,56 @@ None of this is voiced.
 - **A GINGER CAKE**: From Nell, in two halves. For the road north.
 - **NOT YET**: The way north comes with Chapter Two.
 
+### `90zg_post.js`
+
+- Not while someone is hurt.
+
+### `90zi_rime.js`
+
+- DAZZLED
+- DAZZLED
+- DAZZLED
+- **THE ROAD BY THE GATE**: It stays lit.
+- **TAKEN**: Polished Sled
+
+### `90zj_school.js`
+
+- **A RIGHT SOCK**: From Nell. You now have a pair, and a spare left.
+- **KEPT**: A biscuit wrapper. Your address, in Nell's hand.
+
+### `90zk_gate.js`
+
+- **FOUND**: 2 potions, wrapped in a porter's scarf
+
+### `90zl_bell.js`
+
+- CUT
+- the minute stands him up
+- kneeling
+- THE KNIFE!
+- BARRED
+- THE BAR!
+- he is down
+- STAYED
+- ON HIS KNEES
+- STAYED
+- STAYED
+- a new rope
+- ONE
+- TWO
+- THREE
+
+### `90zm_dispatch.js`
+
+- **KEPT**: A little brass seal, and a parcel. Still wrapped.
+
 ### `95_input.js`
 
 - {nx.name} leads the way.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (158)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (162)
 
 
 ### `20_data.js`
@@ -1323,3 +1589,13 @@ None of this is voiced.
 ### `90zb_toll.js`: The toll road (C04.1)
 
 - **The rock stack**: Rocks, paid in place of gold. Their weight holds his shield up.
+
+### `90zi_rime.js`
+
+- **Winter Wolf**: It knows exactly how far the light will ever reach.
+- **Polished Sled**: +1 defense on your back, and every step costs a little less time. It was doing a job.
+
+### `90zl_bell.js`
+
+- **The Bell Prior**: THE BELL PRIOR. Two hundred and forty years inside this broken piece of the evacuation, cutting each new rope before the alarm.
+- **A Stone Attendant**: A brother who knelt too long. He gets up when the Prior calls.

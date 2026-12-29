@@ -1669,6 +1669,238 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Quit to title
 - ▸ *He says:* Keep playing
 
+`90zg_post.js:48 tockHint`
+
+- **Inch**: Our big job: {stepText(QUESTS.north.st[Q('north')])}
+- **Inch**: Press J for the journal, I for the party, M for the map.
+
+`90zg_post.js:136 pstDown`
+
+- **?**: A king ought to have two buckets. One looks as if we're short.
+- **?**: He spills the one. Two, and he spills on both sides.
+- **?**: One is a bucket. Two is a procession.
+- *Three rungs down the well it is still warm enough to hear the argument over whether a king ought to have two buckets.*
+- *Four rungs down, snow falls up your sleeve.*
+- **Inch**: It has a letter slot. In a well.
+
+`90zg_post.js:146 pstArrive`
+
+- *Through one of the iron doors you can see the sole of Nell's boot.*
+- **Nell**: I was watching the well.
+- **Tess Ratchet**: Chalk. Mark your side, I'll mark mine. Then we both know it's the same door.
+- **Nell**: It opens. Wipe your feet when you use it.
+- *You can get home.*
+
+`90zg_post.js:161 loadMap`
+
+- **Nell** *(in passing)*: Shut that. You're letting the north in.
+- **Tess Ratchet** *(in passing)*: The marks match. I look when I wind.
+
+`90zg_post.js:163 q.talk`
+
+- **Nell**: Did it fit?
+- ▸ *He says:* It had biscuit in it.
+- **Nell**: That was packing.
+
+`90zh_hush.js:59 talk`
+
+- *It looks at your hands. No mittens. It loses interest.*
+
+`90zh_hush.js:67`
+
+- **Inch** *(a note on screen)*: A yellow mitten. There is the next one.
+- *You follow them through several hundred yards of fog before you realise that the mittens are getting smaller.*
+- **Inch** *(in passing)*: That one wouldn't fit a thumb.
+- **Inch**: I'd ask for them back. They're asleep.
+
+`90zi_rime.js:83 talk`
+
+- *Still, with a lantern as high as his shoulder. The light ends at the same place every night.*
+- *It is not looking at you.*
+
+`90zi_rime.js:86 rhArrive`
+
+- **Inch** *(a note on screen)*: They keep just outside his lantern. That sled is polished.
+- *A wolf slips past the guard on his blind side. It knows exactly how far the light will ever reach.*
+
+`90zi_rime.js:100 rhPack`
+
+- **Inch** *(a note on screen)*: Three more, by the woodpile. They were waiting where the light stops.
+
+`90zi_rime.js:120 f`
+
+- **Inch**: It'll still be shining when we come back this way.
+- **Inch**: It was doing a job there.
+
+`90zi_rime.js:145 rhYard`
+
+- *You are waist-deep before anyone can stop you.*
+- *The first one comes apart in your arms. Willow strips. Old wool. A little tin whale sewn inside a collar.*
+- *Willow and wool. Nobody is in it.*
+- **?**: There are five more.
+- **Inch**: Come out of the water. There's a stove.
+- *You see the children first. Half a dozen little bodies drifting face down in the flooded schoolyard.*
+- **Inch**: Wait.
+
+`90zj_school.js:59 onLoad`
+
+- **Inch**: Six names. Seven rows of feet.
+- *In the morning there is no new snow on her desk.*
+
+`90zj_school.js:70 talk`
+
+- *Stone, on her toes. The class register is under her other arm.*
+
+`90zj_school.js:78 schDone`
+
+- *You dry the book. Where she had been trying to shut the window, you fit a strip of felt into the crack.*
+
+`90zj_school.js:91 schStay`
+
+- *Inch has never seen a person write a letter they have no intention of sending.*
+- **Inch**: What do you put at the top if you don't know who it's for?
+- ▸ *He says:* Usually I know that bit.
+- *You look at your hand. It is the first ordinary fact about your old life you have remembered.*
+- *You write to Nell instead. You describe the school, the fox and the fact that she has given you two left socks. You leave out the part about the water.*
+- *On the outside you write the only address you know by heart.*
+- *Nell, the house with the painted doors, Tumbledown.*
+
+`90zk_gate.js:70`
+
+- *Through a gap beneath the snow you can see a thin orange seam in the sky. It looks close enough to reach by supper.*
+- *Below the gate the empty brass freight tube is knocking against its brackets. Every knock is answered under the floor of Frostbell Monastery.*
+
+`90zk_gate.js:72 wgStepLine`
+
+- **Inch**: It shuts a little for every step. Whoever dug kept on until it shut on the shovel.
+
+`90zk_gate.js:78 wgCone`
+
+- *It passes under the first shelf. At the second, it comes back out in three pieces.*
+- **Inch**: It went in as one.
+
+`90zl_bell.js:78 talk`
+
+- *Still kneeling.*
+- **The Bell Prior**: Nine, standing.
+- *Not stopping.*
+
+`90zl_bell.js:103 fbMinute`
+
+- *People run toward a gate that can open only a finger's width in a single turn. The nine nearest the front go down.*
+- *Everything draws back in a rush. The novice has her rope again.*
+
+`90zl_bell.js:108 fbTalk`
+
+- **The Bell Prior**: So I cut the rope. She gets another. I cut that.
+- **The Bell Prior**: That bell killed nine people.
+- **The Bell Prior**: So I cut the rope. She gets another. I cut that.
+- *He thinks he has saved nine people. Without the alarm, the families in the lower dormitory never leave.*
+- ▸ *He says:* And the lower dormitory?
+- **The Bell Prior**: The dormitory is not at the gate. I count the gate. Nine, standing.
+
+`90zl_bell.js:122 fbPriorAi`
+
+- **Inch** *(a note on screen)*: He'll cut it next turn. Hit him, or shove him off it.
+
+`90zl_bell.js:126 fbMonkAi`
+
+- **Inch** *(a note on screen)*: He'll bar it next turn. Hit him first.
+
+`90zl_bell.js:131 hurtMon`
+
+- **Inch** *(a note on screen)*: He'll be up again in five turns. The minute sees to that. Go to her.
+
+`90zl_bell.js:138 fbProp`
+
+- **Inch** *(a note on screen)*: All four. Now the bell, and it isn't yours.
+
+`90zl_bell.js:143 fbBeat`
+
+- **Inch** *(a note on screen)*: The school had seven windows. This aisle has shutters.
+- **Inch** *(a note on screen)*: Wait beside her. Give her your turn.
+
+`90zl_bell.js:151 fbRing`
+
+- **The Bell Prior**: Nine. Now you have counted them too.
+- **Inch** *(a note on screen)*: It went back. Ringing it first is the part he is right about.
+
+`90zl_bell.js:157 fbGive`
+
+- **Inch** *(a note on screen)*: Stay by her and Wait. Three pulls.
+
+`90zl_bell.js:158 fbLinnTalk`
+
+- *She is watching the rope.*
+- **novice**: Not you. You don't know the count.
+- ▸ *He says:* Give her the rope
+- ▸ *He says:* Ring it myself
+- ▸ *He says:* Leave it
+- **Inch** *(a note on screen)*: Stay by her and Wait. Three pulls.
+- **novice**: Now.
+  - or: Not yet. Get them open.
+- *You take it out of her hand.*
+
+`90zl_bell.js:183 fbWin`
+
+- **The Bell Prior**: Who are they?
+- **novice**: The lower dormitory.
+- **The Bell Prior**: I never counted downstairs.
+- *He puts the knife on the sill, handle outward.*
+- *The last child puts a boot through a roof tile. You catch him by the belt.*
+- **fbkid**: My boot's gone in the shed.
+
+`90zl_bell.js:189 fbAfter`
+
+- *Outside the echo the nine names are still on the stone.*
+- *But in the present, the novice finally takes her first breath in two hundred and forty years.*
+- *Her name is Linn. She puts a hand to the cut rope.*
+- **The novice**: I've been holding the other end.
+- **The novice**: It jammed on my last pull. Everyone else stopped where they stood. I stopped where the rope was.
+- **The novice**: They're still on the stone.
+- *The stone by the stairs. Nine lines.*
+- ▸ *He says:* The dormitory got out.
+- **Linn**: I know. I heard them go.
+
+`90zl_bell.js:201`
+
+- *A young woman in a novice's coat has worn a bright place in the floor with the toe of her shoe.*
+- **Inch**: Pulled tight, here. Listen for the pipe.
+
+`90zm_dispatch.js:44 talk`
+
+- *She is dusting round the place where his name was.*
+  - or: She is waiting by the glass.
+
+`90zm_dispatch.js:79 dspScene`
+
+- **Sister Ashlow**: That isn't a halo behind him. It's a dial.
+- *The glass is empty where it was.*
+- ▸ *He says:* He was in a hurry.
+- **Linn**: Witnesses always were.
+
+`90zm_dispatch.js:93 dspNamed`
+
+- **Inch**: I'm not going to say it first.
+
+`90zn_north.js:5 talk`
+
+- **Linn**: Two students. One can keep a count. The other is keen.
+- **Linn**: Six addresses. They cost a hinge each.
+- **Linn**: One of the names is on the maker's plate of a ferry. I had ridden on it.
+- *She is counting. She holds up a finger.*
+- *Keen.*
+
+`90zn_north.js:12`
+
+- **A bell student** *(in passing)*: Is it one pull for supper, or two?
+- **A bell student** *(in passing)*: We're not to touch a rope till we can do it asleep.
+- **?**: Polish. I always said polish was structural.
+- **?**: A gate that opens a finger a turn. Somebody was proud of that.
+- **?**: I'd have gone in too.
+- **?**: Mm. Mind the bell.
+- **?**: I'd put a stool under her heels, if it helped.
+
 `95_input.js:48 catchWisp`
 
 - **Inch**: Got one! Poor thing. It's fine, Tinwhistle will let it go after. Probably.
