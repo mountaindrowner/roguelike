@@ -84,7 +84,7 @@ const flipOf=e=>e.face<0&&!e._ns;
 // the frame of each attack clip on which the blow lands, read off the art by eye
 const PX_HIT={fighter:{s:3,n:7,e:1,se:3,ne:5},hero_archer:{s:7,n:6,e:6,se:5,ne:5},hero_thief:{s:3,n:4,e:3,se:2,ne:4},hero_mage:{s:3,n:4,e:3,se:3,ne:6},
   rat:{se:7,ne:6},bat:{se:2,ne:1},slime:{se:6,ne:6},mslime:{se:6,ne:6},spore:{se:3,ne:3},skel:{se:7,ne:7},wolf:{se:4,ne:6},bandit:{se:4,ne:4},slinger:{se:6,ne:7},snag:{se:5,ne:7},knight:{se:7,ne:7},baron:{se:5,ne:7},
-  rotmother:{se:5,ne:5},spitrat:{s:6,n:7,se:5,ne:5},spider:{s:7,n:7,se:7,ne:6},roach:{s:5,n:5,se:5,ne:5},ratpiper:{s:5,n:6,se:5,ne:5},ratking:{s:7,n:7,se:7,ne:7},imp:{se:5,ne:6},mimic:{se:1,ne:1},archer:{se:7,ne:7},bear:{se:7,ne:7},cartgirl:{se:4,e:4},brassfist:{se:4,e:4}};
+  rotmother:{se:5,ne:5},spitrat:{s:6,n:7,se:5,ne:5},spider:{s:7,n:7,se:7,ne:6},roach:{s:5,n:5,se:5,ne:5},ratpiper:{s:5,n:6,se:5,ne:5},ratking:{s:7,n:7,se:7,ne:7},imp:{se:5,ne:6},mimic:{se:1,ne:1},archer:{se:7,ne:7},bear:{se:7,ne:7},cartgirl:{se:4,e:4},brassfist:{se:4,e:4},linn:{se:7,ne:7},prior:{se:7,ne:7},stonemonk:{se:6,ne:6}};
 // the frame an entity shows now: its attack, its walk while it moves, a fidget, or standing
 function pxFrame(e,id){const C=pxGet(id);if(!C)return null;
   const dd=e._prx===undefined?0:Math.abs(e.rx-e._prx)+Math.abs(e.ry-e._pry);e._prx=e.rx;e._pry=e.ry;

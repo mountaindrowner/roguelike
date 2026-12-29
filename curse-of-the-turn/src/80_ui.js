@@ -86,7 +86,7 @@ function infoHtml(ref,pin){let h='',acts='';const close=pin?'<button class="x" i
   else if(ref.t==='prop'){const o=ref.o,f=FL[o.kind]||{n:'?',d:'',acts:[]};const d=cheb(P.x,P.y,o.tx,o.ty),desc=typeof f.d==='function'?f.d(o):f.d;h='<b>'+f.n+'</b>'+close+'<div class="flav">'+desc+'</div>';
     if(o.used||o.freed)h+='<div class="dim">You have already done what you can here. (It may renew after you sleep.)</div>';
     else if(pin){const av=f.acts.map((a,k)=>[a,k]).filter(([a])=>!a.h||a.h.includes(H.id));const others=f.acts.filter(a=>a.h&&!a.h.includes(H.id));
-      for(const[a,k]of av)acts+='<button class="act '+a.r+'" data-a="'+k+'">'+a.n+' <small>'+(a.r==='safe'?'safe':'risky')+(a.h?' · '+H.cls:'')+'</small></button>';
+      for(const[a,k]of av)acts+='<button class="act '+a.r+'" data-a="'+k+'">'+a.n+' <small>'+(a.w||(a.r==='safe'?'safe':'risky'))+(a.h?' · '+H.cls:'')+'</small></button>';
       if(acts&&d>1)acts='<div class="dim">Clicking an option walks you there.</div>'+acts;
       if(others.length){const who=others.map(a=>a.n.toLowerCase()+' ('+a.h.map(id=>JOBS[id]?JOBS[id].n:HD(id).cls).join('/')+')');const inParty=others.some(a=>a.h.some(id=>party.some(q=>hdOf(q).id===id&&q!==P)));acts+='<div class="dim">Other heroes could: '+who.join(', ')+'.'+(inParty?' Switch leader with Tab.':'')+'</div>'}}
     else if(f.acts.some(a=>!a.h||a.h.includes(H.id)))h+='<div class="dim">Click to interact.</div>'}
@@ -100,8 +100,8 @@ function showInfo(ref,pin,sx,sy){const e=$('info');pinned=pin?ref:null;e.innerHT
     e.querySelectorAll('[data-tock]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();hideInfo();tockHint()});if(ref.t==='prop')SFX.info()}}
 function hideInfo(){$('info').style.display='none';pinned=null}
 // click-to-travel: one normal turn per step, stopping the moment something shows up
-function startTravel(x,y,o,npc){travel={x,y,o,npc,seen:mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length,t:0}}
-function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o){turnTo(P,tr.o.tx-P.x,tr.o.ty-P.y);showInfo({t:'prop',o:tr.o},true)}if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);if(tr.door){lastAct=0;act(0,-1)}return}
+function startTravel(x,y,o,npc){travel={x,y,o,npc,seen:mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length,t:0,combat:combat&&(o||npc)?1:0,hp:P.hp}}// in a fight he will still walk to a thing he is told to use, until something hits him
+function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(tr.combat&&P.hp<tr.hp){travel=null;return}if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o){turnTo(P,tr.o.tx-P.x,tr.o.ty-P.y);showInfo({t:'prop',o:tr.o},true)}if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);if(tr.door){lastAct=0;act(0,-1)}return}
   const nowSeen=mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length;if(nowSeen>tr.seen||combat&&!tr.combat){travel=null;if(combat)log('You stop: battle!','#ffd080');return}
   const d=bfs(tr.x,tr.y);let best=null,bv=d[P.y][P.x];for(const[dx,dy]of D4){const x=P.x+dx,y=P.y+dy;const it=itemAt(x,y);if(inb(x,y)&&d[y][x]<bv&&!monAt(x,y)&&(!npcAt(x,y)||cartInWay(npcAt(x,y)))&&!(it&&it.k==='hole'&&(x!==tr.x||y!==tr.y))){bv=d[y][x];best=[dx,dy]}}
   if(!best){travel=null;return}lastAct=0;const ex=exits.find(e=>e.x===P.x+best[0]&&e.y===P.y+best[1]);if(ex&&!(tr.x===ex.x&&tr.y===ex.y)){travel=null;return}if(!act(best[0],best[1]))travel=null}
