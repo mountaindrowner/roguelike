@@ -74,6 +74,12 @@ h2{margin:0 0 6px;font-size:28px;letter-spacing:2px}
 #pad{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:5px}
 #pad button{font:inherit;font-size:22px;background:rgba(40,28,20,.8);color:var(--ink);border:2px solid #5a4028;border-radius:10px}
 #pad button:active{background:#5a4028}
+body:not(.canturn) .turnb{visibility:hidden}
+#turner{position:fixed;top:var(--mmt,60px);right:calc(var(--mmw,100px) + 6px);display:flex;flex-direction:column;gap:4px;z-index:5}
+#turner button{position:relative;width:30px;height:30px;display:grid;place-items:center;font-size:16px;cursor:pointer;color:var(--ink);background:none;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round;image-rendering:pixelated}
+#turner button:hover{border-image-source:var(--sockon)}#turner button i{position:absolute;right:2px;bottom:0;font:700 9px var(--mono);color:var(--dim);font-style:normal}
+body:has(#title.on) #turner,body:has(#create.on) #turner,body.talking #turner,body.serving #turner{display:none}
+@media (pointer:coarse){#turner{display:none}}
 @media (pointer:coarse){#pad{display:grid}#log{bottom:205px;width:90vw}#perkbar{bottom:205px;max-width:90vw}}
 @media (max-width:620px){#hud{gap:4px;padding-left:6px;padding-right:6px}#res small{display:none}#res{padding:5px 7px}#flr b{letter-spacing:0}#log{font-size:12px}#flr small{display:block;max-width:30vw;white-space:normal}#hpP{min-width:128px}.stats{gap:7px;font-size:12px}#flr b{font-size:14px}#res{font-size:14px;gap:6px}#combo{top:96px}}
 #mute{position:fixed;left:10px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));font:inherit;font-size:12px;background:var(--panel);color:var(--dim);border:1px solid #3a2a1e;border-radius:4px;padding:3px 7px;cursor:pointer;z-index:1}
@@ -586,8 +592,9 @@ body:has(#end.on) :is(#cv,#gv){filter:grayscale(.9) brightness(.55) contrast(1.1
 <div id="big"></div>
 <div id="log"></div>
 <div id="saved">✔ saved</div>
-<div id="pad"><button data-k="w">🧪</button><button data-k="u">▲</button><button data-k="j">📜</button><button data-k="l">◀</button><button data-k="z">⏳</button><button data-k="r">▶</button><span></span><button data-k="d">▼</button><span></span></div>
+<div id="pad"><button data-k="w">🧪</button><button data-k="u">▲</button><button data-k="j">📜</button><button data-k="l">◀</button><button data-k="z">⏳</button><button data-k="r">▶</button><button data-turn="-1" class="turnb" title="Turn the view">↺</button><button data-k="d">▼</button><button data-turn="1" class="turnb" title="Turn the view">↻</button></div>
 <button id="mute">sound: on</button>
+<div id="turner"><button data-turn="-1" class="turnb" title="Turn the view left (R)">↺<i>R</i></button><button data-turn="1" class="turnb" title="Turn the view right (E)">↻<i>E</i></button></div>
 <div id="dock"><button data-d="journal" title="Journal (J)">📜<i>J</i></button><button data-d="party" title="Party (I)">🎒<i>I</i></button><button data-d="jobs" title="Jobs (K)">⚔<i>K</i></button><button data-d="map" title="Map (M)">🗺<i>M</i></button><button data-d="sound" title="Sound">🔊</button><button data-d="menu" title="Menu (Esc)">☰</button></div>
 <div id="abil" style="display:none"></div><div id="tip"></div><div id="info"></div><div id="tprompt"></div>
 <div id="dlg"><canvas id="dlgP" width="96" height="96"></canvas><div style="flex:1;min-width:0"><div id="dlgN"></div><div id="dlgT"></div><div id="dlgO"></div></div></div>

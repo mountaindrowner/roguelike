@@ -17,17 +17,22 @@ const c3Rel=y=>(y-C3.ty)*C3.k,c3S=y=>C3.F/(C3.D-c3Rel(y)*C3.cp);
 function c3Y(y){const r=c3Rel(y);return C3.cy+C3.F*r*C3.sp/(C3.D-r*C3.cp)}
 const c3X=(x,y)=>C3.cx+(x-C3.tx)*c3S(y);
 // screen -> the ground point under it
-function c3Inv(X,Y){const d=Y-C3.cy,r=d*C3.D/(C3.F*C3.sp+d*C3.cp),s=C3.F/(C3.D-r*C3.cp);return[C3.tx+(X-C3.cx)/s,C3.ty+r/C3.k]}
+function c3Inv(X,Y){const v=c3InvV(X,Y);return C3.a?trnW(v[0],v[1]):v}
+function c3InvV(X,Y){const d=Y-C3.cy,r=d*C3.D/(C3.F*C3.sp+d*C3.cp),s=C3.F/(C3.D-r*C3.cp);return[C3.tx+(X-C3.cx)/s,C3.ty+r/C3.k]}
 // world -> screen for anything (labels, numbers, coins): treated as lying on the ground where it is
-function w2s(x,y){return C3.active?[c3X(x,y),c3Y(y)]:[x*SC+offX,y*SC+offY]}
+// (h: how much of y is height above the ground rather than distance; only a turned view needs to be told)
+function w2s(x,y,h){if(C3.active&&C3.a){const v=trnV(x,y+(h||0));return[c3X(v[0],v[1]),c3Y(v[1])-(h||0)*c3S(v[1])]}return C3.active?[c3X(x,y),c3Y(y)]:[x*SC+offX,y*SC+offY]}
 // how much world the lens sees around its target: the camera clamp and the layer size come from this
-function c3Extent(){const[xl,yt]=c3Inv(0,0),[xb,yb]=c3Inv(0,ch);return{hwT:C3.tx-xl,hwB:C3.tx-xb,dyT:C3.ty-yt,dyB:yb-C3.ty}}
+function c3Extent(){const[xl,yt]=c3InvV(0,0),[xb,yb]=c3InvV(0,ch);return{hwT:C3.tx-xl,hwB:C3.tx-xb,dyT:C3.ty-yt,dyB:yb-C3.ty}}
 
 // ---- a frame: each world layer is drawn into its own canvas, then everything is composed onto the screen ----
 let c3SC=0,c3OX=0,c3OY=0;
 function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
   const[xl,yt]=c3Inv(0,0),[xr]=c3Inv(cw,0),[,yb]=c3Inv(0,ch),m=TW*2;
   C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);C3.bw=Math.min(cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(ch,Math.ceil(yb-yt+WH+m*2));
+  // turned, the piece of world in view is a tilted wedge: take the box round its four corners
+  if(C3.a){const Q=[[0,0],[cw,0],[0,ch],[cw,ch]].map(q=>c3Inv(q[0],q[1])),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),e=WH+m,x0=Math.max(-2*e,Math.min(...X)-m),y0=Math.max(-e,Math.min(...Y)-WH-m);C3.bx=Math.floor(x0);C3.by=Math.floor(y0);
+    C3.bw=Math.max(8,Math.min(4096,Math.ceil(Math.min(MW*TW+2*e,Math.max(...X)+m)-x0)));C3.bh=Math.max(8,Math.min(4096,Math.ceil(Math.min(MH*TH+e,Math.max(...Y)+m)-y0)))}
   // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
   c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
   C3.main=ctx;c3Pad('G',true);ctx.fillStyle=cur.indoor||cur.dark?'#07050a':'#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
@@ -52,27 +57,27 @@ function c3Cut(k,gradeFn){const id=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.global
   if(k==='A'){c3Pad('D',true);const c=ctx.canvas;id();ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);gradeFn(0,0,c.width,c.height);ctx.setTransform(1,0,0,1,-C3.bx,-C3.by);return}
   if(k==='D'){c3Pad('L',true);return}
   if(k==='L'){c3Pad(null);id();if(typeof c3Shafts==='function')c3Shafts();if(rmReady())rmBeams();
-    ctx.globalCompositeOperation='multiply';c3Proj('D',true,4);ctx.globalCompositeOperation='lighter';c3Proj('L',true,3);
+    ctx.globalCompositeOperation='multiply';c3Proj('D',true,4);trnTop();ctx.globalCompositeOperation='lighter';c3Proj('L',true,3);
     if(C3.sg&&C3.sg.length){const im=glowOf('255,190,110');for(const[X,Y,a,s]of C3.sg){const w=16*s;ctx.globalAlpha=a;ctx.drawImage(im,X-w/2,Y-w/2,w,w)}C3.sg.length=0}
     id();c3Air()}}
 // ---- small things in the air or on the ground, drawn straight onto the screen ----
 // While C3.air is on, whatever is drawn on the screen's own pen in world coordinates is put through the lens: a sprite or a
 // box at its foot, a line or a shape point by point. The code that draws them need not know.
-const c3At=(x,y)=>{const s=c3S(y),k=Math.max(.05,(c3Y(y+1)-c3Y(y-1))/2);return[s,k,c3X(x,y)-x*s,c3Y(y)-y*k]};
+const c3At=(x,y)=>{if(C3.a)return C3.up||trnJ(x,y);const s=c3S(y),k=Math.max(.05,(c3Y(y+1)-c3Y(y-1))/2);return[s,k,c3X(x,y)-x*s,c3Y(y)-y*k]};
 function c3Air(){C3.air=true;const g=ctx;if(g.airy)return;g.airy=1;let last=null;
-  const thru=(o,a,x,y,f,flat)=>{const N=o.getTransform(),wx=N.a*x+N.c*y+N.e,wy=N.b*x+N.d*y+N.f,P=last=c3At(wx,wy);
+  const thru=(o,a,x,y,f,flat)=>{const N=o.getTransform(),wx=N.a*x+N.c*y+N.e,wy=N.b*x+N.d*y+N.f,P=last=c3At(wx,wy);if(C3.a){o.setTransform(P[0]*N.a+P[2]*N.b,P[1]*N.a+P[3]*N.b,P[0]*N.c+P[2]*N.d,P[1]*N.c+P[3]*N.d,P[0]*N.e+P[2]*N.f+P[4],P[1]*N.e+P[3]*N.f+P[5]);const r=f.apply(o,a);o.setTransform(N);return r}
     // a box lying on the ground also leans, toward the middle of the view
     const q=flat?(wx-C3.tx)*(c3S(wy+1)-c3S(wy-1))/2:0;o.setTransform(P[0]*N.a+q*N.b,P[1]*N.b,P[0]*N.c+q*N.d,P[1]*N.d,P[0]*N.e+P[2]+q*(N.f-wy),P[1]*N.f+P[3]);const r=f.apply(o,a);o.setTransform(N);return r};
   const W=(k,at,flat)=>{const f=g[k];g[k]=function(...a){return C3.air?thru(this,a,...at(a),f,flat):f.apply(this,a)}};
   W('drawImage',a=>a.length>5?[a[5]+a[7]/2,a[6]+a[8]]:[a[1]+(a[3]||a[0].width)/2,a[2]+(a[4]||a[0].height)]);
   for(const k of['fillRect','strokeRect'])W(k,a=>[a[0]+a[2]/2,a[1]+a[3]/2],true);for(const k of['fillText','strokeText'])W(k,a=>[a[1],a[2]]);
   for(const k of['moveTo','lineTo','ellipse','arc'])W(k,a=>[a[0],a[1]]);
-  for(const k of['fill','stroke']){const f=g[k];g[k]=function(...a){if(!C3.air||!last)return f.apply(this,a);const N=this.getTransform(),P=last;this.setTransform(P[0]*N.a,P[1]*N.b,P[0]*N.c,P[1]*N.d,P[0]*N.e+P[2],P[1]*N.f+P[3]);f.apply(this,a);this.setTransform(N)}}}
+  for(const k of['fill','stroke']){const f=g[k];g[k]=function(...a){if(!C3.air||!last)return f.apply(this,a);const N=this.getTransform(),P=last;if(C3.a){this.setTransform(P[0]*N.a+P[2]*N.b,P[1]*N.a+P[3]*N.b,P[0]*N.c+P[2]*N.d,P[1]*N.c+P[3]*N.d,P[0]*N.e+P[2]*N.f+P[4],P[1]*N.e+P[3]*N.f+P[5]);f.apply(this,a);this.setTransform(N);return}this.setTransform(P[0]*N.a,P[1]*N.b,P[0]*N.c,P[1]*N.d,P[0]*N.e+P[2],P[1]*N.f+P[3]);f.apply(this,a);this.setTransform(N)}}}
 // everything that stands: drawn straight to the screen, each at its feet, at its own scale
 // Close to the lens, trees and houses are big enough to hide the hero. Anything big that stands in front of the hero and
 // covers them is drawn as usual, then what was under the hero's spot is laid back over it, soft-edged, so you see through.
-function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leader();if(!h)return null;const fy=FY(h.ry),s=c3S(fy);if(s<=0)return null;
-  const X=c3X(TX(h.rx),fy),Y=c3Y(fy),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
+function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leader();if(!h)return null;const v=trnV(TX(h.rx),FY(h.ry)),fy=v[1],s=c3S(fy);if(s<=0)return null;
+  const X=c3X(v[0],fy),Y=c3Y(fy),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
 function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]&&rect[1]<H.y+H.h&&H.y<rect[1]+rect[3];if(!ov){draw();return}
   const x=Math.max(0,H.cx-H.r),y=Math.max(0,H.cy-H.r),w=Math.min(cw,H.cx+H.r)-x,h=Math.min(ch,H.cy+H.r)-y;if(w<=0||h<=0){draw();return}
   if(GX.on){const l=gxGrab('peek',x,y,w,h);draw();gxSpot(l,x,y,H.cx,H.cy,H.r);return}
@@ -81,15 +86,15 @@ function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]
   g.fillStyle=gr;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';draw();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,0,0,w,h,x,y,w,h);ctx.restore()}
 function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const H=c3HeroSpot();
   // seeing the hero through something that hides them needs the standing things on a sheet of their own; that is rare, so only then
-  C3.sheet=!!H&&L.some(d=>{const fy=d[2]!=null?d[2]:d[0];if(!d[4]||fy<=H.fy+3)return false;const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return!!r&&r.sx<H.x+H.w&&H.x<r.sx+r.sw&&r.sy<H.y+H.h&&H.y<r.sy+r.sh}
-    if(fy>=H.fy+TH*9)return false;const s=c3S(fy);if(s<=0)return false;const r=d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s);return!!r&&r[0]<H.x+H.w&&H.x<r[0]+r[2]&&r[1]<H.y+H.h&&H.y<r[1]+r[3]});
+  C3.sheet=!!H&&L.some(d=>{const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0];if(!d[4]||fy<=H.fy+3)return false;const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return!!r&&r.sx<H.x+H.w&&H.x<r.sx+r.sw&&r.sy<H.y+H.h&&H.y<r.sy+r.sh}
+    if(fy>=H.fy+TH*9)return false;const s=c3S(fy);if(s<=0)return false;const r=v?d[4](s,c3X(v[0],fy)-A[0]*s,c3Y(fy)-A[1]*s):d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s);return!!r&&r[0]<H.x+H.w&&H.x<r[0]+r[2]&&r[1]<H.y+H.h&&H.y<r[1]+r[3]});
   if(C3.sheet)c3Pad('U');ctx.save();
-  for(const d of L){const fy=d[2]!=null?d[2]:d[0],s=c3S(fy),ox=C3.cx-C3.tx*s,oy=c3Y(fy)-fy*s;if(s<=0)continue;
+  for(const d of L){const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0],s=c3S(fy),ox=v?c3X(v[0],fy)-A[0]*s:C3.cx-C3.tx*s,oy=v?c3Y(fy)-A[1]*s:c3Y(fy)-fy*s;if(s<=0)continue;
     // what stands below the bottom edge is right against the lens, and drawn enormous: leave out whatever cannot be seen
     if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy)-(d[5]||96)*s>ch)continue}
     C3.vx0=-ox/s;C3.vx1=(cw-ox)/s;
     const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
-    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
+    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
       if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
       c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
@@ -123,7 +128,7 @@ function c3Side(b){const im=b._im||frameOf(b.img,b.x);if(!im)return;const S=side
   for(let i=N-1;i>=0;i--){const ya=fy+(yb-fy)*i/N,yc=fy+(yb-fy)*(i+1)/N,ym=(ya+yc)/2,s=c3S(ym),Xa=c3X(ex,ya),Xb=c3X(ex,yc),x0=Math.min(Xa,Xb),wd=Math.abs(Xb-Xa);if(wd<.3)continue;
     ctx.drawImage(tex,0,0,1,S.hv,Math.floor(x0),c3Y(ym)-S.hv*s,Math.ceil(wd)+1,S.hv*s)}}
 // lay a world layer onto the ground plane, one band of rows at a time: each band keeps its own width scale
-function c3Proj(k,smooth,step){if(GX.on){gxGround(k,smooth);return}const src=C3.cv[k];if(!src)return;step=step||1;ctx.imageSmoothingEnabled=!!smooth;
+function c3Proj(k,smooth,step){if(GX.on){gxGround(k,smooth);return}const src=C3.cv[k];if(!src)return;if(C3.a){trnLay(src,smooth,step);return}step=step||1;ctx.imageSmoothingEnabled=!!smooth;
   const by=C3.by,bx=C3.bx,bw=C3.bw;let r0=0,Y0=Math.round(c3Y(by));
   for(let r=0;r<C3.bh;r+=step){const r1=Math.min(C3.bh,r+step),Y1=Math.round(c3Y(by+r1));if(Y1<=Y0&&r1<C3.bh)continue;
     if(Y1>0&&Y0<ch&&Y1>Y0){const s=c3S(by+(r0+r1)/2);let xl=C3.tx-C3.cx/s,xr=C3.tx+(cw-C3.cx)/s;xl=Math.max(xl,bx);xr=Math.min(xr,bx+bw);
@@ -133,7 +138,7 @@ function c3Proj(k,smooth,step){if(GX.on){gxGround(k,smooth);return}const src=C3.
 // the end of the frame: the foliage right at the lens, and where everything clickable has landed
 function c3Compose(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';c3Foreground();
   // hits drawn in world layers stand where the ground under their feet lands
-  for(const h of hits)if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}
+  for(const h of hits)if(h.sx==null&&C3.a){const v=trnV(h.x+h.w/2,h.y+h.h),s=c3S(v[1]);h.sx=c3X(v[0],v[1])-h.w*s/2;h.sy=c3Y(v[1])-h.h*s;h.sw=h.w*s;h.sh=h.h*s}else if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}
   SC=c3SC;offX=c3OX;offY=c3OY}
 function c3End(){C3.active=false}
 // ---- the foreground: dark, soft foliage right in front of the lens, sliding past faster than the world ----
@@ -141,7 +146,7 @@ function c3End(){C3.active=false}
 const fgCache=new WeakMap();
 function fgOf(im){let c=fgCache.get(im);if(c)return c;c=document.createElement('canvas');const p=6;c.width=im.width+p*2;c.height=im.height+p*2;const g=c.getContext('2d');
   g.filter='blur(1.1px) brightness(.5) contrast(1.2)';g.drawImage(im,p,p);g.filter='none';g.globalCompositeOperation='source-atop';g.fillStyle='rgba(16,34,12,.72)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';fgCache.set(im,c);return c}
-function c3Foreground(){if(!trees.length||cur.indoor||cur.dark)return;if(cur.fore){cur.fore();return}const sB=c3S(c3Inv(0,ch)[1]),sF=sB*1.7,span=210;
+function c3Foreground(){if(!trees.length||cur.indoor||cur.dark)return;if(cur.fore){cur.fore();return}const sB=c3S(c3InvV(0,ch)[1]),sF=sB*1.7,span=210;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.globalAlpha=.92;
   const a=Math.floor((C3.tx-C3.cx/sF)/span)-1,b=Math.ceil((C3.tx+(cw-C3.cx)/sF)/span)+1;
   for(let i=a;i<=b;i++){const h=hash(i*13+7,cur.id.length*5+3);if(h<.35)continue;const t=trees[Math.floor(h*977)%trees.length],im=fgOf(t.img),wx=i*span+(h-.5)*120;

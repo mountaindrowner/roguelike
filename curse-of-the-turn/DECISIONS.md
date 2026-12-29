@@ -1009,3 +1009,15 @@ The user: "It should be almost like [Inch] has been decorating this statue for a
 - **Why the crown:** it is a piece of the Sun-Clock, the thing that stopped him. `STORY.md` later has a sliver of the old dial nudge a stopped guide along, so the same thing works on him. **Never explained**; the only hint is in what he sees if he looks at it: there are hours marked on the inside.
 - **The sounds are a tune.** Each boop is five soft layers (a round note that dips and springs back, a wooden tap, a puff of air, a low bump, a twinkle): C, E, then G with a chord. They come back down when he wakes. All made in code.
 - **Afterwards** there is a ring of torn moss where he stood, and the crown lying in it.
+
+## Turning the view (29 Dec 2026)
+
+The user: "the map can sometimes be complicated. Can we add a turn view... if my character's facing north and I turn everything right, he should still be facing north, but now I'm seeing the side of his face." Code: `src/90ba_turn.js`. Checked by `tools/check/turn_view.js`; any test can be played from another side with `TURN=1`, `2` or `3` in front.
+
+- **Quarter turns**, left with R and right with E, or the two round arrows (beside the small map; in the corners of the pad on a phone). The view swings round in under half a second. It costs no time in a fight.
+- **People face the way they face.** Turning shows another side of them, from the art they already have. Buildings, props and Knot walls are models and simply turn. Trees and plants stay flat pictures and always face us.
+- **Up is up.** Keys, the pad and swipes go the way they point on the screen. The small map turns too.
+- **Seen straight, always:** house interiors, the Hollow, and every scene. The view goes back by itself, and returns to the side he chose afterwards. New rooms with a painted front wall belong in this list.
+- **Everything new is behind `if(C3.a)`**, so the straight view costs and looks what it did.
+- **Anything drawn in the world must say where its feet are** when it is added: `trnAt(x, y, draw)`, or the seventh field of an entry in the draw list. Without that it lies on its side when the view turns.
+- **The night reaches the treetops at the edge of a map**, from every side. (This was wrong before the view could turn, too.)

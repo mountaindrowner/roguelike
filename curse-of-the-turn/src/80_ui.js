@@ -161,7 +161,7 @@ function drawBigMap(){const c=$('bigmap');const s=Math.max(3,Math.min(12,Math.fl
   for(const m of mons)if(!m.dead&&!m.obj&&vis[m.y][m.x]){g.fillStyle=g.shadowColor='#e0503a';g.fillRect(m.x*s+1,m.y*s+1,s-2,s-2)}
   g.font='bold '+Math.max(9,s*1.4)+'px monospace';g.textAlign='center';for(const e of exits){if(!seen[e.y][e.x])continue}
   for(const h of alive()){g.fillStyle=g.shadowColor='#7aff8a';g.shadowBlur=s*2.4;g.fillRect(h.x*s,h.y*s,s,s)}g.shadowBlur=0}
-const HELP='<b>Move</b>: arrows / WASD, or click a tile (you walk there one turn at a time).<br><b>Attack</b>: walk into a foe. <b>Abilities</b>: 1 2 3. <b>Potion</b>: Q. <b>Bombs, scrolls, stones</b>: 4 5 6.<br><b>Wait</b>: Space. <b>Undo</b>: U (uses a Turn-Stone charge). <b>Switch leader</b>: Tab (out of battle).<br><b>Look</b>: hover or click anything. <b>Talk</b>: walk into people.<br><b>Journal</b>: J. <b>Party and gear</b>: I. <b>Map</b>: M. <b>Menu</b>: Esc.<br><br>Every action costs time. In battle every hero and every monster has their own turn on one shared clock: the bar at the top shows who moves next. Red tiles show where a big attack will land next turn.';
+const HELP='<b>Move</b>: arrows / WASD, or click a tile (you walk there one turn at a time).<br><b>Attack</b>: walk into a foe. <b>Abilities</b>: 1 2 3. <b>Potion</b>: Q. <b>Bombs, scrolls, stones</b>: 4 5 6.<br><b>Turn the view</b>: E and R. <b>Wait</b>: Space. <b>Undo</b>: U (uses a Turn-Stone charge). <b>Switch leader</b>: Tab (out of battle).<br><b>Look</b>: hover or click anything. <b>Talk</b>: walk into people.<br><b>Journal</b>: J. <b>Party and gear</b>: I. <b>Map</b>: M. <b>Menu</b>: Esc.<br><br>Every action costs time. In battle every hero and every monster has their own turn on one shared clock: the bar at the top shows who moves next. Red tiles show where a big attack will land next turn.';
 
 // ================= saving =================
 const SAVE_KEY='cott_ch1_save';
@@ -203,7 +203,7 @@ function dialSvg(){const m=minuteOf()%1440,day=m>=360&&m<1260,f=day?(m-360)/900:
   return'<svg class="dial" viewBox="0 0 46 14"><path d="M4 12 Q23 -6 42 12" fill="none" stroke="rgba(255,230,180,.28)" stroke-width="1" stroke-dasharray="2 2"/><line x1="1" y1="12.5" x2="45" y2="12.5" stroke="rgba(255,230,180,.35)" stroke-width="1"/>'+
     (day?'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="#ffd877"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="#ffd877" opacity=".25"/>':'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="#dfe8ff"/><circle cx="'+(x+1.4).toFixed(1)+'" cy="'+(y-.8).toFixed(1)+'" r="2.6" fill="#1a1208"/>')+'</svg>'}
 // the dock: the same four doors as the keys, plus sound
-function dockInit(){document.querySelectorAll('#dock button').forEach(b=>b.onclick=e=>{e.stopPropagation();audio();const d=b.dataset.d;if(d==='sound'){toggleMute();return}if(state!=='play'||dlg)return;if(panelTab===d)closePanel();else if(panelTab){panelTab=d;drawPanel()}else openPanel(d)})}
+function dockInit(){document.querySelectorAll('#dock button[data-d]').forEach(b=>b.onclick=e=>{e.stopPropagation();audio();const d=b.dataset.d;if(d==='sound'){toggleMute();return}if(state!=='play'||dlg)return;if(panelTab===d)closePanel();else if(panelTab){panelTab=d;drawPanel()}else openPanel(d)})}
 function dockSync(){const b=document.querySelector('#dock [data-d=sound]');if(b){b.textContent=muted?'🔇':'🔊';b.classList.toggle('off',muted)}}
 dockInit();
 

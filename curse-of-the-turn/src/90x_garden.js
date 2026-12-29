@@ -69,8 +69,8 @@ function sgStare(i){if(cutscene||flags.stones_done)return;cutscene='stare';trave
   SGF.forEach((F,i)=>{const[dx,dy]=SGD[s[i]],on=lit[i],n=on?Math.round(Math.hypot(F.to[0]-F.at[0],F.to[1]-F.at[1])/Math.hypot(dx,dy)*3)-1:8;
     for(let k=3;k<=n;k++){const x=F.at[0]+dx*k/3,y=F.at[1]+dy*k/3,tx=Math.round(x),ty=Math.round(y);if(!inb(tx,ty)||!seen[ty][tx])continue;const wx=TX(x),wy=FY(y)-3;
       L.push([wy-TH,()=>mlAt(wx,0,wy,()=>{if(on){const p=.6+.4*Math.sin(T*5-k*.7-i*2.1);ctx.globalAlpha=.4*p;ctx.fillStyle='#ffc860';ctx.fillRect(-7,-3,14,6);ctx.globalAlpha=(all?.95:.8)*p;ctx.fillStyle='#fff4d0';ctx.fillRect(-5,-1,10,3)}
-        else{ctx.globalAlpha=.62*(1-(k-2)/7);ctx.fillStyle='#f0ecd8';ctx.fillRect(-2,-1,4,2)}ctx.globalAlpha=1}),wy])}});
-  if(all){const wx=TX(23),wy=FY(24)-3,p=.6+.4*Math.sin(T*3);L.push([wy-TH,()=>mlAt(wx,0,wy,()=>{ctx.globalAlpha=.4*p;ctx.fillStyle='#ffd070';ctx.beginPath();ctx.ellipse(0,0,22,9,0,0,6.3);ctx.fill();ctx.globalAlpha=1}),wy])}}}
+        else{ctx.globalAlpha=.62*(1-(k-2)/7);ctx.fillStyle='#f0ecd8';ctx.fillRect(-2,-1,4,2)}ctx.globalAlpha=1}),wy,,,,[wx,wy,-TH]])}});
+  if(all){const wx=TX(23),wy=FY(24)-3,p=.6+.4*Math.sin(T*3);L.push([wy-TH,()=>mlAt(wx,0,wy,()=>{ctx.globalAlpha=.4*p;ctx.fillStyle='#ffd070';ctx.beginPath();ctx.ellipse(0,0,22,9,0,0,6.3);ctx.fill();ctx.globalAlpha=1}),wy,,,,[wx,wy,-TH]])}}}
 
 function sgFrame(dt){if(!cur||cur.id!=='grove'||state!=='play'||flags.stones_done||flags.sgSeen||!canAct()||!sgIn())return;flags.sgSeen=1;tockTip('Three faces. None of them is looking at another.',7)}
 const sgGoal=()=>({map:'grove',x:23,y:24,label:'The stone faces'});

@@ -80,7 +80,7 @@ function swing(e,dx,dy,amt,lead){turnTo(e,dx,dy);const l=Math.max(Math.abs(dx),M
 // moved by something else (a shove, a hook, ice): it slides as it stands, it does not walk
 const slid=e=>{e._sl=T};
 // side and three-quarter views are drawn facing right and mirrored for left; the straight front and back never are
-const flipOf=e=>e.face<0&&!e._ns;
+const flipOf=e=>(C3.a?trnFace(e).face:e.face)<0&&!e._ns;
 // the frame of each attack clip on which the blow lands, read off the art by eye
 const PX_HIT={fighter:{s:3,n:7,e:1,se:3,ne:5},hero_archer:{s:7,n:6,e:6,se:5,ne:5},hero_thief:{s:3,n:4,e:3,se:2,ne:4},hero_mage:{s:3,n:4,e:3,se:3,ne:6},
   rat:{se:7,ne:6},bat:{se:2,ne:1},slime:{se:6,ne:6},mslime:{se:6,ne:6},spore:{se:3,ne:3},skel:{se:7,ne:7},wolf:{se:4,ne:6},bandit:{se:4,ne:4},slinger:{se:6,ne:7},snag:{se:5,ne:7},knight:{se:7,ne:7},baron:{se:5,ne:7},
@@ -91,7 +91,7 @@ function pxFrame(e,id){const C=pxGet(id);if(!C)return null;
   // more than most of a tile in one frame is a jump (a door, a blink), not a walk
   if(dd>.001&&dd<.9&&!(T-e._sl<.45)){e._wd=(e._wd||0)+dd;e._wt=T}
   // straight north or south (n, s) after up or down, the side view (e) after sideways, if it has those; else the diagonals (ne, se)
-  const d=e._fy<0?'ne':'se',w=e._ax==='v'?(e._fy<0?'n':'s'):e._ax==='h'?'e':null;
+  const V=C3.a?trnFace(e):e,d=V._fy<0?'ne':'se',w=V._ax==='v'?(V._fy<0?'n':'s'):V._ax==='h'?'e':null;
   const show=(A,i,once)=>{const k=w&&A[w]?w:A[d]?d:'se',s=A[k];if(once&&i>=s.length)return null;e._ns=k==='n'||k==='s';return s[((i%s.length)+s.length)%s.length]};
   if(e.clip&&C[e.clip])return show(C[e.clip],Math.floor(T*4));
   const since=t=>t==null||T<t?1e9:T-t;// a time still to come is left over from another sitting

@@ -48,7 +48,7 @@ function drawTreeAcc(t){const im=t.img,w=im.width,h=im.height,x0=Math.round(t.x-
   for(const a of t.acc){const off=sl?rigAccOff(im,a.x,a.y,sl[0],sl[1]):Math.round(q/2*Math.pow(Math.max(0,h-a.y)/h,1.6)),X=x0+a.x+off,Y=y0+a.y;
     if(a.k==='swing'){const sw=Math.sin(T*1.3+t.ph)*2.2*wind(),bx=X+Math.round(sw),by=Y+a.len;ctx.fillStyle='#c8b890';for(let k=0;k<a.len;k++){const xx=X+Math.round(sw*k/a.len);ctx.fillRect(xx,Y+k,1,1);ctx.fillRect(xx+6,Y+k,1,1)}
       ctx.fillStyle=K.o;ctx.fillRect(bx-1,by,9,3);ctx.fillStyle=K.w3;ctx.fillRect(bx,by,7,1);ctx.fillStyle=K.w1;ctx.fillRect(bx,by+1,7,1);continue}
-    blit(LVA[a.k],X,Y,a.f);if(a.owl&&1-ambient()>.45&&((T*.6+t.ph)%5)>.15)owls.push([X,Y-3]);if(a.glow)glowAt.push([X,Y-3,'140,230,255',.5])}}
+    blit(LVA[a.k],X,Y,a.f);if(a.owl&&1-ambient()>.45&&((T*.6+t.ph)%5)>.15)owls.push([X,Y-3,t.x,FY(t.ty)]);if(a.glow)glowAt.push([X,Y-3,'140,230,255',.5,0,t.x,FY(t.ty)])}}
 
 // ---------- props: weathered, rooted, and given the things people leave by them ----------
 Object.assign(PKIND,{shrine:{eave:8,str:.8,ivy:1},stone:{eave:99,str:1.25},bell:{eave:99,str:.6},sealdoor:{eave:0,str:.9,ivy:1},tollgate:{eave:0,str:.7},tollinggate:{eave:0,str:.8},torch:{eave:0,str:.5},lamp:{eave:0,str:.45}});
@@ -112,12 +112,12 @@ function assetsUpdate(dt){const wd=wind();
     const near=alive().some(h=>Math.abs(wx(h)-m.x)<26&&Math.abs(wy(h)-m.y)<20);if(near)m.back=1;
     const sp=m.back?70:(Math.sin(T*9)>-.3?34:0);if(!m.back){m.x+=m.dir*sp*dt;m.go-=sp*dt;if(m.go<=0)m.back=1}else{const dx=m.hx-m.x;m.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp*dt);if(Math.abs(dx)<1){m.on=0;m.t=6+fr()*10}}
     const tx=Math.floor(m.x/TW),ty=Math.floor(m.y/TH);if(!inb(tx,ty)||map[ty][tx]===1){m.back=1}}}
-function drawMice(){for(const m of mice)if(m.on){const dir=m.back?Math.sign(m.hx-m.x)||1:m.dir;blit(LVA.mouse,Math.round(m.x),Math.round(m.y)+1,dir<0)}}
+function drawMice(){for(const m of mice)if(m.on){const dir=m.back?Math.sign(m.hx-m.x)||1:m.dir;trnAt(m.x,m.y,()=>blit(LVA.mouse,Math.round(m.x),Math.round(m.y)+1,dir<0))}}
 function drawLightLV(){// additive pass: window light by day, glowing caps, campfire embers
   if(shafts.length&&!(C3.active&&rmReady())){const dl=dayLight();if(dl>.35){const a=(dl-.35)*.28,warm=minuteOf()%1440>16*60;for(const s of shafts){const g=ctx.createLinearGradient(s.x,s.y,s.x+20,s.y+70);g.addColorStop(0,'rgba('+(warm?'255,200,130':'255,240,200')+','+a+')');g.addColorStop(1,'rgba(255,230,180,0)');ctx.fillStyle=g;
     ctx.beginPath();ctx.moveTo(s.x-5,s.y);ctx.lineTo(s.x+5,s.y);ctx.lineTo(s.x+36,s.y+72);ctx.lineTo(s.x+14,s.y+72);ctx.closePath();ctx.fill();
     ctx.fillStyle='rgba(255,240,210,'+(a*2.4)+')';for(let i=0;i<5;i++){const k=((T*.05+i*.21+s.x*.01)%1),x=s.x+k*24+Math.sin(T*.7+i*2)*4,y=s.y+k*62;ctx.fillRect(Math.round(x),Math.round(y),1,1)}}}}
-  for(const[x,y,rgb,a,big]of glowAt){const tx=Math.floor(x/TW),ty=Math.floor(y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;ctx.globalAlpha=a*(.75+.25*Math.sin(T*2+x));const im=glowOf(rgb),s=big?28:14;ctx.drawImage(im,x-s/2,y-s/2,s,s)}
-  for(const c of clutter)if(c.glow){const tx=Math.floor(c.x/TW),ty=Math.floor(c.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;ctx.globalAlpha=.45+.15*Math.sin(T*2.2+c.x);const im=glowOf(c.glow);ctx.drawImage(im,c.x-8,c.y-12,16,16)}
+  for(const[x,y,rgb,a,big,bx,by]of glowAt){const tx=Math.floor(x/TW),ty=Math.floor(y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;ctx.globalAlpha=a*(.75+.25*Math.sin(T*2+x));const im=glowOf(rgb),s=big?28:14;trnAt(bx||x,by||y+10,()=>ctx.drawImage(im,x-s/2,y-s/2,s,s))}
+  for(const c of clutter)if(c.glow){const tx=Math.floor(c.x/TW),ty=Math.floor(c.y/TH);if(!inb(tx,ty)||!seen[ty][tx])continue;ctx.globalAlpha=.45+.15*Math.sin(T*2.2+c.x);const im=glowOf(c.glow);trnAt(c.x,c.y,()=>ctx.drawImage(im,c.x-8,c.y-12,16,16))}
   ctx.globalAlpha=1;glowAt=glowAt.filter(g=>g[4])}
-function drawOwls(){for(const[x,y]of owls){ctx.fillStyle='#f8e070';ctx.fillRect(x-1,y,1,1);ctx.fillRect(x+1,y,1,1)}owls=[]}
+function drawOwls(){for(const[x,y,bx,by]of owls)trnAt(bx,by,()=>{ctx.fillStyle='#f8e070';ctx.fillRect(x-1,y,1,1);ctx.fillRect(x+1,y,1,1)});owls=[]}

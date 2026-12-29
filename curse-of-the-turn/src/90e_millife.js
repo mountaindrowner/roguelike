@@ -9,7 +9,7 @@ const mlFind=k=>cur&&cur.id==='road'?bldgs.find(b=>b.m3===k):null;
 // the mill's middle on the ground (x, and depth in ground units) and the height of its cap
 function mlGeo(b){const M=b.m3M;if(M&&M.cen)return M.cen;return[b.px,(b.py-TH*1.5)*TW/TH,118]}
 // a point h px above the ground at world (x,y): on screen in the 3D camera (with its scale), or in the world in the flat one
-function mlPt(x,h,y){if(!C3.active)return[x,y-h,1,1];const rel=(y-C3.ty)*C3.k,d=C3.D-rel*C3.cp-(h/C3.cp)*C3.sp;if(d<20)return null;
+function mlPt(x,h,y){if(!C3.active)return[x,y-h,1,1];if(C3.a)[x,y]=trnV(x,y);const rel=(y-C3.ty)*C3.k,d=C3.D-rel*C3.cp-(h/C3.cp)*C3.sp;if(d<20)return null;
   return[C3.cx+C3.F*(x-C3.tx)/d,C3.cy-C3.F*(h-rel*C3.sp)/d,C3.F/d,0]}
 function mlAt(x,h,y,fn){const P=mlPt(x,h,y);if(!P)return;ctx.save();if(P[3])ctx.translate(P[0],P[1]);else ctx.setTransform(P[2],0,0,P[2],P[0],P[1]);fn();ctx.restore()}
 const mlSeen=(x,y)=>{const tx=Math.floor(x/TW),ty=Math.floor(y/TH);return inb(tx,ty)&&seen[ty][tx]};
@@ -21,12 +21,12 @@ function mlUpdate(dt){if(!cur)return;mlA+=dt*(.42+.32*wind());const m=mlFind('wi
 
 // the standing things: smoke that rises in the 3D camera, swallows or bats round the cap, dust at the door
 function mlLife(L,on3){
-  if(on3)for(const p of puffs)if(p.fy)L.push([p.fy,()=>mlPuff(p),p.fy]);
+  if(on3)for(const p of puffs)if(p.fy)L.push([p.fy,()=>mlPuff(p),p.fy,,,,[p.x,p.fy,0]]);
   const m=mlFind('windmill');if(!m)return;const[cx,zc,ht]=mlGeo(m),k=TW/TH,amb=ambient(),night=amb<.45;
   if(amb<.45||amb>.6)for(let i=0;i<(night?2:3);i++){const o=MLB[i],a=T*o.w*o.dir*(night?1.4:1)+o.ph,R=o.r+8*Math.sin(T*.5+o.ph),x=cx+Math.cos(a)*R,y=(zc+Math.sin(a)*R)/k,
       h=o.h+10*Math.sin(T*.9+o.ph*2)+(night?7*Math.sin(T*5.3+o.ph):0),fy=Math.sin(a)>0?Math.max(y,m.py+1):y,fx=-Math.sin(a)*o.dir;
-    L.push([fy,()=>mlAt(x,h,y,()=>mlBird(night,fx,o.ph)),fy])}
-  for(const p of mlMotes)L.push([p.y,()=>{if(!mlSeen(p.x,p.y))return;const a=Math.sin(Math.PI*p.t/p.life)*.75;mlAt(p.x,p.h,p.y,()=>{ctx.fillStyle='rgba(255,244,214,'+a.toFixed(3)+')';ctx.fillRect(0,0,.8,.8)})},p.y])}
+    L.push([fy,()=>mlAt(x,h,y,()=>mlBird(night,fx,o.ph)),fy,,,,[x,fy,0]])}
+  for(const p of mlMotes)L.push([p.y,()=>{if(!mlSeen(p.x,p.y))return;const a=Math.sin(Math.PI*p.t/p.life)*.75;mlAt(p.x,p.h,p.y,()=>{ctx.fillStyle='rgba(255,244,214,'+a.toFixed(3)+')';ctx.fillRect(0,0,.8,.8)})},p.y,,,,[p.x,p.y,0]])}
 function mlBird(night,fx,ph){const f=night?Math.sin(T*24+ph):Math.sin(T*.8+ph)>.35?.3:Math.sin(T*13+ph),s=fx<0?-1:1;ctx.scale(s,1);
   ctx.fillStyle=night?'#1c1418':'#262230';ctx.fillRect(-2,0,4,1);
   const span=night?5:4;for(let j=1;j<=span;j++){const dy=Math.round(-f*j*.55)-(night&&j===span?1:0);ctx.fillRect(-j*.6,dy,1,1);ctx.fillRect(j*.6-.4,dy,1,1)}

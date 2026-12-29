@@ -36,15 +36,15 @@ function b3Warm(){if(B3.ok!==null||B3.pre)return;try{b3Shaders()}catch(e){return
   const go=()=>{if(B3.ok!==null)return;const w=performance.now()-t0;if(x?B3.pre.gl.getProgramParameter(B3.pre.pr,x.COMPLETION_STATUS_KHR)||w>15000:w>2500){if(b3Init())b3First()}else setTimeout(go,120)};setTimeout(go,120)}
 // a driver finishes its work on a shader at the first thing drawn with it: draw one small wall now, unseen
 function b3First(){const gl=B3.gl,M=b3Mesh('first',M=>b3Q(M,'stone',[0,0,8],[8,0,8],[8,8,8],[0,8,8],8,8,{ref:[4,4,-9]}));
-  gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run(b3Place(M,0,0));
+  gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uR,1,0,0,0);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run(b3Place(M,0,0));
   const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0)}
 function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height=8;c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(c===B3.cv)b3Lost()});
     const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:false});if(!gl)return;
     const vs=`attribute vec4 aP;attribute vec2 aT;attribute vec4 aE;attribute vec4 aN;
-uniform vec4 uAt;uniform vec2 uTs;uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
+uniform vec4 uAt;uniform vec2 uTs;uniform vec4 uC;uniform vec4 uC2;uniform vec4 uR;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 vec2 turn(vec2 p){return vec2(p.x*uAt.z+p.y*uAt.w,p.y*uAt.z-p.x*uAt.w);}
-void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*uC2.w;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/cp;
+void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*uC2.w;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;vec2 rr=p.xz-uR.zw;p.xz=vec2(rr.x*uR.x-rr.y*uR.y,rr.x*uR.y+rr.y*uR.x)+uR.zw;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/cp;
  if(uM>.5){float X=p.x-uO.x,Y=p.z*sp-p.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
  else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(p.x-uC2.x)/d,Y=uC.w-uC.x*(p.y-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
@@ -128,7 +128,7 @@ function b3Watch(){if(B3.lost){if(performance.now()>B3.tryT&&!document.hidden)b3
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uC','uC2','uR','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();if(typeof ktTextures3==='function')ktTextures3();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
@@ -432,7 +432,7 @@ function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn
 function b3Shot(I,by,pad,z,Lt){const sp=B3.sp,cx=I.mid!=null?I.mid:I.at[0];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;b3Each(I,(x,h,z)=>{const Y=z*sp-h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,Y);y1=Math.max(y1,Y)},I.hub?1:0);if(I.dyn&&!I.hub)b3Dyn(I);// the mill's sails are drawn over its picture by the mill itself
   const hw=Math.ceil(Math.max(cx-x0,x1-cx))+2,W=hw*2,bot=Math.max(by,Math.ceil(y1)+1),H=Math.ceil(bot-y0)+2,ox=cx-hw,oy=bot-H;if(!(W>0&&W<1200&&H<1200))return null;
   const gl=B3.gl,c=B3.cv,cW=c.width,cH=c.height;if(GX.ok)gxLend(null);c.width=W*z;c.height=H*z;gl.viewport(0,0,W*z,H*z);gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  b3SetLight(Lt||B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,I.at[1],sp,B3.cp);gl.uniform2f(B3.L.uV,W,H);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(I);
+  b3SetLight(Lt||B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uR,1,0,0,0);gl.uniform4f(B3.L.uC2,0,I.at[1],sp,B3.cp);gl.uniform2f(B3.L.uV,W,H);gl.uniform4f(B3.L.uO,ox,oy,0,0);b3Run(I);
   const out=document.createElement('canvas');out.width=W*z;out.height=H*z;out.getContext('2d').drawImage(c,0,0);if(GX.ok){c.width=cW;c.height=cH;gxBack()}B3.key='';return{c:out,W,H,ox,oy,bot}}
 function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   const M=b3Model(b);if(!M)return null;const p=b3Shot(M,b.py,2,1);if(!p)return null;const sp=B3.sp,{c:out,H:Hh,ox,oy,bot}=p;
@@ -445,7 +445,7 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
 function b3Glow(b){const M=b.m3M;if(!M||!M.wins||M.cen||cur.unlit&&!b.lit)return;const dk=1-ambient();if(dk<.25)return;const a0=Math.min(.6,(dk-.25)*.9),sp=B3.sp,n=M.wins.length,
     cyc=19+(b.x%5),pass=b.lit&&(T%cyc)<1.3?Math.floor(T/cyc)%n:-1;
   M.wins.forEach(([x,h,z],i)=>{let a=a0*(.84+.1*Math.sin(T*6.3+x*.7)+.06*Math.sin(T*15.1+z));if(i===pass)a*=.25+.75*Math.abs(Math.cos((T%cyc)/1.3*Math.PI));
-    if(C3.active){const P=b3Proj([x,h,z]);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(z-C3.ty*B3.k)*B3.cp-(h/B3.cp)*B3.sp)])}else glowAt.push([x,z*sp-h,'255,190,110',a])})}
+    if(C3.active){if(C3.a&&!trnShows(M,x,z))return;const P=b3Proj([x,h,z]);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,b3Sc([x,h,z])])}else glowAt.push([x,z*sp-h,'255,190,110',a])})}
 // no WebGL: the old picture, blown up to the new footprint
 function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)return null;const f=Math.max(1,(b.wt*TW+8)/im0.width),c=document.createElement('canvas');
   c.width=Math.round(im0.width*f);c.height=Math.round(im0.height*f);const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im0,0,0,c.width,c.height);return c}
@@ -455,18 +455,22 @@ function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)retur
 // 2D side in a single copy that stays on the graphics chip. (Reading each model back by itself, some 25 a frame, made the
 // whole game wait every time.) The stack of standing things then lays each model down from its cell at its own turn, so
 // people still walk in front and behind.
-function b3Proj(p){const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
+// (a turned view turns the point first; b3Sc is the scale of what is drawn there)
+function b3View(p){const dx=p[0]-C3.tx,dz=p[2]-C3.ty*B3.k;return[C3.tx+dx*C3.co-dz*C3.si,p[1],C3.ty*B3.k+dx*C3.si+dz*C3.co]}
+function b3Sc(p){if(C3.a)p=b3View(p);return C3.F/(C3.D-(p[2]-C3.ty*B3.k)*B3.cp-(p[1]/B3.cp)*B3.sp)}
+function b3Proj(p){if(C3.a)p=b3View(p);const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
 function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
-  const sp=B3.sp,cp=B3.cp,tz=C3.ty*B3.k;let off=false;b3Each(M,(x,h,z)=>{const rel=z-tz,d=C3.D-rel*cp-h/cp*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return null;
+  const sp=B3.sp,cp=B3.cp,tz=C3.ty*B3.k;let off=false;const co=C3.co,si=C3.si,tx=C3.tx,trn=C3.a;b3Each(M,(x,h,z)=>{if(trn){const dx=x-tx,dz=z-tz;x=tx+dx*co-dz*si;z=tz+dx*si+dz*co}const rel=z-tz,d=C3.D-rel*cp-h/cp*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return null;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
-function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;todo.push(b)}}if(!todo.length)return;
+function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
+  if(C3.a&&trnSwing()&&rmReady())trnOne(todo);
   for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);if(rmReady())rmGlass();const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
-  const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy].map(v=>v.toFixed(2)).join()+[,cw,ch,Lt.key,lamps.length].join(',')+'|'+todo.map(b=>(b._id||(b._id=++B3.ids))+(b.p3==='room'?'@'+b.m3M.at[0].toFixed(1)+'_'+b.m3M.at[1].toFixed(1):'')).join(',');
+  const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,C3.a*50].map(v=>v.toFixed(2)).join()+[,cw,ch,Lt.key,lamps.length].join(',')+'|'+todo.map(b=>(b._id||(b._id=++B3.ids))+(b.p3==='room'?'@'+b.m3M.at[0].toFixed(1)+'_'+b.m3M.at[1].toFixed(1):'')).join(',');
   const gl=B3.gl,still=key===B3.key;let draw=todo;
   if(still)draw=todo.filter(b=>b.m3M.dyn);else{B3.key=key;b3Cells(todo)}
   if(!draw.length){if(GX.on)gxBack();return}const c=B3.cv,q=B3.q;if(GX.on)gxLend(gxLay('B',B3.aw,B3.ah,true));else if(c.width!==B3.aw||c.height!==B3.ah){c.width=B3.aw;c.height=B3.ah}
-  gl.viewport(0,0,B3.aw,B3.ah);gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,B3.aw,B3.ah);gl.enable(gl.SCISSOR_TEST);
+  gl.viewport(0,0,B3.aw,B3.ah);gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uR,C3.co,C3.si,C3.tx,C3.ty*B3.k);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,B3.aw,B3.ah);gl.enable(gl.SCISSOR_TEST);
   if(!still){gl.scissor(0,0,B3.aw,B3.ah);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
   // each model in its own cell, through the lens shifted so that its place on the screen falls on the cell
   for(const b of draw){const r=b._r,a=b._a;gl.scissor(a[0],B3.ah-a[1]-a[3],a[2],a[3]);if(still)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -476,11 +480,12 @@ function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3]
   g.globalCompositeOperation='source-over'}
 // Where each model goes in the shared picture: shelves, tallest first. On a double-density screen the models are drawn at
 // half the screen's resolution, which is still two or more dots to one art pixel, and a quarter of the work.
-function b3Cells(todo){const q=B3.q=((window.devicePixelRatio||1)>=2||B3.low)&&c3SC>=4?.5:1,W=c3Up(cw*q);
-  for(const b of todo){const r=b._r;if(q<1){const x=r.sx&~1,y=r.sy&~1;r.sw=r.sx+r.sw-x+1&~1;r.sh=r.sy+r.sh-y+1&~1;r.sx=x;r.sy=y}b._a=[0,0,r.sw*q,r.sh*q]}
-  let x=0,y=0,h=0;for(const b of todo.slice().sort((a,b)=>b._a[3]-a._a[3])){const a=b._a;if(x+a[2]>W){x=0;y+=h+1;h=0}a[0]=x;a[1]=y;x+=a[2]+1;h=Math.max(h,a[3])}
-  const H=c3Up(y+h);B3.aw=Math.max(B3.aw||0,W);B3.ah=Math.max(B3.ah||0,H)}
-function b3Draw(b){const r=b._r,a=b._a,k=GX.on?GX.L.B:C3.cv.B;if(!r||!a||!k)return null;
+// (never bigger than the chip can hold: if it would be, everything is drawn at half the size)
+function b3Cells(todo,q0){const q=B3.q=q0||(((window.devicePixelRatio||1)>=2||B3.low)&&c3SC>=4?.5:1),W=c3Up(cw*q);
+  for(const b of todo){const r=b._r;if(b._one>1){b._a=b._lead._a;continue}if(q<1){const x=r.sx&~1,y=r.sy&~1;r.sw=r.sx+r.sw-x+1&~1;r.sh=r.sy+r.sh-y+1&~1;r.sx=x;r.sy=y}b._a=[0,0,r.sw*q,r.sh*q]}
+  let x=0,y=0,h=0;for(const b of todo.filter(b=>!(b._one>1)).sort((a,b)=>b._a[3]-a._a[3])){const a=b._a;if(x+a[2]>W){x=0;y+=h+1;h=0}a[0]=x;a[1]=y;x+=a[2]+1;h=Math.max(h,a[3])}
+  const H=c3Up(y+h);if(H>(B3.lim||(B3.lim=Math.min(8192,B3.gl.getParameter(B3.gl.MAX_TEXTURE_SIZE))))&&q>.2){b3Cells(todo,q/2);return}B3.aw=Math.max(B3.aw||0,W);B3.ah=Math.max(B3.ah||0,H)}
+function b3Draw(b){const r=b._r,a=b._a,k=GX.on?GX.L.B:C3.cv.B;if(!r||!a||!k||b._one>1)return null;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(k,a[0],a[1],a[2],a[3],r.sx,r.sy,r.sw,r.sh);ctx.restore();return r}
 
 // ---------- walking behind a building ----------
@@ -500,5 +505,5 @@ function b3Over(b,mx,my){const r=b._r,I=b.m3M,V=I&&I.mesh.tri;if(!r||!V||mx<r.sx
     const a=(q[0]-p[0])*(my-p[1])-(q[1]-p[1])*(mx-p[0]),c=(s[0]-q[0])*(my-q[1])-(s[1]-q[1])*(mx-q[0]),e=(p[0]-s[0])*(my-s[1])-(p[1]-s[1])*(mx-s[0]);
     if(a>=0&&c>=0&&e>=0||a<=0&&c<=0&&e<=0)return true}return false}
 function b3DoorHit(b,wx,wy,mx,my){const D=b.m3M&&b.m3M.door;if(!D||!b.door)return false;const[x,z,h0,w,h]=D,g=3;
-  if(C3.active){const p=b3Proj([x-w/2-g,h0+h+g,z]),q=b3Proj([x+w/2+g,0,z]);return!!p&&!!q&&mx>=p[0]&&mx<=q[0]&&my>=p[1]&&my<=q[1]}
+  if(C3.active){if(C3.a){if(!trnShows(b.m3M,x,z))return false;const p=b3Proj([x-w/2,h0+h+g,z]),q=b3Proj([x+w/2,0,z]);return!!p&&!!q&&mx>=Math.min(p[0],q[0])-6&&mx<=Math.max(p[0],q[0])+6&&my>=Math.min(p[1],q[1])&&my<=Math.max(p[1],q[1])}const p=b3Proj([x-w/2-g,h0+h+g,z]),q=b3Proj([x+w/2+g,0,z]);return!!p&&!!q&&mx>=p[0]&&mx<=q[0]&&my>=p[1]&&my<=q[1]}
   const y=z*B3.sp;return wx>=x-w/2-g&&wx<=x+w/2+g&&wy>=y-h0-h-g&&wy<=y}

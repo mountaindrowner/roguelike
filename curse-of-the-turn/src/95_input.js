@@ -25,14 +25,14 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='p
   if(k==='4'||k==='5'||k==='6'){const s=['flask','blink','thunder'][+k-4];if(inv[s]>0)useSlot('c:'+s);else say('You have no '+STRAT[s].n+'.');return}
   if(k==='u'){undo();return}
   if(k==='f'){e.preventDefault();wpnAuto();return}
-  if(KM[k]){e.preventDefault();travel=null;if(pinned)hideInfo();act(...KM[k])}});
+  if(KM[k]){e.preventDefault();travel=null;if(pinned)hideInfo();act(...trnDir(...KM[k]))}});
 $('mute').onclick=e=>{e.stopPropagation();audio();toggleMute()};
 const PADK={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0],z:[0,0],w:['q',0]};let padIv=null;
-document.querySelectorAll('#pad button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();if(dlg){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);return}if(b.dataset.k==='j'){openPanel('journal');return}const k=PADK[b.dataset.k];lastAct=0;travel=null;if(targeting&&b.dataset.k==='z'){confirmTarget();return}act(...k);clearInterval(padIv);if(b.dataset.k!=='w'&&!targeting)padIv=setInterval(()=>act(...k),190)});
+document.querySelectorAll('#pad button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();if(dlg){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);return}if(b.dataset.k==='j'){openPanel('journal');return}const k=PADK[b.dataset.k];lastAct=0;travel=null;if(targeting&&b.dataset.k==='z'){confirmTarget();return}act(...trnDir(...k));clearInterval(padIv);if(b.dataset.k!=='w'&&!targeting)padIv=setInterval(()=>act(...k),190)});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(padIv)))});
 $('dlg').addEventListener('pointerdown',e=>{if(e.target.closest('.dopt'))return;e.stopPropagation();if(!dlg)return;if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0)});
 // screen pixel -> world tile. Wall caps stand up, so a click on a cap belongs to the wall below it.
-function screenTile(cx,cy){const[wxp,wyp]=C3.active?c3Inv(cx*dpr,cy*dpr):[(cx*dpr-offX)/SC,(cy*dpr-offY)/SC];let tx=Math.floor(wxp/TW),ty=Math.floor(wyp/TH);if(!(C3.active&&rmReady())&&ty+1<MH&&tx>=0&&tx<MW&&ty>=0&&map[ty+1][tx]===1&&wyp>(ty+1)*TH-WH)ty++;return[tx,ty,wxp,wyp]}
+function screenTile(cx,cy){const[wxp,wyp]=C3.active?c3Inv(cx*dpr,cy*dpr):[(cx*dpr-offX)/SC,(cy*dpr-offY)/SC];let tx=Math.floor(wxp/TW),ty=Math.floor(wyp/TH);if(!(C3.active&&rmReady())&&!(C3.active&&C3.a)&&ty+1<MH&&tx>=0&&tx<MW&&ty>=0&&map[ty+1][tx]===1&&wyp>(ty+1)*TH-WH)ty++;return[tx,ty,wxp,wyp]}
 // a hit box: in the 3D view boxes are kept in screen pixels, since each thing has its own scale
 function hitIn(h,wxp,wyp,mx,my){return h.sx!=null&&C3.active?mx>=h.sx&&mx<=h.sx+h.sw&&my>=h.sy&&my<=h.sy+h.sh:wxp>=h.x&&wxp<=h.x+h.w&&wyp>=h.y&&wyp<=h.y+h.h}
 function pickRef(cx,cy){const[tx,ty,wxp,wyp]=screenTile(cx,cy),mx=cx*dpr,my=cy*dpr;
@@ -56,7 +56,7 @@ cv.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY,e.button]});
 cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[0],dy=e.clientY-downAt[1],btn=downAt[2];downAt=null;audio();if(btn===2)return;
   if(dlg){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);return}
   if(state!=='play'||modal)return;
-  if(Math.max(Math.abs(dx),Math.abs(dy))>=26&&e.pointerType!=='mouse'){lastAct=0;travel=null;if(targeting&&targeting.ab.tgt!=='dir'){moveCursor(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0,Math.abs(dx)>Math.abs(dy)?0:Math.sign(dy));return}Math.abs(dx)>Math.abs(dy)?act(Math.sign(dx),0):act(0,Math.sign(dy));return}
+  if(Math.max(Math.abs(dx),Math.abs(dy))>=26&&e.pointerType!=='mouse'){lastAct=0;travel=null;if(targeting&&targeting.ab.tgt!=='dir'){moveCursor(...trnDir(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0,Math.abs(dx)>Math.abs(dy)?0:Math.sign(dy)));return}act(...(Math.abs(dx)>Math.abs(dy)?trnDir(Math.sign(dx),0):trnDir(0,Math.sign(dy))));return}
   const[tx,ty]=screenTile(e.clientX,e.clientY);
   if(targeting){const t=targeting;if(t.ab.tgt==='dir'){if(tx===P.x&&ty===P.y)return;t.cx=tx;t.cy=ty;confirmTarget();return}
     if(t.set.has(tx+','+ty)){if(e.pointerType!=='mouse'&&(t.cx!==tx||t.cy!==ty)){t.cx=tx;t.cy=ty;SFX.tick();return}t.cx=tx;t.cy=ty;confirmTarget()}else cancelTarget();return}

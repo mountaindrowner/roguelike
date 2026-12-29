@@ -184,5 +184,5 @@ function drawLine(l){blit(LVS.post,l.x0,l.y);blit(LVS.post,l.x1,l.y);const top=l
 function drawPuffs(){for(const p of puffs){if(p.fy&&C3.active)continue;const k=p.t/p.life,a=Math.min(1,p.t*3)*(1-k)*(p.dark?.6:.42);if(a<.01)continue;const tx=Math.floor(p.x/TW),ty=Math.floor(p.y/TH);if(inb(tx,ty)&&!seen[ty][tx])continue;
     ctx.globalAlpha=a;ctx.fillStyle=p.dark?'#6e6864':'#d8d4cc';ctx.beginPath();ctx.ellipse(Math.round(p.x),Math.round(p.y),p.r,p.r*.8,0,0,6.283);ctx.fill()}ctx.globalAlpha=1}
 function drawMoths(){if(cur.indoor||cur.dark||state==='title')return;const nk=1-ambient();if(nk<.3)return;ctx.fillStyle='#efe6cc';
-  for(const l of lamps){const tx=l.tx,ty=l.ty;if(!inb(tx,ty)||!vis[ty][tx])continue;for(let i=0;i<3;i++){const a=T*(2.2+i*.9)+l.tx*1.7+i*2.1,r=4+3*Math.sin(T*1.3+i+l.ty),x=l.x+Math.cos(a)*r+Math.sin(T*9+i)*1,y=l.y-2+Math.sin(a*1.3)*r*.7;
-    ctx.globalAlpha=Math.min(1,(nk-.3)*3)*.85;ctx.fillRect(Math.round(x),Math.round(y),Math.sin(T*30+i)>0?2:1,1)}}ctx.globalAlpha=1}
+  for(const l of lamps){const tx=l.tx,ty=l.ty;if(!inb(tx,ty)||!vis[ty][tx])continue;trnAt(l.x,Math.max(l.y,FY(l.ty)-2),()=>{for(let i=0;i<3;i++){const a=T*(2.2+i*.9)+l.tx*1.7+i*2.1,r=4+3*Math.sin(T*1.3+i+l.ty),x=l.x+Math.cos(a)*r+Math.sin(T*9+i)*1,y=l.y-2+Math.sin(a*1.3)*r*.7;
+    ctx.globalAlpha=Math.min(1,(nk-.3)*3)*.85;ctx.fillRect(Math.round(x),Math.round(y),Math.sin(T*30+i)>0?2:1,1)}})}ctx.globalAlpha=1}

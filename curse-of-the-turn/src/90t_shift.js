@@ -46,7 +46,7 @@ function sfSpill(p,from,step){for(let i=from;i<p.length;i+=step){const h=hash(p[
   const q=p[Math.min(p.length-1,6)];if(cur.id==='town'&&q)hens.slice(3,6).forEach((h,i)=>{h.hx=TX(q[0])+(i-1)*13;h.hy=FY(q[1])-3+(i%2)*7;h.x=h.tx=h.hx;h.y=h.ty=h.hy})}
 const SFG=[0,1,2].map(k=>{const c=document.createElement('canvas');c.width=30;c.height=11;const g=c.getContext('2d'),R=rng(870+k);for(let i=0;i<90;i++){const a=R()*6.28,r=Math.pow(R(),.7);g.fillStyle=['#e8b858','#c89038','#f6d27c','#a87428'][(R()*4)|0];g.fillRect(Math.round(15+Math.cos(a)*r*13),Math.round(5.5+Math.sin(a)*r*4),R()<.3?2:1,1)}return c});
 {const f=loadMap;loadMap=function(...a){SFS.drift=[];if(cutscene==='shift')cutscene=null;P&&(P._sf=null);sfNote();return f.apply(this,a)}}
-{const f=mlLife;mlLife=function(L,on3){if(cur&&P)for(const d of SFS.drift)if(gnSeen(d))L.push([d.y-TH,()=>mlAt(d.x,0,d.y,()=>ctx.drawImage(SFG[d.k],-15,-6)),d.y]);f(L,on3)}}
+{const f=mlLife;mlLife=function(L,on3){if(cur&&P)for(const d of SFS.drift)if(gnSeen(d))L.push([d.y-TH,()=>mlAt(d.x,0,d.y,()=>ctx.drawImage(SFG[d.k],-15,-6)),d.y,,,,[d.x,d.y,-TH]]);f(L,on3)}}
 
 // ---------- who is here ----------
 Object.assign(PX_NPC,{roadwoman:'roadwoman',buck1:'bucketgirl',buck2:'bucketman',buck3:'villager2'});

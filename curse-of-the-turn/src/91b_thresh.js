@@ -7,7 +7,7 @@ const THR={cross:0,v:0,lt:0};
 function thVeil(){if(!items||!P)return;
   for(const it of items){if(it.k!=='hole'||!WINDINGS[it.to])continue;if(!(vis[it.y]&&(vis[it.y][it.x]||seen[it.y][it.x])))continue;
     const X=TX(it.x),Y=FY(it.y)+1,near=Math.max(0,1-cheb(P.x,P.y,it.x,it.y)/6),H=56+near*12,pul=.85+.15*Math.sin(T*2.2);
-    ctx.save();ctx.globalCompositeOperation='lighter';
+    trnAt(X,Y,()=>{ctx.save();ctx.globalCompositeOperation='lighter';
     const g=ctx.createLinearGradient(0,Y-H,0,Y);g.addColorStop(0,'rgba(140,90,255,0)');g.addColorStop(.55,'rgba(140,100,255,'+((.14+.12*near)*pul).toFixed(3)+')');g.addColorStop(1,'rgba(205,175,255,'+((.32+.22*near)*pul).toFixed(3)+')');
     ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(X,Y-H/2,13,H/2,0,0,Math.PI*2);ctx.fill();
     ctx.lineWidth=1;for(let i=0;i<9;i++){const u=(i/8-.5)*2,x0=X+u*11,ph=T*1.6+i*1.7,h=H*(.5+.5*Math.sin(i*2.3+T*.7)**2);
@@ -17,7 +17,7 @@ function thVeil(){if(!items||!P)return;
     ctx.translate(X,Y);ctx.scale(1,.42);ctx.strokeStyle='rgba(205,175,255,'+(.35+.35*near).toFixed(3)+')';ctx.lineWidth=1.5;
     ctx.save();ctx.rotate(T*.5);ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.stroke();ctx.restore();
     ctx.rotate(-T*.3);ctx.beginPath();ctx.arc(0,0,11,0,Math.PI*2);ctx.stroke();for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.fillStyle='rgba(225,205,255,.8)';ctx.fillRect(Math.cos(a)*14-1,Math.sin(a)*14-1,2,2)}
-    ctx.restore()}}
+    ctx.restore()})}}
 // going through: the sound swells, rings close in on the hero, the screen floods violet, and on the boom the map changes;
 // then the place's name comes up in big letters. go() makes the move; card is {k,t,s,col}.
 function thCross(go,card){if(THR.cross)return;THR.cross=1;cutscene=true;const h=leader(),x=wx(h),y=wy(h);

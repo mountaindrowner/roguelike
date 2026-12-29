@@ -81,24 +81,24 @@ function jUpdate(dt,real){jSprings(dt);
   if(state==='play'&&combat&&P&&!P.down&&P.hp<=P.max*.3){JX.beatT-=real;if(JX.beatT<=0){JX.beatT=P.hp<=P.max*.15?.62:.9;SFX.beat()}}else JX.beatT=0}
 // world-space effects drawn over the bodies: afterimages, slash arcs, claw marks, impact stars, flung corpses
 function jDraw(){
-  for(const g of JX.gh){ctx.globalAlpha=.4*(1-g.t/.18);blit(sil(g.img,g.c),g.x,g.y,g.flip)}ctx.globalAlpha=1;
-  for(const c of JX.cp){ctx.save();ctx.translate(Math.round(c.x),Math.round(c.y));ctx.rotate(c.r);if(c.flip)ctx.scale(-1,1);const im=c.t<.07?sil(c.img,'#fff'):c.img;
-    ctx.globalAlpha=c.b?Math.max(.4,1-c.t*.5):1;ctx.drawImage(im,-im.width/2,-im.height+(c.img.fp||0)/2);ctx.restore()}ctx.globalAlpha=1;
+  for(const g of JX.gh){ctx.globalAlpha=.4*(1-g.t/.18);trnAt(g.x,g.y-(g.img.fp||0),()=>blit(sil(g.img,g.c),g.x,g.y,g.flip))}ctx.globalAlpha=1;
+  for(const c of JX.cp)trnAt(c.x0==null?c.x0=c.x:c.x0,c.gy,()=>{ctx.save();ctx.translate(Math.round(c.x),Math.round(c.y));ctx.rotate(c.r);if(c.flip)ctx.scale(-1,1);const im=c.t<.07?sil(c.img,'#fff'):c.img;
+    ctx.globalAlpha=c.b?Math.max(.4,1-c.t*.5):1;ctx.drawImage(im,-im.width/2,-im.height+(c.img.fp||0)/2);ctx.restore()});ctx.globalAlpha=1;
 }
 // the bright part, drawn above the lighting: sword crescents, claw rakes and impact stars
 function jDrawFx(){ctx.lineCap='round';
-  for(const s of JX.sl){const k=s.t/.26;
-    if(s.kind==='star'){if(s.t>.09)continue;const r=(s.big?14:9)*(1-s.t/.09*.5);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.fillStyle='#fff';ctx.globalAlpha=1;
-      ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(0,-r*.22);ctx.lineTo(r,0);ctx.lineTo(0,r*.22);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(0,-r*.7);ctx.lineTo(r*.16,0);ctx.lineTo(0,r*.7);ctx.lineTo(-r*.16,0);ctx.closePath();ctx.fill();ctx.restore();continue}
+  for(const s of JX.sl){const b=C3.a?s.b||(s.b=trnBase(s.x,s.y)):[0,0];trnAt(b[0],b[1],()=>{const k=s.t/.26;
+    if(s.kind==='star'){if(s.t>.09)return;const r=(s.big?14:9)*(1-s.t/.09*.5);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.fillStyle='#fff';ctx.globalAlpha=1;
+      ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(0,-r*.22);ctx.lineTo(r,0);ctx.lineTo(0,r*.22);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(0,-r*.7);ctx.lineTo(r*.16,0);ctx.lineTo(0,r*.7);ctx.lineTo(-r*.16,0);ctx.closePath();ctx.fill();ctx.restore();return}
     if(s.kind==='claw'){const head=Math.min(1,s.t/.06),fade=s.t<.09?1:Math.max(0,1-(s.t-.09)/.17),L=s.big?22:15;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a+Math.PI/2+.55);
       for(let i=-1;i<=1;i++){ctx.globalAlpha=fade;ctx.strokeStyle='#2a0604';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(i*5,-L/2);ctx.lineTo(i*5,-L/2+L*head);ctx.stroke();
-        ctx.strokeStyle=i?'#ff5a40':'#ffe0d0';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(i*5,-L/2);ctx.lineTo(i*5,-L/2+L*head);ctx.stroke()}ctx.restore();continue}
+        ctx.strokeStyle=i?'#ff5a40':'#ffe0d0';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(i*5,-L/2);ctx.lineTo(i*5,-L/2+L*head);ctx.stroke()}ctx.restore();return}
     // a sword's crescent: fat in the middle, sharp at both ends; the head sweeps through, the tail fades behind it
-    const R=s.big?24:18,sw=2.7,a0=s.a-sw/2*s.dir,head=Math.min(1,s.t/.06),tail=Math.max(0,(s.t-.04)/.2);if(tail>=head)continue;
+    const R=s.big?24:18,sw=2.7,a0=s.a-sw/2*s.dir,head=Math.min(1,s.t/.06),tail=Math.max(0,(s.t-.04)/.2);if(tail>=head)return;
     const cx=s.x-Math.cos(s.a)*R*.5,cy=s.y-Math.sin(s.a)*R*.35,fade=1-Math.max(0,(s.t-.12)/.14);
     const cres=(th,col,al)=>{const n=18,pts=[];for(let i=0;i<=n;i++){const u=tail+(head-tail)*i/n,a=a0+sw*s.dir*u,w=th*Math.sin(Math.PI*(u-tail)/Math.max(.001,head-tail))*(.4+.6*u);pts.push([cx+Math.cos(a)*(R+w),cy+Math.sin(a)*(R+w)*.6,cx+Math.cos(a)*(R-w*.4),cy+Math.sin(a)*(R-w*.4)*.6])}
       ctx.globalAlpha=al*fade;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const q of pts)ctx.lineTo(q[0],q[1]);for(let i=pts.length-1;i>=0;i--)ctx.lineTo(pts[i][2],pts[i][3]);ctx.closePath();ctx.fill()};
-    cres(7,'rgba(140,200,255,.55)',1);cres(4.5,'#eaf6ff',1);cres(2,'#ffffff',1)}
+    cres(7,'rgba(140,200,255,.55)',1);cres(4.5,'#eaf6ff',1);cres(2,'#ffffff',1)})}
   ctx.globalAlpha=1;ctx.lineCap='butt'}
 // screen space: red edges when hurt or close to death
 function jScreen(){if(!P||state!=='play')return;const low=P.hp<=P.max*.3&&!P.down?(P.hp<=P.max*.15?.75:.5)*(.75+.25*Math.sin(T*(P.hp<=P.max*.15?10:7))):0,v=Math.min(1,low+JX.hurtV*.6);if(v<.02)return;

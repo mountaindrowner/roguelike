@@ -22,8 +22,8 @@ function vfSpr(c,k){const id=k+c[0]+','+c[1]+','+c[2];let s=VF.sp[id];if(s)retur
   const g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32),A=k==='g'?[[0,1],[.18,.6],[.45,.2],[.75,.05],[1,0]]:k==='h'?[[0,1],[.45,.95],[.75,.3],[1,0]]:[[0,.6],[.5,.38],[.82,.12],[1,0]];
   for(const[o,a]of A)r.addColorStop(o,vfCss(c,a));g.fillStyle=r;g.fillRect(0,0,64,64);return s}
 // world -> screen
-const vfS=y=>C3.active?c3S(y):SC;
-function vfP(x,y,z){const q=w2s(x,y);if(z)q[1]-=z*vfS(y);return q}
+const vfS=y=>C3.active?c3S(C3.a?C3.ty:y):SC;
+function vfP(x,y,z){const q=w2s(x,y);if(z)q[1]-=z*(C3.a&&C3.active?c3S(trnV(x,y)[1]):vfS(y));return q}
 // where somebody is: feet on the ground, as drawn this frame
 const vfE=e=>[(e.rx+(e.lx||0))*TW+12,(e.ry+(e.ly||0))*TH+TH-3],vfT=(x,y)=>[x*TW+12,y*TH+TH-3];
 // keep a shoved body where it was until the blow that shoves it has landed
@@ -84,7 +84,7 @@ function vfTick(dt,real){
   for(let i=VF.lt.length-1;i>=0;i--){VF.lt[i].t+=dt;if(VF.lt[i].t>VF.lt[i].life)VF.lt.splice(i,1)}
   if(VF.pulse){VF.pulse.t+=dt;if(VF.pulse.t>.32)VF.pulse=null}if(VF.dim){VF.dim.t+=dt;if(VF.dim.t>VF.dim.life)VF.dim=null}}
 // the light an effect throws on the ground and on whoever stands near (drawn with the lamps, in the world)
-function vfLights(){for(const l of VF.lt){if(l.t<0)continue;const k=l.t/l.life,a=l.a*(1-k)*(1-k)*(k<.12?k/.12:1);if(a<.01)continue;const im=vfSpr(l.c,'g'),r=l.r*(.8+.2*k),R=r*1.5;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.min(.5,a*.42);ctx.drawImage(vfSpr(VFC.ink,'g'),l.x-R,l.y-6-R*.7,R*2,R*1.4);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,l.x-r,l.y-6-r*.7,r*2,r*1.4)}ctx.globalAlpha=1}
+function vfLights(){for(const l of VF.lt){if(l.t<0)continue;const k=l.t/l.life,a=l.a*(1-k)*(1-k)*(k<.12?k/.12:1);if(a<.01)continue;const im=vfSpr(l.c,'g'),r=l.r*(.8+.2*k),R=r*1.5;trnAt(l.x,l.y,()=>{ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.min(.5,a*.42);ctx.drawImage(vfSpr(VFC.ink,'g'),l.x-R,l.y-6-R*.7,R*2,R*1.4);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,l.x-r,l.y-6-r*.7,r*2,r*1.4)})}ctx.globalAlpha=1}
 // on top of the finished picture
 function vfDraw(){if(!VF.fx.length&&!VF.p.length&&!VF.pulse&&!VF.dim)return;ctx.save();ctx.imageSmoothingEnabled=true;VF.mode='so';
   if(VF.dim&&VF.dim.t>=0){const k=VF.dim.t/VF.dim.life;ctx.globalAlpha=VF.dim.a*(k<.15?k/.15:Math.pow(1-(k-.15)/.85,1.5));ctx.fillStyle='#07040c';ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}

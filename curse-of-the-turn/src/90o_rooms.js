@@ -9,7 +9,8 @@ for(const id of['hall','inn','millhouse'])C3MAPS.add(id);
 const RM={on:0,L:[],H:0,up:0,sig:''};
 const rmHouse=()=>!!cur&&!!RMSET[cur.id],rmKnot=()=>!!cur&&!!cur.dark&&cur.id.includes('#');
 const rmOn=()=>c3On()&&(rmHouse()||rmKnot())&&b3Init();
-const rmWall=(x,y)=>x<0||y<0||x>=MW||y>=MH||map[y][x]===1;
+// (RM.v: while the walls are being built for a turned view, x and y are counted from the side we look from)
+const rmWall=(x,y)=>{if(RM.v)[x,y]=trnTile(RM.v,x,y);return x<0||y<0||x>=MW||y>=MH||map[y][x]===1};
 
 const rmPier=(x,y)=>rmWall(x,y)&&!rmWall(x,y-1)&&!rmWall(x,y+1)&&!rmWall(x-1,y)&&!rmWall(x+1,y);// a wall one tile big
 
@@ -135,7 +136,7 @@ const rmK=()=>RMK[cur.bio]||RMK.cave;
 // how tall the front of a wall tile may stand: a tile's depth is 12 px of screen, so each row of wall behind it buys 12 more
 function rmTall(x,y){let t=1;while(t<5&&rmWall(x,y-t))t++;return Math.min(rmK().H,18+12*(t-1))}
 const rmNear=(x,y)=>{for(let j=-1;j<=4;j++)for(let i=-2;i<=2;i++)if(!rmWall(x+i,y+j))return true;return false};
-function rmRow(M,y,K){const cx=MW*TW/2,X=x=>x*TW-cx,J=(x,q)=>K.j?(hash(x*7+q,y*3+q*5)-.5)*K.j:0,HF=x=>rmTall(x,y),HB=x=>rmWall(x,y-1)?rmTall(x,y-1):10,V=B3.tex[K.t].h;
+function rmRow(M,y,K){const MW=RM.w,MH=RM.h,cx=MW*TW/2,X=x=>x*TW-cx,J=(x,q)=>K.j?(hash(x*7+q,y*3+q*5)-.5)*K.j:0,HF=x=>rmTall(x,y),HB=x=>rmWall(x,y-1)?rmTall(x,y-1):10,V=B3.tex[K.t].h;
   let run=0;for(let x=0;x<MW;x++){if(!rmWall(x,y)){run=0;continue}if(!rmNear(x,y)){run=0;continue}
     const a=X(x),b=X(x+1),f=HF(x)+J(x,1),g=HB(x),S=y+1<MH&&!rmWall(x,y+1),ju=J(x,2),jv=J(x+1,2),o={ol:false,u0:(x*24)%B3.tex[K.t].w,v0:(V-f%V)%V};
     // a wall one tile big is a pillar, snapped off low enough to see what is behind it
@@ -169,12 +170,14 @@ function rmBuild(){RM.L=[];RM.up=0;RM.set=null;RM.ladder=RM.ob=null;if(!rmOn())r
   if(rmHouse()){const S=RMSET[cur.id],G=rmBox(),{A,F,cx}=rmShell(S,G);RM.up=Math.max(0,S.H-G.y0*TH);RM.set=S;RM.G=G;
     const put=(k,fn,x,z,sort,f)=>{const m=b3Place(b3Mesh('rm|'+cur.id+'|'+k,fn,f||{}),x,z,0);if(m){m.bare=2;RM.L.push({m3M:m,p3:'room',sort,fy:z/2,rm:k})}};
     put('A',A,cx,0,-1e6);put('F',F,cx,0,G.y1*TH+1);S.lamps.forEach(([x,y,v],i)=>put('lamp'+(v||0)+'_'+i,rmLamp,x*TW,y*TW,y*TH+1,{v}))}
-  else{const K=rmK(),cx=MW*TW/2,sig=hashStr(map.map(r=>r.map(v=>v===1?1:0).join('')).join()+cur.bio);RM.up=K.H;
-    for(let y=0;y<MH;y++){let any=false;for(let x=0;x<MW&&!any;x++)any=rmWall(x,y)&&rmNear(x,y);if(!any)continue;const m=b3Place(b3Mesh('rk|'+sig+'|'+y,M=>rmRow(M,y,K)),cx,(y+1)*TW,0);if(m){m.bare=1;RM.L.push({m3M:m,p3:'room',sort:y*TH-1.5,fy:(y+1)*TH,row:y})}}}
+  else{const K=rmK(),cx=MW*TW/2,sig=hashStr(map.map(r=>r.map(v=>v===1?1:0).join('')).join()+cur.bio);RM.up=K.H;const q=RM.q=trnQ(),W=RM.w=q&1?MH:MW,H=RM.h=q&1?MW:MH;RM.v=q;
+    if(q){try{for(let y=0;y<H;y++){let any=false;for(let x=0;x<W&&!any;x++)any=rmWall(x,y)&&rmNear(x,y);if(!any)continue;const a=q*Math.PI/2,co=Math.round(Math.cos(a)),si=Math.round(Math.sin(a)),dz=(y+1)*TW-H*TW/2,X=MW*TW/2+dz*si,Z=MH*TW/2+dz*co;
+      const m=b3Place(b3Mesh('rk|'+sig+'|q'+q+'|'+y,M=>rmRow(M,y,K)),X,Z,a);if(m){m.bare=1;const see=[];for(let d=0;d<6;d++)for(let x=0;x<W;x++){const t=trnTile(q,x,y+d);if(inb(t[0],t[1]))see.push(t)}RM.L.push({m3M:m,p3:'room',sort:0,fy:Z/2,row:y,see,trn:[X,Z/2,-TH-1.5]})}}}finally{RM.v=0}}
+    else for(let y=0;y<MH;y++){let any=false;for(let x=0;x<MW&&!any;x++)any=rmWall(x,y)&&rmNear(x,y);if(!any)continue;const m=b3Place(b3Mesh('rk|'+sig+'|'+y,M=>rmRow(M,y,K)),cx,(y+1)*TW,0);if(m){m.bare=1;RM.L.push({m3M:m,p3:'room',sort:y*TH-1.5,fy:(y+1)*TH,row:y})}}}
   RM.on=1}
 const rmReady=()=>RM.L.length>0&&rmOn();
 // the walls and what is not a prop (ways up and down, chests, barrels), into the stack of standing things
-function rmStack(L,x0,y0,x1,y1){for(const o of RM.L){if(o.row!=null){if(o.row<y0-5||o.row>y1+5)continue;if(!o.lit&&!(o.lit=[0,1,2,3,4,5].some(d=>seen[o.row+d]&&seen[o.row+d].some(v=>v))))continue}L.push([o.sort,()=>{},o.fy,o])}}
+function rmStack(L,x0,y0,x1,y1){for(const o of RM.L){if(o.see){if(!o.lit&&!(o.lit=o.see.some(t=>seen[t[1]][t[0]])))continue;L.push([0,()=>{},o.fy,o,,,o.trn]);continue}if(o.row!=null){if(o.row<y0-5||o.row>y1+5)continue;if(!o.lit&&!(o.lit=[0,1,2,3,4,5].some(d=>seen[o.row+d]&&seen[o.row+d].some(v=>v))))continue}L.push([o.sort,()=>{},o.fy,o])}}
 function rmObj(o,kind,x,y,v){const k=kind+(v||0);if(o._rk!==k){o._rk=k;const m=b3Place(b3Mesh('p|'+kind+'|1||'+(v||0),P3KIND[kind],{x:0,z:0,s:1,v:v||0}),x,y*B3.k,0);if(m)m.bare=1;o._ro=m?{m3M:m,p3:'room'}:null}if(o._ro){o._ro.m3M.at[0]=x;o._ro.m3M.at[1]=y*B3.k}return o._ro}
 // a click box for one of those: the size of its model on the screen
 function rmHit(o,ref,x,y,w,h){const r=o._r;if(r)hits.push({x:x-w/2,y:y-h,w,h,ref,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
@@ -182,8 +185,8 @@ function rmHit(o,ref,x,y,w,h){const r=o._r;if(r)hits.push({x:x-w/2,y:y-h,w,h,ref
 // ---------- flames, moving ----------
 const RMFL=(()=>{const F=[];for(let f=0;f<6;f++){const c=document.createElement('canvas');c.width=14;c.height=20;const g=c.getContext('2d');for(let x=0;x<14;x++){const d=1-Math.abs(x-6.5)/7;if(d<=0)continue;for(const[col,k,w]of[['#d8481c',1,0],['#f08a28',.74,.12],['#ffd060',.5,.3],['#fff4c8',.26,.5]]){if(d<w)continue;const h=Math.max(1,Math.round((d-w)/(1-w)*20*k*(.72+.28*Math.sin(f*1.047+x*1.3)+.1*Math.sin(f*2.09+x*2.7))));g.fillStyle=col;g.fillRect(x,20-h,1,h)}}F.push(c)}return F})();
 function rmFlames(I){if(!I.flame)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;
-  I.flame.forEach(([x,h,z,w],i)=>{const p=b3Proj([x,h,z]);if(!p)return;const s=C3.F/(C3.D-(z-C3.ty*B3.k)*B3.cp-(h/B3.cp)*B3.sp)*w,im=RMFL[Math.floor(T*9+i*2.3+x*.1)%6|0];ctx.drawImage(im,Math.round(p[0]-7*s),Math.round(p[1]-19*s),Math.round(14*s),Math.round(20*s))
-    if(w>1.2&&fr()<.02&&amb.length<300)amb.push({x:x+(fr()-.5)*8,y:z/2-h-6,t:0,ph:fr()*6,s:1,vx:(fr()-.5)*5,vy:-14-fr()*10,life:.8+fr()*.6,c:fr()<.5?'#ffb040':'#ff6a20',glow:1})});ctx.restore()}
+  I.flame.forEach(([x,h,z,w],i)=>{const p=b3Proj([x,h,z]);if(!p)return;const s=b3Sc([x,h,z])*w,im=RMFL[Math.floor(T*9+i*2.3+x*.1)%6|0];ctx.drawImage(im,Math.round(p[0]-7*s),Math.round(p[1]-19*s),Math.round(14*s),Math.round(20*s))
+    if(w>1.2&&fr()<.02&&amb.length<300)amb.push({x:(C3.a?trnV(x,z/2)[0]:x)+(fr()-.5)*8,y:(C3.a?trnV(x,z/2)[1]:z/2)-h-6,t:0,ph:fr()*6,s:1,vx:(fr()-.5)*5,vy:-14-fr()*10,life:.8+fr()*.6,c:fr()<.5?'#ffb040':'#ff6a20',glow:1})});ctx.restore()}
 
 // ---------- light through the windows: a beam in the air and a bright patch on the boards ----------
 function rmBeams(){const o=RM.L.find(q=>q.rm==='A'),I=o&&o.m3M;if(!I||!I.pane)return;const L=B3.lt;if(!L)return;const day=Math.max(0,Math.min(1,(dayLight()-.3)/.5)),moon=1-day,gold=L.gold||0,c=day>.3?[255,Math.round(238-46*gold),Math.round(200-90*gold)]:[130,160,230],a=.17*day+.07*moon,lean=Math.max(-34,Math.min(34,-(L.raw?L.raw[0]:.2)*46)),z0=RM.G.y0*TW;
@@ -209,7 +212,7 @@ function rmGlass(){const o=RM.L.find(q=>q.rm==='A');if(!o)return;const d=Math.ma
 // The veil is laid on the ground, and what stands up in front of it takes the veil of whatever lies behind. So the tiles a
 // wall covers are given the darkness of the nearest floor before it, a little deeper with each row.
 function rmVeil(A,S){if(!rmReady())return;const n=MW*MH,k=rmKnot(),a=A.slice(),s=S.slice();for(let y=0,i=0;y<MH;y++)for(let x=0;x<MW;x++,i++){if(map[y][x]!==1)continue;let b=k?1:9,sn=0;
-    for(let j=0;j<=5;j++)for(let q=-1;q<=1;q++){const X=x+q,Y=y+j;if(X<0||X>=MW||Y>=MH||map[Y][X]===1)continue;const m=Y*MW+X;if(s[m]){sn=1;b=Math.min(b,a[m]+(k?.05*j+(q?.05:0):0))}}
+    for(let j=0;j<=5;j++)for(let q=-1;q<=1;q++){let X=x+q,Y=y+j;if(C3.a){const t=trnDir(q,j);X=x+t[0];Y=y+t[1]}if(X<0||Y<0||X>=MW||Y>=MH||map[Y][X]===1)continue;const m=Y*MW+X;if(s[m]){sn=1;b=Math.min(b,a[m]+(k?.05*j+(q?.05:0):0))}}
     if(sn){A[i]=Math.min(1,b);S[i]=1}else if(!k)A[i]=.2}}
 
 // ---------- floors ----------
@@ -234,4 +237,4 @@ function rmOut(){if(!rmReady())return;if(!rmOutC||rmOutC.of!==map){const c=docum
 // small things hung on a wall go up it: webs into the corner under the beam, candle brackets to the height of a hand
 function rmHang(c){if(!C3.active||!rmReady())return 0;if(c.n==='cobweb'){const tx=Math.floor(c.x/TW),ty=Math.floor((c.y-2)/TH);return RM.set?RM.set.H-24:Math.max(0,rmTall(tx,Math.max(0,map[ty]&&map[ty][tx]===1?ty:ty-1))-16)}return c.img===WP.sconce?34:0}
 // the way back out, named above the dark so it can be read
-function rmSigns(){if(!C3.active||!rmReady()||combat||THR.cardUntil>performance.now())return;for(const e of exits)if(e.to==='@back'&&seen[e.y][e.x]&&Math.max(Math.abs(P.x-e.x),Math.abs(P.y-e.y))<=3){const X=TX(e.x),Y=FY(e.y)-(cur.id.endsWith('#K')?58:84),tt='▲ '+(e.label||'Climb out');ctx.font='bold 7px monospace';ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText(tt,X+1,Y+1);ctx.fillStyle='#ffe8a0';ctx.fillText(tt,X,Y)}}
+function rmSigns(){if(!C3.active||!rmReady()||combat||THR.cardUntil>performance.now())return;for(const e of exits)if(e.to==='@back'&&seen[e.y][e.x]&&Math.max(Math.abs(P.x-e.x),Math.abs(P.y-e.y))<=3){const X=TX(e.x),Y=FY(e.y)-(cur.id.endsWith('#K')?58:84),tt='▲ '+(e.label||'Climb out');ctx.font='bold 7px monospace';ctx.textAlign='center';trnAt(X,FY(e.y),()=>{ctx.fillStyle='#000';ctx.fillText(tt,X+1,Y+1);ctx.fillStyle='#ffe8a0';ctx.fillText(tt,X,Y)})}}

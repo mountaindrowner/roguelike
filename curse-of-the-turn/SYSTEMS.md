@@ -247,6 +247,10 @@ So neglect is never a game over. It turns into a harder, richer run. Only one or
 
 Loadout, job and Echoes can only be changed at an inn or camp. That makes preparation a decision.
 
+### Turning the view
+
+E and R, or the round arrows, turn the view a quarter at a time, outdoors and in Knots, at any moment and free of charge. Movement follows the screen. Houses and scenes are always seen straight. See DECISIONS.md.
+
 ### Inside a Knot
 
 The same HUD, plus a run strip:

@@ -258,7 +258,7 @@ const SKFLOW=(()=>{const a=[];for(let i=0;i<40;i++)a.push([hash(i*7+1,3),hash(i*
         else for(let i=0;i<(d===1?26:10);i++){const[a,b,c]=SKFLOW[i],x=X0+((b*613+y*71)%1)*(X1-X0),yy=y0+((T*(12+c*9)+a*TH)%TH);mlAt(x,0,yy,()=>{ctx.fillStyle='rgba(190,225,238,'+(d===1?.6:.35)+')';ctx.fillRect(0,0,1,3)})}},y0]);}}
   if(r===3){const sx=TX(SKC[0]),sy=FY(SKC[1]);
     if(!s.open&&skReach()&&!cutscene){const h=s.last==='h',tx=h?P.rx:s.dx,ty=h?P.ry:6,wx=tx*TW+12,wy=FY(ty)-2,p=.55+.45*Math.sin(T*7);
-      L.push([wy-TH,()=>mlAt(wx,0,wy,()=>{ctx.strokeStyle='rgba(255,70,50,'+(.5+.4*p)+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,10+p*1.5,4+p*.6,0,0,6.3);ctx.stroke();ctx.fillStyle='rgba(255,60,40,.16)';ctx.fill()}),wy])}
+      L.push([wy-TH,()=>mlAt(wx,0,wy,()=>{ctx.strokeStyle='rgba(255,70,50,'+(.5+.4*p)+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,10+p*1.5,4+p*.6,0,0,6.3);ctx.stroke();ctx.fillStyle='rgba(255,60,40,.16)';ctx.fill()}),wy,,,,[wx,wy,-TH]])}
     const hk=SKS.hook;if(hk&&T-hk.t<.62){const k=T-hk.t,e=k<.14?k/.14:k<.34?1:Math.max(0,1-(k-.34)/.28),tx=hk.to[0]*TW+12,ty=FY(hk.to[1])-2;
       L.push([1e6,()=>{const a=mlPt(sx+10,62,sy),b=mlPt(sx+10+(tx-sx-10)*e,62+(14-62)*e,sy+(ty-sy)*e);if(!a||!b)return;ctx.save();if(!a[3])ctx.setTransform(1,0,0,1,0,0);const w=Math.max(1,a[2]*1.3);
         ctx.strokeStyle='#1c1a18';ctx.lineWidth=w*1.8;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.strokeStyle='#b8b2a6';ctx.lineWidth=w;ctx.setLineDash([w*2.4,w*1.6]);ctx.stroke();ctx.setLineDash([]);

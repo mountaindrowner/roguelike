@@ -106,8 +106,13 @@ function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==
   const ax=Math.max(0,x0-3),ay=Math.max(0,y0-3),w=Math.min(MW-1,x1+3)-ax+1,h=Math.min(MH-1,y1+3)-ay+1;ctx.imageSmoothingEnabled=true;
   if(C3.active)ctx.globalAlpha=.97;ctx.drawImage(darkB,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,(ax+1)*TW,(ay+1)*TH-4,(w-2)*TW,(h-2)*TH);ctx.globalAlpha=1;
   if(darkAny)ctx.drawImage(darkV,ax,ay,w,h,ax*TW,ay*TH-4,w*TW,h*TH);
+  // and trees at the edge of an open place stand up past it, on whichever side is the far one
+  if(C3.active&&(C3.a||!dk)){const E=240,X0=(ax+1)*TW,Y0=(ay+1)*TH-4,W=(w-2)*TW,H=(h-2)*TH,L=ax===0,R=ax+w===MW,U0=ay===0,D=ay+h===MH,out=(im,q,sx,sy,sw,sh,X,Y,W,H)=>{const one=(a,b,c,d,x,y,ww,hh)=>ctx.drawImage(im,a,b,c,d,x,y,ww,hh);
+      if(U0)one(sx,sy,sw,q,X,Y-E,W,E);if(D)one(sx,sy+sh-q,sw,q,X,Y+H,W,E);if(L)one(sx,sy,q,sh,X-E,Y,E,H);if(R)one(sx+sw-q,sy,q,sh,X+W,Y,E,H);
+      if(U0&&L)one(sx,sy,q,q,X-E,Y-E,E,E);if(U0&&R)one(sx+sw-q,sy,q,q,X+W,Y-E,E,E);if(D&&L)one(sx,sy+sh-q,q,q,X-E,Y+H,E,E);if(D&&R)one(sx+sw-q,sy+sh-q,q,q,X+W,Y+H,E,E)};
+    ctx.imageSmoothingEnabled=false;ctx.globalAlpha=.97;out(darkB,1,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,X0,Y0,W,H);ctx.globalAlpha=1;if(darkAny)out(darkV,1,ax,ay,w,h,ax*TW,ay*TH-4,w*TW,h*TH);ctx.imageSmoothingEnabled=true}
   // the topmost walls stand up past the edge of the map: the veil goes on up behind them
-  if(C3.active&&dk&&y0<3){ctx.drawImage(darkB,0,0,MW*U,3,0,-96,MW*TW,100);if(darkAny)ctx.drawImage(darkV,0,0,MW,1,0,-96,MW*TW,96)}ctx.imageSmoothingEnabled=false}
+  if(C3.active&&dk&&!C3.a&&y0<3){ctx.drawImage(darkB,0,0,MW*U,3,0,-96,MW*TW,100);if(darkAny)ctx.drawImage(darkV,0,0,MW,1,0,-96,MW*TW,96)}ctx.imageSmoothingEnabled=false}
 
 // ---------- little lives: butterflies by day, fireflies by night, birds overhead, dust under feet ----------
 const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(3,1,c);P(4,0,c)}else{P(1,0,c);P(3,0,c);P(1,1,c);P(3,1,c)}P(2,1,'#2a1a10');P(2,2,'#2a1a10')},false));
@@ -144,12 +149,12 @@ function grassPress(x,y){if(entAt(x,y))return 1;return pressT?Math.max(0,1-(T-pr
 function drawLifeShadows(){for(const l of life)if(l.k==='pr'){ctx.globalAlpha=Math.min(1,(l.life-l.t)/4);ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y),2,1);ctx.globalAlpha=1}
   else if(l.k==='ring'){const p=l.t/l.life,r=2+p*9;ctx.globalAlpha=(1-p)*.5;ctx.strokeStyle='#cfeaff';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r,r*.45,0,0,6.283);ctx.stroke();if(p<.5){ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r*.5,r*.22,0,0,6.283);ctx.stroke()}ctx.globalAlpha=1}
   else if(l.k==='bird'){ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(Math.round(l.x)-2,Math.round(l.y),5,1)}else if(l.k==='bf'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(Math.round(l.x)-1,Math.round(l.y),3,1)}}
-function drawLife(){for(const l of life){const fade=Math.min(1,l.t,(l.life-l.t));if(fade<=0)continue;ctx.globalAlpha=fade;
+function drawLife(){for(const l of life){const fade=Math.min(1,l.t,(l.life-l.t));if(fade<=0)continue;ctx.globalAlpha=fade;trnAt(l.x,l.y,()=>{
     if(l.k==='bf'){const f=Math.sin(T*16+l.ph)>0?1:0;blit(tintSpr(BFLY[f],l.c),l.x,l.y-l.z)}
     else if(l.k==='bit'){ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}
-    else if(l.k==='bird'){const f=Math.floor(T*8+l.ph)%4,im=BIRD[f===3?1:f];ctx.save();ctx.translate(Math.round(l.x),Math.round(l.y-l.z));if(l.vx<0)ctx.scale(-1,1);ctx.drawImage(im,-4,-2);ctx.restore()}}ctx.globalAlpha=1}
+    else if(l.k==='bird'){const f=Math.floor(T*8+l.ph)%4,im=BIRD[f===3?1:f];ctx.save();ctx.translate(Math.round(l.x),Math.round(l.y-l.z));if(l.vx<0)ctx.scale(-1,1);ctx.drawImage(im,-4,-2);ctx.restore()}})}ctx.globalAlpha=1}
 const GLOWS={};function glowOf(rgb){if(!GLOWS[rgb]){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);for(let i=0;i<=16;i++){const q=i/16,f=(.55*Math.exp(-q*q*10)+.45*Math.exp(-q*q*3.4))*Math.pow(1-q*q,1.5)*.82;gr.addColorStop(q,'rgba('+rgb+','+f.toFixed(3)+')')}g.fillStyle=gr;g.fillRect(0,0,48,48);GLOWS[rgb]=c}return GLOWS[rgb]}
-function drawFireflies(){for(const l of life){if(l.k!=='ff')continue;const b=Math.max(0,Math.sin(T*1.6+l.ph)),a=Math.min(1,l.t,(l.life-l.t))*b*b;if(a<.03)continue;ctx.globalAlpha=a*.7;const im=glowOf(l.c==='#d8ff80'?'200,255,120':l.c==='#9af0ff'?'140,230,255':'200,150,255');ctx.drawImage(im,l.x-12,l.y-l.z-12,24,24);ctx.globalAlpha=a;ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)}ctx.globalAlpha=1}
+function drawFireflies(){for(const l of life){if(l.k!=='ff')continue;const b=Math.max(0,Math.sin(T*1.6+l.ph)),a=Math.min(1,l.t,(l.life-l.t))*b*b;if(a<.03)continue;trnAt(l.x,l.y,()=>{ctx.globalAlpha=a*.7;const im=glowOf(l.c==='#d8ff80'?'200,255,120':l.c==='#9af0ff'?'140,230,255':'200,150,255');ctx.drawImage(im,l.x-12,l.y-l.z-12,24,24);ctx.globalAlpha=a;ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y-l.z),1,1)})}ctx.globalAlpha=1}
 // the Stilled: dust that hangs in the air around them and never falls
 function drawStillMotes(n,cx,top){const h=n.ph||0;for(let i=0;i<5;i++){const a=h+i*1.26+T*.05,rr=7+((i*5)%4),x=cx+Math.cos(a)*rr,y=top+8+i*3+Math.sin(a*2)*2;ctx.fillStyle=i%2?'rgba(210,210,220,.55)':'rgba(160,165,180,.5)';ctx.fillRect(Math.round(x),Math.round(y),1,1)}}
 
@@ -163,9 +168,9 @@ function npcMark(n){const id=n.id,m=Q('main');if(n.def.puzzle)return null;
   if(side[id])return['ex','#f0e6c8',0];return null}
 function drawMarks(){if(state!=='play')return;const L=leader();
   for(const n of npcs){if(n.gone||!inb(n.x,n.y)||(cur.dark&&!vis[n.y][n.x]))continue;const img=npcImg(n),cx=Math.round(n.rx*TW+12),top=Math.round(n.ry*TH+TH-2-img.height);
-    const mk0=npcMark(n),near=L&&!combat&&!dlg&&manh(L.x,L.y,n.x,n.y)===1;
+    const mk0=npcMark(n),near=L&&!combat&&!dlg&&manh(L.x,L.y,n.x,n.y)===1;if(!mk0&&!near)continue;trnAt(cx,n.ry*TH+TH-2,()=>{
     if(mk0){const b=Math.round(Math.sin(T*3.2+n.ph)*1.6),im=MARK[mk0[0]],y=top-5+b;if(mk0[2]){ctx.globalAlpha=.35+.25*Math.sin(T*4);const s=sil(im,mk0[1]);for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])blit(s,cx+ox,y+oy);ctx.globalAlpha=1}blit(sil(im,'#1a1008'),cx+1,y+1);blit(tintSpr(im,mk0[1]),cx,y)}
-    else if(near)blit(MARK.dots,cx,top-3+Math.round(Math.sin(T*4)*1))}}
+    else if(near)blit(MARK.dots,cx,top-3+Math.round(Math.sin(T*4)*1))})}}
 
 // ---------- the way forward: where the main quest wants you, routed across maps ----------
 function buildGraph(){mapGraph={};for(const id in MAPS){const d=MAPS[id];if(!d.rows)continue;const e=[],seenTo=new Set();
@@ -187,7 +192,7 @@ function goalPoint(){if(!cur||cur.hole||String(cur.id).includes('#'))return null
   const ex=exits.find(e=>e.to===hop);if(ex)return{x:ex.x,y:ex.y,label:g.label,via:MAPS[hop].name};const b=bldgs.find(b=>b.door&&b.door.to===hop);if(b)return{x:b.x,y:b.y+1,label:g.label,via:MAPS[hop].name};return null}
 let goalNow=null,goalT=0;
 function drawGoal(){if(state!=='play'||modal||dlg||combat||cutscene==='pump'||cutscene==='serve'||SWS.chain){return}goalT-=1/60;if(goalT<=0){goalT=.25;goalNow=goalPoint()}const g=goalNow;if(!g)return;
-  const ab=$('abil'),abw=ab&&ab.offsetWidth&&pfRect('abil').left>innerWidth/2?ab.offsetWidth+30:60,wxp=g.x*TW+12,wyp=g.y*TH+(g.npc?-22:2),[sx,sy]=w2s(wxp,wyp),m=70*dpr,mr=abw*dpr,pe=$('pad'),top=(Math.max(pfRect('party').bottom,pfRect('res').bottom)+22)*dpr,bot=pe&&pe.offsetHeight?(pe.offsetHeight+40)*dpr:m,inside=sx>m&&sx<cw-mr&&sy>top&&sy<ch-bot;
+  const ab=$('abil'),abw=ab&&ab.offsetWidth&&pfRect('abil').left>innerWidth/2?ab.offsetWidth+30:60,wxp=g.x*TW+12,wyp=g.y*TH+(g.npc?-22:2),[sx,sy]=w2s(wxp,wyp,g.npc?30:8),m=70*dpr,mr=abw*dpr,pe=$('pad'),top=(Math.max(pfRect('party').bottom,pfRect('res').bottom)+22)*dpr,bot=pe&&pe.offsetHeight?(pe.offsetHeight+40)*dpr:m,inside=sx>m&&sx<cw-mr&&sy>top&&sy<ch-bot;
   const pulse=.75+.25*Math.sin(T*4),sz=Math.max(7,SC*3.2);ctx.save();
   if(inside){if(g.npc){ctx.restore();return}const y=sy-sz*2-Math.abs(Math.sin(T*3))*sz;ctx.translate(sx,y);ctx.fillStyle='rgba(0,0,0,.6)';tri(0,2,sz*1.15);ctx.fillStyle='rgba(255,210,58,'+pulse+')';tri(0,0,sz);ctx.restore();return}
   const cx=cw/2,cy=ch/2,dx=sx-cx,dy=sy-cy,k=Math.min((dx>0?cw/2-mr:cw/2-m)/Math.abs(dx||1e-6),(dy>0?ch/2-bot:ch/2-m)/Math.abs(dy||1e-6),1),px=cx+dx*k,py=clamp(cy+dy*k,top,ch-bot),ang=Math.atan2(dy,dx);
@@ -217,25 +222,25 @@ function sunNow(){if(!cur||cur.indoor||cur.dark)return null;const m=Math.floor(m
   return{sx:-c*1.25,sy:.2+.22*Math.abs(c),a:.4*(.35+.65*edge),k:m}}
 let shC=null,shX=null;
 function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;const SB=sunBake(sun);
-  const sw=Math.max(1,cw>>1),sh=Math.max(1,ch>>1);if(!GX.on)if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
+  const fw=C3.active&&C3.a?C3.lw:cw,fh=C3.active&&C3.a?C3.lh:ch,sw=Math.max(1,fw>>1),sh=Math.max(1,fh>>1);if(!GX.on)if(!shC||shC.width!==sw||shC.height!==sh){shC=document.createElement('canvas');shC.width=sw;shC.height=sh;shX=shC.getContext('2d')}
   const back=GX.on&&GX.cur,g=GX.on?ctx:shX;if(back){ctx.save();gxTo('S',sw,sh,true)}else{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,sw,sh)}g.setTransform(SC/2,0,0,SC/2,offX/2,offY/2);g.imageSmoothingEnabled=false;
   const cast=(img,cx,by,k,fl)=>{if(!img)return;const s=sil(img,'#000');g.save();g.translate(Math.round(cx),Math.round(by));g.transform(1,0,-sun.sx*(k||1),-sun.sy*(k||1),0,0);if(fl)g.scale(-1,1);g.drawImage(s,-Math.round(img.width/2),-img.height);g.restore()};
   const iv=(tx,ty,m=6)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m;
-  g.imageSmoothingEnabled=true;{const q=SB.q,wx=Math.max(0,-offX/SC|0),wy=Math.max(0,-offY/SC|0),ww=Math.min(MW*TW-wx,cw/SC+2|0),wh=Math.min(MH*TH-wy,ch/SC+2|0);if(ww>0&&wh>0)g.drawImage(SB.c,wx*q,wy*q,ww*q,wh*q,wx,wy,ww,wh)}g.imageSmoothingEnabled=false;
+  g.imageSmoothingEnabled=true;{const q=SB.q,wx=Math.max(0,-offX/SC|0),wy=Math.max(0,-offY/SC|0),ww=Math.min(MW*TW-wx,fw/SC+2|0),wh=Math.min(MH*TH-wy,fh/SC+2|0);if(ww>0&&wh>0)g.drawImage(SB.c,wx*q,wy*q,ww*q,wh*q,wx,wy,ww,wh)}g.imageSmoothingEnabled=false;
   if(typeof mlShadow==='function')mlShadow(g,sun);
   const ent=(e,img)=>cast(img,(e.rx+e.lx)*TW+12,(e.ry+e.ly)*TH+TH-2,1,flipOf(e));
   for(const n of npcs)if(!n.gone&&iv(n.x,n.y))ent(n,npcImg(n));
   for(const m of mons)if(vis[m.y][m.x]&&!m.fly)ent(m,monImg(m));
   if(state!=='title')for(const h of party)if(!h.down)ent(h,heroImg(h));
   if(back){ctx.restore();gxTo(back.k,back.w,back.h,false)}
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=sun.a;ctx.imageSmoothingEnabled=true;ctx.drawImage(back?GX.L.S:shC,0,0,cw,ch);ctx.restore()}
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=sun.a;ctx.imageSmoothingEnabled=true;ctx.drawImage(back?GX.L.S:shC,0,0,fw,fh);ctx.restore()}
 
 // ---------- tilt-shift: the top and bottom of the view go soft, like a model village under a lens ----------
 let tsB=null,tsD=null,tiltOn=true;try{tiltOn=localStorage.getItem('cott_tilt')!=='0'}catch(e){}
 function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Math.max(1,h>>2),dw=Math.max(1,w>>3),dh=Math.max(1,h>>3);let tsB_;
   if(GX.on){ctx.save();ctx.imageSmoothingEnabled=true;const M=GX.L.M;gxTo('tb',bw,bh,true);ctx.drawImage(M,0,0,bw,bh);gxTo('td',dw,dh,true);ctx.drawImage(GX.L.tb,0,0,dw,dh);gxTo('tb',bw,bh,false);ctx.drawImage(GX.L.td,0,0,bw,bh);gxTo('M',cw,ch,false);ctx.restore();ctx.imageSmoothingEnabled=true}
   else if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
-  const ft=state!=='title'&&leader()?clamp(w2s(0,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,t1=cur&&cur.sharpTop?.08:clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);
+  const ft=state!=='title'&&leader()?clamp(w2s(leader().rx*TW+12,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,t1=cur&&cur.sharpTop?.08:clamp(ft-.2,.08,.6),b0=clamp(ft+.17,.42,.92);
   if(!GX.on){const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
     // only the two bands that will be softened are read back: the top 30% and the bottom 36%
     b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh)}

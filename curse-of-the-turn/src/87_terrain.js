@@ -69,7 +69,7 @@ function bakeWalls(img,W,H){
         if(k<fr){c=grassF[(hash(px*5,k+py)*2.99)|0];lv=-9}
         else{const s=Math.sin((wy+N1(px,wy+9)*10)*1.2);lv=2+(s>.55?1:s<-.6?-1:0);if(col<.1&&k<fr+2+((col*60)|0))lv=0;if(hash(px*3,wy)<.04)lv=3}}
       else if(sty==='masonry'){const row=Math.floor((k+1)/4),jt=(px+(row%2)*5)%10===0;lv=(k+1)%4===0||jt?1:2+(hash(px>>2,row+r*9)<.3?-1:0);if(hash(px,wy*3)<.05)lv=1}
-      else{const s=NL(px*1.6,wy*.22+py*.5)*.75+N2(px,wy)*.25;lv=Math.round(1.6+(s-.45)*5+BAYER4[(wy&3)*4+(px&3)]*.8);if(k>1&&Math.abs(NC(px*2.5,wy*.1)-.5)<.012)lv=0}
+      else{const s=NL(px*1.6,wy*.22+py*.5)*.75+N2(px,wy)*.25;lv=Math.round(1.6+(s-.45)*5+BAYER4[(wy&3)*4+(px&3)]*.8);if(lv!==lv)lv=2;if(k>1&&Math.abs(NC(px*2.5,wy*.1)-.5)<.012)lv=0}
       if(lv>-9){if(k===0)lv=sty==='snow'?4:Math.max(lv,3);else if(k===1&&sty!=='earth')lv=Math.max(lv,2);if(k>=L-2)lv=Math.max(0,lv-(k===L-1?2:1));c=FP[clamp(lv,0,4)]}
       if(sty==='snow'&&k<1+((hash(px,py)*3)|0))c=TP[4];
       if((sty==='masonry'||sty==='shroom')&&k>L-5&&NL(px,wy)>.6)c=k>L-3?moss:mossL;
