@@ -130,7 +130,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
     if(fireG[y][x]>0){ctx.fillStyle='rgba(60,20,10,.35)';ctx.fillRect(X,Y,TW,TH)}}
   foamFlush();
   for(const tr of traps)if(seen[tr.y][tr.x])blit(tr.k==='cal'?CALT:SNARE,TX(tr.x),FY(tr.y)-2);
-  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();if(on3)ctx.drawImage(aoBake(),0,0);
+  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();c6Ground();if(on3)ctx.drawImage(aoBake(),0,0);
   if(on3)c3Cut('G');
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;

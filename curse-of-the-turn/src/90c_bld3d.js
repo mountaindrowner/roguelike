@@ -24,7 +24,7 @@ function b3SetLight(Lt,lights){const gl=B3.gl,U=B3.L;gl.uniform3fv(U.uSun,Lt.sun
   const n=Math.min(12,lights.length),P=new Float32Array(48),C=new Float32Array(36);for(let i=0;i<n;i++){P.set(lights[i].p,i*4);C.set(lights[i].c,i*3)}gl.uniform1f(U.uNL,n);if(n){gl.uniform4fv(U.uL,P);gl.uniform3fv(U.uLC,C)}}
 // lamps, lit windows and fires that throw light on the models near them, after dark: the twelve nearest the middle of the view, lamps and fires first
 function b3Lamps(todo){const dk=typeof ambient==='function'?1-ambient():0;if(dk<.22)return[];const k=Math.min(1,(dk-.22)*1.6)*2.8,out=[],cx=C3.tx,cz=C3.ty*B3.k;
-  for(const b of todo){const M=b.m3M;if(M.wins&&!M.cen){const lamp=b.p3==='prop';for(const w of M.wins)out.push({p:lamp?[w[0],w[1],w[2],46]:[w[0],w[1]-4,w[2]+10,30],c:lamp?[1.05*k,.7*k,.36*k]:[.8*k,.52*k,.26*k],w:lamp?.45:1})}
+  for(const b of todo){const M=b.m3M;if(M.wins&&!M.cen&&!(cur.unlit&&b.p3!=='prop'&&!b.lit)){const lamp=b.p3==='prop';for(const w of M.wins)out.push({p:lamp?[w[0],w[1],w[2],46]:[w[0],w[1]-4,w[2]+10,30],c:lamp?[1.05*k,.7*k,.36*k]:[.8*k,.52*k,.26*k],w:lamp?.45:1})}
     if(M.fire)for(const w of M.fire)out.push({p:[w[0],w[1],w[2],38],c:[1.1*k,.55*k,.2*k],w:.45})}
   for(const o of out)o.d=Math.hypot(o.p[0]-cx,o.p[2]-cz)*o.w;out.sort((a,b)=>a.d-b.d);return out.slice(0,12)}
 
@@ -57,7 +57,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
+uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform float uSnow;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
@@ -78,9 +78,11 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   // edges and corners worn pale where hands, weather and carts have rubbed them
   if(hard&&vE.z>0.&&e>=1.&&e<2.6&&cell>.5)a=mix(a,a*1.18+.03,.8);
   // moss and grime on what faces the sky: roofs, ledges, the well rim, tops of walls, rails and crates
-  if(hard||is(m,7.)){float k=smoothstep(.3,.9,up)*(.45+.8*big)*(.35+.85*vn(px/11.+9.));if(fm<k*.72)a=mix(a,moss,.75);else if(fm<k*.75+.07)a*=.84;}
+  if(uSnow<.5&&(hard||is(m,7.))){float k=smoothstep(.3,.9,up)*(.45+.8*big)*(.35+.85*vn(px/11.+9.));if(fm<k*.72)a=mix(a,moss,.75);else if(fm<k*.75+.07)a*=.84;}
   // and green creeping up from the foot of walls and posts
-  if((is(m,5.)||is(m,6.))&&up<.5){float g=1.-smoothstep(0.,4.+6.*big,h);if(fm<g*.75)a=mix(a,moss*.85,.6);}
+  // in the north it is snow that lies there instead: deep on roofs and ledges, blown up against the foot of every wall, hoar on the rest
+  if(uSnow>.5){vec3 sn=mix(vec3(.8,.87,.95),vec3(.95,.97,1.),h2(floor(px/2.)+5.));float k=smoothstep(.22,.6,up)*(.62+.5*big);if(fm<k){a=sn;if(fm>k-.05)a*=.86;}else if(up<.5){float g=1.-smoothstep(0.,3.+9.*big,h);if(fm<g*.9)a=mix(a,sn,.92);else if(cell>.965)a=mix(a,sn,.6);}}
+  if(uSnow<.5&&(is(m,5.)||is(m,6.))&&up<.5){float g=1.-smoothstep(0.,4.+6.*big,h);if(fm<g*.75)a=mix(a,moss*.85,.6);}
   // lichen: pale yellow-green and rust-orange freckles on stone, tile and clay
   if(is(m,4.)||is(m,5.)||is(m,9.)){float l=h2(floor(px/vec2(2.,1.))+11.);if(l>.982-.02*big)a=mix(a,l>.993?vec3(.82,.56,.3):vec3(.8,.79,.55),.7);}
   // hairline cracks in masonry and plaster: thin contours of a slow noise, only in some stretches of wall
@@ -88,7 +90,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   // rain streaks down from the tops of walls and boards
   if((is(m,5.)||is(m,6.))&&up<.5){float s=step(.8,h2(vec2(px.x,3.)))*smoothstep(vE.w*.3,vE.w,vE.y)*(.5+.5*h2(vec2(px.x,floor(px.y/3.))));a*=1.-.17*s;}
   // ivy climbing some walls in ragged columns, thinning to a few leaves at its top
-  if(uIvy>.5&&is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
+  if(uIvy>.5&&uSnow<.5&&is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
    if(iv>.6&&h<top+3.*h2(px)){float lf=h2(floor(px/2.)+23.);if(lf>.3+.4*smoothstep(top*.5,top,h))a=mix(vec3(.15,.27,.11),vec3(.33,.47,.19),lf*lf)*(cell>.85?1.25:1.);}}
   // wood greys to silver where the sun and rain reach it most, and rots dark at the foot
   if(is(m,6.)){float sv=clamp(.35*up+.3*big+h/90.,0.,.7);a=mix(a,vec3(lum*1.08,lum*1.06,lum*1.02),sv*.6);if(h<3.5&&cell>.4)a*=.82;}
@@ -112,7 +114,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();if(typeof ktTextures3==='function')ktTextures3();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
@@ -400,7 +402,7 @@ const B3PART=new Set(['p_awn','p_val','banner','doorA','doorG','doorP','doorB','
 function b3Dyes(d){if(!d)return null;const o={};for(const t in d){if(!d[t])continue;const n=parseInt(d[t].slice(1),16);o[t]=[(n>>16)/255,(n>>8&255)/255,(n&255)/255]}if(o.tile&&!o.ridge)o.ridge=o.tile;return o}
 function b3Bind(vb,ib){const gl=B3.gl,L=B3.L,st=24;for(const n of['aP','aT','aE','aN'])gl.enableVertexAttribArray(L[n]);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
   gl.vertexAttribPointer(L.aP,4,gl.SHORT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.SHORT,false,st,8);gl.vertexAttribPointer(L.aE,4,gl.SHORT,false,st,12);gl.vertexAttribPointer(L.aN,4,gl.BYTE,false,st,20)}
-function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);
+function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);gl.uniform1f(U.uSnow,cur&&cur.bio==='snow'?1:0);
   const go=runs=>{for(const p of runs){const t=b3T(p.t),d=I.dye&&I.dye[p.t];gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform2f(U.uTs,1/(B3Q*t.w),1/(B3Q*t.h));if(d)gl.uniform4f(U.uDye,d[0]/t.lum,d[1]/t.lum,d[2]/t.lum,B3PART.has(p.t)?-1:1);else gl.uniform4f(U.uDye,0,0,0,0);
     gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
   b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}
@@ -423,7 +425,7 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   if(bot>b.py)b.py=bot;b.m3M=M;return out}
 // lit windows throw a little warm light once it gets dark
 // (firelight flickers in them; in a lived-in house somebody sometimes walks past one; the 3D camera puts the light at the window itself)
-function b3Glow(b){const M=b.m3M;if(!M||!M.wins||M.cen)return;const dk=1-ambient();if(dk<.25)return;const a0=Math.min(.6,(dk-.25)*.9),sp=B3.sp,n=M.wins.length,
+function b3Glow(b){const M=b.m3M;if(!M||!M.wins||M.cen||cur.unlit&&!b.lit)return;const dk=1-ambient();if(dk<.25)return;const a0=Math.min(.6,(dk-.25)*.9),sp=B3.sp,n=M.wins.length,
     cyc=19+(b.x%5),pass=b.lit&&(T%cyc)<1.3?Math.floor(T/cyc)%n:-1;
   M.wins.forEach(([x,h,z],i)=>{let a=a0*(.84+.1*Math.sin(T*6.3+x*.7)+.06*Math.sin(T*15.1+z));if(i===pass)a*=.25+.75*Math.abs(Math.cos((T%cyc)/1.3*Math.PI));
     if(C3.active){const P=b3Proj([x,h,z]);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(z-C3.ty*B3.k)*B3.cp-(h/B3.cp)*B3.sp)])}else glowAt.push([x,z*sp-h,'255,190,110',a])})}

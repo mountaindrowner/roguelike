@@ -1,5 +1,5 @@
 // ================= monsters: Into the Breach rules. Big attacks are announced a turn ahead and hit whoever stands there =================
-const mFree=(m,x,y)=>!solid(x,y)&&!entAt(x,y)&&!(itemAt(x,y)&&['chest','hole'].includes(itemAt(x,y).k))&&(m.fly||!hazard(x,y))&&!exits.some(e=>e.x===x&&e.y===y);
+const mFree=(m,x,y)=>!(m.shy&&rhLit(x,y))&&!solid(x,y)&&!entAt(x,y)&&!(itemAt(x,y)&&['chest','hole'].includes(itemAt(x,y).k))&&(m.fly||!hazard(x,y))&&!exits.some(e=>e.x===x&&e.y===y);
 // a monster picks the nearest standing hero, then acts as if that hero were "P"
 function monTurn(m){if(m.ally){if(m.k==='turret')return;}
   const hs=alive();if(!hs.length)return;let t=hs[0],bd=1e9;for(const h of hs){const d=manh(h.x,h.y,m.x,m.y)+(los(m.x,m.y,h.x,h.y)?0:3);if(d<bd){bd=d;t=h}}

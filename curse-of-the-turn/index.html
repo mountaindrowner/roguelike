@@ -2275,7 +2275,7 @@ for(const[k,r,rgb,s]of[['w',30,[255,170,80],.42],['f',42,[255,120,40],.5],['p',2
   ['r',22,[255,130,150],.26],['i',26,[120,210,240],.34]])LT[k]=softLight(r,rgb,s);
 
 // ================= monsters: Into the Breach rules. Big attacks are announced a turn ahead and hit whoever stands there =================
-const mFree=(m,x,y)=>!solid(x,y)&&!entAt(x,y)&&!(itemAt(x,y)&&['chest','hole'].includes(itemAt(x,y).k))&&(m.fly||!hazard(x,y))&&!exits.some(e=>e.x===x&&e.y===y);
+const mFree=(m,x,y)=>!(m.shy&&rhLit(x,y))&&!solid(x,y)&&!entAt(x,y)&&!(itemAt(x,y)&&['chest','hole'].includes(itemAt(x,y).k))&&(m.fly||!hazard(x,y))&&!exits.some(e=>e.x===x&&e.y===y);
 // a monster picks the nearest standing hero, then acts as if that hero were "P"
 function monTurn(m){if(m.ally){if(m.k==='turret')return;}
   const hs=alive();if(!hs.length)return;let t=hs[0],bd=1e9;for(const h of hs){const d=manh(h.x,h.y,m.x,m.y)+(los(m.x,m.y,h.x,h.y)?0:3);if(d<bd){bd=d;t=h}}
@@ -2652,7 +2652,7 @@ function doAct(ref,k){if(!canAct())return;const o=ref.o,f=FL[o.kind],a=f.acts[k]
 function buy(ref,what){if(!canAct())return;const o=ref.o;if(cheb(P.x,P.y,o.tx,o.ty)>1){goNear(o);return}const c=what==='pot'?20+10*floor:30+10*floor;
   if(inv.gold<c)return say('Not enough gold ('+c+').');inv.gold-=c;dispGold=inv.gold;
   if(what==='pot'){inv.pot++}else{inv[pick(Object.keys(STRAT))]++;renderAbil()}SFX.buy();log('You drop '+c+' gold in the box.','#ffd23a');showInfo(ref,true)}
-function goNear(o){const c=D8.map(([a,b])=>[o.tx+a,o.ty+b]).filter(([a,b])=>inb(a,b)&&!solid(a,b)&&!monAt(a,b));if(!c.length)return say('You cannot reach it.');c.sort((a,b)=>manh(a[0],a[1],P.x,P.y)-manh(b[0],b[1],P.x,P.y));if(c[0][0]===P.x&&c[0][1]===P.y){showInfo({t:'prop',o},true,innerWidth/2,innerHeight*.6);return}startTravel(c[0][0],c[0][1],o)}
+function goNear(o){const c=D8.map(([a,b])=>[o.tx+a,o.ty+b]).filter(([a,b])=>inb(a,b)&&!solid(a,b)&&!monAt(a,b)&&!npcAt(a,b));if(!c.length)return say('You cannot reach it.');c.sort((a,b)=>manh(a[0],a[1],P.x,P.y)-manh(b[0],b[1],P.x,P.y));if(c[0][0]===P.x&&c[0][1]===P.y){showInfo({t:'prop',o},true,innerWidth/2,innerHeight*.6);return}startTravel(c[0][0],c[0][1],o)}
 
 // ================= conversations =================
 // A conversation is a set of nodes: {t:text, who:speaker, do:fn, o:[[label, next|fn, cond?], ...], go:next}.
@@ -4577,7 +4577,7 @@ function lifeUpdate(dt){if(!map||!cur)return;livedUpdate(dt);if(typeof mlUpdate=
   if(!pressT||pressT.length!==MH||pressT[0].length!==MW)pressT=grid(-9);
   if(state==='play')for(const e of [...party,...mons,...npcs]){if(e._qx!==e.x||e._qy!==e.y){if(e._qx!=null&&!e.fly&&!e.obj&&!(e.def&&e.def.puzzle)&&!e.down&&Math.abs(e._qx-e.x)+Math.abs(e._qy-e.y)<=2)qualStep(e);e._qx=e.x;e._qy=e.y}}
   const outdoor=!cur.indoor&&!cur.dark,a0=ambient(),vw=cw/SC,vh=ch/SC,lx=camX-vw/2,ly=camY-vh/2;
-  const wantB=outdoor&&a0>.8&&(B.biome==='village'||B.biome==='blossom')?7:0,wantF=(outdoor&&a0<.62)||cur.id==='capwood'?16:0;
+  const wantB=outdoor&&a0>.8&&(B.biome==='village'||B.biome==='blossom')?7:0,wantF=(outdoor&&a0<.62&&cur.bio!=='snow')||cur.id==='capwood'?16:0;
   let nb=0,nf=0;for(const l of life){if(l.k==='bf')nb++;else if(l.k==='ff')nf++}
   const spot=()=>{for(let t=0;t<8;t++){const x=lx+fr()*vw,y=ly+fr()*vh,tx=Math.floor(x/TW),ty=Math.floor(y/TH);if(inb(tx,ty)&&!map[ty][tx]&&seen[ty][tx])return[x,y]}return null};
   if(nb<wantB&&fr()<dt*2){const s=spot();if(s)life.push({k:'bf',x:s[0],y:s[1],z:8+fr()*8,tx:s[0],ty:s[1],t:0,life:25+fr()*20,ph:fr()*6,c:BFLY_COLS[(fr()*BFLY_COLS.length)|0]})}
@@ -5789,7 +5789,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
     if(fireG[y][x]>0){ctx.fillStyle='rgba(60,20,10,.35)';ctx.fillRect(X,Y,TW,TH)}}
   foamFlush();
   for(const tr of traps)if(seen[tr.y][tr.x])blit(tr.k==='cal'?CALT:SNARE,TX(tr.x),FY(tr.y)-2);
-  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();if(on3)ctx.drawImage(aoBake(),0,0);
+  drawSunShadows(x0,y0,x1,y1);drawLifeShadows();c6Ground();if(on3)ctx.drawImage(aoBake(),0,0);
   if(on3)c3Cut('G');
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
@@ -6291,7 +6291,7 @@ function b3SetLight(Lt,lights){const gl=B3.gl,U=B3.L;gl.uniform3fv(U.uSun,Lt.sun
   const n=Math.min(12,lights.length),P=new Float32Array(48),C=new Float32Array(36);for(let i=0;i<n;i++){P.set(lights[i].p,i*4);C.set(lights[i].c,i*3)}gl.uniform1f(U.uNL,n);if(n){gl.uniform4fv(U.uL,P);gl.uniform3fv(U.uLC,C)}}
 // lamps, lit windows and fires that throw light on the models near them, after dark: the twelve nearest the middle of the view, lamps and fires first
 function b3Lamps(todo){const dk=typeof ambient==='function'?1-ambient():0;if(dk<.22)return[];const k=Math.min(1,(dk-.22)*1.6)*2.8,out=[],cx=C3.tx,cz=C3.ty*B3.k;
-  for(const b of todo){const M=b.m3M;if(M.wins&&!M.cen){const lamp=b.p3==='prop';for(const w of M.wins)out.push({p:lamp?[w[0],w[1],w[2],46]:[w[0],w[1]-4,w[2]+10,30],c:lamp?[1.05*k,.7*k,.36*k]:[.8*k,.52*k,.26*k],w:lamp?.45:1})}
+  for(const b of todo){const M=b.m3M;if(M.wins&&!M.cen&&!(cur.unlit&&b.p3!=='prop'&&!b.lit)){const lamp=b.p3==='prop';for(const w of M.wins)out.push({p:lamp?[w[0],w[1],w[2],46]:[w[0],w[1]-4,w[2]+10,30],c:lamp?[1.05*k,.7*k,.36*k]:[.8*k,.52*k,.26*k],w:lamp?.45:1})}
     if(M.fire)for(const w of M.fire)out.push({p:[w[0],w[1],w[2],38],c:[1.1*k,.55*k,.2*k],w:.45})}
   for(const o of out)o.d=Math.hypot(o.p[0]-cx,o.p[2]-cz)*o.w;out.sort((a,b)=>a.d-b.d);return out.slice(0,12)}
 
@@ -6324,7 +6324,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
+uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform float uSnow;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
@@ -6345,9 +6345,11 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   // edges and corners worn pale where hands, weather and carts have rubbed them
   if(hard&&vE.z>0.&&e>=1.&&e<2.6&&cell>.5)a=mix(a,a*1.18+.03,.8);
   // moss and grime on what faces the sky: roofs, ledges, the well rim, tops of walls, rails and crates
-  if(hard||is(m,7.)){float k=smoothstep(.3,.9,up)*(.45+.8*big)*(.35+.85*vn(px/11.+9.));if(fm<k*.72)a=mix(a,moss,.75);else if(fm<k*.75+.07)a*=.84;}
+  if(uSnow<.5&&(hard||is(m,7.))){float k=smoothstep(.3,.9,up)*(.45+.8*big)*(.35+.85*vn(px/11.+9.));if(fm<k*.72)a=mix(a,moss,.75);else if(fm<k*.75+.07)a*=.84;}
   // and green creeping up from the foot of walls and posts
-  if((is(m,5.)||is(m,6.))&&up<.5){float g=1.-smoothstep(0.,4.+6.*big,h);if(fm<g*.75)a=mix(a,moss*.85,.6);}
+  // in the north it is snow that lies there instead: deep on roofs and ledges, blown up against the foot of every wall, hoar on the rest
+  if(uSnow>.5){vec3 sn=mix(vec3(.8,.87,.95),vec3(.95,.97,1.),h2(floor(px/2.)+5.));float k=smoothstep(.22,.6,up)*(.62+.5*big);if(fm<k){a=sn;if(fm>k-.05)a*=.86;}else if(up<.5){float g=1.-smoothstep(0.,3.+9.*big,h);if(fm<g*.9)a=mix(a,sn,.92);else if(cell>.965)a=mix(a,sn,.6);}}
+  if(uSnow<.5&&(is(m,5.)||is(m,6.))&&up<.5){float g=1.-smoothstep(0.,4.+6.*big,h);if(fm<g*.75)a=mix(a,moss*.85,.6);}
   // lichen: pale yellow-green and rust-orange freckles on stone, tile and clay
   if(is(m,4.)||is(m,5.)||is(m,9.)){float l=h2(floor(px/vec2(2.,1.))+11.);if(l>.982-.02*big)a=mix(a,l>.993?vec3(.82,.56,.3):vec3(.8,.79,.55),.7);}
   // hairline cracks in masonry and plaster: thin contours of a slow noise, only in some stretches of wall
@@ -6355,7 +6357,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   // rain streaks down from the tops of walls and boards
   if((is(m,5.)||is(m,6.))&&up<.5){float s=step(.8,h2(vec2(px.x,3.)))*smoothstep(vE.w*.3,vE.w,vE.y)*(.5+.5*h2(vec2(px.x,floor(px.y/3.))));a*=1.-.17*s;}
   // ivy climbing some walls in ragged columns, thinning to a few leaves at its top
-  if(uIvy>.5&&is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
+  if(uIvy>.5&&uSnow<.5&&is(m,5.)&&up<.3){float iv=vn(vec2(px.x/15.,2.7+floor(vW.z/60.))),top=(iv-.6)*170.*(.55+big);
    if(iv>.6&&h<top+3.*h2(px)){float lf=h2(floor(px/2.)+23.);if(lf>.3+.4*smoothstep(top*.5,top,h))a=mix(vec3(.15,.27,.11),vec3(.33,.47,.19),lf*lf)*(cell>.85?1.25:1.);}}
   // wood greys to silver where the sun and rain reach it most, and rots dark at the foot
   if(is(m,6.)){float sv=clamp(.35*up+.3*big+h/90.,0.,.7);a=mix(a,vec3(lum*1.08,lum*1.06,lum*1.02),sv*.6);if(h<3.5&&cell>.4)a*=.82;}
@@ -6379,7 +6381,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uC','uC2','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();if(typeof ktTextures3==='function')ktTextures3();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
@@ -6667,7 +6669,7 @@ const B3PART=new Set(['p_awn','p_val','banner','doorA','doorG','doorP','doorB','
 function b3Dyes(d){if(!d)return null;const o={};for(const t in d){if(!d[t])continue;const n=parseInt(d[t].slice(1),16);o[t]=[(n>>16)/255,(n>>8&255)/255,(n&255)/255]}if(o.tile&&!o.ridge)o.ridge=o.tile;return o}
 function b3Bind(vb,ib){const gl=B3.gl,L=B3.L,st=24;for(const n of['aP','aT','aE','aN'])gl.enableVertexAttribArray(L[n]);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
   gl.vertexAttribPointer(L.aP,4,gl.SHORT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.SHORT,false,st,8);gl.vertexAttribPointer(L.aE,4,gl.SHORT,false,st,12);gl.vertexAttribPointer(L.aN,4,gl.BYTE,false,st,20)}
-function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);
+function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);gl.uniform1f(U.uSnow,cur&&cur.bio==='snow'?1:0);
   const go=runs=>{for(const p of runs){const t=b3T(p.t),d=I.dye&&I.dye[p.t];gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform2f(U.uTs,1/(B3Q*t.w),1/(B3Q*t.h));if(d)gl.uniform4f(U.uDye,d[0]/t.lum,d[1]/t.lum,d[2]/t.lum,B3PART.has(p.t)?-1:1);else gl.uniform4f(U.uDye,0,0,0,0);
     gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
   b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}
@@ -6690,7 +6692,7 @@ function bld3Sprite(b){if(!b3Init()){return b3Scaled(b)}
   if(bot>b.py)b.py=bot;b.m3M=M;return out}
 // lit windows throw a little warm light once it gets dark
 // (firelight flickers in them; in a lived-in house somebody sometimes walks past one; the 3D camera puts the light at the window itself)
-function b3Glow(b){const M=b.m3M;if(!M||!M.wins||M.cen)return;const dk=1-ambient();if(dk<.25)return;const a0=Math.min(.6,(dk-.25)*.9),sp=B3.sp,n=M.wins.length,
+function b3Glow(b){const M=b.m3M;if(!M||!M.wins||M.cen||cur.unlit&&!b.lit)return;const dk=1-ambient();if(dk<.25)return;const a0=Math.min(.6,(dk-.25)*.9),sp=B3.sp,n=M.wins.length,
     cyc=19+(b.x%5),pass=b.lit&&(T%cyc)<1.3?Math.floor(T/cyc)%n:-1;
   M.wins.forEach(([x,h,z],i)=>{let a=a0*(.84+.1*Math.sin(T*6.3+x*.7)+.06*Math.sin(T*15.1+z));if(i===pass)a*=.25+.75*Math.abs(Math.cos((T%cyc)/1.3*Math.PI));
     if(C3.active){const P=b3Proj([x,h,z]);if(P)(C3.sg||(C3.sg=[])).push([P[0],P[1],a,C3.F/(C3.D-(z-C3.ty*B3.k)*B3.cp-(h/B3.cp)*B3.sp)])}else glowAt.push([x,z*sp-h,'255,190,110',a])})}
@@ -7401,7 +7403,7 @@ const KTPICS=new Map();
 function ktPlace(t,k,o){o=o||{};if(!b3Init())return null;if(t==='h'){const r=o.r||KTHOUSE[k],w=r.w*TW,d=r.dep*TH*B3.k,f={cx:0,dx:o.ddx!=null?o.ddx:r.w%2?0:-12,x0:-w/2+3,x1:w/2-3,z1:-3,z0:-d+4,flip:0,r};return b3Place(b3Mesh(['kit',r.w,f.z0,f.dx,0,ktKey(r)].join('|'),B3KIND.kit,f),0,0,o.rot,b3Dyes(r.dye))}
   if(t==='b'){const[w,dep,ddx]=KTGREAT[k].sz,f={cx:0,dx:ddx,x0:-w*TW/2+3,x1:w*TW/2-3,z1:-3,z0:-dep*TH*B3.k+4,flip:0};return b3Place(b3Mesh([k,w,f.z0,f.dx,0,''].join('|'),B3KIND[k],f),0,0,o.rot,b3Dyes(o.dye))}
   const f={x:0,z:0,s:o.s||1,v:o.v||0,run:o.run||(P3RUN.has(k)?'h':'')};const I=b3Place(b3Mesh('p|'+k+'|'+f.s+'|'+f.run+'|'+f.v,P3KIND[k],f),0,0,o.rot,b3Dyes(o.dye));if(I&&KTPROP[k])I.bare=1;return I}
-function ktPic(t,k,o){const key=t+k+JSON.stringify(o||0);let c=KTPICS.get(key);if(c!==undefined)return c;const I=ktPlace(t,k,o);if(!I)return null;const p=b3Shot(I,0,2,1);c=p?p.c:null;KTPICS.set(key,c);return c}
+function ktPic(t,k,o){const key=(cur&&cur.bio==='snow'?'*':'')+t+k+JSON.stringify(o||0);let c=KTPICS.get(key);if(c!==undefined)return c;const I=ktPlace(t,k,o);if(!I)return null;const p=b3Shot(I,0,2,1);c=p?p.c:null;KTPICS.set(key,c);return c}
 // the great buildings made by hand stay as they are: [width, depth, door offset]
 const KTGREAT={hall:{n:'The King\'s Hall',sz:[7,4,0]},long:{n:'The Sleeping Turn',sz:[6,3,-12]},smelter:{n:'Tobin\'s Workshop',sz:[4,3,-12]},windmill:{n:'The Windmill',sz:[3,3,0]},mhouse:{n:'The Miller\'s House',sz:[7,4,0]},tentg:{n:'Fennel\'s Tent',sz:[3,3,0]}};
 
@@ -10982,9 +10984,11 @@ Object.assign(FL,{lwtrough:{n:'A water trough',d:()=>flags.hour_taken?'Full to t
 // iron door in the wall with a letter slot. Behind it the old postal walk ends at a sorting house under the pines, with two iron
 // doors. One goes home. Tess and Nell chalk it from their side, he chalks it from his, and it stays open for good.
 // flags.win: 1 he has been through the well. flags.winDoor: the door is chalked.
-const C6={fr:[],ov:[],img:null,fn:null,iv:0,t:0,m:0,cam:null};
+const C6={fr:[],ov:[],gr:[],img:null,fn:null,iv:0,t:0,m:0,cam:null};
 const c6On=id=>!!cur&&cur.id===id&&state==='play';
 function c6Frame(dt){for(const f of C6.fr)f(dt)}
+// painted on the ground itself, under everything that stands
+function c6Ground(){for(const f of C6.gr)f()}
 function c6Over(){for(const f of C6.ov)f()}
 const c6Cam=()=>cutscene==='c6'&&C6.cam?{rx:C6.cam[0],ry:C6.cam[1]}:null;
 // a picture held up in the middle of the screen: down the well, a page, a mirror. draw(rect, t, g) paints it a few times a second
@@ -10992,6 +10996,13 @@ function c6Show(draw,o){o=o||{};const W=o.w||96,H=o.h||96;if(!C6.img){const c=do
   const c=C6.img;if(c.width!==W||c.height!==H){c.width=W;c.height=H}c.style.cssText='position:fixed;left:50%;top:'+(o.top||'15%')+';transform:translateX(-50%);z-index:6;height:min('+(H*(o.s||3))+'px,46vh,'+Math.round(86*H/W)+'vw);aspect-ratio:'+W+'/'+H+';image-rendering:pixelated;border-radius:'+(o.round||'4px')+';box-shadow:0 0 0 4px #3a342c,0 0 0 7px #1c1814,0 14px 40px rgba(0,0,0,.75);pointer-events:none;transition:opacity .4s;opacity:1';
   C6.fn=draw;C6.t=0;const step=()=>{if(!C6.img||!C6.fn)return;const g=C6.img.getContext('2d');C6.t+=.09;C6.fn((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)},C6.t,g)};if(C6.iv)clearInterval(C6.iv);C6.iv=setInterval(step,90);step()}
 function c6Hide(){if(C6.iv)clearInterval(C6.iv);C6.iv=0;C6.fn=null;if(C6.img){C6.img.remove();C6.img=null}}
+// drawing for those pictures: rounded limbs with an outline, a body and a lit edge
+function c6Limb(g,pts,w,cols,o){o=o||{};const D=(ww,c,dx,dy)=>{g.strokeStyle=c;g.lineWidth=ww;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(pts[0][0]+dx,pts[0][1]+dy);if(pts.length===2)g.lineTo(pts[1][0]+dx,pts[1][1]+dy);else for(let i=1;i<pts.length-1;i++){const e=i===pts.length-2?pts[i+1]:[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2];g.quadraticCurveTo(pts[i][0]+dx,pts[i][1]+dy,e[0]+dx,e[1]+dy)}g.stroke()};if(!o.bare)D(w+2.4,cols[0],0,0);D(w,cols[1],0,0);D(w*.55,cols[2],-w*.12,-w*.2);if(cols[3])D(Math.max(1,w*.16),cols[3],-w*.16,-w*.32)}
+const C6SKIN=['#4a2818','#b87a54','#d49a70','#edbf96'],C6SLV=['#1e1612','#5a4a3e','#74624e','#8e7a62'];
+// his right hand, a pen in it, the point at x,y
+function c6Hand(g,x,y,o){o=o||{};const p=(a,b)=>[x+a,y+b];c6Limb(g,[p(74,84),p(52,58)],40,C6SLV);c6Limb(g,[p(50,55),p(38,40)],27,C6SKIN);c6Limb(g,[p(44,50),p(30,46),p(20,40)],10,C6SKIN);c6Limb(g,[p(42,42),p(26,36),p(16,30)],10,C6SKIN);
+  if(o.pen!==0){g.strokeStyle='#14101a';g.lineWidth=4.4;g.lineCap='round';g.beginPath();g.moveTo(...p(2,-2));g.lineTo(...p(26,-34));g.stroke();g.strokeStyle='#2e4a80';g.lineWidth=3;g.beginPath();g.moveTo(...p(6,-7));g.lineTo(...p(26,-34));g.stroke();g.strokeStyle='#7a9cd8';g.lineWidth=.9;g.beginPath();g.moveTo(...p(6.4,-9));g.lineTo(...p(25,-34));g.stroke();g.fillStyle='#e0b860';g.beginPath();g.moveTo(x,y);g.lineTo(...p(3,-6));g.lineTo(...p(7,-3));g.fill()}
+  c6Limb(g,[p(40,34),p(24,14),p(9,-3)],10,C6SKIN);c6Limb(g,[p(36,46),p(16,26),p(8,8)],10.5,C6SKIN);g.fillStyle='#f6d4b4';g.beginPath();g.ellipse(x+8.6,y+9,2.4,3.2,-.5,0,6.3);g.fill()}
 // a low rounded heap: drifts, spoil, a sleeping fox's bank
 function c6Dome(M,tex,x,z,rx,rz,h,o){const N=10,R=4,ref=[x,-6,z],P=(i,j)=>{const a=j/N*6.2832,u=i/R,r=Math.cos(u*1.5708),w=1+.12*Math.sin(j*2.3+rx);return[x+Math.cos(a)*rx*r*w,h*Math.sin(u*1.5708),z+Math.sin(a)*rz*r*w]};
   for(let i=0;i<R;i++)for(let j=0;j<N;j++)b3Q(M,tex,P(i,j),P(i,j+1),P(i+1,j+1),P(i+1,j),rx*.7,h/R+3,Object.assign({ref,ol:false},o||{}))}
@@ -11218,6 +11229,285 @@ Object.assign(FL,{hpmitt:{n:'A Yellow Mitten',d:o=>{const v=o.m3o?o.m3o.v:0;retu
  c6drift:{n:'A Drift',d:()=>'Up to the knee, and no footprints in it but yours.',acts:[]},
  hpsign:{n:'A Signpost',d:()=>'POST, back the way you came. RIMEHOLLOW, ahead. Somebody has knitted it a sleeve.',acts:[]}});
 for(const[k,n]of[['snowbush','A Snowy Bush'],['drybush','A Bare Bush'],['stillbush','A Bush']])if(!FL['g_'+k])FL['g_'+k]={n,d:()=>'It is holding up more snow than it looks.',acts:[]};
+
+// ================= C06, Rimehollow: a stopped guard's lantern, a polished sled, and the flooded schoolyard =================
+// The town was left in one evening. Its guard is still at the gate with his lantern going up. The wolves have had a long time to learn
+// where the light ends, and they do not cross it. One action turns a polished sled, and then the light ends somewhere else.
+// flags.sled: undefined not touched · 'on' turned · 'left' turned, and left there on purpose · 'taken' he has it.
+// flags.rimeWon: the pack is beaten. Without the sled in its place, wolves come back to the road.
+const RIM={guard:[27,26],sled:[23,23],wood:[33,15],R:4.35,two:0,t:0,frames:[[12,12],[15,11],[17,13],[13,14],[16,14],[19,12]],door:[21,10]};
+const rhTurned=()=>flags.sled==='on'||flags.sled==='left';
+const rhBeam=(x,y)=>{const[a,b]=RIM.sled,[c,d]=RIM.wood,dx=c-a,dy=d-b,L=Math.hypot(dx,dy),t=((x-a)*dx+(y-b)*dy)/L;return t>-.3&&t<L+1.8&&Math.abs((x-a)*dy-(y-b)*dx)/L<.7+Math.max(0,t)*.13};
+function rhLit(x,y){if(!cur||cur.id!=='rimehollow')return false;return Math.hypot(x-RIM.guard[0],(y-RIM.guard[1]))<RIM.R||rhTurned()&&rhBeam(x,y)}
+Object.assign(MD,{rwolf:Object.assign({},MD.wolf,{n:'Winter Wolf',spr:'wolf',hp:13,atk:6,tele:'lunge',xp:10,col:'#c8d4e4',d:'It knows exactly how far the light will ever reach.',
+ // caught in the light it does nothing but look for the way out of it
+ ai(m){if(!rhLit(m.x,m.y))return false;let best=null,bd=99;for(const[dx,dy]of D4){const x=m.x+dx,y=m.y+dy;if(solid(x,y)||entAt(x,y)||hazard(x,y))continue;let d=99;for(let r=1;r<7&&d>90;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.abs(i)+Math.abs(j)===r&&inb(x+i,y+j)&&!solid(x+i,y+j)&&!rhLit(x+i,y+j))d=r;if(!rhLit(x,y))d=0;if(d<bd){bd=d;best=[x,y]}}
+   ftext(wx(m),wy(m)-24,'DAZZLED','#ffe9a0',.8);if(best&&rnd()<.6){m.x=best[0];m.y=best[1];slid(m)}return true}})});
+KTDOOR.O={tex:'rh_open',w:26,h:46,bare:1};
+{const t0=p3Textures;p3Textures=function(){t0();
+ b3Tex('rh_open',b3Paint(26,46,921,({F,P,R})=>{F(0,0,26,46,'#16243f');F(2,2,22,44,'#120f16');F(4,4,18,42,'#1c1820');for(let y=34;y<46;y++)F(4,y,18,1,b3C('#4a4048',.5+(y-34)/18));for(let i=0;i<60;i++){const y=36+((R()*R()*10)|0);P(4+(R()*18)|0,y,R()<.5?'#c8d6e6':'#eef4fc')}F(4,43,18,3,'#dfe8f4');F(9,14,8,10,'#241f2a');F(10,15,6,8,'#3a4660')}));
+ b3Tex('rh_leaf',b3Paint(26,46,922,({F,P,R})=>{F(0,0,26,46,'#1a2c50');for(let b=0;b<5;b++){const x=1+b*5;F(x,1,4,45,['#2c4a80','#284474','#305088','#264070','#2e4c84'][b]);F(x,1,1,45,'#4066a4')}for(const y of[8,35]){F(1,y,24,3,'#3c4048');F(1,y,24,1,'#6a707c')}F(20,23,3,4,'#c8a04c');for(let i=0;i<26;i++)P((R()*26)|0,30+((R()*16)|0),'#dce8f6')}));
+ b3Tex('rh_pol',b3Paint(16,16,923,({F,P,R})=>{F(0,0,16,16,'#d8c088');F(0,0,16,3,'#fff4cc');F(0,6,16,2,'#f4e2a8');F(0,12,16,4,'#a88a4c');for(let i=0;i<8;i++)P((R()*16)|0,(R()*16)|0,'#ffffff')}),1);
+ b3Tex('rh_wool',b3Paint(16,16,924,({F,P,R})=>{F(0,0,16,16,'#8a7a88');for(let i=0;i<90;i++)P((R()*16)|0,(R()*16)|0,R()<.5?'#a494a0':'#6c5e6a')}),1);
+ b3Tex('rh_woolb',b3Paint(16,16,925,({F,P,R})=>{F(0,0,16,16,'#5c7ca4');for(let i=0;i<90;i++)P((R()*16)|0,(R()*16)|0,R()<.5?'#7898c0':'#46628a')}),1);
+ b3Tex('rh_woolr',b3Paint(16,16,926,({F,P,R})=>{F(0,0,16,16,'#b05a48');for(let i=0;i<90;i++)P((R()*16)|0,(R()*16)|0,R()<.5?'#cc745e':'#8c463a')}),1);
+ }}
+Object.assign(B3MAT,{rh_leaf:6,rh_pol:1});
+ktMore({
+ // a door left standing open, and what has blown up against the outside of it since
+ rhleaf:{n:'An open door',g:'The north',vs:1,f(M,{x,z}){const c=z-9,a=1.15,ex=x-13-Math.cos(a)*10,ez=c+Math.sin(a)*24;for(const[o,s]of[[0,1],[1.8,-1]])p3Q(M,'rh_leaf',[x-13+o,1,c-1],[ex+o,1,ez],[ex+o,47,ez],[x-13+o,47,c-1],{ref:[x-13-s*-20,20,c]});kbx(M,'c6_snow',ex+1,c+12,2.4,20,46.6,48.4);c6Dome(M,'c6_snow',x-24,c+12,12,14,20);c6Dome(M,'c6_snow',x-30,c+20,11,9,9)}},
+ rhgate:{n:'The town gate',g:'The north',big:1,f(M,{x,z}){const c=z-10;for(const s of[-1,1]){const X=x+s*52;b3Box(M,'stone',X-9,X+9,0,14,c-8,c+8,{top:'stone'});kbx(M,'plaster',X,c,14,12,14,58);for(const a of[-1,1])for(const b of[-1,1])kbx(M,'wood',X+a*6.4,c+b*5.4,2.4,2.4,14,58);for(const h of[14,34,56])kbx(M,'wood',X,c,16,13.6,h,h+2.6);p3Beam(M,'wood',[X-6,17,c+6.6],[X+6,34,c+6.6],1.8);p3Beam(M,'wood',[X+6,37,c+6.6],[X-6,56,c+6.6],1.8);
+     p3Tip(M,'k_slate',X,c,14,58.5,78);kbx(M,'c6_snow',X,c,3,3,77,80)}
+   kbx(M,'wood',x,c,92,5,58,63);kbx(M,'wood',x,c,92,4,48,51);for(let i=0;i<7;i++)p3Beam(M,'wood',[x-42+i*13,50,c],[x-36+i*13,59,c],1.6);kbx(M,'c6_snow',x,c,92,6,63,65.6);
+   kbx(M,'woodL',x,c+3,44,1.6,50,61);p3Q(M,'rh_sign',[x-21,50.6,c+4],[x+21,50.6,c+4],[x+21,60.4,c+4],[x-21,60.4,c+4],{ref:[x,55,c-10],ol:false,sh:1.7})}},
+ // v: 0 lying against the wall as it was left · 1 turned up on its edge, its runners to the lantern
+ rhsled:{n:'A polished sled',g:'The north',big:1,vs:2,f(M,{x,z,v}){const c=z-8;if(!v){for(const s of[-1,1]){p3Beam(M,'rh_pol',[x-13,1.4,c+s*5],[x+12,1.4,c+s*5],1.6);p3Beam(M,'rh_pol',[x+12,1.4,c+s*5],[x+17,7,c+s*5],1.6);for(const a of[-9,0,9])kbx(M,'wood',x+a,c+s*5,1.6,1.6,2,7)}for(let i=0;i<4;i++)kbx(M,'woodL',x-1,c-5+i*3.4,28,2.6,7,8.4);p3Beam(M,'p_rope',[x+17,7,c-5],[x+17,7,c+5],1);p3Beam(M,'p_rope',[x+17,7,c+5],[x+22,1,c+8],.9);return}
+   const Q=(a,h,d,t)=>p3Beam(M,t||'rh_pol',a,h,d);b3Q(M,'rh_pol',[x-13,3,c+4],[x+12,3,c-1],[x+10,29,c-5],[x-15,29,c],26,26,{ref:[x-6,14,c-20],sh:1.5});b3Q(M,'woodL',[x-13,3,c+3],[x+12,3,c-2],[x+10,29,c-6],[x-15,29,c-1],26,26,{ref:[x+6,14,c+24]});
+   for(const h of[7,24])Q([x-15,h,c+5.4],[x+14,h,c-1],2);Q([x+14,7,c-1],[x+18,10,c-6],2);Q([x+14,24,c-1],[x+18,26,c-7],2);kbx(M,'c6_snow',x-1,c+3,24,7,0,3)}},
+ rhwood:{n:'A woodpile',g:'The north',big:1,f(M,{x,z}){const c=z-12;for(const s of[-1,1])for(const q of[-5,5])kbx(M,'wood',x+s*31,c+q,2.4,2.4,0,34);let k=0;for(let r=0;r<5;r++)for(let i=0;i<9-(r%2);i++){const X=x-27+i*6.8+(r%2)*3.4;p3LogZ(M,'p_bark','p_logE',X,3.4+r*5.9,c-8,c+8+(hash(k++,3)*3),3.1)}
+   c6Dome(M,'c6_snow',x-8,c,26,10,9);for(const s of[0])kbx(M,'c6_snow',x,c,64,17,31,34.5);p3Beam(M,'wood',[x+36,0,c+10],[x+31,20,c+6],1.6);p3Beam(M,'wood',[x-40,3.4,c+12],[x-30,3.4,c+14],3)}},
+ // a winter frame: willow and old wool, the size of a child, floating as it was left. v: colour, +3 when it has come apart
+ rhframe:{n:'Something in the water',g:'The north',big:1,flat:1,vs:6,f(M,{x,z,v}){const c=z-9,t=['rh_wool','rh_woolb','rh_woolr'][v%3],a=v%3===1?-.5:v%3===2?.35:.1,D=(tx,ox,oz,rx,rz,h)=>c6Dome(M,tx,x+ox*Math.cos(a)-oz*Math.sin(a),c+ox*Math.sin(a)+oz*Math.cos(a),rx,rz,h,{sh:1.75});
+   if(v>=3){for(let i=0;i<7;i++)p3Beam(M,'woodL',[x-12+i*4,.6,c-6+(i*5)%9],[x-7+i*4,1.4,c+4-(i*3)%7],.9);D(t,-7,2,7,4,1.8);D(t,8,-3,6,4,1.4);return}
+   D(t,0,0,10,7,8);D(t,-13,0,5.4,5,7);D(t,8,0,7,5.6,5);for(const s of[-1,1]){D(t,-5,s*9,7,2.8,3.4);D(t,17,s*3.4,6,2.4,2.8)}kbx(M,'c6_snow',x-1,c,7,4,7.6,8.8)}},
+ rhcart:{n:'A cart, half packed',g:'The north',big:1,f(M,{x,z}){const c=z-12;b3Box(M,'planks',x-17,x+17,9,11,c-9,c+9,{top:'woodL'});for(const s of[-1,1])p3Q(M,'planks',[x-17,11,c+s*9],[x+17,11,c+s*9],[x+17,18,c+s*9],[x-17,18,c+s*9],{ref:[x,14,c],sh:s>0?1:.7});for(const s of[-1,1]){p3Disc(M,'p_wheel',x-8,8,c+s*10.6,8,s<0);p3Beam(M,'wood',[x+17,9,c+s*6],[x+34,1,c+s*7],1.8)}kbx(M,'p_crate',x-9,c-2,11,10,11,22);kbx(M,'p_cloth',x+3,c+1,9,9,11,18);kbx(M,'k_quilt',x+11,c-2,8,11,11,15);kbx(M,'c6_brass',x+4,c-5,2,2,18,27);kbx(M,'c6_snow',x-9,c-2,11,10,22,23.6);kbx(M,'c6_snow',x+4,c+1,9,9,18,19.4)}}});
+{const t0=p3Textures;p3Textures=function(){t0();b3Tex('rh_sign',b3Paint(84,20,927,({g,F})=>{F(0,0,84,20,'#22386a');F(1,1,82,18,'#2c4886');g.fillStyle='#f4dc8a';g.font='bold 12px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('RIMEHOLLOW',42,11)}))}}
+
+// ---------- the town ----------
+const rhDye=(o)=>({dye:Object.assign({plaster:'#edc65a',wood:'#2c4474',slate:'#5c6a86',doorA:'#2c4a80',doorP:'#2c4a80',shutA:'#2c4a80'},o||{})});
+const rhHouse=(k,x,y,o)=>{o=o||{};const r=Object.assign({cover:'slate',frame:'timber',wall:'plaster'},rhDye(o.dye),o.r||{});if(o.open)r.door='O';return ktHouse(k,x,y,{n:o.n||'A House',r,door:o.door||{no:o.say||'Nobody has lived here for a long time.'}})};
+MAPS.rimehollow=(()=>{const W=52,H=36,g=[];for(let y=0;y<H;y++)g.push([...'T'.repeat(W)]);const put=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)g[y][x]=c};
+ for(let y=3;y<28;y++)for(let x=5;x<46;x++)if(((x-25)/20.5)**4+((y-15)/12.6)**4+(hash(x,y*5)-.5)*.16<1)put(x,y,'.');
+ for(let y=27;y<36;y++)for(let x=21;x<34;x++)if(Math.abs(x-26.5)<4.4+(y<31?1.4:0)-hash(x,y)*1.2)put(x,y,'.');
+ const road=[[26,35],[26,27],[25,24],[29,19],[31,16],[31,12],[22,11.4]];for(let y=1;y<H;y++)for(let x=1;x<W-1;x++){let d=99;for(let i=0;i<road.length-1;i++)d=Math.min(d,rtSeg(x,y,road[i],road[i+1]));if(d<.75)put(x,y,'=')}
+ for(let x=31;x<W;x++)for(const y of[10,11,12])put(x,y,y===11?'=':'.');for(const y of[10,11,12])put(51,y,'X');
+ for(let x=8;x<22;x++)put(x,27,'F');for(let x=31;x<44;x++)put(x,27,'F');put(24,27,'i');put(29,27,'i');put(30,27,'F');for(const x of[25,26,27])put(x,35,'E');
+ for(let y=9;y<17;y++)for(let x=9;x<22;x++)if(((x-15.4)/5.3)**2+((y-12.6)/2.5)**2<1)put(x,y,'~');
+ for(let x=38;x<51;x++)put(x,9,'r');
+ for(const[x,y]of[[9,19],[42,19],[36,7],[8,9],[44,14],[24,17],[37,24],[13,19]])if(g[y][x]==='.')put(x,y,'d');
+ put(RIM.sled[0],RIM.sled[1],'i');for(const x of[32,33,34])put(x,15,'i');put(37,18,'c');put(28,8,'n');put(23,13,'b');put(33,22,'k');put(14,24,'k');put(24,10,'l');put(35,12,'l');put(30,17,'o');put(41,23,'u');put(8,17,'u');put(8,21,'u');put(43,8,'u');put(7,14,'u');
+ return{id:'rimehollow',name:'Rimehollow',sub:'',bio:'snow',unlit:1,tier:3,key:2,wisps:0,rows:g.map(r=>r.join('')),
+ legend:{T:ktTree('snowpine','bluespruce','fir','snowpine','deadpine'),i:{m:5},E:exitTo('hushpine','north'),X:{exit:{to:'wolfgate',at:'start',label:'The mail rail',lock:()=>flags.rimeNight?null:dayLight()>.7?'Not yet. Find a room first.':'It is getting dark. Find a room first.'}},F:ktProp('stonewall'),r:ktProp('rails',{solid:0}),d:ktProp('c6drift',{solid:0}),
+  c:ktProp('rhcart',{big:1}),n:ktProp('wellold'),b:ktProp('seat'),k:ktProp('barrels'),l:ktProp('lamppost'),o:pr(SIGN,'rhsign'),u:ktPlant(['snowbush','juniper','snowbush'],{solid:1})},
+ bld:[rhHouse('school',21,9,{n:'The School',r:{w:10,wall:'plaster',base:'stone',add:['bell'],wins:4,win:'B',door:'A'},door:{to:'rimeschool',at:'start'}}),
+  rhHouse('cottage',18,25,{open:1,r:{wall:'plaster'},say:'Two cups on the table. The snow has got as far as the stairs.'}),rhHouse('cottage',11,25,{}),
+  rhHouse('tavern',39,16,{n:'The Six Bells',open:1,r:{wall:'plaster',base:'stone'},say:'The chairs are up on the tables. One is not.'}),rhHouse('cottage',36,22,{open:1,say:'The bed is stripped. The kettle is packed. The coats are still here.'}),rhHouse('townhouse',41,22,{r:{wall:'plaster'}}),
+  rhHouse('tallhouse',31,7,{r:{chim:'r'}}),rhHouse('warehouse',41,8,{n:'The Mail Shed',r:{w:5,wall:'plaster',frame:'timber',rise:30,dep:3},say:'Shut, and frozen shut.'}),rhHouse('cottage',12,8,{})],
+ grow:[['snowfield',8,17,6,3,.5],['snowfield',27,14,3,4,.4],['snowfield',34,25,8,2,.6],['snowfield',24,30,5,4,.5],['snowfield',14,25,7,2,.5]],
+ spawns:{start:[26,33],school:[21,11],wolfgate:[49,11],inside:[25,24]},
+ ground(g){// the ice round the yard's water, and the trodden line the wolves have made where the light stops
+   g.fillStyle='rgba(150,190,214,.5)';for(let a=0;a<6.28;a+=.02){const r=1+Math.sin(a*9)*.03;g.fillRect((15.9+Math.cos(a)*5.6*r)*24|0,(13.1+Math.sin(a)*2.85*r)*12|0,5,2)}
+   for(let a=0;a<6.28;a+=.045)for(let k=0;k<3;k++){const r=RIM.R+.55+(hash(a*99|0,k)-.5)*.9,x=(RIM.guard[0]+.5+Math.cos(a)*r)*24,y=(RIM.guard[1]+.5+Math.sin(a)*r)*12;if(map[Math.floor(y/12)]&&!map[Math.floor(y/12)][Math.floor(x/24)]){g.fillStyle='rgba(98,116,148,.42)';g.fillRect(x|0,y|0,2,1);g.fillRect((x|0)+3,(y|0)+1,1,1)}}},
+ firstVisit(){},
+ onLoad(){RIM.two=0;const s=RIM.sled;if(flags.sled!=='taken')rtPut('rhsled',s[0],s[1],{v:rhTurned()?1:0});rtPut('rhwood',RIM.wood[0],RIM.wood[1],{});rtPut('rhgate',26,27,{fy:27.4,dx:12});lamps.push({x:TX(RIM.guard[0])+6,y:FY(RIM.guard[1])-34,k:'c',tx:RIM.guard[0],ty:RIM.guard[1],r:5});if(rhTurned())lamps.push({x:TX(s[0])+30,y:FY(s[1])-16,k:'w',tx:s[0],ty:s[1],r:5});
+   for(const[x,y]of[[18,26],[39,17],[36,23]])rtPut('rhleaf',x,y,{fy:y+.2});
+   RIM.frames.forEach(([x,y],i)=>rtPut('rhframe',x,y,{v:i%3+(i<(flags.framesSeen||0)?3:0)}));for(const[x,y]of[[13,12],[17,12]])lamps.push({x:TX(x),y:FY(y)-6,k:'i',tx:x,ty:y,r:5});
+   if(state==='title')return;
+   if(!flags.rimeWon)for(const[x,y]of[[21,24],[32,23],[23,20]])rhWolf(x,y,'rh1');
+   else if(!rhTurned()&&clock-(flags.rimeT||0)>60000){flags.rimeT=clock;for(const[x,y]of[[27,20],[31,17],[21,24]])rhWolf(x,y,'rh1')}
+   later(.6,()=>{if(c6On('rimehollow')&&!flags.rimeSeen&&!cutscene)rhArrive()})},
+ onBattleEnd(){if(mons.some(m=>m.k==='rwolf'&&!m.dead))return;if(!flags.rimeWon){flags.rimeWon=1;flags.rimeT=clock;autoSave()}}}})();
+C3MAPS.add('rimehollow');TONE.rimehollow=.4;OST_PLACE.rimehollow='night';
+function rhWolf(x,y,pack,o){for(let r=0;r<3;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const a=x+i,b=y+j;if(inb(a,b)&&!solid(a,b)&&!entAt(a,b)&&(o&&o.any||!rhLit(a,b))){const m=spawn('rwolf',a,b,false,Object.assign({pack,shy:1,temp:1,aggro:7},o||{}));return m}}return null}
+
+// ---------- who is here ----------
+Object.assign(PX_NPC,{rhguard:'rguard',rhslip:'wolf'});
+NPCS.push({id:'rhguard',name:'The guard',map:'rimehollow',x:RIM.guard[0],y:RIM.guard[1],still:1,nolane:1,face:1,spr:()=>S.gob[1],talk:()=>({start:'a',a:{who:'narr',mute:1,t:'Still, with a lantern as high as his shoulder. The light ends at the same place every night.'}})},
+ {id:'rhslip',name:'A wolf',map:'rimehollow',x:23,y:31,still:1,nolane:1,when:()=>!flags.rimeSeen,spr:()=>BLANK1,talk:()=>({start:'a',a:{who:'narr',mute:1,t:'It is not looking at you.'}})});
+function rhArrive(){cutscene='c6';travel=null;const m=minuteOf()%1440;
+  C6.cam=[26,33];bigText('RIMEHOLLOW','#ffe0a0','');const end=()=>{flags.rimeSeen=1;cutscene=null;C6.cam=null;fov();hud();questTick();renderQuestHud();autoSave();tockTip('They keep just outside his lantern. That sled is polished.',7)};
+  later(1.4,()=>{if(!c6On('rimehollow')){cutscene=null;return}C6.cam=[25.5,28];
+   later(.7,()=>{sfGo('rhslip',[[22,29],[23,28],[23,26],[21,24]],2.7,()=>{const n=npcs.find(n=>n.id==='rhslip');if(n)n.gone=1});
+    later(1.7,()=>story([['narr','A wolf slips past the guard on his blind side. It knows exactly how far the light will ever reach.']],end))})})}
+{const f=loadMap;loadMap=function(id){// it is a day's walk through the fog, and evening when he gets there
+  if(id==='rimehollow'&&state==='play'&&flags&&!flags.rimeSeen){const h=(minuteOf()%1440)/60,to=19.4;if(h>6&&h<to){clock+=Math.round((to-h)*60)*100;nextTick=Math.ceil(clock/100)*100+100;for(const p of party)p.nt=clock}}return f.apply(this,arguments)}}
+
+// ---------- the sled ----------
+Object.assign(GEAR,{polsled:{n:'Polished Sled',slot:'charm',ic:'🛷',mod:{def:1,move:-8},price:0,d:'+1 defense on your back, and every step costs a little less time. It was doing a job.'}});
+function rhSled(v){const p=props.find(p=>p.kind==='rhsled');if(p)rwLook(p,v)}
+function rhTurn(){flags.sled='on';rhSled(1);const s=RIM.sled;lamps.push({x:TX(s[0])+30,y:FY(s[1])-16,k:'w',tx:s[0],ty:s[1],r:5});RIM.t=0;flash('#ffeab0',.35);shake(2);c6Snd.latch();tone(660,.9,'sine',.05,990);tone(1320,.7,'sine',.03,0,.08);
+  for(const m of mons)if(m.k==='rwolf'&&!m.dead&&rhLit(m.x,m.y)){m.stun=Math.max(m.stun,2);m.tele=null;later(.25,()=>ftext(wx(m),wy(m)-24,'DAZZLED','#ffe9a0',1.1))}
+  if(!flags.rimeWon)later(.7,rhPack);return'The light goes down the road.'}
+function rhPack(){if(RIM.two||flags.rimeWon||!c6On('rimehollow'))return;RIM.two=1;const L=[];for(const[x,y]of[[34,14],[32,17],[35,16]]){const m=rhWolf(x,y,'rh1',{any:rhTurned()});if(!m)continue;m.awake=true;m.nt=clock+110;if(rhTurned()){m.stun=2;later(.4,()=>ftext(wx(m),wy(m)-24,'DAZZLED','#ffe9a0',1.1))}m.rx=m.x+2.4;m.ry=m.y-1.2;L.push(m)}
+  SFX.warn();if(!combat)startCombat();tockTip('Three more, by the woodpile. They were waiting where the light stops.',6)}
+C6.fr.push(dt=>{if(!c6On('rimehollow'))return;
+  if(!flags.rimeWon&&flags.rimeSeen&&!RIM.two&&!mons.some(m=>m.k==='rwolf'&&!m.dead))rhPack();
+  // until they have noticed him they walk up and down the edge of the light
+  if(!combat&&!cutscene){RIM.t-=dt;if(RIM.t<=0){RIM.t=1.1;const L=mons.filter(m=>m.k==='rwolf'&&!m.awake&&!m.dead),m=L[(T*7|0)%Math.max(1,L.length)];if(m){const o=D4.map(([a,b])=>[m.x+a,m.y+b]).filter(([x,y])=>inb(x,y)&&mFree(m,x,y)&&Math.abs(Math.hypot(x-RIM.guard[0],y-RIM.guard[1])-6)<1.7&&y<27);if(o.length){const q=o[(fr()*o.length)|0];turnTo(m,q[0]-m.x,q[1]-m.y);m.lx+=0;m.x=q[0];m.y=q[1]}}}}
+  rhYardTick()});
+// the light on the snow: it has an edge, and the edge is the point
+const rhFl=()=>.94+.06*Math.sin(T*7.3)*Math.sin(T*3.1);
+C6.gr.push(()=>{if(!cur||cur.id!=='rimehollow')return;const dk=1.1-dayLight()*.72,fl=rhFl(),[gx,gy]=RIM.guard,A=TX(gx),B=TY(gy)+2,rx=(RIM.R-.1)*TW;ctx.save();ctx.globalCompositeOperation='lighter';
+  ctx.save();ctx.translate(A,B);ctx.scale(1,TH/TW);let G=ctx.createRadialGradient(0,0,4,0,0,rx);G.addColorStop(0,'rgba(255,168,60,'+(.85*dk*fl)+')');G.addColorStop(.6,'rgba(236,132,40,'+(.55*dk*fl)+')');G.addColorStop(1,'rgba(200,100,30,'+(.34*dk*fl)+')');ctx.fillStyle=G;ctx.beginPath();ctx.arc(0,0,rx,0,6.2832);ctx.fill();ctx.restore();
+  ctx.strokeStyle='rgba(255,190,110,'+(.55*dk)+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(A,B,rx,rx*TH/TW,0,0,6.2832);ctx.stroke();
+  if(rhTurned()){const[a,b]=RIM.sled,[c,d]=RIM.wood,L=Math.hypot(c-a,d-b),ux=(c-a)/L,uy=(d-b)/L,E=(t,s)=>{const h=s*(.7+t*.13);return[TX(a+ux*t-uy*h),TY(b+uy*t+ux*h)]};G=ctx.createLinearGradient(TX(a),TY(b),TX(c),TY(d));G.addColorStop(0,'rgba(255,186,84,'+(.9*dk*fl)+')');G.addColorStop(1,'rgba(224,130,50,'+(.42*dk*fl)+')');
+    ctx.beginPath();[E(.3,-1),E(L+1.6,-1),E(L+2.2,-.4),E(L+2.2,.4),E(L+1.6,1),E(.3,1)].forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=G;ctx.fill();ctx.strokeStyle='rgba(255,200,130,'+(.5*dk)+')';ctx.stroke()}
+  ctx.restore()});
+C6.ov.unshift(()=>{if(!cur||cur.id!=='rimehollow'||state==='title')return;const dk=1.15-dayLight()*.75,fl=rhFl(),[a,b]=RIM.sled;ctx.save();ctx.globalCompositeOperation='lighter';
+  if(rhTurned()){const s=w2s(TX(RIM.guard[0])-12,FY(RIM.guard[1])-22),e=w2s(TX(a)+4,FY(b)-14),l=ctx.createLinearGradient(s[0],s[1],e[0],e[1]);l.addColorStop(0,'rgba(255,190,90,0)');l.addColorStop(1,'rgba(255,210,130,'+(.42*dk*fl)+')');ctx.fillStyle=l;const k=SC*5;ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(e[0],e[1]-k*2);ctx.lineTo(e[0],e[1]+k*2);ctx.fill();const g=ctx.createRadialGradient(e[0],e[1],0,e[0],e[1],k*5);g.addColorStop(0,'rgba(255,226,160,'+(.6*dk*fl)+')');g.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=g;ctx.fillRect(e[0]-k*5,e[1]-k*5,k*10,k*10)}
+  else if(flags.sled!=='taken'&&Math.sin(T*1.7)>.55){const s=w2s(TX(a)+8,FY(b)-9),k=SC*(1+3*(Math.sin(T*1.7)-.55));ctx.fillStyle='rgba(255,246,210,.9)';ctx.fillRect(s[0]-k*2,s[1]-SC*.4,k*4,SC*.8);ctx.fillRect(s[0]-SC*.4,s[1]-k*2,SC*.8,k*4)}
+  ctx.restore()});
+Object.assign(FL,{rhsled:{n:'A Polished Sled',get d(){return()=>rhTurned()?'It throws the lantern down the road as far as the woodpile.':'A polished sled. You can see the lantern in it.'},acts:[
+  {n:'Turn it to the guard',r:'one action',renew:1,cond:()=>!rhTurned(),no:'It is already turned.',f:rhTurn},
+  {n:'Leave it where it is',r:'safe',renew:1,cond:()=>rhTurned()&&flags.rimeWon,no:'Not while they are still here.',f:()=>{flags.sled='left';later(.2,()=>tockSay('It\'ll still be shining when we come back this way.'));toast('THE ROAD BY THE GATE','It stays lit.','gold',4.5);autoSave();return'Left.'}},
+  {n:'Take it',r:'yours',renew:1,cond:()=>flags.rimeWon,no:'Not while they are still here.',f:o=>{const was=rhTurned();flags.sled='taken';flags.rimeT=clock;inv.gear.push('polsled');props=props.filter(p=>p.kind!=='rhsled');map[RIM.sled[1]][RIM.sled[0]]=0;if(was)lamps=lamps.filter(l=>!(l.tx===RIM.sled[0]&&l.ty===RIM.sled[1]));toast('TAKEN','Polished Sled','gold',4.5);later(.2,()=>tockSay('It was doing a job there.'));autoSave();return'Taken.'}}]},
+ rhsign:{n:'A Signpost',d:()=>'SCHOOL, left. MAIL RAIL, right. Under it somebody has added: IF LOST, RING.',acts:[]},
+ rhwood:{n:'A Woodpile',d:()=>'Split pine, stacked for one winter.',acts:[]},
+ rhleaf:{n:'An Open Door',d:()=>'Snow has built up against the outer face of it.',acts:[]},
+ rhcart:{n:'A Cart',d:()=>'Half packed. Somebody meant to come back for the other half.',acts:[]},
+ rhframe:{n:'In The Water',d:o=>!flags.yard?'...':(o.m3o&&o.m3o.v>=3)?'Willow strips and wool, coming apart.':'A winter frame. Willow strips and old wool, the size of a child.',acts:[]}});
+
+// ---------- the schoolyard ----------
+{const f=heroImgBase;heroImgBase=function(h){const im=f.apply(this,arguments);return h&&h.deep?cutLegs(im,h.deep):im}}
+let rhWet=0;
+function rhYardTick(){if(P.deep&&(rhWet-=1/60)<0){rhWet=.5;ring(wx(P),wy(P)+4,'#bfe4f4',16,1.2)}
+  if(!flags.yard&&flags.rimeWon&&!combat&&!dlg&&!cutscene&&fadeT<=0&&P.y<17&&P.x<26)rhYard()}
+const rhSplash=(x,y)=>{burst(TX(x),TY(y),'#cfeefa',26,120,170,2,.7);ring(TX(x),TY(y),'#cfeefa',26,2);noiseF(.5,.22,'bandpass',900,.8);noise(.2,.1,300)};
+const rhWhale=(R,t,g)=>{for(let y=0;y<108;y++)R(0,y,144,1,b3C('#2c4258',1.1-y/200));for(let i=0;i<9;i++){const x=(i*37+t*5)%190-30,y=8+i*11;R(x,y,20+i%3*8,1,'#5c7c98');R(x+6,y+1,12,1,'#46627e')}
+  // two wet hands under it, a wool collar unpicked along one edge, and what was sewn inside
+  c6Limb(g,[[4,104],[34,84],[60,76]],26,C6SKIN);c6Limb(g,[[140,104],[112,84],[86,76]],26,C6SKIN);for(let i=0;i<4;i++){c6Limb(g,[[34,90-i*6],[52,82-i*7],[66,78-i*8]],8.5,C6SKIN);c6Limb(g,[[110,90-i*6],[94,82-i*7],[80,78-i*8]],8.5,C6SKIN)}
+  c6Limb(g,[[14,52],[46,64],[72,66],[100,64],[130,50]],27,['#2c222c','#6e5c6c','#8a7888','#a896a4']);for(let i=0;i<150;i++){const x=16+((i*53)%112),y=42+((i*31)%36);if(g.getImageData(x,y,1,1).data[2]>90&&g.getImageData(x,y,1,1).data[2]<175)R(x,y,2,1,i%2?'rgba(60,46,58,.5)':'rgba(190,176,188,.35)')}
+  g.fillStyle='#2a1f2a';g.beginPath();g.ellipse(72,58,37,13,0,0,6.3);g.fill();g.strokeStyle='#e8dcc0';g.lineWidth=1;for(let i=0;i<11;i++){g.beginPath();g.moveTo(38+i*6.6,69+Math.sin(i)*2);g.lineTo(41+i*6.6,73+Math.cos(i)*2);g.stroke()}
+  // the whale: pressed tin, two halves, a seam
+  const T0='#2a323c',T1='#8494a4',T2='#a8b8c6',T3='#dce8f2';g.fillStyle=T0;g.beginPath();g.moveTo(41,58);g.bezierCurveTo(42,42,64,40,80,46);g.quadraticCurveTo(92,52,99,50);g.bezierCurveTo(98,42,103,38,108,38);g.quadraticCurveTo(107,46,104,51);g.quadraticCurveTo(109,56,110,62);g.quadraticCurveTo(101,61,98,56);g.bezierCurveTo(88,66,70,71,56,69);g.quadraticCurveTo(43,67,41,58);g.fill();
+  g.save();g.translate(1,1);g.scale(.985,.975);g.fillStyle=T1;g.beginPath();g.moveTo(43,58);g.bezierCurveTo(44,44,65,42,80,48);g.quadraticCurveTo(92,54,100,51);g.bezierCurveTo(99,44,103,41,107,40);g.quadraticCurveTo(106,46,103,52);g.quadraticCurveTo(107,56,108,60);g.quadraticCurveTo(102,60,98,55);g.bezierCurveTo(88,64,70,68,57,67);g.quadraticCurveTo(45,66,43,58);g.fill();g.fillStyle=T2;g.beginPath();g.moveTo(45,55);g.bezierCurveTo(48,45,65,44,80,50);g.quadraticCurveTo(90,55,97,53);g.quadraticCurveTo(80,60,45,57);g.fill();g.strokeStyle=T3;g.lineWidth=1.3;g.beginPath();g.moveTo(50,49);g.quadraticCurveTo(62,43,78,48.5);g.stroke();g.strokeStyle='#5c6a78';g.lineWidth=.8;g.beginPath();g.moveTo(44,60);g.quadraticCurveTo(70,64,98,55);g.stroke();for(let i=0;i<4;i++){g.beginPath();g.moveTo(48+i*4,63);g.lineTo(52+i*4,66);g.stroke()}g.fillStyle='#1a2028';g.beginPath();g.arc(53,54,1.7,0,6.3);g.fill();R(52,53,1,1,'#fff');g.fillStyle=T0;g.beginPath();g.moveTo(66,60);g.quadraticCurveTo(70,70,78,71);g.quadraticCurveTo(78,64,73,59);g.fill();g.fillStyle=T2;g.beginPath();g.moveTo(67,60);g.quadraticCurveTo(71,68,76,69);g.quadraticCurveTo(76,64,72,60);g.fill();for(const[x,y]of[[84,56],[60,61],[90,53]])R(x,y,2,1,'#a06a44');g.restore();
+  const s=(Math.sin(t*1.3)+1)/2;R(58+s*22,47+s*2,3,1,'#ffffff');for(let i=0;i<4;i++){const y=(t*24+i*27)%44;R(30+i*28,70+y,1,3,'#b8dcf0')}};
+function rhYard(){cutscene='c6';travel=null;C6.cam=[16,12.6];const F=RIM.frames,fr0=props.filter(p=>p.kind==='rhframe'),V=(i,v)=>{const p=fr0[i];if(p)rwLook(p,v)};tone(110,3,'sine',.07,82);
+  const rush=()=>{sfGo('hero',[[20,12]],7.5,()=>{P.deep=17;rhSplash(20,12);shake(4);sfGo('hero',[[17,12]],3.4,()=>{P.x=17;P.y=12;turnTo(P,-1,0);story([
+     ['narr','You are waist-deep before anyone can stop you.'],
+     ['narr','The first one comes apart in your arms. Willow strips. Old wool. A little tin whale sewn inside a collar.',()=>{swing(P,-1,0,4);V(1,4);rhSplash(16,11.6);c6Show(rhWhale,{w:144,h:108,s:3,top:'12%'})}]],
+     ()=>{c6Hide();const go=()=>{const t={start:'a',a:{who:'narr',t:'',mute:1,o:[['Turn the next one over','b']]},b:{who:'narr',t:'Willow and wool. Nobody is in it.',do:()=>{turnTo(P,0,1);swing(P,0,1,4);rhSplash(17,13);V(2,5);flags.framesSeen=3;V(0,3)}}};t.a.t='There are five more.';openDlg({id:'narr',name:'',talk:()=>t},null,()=>story([['tock','Come out of the water. There\'s a stove.']],()=>{
+        sfGo('hero',[[20,12],[21,12]],3.2,()=>{P.deep=0;P.x=21;P.y=12;rhSplash(20,12);sfGo('hero',[[21,11]],4,()=>{P.x=21;P.y=11;flags.yard=1;cutscene=null;C6.cam=null;fov();hud();autoSave()})})}))};go()})})})};
+  later(1.3,()=>{if(!c6On('rimehollow')){cutscene=null;return}story([['narr','You see the children first. Half a dozen little bodies drifting face down in the flooded schoolyard.',()=>{C6.cam=[15.5,12.2]}],['tock','Wait.']],rush)})}
+
+// ================= C06, the school with seven windows: the classroom, the drying room, a letter home =================
+// Six children learned to get out of seven windows. The seventh row of feet is hers: she came back for the register, stopped to shut
+// the last window, and is still reaching for the catch. He dries her book and puts felt in the crack.
+// flags.felt, flags.dried · flags.rimeNight: he has slept here · flags.letter: he wrote to Nell · flags.sockIn: her answer is in the
+// return drawer at the sorting house · flags.sock: he has it.
+const SCH={win:[0,1,2,3,4,5,6].map(i=>7.4+1.72*i),names:['Brin','Juna','Marit','Odo','Sannet','Teal']};
+const schAt=(k,c,y,o)=>rtPut(k,Math.floor(c),y,Object.assign({dx:Math.round((c-Math.floor(c)-.5)*24)},o||{}));
+{const t0=p3Textures;p3Textures=function(){t0();
+ b3Tex('sch_board',b3Paint(152,76,931,({g,F,P,R})=>{F(0,0,152,76,'#5a3c22');F(0,0,152,2,'#94683e');F(4,4,144,66,'#22362e');for(let i=0;i<500;i++)P(4+((R()*144)|0),4+((R()*66)|0),R()<.5?'#263c34':'#1e3029');for(let i=0;i<6;i++){g.fillStyle='rgba(220,232,224,.05)';g.fillRect(8+R()*80,8+R()*50,40+R()*30,6)}F(4,70,144,4,'#7a5232');F(30,70,12,2,'#f0ece0');F(52,70,7,2,'#e8b0a0');
+   g.fillStyle='#e8eee6';g.font='11px "Comic Sans MS","Segoe Print",cursive';g.textBaseline='top';SCH.names.forEach((n,i)=>g.fillText(n,10+(i%2)*2,7+i*10.2));
+   // the drawing: her, holding hands with a very tall man in a hat; and, in another hand, a much shorter man in a much better hat
+   const L=(c,w,pts)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()},O=(c,x,y,r)=>{g.strokeStyle=c;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,6.3);g.stroke()},w='#f0f2ea',b='#f0c8a0';
+   O(w,76,34,4);L(w,1.3,[[76,38],[76,50],[70,62],[82,62],[76,50]]);L(w,1.3,[[76,43],[67,48]]);L(w,1.3,[[76,43],[88,44]]);L(w,1,[[72,31],[71,37]]);L(w,1,[[80,31],[81,37]]);P(75,33,w);P(77,33,w);L(w,1,[[74,36],[76,37],[78,36]]);
+   O(w,100,19,4);L(w,1.4,[[100,23],[100,45],[96,64]]);L(w,1.4,[[100,45],[104,64]]);L(w,1.3,[[100,30],[88,44]]);L(w,1.3,[[100,30],[110,40]]);L(w,1.6,[[94,14],[106,14]]);L(w,1.4,[[97,14],[97,8],[103,8],[103,14]]);
+   O(b,126,45,3.6);L(b,1.4,[[126,49],[126,58],[123,65]]);L(b,1.4,[[126,58],[129,65]]);L(b,1.2,[[118,53],[126,52],[134,50]]);L(b,2,[[116,40],[136,40]]);L(b,1.4,[[120,40],[119,30],[133,30],[132,40]]);L('#e88878',1.6,[[120,37],[132,37]]);L('#e8d070',1.4,[[131,30],[138,20],[134,22]]);L(b,1,[[121,33],[131,33]])}));
+ b3Tex('sch_card',b3Paint(40,26,932,({g,F})=>{F(0,0,40,26,'#8a7a56');F(1,1,38,24,'#efe6cc');g.fillStyle='#3a2c1c';g.font='bold 6px Georgia,serif';g.textAlign='center';g.textBaseline='top';g.fillText('A ROOM',20,3);g.fillText('TO SPEND',20,10);g.fillText('THE NIGHT',20,17)}));
+ b3Tex('sch_note',b3Paint(24,30,933,({F})=>{F(0,0,24,30,'#a8946a');F(1,1,22,28,'#f2ead2');for(let y=5;y<26;y+=3)F(4,y,y%2?15:12,1,'#6a5a44');F(10,0,4,3,'#c8443a')}));
+ b3Tex('sch_page',b3Paint(24,16,934,({F})=>{F(0,0,24,16,'#efe7d0');F(11,0,2,16,'#c8bc9c');for(const x of[2,14])for(let y=2;y<14;y+=2)F(x,y,8-((y*3)%4),1,'#7a6a52')}));
+ b3Tex('sch_pegs',b3Paint(120,8,935,({g,F})=>{F(0,0,120,8,'#7a5232');F(0,0,120,1,'#a87a4c');g.fillStyle='#f0e4c4';g.font='bold 7px monospace';g.textBaseline='top';for(let i=0;i<8;i++)g.fillText(String(i+1),5+i*15,1)}));
+ }}
+const schPen=()=>flags.letter;
+ktMore({
+ schboard:{n:'The blackboard',g:'The north',big:1,f(M,{x,z}){const b=z-21;p3Q(M,'sch_board',[x-38,27,b+1.6],[x+38,27,b+1.6],[x+38,66,b+1.6],[x-38,66,b+1.6],{ref:[x,40,b-9],sh:1.25,ol:false});kbx(M,'woodL',x,b+3.4,78,4,25.4,27.4)}},
+ schdoor:{n:'The drying room door',g:'The north',big:1,f(M,{x,z}){const b=z-21;for(const s of[-1,1])kbx(M,'wood',x+s*14.4,b+2,3,4,0,49);kbx(M,'wood',x,b+2,32,4,47,50.4);p3Q(M,'rh_leaf',[x-13,1,b+2],[x+13,1,b+2],[x+13,47,b+2],[x-13,47,b+2],{ref:[x,20,b-9]});p3Q(M,'sch_card',[x-7.6,27,b+2.7],[x+7.6,27,b+2.7],[x+7.6,37,b+2.7],[x-7.6,37,b+2.7],{ref:[x,30,b-9],ol:false,sh:1.3})}},
+ // a child's desk, its stool pushed under. v 1: boot marks on the lid
+ schdesk:{n:'A school desk',g:'The north',vs:2,f(M,{x,z,v}){const c=z-8;for(const a of[-1,1])for(const b of[-1,1])kbx(M,'wood',x+a*9,c+b*5,2,2,0,14);b3Q(M,'woodL',[x-11,14,c+7],[x+11,14,c+7],[x+11,17,c-6],[x-11,17,c-6],22,13,{ref:[x,0,c],sh:1.15});kbx(M,'wood',x,c+6.6,22,1.2,10,14);kbx(M,'c6_brass',x+7,c-5,2.4,2.4,17,18.4);kbx(M,'wood',x,c+12,9,7,7,8.6);for(const a of[-1,1])kbx(M,'wood',x+a*3.4,c+12,1.6,5,0,7);
+   if(v)for(const[a,q]of[[-5,2],[3,-1],[-1,3.4]]){kbx(M,'soot',x+a,c+q,3.6,2.6,15.2,16.4);kbx(M,'soot',x+a,c+q+3,2.6,1.6,14.6,15.6)}}},
+ // hers. v: 1 the book is dry · 2 no new snow
+ schhers:{n:'The teacher\'s desk',g:'The north',big:1,vs:4,f(M,{x,z,v}){const c=z-10;for(const a of[-1,1])kbx(M,'wood',x+a*15,c,7,12,0,16);kbx(M,'woodL',x,c,42,16,16,18.4);kbx(M,'wood',x,c-5,30,1.6,4,16);kbx(M,'soot',x-3,c+1,18,11,18.4,18.9);
+   if(v&1){p3Q(M,'sch_page',[x-11,19.4,c+6],[x+4,19.4,c+6],[x+4,20.6,c-4],[x-11,20.6,c-4],{ref:[x,0,c],sh:1.35})}else{kbx(M,'p_cloth',x-4,c+1,13,9,18.9,21.6);if(!(v&2))kbx(M,'c6_snow',x-4,c+1,12,8,21.6,23)}
+   p3Drum(M,'c6_brass','c6_brass',x+9,c-3,2,2.6,18.4,22);kbx(M,'c6_cream',x+9.6,c-3,.8,.8,22,30);kbx(M,'rh_woolr',x+15,c+2,5,5,18.4,22.4);
+   if(!(v&2)){c6Dome(M,'c6_snow',x-13,c+4,9,5,3.4);M.vx=M.vx||undefined;kbx(M,'c6_snow',x+3,c-6,22,4,18.4,20)}}},
+ // the last evacuation book, on its stand by the way out
+ schbook:{n:'The evacuation book',g:'The north',f(M,{x,z}){const c=z-8;kbx(M,'wood',x,c,10,8,0,2);p3Post(M,'wood',x,c,2.6,2,24);b3Q(M,'woodL',[x-9,24,c+6],[x+9,24,c+6],[x+9,31,c-4],[x-9,31,c-4],18,12,{ref:[x,10,c-4]});p3Q(M,'sch_page',[x-8,25.4,c+5],[x+8,25.4,c+5],[x+8,31,c-3.4],[x-8,31,c-3.4],{ref:[x,10,c-6],sh:1.3,ol:false});kbx(M,'c6_yel',x+3,c+6.4,1.2,.8,17,25)}},
+ // the seventh window. v 0: a hand's width open, snow coming in · 1: a strip of felt in the crack
+ schwin:{n:'The seventh window',g:'The north',big:1,vs:2,f(M,{x,z,v}){const b=z-21;if(v){kbx(M,'rh_woolr',x,b+2.6,21,2.4,37.4,39.4);kbx(M,'rh_woolr',x+9.6,b+2.6,2,2.2,39,50);return}
+   p3Q(M,'rm_win',[x-9,38,b+3],[x+9,38,b+13],[x+9,63,b+13],[x-9,63,b+3],{ref:[x-14,50,b+30],sh:1.4});for(const h of[37,62])p3Beam(M,'woodL',[x-9,h,b+3],[x+9,h,b+13],2);p3Beam(M,'woodL',[x+9,37,b+13],[x+9,63,b+13],1.8);kbx(M,'c6_brass',x+8,b+13.6,2,2,49,53);
+   kbx(M,'c6_snow',x,b+5,22,5,37.6,40);c6Dome(M,'c6_snow',x+2,b+14,20,10,7);c6Dome(M,'c6_snow',x+22,b+18,13,7,4)}},
+ // a line of chalk feet, from a desk to a window: only here so they can be read. v 1: the last row, and what is written by it
+ schfeet:{n:'Chalk footprints',g:'The north',flat:1,vs:2,f(M,{x,z,v}){const c=z-10;for(let i=0;i<2;i++)kbx(M,'c6_cream',x+(i?3:-3),c+i*6-3,v?3.6:2.4,v?5:3.6,0,.2,{sh:1.2})}},
+ schpegs:{n:'Numbered pegs',g:'The north',big:1,f(M,{x,z}){const b=z-21;p3Q(M,'sch_pegs',[x-60,54,b+1.6],[x+60,54,b+1.6],[x+60,59,b+1.6],[x-60,59,b+1.6],{ref:[x,50,b-9],sh:1.2});kbx(M,'wood',x-15,b+1.4,90,1.6,38,40.4);const T=[null,'rh_woolb',null,'c6_yel',null,'rh_woolr',null,'p_cloth'];for(let i=0;i<8;i++){const X=x-52+i*15;kbx(M,'c6_brass',X,b+3.4,1.6,3.4,52,53.6);if(i<6)kbx(M,'c6_brass',X,b+3.4,1.4,3,36.6,38);if(T[i]){kbx(M,T[i],X,b+4.6,8,3.6,i>5?26:36,52);if(i===3)kbx(M,'c6_cream',X,b+4.8,8.6,4,36,38)}}
+   for(const i of[0,2,5])kbx(M,'c6_yel',x-52+i*15,b+4.4,3,2.4,31,36.6)}},
+ schboots:{n:'The boot shelf',g:'The north',big:1,f(M,{x,z}){const c=z-12;kbx(M,'woodL',x,c,62,11,7,9);kbx(M,'woodL',x,c,62,11,19,21);for(const s of[-1,0,1])kbx(M,'wood',x+s*29,c,2.4,11,0,22);const B=(X,h,s,t)=>{for(const q of[0,4.4*s]){kbx(M,t,X+q,c-1,3.4*s,4*s,h,h+8*s);kbx(M,t,X+q,c+2.6*s,3.4*s,5*s,h,h+3*s)}};B(x-25,9,1,'p_bark');B(x-13,9,.95,'soot');B(x+4,9,.9,'p_bark');B(x-24,21,.8,'rh_woolr');B(x-8,21,.72,'p_bark');B(x+8,21,.66,'soot');B(x+21,21,.5,'p_bark');kbx(M,'p_paper',x+21,c-1,1.4,1.4,24.6,27);kbx(M,'p_paper',x+23.2,c-1,1.4,1.4,24.6,26.4)}},
+ schnote:{n:'A notice',g:'The north',f(M,{x,z}){const b=z-21;p3Q(M,'sch_note',[x-7,36,b+1.4],[x+7,36,b+1.4],[x+7,54,b+1.4],[x-7,54,b+1.4],{ref:[x,45,b-9],sh:1.3,ol:false})}},
+ // the table where he writes. v 1: the page and the pen
+ schtable:{n:'A table by the stove',g:'The north',big:1,vs:2,f(M,{x,z,v}){const c=z-8;for(const a of[-1,1])for(const b of[-1,1])kbx(M,'wood',x+a*14,c+b*6,2.4,2.4,0,14);kbx(M,'woodL',x,c,33,16,14,16.4);kbx(M,'p_iron',x+11,c-3,4,4,16.4,17.4);kcandle(M,x+11,c-3,17.4);p3Drum(M,'c6_cop','soot',x-11,c-3,2.6,3,16.4,21);kbx(M,'c6_brass',x+4,c-4,3,3,16.4,18.6);if(v){kbx(M,'c6_cream',x-2,c+3,9,7,16.4,16.8,{sh:1.3});p3Beam(M,'k_marble',[x+3,17,c+3],[x+7,22,c],.7)}
+   kbx(M,'wood',x-2,c+14,10,8,8,9.8);for(const a of[-1,1])kbx(M,'wood',x-2+a*3.6,c+14,1.8,6,0,8)}},
+ schkind:{n:'Kindling',g:'The north',f(M,{x,z}){const c=z-7;for(const s of[-1,1]){kbx(M,'planks',x+s*8,c,1.4,10,0,8);kbx(M,'planks',x,c+s*5,17,1.4,0,8)}for(let i=0;i<9;i++)p3Beam(M,'p_bark',[x-7+i*1.7,4+i%3*2,c-3],[x-5+i*1.5,7+i%2*3,c+4],1.5)}}});
+
+// ---------- the classroom ----------
+const schHers=()=>(flags.dried?1:0)|(flags.felt?2:0);
+MAPS.rimeschool={id:'rimeschool',name:'The School',sub:'Seven windows',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
+ rows:["#####################","#####################","#D..................#","#...................#","#.................hH#","#...................#","#...................#","#...................#","#b..................#","#########dd##########"].map(r=>r.slice(0,21)),
+ legend:{D:{exit:{to:'rimedry',at:'start',label:'The drying room'},prop:Object.assign(ktProp('schdoor',{solid:0,big:1}).prop,{kind:'schdoor'})},h:{m:5},H:{m:5},b:ktProp('schbook'),d:exitTo('rimehollow','school')},
+ spawns:{start:[9,7],dry:[1,3]},firstVisit(){},
+ onLoad(){const o={big:1};rtPut('schboard',4,2,{dx:12,fy:1.2});SCH.win.slice(0,6).forEach((c,i)=>{const p=schAt('schdesk',c,6,{v:i===4?1:0});map[6][Math.floor(c)]=5});schAt('schwin',SCH.win[6],2,{v:flags.felt?1:0,fy:1.3});rtPut('schhers',18,4,{v:schHers(),dx:12});
+   schAt('schfeet',SCH.win[0],5,{fy:4});schAt('schfeet',SCH.win[3],5,{fy:4});schAt('schfeet',SCH.win[6],6,{v:1,fy:5,as:'schfire'});
+   c6Cold('rimeschool',[[3,2,46,20,70,[.5,.7,1.1]],[9,2,46,20,80,[.55,.75,1.2]],[13,2,46,20,80,[.55,.75,1.2]],[18,2,44,16,70,[.7,.9,1.4]]]);
+   if(state==='title')return;later(.9,()=>{if(!c6On('rimeschool')||dlg||cutscene)return;if(!flags.schoolSeen){flags.schoolSeen=1;tockSay('Six names. Seven rows of feet.')}else if(flags.rimeNight&&flags.felt&&!flags.feltMorn){flags.feltMorn=1;story([['narr','In the morning there is no new snow on her desk.']])}})}};
+RMSET.rimeschool={H:86,rail:24,low:'rm_panel',up:'plaster',post:[1,3.05,6.6,20],beams:1,floor:'board',win:SCH.win.map(c=>[c,2]),lamps:[]};
+INDOOR.rimeschool={windows:SCH.win.map(c=>[Math.floor(c),2]),lanes:[[9.5,9,9.5,4],[1.5,3,19,3.4]]};
+MAPS.rimedry={id:'rimedry',name:'The Drying Room',sub:'A room to spend the night',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
+ rows:["###############","###############","#kS.n..p...%B%#","#.............#","#...........r.#","#b.....T......#","#.............#","#.............#","######dd#######"],
+ legend:{'%':{m:5},k:ktProp('schkind'),S:ktProp('stove',{big:1,lamp:'f',lh:8,r:5,as:'schstove'}),n:ktProp('schnote',{solid:0}),p:ktProp('schpegs',{big:1,solid:0}),B:ktProp('schboots',{big:1}),b:ktProp('bed',{as:'schbed'}),T:ktProp('schtable',{big:1,lamp:'w',lh:20,r:3}),r:ktProp('rackdry',{as:'schrack'}),d:exitTo('rimeschool','dry')},
+ spawns:{start:[6,6],desk:[7,6]},firstVisit(){},onLoad(){}};
+RMSET.rimedry={H:80,rail:24,low:'rm_panel',up:'plaster',post:[1,4.1,5.2,10.3,14],beams:1,floor:'board',win:[],lamps:[]};
+INDOOR.rimedry={rugs:[[5,4,4,2,'#3c5478','#e8c860']],windows:[],lanes:[[6.5,8,6.5,5.4],[2,3.4,12,3.4]]};
+for(const id of['rimeschool','rimedry']){C3MAPS.add(id);TONE[id]=.7;OST_PLACE[id]='night'}C6COLD.add('rimeschool');
+Object.assign(PX_NPC,{schteach:'rteacher'});
+NPCS.push({id:'schteach',name:'The schoolmistress',map:'rimeschool',x:17,y:3,still:1,nolane:1,face:1,spr:()=>S.gob[2],talk:()=>({start:'a',a:{who:'narr',mute:1,t:'Stone, on her toes. The class register is under her other arm.'}})});
+// the chalk: a row of feet from each desk to its window, and a grown woman's at the end
+{const f=rmFloor;rmFloor=function(g){f(g);if(cur.id!=='rimeschool')return;const R=rng(733);
+  SCH.win.forEach((c,i)=>{const X=c*24,big=i===6,y1=big?100:72,n=big?7:5;for(let k=0;k<n;k++){const y=y1-k*(big?9:8)-(big?0:2),x=X+(k%2?1:-1)*(big?4:3)+(R()-.5)*1.6;g.fillStyle='rgba(240,238,226,'+(.6+R()*.3)+')';if(big){g.fillRect(x-2,y-3,4,4);g.fillRect(x-1.5,y+2,3,1.6)}else{g.fillRect(x-1.4,y-2,3,2.6);g.fillRect(x-1,y+1.4,2,1.2)}}});
+  g.save();g.fillStyle='rgba(240,238,226,.85)';g.font='bold 7px monospace';g.textBaseline='top';['IN A FIRE','YOU MAY STAND','ON THE DESKS'].forEach((t,i)=>g.fillText(t,SCH.win[6]*24-66+(i?0:6),84+i*7));g.restore();
+  if(!flags.felt)for(let i=0;i<90;i++){const a=R()*3.1,r=R()*R()*70;g.fillStyle=R()<.6?'rgba(236,243,250,.8)':'rgba(206,220,236,.7)';g.beginPath();g.ellipse(SCH.win[6]*24+14+Math.cos(a)*r*1.2,30+Math.sin(a)*r*.55,2+R()*5,1+R()*2,0,0,6.3);g.fill()}}}
+// the seventh window, until there is felt in it
+let schT=0;C6.fr.push(dt=>{if(!c6On('rimeschool')||flags.felt)return;schT-=dt;if(schT<0){schT=.07;const x=SCH.win[6]*24+6,y=2*TH-26;parts.push({x:x+fr()*8,y:y+fr()*10,vx:22+fr()*26,vy:14+fr()*16,t:0,life:1.2+fr(),c:fr()<.5?'#ffffff':'#d4e4f4',s:fr()<.7?1:2,g:8})}if(fr()<dt*.35)noiseF(1.6,.035,'bandpass',620,.7)});
+function schDone(){const h=props.find(p=>p.kind==='schhers');if(h)rwLook(h,schHers());autoSave();if(flags.felt&&flags.dried&&!flags.feltSaid){flags.feltSaid=1;later(.5,()=>story([['narr','You dry the book. Where she had been trying to shut the window, you fit a strip of felt into the crack.']]))}}
+
+// ---------- the night ----------
+const schLetter=(R,t,g)=>{const n=C6.m,k=n===1?Math.min(1,(C6.t-.5)/7.5):n===2?1:0,ink='#3e3454';for(let y=0;y<120;y++)R(0,y,160,1,b3C('#70492a',.86+.16*Math.sin(y*.9)*Math.sin(y*.13)));for(let i=0;i<5;i++)R(0,i*26+9,160,1,'#3e2614');
+  const gl=g.createRadialGradient(24,14,4,24,14,130);gl.addColorStop(0,'rgba(255,200,110,.4)');gl.addColorStop(1,'rgba(20,8,4,.5)');g.fillStyle='rgba(20,10,4,.45)';g.fillRect(31,12,92,108);R(28,8,92,112,'#f0e8d2');for(let i=0;i<60;i++)R(28+((i*37)%91),8+((i*53)%110),1,1,'#e2d8bc');R(28,8,92,1,'#fffbea');
+  // the writing goes along as he writes it: loops, not words
+  const L=[40,70,78,74,66,80,72,46],T0=L.reduce((a,b)=>a+b,0);let q=k*T0,px=48,py=26;g.strokeStyle=ink;g.lineWidth=1;L.forEach((w,i)=>{if(q<=0)return;const m=Math.min(w,q);q-=w;const X=i===0?36:36,Y=22+i*11+(i?3:0);g.beginPath();for(let x=0;x<=m;x+=.7){const gap=Math.sin(x*.31+i*2.1)+Math.sin(x*.17+i)>1.25;const yy=Y+Math.sin(x*1.15)*1.7*(.6+.4*Math.sin(x*.4+i))-(Math.sin(x*.23+i*3)>.86?2.4:0);if(gap||x===0)g.moveTo(X+x,yy);else g.lineTo(X+x,yy)}g.stroke();px=X+m;py=Y});
+  if(n===2){g.fillStyle='rgba(20,10,4,.4)';g.fillRect(19,42,128,66);R(16,38,128,66,'#e6d6a8');R(16,38,128,1,'#fff4cc');for(let i=0;i<50;i++)R(16+((i*41)%127),38+((i*29)%65),1,1,'#d8c692');g.strokeStyle='#c8b480';g.beginPath();g.moveTo(16,38);g.lineTo(80,60);g.lineTo(144,38);g.stroke();R(122,44,16,19,'#fbf4e0');R(123,45,14,17,'#3a6ac8');R(125,47,10,13,'#7ea4e4');R(128,50,4,6,'#e8f0ff');
+    const F=['Nell','the house with the painted doors','Tumbledown'],c=Math.floor(C6.t*16);let u=c;g.fillStyle=ink;g.textBaseline='top';F.forEach((l,i)=>{g.font=(i===1?'italic 7px ':'italic bold 9px ')+'Georgia,serif';const s=l.slice(0,Math.max(0,u));u-=l.length;g.fillText(s,26+i*5,65+i*11);if(s.length){px=26+i*5+g.measureText(s).width;py=71+i*11}});c6Hand(g,c>60?126:px+1,c>60?96:py+Math.sin(t*20)*.8)}
+  else if(n===0)c6Hand(g,60+Math.sin(t*.7),30);else c6Hand(g,k<1?px+1:112,k<1?py+Math.sin(t*22)*1.1:104);
+  g.fillStyle=gl;g.fillRect(0,0,160,120)};
+function schStay(){if(cutscene||fadeT>0)return;if(flags.rimeNight)return schSleep();cutscene='c6';travel=null;const say=n=>flags.met_nettle||1;
+  sfGo('hero',[[7,6]],4,()=>{P.x=7;P.y=6;turnTo(P,0,-1);rwLook(props.find(p=>p.kind==='schtable'),1);C6.m=0;c6Show(schLetter,{w:160,h:120,s:3,top:'10%'});
+   openDlg({id:'narr',name:'',talk:()=>({start:'a',a:{who:'narr',t:'Inch has never seen a person write a letter they have no intention of sending.',go:'b'},b:{who:'tock',t:'What do you put at the top if you don\'t know who it\'s for?',o:[['Usually I know that bit.','c']]},
+     c:{who:'narr',t:'You look at your hand. It is the first ordinary fact about your old life you have remembered.',go:'d'},
+     d:{who:'narr',t:'You write to Nell instead. You describe the school, the fox and the fact that she has given you two left socks. You leave out the part about the water.',do:()=>{C6.m=1;C6.t=0;for(let i=0;i<9;i++)noiseF(.12,.02,'bandpass',3600+i%3*500,2,.3+i*.24)},go:'e'},
+     e:{who:'narr',t:'On the outside you write the only address you know by heart.',do:()=>{C6.m=2;noise(.2,.05,1800)},go:'f'},f:{who:'narr',t:'Nell, the house with the painted doors, Tumbledown.'}})},null,()=>{flags.letter=1;c6Hide();schSleep()})})}
+function schSleep(){if(party.some(h=>h.down)||combat)return;cutscene='c6';noiseF(1.4,.05,'lowpass',300,.5);fadeT=1;fadeFn=()=>{const first=!flags.rimeNight,m=minuteOf()%1440,add=((7*60+12)-m+1440)%1440;clock+=add*100;nextTick=Math.ceil(clock/100)*100+100;for(const p of party){p.down=false;p.hp=p.max;p.nt=clock}flags.rimeNight=1;if(first){flags.sockIn=1;flags.sockDay=clock;qs.letter=0}cutscene=null;loadMap('rimedry','start');questTick();bigText('MORNING','#dfeeff',hhmm());autoSave()}}
+QUESTS.letter={n:'A Letter Home',st:[{t:'One of the return drawers at the sorting house still opens on the well side. There may be an answer.',auto:()=>flags.sock},{t:'A pair, and a spare left.'}]};
+{const f=questTick;questTick=function(){if(flags&&flags.sock&&qs.letter===0){qs.letter=1}return f.apply(this,arguments)}}
+
+// ---------- the drawer ----------
+const schSock=(R,t,g)=>{const o=C6.m;R(0,0,144,100,'#4a3014');for(let y=0;y<100;y+=2)R(0,y,144,1,'#553818');R(6,6,132,88,'#a88238');R(6,6,132,2,'#f0d080');R(6,91,132,3,'#6e5020');R(12,13,120,74,'#2c1e10');for(let i=0;i<8;i++)R(12,13+i,120,1,'rgba(0,0,0,'+(.5-i*.06)+')');
+  const W=['#2a2018','#cfc2a4','#e8dec4','#f8f2e0'];
+  if(!o){const sock=(k,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(42-k,17-k);g.lineTo(70+k,17-k);g.lineTo(70+k,52-k);g.quadraticCurveTo(71,57-k,80,57-k);g.lineTo(98,57-k);g.quadraticCurveTo(112+k,58-k,112+k,69);g.quadraticCurveTo(112+k,80+k,98,80+k);g.lineTo(56,80+k);g.quadraticCurveTo(41-k,79+k,41-k,64);g.quadraticCurveTo(44-k,56,42-k,46);g.closePath();g.fill()};
+    sock(1.6,W[0]);sock(0,W[1]);g.save();g.beginPath();g.rect(0,0,144,100);g.clip();g.fillStyle=W[2];g.beginPath();g.moveTo(44,17);g.lineTo(64,17);g.lineTo(63,54);g.quadraticCurveTo(66,60,80,60);g.lineTo(98,60);g.quadraticCurveTo(108,62,108,68);g.lineTo(60,72);g.quadraticCurveTo(46,72,46,60);g.closePath();g.fill();g.fillStyle=W[3];g.fillRect(48,30,3,24);g.fillRect(74,61,24,2);g.restore();
+    for(const[x,y,a,b,q]of[[50,70,10.5,9.5,.5],[104,69,7.8,11.2,0]]){g.fillStyle='#b87a42';g.beginPath();g.ellipse(x,y,a,b,q,0,6.3);g.fill();g.fillStyle='#d89c60';g.beginPath();g.ellipse(x-1.5,y-2,a*.7,b*.66,q,0,6.3);g.fill();for(let i=0;i<5;i++)R(x-6+i*3,y-5+i*2.4,2,1,'#eeba80')}
+    for(const[y,h]of[[22,4],[30,3],[37,3]]){R(42,y,28,h,'#3e6a9c');R(44,y,18,1,'#6e9ccc')}for(let x=43;x<70;x+=3)R(x,17,1,4,'rgba(110,90,60,.45)');R(42,16,28,1,'#fffaea');
+    for(let y=26;y<78;y+=3)for(let x=44+(y%2);x<108;x+=3)if((x*7+y*3)%5<2&&g.getImageData(x,y,1,1).data[0]>150)R(x,y,1,1,'rgba(120,96,64,.4)');for(let i=0;i<34;i++){const a=(i*137)%360/57.3,r=(i*29)%17;R(48+Math.cos(a)*r*1.3,74+Math.sin(a)*r*.6,1+(i%3>1?1:0),1+(i%4>2?1:0),['#d8a452','#b87e38','#f0c878'][i%3])}}
+  else{g.save();g.translate(72,50);g.rotate(-.06);const Q=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};Q(-46,-26,96,58,'rgba(0,0,0,.4)');g.fillStyle='#e6d8ac';g.beginPath();g.moveTo(-50,-30);for(let i=0;i<=12;i++)g.lineTo(-50+i*8,-30+(i%2)*2);for(let i=0;i<=7;i++)g.lineTo(46-(i%2)*2,-30+i*8);for(let i=12;i>=0;i--)g.lineTo(-50+i*8,28-(i%2)*2);g.closePath();g.fill();for(const x of[-22,4,28])Q(x,-29,1,56,'#cdbc8a');Q(-50,-2,96,1,'#cdbc8a');for(let i=0;i<14;i++)Q(-49+((i*31)%92),-28+((i*17)%54),3,1,'#f4eaca');g.fillStyle='rgba(176,130,58,.45)';g.beginPath();g.ellipse(33,17,13,11,.3,0,6.3);g.fill();g.fillStyle='rgba(150,106,42,.35)';g.beginPath();g.ellipse(36,20,8,6,.3,0,6.3);g.fill();
+    g.fillStyle='#3e3454';g.textBaseline='top';g.font='italic 7px Georgia,serif';g.fillText('the house with',-38,-10);g.fillText('the painted doors',-34,0);g.font='italic bold 8px Georgia,serif';g.fillText('Tumbledown',-30,10);g.strokeStyle='#3e3454';g.lineWidth=1.1;g.beginPath();for(let x=0;x<44;x+=.7)g.lineTo(-40+x,-18+Math.sin(x*1.1)*2*(.6+.4*Math.sin(x*.4)));g.stroke();
+    // his name is not known yet, and a thumb is in the way of it
+    g.restore();c6Limb(g,[[4,10],[24,24],[42,31]],15,C6SKIN);g.fillStyle='#f6d4b4';g.beginPath();g.ellipse(43,30,5,3.6,.4,0,6.3);g.fill()}};
+Object.assign(FL.pstdraw,{acts:[{n:'Open your drawer',r:'safe',renew:1,f:()=>{if(!flags.sockIn||flags.sock)return flags.sock?'A few crumbs.':'Empty, and very clean.';later(.2,()=>{cutscene='c6';C6.m=0;c6Snd.latch();c6Show(schSock,{w:144,h:100,s:3,top:'12%'});const p=props.find(p=>p.kind==='pstdraw');if(p)rwLook(p,2);
+   story([['narr','There is a right sock in the drawer. The heel is full of biscuit crumbs.'],['tock','Crumbs in the heel. She read it over a biscuit.'],['narr','You keep the wrapper. It is addressed to you at the same house.',()=>{C6.m=1;noise(.25,.06,2600)}]],()=>{c6Hide();cutscene=null;flags.sock=1;flags.wrapper=1;if(p)rwLook(p,0);toast('A RIGHT SOCK','From Nell. You now have a pair, and a spare left.','gold',6);later(1.2,()=>toast('KEPT','A biscuit wrapper. Your address, in Nell\'s hand.','gold',6));questTick();autoSave()})});return'It slides.'}}]});
+
+Object.assign(FL,{schboard:{n:'The Board',d:()=>SCH.names.join('. ')+'. Beside the names a child has drawn the teacher holding hands with a very tall man in a hat. Somebody has added a much shorter man in a much better hat.',acts:[]},
+ schdoor:{n:'A Door',d:()=>'A card on it: A ROOM TO SPEND THE NIGHT',acts:[]},
+ schdesk:{n:'A Desk',d:o=>o.m3o&&o.m3o.v?'One desk has boot marks on the lid.':'A name is cut into the lid, very small, where she would not see.',acts:[]},
+ schhers:{n:'Her Desk',d:()=>flags.felt?(flags.dried?'The book is dry. No new snow.':'No new snow. The book is still wet.'):flags.dried?'The book is dry. There is snow on the blotter.':'Snow on the blotter, and on the book.',acts:[{n:'Dry the book',r:'safe',renew:1,cond:()=>!flags.dried,no:'It is dry.',f:()=>{flags.dried=1;swing(P,1,0,3);noiseF(.4,.06,'bandpass',1800,.8);schDone();return'Page by page.'}}]},
+ schbook:{n:'The Last Evacuation Book',d:()=>'Southern landing, last day. Crossed: Brin, Juna, Marit, Odo, Sannet, Teal. Schoolmistress: gone back for the class register. Landing closed.',acts:[]},
+ schwin:{n:'The Seventh Window',d:()=>flags.felt?'A strip of felt in the crack. It holds.':'The catch is a hand\'s width past her fingers. Snow comes in at the crack.',acts:[{n:'Fit a strip of felt in the crack',r:'safe',renew:1,cond:()=>!flags.felt,no:'It holds.',f:o=>{flags.felt=1;swing(P,0,-1,4);rwLook(o,1);c6Snd.latch();noiseF(.3,.07,'bandpass',900,.8);schDone();return'The draught stops.'}}]},
+ schfeet:{n:'Chalk Footprints',d:()=>'Seven rows. Six in small feet. The seventh is a bigger shoe.',acts:[]},
+ schfire:{n:'The Last Row',d:()=>'A bigger shoe. Beside it: IN A FIRE YOU MAY STAND ON THE DESKS.',acts:[]},
+ schstove:{n:'The Stove',d:()=>'Iron. The kindling in the box is cut small and dry.',acts:[]},schkind:{n:'The Kindling Box',d:()=>'Cut small and dry. Enough for one more morning.',acts:[]},
+ schboots:{n:'The Boot Shelf',d:()=>'A long shelf for boots. The smallest pair is stuffed with paper to keep its shape.',acts:[]},
+ schpegs:{n:'The Pegs',d:()=>'Numbered pegs. Six have a second hook, lower down.',acts:[]},schrack:{n:'A Drying Rack',d:()=>'Six pairs of stockings. Dry.',acts:[]},
+ schnote:{n:'A Notice',d:()=>'THE VEY CHILDREN HAVE SHED THEIR WINTER FRAMES. WOULD THE PARENTS WHO BORROWED THE DRYING ROOM PLEASE COME AND COLLECT THEM.',acts:[]},
+ schtable:{n:'A Table',d:()=>flags.letter?'The ink has not quite dried.':'Paper, a pen and a candle.',acts:[]},
+ schbed:{n:'A Cot',d:()=>flags.rimeNight?'Made, because somebody would have minded.':'Somebody has left it made.',acts:[{n:'Stay the night',r:'safe',renew:1,f:()=>{later(.15,schStay);return''}},{n:'Not yet',r:'safe',renew:1,f:()=>'Not yet.'}]}});
+{const f=goalPoint;goalPoint=function(){if(c6Live()&&cur){if(Q('north')===2&&cur.id==='rimedry')return{x:2,y:5,label:'A cot'};if(Q('north')===2&&cur.id==='rimeschool')return{x:1,y:2,label:'The drying room'}}return f.apply(this,arguments)}}
 
 // ================= combat feel: every hit should land in the hands =================
 // Squash and stretch on springs, slash arcs and claw marks, blood that sprays away from the blow and stays on the floor,

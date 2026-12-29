@@ -3,9 +3,11 @@
 // iron door in the wall with a letter slot. Behind it the old postal walk ends at a sorting house under the pines, with two iron
 // doors. One goes home. Tess and Nell chalk it from their side, he chalks it from his, and it stays open for good.
 // flags.win: 1 he has been through the well. flags.winDoor: the door is chalked.
-const C6={fr:[],ov:[],img:null,fn:null,iv:0,t:0,m:0,cam:null};
+const C6={fr:[],ov:[],gr:[],img:null,fn:null,iv:0,t:0,m:0,cam:null};
 const c6On=id=>!!cur&&cur.id===id&&state==='play';
 function c6Frame(dt){for(const f of C6.fr)f(dt)}
+// painted on the ground itself, under everything that stands
+function c6Ground(){for(const f of C6.gr)f()}
 function c6Over(){for(const f of C6.ov)f()}
 const c6Cam=()=>cutscene==='c6'&&C6.cam?{rx:C6.cam[0],ry:C6.cam[1]}:null;
 // a picture held up in the middle of the screen: down the well, a page, a mirror. draw(rect, t, g) paints it a few times a second
@@ -13,6 +15,13 @@ function c6Show(draw,o){o=o||{};const W=o.w||96,H=o.h||96;if(!C6.img){const c=do
   const c=C6.img;if(c.width!==W||c.height!==H){c.width=W;c.height=H}c.style.cssText='position:fixed;left:50%;top:'+(o.top||'15%')+';transform:translateX(-50%);z-index:6;height:min('+(H*(o.s||3))+'px,46vh,'+Math.round(86*H/W)+'vw);aspect-ratio:'+W+'/'+H+';image-rendering:pixelated;border-radius:'+(o.round||'4px')+';box-shadow:0 0 0 4px #3a342c,0 0 0 7px #1c1814,0 14px 40px rgba(0,0,0,.75);pointer-events:none;transition:opacity .4s;opacity:1';
   C6.fn=draw;C6.t=0;const step=()=>{if(!C6.img||!C6.fn)return;const g=C6.img.getContext('2d');C6.t+=.09;C6.fn((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)},C6.t,g)};if(C6.iv)clearInterval(C6.iv);C6.iv=setInterval(step,90);step()}
 function c6Hide(){if(C6.iv)clearInterval(C6.iv);C6.iv=0;C6.fn=null;if(C6.img){C6.img.remove();C6.img=null}}
+// drawing for those pictures: rounded limbs with an outline, a body and a lit edge
+function c6Limb(g,pts,w,cols,o){o=o||{};const D=(ww,c,dx,dy)=>{g.strokeStyle=c;g.lineWidth=ww;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(pts[0][0]+dx,pts[0][1]+dy);if(pts.length===2)g.lineTo(pts[1][0]+dx,pts[1][1]+dy);else for(let i=1;i<pts.length-1;i++){const e=i===pts.length-2?pts[i+1]:[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2];g.quadraticCurveTo(pts[i][0]+dx,pts[i][1]+dy,e[0]+dx,e[1]+dy)}g.stroke()};if(!o.bare)D(w+2.4,cols[0],0,0);D(w,cols[1],0,0);D(w*.55,cols[2],-w*.12,-w*.2);if(cols[3])D(Math.max(1,w*.16),cols[3],-w*.16,-w*.32)}
+const C6SKIN=['#4a2818','#b87a54','#d49a70','#edbf96'],C6SLV=['#1e1612','#5a4a3e','#74624e','#8e7a62'];
+// his right hand, a pen in it, the point at x,y
+function c6Hand(g,x,y,o){o=o||{};const p=(a,b)=>[x+a,y+b];c6Limb(g,[p(74,84),p(52,58)],40,C6SLV);c6Limb(g,[p(50,55),p(38,40)],27,C6SKIN);c6Limb(g,[p(44,50),p(30,46),p(20,40)],10,C6SKIN);c6Limb(g,[p(42,42),p(26,36),p(16,30)],10,C6SKIN);
+  if(o.pen!==0){g.strokeStyle='#14101a';g.lineWidth=4.4;g.lineCap='round';g.beginPath();g.moveTo(...p(2,-2));g.lineTo(...p(26,-34));g.stroke();g.strokeStyle='#2e4a80';g.lineWidth=3;g.beginPath();g.moveTo(...p(6,-7));g.lineTo(...p(26,-34));g.stroke();g.strokeStyle='#7a9cd8';g.lineWidth=.9;g.beginPath();g.moveTo(...p(6.4,-9));g.lineTo(...p(25,-34));g.stroke();g.fillStyle='#e0b860';g.beginPath();g.moveTo(x,y);g.lineTo(...p(3,-6));g.lineTo(...p(7,-3));g.fill()}
+  c6Limb(g,[p(40,34),p(24,14),p(9,-3)],10,C6SKIN);c6Limb(g,[p(36,46),p(16,26),p(8,8)],10.5,C6SKIN);g.fillStyle='#f6d4b4';g.beginPath();g.ellipse(x+8.6,y+9,2.4,3.2,-.5,0,6.3);g.fill()}
 // a low rounded heap: drifts, spoil, a sleeping fox's bank
 function c6Dome(M,tex,x,z,rx,rz,h,o){const N=10,R=4,ref=[x,-6,z],P=(i,j)=>{const a=j/N*6.2832,u=i/R,r=Math.cos(u*1.5708),w=1+.12*Math.sin(j*2.3+rx);return[x+Math.cos(a)*rx*r*w,h*Math.sin(u*1.5708),z+Math.sin(a)*rz*r*w]};
   for(let i=0;i<R;i++)for(let j=0;j<N;j++)b3Q(M,tex,P(i,j),P(i,j+1),P(i+1,j+1),P(i+1,j),rx*.7,h/R+3,Object.assign({ref,ol:false},o||{}))}

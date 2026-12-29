@@ -103,7 +103,7 @@ const KTPICS=new Map();
 function ktPlace(t,k,o){o=o||{};if(!b3Init())return null;if(t==='h'){const r=o.r||KTHOUSE[k],w=r.w*TW,d=r.dep*TH*B3.k,f={cx:0,dx:o.ddx!=null?o.ddx:r.w%2?0:-12,x0:-w/2+3,x1:w/2-3,z1:-3,z0:-d+4,flip:0,r};return b3Place(b3Mesh(['kit',r.w,f.z0,f.dx,0,ktKey(r)].join('|'),B3KIND.kit,f),0,0,o.rot,b3Dyes(r.dye))}
   if(t==='b'){const[w,dep,ddx]=KTGREAT[k].sz,f={cx:0,dx:ddx,x0:-w*TW/2+3,x1:w*TW/2-3,z1:-3,z0:-dep*TH*B3.k+4,flip:0};return b3Place(b3Mesh([k,w,f.z0,f.dx,0,''].join('|'),B3KIND[k],f),0,0,o.rot,b3Dyes(o.dye))}
   const f={x:0,z:0,s:o.s||1,v:o.v||0,run:o.run||(P3RUN.has(k)?'h':'')};const I=b3Place(b3Mesh('p|'+k+'|'+f.s+'|'+f.run+'|'+f.v,P3KIND[k],f),0,0,o.rot,b3Dyes(o.dye));if(I&&KTPROP[k])I.bare=1;return I}
-function ktPic(t,k,o){const key=t+k+JSON.stringify(o||0);let c=KTPICS.get(key);if(c!==undefined)return c;const I=ktPlace(t,k,o);if(!I)return null;const p=b3Shot(I,0,2,1);c=p?p.c:null;KTPICS.set(key,c);return c}
+function ktPic(t,k,o){const key=(cur&&cur.bio==='snow'?'*':'')+t+k+JSON.stringify(o||0);let c=KTPICS.get(key);if(c!==undefined)return c;const I=ktPlace(t,k,o);if(!I)return null;const p=b3Shot(I,0,2,1);c=p?p.c:null;KTPICS.set(key,c);return c}
 // the great buildings made by hand stay as they are: [width, depth, door offset]
 const KTGREAT={hall:{n:'The King\'s Hall',sz:[7,4,0]},long:{n:'The Sleeping Turn',sz:[6,3,-12]},smelter:{n:'Tobin\'s Workshop',sz:[4,3,-12]},windmill:{n:'The Windmill',sz:[3,3,0]},mhouse:{n:'The Miller\'s House',sz:[7,4,0]},tentg:{n:'Fennel\'s Tent',sz:[3,3,0]}};
 

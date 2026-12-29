@@ -120,7 +120,7 @@ function lifeUpdate(dt){if(!map||!cur)return;livedUpdate(dt);if(typeof mlUpdate=
   if(!pressT||pressT.length!==MH||pressT[0].length!==MW)pressT=grid(-9);
   if(state==='play')for(const e of [...party,...mons,...npcs]){if(e._qx!==e.x||e._qy!==e.y){if(e._qx!=null&&!e.fly&&!e.obj&&!(e.def&&e.def.puzzle)&&!e.down&&Math.abs(e._qx-e.x)+Math.abs(e._qy-e.y)<=2)qualStep(e);e._qx=e.x;e._qy=e.y}}
   const outdoor=!cur.indoor&&!cur.dark,a0=ambient(),vw=cw/SC,vh=ch/SC,lx=camX-vw/2,ly=camY-vh/2;
-  const wantB=outdoor&&a0>.8&&(B.biome==='village'||B.biome==='blossom')?7:0,wantF=(outdoor&&a0<.62)||cur.id==='capwood'?16:0;
+  const wantB=outdoor&&a0>.8&&(B.biome==='village'||B.biome==='blossom')?7:0,wantF=(outdoor&&a0<.62&&cur.bio!=='snow')||cur.id==='capwood'?16:0;
   let nb=0,nf=0;for(const l of life){if(l.k==='bf')nb++;else if(l.k==='ff')nf++}
   const spot=()=>{for(let t=0;t<8;t++){const x=lx+fr()*vw,y=ly+fr()*vh,tx=Math.floor(x/TW),ty=Math.floor(y/TH);if(inb(tx,ty)&&!map[ty][tx]&&seen[ty][tx])return[x,y]}return null};
   if(nb<wantB&&fr()<dt*2){const s=spot();if(s)life.push({k:'bf',x:s[0],y:s[1],z:8+fr()*8,tx:s[0],ty:s[1],t:0,life:25+fr()*20,ph:fr()*6,c:BFLY_COLS[(fr()*BFLY_COLS.length)|0]})}
