@@ -19,7 +19,7 @@ function ms(id){return mstates[id]||(mstates[id]={dead:{},open:{},used:{},took:{
 
 // ================= loading a handmade map =================
 let pathTiles=[];
-function loadMap(id,at,keepParty){
+function loadMap(id,at,keepParty){travel=null;
   const def=MAPS[id];if(!def){console.error('no map',id);return}
   // behind the title only the plan of the place is needed (its sounds, who is where): nothing of it is seen, so none of it is painted
   const plan=state==='title';if(!plan)b3Sweep();
