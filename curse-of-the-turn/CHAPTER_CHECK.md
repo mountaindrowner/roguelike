@@ -33,6 +33,12 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c05_night.js tobin\|ashlow\|grell\|alone [phone]` | Lantern Night: the choice, the show, afterwards, save and load. |
 | `tools/check/c05_eye.js [phone]` | The lantern to Tess, the whole scene at the well, the end card, the town afterwards, the watchman's favour. |
 | `tools/check/c05_missed.js`, `c05_oldsave.js`, `c05_party.js [fast]` | The show starting without him; old saves and a late bath; friends in the party, and Fast graphics. |
+| `tools/check/c06_post.js`, `c06_hush.js` | Down the well, the marked door both ways; Hushpine, the mittens and the fox. |
+| `tools/check/c06_rime.js fight\|yard`, `c06_sled.js leave\|take` | The guard, the wolves and the sled; the flooded yard; what the sled does to the road afterwards. |
+| `tools/check/c06_school.js class\|night\|sock`, `c06_gate.js cone\|steps\|wolves` | The classroom, the night, the letter and the sock; the ridge and the Wolfgate. |
+| `tools/check/c06_bell.js minute\|win\|ring\|play [phone]` | Frostbell: the minute, winning, ringing it too early, and a simple player that has to win the fight by the rules. |
+| `tools/check/c06_name.js name\|late [phone]` | The dispatch room and his name; Linn's later visit. |
+| `tools/check/c06_walk.js home\|save`, `c06_undo.js bell\|sled` | On foot from the ridge to his name and back; saving and falling at the bell; taking back a turn. |
 | `tools/check/vend.js` | Every seller: the first greeting, a sale, too little gold, coming back, the word called after him, and what the voice player was asked to say. |
 | `tools/check/H.js`, `cl.js` | The harness the others use. |
 
@@ -113,3 +119,28 @@ Not a chapter, but the same check on what it touched in Act I.
 | The game's list of who has which voice was kept by hand beside the roster. | Made from the roster. |
 
 Played after the change: the keep fight and its ending, Lantern Night, the well and the end card, and Chapter 1 from waking to the candle. The Chapter 1 run says the same 435 lines as before. Every seller by `tools/check/vend.js`. No page errors.
+
+## C06 (29 December 2026)
+
+Every beat of C06.1, C06.2 and C06.3 in `STORY.md` was looked for in the build. There but different:
+
+- Linn wakes in the choir with her hand at the rope, not at the back of the shed.
+- "A century" is two hundred and forty years, as everywhere else in the game.
+- He never speaks, so "Usually I know that bit" is told and not said.
+- One name on a ferry's maker's plate is C07's to show. Linn's list is there for it.
+
+| Found | Now |
+|---|---|
+| One character's picture still loading blanked the rest of the room for as long as it took. | That character is late by a moment, and nothing else is. Frostbell's cast is fetched on the way in. |
+| Clicking a wide way out could stop him one step short of it. Everywhere in the game, not only here. | The next tile of the same way out counts as the way out. |
+| Taking back a turn at the bell gave him his health back, but left the shutters, the rope and the risen brothers. | They go back too. So does the sled at Rimehollow. |
+| Taking back a turn could move people to each other's places if somebody had left in between. | People are matched by who they are. |
+| In a fight, clicking a thing across the room did nothing. | He walks to it, and stops if he is hit. |
+| On a phone the light of the old minute was a hard circle. | It falls off softly at any shape of screen. |
+| On a phone the northern row of the map hid Frostbell. | It wraps. |
+| Tobin's remarks in the north never came. | They do. |
+| The Prior's level showed as 1. | 9. |
+
+Played: every script in the table for C06, plus C01 from waking to the candle, the end of C04, C05's well, old saves and friends, and every seller. Frostbell's fight and the dispatch room on a desktop and a phone. Tumbledown, the Petal Road, the Grove, the Capwood and the Keep were looked at again, because the 3D light changed for the snow.
+
+Not done by real keys: the whole of C06 in one sitting. Each part starts where the last one ends.

@@ -1723,16 +1723,16 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch** *(a note on screen)*: They keep just outside his lantern. That sled is polished.
 - *A wolf slips past the guard on his blind side. It knows exactly how far the light will ever reach.*
 
-`90zi_rime.js:100 rhPack`
+`90zi_rime.js:103 rhPack`
 
 - **Inch** *(a note on screen)*: Three more, by the woodpile. They were waiting where the light stops.
 
-`90zi_rime.js:120 f`
+`90zi_rime.js:123 f`
 
 - **Inch**: It'll still be shining when we come back this way.
 - **Inch**: It was doing a job there.
 
-`90zi_rime.js:145 rhYard`
+`90zi_rime.js:148 rhYard`
 
 - *You are waist-deep before anyone can stop you.*
 - *The first one comes apart in your arms. Willow strips. Old wool. A little tin whale sewn inside a collar.*
@@ -1779,18 +1779,18 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *It passes under the first shelf. At the second, it comes back out in three pieces.*
 - **Inch**: It went in as one.
 
-`90zl_bell.js:78 talk`
+`90zl_bell.js:79 talk`
 
 - *Still kneeling.*
 - **The Bell Prior**: Nine, standing.
 - *Not stopping.*
 
-`90zl_bell.js:103 fbMinute`
+`90zl_bell.js:104 fbMinute`
 
 - *People run toward a gate that can open only a finger's width in a single turn. The nine nearest the front go down.*
 - *Everything draws back in a rush. The novice has her rope again.*
 
-`90zl_bell.js:108 fbTalk`
+`90zl_bell.js:109 fbTalk`
 
 - **The Bell Prior**: So I cut the rope. She gets another. I cut that.
 - **The Bell Prior**: That bell killed nine people.
@@ -1799,70 +1799,70 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* And the lower dormitory?
 - **The Bell Prior**: The dormitory is not at the gate. I count the gate. Nine, standing.
 
-`90zl_bell.js:122 fbPriorAi`
+`90zl_bell.js:123 fbPriorAi`
 
 - **Inch** *(a note on screen)*: He'll cut it next turn. Hit him, or shove him off it.
 
-`90zl_bell.js:126 fbMonkAi`
+`90zl_bell.js:127 fbMonkAi`
 
 - **Inch** *(a note on screen)*: He'll bar it next turn. Hit him first.
 
-`90zl_bell.js:131 hurtMon`
+`90zl_bell.js:132 hurtMon`
 
 - **Inch** *(a note on screen)*: He'll be up again in five turns. The minute sees to that. Go to her.
 
-`90zl_bell.js:138 fbProp`
+`90zl_bell.js:139 fbProp`
 
 - **Inch** *(a note on screen)*: All four. Now the bell, and it isn't yours.
 
-`90zl_bell.js:143 fbBeat`
+`90zl_bell.js:144 fbBeat`
 
 - **Inch** *(a note on screen)*: The school had seven windows. This aisle has shutters.
 - **Inch** *(a note on screen)*: Wait beside her. Give her your turn.
 
-`90zl_bell.js:151 fbRing`
+`90zl_bell.js:152 fbRing`
 
 - **The Bell Prior**: Nine. Now you have counted them too.
 - **Inch** *(a note on screen)*: It went back. Ringing it first is the part he is right about.
 
-`90zl_bell.js:157 fbGive`
+`90zl_bell.js:162 fbGive`
 
 - **Inch** *(a note on screen)*: Stay by her and Wait. Three pulls.
 
-`90zl_bell.js:158 fbLinnTalk`
+`90zl_bell.js:163 fbLinnTalk`
 
 - *She is watching the rope.*
-- **novice**: Not you. You don't know the count.
+- **Linn**: Not you. You don't know the count.
 - ▸ *He says:* Give her the rope
 - ▸ *He says:* Ring it myself
 - ▸ *He says:* Leave it
 - **Inch** *(a note on screen)*: Stay by her and Wait. Three pulls.
-- **novice**: Now.
+- **Linn**: Now.
   - or: Not yet. Get them open.
 - *You take it out of her hand.*
 
-`90zl_bell.js:183 fbWin`
+`90zl_bell.js:188 fbWin`
 
 - **The Bell Prior**: Who are they?
-- **novice**: The lower dormitory.
+- **Linn**: The lower dormitory.
 - **The Bell Prior**: I never counted downstairs.
 - *He puts the knife on the sill, handle outward.*
 - *The last child puts a boot through a roof tile. You catch him by the belt.*
-- **fbkid**: My boot's gone in the shed.
+- **The last child**: My boot's gone in the shed.
 
-`90zl_bell.js:189 fbAfter`
+`90zl_bell.js:194 fbAfter`
 
 - *Outside the echo the nine names are still on the stone.*
 - *But in the present, the novice finally takes her first breath in two hundred and forty years.*
 - *Her name is Linn. She puts a hand to the cut rope.*
-- **The novice**: I've been holding the other end.
-- **The novice**: It jammed on my last pull. Everyone else stopped where they stood. I stopped where the rope was.
-- **The novice**: They're still on the stone.
+- **Linn**: I've been holding the other end.
+- **Linn**: It jammed on my last pull. Everyone else stopped where they stood. I stopped where the rope was.
+- **Linn**: They're still on the stone.
 - *The stone by the stairs. Nine lines.*
 - ▸ *He says:* The dormitory got out.
 - **Linn**: I know. I heard them go.
 
-`90zl_bell.js:201`
+`90zl_bell.js:206`
 
 - *A young woman in a novice's coat has worn a bright place in the floor with the toe of her shoe.*
 - **Inch**: Pulled tight, here. Listen for the pipe.
@@ -1893,13 +1893,13 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 `90zn_north.js:12`
 
-- **A bell student** *(in passing)*: Is it one pull for supper, or two?
-- **A bell student** *(in passing)*: We're not to touch a rope till we can do it asleep.
-- **?**: Polish. I always said polish was structural.
-- **?**: A gate that opens a finger a turn. Somebody was proud of that.
-- **?**: I'd have gone in too.
-- **?**: Mm. Mind the bell.
-- **?**: I'd put a stool under her heels, if it helped.
+- **The bell students** *(in passing)*: Is it one pull for supper, or two?
+- **The bell students** *(in passing)*: We're not to touch a rope till we can do it asleep.
+- **Tobin** *(in passing)*: Polish. I always said polish was structural.
+- **Tobin** *(in passing)*: A gate that opens a finger a turn. Somebody was proud of that.
+- **Grell** *(in passing)*: I'd have gone in too.
+- **Grell** *(in passing)*: Mm. Mind the bell.
+- **Sister Ashlow** *(in passing)*: I'd put a stool under her heels, if it helped.
 
 `95_input.js:48 catchWisp`
 

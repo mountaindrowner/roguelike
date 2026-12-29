@@ -24695,7 +24695,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 99,
+   "line": 102,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -24707,7 +24707,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 100,
+   "line": 103,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -24718,7 +24718,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 119,
+   "line": 122,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24731,7 +24731,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 120,
+   "line": 123,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -24742,7 +24742,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 120,
+   "line": 123,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -24755,7 +24755,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 120,
+   "line": 123,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24767,7 +24767,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 120,
+   "line": 123,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24780,7 +24780,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 121,
+   "line": 124,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -24793,7 +24793,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 121,
+   "line": 124,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -24804,7 +24804,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 121,
+   "line": 124,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24816,7 +24816,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 121,
+   "line": 124,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24829,7 +24829,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 118,
+   "line": 121,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24843,7 +24843,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 118,
+   "line": 121,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24857,7 +24857,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 122,
+   "line": 125,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24870,7 +24870,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 123,
+   "line": 126,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24883,7 +24883,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 124,
+   "line": 127,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24896,7 +24896,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 125,
+   "line": 128,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24909,7 +24909,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 126,
+   "line": 129,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24923,7 +24923,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 126,
+   "line": 129,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -24937,7 +24937,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 145,
+   "line": 148,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -24948,7 +24948,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 146,
+   "line": 149,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -24959,7 +24959,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 147,
+   "line": 150,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -24970,7 +24970,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 147,
+   "line": 150,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -24981,7 +24981,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 147,
+   "line": 150,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -24992,7 +24992,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 149,
+   "line": 152,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -25003,7 +25003,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 149,
+   "line": 152,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -25910,7 +25910,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 77,
+   "line": 78,
    "kind": "look",
    "who": "narr",
    "name": "The novice",
@@ -25924,7 +25924,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 78,
+   "line": 79,
    "kind": "line",
    "who": "narr",
    "name": "A monk",
@@ -25936,7 +25936,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 79,
+   "line": 80,
    "kind": "line",
    "who": "fbprior",
    "name": "The Bell Prior",
@@ -25947,7 +25947,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 80,
+   "line": 81,
    "kind": "line",
    "who": "narr",
    "name": "Somebody running",
@@ -25959,7 +25959,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 103,
+   "line": 104,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -25970,7 +25970,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 104,
+   "line": 105,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -25981,7 +25981,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 108,
+   "line": 109,
    "kind": "line",
    "who": "prior",
    "name": "The Bell Prior",
@@ -25992,7 +25992,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 109,
+   "line": 110,
    "kind": "line",
    "who": "prior",
    "name": "The Bell Prior",
@@ -26003,7 +26003,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 109,
+   "line": 110,
    "kind": "line",
    "who": "prior",
    "name": "The Bell Prior",
@@ -26014,7 +26014,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 109,
+   "line": 110,
    "kind": "line",
    "who": "narr",
    "name": "The Bell Prior",
@@ -26026,7 +26026,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 109,
+   "line": 110,
    "kind": "choice",
    "who": "you",
    "name": "The Bell Prior",
@@ -26038,7 +26038,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 109,
+   "line": 110,
    "kind": "line",
    "who": "prior",
    "name": "The Bell Prior",
@@ -26049,7 +26049,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 110,
+   "line": 111,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26061,7 +26061,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 113,
+   "line": 114,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -26074,7 +26074,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 114,
+   "line": 115,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -26087,7 +26087,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 116,
+   "line": 117,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -26098,7 +26098,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 116,
+   "line": 117,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -26110,7 +26110,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 120,
+   "line": 121,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26122,7 +26122,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 120,
+   "line": 121,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26134,7 +26134,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 122,
+   "line": 123,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26146,7 +26146,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 122,
+   "line": 123,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26157,7 +26157,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 126,
+   "line": 127,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26169,7 +26169,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 126,
+   "line": 127,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26181,7 +26181,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 126,
+   "line": 127,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26192,7 +26192,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 129,
+   "line": 130,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26204,7 +26204,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 130,
+   "line": 131,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26216,7 +26216,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 131,
+   "line": 132,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26228,7 +26228,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 131,
+   "line": 132,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26239,7 +26239,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 132,
+   "line": 133,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26251,7 +26251,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 134,
+   "line": 135,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26263,7 +26263,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 138,
+   "line": 139,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26274,7 +26274,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 141,
+   "line": 142,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26286,7 +26286,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 143,
+   "line": 144,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26297,7 +26297,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 143,
+   "line": 144,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26308,7 +26308,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 147,
+   "line": 148,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26321,7 +26321,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 147,
+   "line": 148,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26334,7 +26334,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 147,
+   "line": 148,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -26347,7 +26347,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 151,
+   "line": 152,
    "kind": "line",
    "who": "prior",
    "name": "The Bell Prior",
@@ -26358,7 +26358,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 152,
+   "line": 153,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26369,7 +26369,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 157,
+   "line": 162,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26380,7 +26380,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 158,
+   "line": 163,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -26391,7 +26391,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "line",
    "who": "novice",
    "name": null,
@@ -26402,7 +26402,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -26413,7 +26413,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -26424,7 +26424,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -26435,7 +26435,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -26446,7 +26446,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "line",
    "who": "novice",
    "name": null,
@@ -26458,7 +26458,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "line",
    "who": "novice",
    "name": null,
@@ -26470,7 +26470,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 159,
+   "line": 164,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -26481,7 +26481,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 183,
+   "line": 188,
    "kind": "line",
    "who": "prior",
    "name": "The Bell Prior",
@@ -26492,7 +26492,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 183,
+   "line": 188,
    "kind": "line",
    "who": "novice",
    "name": null,
@@ -26503,7 +26503,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 183,
+   "line": 188,
    "kind": "line",
    "who": "prior",
    "name": "The Bell Prior",
@@ -26514,7 +26514,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 183,
+   "line": 188,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -26525,7 +26525,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 186,
+   "line": 191,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -26536,7 +26536,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 186,
+   "line": 191,
    "kind": "line",
    "who": "fbkid",
    "name": null,
@@ -26547,7 +26547,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 189,
+   "line": 194,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -26558,7 +26558,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 190,
+   "line": 195,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -26569,7 +26569,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 191,
+   "line": 196,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -26580,7 +26580,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 192,
+   "line": 197,
    "kind": "line",
    "who": "linn",
    "name": "The novice",
@@ -26591,7 +26591,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 192,
+   "line": 197,
    "kind": "line",
    "who": "linn",
    "name": "The novice",
@@ -26602,7 +26602,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 192,
+   "line": 197,
    "kind": "line",
    "who": "linn",
    "name": "The novice",
@@ -26613,7 +26613,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 193,
+   "line": 198,
    "kind": "line",
    "who": "narr",
    "name": "Linn",
@@ -26625,7 +26625,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 193,
+   "line": 198,
    "kind": "choice",
    "who": "you",
    "name": "Linn",
@@ -26637,7 +26637,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 193,
+   "line": 198,
    "kind": "line",
    "who": "linn",
    "name": "Linn",
@@ -26648,7 +26648,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 201,
+   "line": 206,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -26659,7 +26659,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 201,
+   "line": 206,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -26670,7 +26670,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 208,
+   "line": 213,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26682,7 +26682,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 208,
+   "line": 213,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26695,7 +26695,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 208,
+   "line": 213,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26709,7 +26709,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 208,
+   "line": 213,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26723,7 +26723,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 210,
+   "line": 215,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26735,7 +26735,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 210,
+   "line": 215,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26748,7 +26748,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 211,
+   "line": 216,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26760,7 +26760,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 211,
+   "line": 216,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26773,7 +26773,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 209,
+   "line": 214,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26787,7 +26787,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 209,
+   "line": 214,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26801,7 +26801,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 212,
+   "line": 217,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26814,7 +26814,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 213,
+   "line": 218,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26827,7 +26827,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 214,
+   "line": 219,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26841,7 +26841,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 214,
+   "line": 219,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26855,7 +26855,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 215,
+   "line": 220,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26868,7 +26868,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 216,
+   "line": 221,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26881,7 +26881,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 217,
+   "line": 222,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26895,7 +26895,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 217,
+   "line": 222,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -26909,7 +26909,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 217,
+   "line": 222,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27245,10 +27245,10 @@
   {
    "file": "90zn_north.js",
    "line": 21,
-   "kind": "line",
-   "who": "?",
-   "name": null,
-   "map": null,
+   "kind": "pass",
+   "who": "pip",
+   "name": "Tobin",
+   "map": "town",
    "fn": "",
    "text": "Polish. I always said polish was structural.",
    "alt": null
@@ -27256,43 +27256,43 @@
   {
    "file": "90zn_north.js",
    "line": 21,
-   "kind": "line",
-   "who": "?",
-   "name": null,
-   "map": null,
+   "kind": "pass",
+   "who": "pip",
+   "name": "Tobin",
+   "map": "town",
    "fn": "",
    "text": "A gate that opens a finger a turn. Somebody was proud of that.",
    "alt": null
   },
   {
    "file": "90zn_north.js",
-   "line": 21,
-   "kind": "line",
-   "who": "?",
-   "name": null,
-   "map": null,
+   "line": 22,
+   "kind": "pass",
+   "who": "grell",
+   "name": "Grell",
+   "map": "keep",
    "fn": "",
    "text": "I'd have gone in too.",
    "alt": null
   },
   {
    "file": "90zn_north.js",
-   "line": 21,
-   "kind": "line",
-   "who": "?",
-   "name": null,
-   "map": null,
+   "line": 22,
+   "kind": "pass",
+   "who": "grell",
+   "name": "Grell",
+   "map": "keep",
    "fn": "",
    "text": "Mm. Mind the bell.",
    "alt": null
   },
   {
    "file": "90zn_north.js",
-   "line": 21,
-   "kind": "line",
-   "who": "?",
-   "name": null,
-   "map": null,
+   "line": 22,
+   "kind": "pass",
+   "who": "ashlow",
+   "name": "Sister Ashlow",
+   "map": "grove",
    "fn": "",
    "text": "I'd put a stool under her heels, if it helped.",
    "alt": null
@@ -27780,7 +27780,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 147,
+   "line": 150,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27852,7 +27852,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 101,
+   "line": 102,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27864,7 +27864,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 101,
+   "line": 102,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27876,7 +27876,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 101,
+   "line": 102,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27888,7 +27888,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 126,
+   "line": 127,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27900,7 +27900,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 135,
+   "line": 136,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27912,7 +27912,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 156,
+   "line": 161,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27924,7 +27924,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 157,
+   "line": 162,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27936,7 +27936,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 184,
+   "line": 189,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27948,7 +27948,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 184,
+   "line": 189,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27960,7 +27960,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 184,
+   "line": 189,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27972,7 +27972,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 184,
+   "line": 189,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -28128,7 +28128,7 @@
   },
   {
    "file": "90zn_north.js",
-   "line": 26,
+   "line": 27,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -28140,7 +28140,7 @@
   },
   {
    "file": "90zn_north.js",
-   "line": 26,
+   "line": 27,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -28152,7 +28152,7 @@
   },
   {
    "file": "90zn_north.js",
-   "line": 26,
+   "line": 27,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -28164,7 +28164,7 @@
   },
   {
    "file": "90zn_north.js",
-   "line": 26,
+   "line": 27,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -28233,7 +28233,7 @@
    },
    {
     "file": "90zi_rime.js",
-    "line": 147,
+    "line": 150,
     "names": [
      ""
     ],
@@ -29239,7 +29239,7 @@
   "linn": [
    {
     "file": "90zl_bell.js",
-    "line": 77,
+    "line": 78,
     "names": [
      "The novice"
     ],
@@ -29247,7 +29247,7 @@
    },
    {
     "file": "90zl_bell.js",
-    "line": 193,
+    "line": 198,
     "names": [
      "Linn"
     ],
@@ -29265,7 +29265,7 @@
   "fbmonk*": [
    {
     "file": "90zl_bell.js",
-    "line": 78,
+    "line": 79,
     "names": [
      "A monk"
     ],
@@ -29275,7 +29275,7 @@
   "fbprior": [
    {
     "file": "90zl_bell.js",
-    "line": 79,
+    "line": 80,
     "names": [
      "The Bell Prior"
     ],
@@ -29285,7 +29285,7 @@
   "fbf*": [
    {
     "file": "90zl_bell.js",
-    "line": 80,
+    "line": 81,
     "names": [
      "Somebody running"
     ],
@@ -29295,7 +29295,7 @@
   "prior": [
    {
     "file": "90zl_bell.js",
-    "line": 109,
+    "line": 110,
     "names": [
      "The Bell Prior"
     ],
@@ -38760,7 +38760,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 118,
+   "line": 121,
    "where": ".n",
    "ui": true,
    "text": "A Polished Sled",
@@ -38769,7 +38769,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 119,
+   "line": 122,
    "where": ".n",
    "ui": true,
    "text": "Turn it to the guard",
@@ -38778,7 +38778,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 120,
+   "line": 123,
    "where": ".n",
    "ui": true,
    "text": "Leave it where it is",
@@ -38787,7 +38787,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 121,
+   "line": 124,
    "where": ".n",
    "ui": true,
    "text": "Take it",
@@ -38796,7 +38796,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 124,
+   "line": 127,
    "where": ".n",
    "ui": true,
    "text": "An Open Door",
@@ -38805,7 +38805,7 @@
   },
   {
    "file": "90zi_rime.js",
-   "line": 126,
+   "line": 129,
    "where": ".n",
    "ui": true,
    "text": "In The Water",
@@ -39588,28 +39588,10 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 76,
+   "line": 77,
    "where": ".name",
    "ui": true,
    "text": "The novice",
-   "fn": "",
-   "who": null
-  },
-  {
-   "file": "90zl_bell.js",
-   "line": 76,
-   "where": ".name",
-   "ui": true,
-   "text": "The Bell Prior",
-   "fn": "",
-   "who": null
-  },
-  {
-   "file": "90zl_bell.js",
-   "line": 76,
-   "where": ".name",
-   "ui": true,
-   "text": "The last child",
    "fn": "",
    "who": null
   },
@@ -39618,13 +39600,31 @@
    "line": 77,
    "where": ".name",
    "ui": true,
+   "text": "The Bell Prior",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "90zl_bell.js",
+   "line": 77,
+   "where": ".name",
+   "ui": true,
+   "text": "The last child",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "90zl_bell.js",
+   "line": 78,
+   "where": ".name",
+   "ui": true,
    "text": "The novice",
    "fn": "",
    "who": "linn"
   },
   {
    "file": "90zl_bell.js",
-   "line": 79,
+   "line": 80,
    "where": ".name",
    "ui": true,
    "text": "The Bell Prior",
@@ -39633,7 +39633,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 80,
+   "line": 81,
    "where": ".name",
    "ui": true,
    "text": "Somebody running",
@@ -39642,7 +39642,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 109,
+   "line": 110,
    "where": ".name",
    "ui": true,
    "text": "The Bell Prior",
@@ -39651,7 +39651,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 113,
+   "line": 114,
    "where": ".n",
    "ui": true,
    "text": "The Bell Prior",
@@ -39660,7 +39660,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 114,
+   "line": 115,
    "where": ".n",
    "ui": true,
    "text": "A Stone Attendant",
@@ -39669,7 +39669,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 208,
+   "line": 213,
    "where": ".n",
    "ui": true,
    "text": "Prop the shutter open",
@@ -39678,7 +39678,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 209,
+   "line": 214,
    "where": ".n",
    "ui": true,
    "text": "The Bell Rope",
@@ -39687,7 +39687,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 211,
+   "line": 216,
    "where": ".n",
    "ui": true,
    "text": "Ring it yourself",
@@ -39696,7 +39696,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 212,
+   "line": 217,
    "where": ".n",
    "ui": true,
    "text": "The Bell",
@@ -39705,7 +39705,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 213,
+   "line": 218,
    "where": ".n",
    "ui": true,
    "text": "The Gate, Below",
@@ -39714,7 +39714,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 214,
+   "line": 219,
    "where": ".n",
    "ui": true,
    "text": "The Lower Dormitory",
@@ -39723,7 +39723,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 217,
+   "line": 222,
    "where": ".n",
    "ui": true,
    "text": "A Candle Stand",
@@ -39732,7 +39732,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 217,
+   "line": 222,
    "where": ".n",
    "ui": true,
    "text": "The Knife",
@@ -39741,7 +39741,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 218,
+   "line": 223,
    "where": ".label",
    "ui": true,
    "text": "The novice",
@@ -39750,7 +39750,7 @@
   },
   {
    "file": "90zl_bell.js",
-   "line": 218,
+   "line": 223,
    "where": ".label",
    "ui": true,
    "text": "The dispatch room",
@@ -39831,7 +39831,7 @@
   },
   {
    "file": "90zn_north.js",
-   "line": 26,
+   "line": 27,
    "where": "MemberExpression",
    "ui": false,
    "text": "Six addresses",

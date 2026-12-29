@@ -96,6 +96,9 @@ function rhSled(v){const p=props.find(p=>p.kind==='rhsled');if(p)rwLook(p,v)}
 function rhTurn(){flags.sled='on';rhSled(1);const s=RIM.sled;lamps.push({x:TX(s[0])+30,y:FY(s[1])-16,k:'w',tx:s[0],ty:s[1],r:5});RIM.t=0;flash('#ffeab0',.35);shake(2);c6Snd.latch();tone(660,.9,'sine',.05,990);tone(1320,.7,'sine',.03,0,.08);
   for(const m of mons)if(m.k==='rwolf'&&!m.dead&&rhLit(m.x,m.y)){m.stun=Math.max(m.stun,2);m.tele=null;later(.25,()=>ftext(wx(m),wy(m)-24,'DAZZLED','#ffe9a0',1.1))}
   if(!flags.rimeWon)later(.7,rhPack);return'The light goes down the road.'}
+// a turn taken back turns the sled back too, and the light with it
+MAPS.rimehollow.sync=()=>{const on=rhTurned(),[x,y]=RIM.sled,L=lamps.some(l=>l.tx===x&&l.ty===y);if(flags.sled==='taken')return;rhSled(on?1:0);if(L&&!on)lamps=lamps.filter(l=>!(l.tx===x&&l.ty===y));RIM.two=RIM.was||0};
+{const f=snap;snap=function(){f();RIM.was=RIM.two}}
 function rhPack(){if(RIM.two||flags.rimeWon||!c6On('rimehollow'))return;RIM.two=1;const L=[];for(const[x,y]of[[34,14],[32,17],[35,16]]){const m=rhWolf(x,y,'rh1',{any:rhTurned()});if(!m)continue;m.awake=true;m.nt=clock+110;if(rhTurned()){m.stun=2;later(.4,()=>ftext(wx(m),wy(m)-24,'DAZZLED','#ffe9a0',1.1))}m.rx=m.x+2.4;m.ry=m.y-1.2;L.push(m)}
   SFX.warn();if(!combat)startCombat();tockTip('Three more, by the woodpile. They were waiting where the light stops.',6)}
 C6.fr.push(dt=>{if(!c6On('rimehollow'))return;

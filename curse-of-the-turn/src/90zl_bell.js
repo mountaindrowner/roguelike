@@ -114,7 +114,7 @@ function fbCut(q){fbRope(0);FB.ropeT=0;FB.pull=0;FB.now=0;tone(1700,.08,'square'
 Object.assign(MD,{bprior:{n:'The Bell Prior',hp:66,atk:9,def:1,xp:0,spd:100,boss:1,lv:9,col:'#c8c0d8',spr:'prior',d:'THE BELL PRIOR. Two hundred and forty years inside this broken piece of the evacuation, cutting each new rope before the alarm.',ai:fbPriorAi},
  stmonk:{n:'A Stone Attendant',hp:17,atk:7,def:2,xp:9,lv:7,spd:84,col:'#c8c0a8',spr:'stonemonk',tele:'pound',weak:['blunt'],d:'A brother who knelt too long. He gets up when the Prior calls.',ai:fbMonkAi}});
 function fbFight(){const n=fbN('fbprior'),at=n?[n.x,n.y]:[14,4];fbDrop('fbprior');cutscene=null;C6.cam=null;FB.on=1;FB.beat=0;FB.idle=0;FB.busy=0;FB.pull=0;FB.now=0;FB.rise=0;
-  const m=spawn('bprior',at[0],at[1],false,{unique:1,temp:1,aggro:20});m.awake=true;m.nt=clock+120;m.knee=0;m.cut=0;turnTo(m,-1,0);if(!combat)startCombat();bigText('THE BELL PRIOR','#d8d0f0','One minute, two hundred and forty years');SFX.roar&&tone(65,2.4,'sawtooth',.06,58);shake(5);fov();hud()}
+  undoSnap=null;const m=spawn('bprior',at[0],at[1],false,{unique:1,temp:1,aggro:20});m.awake=true;m.nt=clock+120;m.knee=0;m.cut=0;turnTo(m,-1,0);if(!combat)startCombat();bigText('THE BELL PRIOR','#d8d0f0','One minute, two hundred and forty years');SFX.roar&&tone(65,2.4,'sawtooth',.06,58);shake(5);fov();hud()}
 {const f=bossIntro;bossIntro=function(m){if(m.k==='bprior')return;return f.apply(this,arguments)}}
 const fbTo=(m,x,y)=>{stepToward(m,bfs(x,y))};
 function fbPriorAi(m){if(!FB.on)return true;
@@ -136,7 +136,7 @@ function fbMonkAi(m,adj){if(!FB.on)return true;let b=-1,bd=99;FB.sh.forEach((v,i
 function fbRise(n){const L=FBM.map((p,i)=>[i,p]).filter(([i])=>fbN('fbmonk'+i)).slice(0,n);if(!L.length)return;fbSay('prior','Brothers. The aisle.',4);c6Snd.iron();shake(4);
   L.forEach(([i,p],k)=>later(.25+k*.3,()=>{if(!FB.on||!fbN('fbmonk'+i))return;fbDrop('fbmonk'+i);const m=spawn('stmonk',p[0],p[1],false,{temp:1,aggro:20,mi:i});m.awake=true;m.nt=clock+130+k*30;burst(TX(p[0]),TY(p[1])-6,'#c8c4b8',22,80,70,1.8,.8);noise(.3,.2,300);ftext(wx(m),wy(m)-30,'!','#ffd23a',1.2,.6)}))}
 function fbProp(i){fbShut(i,1);FB.idle=0;noiseF(1.2,.16,'bandpass',700,.6);c6Snd.latch();shake(2);burst(TX(FBX[i]),TY(2)-34,'#ffffff',26,60,20,1.6,1.1);swing(P,0,-1,5);
-  const n=fbOpen();if(!FB.rise){FB.rise=1;later(.5,()=>fbRise(2))}else if(n===3&&FB.rise===1){FB.rise=2;later(.5,()=>fbRise(2))}if(n===4)later(.7,()=>{fbOnce('open',()=>tockTip('All four. Now the bell, and it isn\'t yours.',5.5))});return'Snow comes in, and air.'}
+  const n=fbOpen();if(!FB.rise){FB.rise=1;later(.5,()=>FB.rise&&fbRise(2))}else if(n===3&&FB.rise===1){FB.rise=2;later(.5,()=>FB.rise===2&&fbRise(2))}if(n===4)later(.7,()=>{fbOnce('open',()=>tockTip('All four. Now the bell, and it isn\'t yours.',5.5))});return'Snow comes in, and air.'}
 // one beat for every action he takes
 function fbBeat(){FB.beat++;FB.idle++;const l=FBL;
   if(!FB.rope){if(++FB.ropeT>=4){fbRope(1);ring(TX(l[0]),FY(l[1]),'#e8d0a0',26,2);tone(520,.3,'sine',.04,780);ftext(TX(l[0]),TY(l[1])-44,'a new rope','#ffe2a8',.9,1)}}
@@ -147,12 +147,16 @@ MAPS.frostbell.onWait=()=>{FB.w=1};
 {const f=spend;spend=function(c){const r=c>0&&FB.on&&fbOn();if(r)fbBeat();if(r&&!FB.on)return;return f.apply(this,arguments)}}
 function fbPull(){FB.pull++;FB.idle=0;const n=fbN('linn');if(n){turnTo(n,1,0);swing(n,1,0,4)}fbRope(2);later(.35,()=>{if(FB.rope)fbRope(1)});fbToll(1,.8+FB.pull*.15);ftext(TX(FBL[0]),TY(FBL[1])-46,['','ONE','TWO','THREE'][FB.pull]||'','#ffe2a0',1.5,1.2);if(FB.pull>=3){FB.on=0;later(.8,fbWin)}}
 function fbRing(){// he rings it himself: the crush, and it all goes back
-  FB.on=0;cutscene='c6';travel=null;swing(P,0,1,4);fbRope(2);fbToll(2);C6.cam=[14,6];fbRun();
+  FB.on=0;undoSnap=null;cutscene='c6';travel=null;swing(P,0,1,4);fbRope(2);fbToll(2);C6.cam=[14,6];fbRun();
   later(1.5,()=>{if(!fbOn()){cutscene=null;return}C6.m=1;c6Show(fbCrush,{w:160,h:104,s:3,top:'11%'});C6.t=2.6;
    story([['prior','Nine. Now you have counted them too.']],()=>{C6.m=2;C6.t=0;noiseF(1.2,.18,'highpass',900,.5);tone(120,1.1,'sawtooth',.05,900);flash('#ffffff',.6);shake(6);for(const n of npcs.slice())if(/^fbf/.test(n.def.id))fbDrop(n.def.id);
     later(1.2,()=>{c6Hide();if(!fbOn())return;fbReset();cutscene=null;C6.cam=null;tockTip('It went back. Ringing it first is the part he is right about.',7)})})})}
-function fbReset(){FB.sh.forEach((v,i)=>{if(v)fbShut(i,0)});mons=mons.filter(m=>m.k!=='stmonk');FBM.forEach((p,i)=>{if(!fbN('fbmonk'+i))fbPut('fbmonk'+i,p[0],p[1])});const m=fbMon();if(m){m.hp=m.max;m.knee=0;m.cut=0;m.x=14;m.y=4;m.nt=clock+130}
+function fbReset(){FB.sh.forEach((v,i)=>{if(v)fbShut(i,0)});mons=mons.filter(m=>m.k!=='stmonk');FBM.forEach((p,i)=>{if(!fbN('fbmonk'+i))fbPut('fbmonk'+i,p[0],p[1])});undoSnap=null;const m=fbMon();if(m){m.hp=m.max;m.knee=0;m.cut=0;m.x=14;m.y=4;m.nt=clock+130}
   let i=0;for(const h of party){if(h.down)continue;h.x=[12,11,13][i]||12;h.y=[8,9,9][i]||9;i++}fbRope(1);Object.assign(FB,{on:1,pull:0,now:0,beat:0,idle:0,rise:0,w:0});fov();hud()}
+// taking back a turn takes back the shutters, the rope and the brothers with it
+{const f=snap;snap=function(){f();FB.snap=FB.on&&fbOn()?JSON.stringify([FB.sh,FB.rope,FB.ropeT,FB.pull,FB.now,FB.beat,FB.idle,FB.rise,FBM.map((p,i)=>fbN('fbmonk'+i)?1:0)]):null}}
+{const f=undo;undo=function(){const w=undoSnap,r=f.apply(this,arguments);if(!w||undoSnap||!FB.snap||!FB.on||!fbOn())return r;const[sh,rope,a,b,c,d,e,g,kn]=JSON.parse(FB.snap);FB.snap=null;sh.forEach((v,i)=>{if(FB.sh[i]!==v)fbShut(i,v)});fbRope(rope===2?1:rope);Object.assign(FB,{ropeT:a,pull:b,now:c,beat:d,idle:e,rise:g,w:0});
+  kn.forEach((v,i)=>{const n=fbN('fbmonk'+i);if(v&&!n)fbPut('fbmonk'+i,FBM[i][0],FBM[i][1]);else if(!v&&n)fbDrop('fbmonk'+i)});fov();hud();return r}}
 const fbAllOpen=()=>fbOpen()===4;
 function fbGive(){if(!fbAllOpen()){fbSay('novice','Not yet. Get them open.',4);return'She does not pull.'}
   FB.now=1;FB.idle=0;fbSay('novice','Now.',3);tockTip('Stay by her and Wait. Three pulls.',6);return'She takes it.'}
@@ -177,7 +181,7 @@ const fbBelt=(R,t,g)=>{for(let y=0;y<112;y++)R(0,y,160,1,b3C('#1c2a4a',.75+y/220
   g.save();g.translate(s*.5,y0);c6Limb(g,[[112,56],[134,62],[166,74]],17,['#1c0f08','#8e5c40','#b88060','#d6a07c']);
   g.fillStyle='#1c0f08';g.beginPath();g.moveTo(96,48);g.quadraticCurveTo(104,43,115,46);g.quadraticCurveTo(120,55,116,65);g.quadraticCurveTo(106,69,97,65);g.quadraticCurveTo(93,57,96,48);g.fill();for(let i=0;i<4;i++){const y=48.4+i*4.3;g.fillStyle='#b88060';g.fillRect(96.4,y,17,3.6);g.fillStyle='#dca883';g.fillRect(96.4,y,13,1.6);g.fillStyle='#8e5c40';g.fillRect(96.2,y+3,16,.8)}g.fillStyle='#c89070';g.beginPath();g.ellipse(107,48,8,3.4,-.15,0,6.3);g.fill();g.fillStyle='#e6b692';g.beginPath();g.ellipse(105,47,5,1.6,-.15,0,6.3);g.fill();g.restore();
   for(let i=0;i<40;i++)R((i*53+t*14)%160,(i*37+t*(22+i%4*7))%112,i%5?1:2,i%5?1:2,'rgba(236,243,252,.85)')};
-function fbWin(){cutscene='c6';travel=null;C6.cam=[13,5];for(const m of mons)m.tele=null;
+function fbWin(){undoSnap=null;cutscene='c6';travel=null;C6.cam=[13,5];for(const m of mons)m.tele=null;
   const m=fbMon(),px=m?[m.x,m.y]:[14,5];mons=mons.filter(q=>q.k!=='bprior'&&q.k!=='stmonk');checkCombat();const pr=fbPut('fbprior',px[0],px[1]);turnTo(pr,FBL[0]-px[0],FBL[1]-px[1]);FBM.forEach((p,i)=>{if(!fbN('fbmonk'+i))fbPut('fbmonk'+i,p[0],p[1])});fbToll(1);
   later(1.6,()=>{if(!fbOn()){cutscene=null;return}const Y=[8,9,9,10,8,9];C6.cam=[8,6];
    FBK.slice(0,5).forEach((k,i)=>{fbPut('fbf'+i,1+(i%4),Y[i]);later(i*.8,()=>{const X=FBX[[0,1,0,2,1][i]];sfGo('fbf'+i,[[4,7],[X,4],[X,2]],4.4,()=>{const n=fbN('fbf'+i);if(n)n.lift=16;noiseF(.3,.06,'bandpass',900,.7);later(.3,()=>fbDrop('fbf'+i))})})});
@@ -205,7 +209,7 @@ C6.fr.push(dt=>{if(!fbOn()){return}
 // he has seen it before: straight to the aisle
 function fbAgain(){if(cutscene||FB.busy)return;cutscene='c6';FB.busy=1;travel=null;fbKnock(1.4);later(.5,()=>{if(!fbOn()){cutscene=null;return}fbTint(1);fbRope(1);fbPrior()})}
 // the minute has a colour, and its edges are not quite there
-C6.ov.push(()=>{if(!FB.echo||!cur||cur.id!=='frostbell')return;ctx.save();ctx.setTransform(1,0,0,1,0,0);const w=cv.width,h=cv.height,g=ctx.createRadialGradient(w/2,h*.52,h*.3,w/2,h*.52,w*.62);g.addColorStop(0,'rgba(255,190,90,0)');g.addColorStop(.75,'rgba(180,110,50,.16)');g.addColorStop(1,'rgba(150,190,255,.34)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore()});
+C6.ov.push(()=>{if(!FB.echo||!cur||cur.id!=='frostbell')return;ctx.save();ctx.setTransform(1,0,0,1,0,0);const w=cv.width,h=cv.height,g=ctx.createRadialGradient(w/2,h*.52,Math.min(w,h)*.3,w/2,h*.52,Math.max(w,h)*.62);g.addColorStop(0,'rgba(255,190,90,0)');g.addColorStop(.75,'rgba(180,110,50,.16)');g.addColorStop(1,'rgba(150,190,255,.34)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore()});
 FBX.forEach((x,i)=>{FL['fbshut'+i]={n:'A Shutter',d:()=>FB.sh[i]?'Open. Snow is coming in.':'Barred on the inside. It opens onto the roof of the postal shed.',acts:[{n:'Prop the shutter open',r:'safe',w:'one action',renew:1,cond:()=>FB.on&&!FB.sh[i],no:'Not now.',f:()=>fbProp(i)}]}});
 Object.assign(FL,{fbrope:{n:'The Bell Rope',d:()=>FB.echo&&FB.rope?'Whole, and in her hand.':'Cut. The loose end leads down through a hole in the choir floor.',acts:[
    {n:'Give her the rope',r:'safe',w:'one action',renew:1,cond:()=>FB.on&&FB.rope&&!FB.now,no:'There is no rope yet.',f:()=>{fbOnce('notyou',()=>fbSay('novice','Not you. You don\'t know the count.',3));later(.9,fbGive);return'You hold it out to her.'}},

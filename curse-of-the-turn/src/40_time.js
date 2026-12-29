@@ -21,10 +21,10 @@ function freeNear(x,y){for(let r=1;r<5;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-
 // and the others follow in step.
 const spdOf=m=>(MD[m.k].spd||100)*(m.slow>0?.5:1)*(m.elite?1.1:1);
 const ivl=m=>10000/spdOf(m);
-function snap(){undoSnap=JSON.stringify({party,pi:party.indexOf(P),mons,items,ter,fireG,smoke,thorn,traps,turn,clock,nextTick,stats,inv,combat,np:npcs.map(n=>[n.x,n.y]),used:props.map(p=>p.used?1:0),fused:fprops.map(p=>p.used?1:0),flags})}
+function snap(){undoSnap=JSON.stringify({party,pi:party.indexOf(P),mons,items,ter,fireG,smoke,thorn,traps,turn,clock,nextTick,stats,inv,combat,np:npcs.map(n=>[n.x,n.y,n.def&&n.def.id]),used:props.map(p=>p.used?1:0),fused:fprops.map(p=>p.used?1:0),flags})}
 function undo(){if(state!=='play'||modal||dlg||!undoSnap||inv.stones<1){SFX.deny();log(inv.stones<1?'Your Turn-Stone is dim. It drinks from your rest: sleep to refill it.':'Nothing to take back.','#ff8a7a');return}
   const s=JSON.parse(undoSnap),u=inv.stones-1;party=s.party;mons=s.mons;items=s.items;ter=s.ter;fireG=s.fireG;smoke=s.smoke;thorn=s.thorn;traps=s.traps;turn=s.turn;clock=s.clock;nextTick=s.nextTick;stats=s.stats;inv=s.inv;inv.stones=u;combat=s.combat;flags=s.flags;
-  npcs.forEach((n,i)=>{if(s.np[i]){n.x=n.rx=s.np[i][0];n.y=n.ry=s.np[i][1]}});props.forEach((p,i)=>p.used=!!s.used[i]);fprops.forEach((p,i)=>p.used=!!s.fused[i]);
+  npcs.forEach((n,i)=>{const w=n.def&&s.np.find(q=>q[2]===n.def.id)||null;if(w){n.x=n.rx=w[0];n.y=n.ry=w[1]}});props.forEach((p,i)=>p.used=!!s.used[i]);fprops.forEach((p,i)=>p.used=!!s.fused[i]);
   setActor(party[s.pi]||leader());undoSnap=null;fxq=[];dying=[];arrows=[];lobs=[];perkQ=[];later(.1,tutUndo);
   for(const e of [...party,...mons]){e.rx=e.x;e.ry=e.y;e.lx=e.ly=0}
   SFX.undo();flash('#8af',.35);ring(wx(P),wy(P),'#8af',40,3);for(let i=0;i<3;i++)later(i*.08,()=>ring(wx(P),wy(P),'#cdf',20+i*14,2));if(cur.sync)cur.sync();bigText('UNDONE','#9cf','The Turn-Stone bends the hour back... '+inv.stones+' charge'+(inv.stones===1?'':'s')+' left');fov();hud()}

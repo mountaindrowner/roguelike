@@ -11,15 +11,17 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The narrator | Narration | yes | `narr` (chosen) | 240 | 15319 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
 | Nell | Main | yes | `nell` (chosen) | 69 | 3688 | hall, town, rowcross, nellhouse |  |
+| Linn | Main | yes | **none yet** | 12 | 446 | frostbell | The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself. |
 | Inch | Companion | yes | `inch` (being remade) | 95 | 5290 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
-| Sister Ashlow | Companion | yes | **none yet** | 37 | 2503 | grove, ashhouse, town |  |
-| Tobin | Companion | yes | **none yet** | 23 | 1115 | town, tobinshop |  |
-| Grell | Companion | yes | **none yet** | 19 | 1063 | keep, toll, town |  |
+| Sister Ashlow | Companion | yes | **none yet** | 38 | 2549 | grove, ashhouse, town |  |
+| Tobin | Companion | yes | **none yet** | 25 | 1221 | town, tobinshop |  |
+| Grell | Companion | yes | **none yet** | 21 | 1102 | keep, toll, town |  |
 | Moss | Companion | yes | **none yet** | 9 | 448 | capwood, roots |  |
 | Professor Tinwhistle | Companion | yes | **none yet** | 7 | 1155 | inn |  |
 | Whoever holds the scenery | Companion | yes, in the companion's voice |  | 3 | 137 | town | Tobin, Ashlow or Grell, each with one line. Recorded in that companion's voice. |
 | ??? (the man in the hood) | Antagonist | yes, recorded |  | 11 | 439 |  | The prologue. All eleven lines are recorded already (voice/q01.mp3 to q11.mp3, the ElevenLabs voice "??? (Curse of the Turn)") and played by the prologue's own player. |
 | The eye over the tower | Antagonist | yes | **none yet** | 1 | 8 |  | One word in Act I, "...TICK.". Unnamed and faceless there by decision. An antagonist, so voiced: his voice is designed when he talks, in C07, and the one word is recorded then. |
+| The Bell Prior | Boss | yes | **none yet** | 8 | 283 | frostbell | Old, certain, has counted the same nine people every minute for 240 years. |
 | Lieutenant Snag | Boss | yes | **none yet** | 7 | 283 |  |  |
 | Baron Verek Mudgrin | Boss | yes | **none yet** | 3 | 162 |  |  |
 | Bramble | Vendor | yes | `bramble` (chosen) | 23 | 908 | town, tollyard | Cook, and she sells potions. Also gives the stew job. |
@@ -62,18 +64,20 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | Lark | Background | text |  | 2 | 169 | inn |  |
 | The cart's passengers | Background | text |  | 2 | 93 |  |  |
 | An old man at Rowcross | Background | text |  | 2 | 63 | rowcross |  |
+| The bell students | Background | text |  | 2 | 85 | frostbell | Two of them, on a later visit. |
 | Old Wick | Background | text |  | 1 | 111 | town |  |
 | Dimble | Background | text |  | 1 | 76 | town |  |
 | The bandit with the brass fist | Background | text |  | 1 | 32 |  | One shout, when the girl unhooks his fist. |
 | A cook | Background | text |  | 1 | 48 | town |  |
 | A customer at the Lantern Stumps | Background | text |  | 1 | 53 | roots |  |
 | His relief | Background | text |  | 1 | 43 | town | Had the watch for a moment. The watchman took it back. |
+| The last child | Background | text |  | 1 | 27 |  | On the roof of the postal shed. |
 | The notice board | A thing | text |  | 3 | 228 |  |  |
 | Tobin's workbench | A thing | text |  | 1 | 77 |  |  |
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 737 lines, 42978 characters.** 27845 characters belong to the 8 voices already designed; 15133 characters belong to 23 people who have no voice yet.
+**To voice in Act I: 762 lines, 43898 characters.** 27845 characters belong to the 8 voices already designed; 16053 characters belong to 25 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 64 recorded.
 
 ## Everyone in the story, all four acts
@@ -121,8 +125,8 @@ Children among them stay text: ElevenLabs will not make a child's voice.
 | Rauth | main, boss | C05 C07 C09 C10 C11 C12 C23 | 17 | 7 sections | yes |
 | the breakfast seller | vendor | C05 |  |  | yes |
 | the wolves | antagonist | C06 |  |  |  |
-| Linn | quest | C06 C07 END | 2 | 2 sections |  |
-| the Bell Prior | boss | C06 |  |  |  |
+| Linn | quest | C06 C07 END | 2 | 2 sections | yes |
+| the Bell Prior | boss | C06 |  |  | yes |
 | the stone attendants | antagonist | C06 |  |  |  |
 | the hooded keeper | main | C06 |  |  |  |
 | the children with hot potatoes | vendor | C07 |  | 1 sections |  |

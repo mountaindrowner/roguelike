@@ -20,7 +20,7 @@ None. The first keep fight and the first Lantern Night (31 entries in `src/72_qu
 
 ## 4. Speakers
 
-Speaker ids in the code with no entry in `script/people.json`: `?`, `fbkid`, `fbprior`, `linn`, `novice`, `prior`, `rbellb`, `rbellg`.
+Speaker ids in the code with no entry in `script/people.json`: `?`.
 
 Speaker ids the game would not find a voice for, though the roster gives them one: none. (The game's list of who has which voice is made from the roster by `tools/voice.py build`.)
 
@@ -28,21 +28,23 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 
 | Who | Part | Lines | Characters |
 |---|---|---:|---:|
-| Sister Ashlow | Companion | 37 | 2503 |
+| Sister Ashlow | Companion | 38 | 2549 |
 | King Grubnose | Quest giver | 24 | 1661 |
 | Marigold | Vendor | 23 | 1527 |
+| Tobin | Companion | 25 | 1221 |
 | Professor Tinwhistle | Companion | 7 | 1155 |
-| Tobin | Companion | 23 | 1115 |
-| Grell | Companion | 19 | 1063 |
+| Grell | Companion | 21 | 1102 |
 | Tess Ratchet | Quest giver | 19 | 912 |
 | Mother Rosecap | Quest giver | 8 | 831 |
 | Fennel the Trader | Vendor | 15 | 793 |
 | Old Dunnet | Quest giver | 13 | 510 |
 | Moss | Companion | 9 | 448 |
+| Linn | Main | 12 | 446 |
 | Sorrel | Vendor | 11 | 405 |
 | The sergeant | Quest giver | 10 | 342 |
 | The relieved captain | Quest giver | 5 | 330 |
 | Lieutenant Snag | Boss | 7 | 283 |
+| The Bell Prior | Boss | 8 | 283 |
 | Quill | Quest giver | 3 | 226 |
 | The clerk | Quest giver | 4 | 217 |
 | A tired woman | Quest giver | 3 | 185 |
