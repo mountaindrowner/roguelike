@@ -30,13 +30,13 @@ New places get their own region when they are first voiced. Write it here.
 
 1. **One voice per character, made once.** Design it, pick one of the three previews, save it, and write its `voice_id` in `cast.json`. Never redesign a voice in the middle of the project.
 2. **A design prompt** leads with age, gender and tone, then accent, pace and character, and ends with "Clean studio recording, close microphone, no reverb." The preview text is that character's own lines, 100 characters or more.
-3. **Model `eleven_v4`** for every line. Settings stay the same for every line of the game: stability 0.5, similarity 0.85.
-4. **One line per call.** The prompt is the words as they appear in the game.
+3. **Model `eleven_v4`** for every line. Settings are the model's own (stability 0.5), the same for every line of the game.
+4. **One line per run.** The prompt is the words as they appear in the game. A chapter's lines for one voice go in a text list on the flow, wired to one speech node with that voice: it runs once for each line. (The reply to adding such a node looks like an error; the node is there. Look before adding it again.)
 5. **Direction is in the words first.** Punctuate for delivery: commas, full stops, an ellipsis for a trailing thought, CAPITALS for one stressed word (the game's text already does this: "You MOVED!").
 6. **Tags are rare.** A tag in square brackets, right before the words it colours: `[softly]`, `[tired]`, `[whispers]`, `[shouting]`, `[pause]`. Plain words, how it is said and not what he is doing. Most lines have none. Each voice's own few tags are in `cast.json` under `direction`.
 7. v4 has no speed setting and no break tag. Pace with `[slowly]`, `[pause]` and punctuation.
 8. A name it says wrong is fixed with IPA between slashes in `say` (the text sent), never in `text` (the text shown).
-9. **Two takes of each line.** Very short lines (one to five words) are where takes differ most, so those are always compared.
+9. **One take of each line, then measure.** Pace, pitch, a cut-off end, a long gap. Only a line that is far from the rest of its voice is made again, two more takes, and the nearest is kept. (Two takes of everything cost double and the second was hardly ever different.)
 10. **Never call a generation twice to retry.** It is charged twice.
 11. Everything goes on one flow: `Curse of the Turn: voices`.
 
@@ -82,15 +82,18 @@ He does not speak, but he is a body. Compare Link, and Byleth in Fire Emblem: Th
 
 | Sound | When | Takes |
 |---|---|---|
-| `atk` | a basic attack, 6 in 10 | 5 |
-| `heavy` | a big ability, always | 3 |
-| `hurt` | hit, 8 in 10 | 5 |
-| `hurtbig` | a heavy blow or a quarter of his health; always | 3 |
-| `dodge` | a dodge, 6 in 10 | 3 |
-| `low` | once, on dropping under three tenths | 3 |
-| `down` | he falls; always | 3 |
-| `relief` | a real heal | 3 |
-| `win` | a second after a fight is won | 3 |
+| `atk` | a basic attack, 6 in 10 | 5 + 4 |
+| `heavy` | a big ability, always | 3 + 2 |
+| `hurt` | hit, 8 in 10 | 5 + 4 |
+| `hurtbig` | a heavy blow or a quarter of his health; always | 3 + 2 |
+| `dodge` | a dodge, 6 in 10 | 3 + 4 |
+| `low` | once, on dropping under three tenths | 3 + 2 |
+| `down` | he falls; always | 3 + 2 |
+| `relief` | a real heal | 3 + 2 |
+| `win` | a second after a fight is won | 3 + 2 |
+
+The second number is the takes with more character, asked for by the user on 29 Dec 2026: a yelp that cracks, an offended "ow", a tiny "eep", a very dramatic end. Each set is named under `sets` in `cast.json`.
+A take the user does not want goes in that kind's `out` list, and `voice.py build` leaves it out of the game.
 
 Never the same take twice running. Pitch moves 3% either way. They sit under the weapon's sound. Only the hero: the people with him keep quiet.
 They are made with the sound effects model, every prompt ending in the same speaker words (in `cast.json` under `hero`), four takes a call, the best kept by `tools/voice.py fx`.
@@ -108,6 +111,9 @@ See `voice/cast.json` for each voice's design prompt, preview text, the three pr
 
 - The user hears it as a private artifact, "Curse of the Turn voices". After `voice.py page`, send that artifact the files in the list again.
 - A pick is saved by the page in its own store, as `picks/<slot>` = `{take, note, at}`. `take` is the take's id (`narr_b_2`), or `none` for "None of these". Read the picks from the store; the user does not type them out. If saving fails the page says so, and "Copy picks" gives the same picks as text.
+- The hero's sounds are one document, `picks/hero` = `{note, at, out}`: `out` lists the takes to leave out (`hero_atk_7`).
+- A part that is being made again has a `round` in `cast.json`; a pick made before that round no longer counts. `show` under `design` limits which old takes are shown again.
+- A voice can carry a `treat` (pitch, buzz, flutter): `voice.py take` puts it on every line.
 - Two candidates for one part share a slot. A voice in `cast.json` with a `slot` joins that slot, and `candidate` is what each is called on the page ("a woman", "a man").
 - A voice leaves "To choose" when it has a `voice_id`.
 - The pictures of each take are its measured loudness, five bars a second, so a shorter take has a shorter picture. "Deepest" and "highest" are measured too, and shown only where the takes differ by 8% or more.

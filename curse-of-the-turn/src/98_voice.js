@@ -50,17 +50,17 @@ function vcFrame(dt){if(!AC||!musBus)return;const want=vcTalking()?.62:1;if(Math
 
 // ---------- the hero's breath in a fight ----------
 // He never speaks a line, but he is a body in a fight: an effort on a swing, a grunt when he is hit.
-// VCD.fx: kind -> number of takes, files voice/hero/<kind>_<n>.mp3. Never the same take twice running; not on every blow.
+// VCD.fx: kind -> the takes there are, files voice/hero/<kind>_<n>.mp3. Never the same take twice running; not on every blow.
 function vcFxLoad(key){return VC.bytes[key]||(VC.bytes[key]=fetch('voice/'+key+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).catch(()=>null))}
-function vcEffort(kind,vol){if(typeof VCD==='undefined'||!VCD.fx||!AC||muted||!SND.vox||location.protocol==='file:')return;const n=VCD.fx[kind];if(!n)return;
+function vcEffort(kind,vol){if(typeof VCD==='undefined'||!VCD.fx||!AC||muted||!SND.vox||location.protocol==='file:')return;const F=VCD.fx[kind],n=F&&F.length;if(!n)return;
   const now=AC.currentTime,E=VCFX[kind]||[1,.6],L=VC.fxK||(VC.fxK={});if(kind!=='down'&&(now-VC.fxAt<.22||now-(L[kind]||-99)<E[1]||Math.random()>E[0]))return;VC.fxAt=now;L[kind]=now;
-  let i=1+Math.floor(Math.random()*n);if(n>1&&i===VC.fx[kind])i=i%n+1;VC.fx[kind]=i;
+  let j=Math.floor(Math.random()*n);if(n>1&&j===VC.fx[kind])j=(j+1)%n;VC.fx[kind]=j;const i=F[j];
   vcFxLoad('hero/'+kind+'_'+i).then(b=>{if(!b)return;
     const src=AC.createBufferSource(),g=AC.createGain();src.buffer=b;src.playbackRate.value=.97+Math.random()*.06;g.gain.value=(vol||1)*.8;src.connect(g);g.connect(vcBus());src.start();if(VC.fxLog)VC.fxLog.push(kind+'_'+i)})}
 // kind: [chance, least seconds before the same kind again]
 const VCFX={atk:[.6,.5],heavy:[1,.4],hurt:[.8,.4],hurtbig:[1,.3],low:[1,20],down:[1,0],relief:[.8,3],dodge:[.6,1],win:[1,8]};
 // his sounds are fetched once, the first time there is sound and a place to stand
-function vcFxWarm(){if(VC.warm||!AC||typeof VCD==='undefined'||!VCD.fx||location.protocol==='file:')return;VC.warm=1;const ks=[];for(const k in VCD.fx)for(let i=1;i<=VCD.fx[k];i++)ks.push('hero/'+k+'_'+i);let j=0;const next=()=>{if(j<ks.length)vcFxLoad(ks[j++]).then(next)};next();next()}
+function vcFxWarm(){if(VC.warm||!AC||typeof VCD==='undefined'||!VCD.fx||location.protocol==='file:')return;VC.warm=1;const ks=[];for(const k in VCD.fx)for(const i of VCD.fx[k])ks.push('hero/'+k+'_'+i);let j=0;const next=()=>{if(j<ks.length)vcFxLoad(ks[j++]).then(next)};next();next()}
 // only the hero himself: the people who travel with him keep quiet
 const vcIsHero=h=>!!(h&&h.hero&&h.hid==='hero'&&!h.cid);
 {const f=bump;bump=function(m,dx,dy){if(vcIsHero(P))vcEffort('atk');return f.apply(this,arguments)}}

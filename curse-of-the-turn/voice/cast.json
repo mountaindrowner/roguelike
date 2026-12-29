@@ -3,7 +3,7 @@
  "model": "eleven_v4",
  "settings": {
   "stability": 0.5,
-  "similarity": 0.85
+  "similarity": "the default"
  },
  "post": {
   "mean_db": -21.0,
@@ -18,9 +18,43 @@
   "narr": {
    "name": "The narrator",
    "role": "narration",
-   "voice_id": null,
-   "status": "designing",
+   "voice_id": "A3mrA9Mxjm3pSscQWWeW",
+   "status": "chosen",
    "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A man in his sixties with a deep, warm, worn, gentle voice. Soft Northern English accent. Unhurried, close and quiet, like a grandfather reading to one person by a fire late at night. Dry humour underneath, tender, never theatrical. Clean studio recording, close microphone, no reverb.",
+    "text": "Stone. Then a crack of light. Then breath. There were three. It was too bright to see. You reach for your own name, and that has gone too. You count the people by the cart. Then you count them again.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1102,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "tdDRp79nl8h10wE7JxlK",
+      "f0_hz": 107,
+      "secs": 16.2,
+      "file": "voice/audition/narr_b_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "A3mrA9Mxjm3pSscQWWeW",
+      "f0_hz": 116,
+      "secs": 16.8,
+      "file": "voice/audition/narr_b_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "DTUcNmAR7MdanuOb8wdF",
+      "f0_hz": 123,
+      "secs": 17.2,
+      "file": "voice/audition/narr_b_3.mp3"
+     }
+    ],
+    "picked": 2
+   },
+   "direction": "Mostly no tags. [softly] for the two black cards and for loss. Never [dramatically].",
+   "notes": "Second person, present tense. He is on his side. A man was chosen over a woman (her three previews are kept under rejected).",
+   "rejected": {
     "model": "eleven_ttv_v4",
     "description": "A woman in her fifties with a low, warm, slightly husky voice. Soft Northern English accent. Unhurried, close and quiet, like someone reading to one person by a fire late at night. Dry humour underneath, tender, never theatrical. Clean studio recording, close microphone, no reverb.",
     "text": "Stone. Then a crack of light. Then breath. There were three. It was too bright to see. You reach for your own name, and that has gone too. You count the people by the cart. Then you count them again.",
@@ -52,57 +86,13 @@
     ],
     "picked": null
    },
-   "direction": "Mostly no tags. [softly] for the two black cards and for loss. Never [dramatically].",
-   "notes": "Second person, present tense. She is on his side. A second candidate, narr_b, is a man.",
-   "candidate": "a woman"
-  },
-  "narr_b": {
-   "name": "The narrator (second candidate)",
-   "role": "narration, candidate only",
-   "voice_id": null,
-   "status": "designing",
-   "design": {
-    "model": "eleven_ttv_v4",
-    "description": "A man in his sixties with a deep, warm, worn, gentle voice. Soft Northern English accent. Unhurried, close and quiet, like a grandfather reading to one person by a fire late at night. Dry humour underneath, tender, never theatrical. Clean studio recording, close microphone, no reverb.",
-    "text": "Stone. Then a crack of light. Then breath. There were three. It was too bright to see. You reach for your own name, and that has gone too. You count the people by the cart. Then you count them again.",
-    "language": "en",
-    "guidance_scale": 5,
-    "seed": 1102,
-    "previews": [
-     {
-      "n": 1,
-      "generated_voice_id": "tdDRp79nl8h10wE7JxlK",
-      "f0_hz": 107,
-      "secs": 16.2,
-      "file": "voice/audition/narr_b_1.mp3"
-     },
-     {
-      "n": 2,
-      "generated_voice_id": "A3mrA9Mxjm3pSscQWWeW",
-      "f0_hz": 116,
-      "secs": 16.8,
-      "file": "voice/audition/narr_b_2.mp3"
-     },
-     {
-      "n": 3,
-      "generated_voice_id": "DTUcNmAR7MdanuOb8wdF",
-      "f0_hz": 123,
-      "secs": 17.2,
-      "file": "voice/audition/narr_b_3.mp3"
-     }
-    ],
-    "picked": null
-   },
-   "direction": "As narr.",
-   "notes": "Only one of narr and narr_b is kept.",
-   "slot": "narr",
-   "candidate": "a man"
+   "chosen_on": "2026-12-29"
   },
   "inch": {
    "name": "Inch",
    "role": "main: the wisp",
    "voice_id": null,
-   "status": "designing",
+   "status": "being remade",
    "design": {
     "model": "eleven_ttv_v4",
     "description": "A young adult male with a small, light, airy tenor voice, gentle and clear, like a very small creature speaking close to your ear. Soft neutral English accent. Unhurried and curious. He asks a question and then waits. Calm, kind, never squeaky, never cartoonish. Clean studio recording, close microphone, no reverb.",
@@ -133,16 +123,121 @@
       "file": "voice/audition/inch_3.mp3"
      }
     ],
-    "picked": null
+    "picked": null,
+    "show": [
+     2
+    ]
    },
    "direction": "[curious] on questions. [softly] by default. One shout in the whole chapter: You MOVED! takes [excited].",
-   "notes": "A faint bell is laid under him in the game, so he sounds like a light and not a person in the room."
+   "notes": "A faint bell is laid under him in the game, so he sounds like a light and not a person in the room.",
+   "candidate": "take 2, as it was",
+   "round": "inch-2",
+   "note_from_user": "Take 2 is good, but needs more buzz or interesting youth quality, maybe a little higher pitched too."
+  },
+  "inch_b": {
+   "name": "Inch (take 2, treated)",
+   "role": "main: the wisp",
+   "voice_id": null,
+   "status": "candidate",
+   "slot": "inch",
+   "candidate": "take 2, made higher, with a buzz",
+   "notes": "The voice is inch take 2. The treatment is put on every line by tools/voice.py (treat).",
+   "design": {
+    "model": "ffmpeg",
+    "description": "The take you liked, pitched up and smaller, with a wing-like buzz under it. Three strengths.",
+    "text": "I'm Inch. Mostly I ask people things, and wait. You step, and it all steps. You stop, and it stops. Except the rain. I can go, if you like. Or I could stay.",
+    "language": "en",
+    "of": "inch_2",
+    "previews": [
+     {
+      "n": 1,
+      "label": "a light hum",
+      "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
+      "treat": {
+       "pitch": 1.1,
+       "buzz_db": -26,
+       "flutter_hz": 38
+      },
+      "f0_hz": 250,
+      "secs": 13.4,
+      "file": "voice/audition/inch_b_1.mp3"
+     },
+     {
+      "n": 2,
+      "label": "higher, buzzing",
+      "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
+      "treat": {
+       "pitch": 1.18,
+       "buzz_db": -21,
+       "flutter_hz": 46
+      },
+      "f0_hz": 283,
+      "secs": 13.4,
+      "file": "voice/audition/inch_b_2.mp3"
+     },
+     {
+      "n": 3,
+      "label": "highest, most buzz",
+      "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
+      "treat": {
+       "pitch": 1.27,
+       "buzz_db": -17,
+       "flutter_hz": 58
+      },
+      "f0_hz": 307,
+      "secs": 13.4,
+      "file": "voice/audition/inch_b_3.mp3"
+     }
+    ],
+    "picked": null
+   }
+  },
+  "inch_c": {
+   "name": "Inch (new design)",
+   "role": "main: the wisp",
+   "voice_id": null,
+   "status": "candidate",
+   "slot": "inch",
+   "candidate": "a new voice, younger and livelier",
+   "notes": "Only one Inch is kept.",
+   "design": {
+    "model": "eleven_ttv_v4",
+    "description": "A very young man of about eighteen with a small, bright, high tenor voice and a light natural buzz to it, a reedy, humming edge, like a firefly that learned to talk. Quick, lively and curious, a little breathless with interest, with a smile in the voice. Soft neutral English accent. He asks a question eagerly, then waits. Playful, kind and odd, close to your ear. Clean studio recording, close microphone, no reverb.",
+    "text": "I'm Inch. Mostly I ask people things, and wait. You step, and it all steps. You stop, and it stops. Except the rain. I can go, if you like. Or I could stay.",
+    "language": "en",
+    "guidance_scale": 5,
+    "seed": 1113,
+    "previews": [
+     {
+      "n": 1,
+      "generated_voice_id": "tg7IqKvQELt8a9RCV0bD",
+      "f0_hz": 242,
+      "secs": 12.1,
+      "file": "voice/audition/inch_c_1.mp3"
+     },
+     {
+      "n": 2,
+      "generated_voice_id": "dWFQgIlJr9Rh12HpX4fh",
+      "f0_hz": 186,
+      "secs": 13.8,
+      "file": "voice/audition/inch_c_2.mp3"
+     },
+     {
+      "n": 3,
+      "generated_voice_id": "tSC4GTH90B1oVCGUbhlj",
+      "f0_hz": 231,
+      "secs": 12.6,
+      "file": "voice/audition/inch_c_3.mp3"
+     }
+    ],
+    "picked": null
+   }
   },
   "nell": {
    "name": "Nell",
    "role": "main: runs the kingdom",
-   "voice_id": null,
-   "status": "designing",
+   "voice_id": "oQDj0Z4lVH5J5mDXoRHw",
+   "status": "chosen",
    "design": {
     "model": "eleven_ttv_v4",
     "description": "A woman in her late thirties with a brisk, dry, slightly tired alto voice. Yorkshire accent. Quick and practical. She says funny things completely flat. Overworked and unsentimental, kind underneath. Clean studio recording, close microphone, no reverb.",
@@ -173,16 +268,17 @@
       "file": "voice/audition/nell_3.mp3"
      }
     ],
-    "picked": null
+    "picked": 2
    },
    "direction": "Mostly no tags: the flatness is the joke. [tired] late at night. [warmly] is rare and earned.",
-   "notes": "A goblin, played as an ordinary voice."
+   "notes": "A goblin, played as an ordinary voice.",
+   "chosen_on": "2026-12-29"
   },
   "driver": {
    "name": "The driver",
    "role": "opening: gives the ride and the trunk",
-   "voice_id": null,
-   "status": "designing",
+   "voice_id": "ZBFfYmTSadagMHvlPIbs",
+   "status": "chosen",
    "design": {
     "model": "eleven_ttv_v4",
     "description": "A man in his fifties with a low, gravelly, unbothered voice. Rural West Country English accent. Slow, flat and economical. A carter who has seen everything and is surprised by none of it. Clean studio recording, close microphone, no reverb.",
@@ -213,16 +309,17 @@
       "file": "voice/audition/driver_3.mp3"
      }
     ],
-    "picked": null
+    "picked": 3
    },
    "direction": "No tags. Short answers stay short.",
-   "notes": ""
+   "notes": "",
+   "chosen_on": "2026-12-29"
   },
   "watchman": {
    "name": "The watchman",
    "role": "quest giver: the watch",
-   "voice_id": null,
-   "status": "designing",
+   "voice_id": "OhKDSkx7gcRmlxwShooy",
+   "status": "chosen",
    "design": {
     "model": "eleven_ttv_v4",
     "description": "A man in his forties with a gentle, tired, slightly breathy mid-range voice. Soft Lancashire accent. He speaks quietly while walking, a little out of breath, mild and patient, half asleep on his feet. Clean studio recording, close microphone, no reverb.",
@@ -253,16 +350,17 @@
       "file": "voice/audition/watchman_3.mp3"
      }
     ],
-    "picked": null
+    "picked": 1
    },
    "direction": "[tired] [breathless] lightly. Said in passing, while walking.",
-   "notes": "A goblin, played as an ordinary voice."
+   "notes": "A goblin, played as an ordinary voice.",
+   "chosen_on": "2026-12-29"
   },
   "snout": {
    "name": "Snout",
    "role": "quest: the gate, takes the tag and the glove",
-   "voice_id": null,
-   "status": "designing",
+   "voice_id": "aGwoK3A2uRsEAauEZYfk",
+   "status": "chosen",
    "design": {
     "model": "eleven_ttv_v4",
     "description": "A man in his thirties with a slow, thick, slightly nasal baritone voice. Rural Northern English accent. A gate guard who thinks before every sentence and pauses before stating the obvious. Deadpan and literal. Not stupid, only in no hurry. Clean studio recording, close microphone, no reverb.",
@@ -293,16 +391,17 @@
       "file": "voice/audition/snout_3.mp3"
      }
     ],
-    "picked": null
+    "picked": 2
    },
    "direction": "[slowly]. A [pause] before the obvious.",
-   "notes": "A goblin, played as an ordinary voice."
+   "notes": "A goblin, played as an ordinary voice.",
+   "chosen_on": "2026-12-29"
   },
   "bramble": {
    "name": "Bramble",
    "role": "quest giver: the stew",
-   "voice_id": null,
-   "status": "designing",
+   "voice_id": "j3XHsdJ5204SMIDDkKdv",
+   "status": "chosen",
    "design": {
     "model": "eleven_ttv_v4",
     "description": "A woman in her fifties with a big, rough, warm contralto voice. Broad Lancashire accent. A cook who runs her kitchen by shouting. Loud, blunt, impatient and generous. Clean studio recording, close microphone, no reverb.",
@@ -333,10 +432,11 @@
       "file": "voice/audition/bramble_3.mp3"
      }
     ],
-    "picked": null
+    "picked": 1
    },
    "direction": "[shouting] for the window. Otherwise blunt, no tags.",
-   "notes": "A goblin, played as an ordinary voice."
+   "notes": "A goblin, played as an ordinary voice.",
+   "chosen_on": "2026-12-29"
   },
   "bootgirl": {
    "name": "The girl on the step",
@@ -383,7 +483,27 @@
     ],
     "secs": 1,
     "when": "6 times in 10",
-    "level_db": -19
+    "level_db": -19,
+    "sets": [
+     {
+      "label": "a cracked battle yelp",
+      "takes": [
+       6,
+       7
+      ],
+      "prompt": "Young man's eager little battle yelp, \"hyah!\", trying to sound tougher than he is, voice cracks upward, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     },
+     {
+      "label": "swinging far too hard",
+      "takes": [
+       8,
+       9
+      ],
+      "prompt": "Young man's clumsy springy effort noise, \"hoop-ah!\", swinging far too hard and nearly falling over, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "heavy": {
     "name": "A big ability",
@@ -392,7 +512,18 @@
     ],
     "secs": 1.2,
     "when": "always",
-    "level_db": -18
+    "level_db": -18,
+    "sets": [
+     {
+      "label": "a roar that cracks",
+      "takes": [
+       4,
+       5
+      ],
+      "prompt": "Young man's comic overcommitted battle roar that wobbles and cracks in the middle, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "hurt": {
     "name": "Hit",
@@ -402,7 +533,27 @@
     ],
     "secs": 1,
     "when": "8 times in 10",
-    "level_db": -19
+    "level_db": -19,
+    "sets": [
+     {
+      "label": "an offended \"ow!\"",
+      "takes": [
+       6,
+       7
+      ],
+      "prompt": "Young man's offended high yelp, \"ow!\", indignant and surprised at being hit, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     },
+     {
+      "label": "an \"oof\" with a squeak",
+      "takes": [
+       8,
+       9
+      ],
+      "prompt": "Young man's comic \"oof!\", the air squeezed out of him like a bellows with a small squeak at the end, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "hurtbig": {
     "name": "A heavy blow",
@@ -411,7 +562,18 @@
     ],
     "secs": 1.2,
     "when": "always; also when he loses a quarter of his health at once",
-    "level_db": -18
+    "level_db": -18,
+    "sets": [
+     {
+      "label": "a wobbling wail",
+      "takes": [
+       4,
+       5
+      ],
+      "prompt": "Young man's long wobbling comic wail, \"waaagh!\", as he is knocked flying, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "dodge": {
     "name": "A dodge",
@@ -420,7 +582,27 @@
     ],
     "secs": 0.8,
     "when": "6 times in 10",
-    "level_db": -27
+    "level_db": -27,
+    "sets": [
+     {
+      "label": "a \"whoa\" and a nervous laugh",
+      "takes": [
+       4,
+       5
+      ],
+      "prompt": "Young man's startled \"whoa!\" as something just misses him, then one tiny nervous laugh, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     },
+     {
+      "label": "a tiny \"eep\"",
+      "takes": [
+       6,
+       7
+      ],
+      "prompt": "Young man's tiny frightened \"eep!\" squeak, very short, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "low": {
     "name": "Badly hurt",
@@ -429,7 +611,18 @@
     ],
     "secs": 2.2,
     "when": "once, when his health drops under three tenths",
-    "level_db": -27
+    "level_db": -27,
+    "sets": [
+     {
+      "label": "woozy",
+      "takes": [
+       4,
+       5
+      ],
+      "prompt": "Young man woozy and dizzy, a wobbly swaying \"ohhh\" and a small whimper to himself, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "down": {
     "name": "Going down",
@@ -438,7 +631,18 @@
     ],
     "secs": 1.6,
     "when": "always",
-    "level_db": -22
+    "level_db": -22,
+    "sets": [
+     {
+      "label": "a very dramatic end",
+      "takes": [
+       4,
+       5
+      ],
+      "prompt": "Young man's overdramatic drawn-out dying groan, theatrical, then one small extra \"ugh\" at the end, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "relief": {
     "name": "Healed",
@@ -447,7 +651,18 @@
     ],
     "secs": 1.3,
     "when": "a real heal: an eighth of his health or more",
-    "level_db": -27
+    "level_db": -27,
+    "sets": [
+     {
+      "label": "like a hot bath",
+      "takes": [
+       4,
+       5
+      ],
+      "prompt": "Young man's blissful long \"ahhh\", like sinking into a hot bath, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    },
    "win": {
     "name": "A fight won",
@@ -456,8 +671,23 @@
     ],
     "secs": 1.8,
     "when": "a second after",
-    "level_db": -27
+    "level_db": -27,
+    "sets": [
+     {
+      "label": "a surprised laugh",
+      "takes": [
+       4,
+       5
+      ],
+      "prompt": "Young man's surprised breathless laugh after winning, \"ha... ha-ha!\", astonished to be alive, light tenor voice, wordless, close-mic, dry, no reverb",
+      "on": "2026-12-29"
+     }
+    ]
    }
+  },
+  "settings_2": {
+   "prompt_influence": 0.5,
+   "note": "The takes with more character (sets), asked for by the user on 29 Dec. Two kept of four, by measured shape."
   }
  }
 }

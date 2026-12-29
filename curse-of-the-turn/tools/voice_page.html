@@ -141,6 +141,14 @@ h1 { font-size: 40px; line-height: 1.1; }
 .fx { display: flex; flex-wrap: wrap; gap: 6px; }
 .fxb { width: 40px; height: 40px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums; }
 
+.set { margin-top: 10px; }
+.set .fx { align-items: center; }
+.set .name { font-size: 15px; margin-bottom: 6px; }
+.set .name b { color: var(--brass); font-weight: 600; margin-right: 6px; }
+.fxb.is-out { border-style: dashed; border-color: var(--ink-2); color: var(--ink-2); text-decoration: line-through; }
+.fxb.is-on.is-out { color: var(--on-brass); }
+.out { grid-column: 1 / -1; justify-self: start; }
+
 .foot { color: var(--ink-2); font-size: 13px; }
 
 @media (max-width: 640px) {
@@ -161,7 +169,7 @@ h1 { font-size: 40px; line-height: 1.1; }
   <header class="top">
     <p class="eyebrow">The Curse of the Turn</p>
     <h1>The voices</h1>
-    <p class="lead">Three takes of each voice, reading that character’s own lines. Keep one of each.</p>
+    <p class="lead">New takes of Inch to choose from, and new fight sounds. Everything recorded so far is underneath.</p>
   </header>
 
   <section class="tally" id="tally" aria-labelledby="tally-n">
@@ -179,6 +187,11 @@ h1 { font-size: 40px; line-height: 1.1; }
   <section class="part" id="part-choose" aria-labelledby="h-choose">
     <h2 id="h-choose">To choose</h2>
     <div id="choose"></div>
+  </section>
+
+  <section class="part" aria-labelledby="h-fx">
+    <h2 id="h-fx">The hero in a fight</h2>
+    <div id="fx"></div>
   </section>
 
   <section class="part" aria-labelledby="h-said">
@@ -327,14 +340,19 @@ for (const v of DATA.pick) {
   for (const g of v.groups) for (const t of g.takes) { t.group = g; v.all.push(t); }
   SLOT[v.slot] = v;
 }
+SLOT.hero = { slot: 'hero', all: [], hero: true };      // his fight sounds: not one to keep, but any to leave out
+for (const k of DATA.hero.kinds) for (const s of k.sets) for (const x of s.takes) SLOT.hero.all.push(x);
 const STORE = 'cott-voices';
 const state = {};        // slot -> { take: a take's id, or 'none', or '';  note;  at: when it was last changed }
 
 function valid(slot, x) {   // anything read back is checked before it is used
   const v = SLOT[slot];
   if (!v || !x || typeof x !== 'object') return null;
+  if ((x.round || '') !== (v.round || '')) return null;          // a pick from before these takes were made
+  const at = String(x.at || ''), note = String(x.note || '').slice(0, 300);
+  if (v.hero) return { take: '', note, at, out: (Array.isArray(x.out) ? x.out : []).map(String).filter((id) => v.all.some((t) => t.id === id)) };
   const take = String(x.take || '');
-  return { take: take === 'none' || v.all.some((t) => t.id === take) ? take : '', note: String(x.note || '').slice(0, 300), at: String(x.at || '') };
+  return { take: take === 'none' || v.all.some((t) => t.id === take) ? take : '', note, at, round: v.round || '' };
 }
 function adopt(all) {
   for (const slot in all || {}) {
@@ -345,7 +363,7 @@ function adopt(all) {
 function saveLocal() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
 function loadLocal() { try { adopt(JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {} }
 function touch(slot) {
-  const s = state[slot] || (state[slot] = { take: '', note: '', at: '' });
+  const s = state[slot] || (state[slot] = { take: '', note: '', at: '', round: SLOT[slot].round || '' });
   s.at = new Date().toISOString();
   return s;
 }
@@ -357,8 +375,24 @@ function note(slot, text) {
 function flush(slot) { clearTimeout(noteTimer[slot]); if (unsent[slot]) push(slot); }
 
 function chosenTake(v) { const s = state[v.slot]; return s ? v.all.find((t) => t.id === s.take) : null; }
+function leaveOut(id) {
+  const s = touch('hero'); s.out = s.out || [];
+  s.out = s.out.includes(id) ? s.out.filter((x) => x !== id) : s.out.concat(id);
+  saveLocal(); paint('hero'); unsent.hero = true; push('hero');
+}
+function paintHero() {
+  const s = state.hero || {}, gone = s.out || [];
+  for (const k of DATA.hero.kinds) {
+    for (const g of k.sets) for (const x of g.takes) x.btn.classList.toggle('is-out', gone.includes(x.id));
+    k.out.hidden = !k.last;
+    if (k.last) k.out.textContent = (gone.includes(k.last.id) ? 'Put ' + k.last.n + ' back' : 'Leave ' + k.last.n + ' out');
+  }
+  const n = $('note-hero');
+  if (document.activeElement !== n && n.value !== (s.note || '')) n.value = s.note || '';
+}
 function paint(slot) {
   const v = SLOT[slot], s = state[slot] || {};
+  if (v.hero) { paintHero(); tally(); return; }
   for (const t of v.all) { $('pick-' + t.id).checked = s.take === t.id; t.row.classList.toggle('is-kept', s.take === t.id); }
   $('pick-' + slot + '-none').checked = s.take === 'none';
   const n = $('note-' + slot);
@@ -371,6 +405,11 @@ function picksText() {
     const what = t ? t.id.replace(/_(\d+)$/, ' take $1') + (t.group.label ? ' (' + t.group.label.toLowerCase() + ')' : '') : s.take === 'none' ? 'none of these' : 'not chosen yet';
     return v.name + ': ' + what + (s.note ? '. Note: ' + s.note : '');
   });
+  const h = state.hero || {}, gone = DATA.hero.kinds.map((k) => {
+    const n = k.sets.flatMap((g) => g.takes).filter((x) => (h.out || []).includes(x.id)).map((x) => x.n);
+    return n.length ? k.label.toLowerCase() + ' ' + n.join(', ') : '';
+  }).filter(Boolean);
+  if (gone.length || h.note) rows.push('The hero: ' + (gone.length ? 'leave out ' + gone.join('; ') : 'keep them all') + (h.note ? '. Note: ' + h.note : ''));
   return ['Voice picks for The Curse of the Turn'].concat(rows).join('\n');
 }
 function tally() {
@@ -402,7 +441,8 @@ function push(slot) {
   if (!db || !state[slot]) return;
   if (writing[slot]) { again[slot] = true; return; }    // one write at a time for each document
   writing[slot] = true; delete unsent[slot]; busy++; showSaved();
-  const s = state[slot], body = { take: s.take, note: s.note, at: s.at };
+  const s = state[slot], body = { take: s.take, note: s.note, at: s.at, round: s.round || '' };
+  if (SLOT[slot].hero) body.out = s.out || [];
   const send = (retry) => {
     let p;
     try { p = db.doc('picks/' + slot).set(body); } catch (e) { p = Promise.reject(e); }
@@ -431,7 +471,7 @@ function heard(snap) {
   if (!firm) return;
   for (const slot in state) {      // chosen while the store could not be reached
     const s = state[slot];
-    if (!there[slot] && !offered[slot] && s.at && (s.take || s.note)) { offered[slot] = true; push(slot); }
+    if (!there[slot] && !offered[slot] && s.at && (s.take || s.note || (s.out || []).length)) { offered[slot] = true; push(slot); }
   }
 }
 function connect() {
@@ -451,7 +491,7 @@ function connect() {
   }).catch(() => { clearTimeout(wait); slow = false; dbState = 'off'; showSaved(); });
 }
 function showSaved() {
-  const any = DATA.pick.some((v) => state[v.slot] && (state[v.slot].take || state[v.slot].note));
+  const any = DATA.pick.some((v) => state[v.slot] && (state[v.slot].take || state[v.slot].note)) || (state.hero && (state.hero.note || (state.hero.out || []).length));
   let text, alert = false;
   if (!any) text = dbState === 'off' ? 'Your picks stay on this device. Copy them to Claude when you are done.' : 'Your picks are saved as you make them.';
   else if (dbState === 'on' && !failed && !stale) text = busy ? 'Saving\u2026' : 'Saved. Tell Claude when you are done.';
@@ -478,7 +518,7 @@ function voiceToChoose(v) {
       clips[t.id] = t;
       const say = (g.label ? g.label + ', ' : '') + 'take ' + t.n + ', ' + v.name;
       t.wave = waveOf(t, longest);
-      t.meta = el('div', { class: 'meta' }, el('b', { text: 'Take ' + t.n }), el('span', { text: secs(t.secs) }), el('span', { text: t.hz + ' Hz' }),
+      t.meta = el('div', { class: 'meta' }, el('b', { text: 'Take ' + t.n }), t.label ? el('span', { text: t.label }) : null, el('span', { text: secs(t.secs) }), el('span', { text: t.hz + ' Hz' }),
         apart && t.hz === lo ? el('span', { class: 'tag', text: 'deepest' }) : null,
         apart && t.hz === hi ? el('span', { class: 'tag', text: 'highest' }) : null);
       t.row = el('li', { class: 'take' },
@@ -492,7 +532,7 @@ function voiceToChoose(v) {
     body.append(el('div', { class: 'group' },
       el('div', { class: 'ghead' },
         g.label ? el('h4', { text: g.label }) : el('span'),
-        el('button', { class: 'btn', type: 'button', id: 'all-' + g.takes[0].id, text: 'Play all ' + count(g.takes.length), onclick: () => playAll(g.takes) })),
+        g.takes.length > 1 ? el('button', { class: 'btn', type: 'button', id: 'all-' + g.takes[0].id, text: 'Play all ' + count(g.takes.length), onclick: () => playAll(g.takes) }) : null),
       el('p', { class: 'brief', text: g.brief }),
       list));
   }
@@ -526,16 +566,26 @@ function voiceSaid(v) {
 function heroSounds(h) {
   const list = el('ul', { class: 'kinds' });
   for (const k of h.kinds) {
-    const fx = el('div', { class: 'fx' });
-    for (const t of k.takes) {
-      clips[t.id] = t;
-      t.btn = el('button', { class: 'fxb', type: 'button', id: 'play-' + t.id, 'aria-label': 'Play ' + k.label.toLowerCase() + ', take ' + t.n, 'aria-pressed': 'false', text: String(t.n), onclick: () => toggle(t) });
-      fx.append(t.btn);
+    const row = el('li', { class: 'kind' }, el('div', {}, el('p', { class: 'label', text: k.label }), el('p', { class: 'when', text: k.when })));
+    for (const g of k.sets) {
+      const fx = el('div', { class: 'fx' });
+      for (const t of g.takes) {
+        clips[t.id] = t;
+        t.btn = el('button', { class: 'fxb', type: 'button', id: 'play-' + t.id, 'aria-label': 'Play ' + k.label.toLowerCase() + ', take ' + t.n + (g.label ? ', ' + g.label : ''), 'aria-pressed': 'false', text: String(t.n),
+          onclick: () => { k.last = t; paintHero(); toggle(t); } });
+        fx.append(t.btn);
+      }
+      row.append(g.label ? el('div', { class: 'set' }, el('p', { class: 'name' }, el('b', { text: 'New' }), el('span', { text: g.label })), fx) : fx);
     }
-    list.append(el('li', { class: 'kind' }, el('div', {}, el('p', { class: 'label', text: k.label }), el('p', { class: 'when', text: k.when })), fx));
+    k.out = el('button', { class: 'btn out', type: 'button', id: 'out-' + k.kind, hidden: '', onclick: () => leaveOut(k.last.id) });
+    row.append(k.out);
+    list.append(row);
   }
   return el('section', { class: 'voice', id: 'v-hero', 'aria-labelledby': 'h-hero' }, who('hero', 'The hero', 'Fight sounds'),
-    el('div', { class: 'body' }, el('p', { class: 'brief', text: h.note }), list));
+    el('div', { class: 'body' }, el('p', { class: 'brief', text: h.note }), list,
+      el('label', { class: 'vh', for: 'note-hero', text: 'A note about the fight sounds' }),
+      el('input', { class: 'note', type: 'text', id: 'note-hero', maxlength: '300', autocomplete: 'off', placeholder: 'A note, if you like',
+        oninput: (e) => note('hero', e.target.value), onchange: () => flush('hero'), onblur: () => paint('hero') })));
 }
 
 function build() {
@@ -550,7 +600,7 @@ function build() {
     $('tally').hidden = true; $('part-choose').hidden = true;
   }
   for (const v of DATA.said) $('said').append(voiceSaid(v));
-  if (DATA.hero.kinds.length) $('said').append(heroSounds(DATA.hero));
+  $('fx').append(heroSounds(DATA.hero));
   $('copy-btn').addEventListener('click', copyPicks);
 }
 
@@ -558,7 +608,7 @@ function build() {
 function start(saved) {
   loadLocal(); adopt(saved);
   build();
-  for (const v of DATA.pick) paint(v.slot);
+  for (const slot in SLOT) paint(slot);
   showSaved();
   connect();
   fetchAhead();

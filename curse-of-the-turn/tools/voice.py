@@ -15,7 +15,7 @@
   python3 tools/voice.py build                          write src/03v_vcdata.js and say what is missing or orphaned
   python3 tools/voice.py page                           write voice/index.html, the page where every voice can be heard
 """
-import array, json, math, os, re, sys, subprocess, datetime, glob
+import array, json, math, os, re, sys, subprocess, datetime, glob, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = os.path.join(ROOT, 'voice')
 CAST, SCRIPT = os.path.join(V, 'cast.json'), os.path.join(V, 'script.json')
@@ -105,6 +105,16 @@ def level(src, dst, cut=None, tail=.06, target=None):
     return dur(dst), round(gain, 1)
 
 
+def treated(src, tr):
+    """A voice made smaller and given a buzz: pitched up whole, with itself driven hard, thinned to a reed and fluttered like wings underneath."""
+    out = os.path.join(tempfile.mkdtemp(), 'treated.wav')
+    g = ('rubberband=pitch=%.3f:formant=shifted:pitchq=quality,asplit[a][b];'
+         '[b]highpass=f=250,volume=24dB,asoftclip=type=tanh,highpass=f=1100,lowpass=f=5200,tremolo=f=%g:d=0.85,volume=%.1fdB[z];'
+         '[a][z]amix=inputs=2:normalize=0,alimiter=limit=0.9') % (tr['pitch'], tr['flutter_hz'], tr['buzz_db'])
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-filter_complex', g, '-ac', '1', '-ar', '44100', out], check=True)
+    return out
+
+
 def peaks(f, per=5):
     """The loudness of a clip, `per` bars to the second, each 0 to 100: the picture of it on the voices page."""
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
@@ -132,13 +142,13 @@ def page_data(c, s):
     # a voice with previews and nobody chosen is still to choose. Two candidates for one part share a slot.
     for k in sorted(V_, key=lambda k: (slot_of(k) != k, list(V_).index(k))):
         v, d = V_[k], V_[k].get('design') or {}
-        pv = [x for x in d.get('previews') or [] if os.path.exists(os.path.join(ROOT, x['file']))]
+        pv = [x for x in d.get('previews') or [] if os.path.exists(os.path.join(ROOT, x['file'])) and x['n'] in d.get('show', [x['n']])]
         if not pv or slot_of(k) in settled:
             continue
         g = {'label': cap(v.get('candidate', '')), 'brief': brief(d['description']),
-             'takes': [clip('%s_%d' % (k, x['n']), os.path.relpath(os.path.join(ROOT, x['file']), V), n=x['n'], hz=x['f0_hz']) for x in pv]}
+             'takes': [clip('%s_%d' % (k, x['n']), os.path.relpath(os.path.join(ROOT, x['file']), V), n=x['n'], hz=x['f0_hz'], label=x.get('label', '')) for x in pv]}
         if slot_of(k) not in at:
-            at[slot_of(k)] = {'slot': slot_of(k), 'name': v['name'], 'role': role(v['role']), 'line': d['text'], 'groups': []}
+            at[slot_of(k)] = {'slot': slot_of(k), 'name': v['name'], 'role': role(v['role']), 'line': d['text'], 'round': V_[slot_of(k)].get('round', ''), 'groups': []}
             pick.append(at[slot_of(k)])
         at[slot_of(k)]['groups'].append(g)
     for p in pick:   # a label is only needed where there are two candidates
@@ -169,16 +179,20 @@ def page_data(c, s):
     for kind, x in (h.get('kinds') or {}).items():
         fs = sorted(glob.glob(os.path.join(V, 'hero', kind + '_*.mp3')), key=lambda f: int(re.search(r'_(\d+)\.mp3$', f).group(1)))
         if fs:
-            kinds.append({'kind': kind, 'label': x.get('name', cap(kind)), 'when': cap(x.get('when', '')),
-                          'takes': [{'id': 'hero_%s_%d' % (kind, i + 1), 'src': os.path.relpath(f, V), 'secs': dur(f), 'n': i + 1} for i, f in enumerate(fs)]})
-    return {'pick': pick, 'said': said, 'hero': {'note': 'He never speaks a line. In a fight he makes these.', 'kinds': kinds}}
+            tk = {int(re.search(r'_(\d+)\.mp3$', f).group(1)): f for f in fs}
+            sets = [(s['label'], s['takes']) for s in x.get('sets', [])]
+            new = {n for _, ns in sets for n in ns}
+            sets = [('', [n for n in tk if n not in new])] + sets
+            kinds.append({'kind': kind, 'label': x.get('name', cap(kind)), 'when': cap(x.get('when', '')), 'sets': [
+                {'label': lb, 'takes': [{'id': 'hero_%s_%d' % (kind, n), 'src': os.path.relpath(tk[n], V), 'secs': dur(tk[n]), 'n': n} for n in ns if n in tk]} for lb, ns in sets]})
+    return {'pick': pick, 'said': said, 'hero': {'note': 'He never speaks a line. In a fight he makes these. Tap a number to hear it. Anything you do not like can be left out.', 'kinds': kinds}}
 
 
 def page_files(d):
     """Every file the page plays, as it is named from voice/."""
     out = [t['src'] for p in d['pick'] for g in p['groups'] for t in g['takes']]
     out += [l['src'] for v in d['said'] for l in v['lines']]
-    out += [t['src'] for k in d['hero']['kinds'] for t in k['takes']]
+    out += [t['src'] for k in d['hero']['kinds'] for g in k['sets'] for t in g['takes']]
     return sorted(set(out))
 
 
@@ -240,8 +254,8 @@ def main():
         gen, flow, take = opt(a, '--gen'), opt(a, '--flow'), opt(a, '--take')
         k, src = a[0], a[1]
         l = next(x for x in s['lines'] if x['key'] == k)
-        d, g = level(src, os.path.join(V, l['voice'], k + '.mp3'))
         vv = c['voices'][l['voice']]
+        d, g = level(treated(src, vv['treat']) if vv.get('treat') else src, os.path.join(V, l['voice'], k + '.mp3'))
         l.update({'dur': d, 'gen': {'generation': gen, 'flow': flow, 'take': take, 'voice_id': vv.get('voice_id'), 'model': c.get('model'), 'settings': vv.get('settings', c.get('settings')), 'gain_db': g, 'date': str(datetime.date.today())}})
         save(SCRIPT, s)
         print(k, l['voice'], d, 's', g, 'dB')
@@ -269,12 +283,14 @@ def main():
         orphan = [f for v in voices for f in glob.glob(os.path.join(V, v, '*.mp3')) if os.path.basename(f)[:-4] not in keys]
         fx = {}
         for f in glob.glob(os.path.join(V, 'hero', '*_*.mp3')):
-            kind = os.path.basename(f).rsplit('_', 1)[0]
-            fx[kind] = fx.get(kind, 0) + 1
+            kind, n = os.path.basename(f)[:-4].rsplit('_', 1)
+            if int(n) not in c.get('hero', {}).get('kinds', {}).get(kind, {}).get('out', []):   # the ones the user asked to leave out
+                fx.setdefault(kind, []).append(int(n))
+        fx = {k: sorted(v) for k, v in sorted(fx.items())}
         out = {'w': wm, 'v': voices, 'p': places, 'k': K, 'fx': fx}
         open(os.path.join(ROOT, 'src', '03v_vcdata.js'), 'w').write('// written by tools/voice.py build: do not edit\nconst VCD=' + json.dumps(out, separators=(',', ':'), ensure_ascii=False) + ';\n')
         size = sum(os.path.getsize(f) for v in voices + ['hero'] for f in glob.glob(os.path.join(V, v, '*.mp3')))
-        print('voices %d, lines %d, with a clip %d, hero sounds %s, %.1f MB' % (len(voices), len(s['lines']), len(K), sum(fx.values()), size / 1e6))
+        print('voices %d, lines %d, with a clip %d, hero sounds %s, %.1f MB' % (len(voices), len(s['lines']), len(K), sum(map(len, fx.values())), size / 1e6))
         for v in voices:
             m = miss.get(v, [])
             print('  %-10s %3d lines, %3d to record%s' % (v, tot.get(v, 0), len(m), '' if c['voices'][v].get('voice_id') else '   (no voice chosen yet)'))
@@ -289,7 +305,7 @@ def main():
         os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)   # the list of what to send with the page, for whoever publishes it
         json.dump([{'as': f, 'path': os.path.join(V, f)} for f in ['index.html'] + fs], open(os.path.join(ROOT, 'dist', 'voices_page_files.json'), 'w'), indent=1)
         print('voice/index.html: %d voices to choose, %d already recorded, %d fight sounds, %d clips, %.1f MB' % (
-            len(d['pick']), len(d['said']), sum(len(k['takes']) for k in d['hero']['kinds']), len(fs), sum(os.path.getsize(os.path.join(V, f)) for f in fs) / 1e6))
+            len(d['pick']), len(d['said']), sum(len(g['takes']) for k in d['hero']['kinds'] for g in k['sets']), len(fs), sum(os.path.getsize(os.path.join(V, f)) for f in fs) / 1e6))
     else:
         print(__doc__)
 

@@ -915,6 +915,13 @@ Full detail and the working rules are in `VOICES.md`. The records are `voice/cas
 - **The name Rauth is not on screen before C07.** In the code the eye's comment says whose it is; no text does.
 - **The old keep fight and the old Lantern Night are deleted** from `src/72_quests.js` (31 lines nobody could reach). `baronCharge` and `baronUndo` now have one definition each, in `src/90zd_keep.js`.
 
+### The voices are chosen (29 Dec 2026)
+
+- **The user picked**: the narrator is the man (take 2 of his), Nell 2, the driver 3, the watchman 1, Snout 2, Bramble 1. They are saved, and all their lines in chapter one are recorded (64).
+- **Inch is being made again**: the user likes take 2 but wants it buzzier, younger, a little higher. Three treated versions of that take and three of a new design are on the voices page. Inch stays text until one is picked.
+- **The hero's fight sounds have two characters**: the plain efforts, and 23 funnier ones (a yelp that cracks, an offended "ow", an "eep", a very dramatic end). They are mixed, so the joke does not come every blow.
+- **One take of each line, measured**, and only the odd ones made again.
+
 ## What a seller says
 
 Code: the `VEND` table and `shopNode` in `src/65_dialog.js`. Checked by `tools/check/vend.js`.
