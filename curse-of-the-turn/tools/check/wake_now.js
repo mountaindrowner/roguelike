@@ -3,7 +3,7 @@ const H=require('./H.js'),A=process.argv.slice(2),pen=A.includes('pen'),ph=A.inc
 H.run(N,async h=>{const p=h.p;await h.ev(g=>{localStorage.cott_gx=g},pen?'0':'1');await p.reload();await p.waitForFunction(()=>typeof state!=='undefined'&&state==='title');
  await h.ev(()=>{hideTitle();startChapter('Wren','grell')});
  const at=async(s,n)=>{await h.wait(s=>HLW.t>=s||!HLW.on,300,s);await h.shot(n)};
- for(const[s,n]of[[2.6,'a'],[4.7,'b'],[7.1,'c'],[8.8,'d'],[11.8,'e'],[13.55,'f'],[14.85,'g'],[16.3,'h'],[17.25,'h2'],[18.7,'h3'],[19.1,'h5'],[19.85,'h6'],[20.7,'h4']])await at(s,n);
+ for(const[s,n]of A.includes('quick')?[[14.95,'g'],[17.6,'h2'],[19.8,'h4']]:[[2.6,'a'],[4.9,'b'],[8.9,'d'],[11.9,'e'],[13.6,'f'],[14.95,'g'],[16.4,'h'],[17.5,'h2'],[18.9,'h3'],[19.8,'h4']])await at(s,n);
  await h.wait(()=>!!dlg);await h.sleep(900);await h.shot('i');h.log('tut',await h.ev(()=>flags.tut+' '+cutscene+' '+Math.round(1000/PFT.a)+'fps '+SC));
  for(let i=0;i<8;i++){const d=await h.ev(()=>{if(!dlg)return 0;finishType();const b=document.querySelector('#dlgO .dopt');if(b){const t=b.textContent;b.click();return t}return 1});if(/finger/.test(d))break;await h.sleep(150)}
  await h.wait(()=>HLW.st===2);for(const[s,n]of[[.5,'j'],[1.3,'k'],[2.05,'l'],[2.45,'m'],[3,'n'],[3.6,'n2'],[4.8,'o']]){await h.wait(s=>HLW.w>=s,60,s);await h.shot(n)}

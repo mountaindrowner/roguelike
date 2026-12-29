@@ -58,13 +58,13 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 *7 spoken, 2 narration, 1 things he can say. To voice: 8 lines, 278 characters.*
 
-`90zo_hollow.js:246 hlwAsk`
+`90zo_hollow.js:281 hlwAsk`
 
 - **Inch**: I can go, if you like.
 - **Inch**: Or I could stay.
 - ▸ *He says:* Move a finger
 
-`90zo_hollow.js:262 hlwEnd`
+`90zo_hollow.js:297 hlwEnd`
 
 - *Stone. Then a crack of light. Then breath.*
 - **Inch**: You MOVED!

@@ -11982,9 +11982,10 @@ const nthKeep=()=>[flags.wrapper&&['A biscuit wrapper','Addressed to you, at the
 // South of the Petal Road and lower down there is a clearing nobody comes to. Something came down here two hundred and forty years
 // ago, and the wood has been closing over it ever since: a piece of a dial on edge in the ferns, a pool, a great tree, and one more
 // mossy stone, which is him. Inch found him a long time ago. He is Inch's best friend. Inch brings him things.
-// HLW: on (playing) · t (seconds in) · in (where Inch is, in pixels) · st (0 finding, 1 asking, 2 waking) · put, off (when a thing was put on him, and when it flew off)
-const HLW={on:0,t:0,st:0,in:null,zoom:0,ev:0,brd:null,off:null,bell:0,cam:null,pic:{}},HLWAT=[17,15],HLWTREE=[17,12];
+// HLW: on (playing) · t (seconds in) · in (where Inch is, in pixels) · st (0 finding, 1 asking, 2 waking) · w3 (which of the three things are on him) · ck (how far he has cracked) · off (when it all came off)
+const HLW={on:0,t:0,st:0,in:null,zoom:0,ev:0,off:null,ck:0,w3:null,cam:null,pic:{}},HLWAT=[17,15],HLWTREE=[17,12];
 const HLWMOSS=['#17301a','#244a22','#3a6a2a','#5c9036','#8ab84a','#c0dc74'];
+const HLWPAL={leaf:['#0c1a12','#162e1e','#28492e','#42693c','#668c4c','#96b06c'],stone:['#262c2a','#444a46','#686e66','#8f948a','#abaea2','#c6c8ba'],fern:['#0e2018','#173023','#244530','#3a6040'],gold:['#4e4428','#7c6c3c','#a8945a','#cdbd86'],white:['#a8aa98','#ccccb8','#e2e0cc'],rose:['#7c5a62','#a07a80','#c0a09e'],blue:['#565c7c','#7a80a0','#a0a6b8']};
 const hlwLive=()=>HLW.on&&!!cur&&cur.id==='hollow';
 
 // ---------- a piece of the dial, on edge where it fell; and the tree ----------
@@ -12016,7 +12017,7 @@ MAPS.hollow=(()=>{const W=36,H=43,g=[];for(let y=0;y<H;y++)g.push([...'T'.repeat
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(at(x,y)==='T'){const d=Math.hypot((x-hx)/10.6,(y-hy)/7);if(y<11&&seg(x,y)<4.2)put(x,y,'B');else if(y>30&&y<37)put(x,y,'i');else if(d<1.3)put(x,y,'K')}
  for(let y=7;y<12;y++)for(let x=13;x<22;x++)if(at(x,y)!=='F')put(x,y,'i');put(HLWTREE[0],HLWTREE[1]-1,'O');
  // a very few things, each at the edge and each to be looked at
- put(hx-4,hy-1,'k');put(hx+1,hy,'c');put(8,20,'D');put(12,12,'s');put(25,19,'r');put(26,19,'r');put(5,21,'r');put(20,21,'l');put(21,21,'l');put(21,22,'l');put(11,26,'l');put(12,26,'l');
+ put(hx-4,hy-1,'k');put(hx+3,hy-1,'c');put(8,20,'D');put(12,12,'s');put(25,19,'r');put(26,19,'r');put(5,21,'r');put(20,21,'l');put(21,21,'l');put(21,22,'l');put(11,26,'l');put(12,26,'l');
  return{id:'hollow',name:'The Hollow',sub:'South of the Petal Road',bio:'blossom',tier:1,key:1,wisps:3,water:['#0a2024','#0e2a2c','#143836','#1e4a42','#3c7058'],rows:g.map(r=>r.join('')),
  legend:{',':{},E:exitTo('road','south'),T:ktTree('mossoak','fir','oldoak','fir','oak','mossoak'),K:ktTree('oldoak','mossoak','twinoak','oldoak','willow'),B:ktTree('blossom','oak','cherry','blossom','oldoak'),O:{m:2,tree:hlwGreat},i:{m:5},
   F:ktPlant(['bigfern'],{v:[0,1]}),f:ktPlant(['fern'],{solid:1,v:0}),u:ktPlant(['bigfern','fern'],{solid:1,v:0}),c:ktPlant(['toadstool'],{solid:0,v:0}),k:ktPlant(['bluebell'],{solid:0}),s:ktPlant(['mossrock'],{v:[0,1]}),
@@ -12099,57 +12100,93 @@ C3MAPS.add('hollow');TONE.hollow=.3;OST_PLACE.hollow='field';
 // the road runs on off the bottom of its map, and now it goes somewhere
 {const R=MAPS.road,L=R.rows.map(r=>[...r]);if(L[33][12]!=='.'||L[32][12]!=='='||R.legend.Y)throw new Error('the south end of the road has changed');for(const x of[11,12,13])L[33][x]='Y';R.rows=L.map(r=>r.join(''));R.legend.Y=exitTo('hollow','north');R.spawns.south=[12,31];R.firstVisit=()=>{if(!flags.prologue){flags.prologue=2;qs.main=0}}}
 
-function hlwLoad(){Object.assign(HLW,{on:0,brd:null,off:null,zoom:0});if(state==='title')return;gvBeyond([ktTree('oak','fir','mossoak'),ktTree('oldoak','fir','mossoak')],[-1,-1]);
+function hlwLoad(){Object.assign(HLW,{on:0,off:null,ck:0,w3:null,zoom:0});if(state==='title')return;gvBeyond([ktTree('oak','fir','mossoak'),ktTree('oldoak','fir','mossoak')],[-1,-1]);
   {const k=MAPS.hollow.legend.T.tree;for(let y=-3;y<1;y++)for(let x=-2;x<MW+2;x++)if((x+y*2)%2&&(y<-1||Math.abs(x-25)>1)){const t=treeOf(k,x+50,y+50),q=hash(x+31,y+47);trees.push({raw:t,img:treeAged(t),x:TX(x)+(q*8|0)-4,y:FY(y)+2,tx:x,ty:y,ph:q*6,out:1})}}
   hlwDress();hlwPaint();
   Object.assign(CSC,{live:0,over:null,wheel:null,wagon:null,fight:null});if(!cartOn())return hlwMark();
   if(flags.tut===0&&flags.prologue)flags.tut=1;CSC.live=1;CSC.rain=1;if(flags.tut)return hlwMark();
-  Object.assign(HLW,{on:1,t:0,st:0,ev:0,bell:-9,cam:null,in:hlwPos(0)})}
+  Object.assign(HLW,{on:1,t:0,st:0,ev:0,ck:0,w3:[0,0,0],cam:null,in:hlwPos(0)})}
 // what is left when he has gone: two bare places in the moss, and the leaf
-const HLWFEET=mk(26,14,({R,P})=>{for(const[x,y]of[[6,4],[14,5]]){R(x,y,5,6,'#2c2a20');R(x+1,y-1,3,8,'#2c2a20');R(x+1,y,3,5,'#4a4434');R(x+1,y+4,3,1,'#5e5642')}for(const[x,y,w]of[[1,8,3],[21,3,3],[20,10,4],[4,11,2],[12,1,2],[23,7,2]]){R(x,y,w,2,'#8a8880');R(x,y,w-1,1,'#b4b2a8')}P(2,5,'#5c9036');P(24,11,'#8ab84a')});
-// and what Inch had given him, wherever it came down
-function hlwMark(){if(props.concat(fprops).some(p=>p.kind==='hlwfeet'))return;const[x,y]=HLWAT;fprops.push({img:HLWFEET,kind:'hlwfeet',x:TX(x),y:FY(y)+3,tx:x,ty:y,ph:0,pid:'phlwfeet',flat:1});
-  for(const k in HLWDOWN){const[a,b,q]=HLWDOWN[k];fprops.push({img:k==='pin'?()=>HLWA.pin[Math.floor(T*5)%4]:hlwLay(k,q),kind:'hlwgift',x:TX(x)+a,y:FY(y)+b+(k==='pin'?0:1),tx:Math.round(x+a/TW),ty:y+(b>7?1:0),ph:0,pid:'phlw'+k,flat:1})}}
-Object.assign(FL,{hlwfeet:{n:'Where You Stood',d:()=>'Two bare places in the moss, side by side.',acts:[]},hlwgift:{n:'Presents',d:()=>'A sock, a spoon, a shell, a leaf, a button. Somebody had been keeping you company.',acts:[]},hlwshard:{n:'A Piece of a Dial',d:()=>'An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.',acts:[]}});
+// torn moss in a ring, and in the middle the two bare places where his feet were
+const HLWFEET=(()=>{const c=document.createElement('canvas');c.width=60;c.height=20;const g=c.getContext('2d'),L=HLWPAL.leaf,P=(x,y,q)=>{g.fillStyle=q;g.fillRect(x|0,y|0,1,1)};for(let y=0;y<20;y++)for(let x=0;x<60;x++){const q=Math.hypot((x-30)/28,(y-10)/8.6)+(hash(x*3,y*5)-.5)*.3,h=hash(x,y*7);if(q>1||q<.5&&h<.8)continue;if(q>.86&&h<.5)continue;P(x,y,L[Math.max(1,Math.min(5,Math.round(2.6-(y-10)*.08+(h-.5)*2.6)))])}
+ for(const[x,y]of[[23,8],[33,9]]){g.fillStyle='#3a3a28';g.fillRect(x+1,y-1,3,7);g.fillRect(x,y,5,5);g.fillStyle='#565240';g.fillRect(x+1,y,3,4)}for(const[x,y]of[[12,12],[44,6],[50,12],[19,4],[38,15]]){P(x,y,HLWPAL.stone[4]);P(x+1,y,HLWPAL.stone[3]);P(x,y+1,HLWPAL.stone[2])}for(const[x,y,k]of[[9,8,'white'],[47,14,'rose'],[27,17,'white'],[41,3,'blue']]){const q=HLWPAL[k];P(x-1,y,q[2]);P(x+1,y,q[1]);P(x,y-1,q[2]);P(x,y+1,q[1]);P(x,y,HLWPAL.gold[2])}return c})();
+// what stays there afterwards; the crown lies where it came down
+function hlwMark(all){const L=props.concat(fprops),[x,y]=HLWAT;if(!L.some(p=>p.kind==='hlwfeet'))fprops.push({img:HLWFEET,kind:'hlwfeet',x:TX(x),y:FY(y)+7,tx:x,ty:y,ph:0,pid:'phlwfeet',flat:1});
+  if(all!==0&&!L.some(p=>p.kind==='hlwcrown'))fprops.push({img:HLWA.crown,kind:'hlwcrown',x:TX(x)+HLWDOWN[0],y:FY(y)+HLWDOWN[1]+1,tx:x+1,ty:y,ph:0,pid:'phlwcrown',flat:1})}
+Object.assign(FL,{hlwfeet:{n:'Where You Stood',d:()=>'Two bare places in the moss, side by side.',acts:[]},hlwcrown:{n:'A Crown',d:()=>'Briar and small flowers, grown round a ring of dull gold. There are hours marked on the inside.',acts:[]},hlwshard:{n:'A Piece of a Dial',d:()=>'An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.',acts:[]}});
 
 // ---------- him, under all of it ----------
-const HLWBIRD=[0,1].map(f=>mk(11,9,({R,P})=>{R(3,2,6,5,'#5a4a3a');R(2,3,8,3,'#5a4a3a');R(3,1,3,3,'#6e5c48');R(9,2,2,2,'#46382c');R(3,4,4,3,'#d86a34');R(4,5,2,2,'#f09a58');P(4,2,'#120c0a');P(f?1:2,f?3:2,'#e0b040');R(5,7,1,2,'#8a5a2a');R(7,7,1,2,'#8a5a2a');P(6,3,'#7a6852');P(7,3,'#7a6852')}));
-const HLWLEAF=mk(21,9,({R,P})=>{R(3,4,15,3,'#2f6a2c');R(5,2,11,5,'#3f8436');R(7,1,7,3,'#5ca644');R(1,6,4,2,'#2f6a2c');R(16,6,4,2,'#2f6a2c');R(8,1,4,1,'#8ed060');R(4,4,13,1,'#8ed060');for(const x of[6,9,12,15])P(x,5,'#2a5c28');P(0,8,'#2f6a2c');P(20,8,'#2f6a2c');P(19,4,'#7a5a30');P(20,3,'#7a5a30')});
-function hlwStatue(h,lf,ready){const k=ready?'L':'r';return HLW.pic[k]||(HLW.pic[k]=hlwGrow(stoneOf(lf)))}
-// moss lies thickest on whatever faces up, hangs from the arms, and leaves the face for last; ivy has gone round him twice
-function hlwGrow(st){const PAD=10,W=st.width,H=st.height+PAD,fp=st.fp||0,c=document.createElement('canvas');c.width=W;c.height=H;c.fp=fp;c.px=st.px||1;c.port=st.port;const g=c.getContext('2d');g.drawImage(st,0,PAD);const I=g.getImageData(0,0,W,H),d=I.data,A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>90;
-  let x0=W,x1=0,y0=H,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A(x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const hh=y1-y0,cx=(()=>{let s=0,n=0;for(let y=y0;y<y0+hh*.27;y++){let b=0,e=0;for(let x=0,q=0;x<=W;x++)if(x<W&&A(x,y))q++;else{if(q>b){b=q;e=x}q=0}if(b>7){s+=(e-b/2)*b;n+=b}}return Math.round(s/n)})(),hy=(()=>{let y=y0;while(y<y1&&!A(cx,y))y++;return y})(),nz=gnoise(rng(17),5,W,H),nf=gnoise(rng(18),2.2,W,H);
-  const rgb=q=>{const v=parseInt(q.slice(1),16);return[v>>16,v>>8&255,v&255]},ML=HLWMOSS.map(rgb),set=(x,y,q)=>{if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];d[i+3]=255},src=new Uint8ClampedArray(d),SA=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&src[(y*W+x)*4+3]>90;
-  for(let x=0;x<W;x++){let run=99;const dep=2+nf(x,3)*4,drip=hash(x*7,5)<.3?4+hash(x,9)*8:0;for(let y=0;y<H;y++){if(!SA(x,y)){run=0;continue}run++;const t=(y-y0)/hh,tf=(y-hy)/hh,face=Math.abs(x-cx-1)<hh*.15&&tf>.08&&tf<.31,L=src[(y*W+x)*4]/196,low=Math.max(0,(t-.62)/.38),n=nz(x,y)*.7+nf(x,y)*.3;
-     const top=run<=dep+(face?0:drip)&&!(face&&run>2),pat=!face&&n>.56-low*.42-(x<cx?.07:0);if(!top&&!pat)continue;let i=1+L*2.6+(top?1.4-run*.22:0)+(nf(x,y)-.5)*1.6;if(!SA(x-1,y)||!SA(x+1,y)||!SA(x,y+1))i-=1.5;if(run===1)i+=.8;set(x,y,ML[Math.max(0,Math.min(5,Math.round(i)))])}}
-  // tufts standing up off the shoulders and the head
-  for(let x=x0;x<=x1;x++)for(let y=y0;y<y1-6;y++)if(SA(x,y)&&!SA(x,y-1)&&hash(x*3,y*7)<.55){const n=1+(hash(x,y)*2.6|0);for(let k=1;k<=n;k++)if(!SA(x,y-k))set(x,y-k,ML[k===n?5:4])}
-  const iv=[[28,84,44],[52,124,58],[108,178,84]],R=rng(5);for(const[ph,s]of[[0,1],[2.4,-1]])for(let k=0;k<90;k++){const t=k/90,y=Math.round(y1-t*hh*.74),x=Math.round(cx+s*Math.sin(t*8.4+ph)*hh*.17*(1.1-t*.5));if(!SA(x,y)&&!SA(x-1,y)&&!SA(x+1,y))continue;set(x,y,[40,34,20]);if(k%4===0){const e=R()<.5?-1:1,b=R()<.5?1:0;for(const[a,q,m]of[[e,0,1],[e*2,0,1],[e,-1,2],[e*2,-1,b+1],[e*2,1,0]])set(x+a,y+q,iv[m])}}
-  for(const[a,t,q,e]of[[-.1,.34,[248,236,240],[240,200,70]],[.13,.3,[240,170,196],[250,230,120]],[.02,.02,[248,236,240],[240,200,70]],[-.15,.62,[240,170,196],[250,230,120]],[.1,.78,[248,236,240],[240,200,70]],[-.04,.9,[180,160,240],[250,240,160]]]){let x=Math.round(cx+a*hh),y=Math.round(y0+t*hh);while(y<y1&&!SA(x,y))y++;for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1]])set(x+i,y+j,q);set(x,y,e)}
-  // his face is clear, and his eyes are shut
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=(y-hy)/hh;if(t>.1&&t<.3&&Math.abs(x-cx-1)<hh*.13&&SA(x,y)&&src[(y*W+x)*4+1]===d[(y*W+x)*4+1]){const v=Math.min(214,92+src[(y*W+x)*4]*.62);set(x,y,[v,v-3,v-10])}}
-  {const ey=hy+Math.round(hh*.2),D=[58,56,58];for(const a of[-2,-1,3,4])set(cx+a,ey,D);set(cx+1,ey+3,[96,92,88]);set(cx+2,ey+3,[96,92,88])}
-  // one arm is still held out, to the side. He was reaching for somebody, and the hand is empty
-  {const X=cx-Math.round(hh*.14),Y=y0+Math.round(hh*.42),G=[[84,82,80],[122,120,114],[158,156,148],[192,190,180]],ln=(a,b,c,e,w,m)=>{const n=Math.max(Math.abs(c-a),Math.abs(e-b));for(let i=0;i<=n;i++){const x=Math.round(a+(c-a)*i/n),y=Math.round(b+(e-b)*i/n);for(let q=0;q<w;q++)set(x,y+q,m?q===0&&hash(x,q)<.8?ML[4]:q<w-1?ML[2+(hash(x*3,y+q)<.4?1:0)]:ML[1]:G[q===0?3:q<w-1?2:0])}};
-   ln(X,Y,X-4,Y,5,1);ln(X-4,Y,X-8,Y-2,4,1);ln(X-8,Y-2,X-11,Y-4,3,0);// the hand: palm up, thumb and fingers
-   for(let i=0;i<4;i++){set(X-15+i,Y-4,G[2]);set(X-15+i,Y-3,G[1]);set(X-15+i,Y-2,G[0])}for(const[a,b]of[[-16,-5],[-16,-4],[-14,-5],[-12,-6],[-12,-5]])set(X+a,Y+b,G[3]);c.hand=[X-14,Y-2]}
-  // a dark line round all of it, as every other growing thing has
-  const pre=new Uint8ClampedArray(d),PA=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&pre[(y*W+x)*4+3]>90;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!PA(x,y)&&(PA(x-1,y)||PA(x+1,y)||PA(x,y-1)||PA(x,y+1)))set(x,y,[12,24,14]);
-  g.putImageData(I,0,0);c.hx=cx;c.hy=hy;c.hh=hh;return c}
+function hlwStatue(h,lf,ready){const w=HLW.w3||[1,1,1],c=Math.round(Math.max(0,Math.min(1,HLW.ck||0))*12)/12,k=(ready?'L':'r')+w.map(Number).join('')+c;const im=HLW.pic[k]||(HLW.pic[k]=hlwGrow(stoneOf(lf),w,c));HLW.pic.base=im;return im}
+// The wood has had two hundred and forty years. His head, his shoulders and one hand are still stone; from the chest down he
+// is a bank of leaf and ivy with ferns behind it. What Inch has given him has grown in, or faded, until it is all one thing.
+// w: [first flower, second flower, crown] on him yet · ck: 0..1, how far the light has cracked him
+function hlwGrow(st,w,ck){const EX=26,PT=12,PB=7,W=st.width+EX*2,H=st.height+PT+PB,fp=(st.fp||0)+PB,c=document.createElement('canvas');c.width=W;c.height=H;c.fp=fp;c.px=st.px||1;c.port=st.port;const g=c.getContext('2d'),t0=document.createElement('canvas');t0.width=W;t0.height=H;const tg=t0.getContext('2d');tg.drawImage(st,EX,PT);
+  const src=tg.getImageData(0,0,W,H).data,SA=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&src[(y*W+x)*4+3]>90,I=g.getImageData(0,0,W,H),d=I.data,gy=H-fp-1,rgb=q=>{const v=parseInt(q.slice(1),16);return[v>>16,v>>8&255,v&255]},PL={};for(const k in HLWPAL)PL[k]=HLWPAL[k].map(rgb);
+  const set=(x,y,q)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H||!q)return;const i=(y*W+x)*4;d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];d[i+3]=255},A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>0,pk=(L,i)=>L[Math.max(0,Math.min(L.length-1,Math.round(i)))],R=rng(23),nf=gnoise(rng(18),2.4,W,H),nz=gnoise(rng(17),6,W,H);
+  let y0=H,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(SA(x,y)){y0=Math.min(y0,y);y1=Math.max(y1,y)}const hh=y1-y0;
+  const cx=(()=>{let s=0,n=0;for(let y=y0;y<y0+hh*.27;y++){let b=0,e=0;for(let x=0,q=0;x<=W;x++)if(x<W&&SA(x,y))q++;else{if(q>b){b=q;e=x}q=0}if(b>7){s+=(e-b/2)*b;n+=b}}return Math.round(s/n)})(),hy=(()=>{let y=y0;while(y<y1&&!SA(cx,y))y++;return y})(),u=gy-hy;
+  // ferns standing up behind him, in his shade
+  const frond=(x,y,a,L,b)=>{for(let k=0;k<L;k++){const q=k/L,an=a+b*q*q,X=x+Math.cos(an)*k,Y=y-Math.sin(an)*k,n=Math.max(0,Math.round((1-q)*3.4*Math.min(1,q*5)));set(X,Y,PL.fern[2]);if(k%2===0)for(let j=1;j<=n;j++){const s=Math.sin(an),o=Math.cos(an);set(X-s*j+o*j*.5,Y-o*j-s*j*.5,PL.fern[j===n?3:2]);set(X+s*j+o*j*.5,Y+o*j-s*j*.5,PL.fern[1])}}};
+  for(const[x,a,L,b]of[[-7,2.3,23,.7],[-4,1.95,27,.55],[6,1.2,26,-.55],[9,.85,23,-.7],[-11,2.7,19,.5],[12,.45,18,-.5]])frond(cx+x,gy-6,a,L,b);
+  // the stone that still shows: worn, and greener the lower it goes
+  const bot=hy+Math.round(u*.66),half=y=>{const t=(y-hy)/u;return t<.34?10:10.5};
+  for(let y=hy-3;y<bot;y++)for(let x=0;x<W;x++){if(!SA(x,y)||Math.abs(x-cx)>half(y))continue;const l=src[(y*W+x)*4]/196,t=(y-hy)/u;set(x,y,pk(PL.stone,.5+l*4.4+(nf(x,y)-.5)*1.3-(t>.32?.6:0)))}
+  // his face: asleep. It is kept plain, and the moss leaves it alone
+  {const e=hy+Math.round(u*.215),D=PL.stone[0];for(let y=-3;y<=5;y++)for(let x=-4;x<=5;x++){const q=Math.hypot((x-.5)/5.2,(y-1)/5);if(q>1||!SA(cx+x,e+y))continue;set(cx+x,e+y,pk(PL.stone,(x<-2?2.9:x>3?3.1:4)-(y>3?.9:0)+(y<-1?.4:0)+(nf(cx+x,e+y)-.5)*.7))}
+   for(const x of[-3,-2,2,3])set(cx+x,e,D);set(cx-3,e-1,PL.stone[2]);set(cx+3,e-1,PL.stone[2]);set(cx,e+1,PL.stone[2]);set(cx,e+2,PL.stone[2]);set(cx+1,e+2,PL.stone[5]);set(cx-1,e+4,PL.stone[1]);set(cx,e+4,PL.stone[1]);set(cx+1,e+4,PL.stone[1])}
+  // the arm he was holding out, and what hangs from it
+  const X=cx-8,Y=hy+Math.round(u*.43),arm=[];for(let i=0;i<=12;i++){const x=X-i,y=Y-Math.round(i*.2),n=i<4?6:i<9?5:4;arm.push([x,y]);for(let q=0;q<n;q++)set(x,y+q,pk(PL.stone,q===0?4.2:q===n-1?1:2.8+(nf(x,y+q)-.5)))}
+  {const[x,y]=arm[12];for(const[a,b,k]of[[-1,0,3],[-1,1,2],[-1,2,1],[-2,0,4],[-2,1,2],[-3,-1,4],[-4,-1,4],[-3,1,3],[-4,2,3],[-5,2,2],[-2,3,2],[-3,4,1],[-1,-1,4],[-1,-2,4]])set(x+a,y+b,PL.stone[k])}
+  const hand=[arm[12][0]-3,arm[12][1]+1];
+  // a clump of small leaves, lit from up on the left
+  const clump=(x,y,r,k,sq)=>{for(let j=-r-1;j<=r+1;j++)for(let i=-r-1;i<=r+1;i++){const q=Math.hypot(i,j/(sq||.8))/r;if(q>1+(hash(x+i*3,y+j*5)-.6)*.36)continue;const h=hash((x+i)*5+1,(y+j)*7+3);set(x+i,y+j,pk(PL.leaf,2.5+(k||0)-(i*.55+j*.95)/r*1.5+(h<.15?-1.1:h>.87?.9:0)))}};
+  // moss: a cap of it on his hair, and thick along the shoulders and the arm
+  for(let x=cx-9;x<=cx+9;x++){let y=hy-4;while(y<hy+12&&!A(x,y))y++;const e=Math.abs(x-cx),n=e<6?3+(nf(x,2)*2.4|0):6+(nf(x,2)*4|0);for(let q=0;q<n;q++)if(SA(x,y+q))set(x,y+q,pk(PL.leaf,4.4-q*.62+(hash(x,q)-.5)*1.5));if(hash(x*3,1)<.5)set(x,y-1,PL.leaf[4])}
+  for(const[x,y]of arm){const i=X-x;if(i<10)for(let q=-1;q<(hash(x,7)<.45?3:2);q++)set(x,y+q,pk(PL.leaf,4-q*.8+(hash(x,q+5)-.5)*1.6))}
+  for(const[x,y,r,k]of[[-7,.4,4,.5],[8,.41,4,-.1],[10,.5,5,-.4],[-9,.52,4,.1]])clump(cx+x,Math.round(hy+u*y),r,k);
+  // the bank he is standing in
+  for(let q=0;q<46;q++){const t=q/45,sp=7+t*t*11,x=cx+(R()*2-1)*sp,y=hy+u*(.63+t*.37)-(1-Math.pow(Math.abs(x-cx)/(sp+1),2))*2+Math.pow(Math.abs(x-cx)/24,2)*3,r=3+R()*2.2;clump(Math.round(x),Math.min(gy-1,Math.round(y)),Math.round(r),-(x-cx)/26+(1-t)*.3-.15)}
+  // ivy: up out of the bank, over the stone, and down again off the arm
+  const leaf=(x,y,k)=>{set(x,y,PL.leaf[k]);set(x+1,y,PL.leaf[k-1]);set(x,y+1,PL.leaf[k-1]);set(x-1,y,PL.leaf[k+1>5?5:k+1])},vine=(L,f)=>{for(let i=0;i<L.length-1;i++){const[a,b]=L[i],[p,q]=L[i+1],n=Math.max(Math.abs(p-a),Math.abs(q-b));for(let j=0;j<n;j++){const x=a+(p-a)*j/n,y=b+(q-b)*j/n;set(x,y,[58,54,38]);if((j+i*2)%3===0)leaf(Math.round(x)+(j%2?1:-1),Math.round(y),f+(j%4===0?1:0))}}};
+  const V=(x,t)=>[cx+x,Math.round(hy+u*t)];vine([V(7,.86),V(9,.7),V(5,.58),V(8,.46),V(7,.34)],3);vine([V(-6,.88),V(-3,.72),V(-7,.6),V(-9,.46)],3);
+  for(const[i,n]of[[3,7],[6,12],[10,8]]){const[x,y]=arm[i];for(let q=0;q<n;q++){const X2=x+Math.round(Math.sin(q*.6+i)*.9);set(X2,y+4+q,q%2?PL.leaf[2]:[58,54,38]);if(q%3===1)leaf(X2,y+4+q,q>n-3?4:3)}}
+  // a flower, as faded as everything else: five petals, or a small bell
+  const fl=(x,y,p,s)=>{x=Math.round(x);y=Math.round(y);if(s){set(x,y-1,p[1]);set(x-1,y,p[2]);set(x,y,p[1]);set(x+1,y,p[1]);set(x-1,y+1,p[1]);set(x+1,y+1,p[0]);set(x,y-2,PL.leaf[4]);return}set(x,y-1,p[2]);set(x-1,y,p[2]);set(x+1,y,p[1]);set(x,y+1,p[1]);set(x,y,PL.gold[2])};
+  // Inch's oldest present: a string of snail shells and acorn cups. The string has rooted
+  {const n=16,b=[];for(let i=0;i<=n;i++){const q=i/n*2-1;b.push([cx+q*9.4,hy+u*.4+Math.pow(1-q*q,.8)*8.4])}for(let i=0;i<n;i++){const[a,e]=b[i],[p,q]=b[i+1];for(let j=0;j<3;j++){set(a+(p-a)*j/3,e+(q-e)*j/3+1,PL.leaf[0]);set(a+(p-a)*j/3,e+(q-e)*j/3,[92,84,58])}}
+   for(let i=0;i<7;i++){const q=(i-3)/3.5,x=Math.round(cx+q*9.4),y=Math.round(hy+u*.4+Math.pow(1-q*q,.8)*8.4),C=i%2?[[92,80,56],[150,132,98]]:[[128,124,108],[204,200,180]];if(i===3){for(const[a,e,k]of[[-1,1,[176,162,130]],[0,1,[222,214,190]],[1,1,[150,132,98]],[-1,2,[150,132,98]],[0,2,[112,96,68]],[1,2,[128,110,80]],[0,3,[92,80,56]]])set(x+a,y+e,k);for(const[a,e]of[[-2,2],[2,2],[-1,3],[1,3],[0,4]])set(x+a,y+e,PL.leaf[0]);continue}set(x,y,C[1]);set(x+1,y,C[0]);set(x,y+1,C[0]);set(x+1,y+1,PL.leaf[0]);set(x,y+2,PL.leaf[0]);set(x-1,y+1,PL.leaf[0])}
+   leaf(cx-8,Math.round(hy+u*.5),4);leaf(cx+6,Math.round(hy+u*.55),3)}
+  // the flowers that took: a drift down one side, a few in the bank
+  for(const[x,t,k,q]of[[-12,.42,'rose'],[-8,.74,'white'],[-11,.8,'rose'],[-6,.83,'white'],[10,.72,'blue',1],[13,.79,'blue',1],[13,.9,'white'],[-15,.92,'rose']])fl(cx+x,hy+u*t,PL[k],q);
+  const on={f1:[cx-9,Math.round(hy+u*.5)],f2:[cx+8,Math.round(hy+u*.37)],crown:[cx,hy+2]};
+  if(w[0]){fl(on.f1[0],on.f1[1],PL.white);leaf(on.f1[0]+2,on.f1[1]+1,3)}if(w[1]){fl(on.f2[0],on.f2[1],PL.blue,1);fl(on.f2[0]+1,on.f2[1]+3,PL.blue,1);leaf(on.f2[0]-2,on.f2[1]+1,3)}
+  // grass at the foot of it, and no hard edge there: it goes into the ground
+  for(let x=cx-27;x<=cx+27;x++){const e=1-Math.abs(x-cx)/28,n=1+(hash(x*3,11)*5*Math.sqrt(e)|0);if(hash(x,13)<.25)continue;for(let q=0;q<n;q++)set(x+(q>2?hash(x,3)<.5?1:-1:0),gy+1+(hash(x,17)*2.4*e|0)-q,q===n-1?[142,166,92]:q?[104,136,68]:[84,114,58])}
+  if(w[2]){const yy=x=>hy+Math.round(3.4-Math.pow(Math.abs(x)/8,2)*2.4);for(let x=-8;x<=8;x++){const y=yy(x);set(cx+x,y,PL.gold[x<-5?2:x<-1?3:x<4?2:1]);set(cx+x,y+1,Math.abs(x)<7?PL.stone[1]:PL.gold[0])}
+    for(let x=-8;x<=8;x++){const y=yy(x)-1,h=hash(x*5,3);set(cx+x,y,PL.leaf[2+(h*2.4|0)]);if(h>.3)set(cx+x,y-1,PL.leaf[3+(hash(x,8)*2|0)]);if(h<.2)set(cx+x,y+1,PL.leaf[3])}
+    // leaves standing up round it, so that it is a crown and not a cap
+    for(const[x,n,o]of[[-8,3,-.7],[-4,4,-.35],[0,6,0],[4,4,.35],[8,3,.7]])for(let q=0;q<n;q++){const X=cx+x+Math.round(q*o),y=yy(x)-2-q;set(X,y,PL.leaf[q===n-1?5:q>1?4:3]);if(q>0&&q<n-1)set(X+(x>0?-1:1),y,PL.leaf[2])}
+    for(const[x,k,z]of[[-6,'white',0],[-2,'rose',0],[2,'white',0],[6,'blue',0]])fl(cx+x,yy(x)-1-z,PL[k])}
+  // a dark line round it, softer than on things that were put here; none along the ground
+  {const pre=new Uint8ClampedArray(d),PA=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&pre[(y*W+x)*4+3]>0;for(let y=0;y<gy-3;y++)for(let x=0;x<W;x++)if(!PA(x,y)&&(PA(x-1,y)||PA(x+1,y)||PA(x,y-1)||PA(x,y+1)))set(x,y,[20,36,26])}
+  // the light getting out: down from the crown, across his face, over the chest and along the arm
+  if(ck>0)for(const[f,L]of[[0,[[1,.06],[-1,.12],[2,.18],[0,.27],[3,.33],[1,.42],[-3,.5],[0,.6],[-2,.72]]],[.22,[[2,.18],[6,.22],[8,.28]]],[.45,[[1,.42],[6,.47],[8,.56],[5,.66]]],[.4,[[-3,.5],[-8,.45],[-13,.45],[-19,.4],[-23,.38]]],[.7,[[0,.6],[5,.72],[3,.84]]]]){let q=(ck-f)/(1-f)*1.0;if(q<=0)continue;q*=L.length-1;for(let i=0;i<Math.min(q,L.length-1);i++){const[a,b]=L[i],[p,e]=L[i+1],m=Math.min(1,q-i),n=Math.ceil(Math.max(Math.abs(p-a),Math.abs(e-b)*u));for(let j=0;j<=n*m;j++){const x=Math.round(cx+a+(p-a)*j/n),y=Math.round(hy+(b+(e-b)*j/n)*u);if(!A(x,y))continue;const I=(y*W+x)*4,st0=d[I]>d[I+1]*.94;if(st0)set(x,y,[250,232,184]);else if(hash(x*7,y*3)<.55)set(x,y,[196,190,122])}}}
+  g.putImageData(I,0,0);c.cx=cx;c.hx=cx;c.hy=hy;c.hh=u;c.gy=gy;c.hand=hand;c.on=on;
+  return c}
 
-// ---------- the things Inch has given him ----------
-const HLWA={leaf:HLWLEAF,
- spoon:mk(4,15,({R,P})=>{R(0,0,4,5,'#4a4c58');R(1,0,2,5,'#c8ccd8');P(1,1,'#f4f6fc');R(1,5,2,10,'#4a4c58');R(1,5,1,9,'#aeb2c0')}),
- sock:mk(18,12,({R,P})=>{for(let i=0;i<16;i++){const c=(i>>1)%2?'#f0e4c8':'#c8443c';R(1+i,1+(i<3||i>12?0:1),1,3,c);P(1+i,3+(i<3||i>12?0:1),(i>>1)%2?'#c4b490':'#8e2a2a')}for(let i=0;i<7;i++){R(11,4+i,4,1,(i>>1)%2?'#c8443c':'#f0e4c8');P(14,4+i,(i>>1)%2?'#8e2a2a':'#c4b490')}R(13,10,4,2,'#c8443c')}),
- pin:[0,1,2,3].map(f=>mk(17,26,({R,P})=>{R(8,8,1,18,'#8a6238');R(9,9,1,17,'#5a3c20');const C=['#e8584c','#f8f0dc','#58a8d8','#f4c84c'],D=['#a83430','#c8bca0','#33709c','#b88a28'];for(let y=0;y<17;y++)for(let x=0;x<17;x++){const X=x-8,Y=y-8,q=Math.hypot(X,Y);if(q>8)continue;const a=((Math.atan2(Y,X)+f*Math.PI/8+q*.13)/(Math.PI/2)%1+4)%1,k=((Math.floor((Math.atan2(Y,X)+f*Math.PI/8+q*.13)/(Math.PI/2))%4)+4)%4;if(a<.68)P(x,y,q>7?'#3a2430':a<.34?C[k]:D[k])}R(7,7,3,3,'#3a2430');P(8,8,'#fff4c8')})),
- button:mk(7,7,({C,P})=>{C(3,3,3,'#5e1420');C(3,3,2,'#e0384a');P(2,2,'#ff9aa0');P(2,4,'#5e1420');P(4,3,'#5e1420');P(3,1,'#f8707c')}),
- shell:mk(11,9,({R,P,C})=>{C(5,4,4,'#4a3020');C(5,4,3,'#e8b078');C(5,4,2,'#b8744a');C(5,4,1,'#f4d4a4');P(5,4,'#6a4028');P(3,2,'#fff0d0');R(1,7,9,1,'#4a3020')}),
- bell:mk(9,11,({R,P})=>{const K='#5a3c14';R(3,0,3,3,K);P(4,1,'#f4dc8c');R(2,2,5,2,K);R(1,3,7,5,K);R(0,7,9,3,K);R(3,3,3,1,'#f8e090');R(2,4,5,4,'#e4b440');R(2,4,1,4,'#fff0b0');R(3,4,1,3,'#f8d870');R(6,4,1,4,'#a87420');R(1,8,7,1,'#f4d068');P(1,8,'#fff4c0');P(7,8,'#a87420');R(3,10,3,1,K);P(4,9,'#c89838')})};
-// where each comes down when he wakes: pixels from his feet, and which way up
-const HLWDOWN={leaf:[24,5,0],sock:[-30,9,1],spoon:[15,10,1],shell:[-15,12,0],button:[6,13,0],pin:[33,-1,0]},hlwLay=(k,q)=>{const im=HLWA[k];if(!q)return im;const c=document.createElement('canvas'),w=c.width=im.height,h=c.height=im.width,g=c.getContext('2d');g.translate(w/2,h/2);g.rotate(k==='sock'?0:Math.PI/2);if(k==='sock'){c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0)}else g.drawImage(im,-im.width/2,-im.height/2);return c};
-// where each sits on him: across, up from his feet, and its tilt. The heroes are not all one height, so it is measured off the stone
-function hlwOn(k){const B=HLW.pic.L||HLW.pic.r;if(!B)return[0,30,0];const x=B.hx-B.width/2,t=B.height-(B.fp||0)-B.hy,u=B.hh;
-  return k==='leaf'?[x,t,-.06]:k==='spoon'?[x+7,t+6,.42]:k==='bird'?[x-3,t+7,0]:k==='sock'?[x+1,t-u*.41,0]:k==='button'?[x-2,t-u*.6,0]:k==='shell'?[x+11,t-u*.33,.12]:k==='pin'?[x-13,t-u*.12,-.3]:k==='top'?[x,t+7,0]:[B.hand[0]-B.width/2,B.height-(B.fp||0)-B.hand[1]-5,0]}
+// ---------- what Inch brings today ----------
+// two flowers; and a ring of dull gold off the old dial, that a briar has grown round. Colours no louder than the wood's
+const hlwMk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w+2;c.height=h+2;const g=c.getContext('2d'),R=(x,y,a,b,q)=>{g.fillStyle=q;g.fillRect(x+1,y+1,a,b)};f({R,P:(x,y,q)=>R(x,y,1,1,q)});const I=g.getImageData(0,0,w+2,h+2),d=I.data,o=new Uint8ClampedArray(d),A=(x,y)=>x>=0&&y>=0&&x<w+2&&y<h+2&&o[(y*(w+2)+x)*4+3]>0;for(let y=0;y<h+2;y++)for(let x=0;x<w+2;x++)if(!A(x,y)&&(A(x-1,y)||A(x+1,y)||A(x,y-1)||A(x,y+1)))d.set([24,40,28,150],(y*(w+2)+x)*4);g.putImageData(I,0,0);return c};
+const HLWA=(()=>{const L=HLWPAL.leaf,G=HLWPAL.gold,W=HLWPAL.white,Q=HLWPAL.rose,B=HLWPAL.blue;return{
+ f1:hlwMk(7,10,({R,P})=>{P(3,5,L[2]);R(3,5,1,5,L[2]);P(4,7,L[3]);P(2,8,L[3]);R(2,1,3,1,W[2]);R(1,2,5,1,W[2]);R(2,3,3,1,W[1]);P(3,2,G[2]);P(3,0,W[1]);P(3,4,W[0])}),
+ f2:hlwMk(8,11,({R,P})=>{for(let y=2;y<11;y++)P(4-(y<4?1:0),y,L[2]);P(3,1,L[3]);for(const[x,y]of[[2,2],[6,3],[2,6]]){P(x,y,B[1]);R(x-1,y+1,3,1,B[1]);P(x-1,y+1,B[2]);P(x-1,y+2,B[1]);P(x+1,y+2,B[0])}P(5,8,L[3]);P(6,7,L[4])}),
+ crown:hlwMk(21,11,({R,P})=>{const at=(a,ry)=>[10+Math.cos(a)*8.6,5.5+Math.sin(a)*(ry||3)];for(let i=0;i<64;i++){const a=i/64*6.2832,[x,y]=at(a),f=Math.sin(a)>-.15;P(Math.round(x),Math.round(y),f?G[Math.cos(a)<-.3?3:Math.cos(a)<.5?2:1]:G[0]);if(f)P(Math.round(x),Math.round(y)+1,G[Math.cos(a)<.2?1:0])}
+   for(let i=0;i<17;i++){const a=i/17*6.2832+.1,[x,y]=at(a),X=Math.round(x),Y=Math.round(y)-(Math.sin(a)>-.2?1:0);P(X,Y-(i%2),L[3+(i%3===0?1:0)]);P(X+(i%2?1:-1),Y,L[2]);if(i%3===1)P(X,Y-2,L[4])}
+   for(const[a,p]of[[2.5,W],[1.65,Q],[.75,W],[3.6,B],[5.7,Q]]){const[x,y]=at(a),X=Math.round(x),Y=Math.round(y)-1;P(X,Y-1,p[2]);P(X-1,Y,p[2]);P(X+1,Y,p[1]);P(X,Y+1,p[1]);P(X,Y,G[2])}})}})();
+// the ring in two halves, so that Inch can wear it: the far side behind, the near side in front
+const HLWHALF=[0,1].map(f=>{const im=HLWA.crown,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const m=Math.round(im.height*.56);c.getContext('2d').drawImage(im,0,f?m:0,im.width,f?im.height-m:m,0,f?m:0,im.width,f?im.height-m:m);return c}),HLWDOWN=[25,4];
+// where each sits on him: across, and up from his feet. The heroes are not all one height, so it is measured off the stone
+function hlwOn(k){const B=HLW.pic.base;if(!B)return[0,30,0];const p=k==='hand'?B.hand:B.on[k]||[B.cx,B.hy+B.hh*.4];return[p[0]-B.width/2,B.height-(B.fp||0)-p[1],0]}
 
 // ---------- what it sounds like: every thing that goes on him goes BOOP, and one after the other they are a tune ----------
 // one soft note: it swells in, so there is no click. o: type, f2 (slides to), at (delay), vib (wobble), in (attack)
@@ -12159,28 +12196,27 @@ function hlwN(f,d,v,o){if(!AC||muted)return;o=o||{};const t=AC.currentTime+(o.at
 // a boop, in layers: a round body that drops and springs back up, a wooden tap, a puff of air, a soft bump underneath, and a twinkle on top
 function hlwBoop(f,o){o=o||{};hlwN(f*1.5,.07,.13,{f2:f*.92});hlwN(f*.92,.24,.17,{f2:f*1.12,at:.045,sl:.12});hlwN(f*2,.13,.045,{type:'triangle',at:.05});hlwN(150,.12,.13,{f2:62});
   noiseF(.03,.1,'bandpass',o.tap||2100,3);noiseF(.12,.045,'bandpass',620,.8,.03);if(!o.dull)[3,4,6].forEach((m,i)=>hlwN(f*m,.34-.05*i,.022-.004*i,{at:.12+i*.055}))}
-// the bell: brass, small, and not quite in tune with itself
-function hlwTing(v,at){for(const[m,d,k]of[[1,1.5,1],[2.01,1.1,.5],[2.76,.8,.42],[5.42,.4,.22]])hlwN(1568*m,d,.1*v*k,{at:at||0,in:.003});noiseF(.02,.05*v,'highpass',5200,.7,at||0);HLW.bell=T+(at||0)}
+// the ring: thin old gold, and not quite in tune with itself
+function hlwTing(v,at){for(const[m,d,k]of[[1,1.5,1],[2.01,1.1,.5],[2.76,.8,.42],[5.42,.4,.22]])hlwN(1568*m,d,.1*v*k,{at:at||0,in:.003});noiseF(.02,.05*v,'highpass',5200,.7,at||0)}
+// stone giving: a few dry ticks, and something low under them
+function hlwTick(v){for(let i=0;i<5;i++)noiseF(.018+.02*fr(),.16*v*(1-i*.13),'bandpass',1700+fr()*2600,2.5,i*.05+fr()*.04);noiseF(.16,.12*v,'lowpass',300,1);hlwN(96,.2,.12*v,{f2:52})}
 const hlwPip=(f,at)=>{hlwN(f,.09,.07,{f2:f*1.5,at});hlwN(f*2,.12,.03,{at:(at||0)+.07})},
  hlwHum=L=>L.forEach(([f,at,d])=>{hlwN(f,d,.035,{at,in:.05,vib:.012,vr:5.5});hlwN(f*2,d*.8,.011,{type:'triangle',at,in:.05,vib:.012,vr:5.5})});
 
 // ---------- Inch, looking for something for a friend; and the camera, going along to find out who ----------
 // where Inch is and when: seconds, tile x, tile y (its feet), pixels up
-const HLWWAY=[[0,13.4,13.4,24],[1.7,12.2,13.6,20],[2.3,11.8,13.7,6],[2.9,11.8,13.7,5],[3.3,11.9,13.6,22],[4.1,12.6,12.9,26],[4.6,12.6,12.9,15],[5.1,12.3,13.1,27],[6.5,10,18,23],[7,9.7,18.7,15],[7.5,9.7,19,2],[8.2,9.7,19,2],[8.6,9.7,18.9,28],[9.4,9.7,18.9,25],[10.4,12.6,17.4,18],[11.6,15.9,16.2,25],[12.1,15.6,16.1,27],[12.9,17.9,16,32],[13.4,17.6,16,31],[14.1,18.1,16,37],[14.7,17.75,16,34],[15.5,17.1,16,62],[16.1,17,16,57],[16.5,18,16,48],[17,18,16,47],[17.4,17.7,16,24],[17.7,17.7,16,26],[18.5,16.42,16,27],[19,15.5,16,36],[19.5,16.2,16,56],[20,17.7,16,46],[20.6,18.2,15.8,31],[99,18.2,15.8,31]];
-const hlwEase=k=>k<=0?0:k>=1?1:k*k*(3-2*k),HLWASK=21.4;
-// when each present is found, and when it goes on him. The bell is tried on his head first
-const HLWGET={button:[2.9,13.4],shell:[4.6,14.7],bell:[8.2,18.5]},HLWTRY=[16.1,17,17.5];
+const HLWWAY=[[0,13.4,13.4,24],[1.7,12.2,13.6,20],[2.3,11.8,13.7,6],[2.9,11.8,13.7,5],[3.3,11.9,13.6,22],[4.1,12.6,12.9,26],[4.6,12.6,12.9,15],[5.1,12.3,13.1,27],[6.5,10,18,23],[7,9.7,18.7,15],[7.5,9.7,19,2],[8.2,9.7,19,2],[8.6,9.7,18.9,28],[9.4,9.7,18.9,25],[10.4,12.6,17.4,18],[11.6,15.4,16.2,25],[12.1,15.1,16.1,29],[12.9,15.9,16,33],[13.4,16.3,16,28],[13.8,16.1,16,34],[14.4,17.9,16,44],[14.8,17.7,16,34],[15.2,18,16,44],[15.8,17.2,16,62],[16.2,16.9,16,58],[16.6,17.15,16,58],[17.3,17.03,16,41],[17.8,17.03,16,60],[18.6,18.3,15.8,38],[19.2,18.2,15.8,31],[99,18.2,15.8,31]];
+const hlwEase=k=>k<=0?0:k>=1?1:k*k*(3-2*k),HLWASK=20.4;
+// when each thing is found, and when it goes on him
+const HLWGET={f1:[2.9,13.4],f2:[4.6,14.8],crown:[8.2,17.3]};
 function hlwPos(t){const L=HLWWAY;let i=0;while(i<L.length-2&&t>=L[i+1][0])i++;const a=L[i],b=L[i+1],k=hlwEase((t-a[0])/(b[0]-a[0])),q=n=>a[n]+(b[n]-a[n])*k;return[q(1)*TW+12,q(2)*TH+TH-2,q(3)]}
-// where a thing is now: [x, ground y, pixels up, tilt, size], or nothing if it has not been found
-function hlwIt(k){const X=TX(HLWAT[0]),Y=FY(HLWAT[1]),t=HLW.t,on=hlwOn(k==='bell'?'hand':k),at=q=>[X+q[0],Y,q[1],q[2],1],mix=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q);
-  if(HLW.off!=null&&k!=='bell'){const D=HLWDOWN[k],e=HLW.off,d=k==='pin'?1.7:k==='leaf'?1.5:.75+hash(k.length,4)*.3,q=Math.min(1,(HLW.w-e)/d),im=k==='pin'?26:HLWA[k].height,h0=on[1],up=k==='pin'?20:k==='leaf'?10:34;return[X+on[0]+(D[0]-on[0])*q+(k==='leaf'?Math.sin(q*9)*9*(1-q):0),Y+D[1]*q,(h0*(1-q)+im/2*q)+4*up*q*(1-q),q<1?on[2]+q*(k==='pin'?.3:k==='leaf'?Math.sin(q*9)*.5:9+k.length)*(1-q*q):D[2]&&k!=='sock'?Math.PI/2:0,1]}
-  const G=HLWGET[k];if(!G)return at(on);const[a,b]=G,pop=s=>1+.55*Math.max(0,1-(t-s)/.3)*Math.cos((t-s)*22);
-  if(k==='bell'){const sw=Math.sin((T-HLW.bell)*15)*.55*Math.exp(-(T-HLW.bell)*2.2);if(t<a)return null;if(t>=b||HLW.st){const p=at(on);p[3]=sw;p[4]=t<b+.4?pop(b):1;if(HLW.grab){const h=leader();return mix(p,[X+(h.lx||0)*TW+3,Y,16+(h.lift||0),sw,1],hlwEase((HLW.w-HLW.grab)/.35))}return p}
-    const p=hlwPos(t),car=[p[0],p[1],p[2]-11,Math.sin(T*6)*.14+sw,1],top=at(hlwOn('top')),[c,e,f]=HLWTRY;if(t<c-.25)return car;if(t<c)return mix(car,top,hlwEase((t-c+.25)/.25));if(t<e){top[3]=Math.sin((t-c)*9)*.2*(t-c+.3);top[4]=pop(c);return top}
-    if(t<f){const q=(t-e)/(f-e);return[top[0]+q*15,Y+2,top[2]+10*q*(1-q)*2-(top[2]-16)*q*q,q*2.6,1]}return t<f+.25?mix([X+15,Y+2,16,2.6,1],car,(t-f)/.25):t>b-.3?mix(car,at(on),hlwEase((t-b+.3)/.3)):car}
-  const i=k==='button'?1:2;if(t<a)return k==='shell'?[TX(12)+13,FY(12)+3,15,.1,1]:null;if(t>=b||HLW.st){const p=at(on);p[4]=t<b+.4?pop(b):1;return p}
-  // on the way, what has been found bobs along behind, in a row
-  const p=hlwPos(t-.17*i),d=hlwPos(t),l=[p[0]+(d[0]>p[0]+1?-1:1)*9*i,p[1],p[2]+4+Math.sin(T*3+i*2)*3,Math.sin(T*2+i)*.25,1];const q=hlwEase((t-a)/.4),z=hlwEase((t-b+.3)/.3);return mix(mix([d[0],d[1],2,0,1],l,q),at(on),z)}
+// where a thing is while it is not on him: [x, ground y, pixels up, tilt], or nothing. Once it is on him it is part of him, and drawn there
+function hlwIt(k){const X=TX(HLWAT[0]),Y=FY(HLWAT[1]),t=HLW.t,on=hlwOn(k),at=[X+on[0],Y,on[1],0],mix=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q);
+  if(HLW.off!=null){if(k!=='crown')return null;const q=Math.min(1,(HLW.w-HLW.off)/1.05);return[X+on[0]+(HLWDOWN[0]-on[0])*q,Y+HLWDOWN[1]*q,on[1]*(1-q)+6*q+4*26*q*(1-q),q<1?q*6.28:0]}
+  const[a,b]=HLWGET[k];if(HLW.st||t>=b)return null;if(t<a)return k==='f2'?[TX(12)+14,FY(12)+3,7,0]:null;const d=hlwPos(t);
+  // the crown goes round Inch's middle, like a hoop. The flowers bob along behind
+  if(k==='crown')return mix([d[0],d[1],d[2]-3+Math.sin(T*2.4)*1.6,Math.sin(T*3.1)*.1],at,hlwEase((t-b+.12)/.12));
+  const i=k==='f1'?1:2,p=hlwPos(t-.17*i),u=d[0]>p[0]+1?-1:1,l=[p[0]+u*((t>8.2?7:0)+8*i),p[1],p[2]+4+Math.sin(T*3+i*2)*3,Math.sin(T*2+i)*.25];return mix(mix([d[0],d[1],2,0],l,hlwEase((t-a)/.4)),at,hlwEase((t-b+.35)/.35))}
 // a point h pixels up in the air over (x,y): where on the ground the lens would have to look to see it there
 const hlwUp=(x,y,h)=>{if(!C3.D||!c3On())return[x,y-h];return c3Inv(c3X(x,y),c3Y(y)-h*c3S(y))};
 const hlwBu=(x,y,h,...a)=>{const p=hlwUp(x,y,h);burst(p[0],p[1],...a)},hlwTx=(x,y,h,...a)=>{const p=hlwUp(x,y,h);ftext(p[0],p[1],...a)};
@@ -12188,71 +12224,67 @@ const hlwBu=(x,y,h,...a)=>{const p=hlwUp(x,y,h);burst(p[0],p[1],...a)},hlwTx=(x,
 // (on an upright phone it looks higher, at the wood and not at the water, and closer)
 const hlwTall=()=>Math.max(0,Math.min(1,(ch/cw-1)/.8)),hlwCam=()=>{if(!hlwLive()||!HLW.cam)return null;const k=hlwEase((HLW.t-9.6)/2.6),c=HLW.cam;return{rx:c[0]+(HLWAT[0]-c[0])*k,ry:c[1]+(HLWAT[1]-1-c[1])*k-hlwTall()*3.4}};
 // a note you can see, for every note you can hear
-const hlwNote=(k,c)=>{const p=hlwOn(k),X=TX(HLWAT[0])+p[0],Y=FY(HLWAT[1]);hlwTx(X+(p[0]<0?-7:7),Y,p[1]+9,'♪',c||'#fff0b0',1.5,1);hlwBu(X,Y,p[1],c||'#fff0b0',9,44,40,1,.55);hlwBu(X,Y,p[1],'#8ab84a',4,26,120,1,.6)};
+const hlwNote=(k,c)=>{const p=hlwOn(k),X=TX(HLWAT[0])+p[0],Y=FY(HLWAT[1]);hlwTx(X+(p[0]<0?-9:9),Y,p[1]+9,'♪','#e8e4c4',1.4,1);hlwBu(X,Y,p[1],c,6,34,40,1,.6);hlwBu(X,Y,p[1],HLWPAL.leaf[4],5,26,120,1,.6)};
 const HLWEV=[[.7,()=>hlwHum([[659,0,.22],[784,.26,.22],[659,.52,.2],[523,.78,.34]])],
  [2.3,()=>{noiseF(.1,.07,'bandpass',2600,1);noiseF(.12,.07,'bandpass',2100,1,.2);noiseF(.1,.06,'bandpass',2900,1,.42);for(let i=0;i<4;i++)later(i*.14,()=>hlwBu(TX(11)+20,FY(13)+8,4,'#a8ca62',4,34,130,1,.5))}],
- [2.9,()=>{hlwPip(784);hlwBu(...HLW.in,'#ff9aa0',6,34,60,1,.6)}],[4.6,()=>{hlwPip(988);hlwBu(...HLW.in,'#f4d4a4',6,34,60,1,.6)}],
+ [2.9,()=>{hlwPip(784);hlwBu(...HLW.in,'#e2e0cc',5,30,60,1,.6)}],[4.6,()=>{hlwPip(988);hlwBu(...HLW.in,'#a0a6b8',5,30,60,1,.6)}],
  [6.5,()=>{hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+14,'?','#cfefff',1.5,1);tone(620,.12,'sine',.03,900)}],
  [7.45,()=>{hlwN(420,.16,.12,{f2:1250});hlwN(300,.1,.08,{f2:900,at:.1});noiseF(.16,.07,'bandpass',1500,1);HLW.plip=T;hlwBu(TX(9)+17,FY(19),2,'#cfeade',9,46,150,1,.6)}],
  [8.2,()=>{hlwN(500,.2,.09,{f2:1500});noiseF(.2,.06,'bandpass',2200,1);HLW.plip=T;hlwBu(TX(9)+17,FY(19),4,'#cfeade',12,60,150,1,.7)}],
  [8.65,()=>{hlwTing(1);hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+14,'!','#ffe8b0',1.7,1.1);hlwBu(HLW.in[0],HLW.in[1],HLW.in[2]-8,'#ffe08a',12,50,20,1,.8)}],
  [9.7,()=>{hlwHum([[659,0,.2],[784,.24,.2],[1047,.48,.3],[880,.82,.2],[784,1.06,.4]]);hlwTing(.22,.5);hlwTing(.2,1.2)}],
  [12.1,()=>{hlwPip(1047);hlwPip(1319,.13)}],
- [13.4,()=>{hlwBoop(523);hlwN(523,.4,.03,{at:.16,vib:.09,vr:13});hlwNote('button','#ffb0b4')}],
- [14.7,()=>{hlwBoop(659,{tap:1100});noiseF(.05,.09,'bandpass',900,7,.02);hlwNote('shell','#f8dcb0')}],
- // on his head there is a bird already, and it is the wrong note
- [15.75,()=>{HLW.brd={x:TX(HLWAT[0])-3,h:hlwOn('bird')[1],t:0};bird()}],
- [16.1,()=>{hlwBoop(740,{dull:1});hlwN(700,.55,.07,{f2:392,at:.2,vib:.04});hlwTing(.35,.02);hlwNote('top','#c8d4e0')}],
- [16.6,()=>{hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+14,'?','#cfefff',1.5,1);tone(620,.12,'sine',.03,900)}],
- [17,()=>hlwN(1500,.46,.055,{f2:480,vib:.02,vr:11})],[17.5,()=>{hlwPip(587);hlwTing(.4,.02);hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+16,'!','#cfefff',1.4,.8)}],
- [18.5,()=>{hlwBoop(784);[1047,1319,1568,2093].forEach((f,i)=>{hlwN(f,.6,.055,{at:.13+i*.085});hlwN(f*2,.3,.014,{at:.13+i*.085})});hlwTing(.8,.1);hlwNote('hand','#ffe08a');const p=hlwOn('hand');for(let i=0;i<4;i++)later(.12+i*.09,()=>hlwBu(TX(HLWAT[0])+p[0],FY(HLWAT[1]),p[1]+i*6,'#ffe9a0',5,40,-10,1,.8))}],
- [19.2,()=>{hlwPip(1047);hlwPip(1319,.12);hlwPip(1568,.24)}],
- // it goes up his arm and in. Under all that moss, something knocks, twice; and a bit of stone comes off his face
- [19.75,()=>{for(const a of[0,.24]){hlwN(74,.26,a?.2:.26,{f2:42,at:a});noiseF(.05,.07,'lowpass',240,1,a)}HLW.knock=T;hlwBu(TX(HLWAT[0]),FY(HLWAT[1]),24,'#8ab84a',5,20,130,1,.7)}],
- [20.5,()=>{const p=hlwOn('leaf');noiseF(.09,.06,'bandpass',1900,1.4);noiseF(.05,.04,'bandpass',2700,2,.1);hlwBu(TX(HLWAT[0])+2,FY(HLWAT[1]),p[1]-9,'#b8b4a8',6,16,150,1,.7)}],
+ [13.4,()=>{HLW.w3=[1,0,0];hlwBoop(523);hlwN(523,.4,.03,{at:.16,vib:.09,vr:13});hlwNote('f1','#e2e0cc')}],
+ [14.8,()=>{HLW.w3=[1,1,0];hlwBoop(659,{tap:1100});hlwNote('f2','#a0a6b8')}],
+ [16.2,()=>hlwPip(880)],[16.6,()=>hlwPip(988)],
+ // and the crown. It is only meant to look nice
+ [17.3,()=>{HLW.w3=[1,1,1];hlwBoop(784);[1047,1319,1568,2093].forEach((f,i)=>{hlwN(f,.6,.055,{at:.13+i*.085});hlwN(f*2,.3,.014,{at:.13+i*.085})});hlwTing(.6,.1);hlwNote('crown','#cdbd86')}],
+ [18.2,()=>{hlwPip(1047);hlwPip(1319,.12);hlwPip(1568,.24)}],
+ // it is a piece of the thing that stopped him. Inch has turned round to pick a spot to sit, and does not see
+ [18.7,()=>{hlwTick(.8);HLW.knock=T;hlwBu(TX(HLWAT[0])+2,FY(HLWAT[1]),30,'#aeb0a0',5,18,150,1,.7)}],
+ [19.5,()=>{hlwTick(1);HLW.knock=T;hlwBu(TX(HLWAT[0])-2,FY(HLWAT[1]),24,'#aeb0a0',6,20,150,1,.7);hlwBu(TX(HLWAT[0]),FY(HLWAT[1]),20,HLWPAL.leaf[4],5,20,130,1,.7)}],
  [HLWASK,()=>hlwAsk()]];
+// how far the light has got: it starts under the crown, creeps while Inch talks, and goes all the way when he moves
+const hlwCk=()=>HLW.st===2?Math.min(1,.55+HLW.w*.3):HLW.w3&&HLW.w3[2]?Math.max(0,Math.min(.55,(HLW.t-18.7>0?.14:0)+(HLW.t-19.5>0?.14:0)+Math.max(0,HLW.t-19.5)*.03)):0;
 function hlwFrame(dt){// a save from when the wood was laid out differently
   if(hlwHere()&&P&&map&&map[P.y]&&map[P.y][P.x]&&!HLW.on&&!cutscene)placeParty(...HLWAT);
   if(!HLW.on){if(HLW.zoom){HLW.zoom=Math.max(0,HLW.zoom-dt*.7);JX.hold=HLW.zoom}return}if(!hlwLive()){HLW.on=0;if(cur.id!=='hollow')HLW.zoom=JX.hold=0;return}
   HLW.t+=dt;const t=HLW.t,S=HLWAT,hx=TX(S[0]),hy=FY(S[1]);HLW.zoom=.95+.35*hlwEase((t-10)/3.4)+hlwTall()*.45;JX.hold=HLW.zoom;
   if(HLW.st===0){CSC.black=Math.max(0,CSC.black-dt*.35);HLW.in=hlwPos(t);const c=[(HLW.in[0]-12)/TW-1.6,HLW.in[1]/TH-2.4],q=Math.min(1,dt*2.4);HLW.cam=HLW.cam?HLW.cam.map((v,i)=>v+(c[i]-v)*q):c;while(HLW.ev<HLWEV.length&&t>=HLWEV[HLW.ev][0])HLWEV[HLW.ev++][1]()}
   else if(HLW.st===2)hlwFright(dt,hx,hy);
-  {const p=hlwUp(HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6);tock.x=p[0];tock.y=p[1]}const b=HLW.brd;if(b){b.t+=dt;b.x-=dt*(30+b.t*60);b.h+=dt*(26+b.t*30);if(b.t>2.4)HLW.brd=null}}
+  {const p=hlwUp(HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6);tock.x=p[0];tock.y=p[1]}HLW.ck=hlwCk()}
 // a tap in a hurry: straight to the question
-function hlwHurry(){if(!hlwLive()||HLW.st||HLW.t<2||HLW.t>=HLWASK-.4||dlg)return;HLW.ev=HLWEV.length-1;HLW.brd=null;HLW.t=HLWASK-.4;hlwBoop(784);hlwTing(.6,.1);CSC.black=Math.min(CSC.black,.5)}
+function hlwHurry(){if(!hlwLive()||HLW.st||HLW.t<2||HLW.t>=HLWASK-.4||dlg)return;HLW.ev=HLWEV.length-1;HLW.w3=[1,1,1];HLW.t=HLWASK-.4;hlwBoop(784);hlwTing(.6,.1);hlwTick(.8);CSC.black=Math.min(CSC.black,.5)}
 addEventListener('pointerdown',hlwHurry,true);addEventListener('keydown',e=>{if(!e.repeat)hlwHurry()},true);
 
 // ---------- he asks, and leaves a silence, and this time somebody answers ----------
 function hlwAsk(){HLW.st=1;openDlg({id:'wisp0',name:'',talk:()=>({start:'a',a:{who:'wisp0',t:'I can go, if you like.',go:'b'},b:{who:'wisp0',t:'Or I could stay.',go:'c'},c:{who:'narr',t:'. . .',o:[['Move a finger',()=>{later(.25,hlwFinger);return null}]]}})},null)}
-function hlwFinger(){const h=leader();CSC.hold=0;h.wake=T-.45;delete h.wk1;delete h.wk2;HLW.st=2;HLW.w=0;HLW.did={};HLW.off=null;HLW.grab=0;HLW.from=HLW.in.slice()}
-// The bell goes, and nobody rang it. Then neither of them was expecting it
-function hlwFright(dt,hx,hy){const h=leader(),w0=HLW.w+=dt,w=w0-.8,on=(s,f)=>{if(w0>=s&&!HLW.did[s]){HLW.did[s]=1;f()}},A=HLW.from,hide=[TX(19)+8,FY(11)+6,17],back=[TX(18)+9,FY(15),31],bl=()=>{const p=hlwOn('hand');hlwTx(hx+p[0]-8,hy,p[1]+9,'♪','#ffe08a',1.6,1);hlwBu(hx+p[0],hy,p[1],'#ffe08a',7,34,30,1,.6)};
-  on(.05,()=>{hlwTing(1);bl()});on(.45,()=>{hlwTx(A[0],A[1],A[2]+14,'?','#cfefff',1.4,.7);tone(620,.1,'sine',.03,900)});on(1,()=>{hlwTing(1.15);bl();SFX.bump();shake(1.5);hlwBu(hx-14,hy,18,'#8a8880',6,30,160,1,.6)});on(1.25,()=>{hlwTx(A[0],A[1],A[2]+14,'!','#cfefff',1.5,.8);tone(700,.08,'sine',.03,1100)});
-  on(1.95,()=>{HLW.off=w0;HLW.grab=w0+.5;for(const[c,n,s]of[['#3a6a2a',26,70],['#5c9036',26,95],['#8ab84a',18,80],['#f8ecf0',7,60]])hlwBu(hx,hy,24,c,n,s,130,2,1.5);
-    for(let i=0;i<7;i++)later(.1+i*.13,()=>hlwBu(hx+(fr()-.5)*14,hy,38-i*5,i%2?'#5c9036':'#3a6a2a',5,34,170,2,.7));tone(1500,.3,'sine',.05,2300);later(.08,()=>tone(1900,.2,'sine',.035,900));hlwTx(HLW.in[0]+8,HLW.in[1],HLW.in[2]+12,'!!','#cfefff',1.7,1.1);bird();
-    // all his presents, coming down the scale
-    [[.78,1047,1800],[.86,880,1200],[.95,784,2600],[1.04,659,900],[1.5,587,1500],[1.7,523,2000]].forEach(([at,f,tap])=>{hlwN(f,.3,.06,{at});hlwN(f*2,.14,.02,{at});noiseF(.03,.07,'bandpass',tap,4,at)})});
-  on(2.85,()=>{hlwTx(hx,hy,56,'!','#ffe8b0',1.7,1.1);HLW.jump=T;SFX.step&&SFX.step('dirt',1);turnTo(h,1,0);hlwTing(.8,.05)});
+function hlwFinger(){const h=leader();CSC.hold=0;h.wake=T-.45;delete h.wk1;delete h.wk2;HLW.st=2;HLW.w=0;HLW.did={};HLW.off=null;HLW.from=HLW.in.slice()}
+// A finger, and then all of it. Neither of them was expecting it
+function hlwFright(dt,hx,hy){const h=leader(),w0=HLW.w+=dt,w=w0-.8,on=(s,f)=>{if(w0>=s&&!HLW.did[s]){HLW.did[s]=1;f()}},A=HLW.from,hide=[TX(19)+8,FY(11)+6,17],back=[TX(18)+9,FY(15),31],fg=n=>{const p=hlwOn('hand');hlwBu(hx+p[0],hy,p[1]+2,'#aeb0a0',n,24,150,1,.7);hlwBu(hx+p[0],hy,p[1]+2,HLWPAL.leaf[4],3,24,120,1,.7)};
+  on(.05,()=>{hlwTick(.7);fg(6)});on(.45,()=>{hlwTx(A[0],A[1],A[2]+14,'?','#cfefff',1.4,.7);tone(620,.1,'sine',.03,900)});on(1,()=>{hlwTick(1.2);fg(10);SFX.bump();shake(1.5);hlwBu(hx-14,hy,18,'#8a8880',6,30,160,1,.6)});on(1.25,()=>{hlwTx(A[0],A[1],A[2]+14,'!','#cfefff',1.5,.8);tone(700,.08,'sine',.03,1100)});
+  on(1.95,()=>{HLW.off=w0;HLW.w3=[1,1,0];hlwMark(0);for(const[c,n,v]of[[HLWPAL.leaf[2],26,70],[HLWPAL.leaf[3],26,95],[HLWPAL.leaf[4],18,80],[HLWPAL.white[2],14,70],[HLWPAL.rose[2],8,60],[HLWPAL.blue[2],8,60],['#ffeebc',12,110]])hlwBu(hx,hy,24,c,n,v,120,2,1.6);
+    for(let i=0;i<7;i++)later(.1+i*.13,()=>hlwBu(hx+(fr()-.5)*26,hy,38-i*5,i%2?HLWPAL.leaf[3]:HLWPAL.leaf[2],5,34,170,2,.7));tone(1500,.3,'sine',.05,2300);later(.08,()=>tone(1900,.2,'sine',.035,900));hlwTx(HLW.in[0]+8,HLW.in[1],HLW.in[2]+12,'!!','#cfefff',1.7,1.1);bird();
+    // his three things again, coming down the scale; the last is the crown, landing
+    [[.5,784,1800],[.68,659,1200],[1.05,523,2400]].forEach(([at,f,tap],i)=>{hlwN(f,.34,.06,{at});hlwN(f*2,.16,.02,{at});noiseF(.03,.07,'bandpass',tap,4,at);if(i===2)hlwTing(.7,at)})});
+  on(2.85,()=>{hlwTx(hx,hy,56,'!','#ffe8b0',1.7,1.1);HLW.jump=T;SFX.step&&SFX.step('dirt',1);turnTo(h,1,0)});
   // he goes back a step; Inch goes a good deal further
   if(HLW.jump){const k=(T-HLW.jump)/.34;h.lift=k<1?Math.sin(k*3.1416)*7:0;h.lx=-.32*Math.min(1,k);if(k>=1){h.lift=0;if(w>4.6)h.lx*=Math.max(0,1-(w-4.6)*2)}}
   let p;const go=(a,b,k,up)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k+Math.sin(k*3.1416)*up],up=(a,h)=>[a[0],a[1],a[2]+h];
   if(w<1.15){p=A.slice();if(w>.35)p[0]+=Math.sin(w*60)*1.4}else if(w<1.75){p=go(A,hide,hlwEase((w-1.15)/.6),26);if(fr()<.7)hlwBu(...p,'#cfefff',1,14,20,1,.6)}
   else if(w<3.1)p=up(hide,-9+15*hlwEase((w-2.3)/.5));else p=go(up(hide,6),back,hlwEase((w-3.1)/1.3),10);HLW.in=p;
-  if(w>4.7&&!HLW.did.end){HLW.did.end=1;flags.inchBell=1;hlwEnd()}}
+  if(w>4.7&&!HLW.did.end){HLW.did.end=1;hlwEnd()}}
 function hlwEnd(){const h=leader();h.lx=0;h.lift=0;HLW.jump=0;HLW.st=3;story([['narr','Stone. Then a crack of light. Then breath.'],['tock','You MOVED!'],['tock','You\'re the first I\'ve ever seen come BACK.'],['you','Where are the others?'],['tock','Who?'],
    ['narr','There were three. It was too bright to see. You reach for your own name, and that has gone too.'],['tock','I\'m '+WISP+'. Mostly I ask people things, and wait.']],
-   ()=>{HLW.on=0;HLW.quiet=T+4;hlwTing(.5);cutscene=null;hlwMark();showHud(true);hud();bigText('The Hollow','#ffd877','South of the Petal Road');tutSet(1)})}
-// the presents, the bird, the glint under the water, and Inch in front of all of it
-C6.ov.push(()=>{if(!cur||cur.id!=='hollow'||!HLW.on||CSC.black>.97)return;const v=1-Math.max(0,CSC.black),D=(im,x,y,h,r,k)=>{const s=w2s(x,y),z=(C3.active?c3S(y):SC*(1+JX.zoom))*(k||1);ctx.save();ctx.globalAlpha=v;ctx.translate(s[0],s[1]-h*z/(k||1));if(r)ctx.rotate(r);ctx.scale(z,z);ctx.imageSmoothingEnabled=false;ctx.drawImage(im,-im.width/2,-im.height/2);ctx.restore()},g=FY(HLWAT[1]);
-  const t=HLW.t;if(HLW.pic.L||HLW.pic.r)for(const k of['pin','spoon','leaf','sock','shell','button','bell']){const p=hlwIt(k);if(p)D(k==='pin'?HLWA.pin[Math.floor(T*(HLW.off!=null&&HLW.w-HLW.off<1.7?16:3.4))%4]:HLWA[k],...p)}
-  // the light the bell lets go: along the arm, into his chest, and up behind his face
-  if((t>18.55||HLW.st>0)&&HLW.st<2&&HLW.pic.L){const X=TX(HLWAT[0]),H=hlwOn('hand'),B=hlwOn('button'),L=hlwOn('leaf'),pt=[[H[0],H[1]+5],[B[0]+3,B[1]+7],[2,L[1]-9]],lit=(x,h,r,a,c)=>{const s=w2s(X+x,g),z=C3.active?c3S(g):SC,q=r*z;ctx.globalAlpha=Math.min(1,a)*v;ctx.drawImage(glowOf(c||'255,214,120'),s[0]-q,s[1]-h*z-q,q*2,q*2)};ctx.save();ctx.globalCompositeOperation='lighter';
-    for(let i=0;i<9;i++){const k=(t-18.6-i*.05)/1.15*2;if(k<0||k>2)continue;const n=Math.min(1,k|0),f=k-n;lit(pt[n][0]+(pt[n+1][0]-pt[n][0])*f,pt[n][1]+(pt[n+1][1]-pt[n][1])*f,7-i*.5,.85-i*.09)}
-    const kn=T-(HLW.knock||-9),be=q=>q<0?0:Math.exp(-q*4.5),e=be(kn)+be(kn-.24);if(e>.03)lit(pt[1][0],pt[1][1],15,.75*e);const w=hlwEase((t-19.7)/.7);if(w>0)lit(pt[2][0],pt[2][1],11,w*(.3+.09*Math.sin(T*2.1)));ctx.restore()}
-  if(t<15.75&&HLW.st===0){const p=hlwOn('bird');D(HLWBIRD[T%2.6<.5?1:0],TX(HLWAT[0])+p[0],g,p[1],0)}if(HLW.brd)D(BIRD[Math.floor(T*12)%3],HLW.brd.x,g,HLW.brd.h);
-  if(HLW.st===0){const x=TX(9)+17,y=FY(19),s=w2s(x,y),z=C3.active?c3S(y):SC;ctx.save();ctx.globalCompositeOperation='lighter';if(t>5&&t<8.2){const a=Math.max(0,Math.sin(T*5))*v;ctx.globalAlpha=a*.8;const im=glowOf('255,220,120');ctx.drawImage(im,s[0]-z*9,s[1]-z*6,z*18,z*12);ctx.fillStyle='#fff4c0';ctx.fillRect(s[0]-z*3*a,s[1]-z*.5,z*6*a,z);ctx.fillRect(s[0]-z*.5,s[1]-z*3*a,z,z*6*a)}
+   ()=>{HLW.on=0;HLW.quiet=T+4;cutscene=null;hlwMark();showHud(true);hud();bigText('The Hollow','#ffd877','South of the Petal Road');tutSet(1)})}
+// what Inch is carrying, the glint under the water, the light in him, and Inch in front of all of it
+C6.ov.push(()=>{if(!cur||cur.id!=='hollow'||!HLW.on||CSC.black>.97)return;const v=1-Math.max(0,CSC.black),g=FY(HLWAT[1]),t=HLW.t,D=(im,x,y,h,r)=>{const s=w2s(x,y),z=C3.active?c3S(y):SC*(1+JX.zoom);ctx.save();ctx.globalAlpha=v;ctx.translate(s[0],s[1]-h*z);if(r)ctx.rotate(r);ctx.scale(z,z);ctx.imageSmoothingEnabled=false;ctx.drawImage(im,-im.width/2,-im.height/2);ctx.restore()};
+  if(HLW.ck>0&&HLW.off==null&&HLW.pic.base){const X=TX(HLWAT[0]),L=hlwOn('crown'),lit=(x,h,r,a)=>{const s=w2s(X+x,g),z=C3.active?c3S(g):SC,q=r*z;ctx.globalAlpha=Math.min(1,a)*v;ctx.drawImage(glowOf('255,222,150'),s[0]-q,s[1]-h*z-q,q*2,q*2)},kn=T-(HLW.knock||-9),e=kn<0?0:Math.exp(-kn*3.4),c=HLW.ck;ctx.save();ctx.globalCompositeOperation='lighter';
+    lit(L[0],L[1]-5,13+c*5,.2+.34*c+.4*e+.05*Math.sin(T*2.3));lit(L[0],L[1]-20,17,.08+.34*Math.max(0,c-.3)+.2*e);ctx.restore()}
+  if(HLW.st===0){const x=TX(9)+17,y=FY(19),s=w2s(x,y),z=C3.active?c3S(y):SC;ctx.save();ctx.globalCompositeOperation='lighter';if(t>5&&t<8.2){const a=Math.max(0,Math.sin(T*5))*v;ctx.globalAlpha=a*.6;const im=glowOf('235,214,150');ctx.drawImage(im,s[0]-z*9,s[1]-z*6,z*18,z*12);ctx.fillStyle='#f4ecc8';ctx.fillRect(s[0]-z*3*a,s[1]-z*.5,z*6*a,z);ctx.fillRect(s[0]-z*.5,s[1]-z*3*a,z,z*6*a)}
     const q=T-(HLW.plip||-9);if(q<1.3){ctx.strokeStyle='#d8f4e8';ctx.lineWidth=z*.8;for(const d of[0,.22]){const k=(q-d)/1.05;if(k<0||k>1)continue;ctx.globalAlpha=(1-k)*.8*v;ctx.beginPath();ctx.ellipse(s[0],s[1],z*(3+k*20),z*(1.5+k*9),0,0,6.283);ctx.stroke()}}ctx.restore()}
-  if(!(t>7.5&&t<8.2&&HLW.st===0)&&!(HLW.st===2&&HLW.w>2.5&&HLW.w<3.2))D(TOCK2[(T%4.2)<.14?1:0],HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6,0)});
+  const f1=hlwIt('f1'),f2=hlwIt('f2'),cr=hlwIt('crown');if(f2)D(HLWA.f2,...f2);if(f1)D(HLWA.f1,...f1);const wear=cr&&HLW.off==null;if(cr)D(wear?HLWHALF[0]:HLWA.crown,...cr);
+  if(!(t>7.5&&t<8.2&&HLW.st===0)&&!(HLW.st===2&&HLW.w>2.5&&HLW.w<3.2))D(TOCK2[(T%4.2)<.14?1:0],HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6,0);if(wear)D(HLWHALF[1],...cr)});
 C6.fr.push(hlwFrame);
 // the name of the place has the screen to itself for a moment
 {const f=drawGoal;drawGoal=function(){if(HLW.quiet>T)return;f()}}
