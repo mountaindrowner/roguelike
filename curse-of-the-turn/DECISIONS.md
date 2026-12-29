@@ -964,3 +964,16 @@ The user: "after completing the first knot, nothing would load in the house or o
 - **A graphics chip taken away is asked for again**, and everything is sent to it anew. Until then the plain pen draws. This works in a Knot, in a talk, and with fast graphics off.
 - **The world is never left empty.** If the pictures are gone, if none can be had, if a place fails to build, or if nothing has drawn for two seconds, the game saves where he is, starts afresh and goes straight back in. Out of a Knot he is put at its mouth with all he found. If it happens again within a minute it says so instead of trying forever.
 - **A shape made in the middle of a frame draws what is waiting first** (`gxFree`). Before, the first shape made outdoors after a Knot was written over with sprites.
+
+## He wakes in the Hollow (29 Dec 2026)
+
+The user: the scene where he is found "should be more picturesque", in a clearing in the forest, lower than the road; "he should be all mossed up, and the whole area's covered up by growth"; Inch is busy with something and is "just as surprised too". Code: `src/90zo_hollow.js`. Checked by `tools/check/wake_now.js [pen] [phone]` and `hollow_out.js`.
+
+- **The Hollow is its own small place**, joined to the south end of the Petal Road, not more rows on the road's map. Saves, the cart's distances and the cost of loading the road stay as they were. The user allowed the change to the road's south end: one gap in the trees.
+- **He has stood there so long that the wood has used him**: moss, ivy and flowers over the stone, a robin on his head, and pieces of a broken dial sunk in the ferns.
+- **Inch is not looking for him.** Inch is going somewhere under a leaf, out of the rain, and walks straight past. Then comes back, and gives him the leaf.
+- **Both of them jump.** He moves a finger, the moss bursts off, Inch bolts behind a fern. The leaf stays where it fell.
+- **The spoken lines are unchanged**, so the recordings still fit.
+- **A tap or a key goes straight to Inch's question**, after two seconds.
+- **He can go back.** His footprints are there. Nothing else is, so far.
+- **A place can draw its own leaves against the lens** (`fore()` on a map), where the usual dark foliage would cover what matters.

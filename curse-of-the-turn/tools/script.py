@@ -23,6 +23,7 @@ VSCRIPT = load('voice', 'script.json')['lines']
 # ---------------------------------------------------------------- the scenes, in the order they are played
 SCENES = [
     ('Prologue', 'The Last Turn: the white tower (C01.1)', ['97b_lastturn.js', '97c_lasthand.js']),
+    ('C01', 'The Hollow: he wakes (C01.2)', ['90zo_hollow.js']),
     ('C01', 'One more passenger: the cart (C01.2 and the ride of C01.3)', ['75b_cart.js']),
     ('C01', 'First steps: what he is told to do, the gear, the first Knot', ['75_tutor.js']),
     ('C01', 'The Watch (C01.3)', ['90n_watch.js']),

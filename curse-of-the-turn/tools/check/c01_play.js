@@ -14,8 +14,9 @@ require('./cl.js')(async t=>{const p=t.p,L=[];const say=s=>{L.push(s);fs.writeFi
  const go=async(x,y,ms=14000)=>{await p.evaluate(([x,y])=>startTravel(x,y),[x,y]);await p.waitForFunction(()=>!travel||dlg,null,{timeout:ms}).catch(()=>{});await p.waitForTimeout(250)};
  const act=(dx,dy)=>p.evaluate(([dx,dy])=>{lastAct=0;act(dx,dy)},[dx,dy]);
  await t.open();await hook();await p.evaluate(()=>{hideTitle();startChapter('Wren','ashlow')});
- say('== WAKING '+await st());await p.waitForTimeout(1200);await shot('00_stone');await wd();await talk();await p.waitForTimeout(600);await wd(5000);await talk();await shot('01_awake');say('  '+await st());
+ say('== WAKING '+await st());await t.quick();await shot('00_stone');await wd();await talk();await p.waitForTimeout(600);await wd(5000);await talk();await shot('01_awake');say('  '+await st());
  // walk toward the cart
+ say('== UP TO THE ROAD');await t.upTo();await drain();await shot('01_road');say('  '+await st());
  say('== THE CART');await p.evaluate(()=>startTravel(14,26));for(let i=0;i<40;i++){await p.waitForTimeout(300);await drain();if(await p.evaluate(()=>!!CSC.fight||!!dlg))break}await talk();await shot('02_fist');
  // try to move: taken
  await act(1,0);await p.waitForTimeout(900);await drain();await talk();await shot('03_taken');await act(0,-1);await p.waitForTimeout(900);await drain();await talk();

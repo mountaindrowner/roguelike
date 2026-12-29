@@ -141,7 +141,7 @@ function c3End(){C3.active=false}
 const fgCache=new WeakMap();
 function fgOf(im){let c=fgCache.get(im);if(c)return c;c=document.createElement('canvas');const p=6;c.width=im.width+p*2;c.height=im.height+p*2;const g=c.getContext('2d');
   g.filter='blur(1.1px) brightness(.5) contrast(1.2)';g.drawImage(im,p,p);g.filter='none';g.globalCompositeOperation='source-atop';g.fillStyle='rgba(16,34,12,.72)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';fgCache.set(im,c);return c}
-function c3Foreground(){if(!trees.length||cur.indoor||cur.dark)return;const sB=c3S(c3Inv(0,ch)[1]),sF=sB*1.7,span=210;
+function c3Foreground(){if(!trees.length||cur.indoor||cur.dark)return;if(cur.fore){cur.fore();return}const sB=c3S(c3Inv(0,ch)[1]),sF=sB*1.7,span=210;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.globalAlpha=.92;
   const a=Math.floor((C3.tx-C3.cx/sF)/span)-1,b=Math.ceil((C3.tx+(cw-C3.cx)/sF)/span)+1;
   for(let i=a;i<=b;i++){const h=hash(i*13+7,cur.id.length*5+3);if(h<.35)continue;const t=trees[Math.floor(h*977)%trees.length],im=fgOf(t.img),wx=i*span+(h-.5)*120;

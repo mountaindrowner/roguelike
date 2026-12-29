@@ -64,12 +64,7 @@ function cartGirlDown(){const g=cnpc('girl');if(!g)return;g.lift=g.nudge=0;g.zk=
 function cartChip(){const s=[[14,25],[13,24],[14,24],[13,26]].find(([x,y])=>!solid(x,y)&&!entAt(x,y)&&!itemAt(x,y))||freeNear(14,25);if(!s)return;items.push({k:'key',id:'turnstone',n:'A chip of sun-fired glass',x:s[0],y:s[1]});CSC.chip=s;
   burst(TX(s[0]),TY(s[1]),'#ffd070',18,70);ring(TX(s[0]),TY(s[1]),'#ffd070',26);SFX.chest&&SFX.coin(4)}
 
-// ---- waking: he asks, and leaves a silence, and this time somebody answers ----
-function cartWake(){later(1.4,()=>{if(cartOn()&&flags.tut===0)openDlg({id:'wisp0',name:'',talk:()=>({start:'a',a:{who:'wisp0',t:'I can go, if you like.',go:'b'},b:{who:'wisp0',t:'Or I could stay.',go:'c'},c:{who:'narr',t:'. . .',o:[['Move a finger',()=>{later(.25,cartFinger);return null}]]}})},null)})}
-function cartFinger(){const h=leader();CSC.hold=0;h.wake=T-1.25;delete h.wk1;delete h.wk2;SFX.bump();shake(1.5);
-  later(2.6,()=>{cutscene=null;showHud(true);hud();story([['narr','Stone. Then a crack of light. Then breath.'],['tock','You MOVED!'],['tock','You\'re the first I\'ve ever seen come BACK.'],['you','Where are the others?'],['tock','Who?'],
-   ['narr','There were three. It was too bright to see. You reach for your own name, and that has gone too.'],['tock','I\'m '+WISP+'. Mostly I ask people things, and wait.']],
-   ()=>{bigText('The Petal Road','#ffd877','South of Tumbledown');tutSet(1)})})}
+// ---- waking is in the Hollow, south of here: 90zo_hollow.js ----
 
 // ---- the world takes its turn when you take yours ----
 function cartTick(){if(!CSC.live||!cartOn()||dlg)return;const L=leader(),s=flags.tut,k=++CSC.n;
@@ -77,7 +72,8 @@ function cartTick(){if(!CSC.live||!cartOn()||dlg)return;const L=leader(),s=flags
   if(s===1){for(const id of['thief','thief2','thief3']){const n=cnpc(id);if(n){if(k===1||id==='thief')turnTo(n,L.x-n.x,L.y-n.y)}}
     // the other two go on emptying the cart, a step for each of yours
     const b=cnpc('thief3');if(b&&k>1){const x=k%2?18:19;if(!entAt(x,24)){turnTo(b,x-b.x,0);b.x=x}}
-    if(k===1)later(.35,()=>cartBark('tock','You step, and it all steps. You stop, and it stops. Except the rain.',8));
+    if(k===1&&!flags.stepped){flags.stepped=1;later(.35,()=>cartBark('tock','You step, and it all steps. You stop, and it stops. Except the rain.',8))}
+    if(cur.id!=='road')return;
     if(cheb(L.x,L.y,14,24)<=2||cheb(L.x,L.y,15,24)<=2){travel=null;later(.15,cartFight)}}
   else if(s===3&&flags.turnstone)cartGlass();
   else if(s===5&&k%3===0)cartSnore();
@@ -182,7 +178,7 @@ function cartMigrate(){if(flags.cart!=null||flags.tut_done||flags.tut==null)retu
 // ================= every frame =================
 function cartClear(){Object.assign(CSC,{live:0,fight:null,hold:0,black:0,rain:0,arr:0});const h=leader();if(h)delete h.wake;if(cutscene==='cart'||cutscene==='wake')cutscene=null;if(state==='play')showHud(true);
   if(cur&&cur.id==='road'){for(const n of npcs)if(n.def.scene)n.gone=1;cartDrop(CSC.over,CSC.wheel,CSC.wagon)}CSC.over=CSC.wheel=CSC.wagon=null}
-function cartFrame(dt){if(!CSC.live)return;if(!cartOn()||state!=='play'||cur.id!=='road'){cartClear();return}
+function cartFrame(dt){if(!CSC.live)return;if(!cartOn()||state!=='play'||cur.id!=='road'&&cur.id!=='hollow'){cartClear();return}
   const h=leader(),s=flags.tut;if(CSC.hold&&h)h.wake=T;
   if(CSC.black>0)CSC.black=Math.max(0,CSC.black-dt/(CSC.black>.7?7:3.2));
   const rt=s<7?1:clamp(1-(flags.cartS-4)/7,0,1);CSC.rain+=(rt-CSC.rain)*Math.min(1,dt*.8);

@@ -54,9 +54,28 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 ## C01
 
+### The Hollow: he wakes (C01.2)
+
+*7 spoken, 2 narration, 1 things he can say. To voice: 8 lines, 278 characters.*
+
+`90zo_hollow.js:111 hlwAsk`
+
+- **Inch**: I can go, if you like.
+- **Inch**: Or I could stay.
+- ▸ *He says:* Move a finger
+
+`90zo_hollow.js:125 hlwEnd`
+
+- *Stone. Then a crack of light. Then breath.*
+- **Inch**: You MOVED!
+- **Inch**: You're the first I've ever seen come BACK.
+- ▸ *He says:* Where are the others?
+- **Inch**: Who?
+- *There were three. It was too bright to see. You reach for your own name, and that has gone too.*
+- **Inch**: I'm Inch. Mostly I ask people things, and wait.
 ### One more passenger: the cart (C01.2 and the ride of C01.3)
 
-*47 spoken, 15 narration, 4 things he can say. To voice: 46 lines, 2340 characters.*
+*40 spoken, 13 narration, 3 things he can say. To voice: 38 lines, 2062 characters.*
 
 `75b_cart.js:28`
 
@@ -72,44 +91,28 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *He would like you to know he was here the entire time.*
 - **Vale**: I was hired to guard it. It has been guarded.
 
-`75b_cart.js:68 cartWake`
-
-- **Inch**: I can go, if you like.
-- **Inch**: Or I could stay.
-- ▸ *He says:* Move a finger
-
-`75b_cart.js:70 cartFinger`
-
-- *Stone. Then a crack of light. Then breath.*
-- **Inch**: You MOVED!
-- **Inch**: You're the first I've ever seen come BACK.
-- ▸ *He says:* Where are the others?
-- **Inch**: Who?
-- *There were three. It was too bright to see. You reach for your own name, and that has gone too.*
-- **Inch**: I'm Inch. Mostly I ask people things, and wait.
-
-`75b_cart.js:80 cartTick`
+`75b_cart.js:75 cartTick`
 
 - **Inch** *(in passing)*: You step, and it all steps. You stop, and it stops. Except the rain.
 
-`75b_cart.js:104 cartTurn`
+`75b_cart.js:100 cartTurn`
 
 - *You watch your own boot plant itself in the mud. That step was his.*
 - *On the cart behind him, a girl is leaning out with the butt of a whip.*
 - **The girl on the cart**: Psst. Me first.
 
-`75b_cart.js:111 cartYield`
+`75b_cart.js:107 cartYield`
 
 - *She hooks the clasp from behind. The brass fist opens.*
 - **The bandit with the brass fist**: My HAND! Leave it! Leave it, GO!
 
-`75b_cart.js:125 cartGlass`
+`75b_cart.js:121 cartGlass`
 
 - **Inch**: Turn-Stone. A chip of the old sundial.
 - *The last thing you did is moving in the glass.*
 - **Inch**: Tip it back, and you can take that one thing back. Then it goes dark until you sleep.
 
-`75b_cart.js:127 cartUndone`
+`75b_cart.js:123 cartUndone`
 
 - *You look for the hand you lost in the light. The glass shows you your boot.*
 - *You count the people by the cart. Then you count them again.*
@@ -119,12 +122,12 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **The driver**: Yes.
 - ▸ *He says:* Then we're missing one.
 
-`75b_cart.js:131 cartDog`
+`75b_cart.js:127 cartDog`
 
 - *He is asleep under the driver's seat. He has missed the whole thing.*
 - **The girl on the cart**: There you are.
 
-`75b_cart.js:133 cartHand`
+`75b_cart.js:129 cartHand`
 
 - *The girl puts the end of the whip into your shaking hand. She keeps hold of hers.*
 - ▸ *He says:* Hold on a while
@@ -136,7 +139,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *You start to give an address. You can feel the shape of the first word.*
 - ▸ *He says:* Wherever you're taking the others.
 
-`75b_cart.js:154 cartOff`
+`75b_cart.js:150 cartOff`
 
 - *When they set the cart back on its wheels, a guard falls out.*
 - **The driver**: What were you doing in there with the luggage?
@@ -145,7 +148,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *The guard looks into the ditch.*
 - **Vale**: Damp.
 
-`75b_cart.js:164`
+`75b_cart.js:160`
 
 - *Your hand keeps going to your hip, where a leather case ought to be.*
 - **The narrator**: There is a damp receipt in your coat. An order for four breakfasts.
@@ -157,15 +160,15 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *Something is stuck in the wheel: a stray brass tag, with a pear on it.*
 - **Inch**: The little holes say which house has the watch.
 
-`75b_cart.js:170 cartRoll`
+`75b_cart.js:166 cartRoll`
 
 - **The driver** *(in passing)*: No hurry. We'll wait.
 
-`75b_cart.js:175 cartArrive`
+`75b_cart.js:171 cartArrive`
 
 - **The driver**: Tumbledown. Mind the king.
 
-`75b_cart.js:178 cartBump`
+`75b_cart.js:174 cartBump`
 
 - **The driver** *(in passing)*: After you.
 ### First steps: what he is told to do, the gear, the first Knot

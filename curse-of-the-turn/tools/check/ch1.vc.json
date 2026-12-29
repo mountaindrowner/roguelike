@@ -3,413 +3,413 @@
   "who": "wisp0",
   "voice": "inch",
   "text": "I can go, if you like.",
-  "map": "road",
+  "map": "hollow",
   "kind": "line"
  },
  {
   "who": "wisp0",
   "voice": "inch",
   "text": "Or I could stay.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": ". . .",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "wisp0",
   "voice": "inch",
   "text": "Or I could stay.",
-  "map": "road",
+  "map": "hollow",
   "kind": "line"
  },
  {
   "who": "wisp0",
   "voice": "inch",
   "text": "I can go, if you like.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": ". . .",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": ". . .",
-  "map": "road",
+  "map": "hollow",
   "kind": "line"
  },
  {
   "who": "wisp0",
   "voice": "inch",
   "text": "I can go, if you like.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "wisp0",
   "voice": "inch",
   "text": "Or I could stay.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "Stone. Then a crack of light. Then breath.",
-  "map": "road",
+  "map": "hollow",
   "kind": "line"
  },
  {
   "who": "tock",
   "voice": "inch",
   "text": "You MOVED!",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
   "text": "You're the first I've ever seen come BACK.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "you",
   "voice": null,
   "text": "Where are the others?",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
   "text": "Who?",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
   "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
   "text": "You MOVED!",
-  "map": "road",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "Stone. Then a crack of light. Then breath.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "you",
-  "voice": null,
-  "text": "Where are the others?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Who?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
-  "map": "road",
+  "map": "hollow",
   "kind": "line"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "Stone. Then a crack of light. Then breath.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You MOVED!",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "you",
-  "voice": null,
-  "text": "Where are the others?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Who?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "you",
-  "voice": null,
-  "text": "Where are the others?",
-  "map": "road",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "Stone. Then a crack of light. Then breath.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You MOVED!",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
   "text": "You're the first I've ever seen come BACK.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Who?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Who?",
-  "map": "road",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "Stone. Then a crack of light. Then breath.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You MOVED!",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "you",
   "voice": null,
   "text": "Where are the others?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "road",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "Stone. Then a crack of light. Then breath.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You MOVED!",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "you",
-  "voice": null,
-  "text": "Where are the others?",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
   "text": "Who?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "road",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "Stone. Then a crack of light. Then breath.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You MOVED!",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "you",
-  "voice": null,
-  "text": "Where are the others?",
-  "map": "road",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Who?",
-  "map": "road",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "road",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "toast:NEXT",
   "voice": null,
   "text": "Walk to the cart. Arrow keys, WASD, or click the ground.",
-  "map": "road",
+  "map": "hollow",
   "kind": "pass"
  },
  {
@@ -1752,7 +1752,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
   "map": "town",
   "kind": "line"
  },
@@ -1794,7 +1794,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
   "map": "town",
   "kind": "branch"
  },
@@ -1829,7 +1829,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
   "map": "town",
   "kind": "branch"
  },
@@ -1864,7 +1864,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
   "map": "town",
   "kind": "branch"
  },

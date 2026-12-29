@@ -10781,129 +10781,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 68,
-   "kind": "line",
-   "who": "wisp0",
-   "name": null,
-   "map": null,
-   "fn": "cartWake>talk",
-   "text": "I can go, if you like.",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 68,
-   "kind": "line",
-   "who": "wisp0",
-   "name": null,
-   "map": null,
-   "fn": "cartWake>talk",
-   "text": "Or I could stay.",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 70,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "cartFinger",
-   "text": "Stone. Then a crack of light. Then breath.",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 70,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "cartFinger",
-   "text": "You MOVED!",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 70,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "cartFinger",
-   "text": "You're the first I've ever seen come BACK.",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 70,
-   "kind": "line",
-   "who": "you",
-   "name": null,
-   "map": null,
-   "fn": "cartFinger",
-   "text": "Where are the others?",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 70,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "cartFinger",
-   "text": "Who?",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 71,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "cartFinger",
-   "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 71,
-   "kind": "line",
-   "who": "tock",
-   "name": "Inch",
-   "map": null,
-   "fn": "cartFinger",
-   "text": "I'm Inch. Mostly I ask people things, and wait.",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 72,
-   "kind": "card",
-   "who": "card",
-   "name": null,
-   "map": null,
-   "fn": "cartFinger",
-   "text": "The Petal Road",
-   "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 72,
-   "kind": "card",
-   "who": "card",
-   "name": null,
-   "map": null,
-   "fn": "cartFinger",
-   "text": "South of Tumbledown",
-   "alt": null,
-   "key": "sub"
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 80,
+   "line": 75,
    "kind": "pass",
    "who": "tock",
    "name": "Inch",
@@ -10914,7 +10792,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 92,
+   "line": 88,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -10925,7 +10803,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 92,
+   "line": 88,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -10937,7 +10815,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 101,
+   "line": 97,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -10949,7 +10827,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 104,
+   "line": 100,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -10960,7 +10838,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 104,
+   "line": 100,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -10971,7 +10849,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 104,
+   "line": 100,
    "kind": "line",
    "who": "girl",
    "name": null,
@@ -10982,7 +10860,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 107,
+   "line": 103,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -10994,7 +10872,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 110,
+   "line": 106,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -11006,7 +10884,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 111,
+   "line": 107,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11017,7 +10895,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 111,
+   "line": 107,
    "kind": "line",
    "who": "thief",
    "name": null,
@@ -11028,7 +10906,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 125,
+   "line": 121,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -11039,7 +10917,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 125,
+   "line": 121,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11050,7 +10928,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 125,
+   "line": 121,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -11061,7 +10939,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 126,
+   "line": 122,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -11072,7 +10950,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 126,
+   "line": 122,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -11085,7 +10963,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 126,
+   "line": 122,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -11098,7 +10976,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 127,
+   "line": 123,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11109,7 +10987,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 127,
+   "line": 123,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11120,7 +10998,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 127,
+   "line": 123,
    "kind": "line",
    "who": "you",
    "name": null,
@@ -11131,7 +11009,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 127,
+   "line": 123,
    "kind": "line",
    "who": "driver",
    "name": null,
@@ -11142,7 +11020,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 128,
+   "line": 124,
    "kind": "line",
    "who": "you",
    "name": null,
@@ -11153,7 +11031,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 128,
+   "line": 124,
    "kind": "line",
    "who": "driver",
    "name": null,
@@ -11164,7 +11042,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 128,
+   "line": 124,
    "kind": "line",
    "who": "you",
    "name": null,
@@ -11175,7 +11053,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 131,
+   "line": 127,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11186,7 +11064,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 131,
+   "line": 127,
    "kind": "line",
    "who": "girl",
    "name": null,
@@ -11197,7 +11075,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 133,
+   "line": 129,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -11208,7 +11086,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 133,
+   "line": 129,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -11220,7 +11098,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 133,
+   "line": 129,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -11232,7 +11110,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 134,
+   "line": 130,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -11243,7 +11121,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 134,
+   "line": 130,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -11255,7 +11133,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 135,
+   "line": 131,
    "kind": "line",
    "who": "driver",
    "name": null,
@@ -11267,7 +11145,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 136,
+   "line": 132,
    "kind": "line",
    "who": "driver",
    "name": null,
@@ -11279,7 +11157,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 136,
+   "line": 132,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -11290,7 +11168,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 136,
+   "line": 132,
    "kind": "line",
    "who": "you",
    "name": null,
@@ -11302,7 +11180,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 154,
+   "line": 150,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11313,7 +11191,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 154,
+   "line": 150,
    "kind": "line",
    "who": "driver",
    "name": null,
@@ -11324,7 +11202,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 154,
+   "line": 150,
    "kind": "line",
    "who": "cvale",
    "name": null,
@@ -11335,7 +11213,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 154,
+   "line": 150,
    "kind": "line",
    "who": "driver",
    "name": null,
@@ -11346,7 +11224,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 154,
+   "line": 150,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11357,7 +11235,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 154,
+   "line": 150,
    "kind": "line",
    "who": "cvale",
    "name": null,
@@ -11368,7 +11246,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 164,
+   "line": 160,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11379,7 +11257,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 164,
+   "line": 160,
    "kind": "line",
    "who": "receipt",
    "name": null,
@@ -11390,7 +11268,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 164,
+   "line": 160,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11401,7 +11279,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 164,
+   "line": 160,
    "kind": "line",
    "who": "receipt",
    "name": null,
@@ -11412,7 +11290,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 164,
+   "line": 160,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11423,7 +11301,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 164,
+   "line": 160,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -11436,7 +11314,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 165,
+   "line": 161,
    "kind": "pass",
    "who": "driver",
    "name": null,
@@ -11447,7 +11325,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 166,
+   "line": 162,
    "kind": "pass",
    "who": "girl",
    "name": null,
@@ -11458,7 +11336,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 167,
+   "line": 163,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -11469,7 +11347,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 167,
+   "line": 163,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -11480,7 +11358,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 170,
+   "line": 166,
    "kind": "pass",
    "who": "driver",
    "name": null,
@@ -11491,7 +11369,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 175,
+   "line": 171,
    "kind": "line",
    "who": "driver",
    "name": null,
@@ -11502,7 +11380,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 175,
+   "line": 171,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -11513,7 +11391,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 175,
+   "line": 171,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -11525,7 +11403,7 @@
   },
   {
    "file": "75b_cart.js",
-   "line": 178,
+   "line": 174,
    "kind": "pass",
    "who": "driver",
    "name": null,
@@ -27298,6 +27176,154 @@
    "alt": null
   },
   {
+   "file": "90zo_hollow.js",
+   "line": 65,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Two bare places in the moss, side by side.",
+   "alt": null,
+   "key": "d",
+   "of": "Where You Stood"
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 65,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.",
+   "alt": null,
+   "key": "d",
+   "of": "A Piece of a Dial"
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 111,
+   "kind": "line",
+   "who": "wisp0",
+   "name": null,
+   "map": null,
+   "fn": "hlwAsk>talk",
+   "text": "I can go, if you like.",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 111,
+   "kind": "line",
+   "who": "wisp0",
+   "name": null,
+   "map": null,
+   "fn": "hlwAsk>talk",
+   "text": "Or I could stay.",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 125,
+   "kind": "narr",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "Stone. Then a crack of light. Then breath.",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 125,
+   "kind": "line",
+   "who": "tock",
+   "name": "Inch",
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "You MOVED!",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 125,
+   "kind": "line",
+   "who": "tock",
+   "name": "Inch",
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "You're the first I've ever seen come BACK.",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 125,
+   "kind": "line",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "Where are the others?",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 125,
+   "kind": "line",
+   "who": "tock",
+   "name": "Inch",
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "Who?",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 126,
+   "kind": "narr",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 126,
+   "kind": "line",
+   "who": "tock",
+   "name": "Inch",
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "I'm Inch. Mostly I ask people things, and wait.",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 127,
+   "kind": "card",
+   "who": "card",
+   "name": null,
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "The Hollow",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 127,
+   "kind": "card",
+   "who": "card",
+   "name": null,
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "South of the Petal Road",
+   "alt": null,
+   "key": "sub"
+  },
+  {
    "file": "95_input.js",
    "line": 22,
    "kind": "sys",
@@ -27573,18 +27599,6 @@
    "fn": "ltRevoke",
    "text": "Let the whole world wait its turn.",
    "alt": null
-  },
-  {
-   "file": "75b_cart.js",
-   "line": 68,
-   "kind": "choice",
-   "who": "you",
-   "name": null,
-   "map": null,
-   "fn": "cartWake>talk",
-   "text": "Move a finger",
-   "alt": null,
-   "where": ".o"
   },
   {
    "file": "90p_rowcross.js",
@@ -28175,6 +28189,18 @@
    "where": "MemberExpression"
   },
   {
+   "file": "90zo_hollow.js",
+   "line": 111,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "hlwAsk>talk",
+   "text": "Move a finger",
+   "alt": null,
+   "where": ".o"
+  },
+  {
    "file": "97b_lastturn.js",
    "line": 121,
    "kind": "narr",
@@ -28225,7 +28251,7 @@
    },
    {
     "file": "75b_cart.js",
-    "line": 133,
+    "line": 129,
     "names": [
      ""
     ],
@@ -28530,16 +28556,6 @@
      "Sorrel"
     ],
     "map": "grove"
-   }
-  ],
-  "wisp0": [
-   {
-    "file": "75b_cart.js",
-    "line": 68,
-    "names": [
-     ""
-    ],
-    "map": null
    }
   ],
   "watchman": [
@@ -29340,6 +29356,16 @@
      "A bell student"
     ],
     "map": "frostbell"
+   }
+  ],
+  "wisp0": [
+   {
+    "file": "90zo_hollow.js",
+    "line": 111,
+    "names": [
+     ""
+    ],
+    "map": null
    }
   ]
  },
@@ -31314,6 +31340,24 @@
    "text": "Fennel's Tent",
    "fn": "",
    "who": "town"
+  },
+  {
+   "file": "70_maps.js",
+   "line": 30,
+   "where": ".name",
+   "ui": true,
+   "text": "The Petal Road",
+   "fn": "",
+   "who": "road"
+  },
+  {
+   "file": "70_maps.js",
+   "line": 30,
+   "where": ".sub",
+   "ui": true,
+   "text": "South of Tumbledown",
+   "fn": "",
+   "who": "road"
   },
   {
    "file": "70_maps.js",
@@ -33414,15 +33458,6 @@
   },
   {
    "file": "90a_gx.js",
-   "line": 26,
-   "where": "gxOff()",
-   "ui": false,
-   "text": "context lost",
-   "fn": "gxInit",
-   "who": null
-  },
-  {
-   "file": "90a_gx.js",
    "line": 28,
    "where": "console.warn()",
    "ui": false,
@@ -33441,7 +33476,16 @@
   },
   {
    "file": "90c_bld3d.js",
-   "line": 120,
+   "line": 117,
+   "where": "gxOff()",
+   "ui": false,
+   "text": "the graphics chip was taken away",
+   "fn": "b3Lost",
+   "who": null
+  },
+  {
+   "file": "90c_bld3d.js",
+   "line": 134,
    "where": "console.warn()",
    "ui": false,
    "text": "3D buildings off:",
@@ -39839,6 +39883,42 @@
    "who": null
   },
   {
+   "file": "90zo_hollow.js",
+   "line": 11,
+   "where": ".n",
+   "ui": true,
+   "text": "A piece of a dial",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 55,
+   "where": "NewExpression",
+   "ui": false,
+   "text": "the south end of the road has changed",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 65,
+   "where": ".n",
+   "ui": true,
+   "text": "Where You Stood",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 65,
+   "where": ".n",
+   "ui": true,
+   "text": "A Piece of a Dial",
+   "fn": "",
+   "who": null
+  },
+  {
    "file": "95_input.js",
    "line": 31,
    "where": "document.querySelectorAl()",
@@ -39962,6 +40042,78 @@
    "ui": false,
    "text": "esc skip intro",
    "fn": "ltSkipLabel",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 15,
+   "where": "rescue()",
+   "ui": false,
+   "text": "the pictures are gone",
+   "fn": "rscWatch",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 23,
+   "where": "console.warn()",
+   "ui": false,
+   "text": "starting afresh:",
+   "fn": "rescue",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 25,
+   "where": "rscCard()",
+   "ui": false,
+   "text": "One moment",
+   "fn": "rescue",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 25,
+   "where": "rscCard()",
+   "ui": false,
+   "text": "The picture was lost. Picking it up again.",
+   "fn": "rescue",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 26,
+   "where": "rscCard()",
+   "ui": false,
+   "text": "The picture was lost",
+   "fn": "rescue",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 26,
+   "where": "rscCard()",
+   "ui": false,
+   "text": "Your game is saved. Close this page and open it again.",
+   "fn": "rescue",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 26,
+   "where": "rscCard()",
+   "ui": false,
+   "text": "Close this page and open it again.",
+   "fn": "rescue",
+   "who": null
+  },
+  {
+   "file": "99_rescue.js",
+   "line": 29,
+   "where": "rescue()",
+   "ui": false,
+   "text": "cannot build",
+   "fn": "loadMap",
    "who": null
   }
  ]

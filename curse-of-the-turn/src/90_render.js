@@ -30,7 +30,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   if(inv){if(!flyers.length)dispGold=inv.gold;const g=Math.round(Math.min(dispGold,inv.gold));if(g!==lastG){$('gold').textContent=g;lastG=g}}
   shakeAmt=Math.max(0,shakeAmt-real*36*Math.max(.3,shakeAmt/4));flashA=Math.max(0,flashA-real*2.2);
   if(fadeT>0){fadeA=Math.min(1,fadeA+real*4);if(fadeA>=1&&!pxHold()){fadeT=0;const f=fadeFn;fadeFn=null;if(f)f()}}else fadeA=Math.max(0,fadeA-real*2.5);
-  const ct=c6Cam()||lnCam()||lwCam()||tlCam()||hmCam()||rwCam()||tbCam()||swCam()||srCam()||camTarget();
+  const ct=hlwCam()||c6Cam()||lnCam()||lwCam()||tlCam()||hmCam()||rwCam()||tbCam()||swCam()||srCam()||camTarget();
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
   {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
     if(c3On()&&C3.F){// the lens sees further up than down, and widest at the far edge
@@ -66,11 +66,11 @@ function monImg(m){if(m.k==='barrel')return BARREL;if(m.k==='nest')return WP.nes
 function heroImg(h){const img=heroImgBase(h);return h.wake!=null?wakeImg(h,img):img}
 // Chapter One opens on a statue: the hero stands in stone, trembles, then cracks free from the head down
 const WAKE_STONE=2.4,WAKE_CRACK=1.1;let wakeC=null;
-function wakeImg(h,img){const k=T-h.wake;if(k<0||k>WAKE_STONE+WAKE_CRACK+.2){delete h.wake;if(cutscene==='wake')cutscene=null;return img}
+function wakeImg(h,img){const k=T-h.wake;if(k<0||k>WAKE_STONE+WAKE_CRACK+.2){delete h.wake;if(cutscene==='wake'&&!HLW.on)cutscene=null;return img}
   if(k>1.5&&!h.wk1){h.wk1=1;SFX.bump();shake(1.5)}
   if(k>WAKE_STONE&&!h.wk2){h.wk2=1;wakeBurst(h)}
   // the statue wears the legendary gear of the prologue; what steps out of it is in rags
-  const lk=hdOf(h).spr+'_legend',lf=pxGet(lk)?pxFrame(h,lk):img,st=stoneOf(lf);if(k<WAKE_STONE)return st;
+  const lk=hdOf(h).spr+'_legend',lf=pxGet(lk)?pxFrame(h,lk):img,st=cur.id==='hollow'?hlwStatue(h,lf,!!pxGet(lk)):stoneOf(lf);if(k<WAKE_STONE)return st;
   const f=Math.min(1,(k-WAKE_STONE)/WAKE_CRACK),W=st.width,H=st.height,ox=Math.round((W-img.width)/2),oy=(H-(st.fp||0))-(img.height-(img.fp||0));
   if(!wakeC||wakeC.width!==W||wakeC.height!==H){wakeC=document.createElement('canvas');wakeC.width=W;wakeC.height=H}
   const g=wakeC.getContext('2d'),cut=Math.round(H*f);g.clearRect(0,0,W,H);g.save();g.beginPath();g.rect(0,0,W,cut);g.clip();g.drawImage(img,ox,oy);g.restore();

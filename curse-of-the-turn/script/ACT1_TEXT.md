@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (641)
+## What he sees when he looks at things (643)
 
 
 ### `55_act.js`
@@ -755,6 +755,11 @@ None of this is voiced.
 - A replacement. It waited here for you.
 - Your name on the front. Still wrapped.
 
+### `90zo_hollow.js`: The Hollow: he wakes (C01.2)
+
+- **Where You Stood**: Two bare places in the moss, side by side.
+- **A Piece of a Dial**: An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.
+
 ## The journal (93)
 
 
@@ -998,8 +1003,6 @@ None of this is voiced.
 
 ### `75b_cart.js`: One more passenger: the cart (C01.2 and the ride of C01.3)
 
-- The Petal Road
-- South of Tumbledown
 - THE BRASS FIST
 - It closes when you move
 - TURN-STONE
@@ -1065,6 +1068,11 @@ None of this is voiced.
 
 - THE WRONG SIDE OF WINTER
 - The end of the chapter
+
+### `90zo_hollow.js`: The Hollow: he wakes (C01.2)
+
+- The Hollow
+- South of the Petal Road
 
 ## Notes and refusals: the small words the game says (228)
 

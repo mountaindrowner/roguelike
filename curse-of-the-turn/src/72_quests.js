@@ -30,7 +30,7 @@ const stepText=s=>typeof s.t==='function'?s.t():s.t;
 function renderQuestHud(){const e=$('quest');if(!e)return;const q=QUESTS.main,s=q.st[Q('main')],tt=tutText();if(tt){e.innerHTML='<b>Waking</b>'+esc(tt);return}e.innerHTML=s?'<b>'+q.n+'</b>'+esc(stepText(s)):''}
 
 // ================= Chapter One opens on the Petal Road (75b_cart.js) =================
-function prologue(){flags.prologue=2;qs.main=0;cartWake()}
+function prologue(){flags.prologue=2;qs.main=0}
 
 // ================= bosses =================
 function bossIntro(m){if(m.k==='ratking'){SFX.roar();shake(6);bigText('THE RAT KING','#c8a040','Keeper of the Mill Cellar');later(1.4,()=>tockSay('The Keeper! Every nest standing hardens his hide. Break the nests, then him.'));return}
