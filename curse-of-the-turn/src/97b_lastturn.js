@@ -132,8 +132,8 @@ function ltPick(i){const m=LST.menu;if(!m||LST.t-m.t0<.15)return;if(m.dead){ltSf
 function ltAdvance(){const b=LST.box;if(!b)return;if(!b.done){b.shown=b.text.length;b.done=true;return}if(LST.t-b.t0<.35)return;LST.box=null;if(voxCur&&AC.currentTime<voxCur.until)voxStop(.3);ltSfx('next');b.res()}
 // skip: always offered. The first time through it asks once more, so nobody loses the story to a stray key.
 function ltSkipArmed(){return LST.skipArm!=null&&LST.t-LST.skipArm<3}
-function ltSkipLabel(){return ltSkipArmed()?'press again to skip':LST.seen?'esc  skip':'esc  skip intro'}
-function ltSkipRect(){const w=ltSkipLabel().length*LTF.w+12;return LST.battle?[4,ltNarrow()&&!LST.cut?Math.max(5,ltO()[1]-28)+26:4,w,15]:[LST.W-w-4,LST.H-19,w,15]}
+function ltSkipLabel(){const t=cartTouch();return ltSkipArmed()?(t?'tap':'press')+' again to skip':(t?'':'esc  ')+(LST.seen?'skip':'skip intro')}
+function ltSkipRect(){const w=ltSkipLabel().length*LTF.w+12;return LST.battle?[4,ltNarrow()&&!LST.cut?Math.max(5,ltO()[1]-28)+26:4,w,15]:[LST.W-w-4,ltNarrow()?5:LST.H-19,w,15]}
 function ltSkipPress(){if(LST.seen||ltSkipArmed()){ltSkip();return}LST.skipArm=LST.t;ltSfx('cur')}
 function ltSkipDraw(g){const[x,y,w,h]=ltSkipRect(),arm=ltSkipArmed();g.fillStyle=arm?'rgba(12,6,20,.85)':'rgba(8,4,12,.55)';g.fillRect(x,y,w,h);
   if(arm){g.globalAlpha=.6+.4*Math.sin(LST.t*8);g.fillStyle=LTC.gold;g.fillRect(x,y,w,1);g.fillRect(x,y+h-1,w,1);g.globalAlpha=1}
@@ -266,7 +266,7 @@ function ltStage(){const W=LST.W,H=LST.H,key=W+'x'+H;if(LST.stage&&LST.stageKey=
     if(brk){g.fillStyle='rgba(0,0,0,0)';for(let i=0;i<w;i++){const cut=Math.round(Math.abs(Math.sin(i*1.7+x))*brk);g.clearRect(x-w/2+i,top-1,1,cut+1);g.fillStyle='#9a88b0';g.fillRect(x-w/2+i,top+cut,1,1)}}
     else{g.fillStyle='#7e6e94';g.fillRect(x-w/2-3,top-5,w+6,5);g.fillStyle='#a090b8';g.fillRect(x-w/2-3,top-5,w+6,1);g.fillStyle='#3e3250';g.fillRect(x-w/2-3,top-1,w+6,1)}
     for(let i=0;i<4;i++){const yy=top+8+((n2(x,i)*(h-20))|0),xx=x-w/2+((n2(i,x)*w)|0);g.fillStyle='#2a2034';g.fillRect(xx,yy,1,3);g.fillRect(xx+1,yy+2,1,2)}};
-  lhGuide(g,ox,oy);pillar(74,118,72,10,7);pillar(326,118,80,10,0);pillar(30,206,130,16,12);pillar(370,206,118,16,18);
+  pillar(74,118,72,10,7);pillar(326,118,80,10,0);pillar(30,206,130,16,12);pillar(370,206,118,16,18);
   return c}
 // party: seen from behind, facing ???. They breathe until time stops.
 function ltHeroDraw(g,p){const C=PX[p.px];if(!C)return;const tt=ltT(),x=200+p.dx,y=LT_PY-Math.round(p.off);

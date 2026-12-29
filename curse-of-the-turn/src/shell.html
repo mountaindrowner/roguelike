@@ -368,9 +368,9 @@ body.dark #pad{visibility:hidden}
 #tprompt{border-radius:10px;font:13px var(--sans);border-color:var(--gold)}
 
 @media (pointer:coarse),(max-width:760px){
- #dock{top:max(124px,calc(env(safe-area-inset-top) + 116px));bottom:auto;right:8px;flex-direction:column}
+ #dock{top:max(124px,calc(env(safe-area-inset-top) + 116px),min(var(--mmb,0px),calc(100dvh - 440px)));bottom:auto;right:8px;flex-direction:column}
  #dock button{width:34px;height:34px;font-size:15px}#dock button i{display:none}
- .pm{width:158px;padding:3px 6px 4px 4px}.pm canvas{width:30px;height:30px}.pmi b{font-size:12.5px}.pm .bar{height:10px}.pm.turn::after{display:none}
+ .pm{width:158px;padding:3px 6px 4px 4px}.pm canvas{width:30px;height:30px}.pmi b{font-size:12.5px}.pm .bar{height:12px;margin-top:1px}.pm .bar span{font-size:9px;line-height:10px;-webkit-text-size-adjust:100%}.pm.turn::after{display:none}
  #mid b{font-size:15px}.dial{display:none}
  #dlgN{left:12px;top:-12px}#dlg{padding:14px 12px 10px}#dlgP{width:64px;height:64px}
  .statg{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -408,6 +408,7 @@ body.dark #pad{visibility:hidden}
 #swbar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:14px;z-index:8}#swbar.on{display:flex}#swbar .dopt{font-size:17px;padding:14px 22px;white-space:nowrap;background:#2a1c12}
 body.serving #abil,body.serving #pad,body.serving #dock,body.serving #quest{visibility:hidden}
 /* while the pump runs, what people shout goes under the picture, not over it */
+@media (max-width:620px) and (orientation:portrait){body:not(.pumping):not(.fighting) #toasts{left:8px;transform:none;width:max(190px,calc(100vw - var(--mmw,90px) - 20px))}}
 body.pumping #toasts{top:68%}
 body.fighting #toasts{top:max(118px,calc(env(safe-area-inset-top) + 112px))}
 /* ================= design system v3: the clock's own windows ================= */

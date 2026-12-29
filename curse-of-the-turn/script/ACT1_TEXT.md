@@ -1074,7 +1074,7 @@ None of this is voiced.
 - The Hollow
 - South of the Petal Road
 
-## Notes and refusals: the small words the game says (228)
+## Notes and refusals: the small words the game says (229)
 
 
 ### `40_time.js`
@@ -1258,6 +1258,7 @@ None of this is voiced.
 ### `75_tutor.js`: First steps: what he is told to do, the gear, the first Knot
 
 - Move a finger.
+- Walk to the cart. Tap the ground, or use the arrows.
 - Walk to the cart. Arrow keys, WASD, or click the ground.
 - He takes every turn you spend. Give yours away: tap ⏳.
 - He takes every turn you spend. Give yours away: press Space.

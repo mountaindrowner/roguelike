@@ -3,7 +3,7 @@ const H=require('./H.js');H.run('hout',async h=>{const{p,ev}=h;const st=()=>ev((
  await ev(()=>{localStorage.cott_gx='1'});await p.reload();await p.waitForFunction(()=>typeof state!=='undefined'&&state==='title');
  await ev(()=>{hideTitle();startChapter('Wren','grell')});await p.waitForFunction(()=>HLW.on&&HLW.t>2.2,null,{timeout:20000});await p.mouse.click(300,300);h.log('hurried on: asking',await p.waitForFunction(()=>!!dlg,null,{timeout:3000}).then(()=>true,()=>false));
  await h.say(['finger']);await h.wait(()=>!!dlg);await h.say();h.log('awake',await st());await h.sleep(1500);await h.shot('up');
- await ev(()=>startTravel(23,4));await h.wait(()=>P.y<8,150);await h.shot('way');await ev(()=>startTravel(17,0));await h.wait(()=>cur.id==='road',150);await h.sleep(1800);h.log('road',await st());await h.shot('road');
+ await ev(()=>startTravel(25,5));await h.wait(()=>P.y<8,150);await h.shot('way');await ev(()=>startTravel(25,0));await h.wait(()=>cur.id==='road',150);await h.sleep(1800);h.log('road',await st());await h.shot('road');
  await ev(()=>startTravel(14,26));await h.wait(()=>flags.tut===2,120);h.log('cart',await st());
  // a save made in the Hollow before he had walked out, and one made after everything
  await ev(()=>{combat=false;CSC.fight=null;flags.tut=1;loadMap('hollow','start');autoSave()});await h.sleep(500);await ev(()=>loadGame());await h.sleep(1200);h.log('saved in the hollow',await st());

@@ -5,7 +5,7 @@ const adv=async(all)=>{for(let i=0;i<40;i++){if(!await p.evaluate(()=>{if(!dlg)r
 const wd=()=>p.waitForFunction(()=>dlg,null,{timeout:9000});
 const go=async(x,y)=>{await p.evaluate(([x,y])=>startTravel(x,y),[x,y]);await p.waitForFunction(()=>!travel||dlg||CSC.fight,null,{timeout:12000});await p.waitForTimeout(250)};
 // out of the Hollow and up to the road, once he is awake
-const upTo=async()=>{await p.waitForFunction(()=>canAct(),null,{timeout:9000});await p.evaluate(()=>startTravel(17,0));await p.waitForFunction(()=>cur.id==='road'&&canAct(),null,{timeout:25000});await p.waitForTimeout(300)};
+const upTo=async()=>{await p.waitForFunction(()=>canAct(),null,{timeout:9000});await p.evaluate(()=>startTravel(25,0));await p.waitForFunction(()=>cur.id==='road'&&canAct(),null,{timeout:25000});await p.waitForTimeout(300)};
 const quick=()=>p.waitForFunction(()=>HLW.t>=2,null,{timeout:20000}).then(()=>p.evaluate(()=>hlwHurry()));
 const start=async()=>{await open();await p.evaluate(()=>{hideTitle();startChapter('Wren')});await quick();await wd();await adv();await wd();await adv();await upTo()};
 const fight=async()=>{await go(14,26);await p.waitForFunction(()=>CSC.fight,null,{timeout:5000});await p.waitForTimeout(150);await p.evaluate(()=>{lastAct=0;act(0,0)});await wd();await adv();await p.waitForFunction(()=>flags.tut===3&&!cutscene,null,{timeout:6000})};

@@ -985,3 +985,15 @@ The user: the scene where he is found "should be more picturesque", in a clearin
 - Few words: one line for the path, one for its weapon and armour. An ability says what it does when it is pointed at, tapped or tabbed to. Health and attack are left out, because all four start the same.
 - Built in `src/96b_paths.js` (`PTH`, `pth*`), with the title's relief method. The stone is lit once per screen size; a frame only lays pictures over each other.
 - The menus' blur behind a panel is switched off on this screen: it cut the frame rate by half and nothing shows through.
+
+## The Hollow, made readable (29 Dec 2026)
+
+The user, on a phone: "so much clutter and not enough 2dhd dynamics in the scene, it's also hard to see what is walkable and what's not". This replaces what the section above says about how the clearing is planted and where the way out runs. The scene and its words are unchanged.
+
+- **Bright floor means walkable.** The glade and the path are lit, short grass with nothing tall on them. Everything else is one dark wall of fern and trees, or water. Worn stones lead to the way out, where the light is. The same rule should hold in any new outdoor place.
+- **Few things, each at an edge:** a mossy rock, bluebells and toadstools by him, a few lilies and reeds, one piece of the dial. No random undergrowth, stumps, swings or bird boxes: nobody has been here.
+- **The pool is in front**, so an upright phone has still water in its lower half, not the tops of trees. It reflects the woods, the hero and Inch, and the rain makes rings on it.
+- **Depth comes from tone and air.** The woods go darker and bluer in steps, the farthest into mist. Beams, drifting mist and dust move all the time; near specks are out of focus. The ground and the trees' tones are painted once per visit (about 0.15 s in the test browser).
+- **On phones:** the tip box stays clear of the small map, the side buttons start below it, and tips say "tap" where there is no keyboard. In the prologue the skip label is at the top right, off the speech box.
+- **The iron upright on the prologue's dais is gone.** It read as a drawing fault on a tall screen. The blade and its guide are still in the close-up, where they matter.
+

@@ -87,9 +87,6 @@ function lhGrabDraw(g){const G=LST.grab,t=G?LST.t-G.t0:-1;if(!G||t<0||!LH.ok||t>
   const a=Math.min(1,t*4)*(t>1.7?Math.max(0,1-(t-1.7)/1.0):1);g.save();g.globalCompositeOperation='lighter';
   const gl=g.createRadialGradient(ox+G.x,y+80,8,ox+G.x,y+80,110);gl.addColorStop(0,'rgba(255,200,100,'+(.34*a).toFixed(3)+')');gl.addColorStop(1,'rgba(160,60,120,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=a*.88;g.drawImage(c,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=a*(.16+.06*Math.sin(LST.t*17));g.drawImage(c,0,0);g.restore()}
 
-// ---- on the dais: the same iron upright, standing behind the four of them, with its blade hung high ----
-function lhGuide(g,ox,oy){const x=ox+116,b=oy+150,C=['#8d87a2','#5f596f','#45405a','#332e44','#221e2e'];g.fillStyle='#1c1828';g.fillRect(x-5,b-3,16,5);g.fillStyle='#5f596f';g.fillRect(x-4,b-4,14,2);for(let i=0;i<5;i++){g.fillStyle=C[i];g.fillRect(x+i,0,1,b-3)}
-  for(let y=b-10;y>0;y-=6){g.fillStyle='#15111c';g.fillRect(x+2,y,2,1)}const y=oy+22;g.fillStyle='#2a2536';g.fillRect(x-3,y-9,22,9);g.fillStyle='#5f596f';g.fillRect(x-3,y-9,22,1);g.fillStyle='#d8d2ea';g.fillRect(x-3,y,22,1)}
 // names are gone from the window: a face, and a smear of light where the word should be
 function lhName(g,p,x,y,on){const ic=ltIcon(p.id);if(ic)g.drawImage(ic,1,0,11,11,x,y+1,11,11);const w={grell:30,hero:36,pip:28,ashlow:38}[p.id],gr=g.createLinearGradient(x+15,0,x+15+w,0),c=p.dead?'120,110,130':on?'255,226,150':'236,224,240';
   gr.addColorStop(0,'rgba('+c+',0)');gr.addColorStop(.3,'rgba('+c+',.55)');gr.addColorStop(.6,'rgba('+c+',.4)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x+15,y+5,w,4);g.fillRect(x+18,y+4,w-8,6)}

@@ -5,7 +5,7 @@
 // hatch first hears what a Knot is (flags.knot_seen: 1 told, 2 the first one is untied).
 const TUT=[
  {t:'Move a finger.',goal:()=>null},
- {t:'Walk to the cart. Arrow keys, WASD, or click the ground.',goal:()=>({map:'road',x:14,y:24,label:'The cart'})},
+ {t:()=>'Walk to the cart. '+(cartTouch()?'Tap the ground, or use the arrows.':'Arrow keys, WASD, or click the ground.'),goal:()=>({map:'road',x:14,y:24,label:'The cart'})},
  {t:()=>CSC.fight&&CSC.fight.n>1?'He takes every turn you spend. Give yours away: '+cartWaitKey()+'.':'Get past the brass fist.',goal:()=>null},
  {t:'Something fell from the cart. Pick it up.',goal:()=>CSC.chip?{map:'road',x:CSC.chip[0],y:CSC.chip[1],label:'Turn-Stone'}:null},
  {t:()=>'Take a step, then take it back: '+(cartTouch()?'tap ⌛.':'press U.'),goal:()=>null},

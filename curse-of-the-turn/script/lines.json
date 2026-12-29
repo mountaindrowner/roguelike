@@ -10159,8 +10159,22 @@
    "name": null,
    "map": null,
    "fn": "",
+   "text": "Walk to the cart. Tap the ground, or use the arrows.",
+   "alt": "75_tutor.js:1",
+   "how": "or",
+   "key": "tutorial"
+  },
+  {
+   "file": "75_tutor.js",
+   "line": 8,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "",
    "text": "Walk to the cart. Arrow keys, WASD, or click the ground.",
-   "alt": null,
+   "alt": "75_tutor.js:1",
+   "how": "or",
    "key": "tutorial"
   },
   {
@@ -10172,7 +10186,7 @@
    "map": null,
    "fn": "",
    "text": "He takes every turn you spend. Give yours away: tap ⏳.",
-   "alt": "75_tutor.js:1",
+   "alt": "75_tutor.js:2",
    "how": "or",
    "key": "tutorial"
   },
@@ -10185,7 +10199,7 @@
    "map": null,
    "fn": "",
    "text": "He takes every turn you spend. Give yours away: press Space.",
-   "alt": "75_tutor.js:1",
+   "alt": "75_tutor.js:2",
    "how": "or",
    "key": "tutorial"
   },
@@ -10198,7 +10212,7 @@
    "map": null,
    "fn": "",
    "text": "Get past the brass fist.",
-   "alt": "75_tutor.js:1",
+   "alt": "75_tutor.js:2",
    "how": "or",
    "key": "tutorial"
   },
@@ -10223,7 +10237,7 @@
    "map": null,
    "fn": "",
    "text": "Take a step, then take it back: tap ⌛.",
-   "alt": "75_tutor.js:2",
+   "alt": "75_tutor.js:3",
    "how": "or",
    "key": "tutorial"
   },
@@ -10236,7 +10250,7 @@
    "map": null,
    "fn": "",
    "text": "Take a step, then take it back: press U.",
-   "alt": "75_tutor.js:2",
+   "alt": "75_tutor.js:3",
    "how": "or",
    "key": "tutorial"
   },
@@ -10308,7 +10322,7 @@
    "map": null,
    "fn": "tutDress",
    "text": "A sword and a mail coat. They nearly fit.",
-   "alt": "75_tutor.js:3",
+   "alt": "75_tutor.js:4",
    "how": "or",
    "key": "sub"
   },
@@ -10321,7 +10335,7 @@
    "map": null,
    "fn": "tutDress",
    "text": "A bow and a green cloak. They nearly fit.",
-   "alt": "75_tutor.js:3",
+   "alt": "75_tutor.js:4",
    "how": "or",
    "key": "sub"
   },
@@ -10334,7 +10348,7 @@
    "map": null,
    "fn": "tutDress",
    "text": "Two knives and a dark hood. They nearly fit.",
-   "alt": "75_tutor.js:3",
+   "alt": "75_tutor.js:4",
    "how": "or",
    "key": "sub"
   },
@@ -10347,7 +10361,7 @@
    "map": null,
    "fn": "tutDress",
    "text": "A walking staff and a winter robe. They nearly fit.",
-   "alt": "75_tutor.js:3",
+   "alt": "75_tutor.js:4",
    "how": "or",
    "key": "sub"
   },
@@ -10360,7 +10374,7 @@
    "map": null,
    "fn": "tutDress",
    "text": "Arms and armor. They nearly fit.",
-   "alt": "75_tutor.js:3",
+   "alt": "75_tutor.js:4",
    "how": "or",
    "key": "sub"
   },
@@ -27177,7 +27191,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 65,
+   "line": 131,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27190,7 +27204,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 65,
+   "line": 131,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27203,7 +27217,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 111,
+   "line": 179,
    "kind": "line",
    "who": "wisp0",
    "name": null,
@@ -27214,7 +27228,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 111,
+   "line": 179,
    "kind": "line",
    "who": "wisp0",
    "name": null,
@@ -27225,7 +27239,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 125,
+   "line": 193,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -27236,7 +27250,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 125,
+   "line": 193,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27247,7 +27261,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 125,
+   "line": 193,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27258,7 +27272,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 125,
+   "line": 193,
    "kind": "line",
    "who": "you",
    "name": null,
@@ -27269,7 +27283,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 125,
+   "line": 193,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27280,7 +27294,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 126,
+   "line": 194,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -27291,7 +27305,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 126,
+   "line": 194,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27302,7 +27316,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 127,
+   "line": 195,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -27313,7 +27327,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 127,
+   "line": 195,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -28190,7 +28204,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 111,
+   "line": 179,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -29361,7 +29375,7 @@
   "wisp0": [
    {
     "file": "90zo_hollow.js",
-    "line": 111,
+    "line": 179,
     "names": [
      ""
     ],
@@ -39893,7 +39907,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 55,
+   "line": 120,
    "where": "NewExpression",
    "ui": false,
    "text": "the south end of the road has changed",
@@ -39902,7 +39916,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 65,
+   "line": 131,
    "where": ".n",
    "ui": true,
    "text": "Where You Stood",
@@ -39911,7 +39925,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 65,
+   "line": 131,
    "where": ".n",
    "ui": true,
    "text": "A Piece of a Dial",
@@ -40211,7 +40225,7 @@
    "line": 135,
    "where": "fn ltSkipLabel",
    "ui": false,
-   "text": "press again to skip",
+   "text": "again to skip",
    "fn": "ltSkipLabel",
    "who": null
   },
@@ -40220,7 +40234,7 @@
    "line": 135,
    "where": "fn ltSkipLabel",
    "ui": false,
-   "text": "esc skip intro",
+   "text": "skip intro",
    "fn": "ltSkipLabel",
    "who": null
   },
