@@ -977,3 +977,11 @@ The user: the scene where he is found "should be more picturesque", in a clearin
 - **A tap or a key goes straight to Inch's question**, after two seconds.
 - **He can go back.** His footprints are there. Nothing else is, so far.
 - **A place can draw its own leaves against the lens** (`fore()` on a map), where the usual dark foliage would cover what matters.
+
+## The Hall of Paths: choosing how he starts (29 December)
+
+- NEW GAME opens a hall behind the title's stone wall: four stained-glass windows, one for each path, with a hero in stone at the foot of each. Choosing one lights its window, throws its colours over the carving and the floor, and wakes the statue from the feet up.
+- It never scrolls. The hall takes the height the tablet of words leaves it. Where four windows do not fit side by side, the view stands in front of one and slides to the next, by swipe or arrow.
+- Few words: one line for the path, one for its weapon and armour. An ability says what it does when it is pointed at, tapped or tabbed to. Health and attack are left out, because all four start the same.
+- Built in `src/96b_paths.js` (`PTH`, `pth*`), with the title's relief method. The stone is lit once per screen size; a frame only lays pictures over each other.
+- The menus' blur behind a panel is switched off on this screen: it cut the frame rate by half and nothing shows through.

@@ -176,27 +176,18 @@ function showHud(on){for(const id of ['hud','abil','quest'])$(id).style.display=
 // ================= the title, making your hero, and falling =================
 // the starting jobs of the one hero (job ids, see 74b_hero.js)
 const STARTERS=['fighter','ranger','rogue','tiefling'];let selH=0;
-function toTitle(){state='title';WND=null;windHud();modal=false;dlg=null;$('dlg').classList.remove('on');showHud(false);$('order').style.display='none';$('end').classList.remove('on');$('create').classList.remove('on');
+function toTitle(){state='title';WND=null;windHud();modal=false;dlg=null;$('dlg').classList.remove('on');showHud(false);$('order').style.display='none';$('end').classList.remove('on');hideCreate();
   party=[mkHero('hero','',null,'fighter')];setActor(party[0]);inv={gold:0,pot:0,flask:0,blink:0,thunder:0,mat:{},gear:[],bench:[],stones:0,stoneMax:0};flags={};qs={};mstates={};clock=66000;nextTick=66100;stats=newStats();
   loadMap('town','start');renderTitle();$('title').classList.add('on');if(!window.__warmed){window.__warmed=1;warmTrees();pxFirst();setTimeout(b3Warm,60)}}
 function renderTitle(){const has=!!localStorage.getItem(SAVE_KEY);$('titleBox').innerHTML='<svg class="tclock" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#c8a040" stroke-width="3" opacity=".5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#c8a040" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/>'+Array.from({length:12},(_,i)=>'<rect x="98" y="10" width="4" height="'+(i%3?8:14)+'" fill="#ffd23a" opacity=".7" transform="rotate('+i*30+' 100 100)"/>').join('')+'<rect class="hh" x="97" y="46" width="6" height="56" rx="3" fill="#ffd23a" opacity=".55"/><rect class="mh" x="98.5" y="24" width="3" height="78" rx="1.5" fill="#fff2c0" opacity=".6"/><circle cx="100" cy="100" r="6" fill="#ffd23a" opacity=".8"/></svg><div class="kick">CHAPTER ONE · THE STOPPED HOUR</div><h1>THE CURSE<br>OF THE TURN</h1><div class="curseT">when you move, the world moves</div>'+
   '<div class="sub">The Sun-Clock is broken. Every living thing takes turns now, and some have stopped taking them at all.<br>A pixel adventure where the whole world runs on turns.</div>'+
   (has?'<button class="btn" id="contT">Continue</button>':'')+'<button class="btn'+(has?' alt':'')+'" id="newT">New Adventure</button><div class="meta">Arrows/WASD or click to move · hover anything to look · J journal · I party · M map</div>';
   if(has)$('contT').onclick=()=>{audio();loadGame()};$('newT').onclick=()=>{audio();showCreate()}}
-function hideTitle(){$('title').classList.remove('on');$('create').classList.remove('on')}
+function hideTitle(){$('title').classList.remove('on');hideCreate()}
 // what comes after the title: the saved place, or the cast of the prologue and the road
 function pxFirst(){const get=async L=>{for(const k of L)if(PXD[k])try{await pxFile(k)}catch(e){}};let s=null;try{s=JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){}
-  if(s&&s.party)get([...pxNeeds(s.cur),'fighter_rags',...s.party.map(h=>{try{return hdOf(h).spr}catch(e){return''}})]);else get([...ltCast(STARTERS[selH]),'fighter_rags',...CART_PX,...pxNeeds('hollow'),...pxNeeds('road')])}
-function showCreate(){pxWant(['fighter_rags']);$('title').classList.remove('on');$('create').classList.add('on');renderCreate()}
-function renderCreate(){const id=STARTERS[selH],J=JOBS[id],h=HD(id),G=JOB_GEAR[id];const nm=$('heroName')?$('heroName').value:'';
-  $('createBox').innerHTML='<h2>Choose your path</h2><div class="dim" style="text-align:center;margin:-4px 0 8px">One hero. The path you start on is only the first: the others are taught at the inn.</div><div class="hwrap"><div class="hgrid">'+STARTERS.map((q,i)=>'<button class="hc'+(i===selH?' on':'')+'" data-i="'+i+'" style="--rc:#f0c040"><canvas width="64" height="64"></canvas><b>'+JOBS[q].n+'</b><small>'+JOB_GEAR[q].wpn.map(k=>WPN_KIND[k]).join('')+'</small></button>').join('')+'</div>'+
-   '<div class="hdet"><h2>The '+J.n+'</h2><div class="dim">'+J.d+'</div><div class="sts">HP <b>'+HERO_BASE.hp+'</b> · ATK <b>'+HERO_BASE.atk+'</b> · DEF <b>'+HERO_BASE.def+'</b> · Weapon <b>'+G.wpn.map(k=>WPN_KIND[k]).join(', ')+'</b> · Armor <b>'+G.arm.map(k=>ARM_WT[k]).join(', ')+'</b></div><div class="pro">+ As main job: '+J.main[0]+'</div>'+'<div class="dim">'+wpnInfoK(GEAR[G.w[0]].kind)+'.</div>'+(JOB_CON[id]?'<div class="con">− '+JOB_CON[id]+'</div>':'')+'<div class="pas" title="'+esc(h.pas[1])+'"><b>'+h.pas[0]+'</b> <small class="dim">'+esc(h.pas[1])+'</small></div>'+
-   '<div class="abchips">'+J.ab.map(a=>'<span class="abchip" title="'+esc(AB[a].n+': '+AB[a].d)+'"><span class="i">'+AB[a].ic+'</span>'+AB[a].n+(AB[a].cd?'<small>'+AB[a].cd+'</small>':'')+'</span>').join('')+'</div>'+
-   '</div></div>'+
-   '<div style="text-align:center;margin-top:12px"><label class="dim">Name </label><input id="heroName" maxlength="14" value="'+esc(nm||pick(['Wren','Tamsin','Rook','Ash','Briar','Sable','Fen','Corin']))+'"><br><button class="btn" id="goB">Begin [Enter]</button><button class="btn alt" id="backB">Back [Esc]</button></div>';
-  createPorts();$('createBox').querySelectorAll('.hc').forEach(b=>{b.onclick=()=>{selH=+b.dataset.i;SFX.tick();renderCreate()}});
-  $('goB').onclick=()=>newGame();$('backB').onclick=()=>{$('create').classList.remove('on');renderTitle();$('title').classList.add('on')}}
-function createPorts(){$('createBox').querySelectorAll('.hc').forEach(b=>drawPortrait(b.querySelector('canvas'),(HSPR[JOB_LOOK[STARTERS[+b.dataset.i]]]||HSPR.fighter)[0]))}
+  if(s&&s.party)get([...pxNeeds(s.cur),'fighter_rags',...s.party.map(h=>{try{return hdOf(h).spr}catch(e){return''}})]);else get([...ltCast(STARTERS[selH]),...STARTERS.map(j=>JOB_LOOK[j]),'fighter_rags',...CART_PX,...pxNeeds('hollow'),...pxNeeds('road')])}
+// making your hero: showCreate and the hall of paths are in 96b_paths.js
 const newStats=()=>({turns:0,battles:0,kills:0,chests:0,gold:0,elites:0,slams:0,ff:0,maxCombo:0,crafted:0,nights:0});
 function newGame(){const name=($('heroName').value||'Traveller').trim().slice(0,14)||'Traveller';audio();hideTitle();ltStart(name,STARTERS[selH],hand=>startChapter(name,hand))}
 function startChapter(name,hand){

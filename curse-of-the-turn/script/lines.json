@@ -33341,7 +33341,7 @@
   },
   {
    "file": "80_ui.js",
-   "line": 207,
+   "line": 198,
    "where": "$('endBox').innerHTML=",
    "ui": false,
    "text": "Your whole party has fallen, the last to",
@@ -33350,7 +33350,7 @@
   },
   {
    "file": "80_ui.js",
-   "line": 207,
+   "line": 198,
    "where": "$('endBox').innerHTML=",
    "ui": false,
    "text": "You have fallen to",
@@ -33359,7 +33359,7 @@
   },
   {
    "file": "80_ui.js",
-   "line": 207,
+   "line": 198,
    "where": "$('endBox').innerHTML=",
    "ui": false,
    "text": "...but the Turn-Stone remembers where you last rested.",
@@ -33368,7 +33368,7 @@
   },
   {
    "file": "80_ui.js",
-   "line": 207,
+   "line": 198,
    "where": "$('endBox').innerHTML=",
    "ui": false,
    "text": "...and nothing remembers where you rested. Begin again.",
@@ -33377,7 +33377,7 @@
   },
   {
    "file": "80_ui.js",
-   "line": 215,
+   "line": 206,
    "where": "document.querySelectorAl()",
    "ui": false,
    "text": "#dock button",
@@ -39942,6 +39942,186 @@
    "where": ".heroes",
    "ui": false,
    "text": "⏎ play as · esc back",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 11,
+   "where": ".bash",
+   "ui": false,
+   "text": "Shove a foe two tiles. A wall makes it worse.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 11,
+   "where": ".whirl",
+   "ui": false,
+   "text": "Hits all eight tiles around you, and throws them back.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 11,
+   "where": ".charge",
+   "ui": false,
+   "text": "Rush five tiles into the first foe.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 11,
+   "where": ".pas",
+   "ui": true,
+   "text": "When a slow blow misses you, your next hit is a crit.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 11,
+   "where": ".arm",
+   "ui": false,
+   "text": "any armour",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 13,
+   "where": ".shoot",
+   "ui": false,
+   "text": "One slow, careful arrow. Seven tiles.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 13,
+   "where": ".pierce",
+   "ui": false,
+   "text": "Goes through everything in the line.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 13,
+   "where": ".vault",
+   "ui": false,
+   "text": "Leap over anything. Leave a snare behind.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 13,
+   "where": ".pas",
+   "ui": true,
+   "text": "Stand still, and your arrows hit harder.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 13,
+   "where": ".arm",
+   "ui": false,
+   "text": "light or medium armour",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 15,
+   "where": ".step",
+   "ui": false,
+   "text": "Vanish. Appear behind them. Stab.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 15,
+   "where": ".smoke",
+   "ui": false,
+   "text": "Nobody outside the smoke can see you in it.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 15,
+   "where": ".caltrops",
+   "ui": false,
+   "text": "Five tiles nobody wants to walk on.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 15,
+   "where": ".pas",
+   "ui": true,
+   "text": "Double damage to the stunned, the blind and the alone.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 15,
+   "where": ".arm",
+   "ui": false,
+   "text": "light armour",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 17,
+   "where": ".blast",
+   "ui": false,
+   "text": "A bolt that knocks them back.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 17,
+   "where": ".hex",
+   "ui": false,
+   "text": "A cursed foe takes half as much again, from everything.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 17,
+   "where": ".swap",
+   "ui": false,
+   "text": "Trade places with anything. It arrives burning.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 17,
+   "where": ".pas",
+   "ui": true,
+   "text": "Every kill heals you a little.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "96b_paths.js",
+   "line": 17,
+   "where": ".arm",
+   "ui": false,
+   "text": "robes or light armour",
    "fn": "",
    "who": null
   },

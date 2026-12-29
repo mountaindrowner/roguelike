@@ -151,7 +151,7 @@ h3{margin:12px 0 4px;font-size:14px;color:var(--gold);letter-spacing:1px}
 .pack{font-size:13px;line-height:1.7}.legend{font-size:12px;text-align:center;color:var(--dim)}#bigmap{display:block;margin:8px auto;image-rendering:pixelated;border:2px solid #3a2a1e}
 .world{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.world span{background:#120c08;border:1px solid #3a2a1e;border-radius:4px;padding:3px 8px;font-size:12.5px}.world .unk{color:#555}.world .here{border-color:var(--gold);color:var(--gold)}
 .menu{display:flex;flex-direction:column;align-items:center;gap:4px}.menu .btn{min-width:240px}
-#create .box{max-width:900px;text-align:left}#heroName{font:inherit;font-size:16px;background:#120c08;color:var(--ink);border:2px solid #5a4028;border-radius:6px;padding:6px 10px;margin:6px;width:200px;text-align:center;user-select:text;-webkit-user-select:text}
+#heroName{font:inherit;font-size:16px;background:#120c08;color:var(--ink);border:2px solid #5a4028;border-radius:6px;padding:6px 10px;margin:6px;width:200px;text-align:center;user-select:text;-webkit-user-select:text}
 .hgrid{grid-template-columns:repeat(2,110px)}
 #saved{position:fixed;right:12px;top:auto;bottom:120px;color:#9aff9a;font-size:12px;opacity:0;pointer-events:none;text-shadow:1px 1px 0 #000}#saved.go{animation:sv 2s}
 @keyframes sv{0%,100%{opacity:0}15%,70%{opacity:1}}
@@ -541,14 +541,7 @@ h2,#create h2,.hdet h2,.pdet h2,#perkT,#endBox h2,.card .nm,#panel h3,.mgrid h3{
 .mgrid .vol input::-moz-range-thumb{width:10px;height:16px;border:0;border-radius:0;background:linear-gradient(#fff2c4,#d8a040);box-shadow:0 0 0 1px #3a2008}
 #helpT{margin:14px auto 0;max-width:720px;font-size:13px;line-height:1.6;color:var(--dim);padding:10px 14px;border:1px solid transparent;border-image:var(--sock) 5 fill / var(--sw) / 0 round}
 #helpT b{color:var(--ink)}
-/* choosing a path: the heroes stand in pools of light */
-#create .hc{position:relative;overflow:hidden;transition:transform .15s,filter .15s}
-#create .hc canvas{width:80px;height:80px;background:radial-gradient(ellipse at 50% 88%,rgba(255,214,140,.0),transparent 60%);transition:filter .2s}
-#create .hc.on canvas{background:radial-gradient(ellipse at 50% 92%,rgba(255,214,140,.35),rgba(255,214,140,.08) 45%,transparent 70%);filter:drop-shadow(0 0 8px rgba(255,216,119,.45));animation:heroBob 1.6s ease-in-out infinite alternate}
-#create .hc:not(.on){filter:saturate(.55) brightness(.78)}#create .hc:hover{filter:none;transform:translateY(-2px)}
-@keyframes heroBob{to{transform:translateY(-3px)}}
 .hgrid{grid-template-columns:repeat(2,118px)}
-#create h2{font-size:30px}
 /* falling: the world goes grey behind the words */
 body:has(#end.on) :is(#cv,#gv){filter:grayscale(.9) brightness(.55) contrast(1.15);transition:filter 1.6s}
 :is(#cv,#gv){transition:filter .4s}
@@ -599,7 +592,7 @@ body:has(#end.on) :is(#cv,#gv){filter:grayscale(.9) brightness(.55) contrast(1.1
 <div id="dlg"><canvas id="dlgP" width="96" height="96"></canvas><div style="flex:1;min-width:0"><div id="dlgN"></div><div id="dlgT"></div><div id="dlgO"></div></div></div>
 <div class="ov" id="panel"><div class="box" id="pbox"></div></div>
 <div id="toasts"></div><div class="ov" id="title"><div class="box" id="titleBox"></div></div>
-<div class="ov" id="create"><div class="box" id="createBox"></div></div>
+<div class="ov" id="create"></div>
 <div class="ov" id="perks"><div><h2 id="perkT" style="text-align:center;color:var(--gold);text-shadow:3px 3px 0 #000"></h2><div class="sub" id="perkS" style="text-align:center"></div><div class="cards" id="cards"></div><div style="text-align:center;margin-top:14px"><button class="btn alt" id="reroll" style="display:none"></button></div></div></div>
 <div class="ov" id="end"><div class="box" id="endBox"></div></div>
 <script>

@@ -21,11 +21,11 @@ const IN_LM=(()=>{const v=[-.55,-.62,.56],l=Math.hypot(...v);return v.map(x=>x/l
 const inSS=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 
 // a word as a pixel mask, drawn large and averaged down so serif letters keep their shape at low resolution
-function inText(str,px,sp){const ss=4,c=document.createElement('canvas'),g=c.getContext('2d'),font='bold '+px*ss+'px "Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"DejaVu Serif",serif';
+function inText(str,px,sp,th){const ss=4,c=document.createElement('canvas'),g=c.getContext('2d'),font='bold '+px*ss+'px "Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"DejaVu Serif",serif';
   g.font=font;let w=0;for(const ch of str)w+=g.measureText(ch).width+sp*ss;w=Math.ceil(w/ss)+4;const h=Math.ceil(px*1.1)+4;c.width=w*ss;c.height=h*ss;g.font=font;g.fillStyle='#fff';g.textBaseline='middle';
   let x=2*ss;for(const ch of str){g.fillText(ch,x,h*ss/2+px*ss*.04);x+=g.measureText(ch).width+sp*ss}
   const d=g.getImageData(0,0,c.width,c.height).data,m=new Uint8Array(w*h);let x0=w,x1=0,y0=h,y1=0;
-  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){let a=0;for(let j=0;j<ss;j++)for(let k=0;k<ss;k++)a+=d[((y*ss+j)*c.width+xx*ss+k)*4+3];if(a/(ss*ss*255)>.45){m[y*w+xx]=1;x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
+  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){let a=0;for(let j=0;j<ss;j++)for(let k=0;k<ss;k++)a+=d[((y*ss+j)*c.width+xx*ss+k)*4+3];if(a/(ss*ss*255)>(th||.45)){m[y*w+xx]=1;x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
   return{w,h,m,x0,x1,y0,y1}}
 // distance in from the edge of a mask, up to n: the bevel of a carved letter
 function inBevel(m,w,h,n){const d=new Uint8Array(w*h);for(let i=0;i<w*h;i++)d[i]=m[i]?n:0;

@@ -25,6 +25,7 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/wake_now.js [pen] [phone]` | The waking in the Hollow, moment by moment, pictures a to p in `cam/`. |
 | `tools/check/hollow_out.js` | Hurrying the waking on, the walk up to the road and the cart, saves made in the Hollow, and coming back later. |
 | `tools/check/c01_ways.js a\|b\|c\|d` | The other ways: a) baskets and the caught thief, b) save and load in the middle of the walk, c) undo, leaving town, falling behind, d) never going to the orchard. |
+| `tools/check/paths.js [size,size]` | The Hall of Paths (choosing how he starts): eight screen sizes, nothing scrolls, nothing is cut off, by key, mouse, tap and swipe, and Begin starts the prologue. Pictures in `cam/paths_*.png`. |
 | `tools/check/c01_prologue.js [skip]` | The white tower, played through or skipped. Transcript in `pro1.log`. |
 | `tools/check/fx_gallery.js <job>` | Every ability of a job, cast with the clock held, six moments of each in `cam/`. Jobs: `fighter`, `ranger`, `rogue`, `tiefling`, `extra` (bow, staff, bomb, flask, blink, thunder, healing). |
 | `tools/check/fx_fight.js` | All sixteen abilities through the real cast path in a real fight. Damage must land and nothing may be left running. |

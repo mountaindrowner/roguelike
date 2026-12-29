@@ -3,8 +3,8 @@ for(const k in AB)AB[k].id=k;
 const KM={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],' ':[0,0],'.':[0,0],z:[0,0],q:['q',0]};
 function toggleMute(){muted=!muted;$('mute').textContent='sound: '+(muted?'off':'on');if(typeof dockSync==='function')dockSync()}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='prologue'){ltKey(k,e);return}
-  if(e.target&&e.target.tagName==='INPUT'){if(k==='enter'){newGame();e.preventDefault()}return}
-  if($('create').classList.contains('on')){if(k==='escape'){$('backB').click();e.preventDefault();return}if(k==='arrowdown'||k==='s'||k==='arrowup'||k==='w'){selH=(selH+2)%STARTERS.length;SFX.tick();renderCreate();e.preventDefault()}if(k==='arrowright'||k==='d'){selH=(selH+1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='arrowleft'||k==='a'){selH=(selH+STARTERS.length-1)%STARTERS.length;SFX.tick();renderCreate()}if(k==='enter'){newGame();e.preventDefault()}return}
+  if(e.target&&e.target.tagName==='INPUT'){if(k==='enter'){pthGo();e.preventDefault()}else if(k==='escape')e.target.blur();return}
+  if($('create').classList.contains('on')){pthKey(k,e);return}
   if(state==='title'){if(!$('create').classList.contains('on')){introKey(k,e);return}if(k==='enter'){if(localStorage.getItem(SAVE_KEY))loadGame();else showCreate();e.preventDefault()}return}
   const nUp=k==='arrowup'||k==='w',nDn=k==='arrowdown'||k==='s',nLf=k==='arrowleft'||k==='a',nRt=k==='arrowright'||k==='d',nGo=k==='enter'||k===' ';
   if($('end').classList.contains('on')){if(nUp||nLf)navMove(-1);else if(nDn||nRt)navMove(1);else if(nGo)navPick();e.preventDefault();return}

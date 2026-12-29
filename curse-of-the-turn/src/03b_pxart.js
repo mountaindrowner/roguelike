@@ -53,7 +53,7 @@ function pxDial(t){const c=$('pxwc');if(!c)return;const g=c.getContext('2d'),P=(
 async function pxAhead(id){const s=new Set();for(const e of exits)if(MAPS[e.to])for(const k of pxNeeds(e.to))s.add(k);for(const k of PX_SURPRISE)s.add(k);
   for(const k of s){if(!cur||cur.id!==id)return;if(PXD[k]&&!PX[k]&&!PXB[k])try{await pxFile(k)}catch(e){}}}
 // someone came in after their face was already wanted on a panel: draw those again
-function pxLate(){if(pxLateT)return;pxLateT=setTimeout(()=>{pxLateT=0;partySig='';abSig='';$('order').dataset.sig='';if(state==='play')hud();if(dlg&&dlgNode)dlgPort();if(state==='title'&&$('create').classList.contains('on'))createPorts()},30)}
+function pxLate(){if(pxLateT)return;pxLateT=setTimeout(()=>{pxLateT=0;partySig='';abSig='';$('order').dataset.sig='';if(state==='play')hud();if(dlg&&dlgNode)dlgPort()},30)}
 // a clip: every frame is cut from the picture the first time it is shown
 function pxClip(L,cut){const A=new Array(L.length);L.forEach((r,i)=>Object.defineProperty(A,i,{configurable:true,enumerable:true,get(){const value=cut(r);Object.defineProperty(A,i,{value,writable:true,configurable:true,enumerable:true});return value}}));return A}
 function pxBuild(id,D,im){let L=0,R=0,U=0,B=0;

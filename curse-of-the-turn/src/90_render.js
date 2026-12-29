@@ -254,7 +254,7 @@ function perfTick(t){const dt=t-PFT.l;PFT.l=t;if(dt<=0||dt>400||document.hidden)
   if(QFPS){if(!PFT.g)PFT.g=gxChip().slice(0,60)||'no 3D';
     let e=$('fpsT');if(!e){e=document.createElement('div');e.id='fpsT';document.body.appendChild(e)}if(!(PFT.at>t-400)){PFT.at=t;e.style.display='block';e.textContent=Math.round(1000/PFT.a)+' fps  '+PFT.a.toFixed(0)+' ms ('+PFT.js.toFixed(1)+' game)  '+cw+'x'+ch+'  x'+SC+'  '+(GX.on?'chip '+GX.draws+'/'+GX.ups:'pen')+'  '+PFT.g}}
   else if($('fpsT'))$('fpsT').style.display='none'}
-let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{const j=performance.now();update(dt);render();PFT.js+=(performance.now()-j-PFT.js)*.05;perfTick(t);RSC.bad=0;rscWatch(t)}}catch(e){console.error(e);rscBad(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion&&PTH.on)pthFrame(dt);else if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{const j=performance.now();update(dt);render();PFT.js+=(performance.now()-j-PFT.js)*.05;perfTick(t);RSC.bad=0;rscWatch(t)}}catch(e){console.error(e);rscBad(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
 
 // the gold cut-corner frame of the interface, for things drawn on the canvas (the corner map). u = one art pixel.
 function uiFrame(c,x,y,w,h,u){const p=3*u,X=x-p,Y=y-p,W=w+2*p,H=h+2*p;
