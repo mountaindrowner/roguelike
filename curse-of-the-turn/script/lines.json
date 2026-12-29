@@ -27191,7 +27191,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 131,
+   "line": 133,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27204,7 +27204,20 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 131,
+   "line": 133,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "A sock, a spoon, a shell, a leaf, a button. Somebody had been keeping you company.",
+   "alt": null,
+   "key": "d",
+   "of": "Presents"
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 133,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -27217,7 +27230,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 179,
+   "line": 246,
    "kind": "line",
    "who": "wisp0",
    "name": null,
@@ -27228,7 +27241,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 179,
+   "line": 246,
    "kind": "line",
    "who": "wisp0",
    "name": null,
@@ -27239,7 +27252,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 193,
+   "line": 262,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -27250,7 +27263,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 193,
+   "line": 262,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27261,7 +27274,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 193,
+   "line": 262,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27272,7 +27285,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 193,
+   "line": 262,
    "kind": "line",
    "who": "you",
    "name": null,
@@ -27283,7 +27296,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 193,
+   "line": 262,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27294,7 +27307,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 194,
+   "line": 263,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -27305,7 +27318,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 194,
+   "line": 263,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -27316,7 +27329,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 195,
+   "line": 264,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -27327,7 +27340,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 195,
+   "line": 264,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -28204,7 +28217,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 179,
+   "line": 246,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -29375,7 +29388,7 @@
   "wisp0": [
    {
     "file": "90zo_hollow.js",
-    "line": 179,
+    "line": 246,
     "names": [
      ""
     ],
@@ -39916,7 +39929,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 131,
+   "line": 133,
    "where": ".n",
    "ui": true,
    "text": "Where You Stood",
@@ -39925,7 +39938,7 @@
   },
   {
    "file": "90zo_hollow.js",
-   "line": 131,
+   "line": 133,
    "where": ".n",
    "ui": true,
    "text": "A Piece of a Dial",

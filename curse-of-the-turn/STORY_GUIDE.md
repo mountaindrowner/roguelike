@@ -128,6 +128,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 |---|---|---|
 | Receipt: three empty squares, HOME; four breakfasts on the back | C01 | C04, C12, C22 |
 | Brass penny, a hand missing two fingers | C01 | C14, C21, C23 |
+| Small brass bell, a present from Inch (ours, not in STORY.md; `flags.inchBell`) | C01 | Free to use: the office bell at Saltstair is the natural place |
 | Spare Wake-Petal in the toe of his boot | C03 | C12 |
 | Biscuit wrapper with his address in Nell's hand | C06 | C22 |
 | His name seal | C06 | C10, C17, pressed flat in C23 |

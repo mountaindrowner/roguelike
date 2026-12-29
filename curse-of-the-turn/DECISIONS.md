@@ -988,7 +988,7 @@ The user: the scene where he is found "should be more picturesque", in a clearin
 
 ## The Hollow, made readable (29 Dec 2026)
 
-The user, on a phone: "so much clutter and not enough 2dhd dynamics in the scene, it's also hard to see what is walkable and what's not". This replaces what the section above says about how the clearing is planted and where the way out runs. The scene and its words are unchanged.
+The user, on a phone: "so much clutter and not enough 2dhd dynamics in the scene, it's also hard to see what is walkable and what's not". This replaces what the section above says about how the clearing is planted and where the way out runs. The scene and its words are unchanged. (The scene has since changed: see "Inch has a friend who never answers".)
 
 - **Bright floor means walkable.** The glade and the path are lit, short grass with nothing tall on them. Everything else is one dark wall of fern and trees, or water. Worn stones lead to the way out, where the light is. The same rule should hold in any new outdoor place.
 - **Few things, each at an edge:** a mossy rock, bluebells and toadstools by him, a few lilies and reeds, one piece of the dial. No random undergrowth, stumps, swings or bird boxes: nobody has been here.
@@ -997,3 +997,14 @@ The user, on a phone: "so much clutter and not enough 2dhd dynamics in the scene
 - **On phones:** the tip box stays clear of the small map, the side buttons start below it, and tips say "tap" where there is no keyboard. In the prologue the skip label is at the top right, off the speech box.
 - **The iron upright on the prologue's dais is gone.** It read as a drawing fault on a tall screen. The blade and its guide are still in the close-up, where they matter.
 
+## Inch has a friend who never answers (29 Dec 2026)
+
+The user: "It should be almost like [Inch] has been decorating this statue for a while. He keeps adding little bits and pieces of nonsense. And then all of a sudden, he brings something that he found that wakes up our character." It opens on Inch looking, then the favourite spot, then the thing goes in; and every placement has a layered, whimsical "boop". This replaces what "He wakes in the Hollow" says about Inch walking past under a leaf. The place, the fright and the spoken lines are unchanged. Code: `src/90zo_hollow.js`.
+
+- **Already on him when we arrive:** a leaf for a hat, a spoon in it, a sock for a scarf, a paper windmill, and a robin that has moved in. His face is clear and his eyes are shut, so he reads as a person asleep.
+- **One stone hand is held out, empty.** It is the hand from the prologue. Nobody says so.
+- **What Inch finds:** a red button in the grass, a snail shell behind the rock, and a small brass bell under the pool, by the piece of the dial. The first two are nonsense.
+- **The bell wakes him.** Inch tries it on his head (wrong note), then hangs it in the empty hand (right note). Light goes up the arm, something knocks twice under the moss, a crumb falls off his face. Inch misses all of it and asks the usual question. When the finger moves, the bell is what tells them both.
+- **Why a bell:** he was a courier, and a ring means somebody is at the door. **Never explained in the game.** It is an addition of ours; STORY.md gives no reason for his waking. It can answer the office bell at Saltstair, which rang to say everyone was safe when they were not. He keeps it (`flags.inchBell`).
+- **The sounds are a tune.** Each boop is five soft layers (a round note that dips and springs back, a wooden tap, a puff of air, a low bump, a twinkle), and they climb: C, E, a wrong F sharp, then G with a chord. The presents come down the same scale when he wakes. A note is drawn wherever one is heard. All made in code, so no credits were used.
+- **The presents stay in the grass** afterwards, where they fell.

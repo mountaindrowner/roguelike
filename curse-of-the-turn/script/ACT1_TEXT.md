@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (643)
+## What he sees when he looks at things (644)
 
 
 ### `55_act.js`
@@ -758,6 +758,7 @@ None of this is voiced.
 ### `90zo_hollow.js`: The Hollow: he wakes (C01.2)
 
 - **Where You Stood**: Two bare places in the moss, side by side.
+- **Presents**: A sock, a spoon, a shell, a leaf, a button. Somebody had been keeping you company.
 - **A Piece of a Dial**: An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.
 
 ## The journal (93)

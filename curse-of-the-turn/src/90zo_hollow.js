@@ -1,9 +1,9 @@
 // ================= The Hollow: where he has been standing (STORY.md, C01.2) =================
 // South of the Petal Road and lower down there is a clearing nobody comes to. Something came down here two hundred and forty years
 // ago, and the wood has been closing over it ever since: a piece of a dial on edge in the ferns, a pool, a great tree, and one more
-// mossy stone, which is him. Inch comes by with a leaf over its head, on its own business. A bird leaves, and there is a face.
-// HLW: on (playing) · t (seconds in) · in (where Inch is, in pixels) · cap (what is on the statue's head) · st (0 finding, 1 asking, 2 waking)
-const HLW={on:0,t:0,st:0,in:null,cap:'bird',leaf:null,zoom:0,said:{},brd:null,hop:0,pic:{}},HLWAT=[17,15],HLWTREE=[17,12];
+// mossy stone, which is him. Inch found him a long time ago. He is Inch's best friend. Inch brings him things.
+// HLW: on (playing) · t (seconds in) · in (where Inch is, in pixels) · st (0 finding, 1 asking, 2 waking) · put, off (when a thing was put on him, and when it flew off)
+const HLW={on:0,t:0,st:0,in:null,zoom:0,ev:0,brd:null,off:null,bell:0,cam:null,pic:{}},HLWAT=[17,15],HLWTREE=[17,12];
 const HLWMOSS=['#17301a','#244a22','#3a6a2a','#5c9036','#8ab84a','#c0dc74'];
 const hlwLive=()=>HLW.on&&!!cur&&cur.id==='hollow';
 
@@ -36,7 +36,7 @@ MAPS.hollow=(()=>{const W=36,H=43,g=[];for(let y=0;y<H;y++)g.push([...'T'.repeat
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(at(x,y)==='T'){const d=Math.hypot((x-hx)/10.6,(y-hy)/7);if(y<11&&seg(x,y)<4.2)put(x,y,'B');else if(y>30&&y<37)put(x,y,'i');else if(d<1.3)put(x,y,'K')}
  for(let y=7;y<12;y++)for(let x=13;x<22;x++)if(at(x,y)!=='F')put(x,y,'i');put(HLWTREE[0],HLWTREE[1]-1,'O');
  // a very few things, each at the edge and each to be looked at
- put(hx-1,hy,'k');put(hx+1,hy,'c');put(8,20,'D');put(12,12,'s');put(25,19,'r');put(26,19,'r');put(5,21,'r');put(20,21,'l');put(21,21,'l');put(21,22,'l');put(11,26,'l');put(12,26,'l');
+ put(hx-4,hy-1,'k');put(hx+1,hy,'c');put(8,20,'D');put(12,12,'s');put(25,19,'r');put(26,19,'r');put(5,21,'r');put(20,21,'l');put(21,21,'l');put(21,22,'l');put(11,26,'l');put(12,26,'l');
  return{id:'hollow',name:'The Hollow',sub:'South of the Petal Road',bio:'blossom',tier:1,key:1,wisps:3,water:['#0a2024','#0e2a2c','#143836','#1e4a42','#3c7058'],rows:g.map(r=>r.join('')),
  legend:{',':{},E:exitTo('road','south'),T:ktTree('mossoak','fir','oldoak','fir','oak','mossoak'),K:ktTree('oldoak','mossoak','twinoak','oldoak','willow'),B:ktTree('blossom','oak','cherry','blossom','oldoak'),O:{m:2,tree:hlwGreat},i:{m:5},
   F:ktPlant(['bigfern'],{v:[0,1]}),f:ktPlant(['fern'],{solid:1,v:0}),u:ktPlant(['bigfern','fern'],{solid:1,v:0}),c:ktPlant(['toadstool'],{solid:0,v:0}),k:ktPlant(['bluebell'],{solid:0}),s:ktPlant(['mossrock'],{v:[0,1]}),
@@ -119,82 +119,160 @@ C3MAPS.add('hollow');TONE.hollow=.3;OST_PLACE.hollow='field';
 // the road runs on off the bottom of its map, and now it goes somewhere
 {const R=MAPS.road,L=R.rows.map(r=>[...r]);if(L[33][12]!=='.'||L[32][12]!=='='||R.legend.Y)throw new Error('the south end of the road has changed');for(const x of[11,12,13])L[33][x]='Y';R.rows=L.map(r=>r.join(''));R.legend.Y=exitTo('hollow','north');R.spawns.south=[12,31];R.firstVisit=()=>{if(!flags.prologue){flags.prologue=2;qs.main=0}}}
 
-function hlwLoad(){Object.assign(HLW,{on:0,leaf:null,brd:null,zoom:0});if(state==='title')return;gvBeyond([ktTree('oak','fir','mossoak'),ktTree('oldoak','fir','mossoak')],[-1,-1]);
+function hlwLoad(){Object.assign(HLW,{on:0,brd:null,off:null,zoom:0});if(state==='title')return;gvBeyond([ktTree('oak','fir','mossoak'),ktTree('oldoak','fir','mossoak')],[-1,-1]);
   {const k=MAPS.hollow.legend.T.tree;for(let y=-3;y<1;y++)for(let x=-2;x<MW+2;x++)if((x+y*2)%2&&(y<-1||Math.abs(x-25)>1)){const t=treeOf(k,x+50,y+50),q=hash(x+31,y+47);trees.push({raw:t,img:treeAged(t),x:TX(x)+(q*8|0)-4,y:FY(y)+2,tx:x,ty:y,ph:q*6,out:1})}}
   hlwDress();hlwPaint();
   Object.assign(CSC,{live:0,over:null,wheel:null,wagon:null,fight:null});if(!cartOn())return hlwMark();
   if(flags.tut===0&&flags.prologue)flags.tut=1;CSC.live=1;CSC.rain=1;if(flags.tut)return hlwMark();
-  Object.assign(HLW,{on:1,t:0,st:0,cap:'bird',said:{},in:[TX(28),FY(12),20],leaf:'in'})}
+  Object.assign(HLW,{on:1,t:0,st:0,ev:0,bell:-9,cam:null,in:hlwPos(0)})}
 // what is left when he has gone: two bare places in the moss, and the leaf
 const HLWFEET=mk(26,14,({R,P})=>{for(const[x,y]of[[6,4],[14,5]]){R(x,y,5,6,'#2c2a20');R(x+1,y-1,3,8,'#2c2a20');R(x+1,y,3,5,'#4a4434');R(x+1,y+4,3,1,'#5e5642')}for(const[x,y,w]of[[1,8,3],[21,3,3],[20,10,4],[4,11,2],[12,1,2],[23,7,2]]){R(x,y,w,2,'#8a8880');R(x,y,w-1,1,'#b4b2a8')}P(2,5,'#5c9036');P(24,11,'#8ab84a')});
-function hlwMark(){if(props.concat(fprops).some(p=>p.kind==='hlwfeet'))return;const[x,y]=HLWAT;fprops.push({img:HLWFEET,kind:'hlwfeet',x:TX(x),y:FY(y)+3,tx:x,ty:y,ph:0,pid:'phlwfeet',flat:1},{img:HLWLEAF,kind:'hlwfeet',x:Math.round(HLW.leaf&&HLW.leaf.t!=null?HLW.leaf.x:TX(x)+22),y:FY(y)+6,tx:x+1,ty:y,ph:0,pid:'phlwleaf',flat:1})}
-Object.assign(FL,{hlwfeet:{n:'Where You Stood',d:()=>'Two bare places in the moss, side by side.',acts:[]},hlwshard:{n:'A Piece of a Dial',d:()=>'An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.',acts:[]}});
+// and what Inch had given him, wherever it came down
+function hlwMark(){if(props.concat(fprops).some(p=>p.kind==='hlwfeet'))return;const[x,y]=HLWAT;fprops.push({img:HLWFEET,kind:'hlwfeet',x:TX(x),y:FY(y)+3,tx:x,ty:y,ph:0,pid:'phlwfeet',flat:1});
+  for(const k in HLWDOWN){const[a,b,q]=HLWDOWN[k];fprops.push({img:k==='pin'?()=>HLWA.pin[Math.floor(T*5)%4]:hlwLay(k,q),kind:'hlwgift',x:TX(x)+a,y:FY(y)+b+(k==='pin'?0:1),tx:Math.round(x+a/TW),ty:y+(b>7?1:0),ph:0,pid:'phlw'+k,flat:1})}}
+Object.assign(FL,{hlwfeet:{n:'Where You Stood',d:()=>'Two bare places in the moss, side by side.',acts:[]},hlwgift:{n:'Presents',d:()=>'A sock, a spoon, a shell, a leaf, a button. Somebody had been keeping you company.',acts:[]},hlwshard:{n:'A Piece of a Dial',d:()=>'An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.',acts:[]}});
 
 // ---------- him, under all of it ----------
 const HLWBIRD=[0,1].map(f=>mk(11,9,({R,P})=>{R(3,2,6,5,'#5a4a3a');R(2,3,8,3,'#5a4a3a');R(3,1,3,3,'#6e5c48');R(9,2,2,2,'#46382c');R(3,4,4,3,'#d86a34');R(4,5,2,2,'#f09a58');P(4,2,'#120c0a');P(f?1:2,f?3:2,'#e0b040');R(5,7,1,2,'#8a5a2a');R(7,7,1,2,'#8a5a2a');P(6,3,'#7a6852');P(7,3,'#7a6852')}));
 const HLWLEAF=mk(21,9,({R,P})=>{R(3,4,15,3,'#2f6a2c');R(5,2,11,5,'#3f8436');R(7,1,7,3,'#5ca644');R(1,6,4,2,'#2f6a2c');R(16,6,4,2,'#2f6a2c');R(8,1,4,1,'#8ed060');R(4,4,13,1,'#8ed060');for(const x of[6,9,12,15])P(x,5,'#2a5c28');P(0,8,'#2f6a2c');P(20,8,'#2f6a2c');P(19,4,'#7a5a30');P(20,3,'#7a5a30')});
-function hlwStatue(h,lf,ready){const k=(ready?'L':'r')+HLW.cap+(HLW.cap==='bird'?(T%2.6<.5?1:0):'');if(HLW.pic[k])return HLW.pic[k];const B0=HLW.pic[ready?'L':'r']||(HLW.pic[ready?'L':'r']=hlwGrow(stoneOf(lf)));
-  const c=document.createElement('canvas');c.width=B0.width;c.height=B0.height;c.fp=B0.fp;c.px=B0.px;c.port=B0.port;const g=c.getContext('2d');g.drawImage(B0,0,0);
-  if(HLW.cap==='bird')g.drawImage(HLWBIRD[k.endsWith('1')?1:0],B0.hx-5,B0.hy-7);else if(HLW.cap==='leaf')g.drawImage(HLWLEAF,B0.hx-10,B0.hy-3);HLW.pic[k]=c;return c}
+function hlwStatue(h,lf,ready){const k=ready?'L':'r';return HLW.pic[k]||(HLW.pic[k]=hlwGrow(stoneOf(lf)))}
 // moss lies thickest on whatever faces up, hangs from the arms, and leaves the face for last; ivy has gone round him twice
 function hlwGrow(st){const PAD=10,W=st.width,H=st.height+PAD,fp=st.fp||0,c=document.createElement('canvas');c.width=W;c.height=H;c.fp=fp;c.px=st.px||1;c.port=st.port;const g=c.getContext('2d');g.drawImage(st,0,PAD);const I=g.getImageData(0,0,W,H),d=I.data,A=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>90;
-  let x0=W,x1=0,y0=H,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A(x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const hh=y1-y0,cx=(()=>{let s=0,n=0;for(let y=y0;y<y0+hh*.25;y++)for(let x=0;x<W;x++)if(A(x,y)){s+=x;n++}return Math.round(s/n)})(),nz=gnoise(rng(17),5,W,H),nf=gnoise(rng(18),2.2,W,H);
+  let x0=W,x1=0,y0=H,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A(x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const hh=y1-y0,cx=(()=>{let s=0,n=0;for(let y=y0;y<y0+hh*.27;y++){let b=0,e=0;for(let x=0,q=0;x<=W;x++)if(x<W&&A(x,y))q++;else{if(q>b){b=q;e=x}q=0}if(b>7){s+=(e-b/2)*b;n+=b}}return Math.round(s/n)})(),hy=(()=>{let y=y0;while(y<y1&&!A(cx,y))y++;return y})(),nz=gnoise(rng(17),5,W,H),nf=gnoise(rng(18),2.2,W,H);
   const rgb=q=>{const v=parseInt(q.slice(1),16);return[v>>16,v>>8&255,v&255]},ML=HLWMOSS.map(rgb),set=(x,y,q)=>{if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];d[i+3]=255},src=new Uint8ClampedArray(d),SA=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&src[(y*W+x)*4+3]>90;
-  for(let x=0;x<W;x++){let run=99;const dep=2+nf(x,3)*4,drip=hash(x*7,5)<.3?4+hash(x,9)*8:0;for(let y=0;y<H;y++){if(!SA(x,y)){run=0;continue}run++;const t=(y-y0)/hh,face=Math.abs(x-cx)<hh*.1&&t>.1&&t<.27,L=src[(y*W+x)*4]/196,low=Math.max(0,(t-.62)/.38),n=nz(x,y)*.7+nf(x,y)*.3;
+  for(let x=0;x<W;x++){let run=99;const dep=2+nf(x,3)*4,drip=hash(x*7,5)<.3?4+hash(x,9)*8:0;for(let y=0;y<H;y++){if(!SA(x,y)){run=0;continue}run++;const t=(y-y0)/hh,tf=(y-hy)/hh,face=Math.abs(x-cx-1)<hh*.15&&tf>.08&&tf<.31,L=src[(y*W+x)*4]/196,low=Math.max(0,(t-.62)/.38),n=nz(x,y)*.7+nf(x,y)*.3;
      const top=run<=dep+(face?0:drip)&&!(face&&run>2),pat=!face&&n>.56-low*.42-(x<cx?.07:0);if(!top&&!pat)continue;let i=1+L*2.6+(top?1.4-run*.22:0)+(nf(x,y)-.5)*1.6;if(!SA(x-1,y)||!SA(x+1,y)||!SA(x,y+1))i-=1.5;if(run===1)i+=.8;set(x,y,ML[Math.max(0,Math.min(5,Math.round(i)))])}}
   // tufts standing up off the shoulders and the head
   for(let x=x0;x<=x1;x++)for(let y=y0;y<y1-6;y++)if(SA(x,y)&&!SA(x,y-1)&&hash(x*3,y*7)<.55){const n=1+(hash(x,y)*2.6|0);for(let k=1;k<=n;k++)if(!SA(x,y-k))set(x,y-k,ML[k===n?5:4])}
   const iv=[[28,84,44],[52,124,58],[108,178,84]],R=rng(5);for(const[ph,s]of[[0,1],[2.4,-1]])for(let k=0;k<90;k++){const t=k/90,y=Math.round(y1-t*hh*.74),x=Math.round(cx+s*Math.sin(t*8.4+ph)*hh*.17*(1.1-t*.5));if(!SA(x,y)&&!SA(x-1,y)&&!SA(x+1,y))continue;set(x,y,[40,34,20]);if(k%4===0){const e=R()<.5?-1:1,b=R()<.5?1:0;for(const[a,q,m]of[[e,0,1],[e*2,0,1],[e,-1,2],[e*2,-1,b+1],[e*2,1,0]])set(x+a,y+q,iv[m])}}
   for(const[a,t,q,e]of[[-.1,.34,[248,236,240],[240,200,70]],[.13,.3,[240,170,196],[250,230,120]],[.02,.02,[248,236,240],[240,200,70]],[-.15,.62,[240,170,196],[250,230,120]],[.1,.78,[248,236,240],[240,200,70]],[-.04,.9,[180,160,240],[250,240,160]]]){let x=Math.round(cx+a*hh),y=Math.round(y0+t*hh);while(y<y1&&!SA(x,y))y++;for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1]])set(x+i,y+j,q);set(x,y,e)}
+  // his face is clear, and his eyes are shut
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=(y-hy)/hh;if(t>.1&&t<.3&&Math.abs(x-cx-1)<hh*.13&&SA(x,y)&&src[(y*W+x)*4+1]===d[(y*W+x)*4+1]){const v=Math.min(214,92+src[(y*W+x)*4]*.62);set(x,y,[v,v-3,v-10])}}
+  {const ey=hy+Math.round(hh*.2),D=[58,56,58];for(const a of[-2,-1,3,4])set(cx+a,ey,D);set(cx+1,ey+3,[96,92,88]);set(cx+2,ey+3,[96,92,88])}
+  // one arm is still held out, to the side. He was reaching for somebody, and the hand is empty
+  {const X=cx-Math.round(hh*.14),Y=y0+Math.round(hh*.42),G=[[84,82,80],[122,120,114],[158,156,148],[192,190,180]],ln=(a,b,c,e,w,m)=>{const n=Math.max(Math.abs(c-a),Math.abs(e-b));for(let i=0;i<=n;i++){const x=Math.round(a+(c-a)*i/n),y=Math.round(b+(e-b)*i/n);for(let q=0;q<w;q++)set(x,y+q,m?q===0&&hash(x,q)<.8?ML[4]:q<w-1?ML[2+(hash(x*3,y+q)<.4?1:0)]:ML[1]:G[q===0?3:q<w-1?2:0])}};
+   ln(X,Y,X-4,Y,5,1);ln(X-4,Y,X-8,Y-2,4,1);ln(X-8,Y-2,X-11,Y-4,3,0);// the hand: palm up, thumb and fingers
+   for(let i=0;i<4;i++){set(X-15+i,Y-4,G[2]);set(X-15+i,Y-3,G[1]);set(X-15+i,Y-2,G[0])}for(const[a,b]of[[-16,-5],[-16,-4],[-14,-5],[-12,-6],[-12,-5]])set(X+a,Y+b,G[3]);c.hand=[X-14,Y-2]}
   // a dark line round all of it, as every other growing thing has
   const pre=new Uint8ClampedArray(d),PA=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&pre[(y*W+x)*4+3]>90;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!PA(x,y)&&(PA(x-1,y)||PA(x+1,y)||PA(x,y-1)||PA(x,y+1)))set(x,y,[12,24,14]);
-  g.putImageData(I,0,0);c.hx=cx;c.hy=y0;c.hh=hh;return c}
+  g.putImageData(I,0,0);c.hx=cx;c.hy=hy;c.hh=hh;return c}
 
-// ---------- Inch, going about its business, and the camera, going down to find out what that is ----------
+// ---------- the things Inch has given him ----------
+const HLWA={leaf:HLWLEAF,
+ spoon:mk(4,15,({R,P})=>{R(0,0,4,5,'#4a4c58');R(1,0,2,5,'#c8ccd8');P(1,1,'#f4f6fc');R(1,5,2,10,'#4a4c58');R(1,5,1,9,'#aeb2c0')}),
+ sock:mk(18,12,({R,P})=>{for(let i=0;i<16;i++){const c=(i>>1)%2?'#f0e4c8':'#c8443c';R(1+i,1+(i<3||i>12?0:1),1,3,c);P(1+i,3+(i<3||i>12?0:1),(i>>1)%2?'#c4b490':'#8e2a2a')}for(let i=0;i<7;i++){R(11,4+i,4,1,(i>>1)%2?'#c8443c':'#f0e4c8');P(14,4+i,(i>>1)%2?'#8e2a2a':'#c4b490')}R(13,10,4,2,'#c8443c')}),
+ pin:[0,1,2,3].map(f=>mk(17,26,({R,P})=>{R(8,8,1,18,'#8a6238');R(9,9,1,17,'#5a3c20');const C=['#e8584c','#f8f0dc','#58a8d8','#f4c84c'],D=['#a83430','#c8bca0','#33709c','#b88a28'];for(let y=0;y<17;y++)for(let x=0;x<17;x++){const X=x-8,Y=y-8,q=Math.hypot(X,Y);if(q>8)continue;const a=((Math.atan2(Y,X)+f*Math.PI/8+q*.13)/(Math.PI/2)%1+4)%1,k=((Math.floor((Math.atan2(Y,X)+f*Math.PI/8+q*.13)/(Math.PI/2))%4)+4)%4;if(a<.68)P(x,y,q>7?'#3a2430':a<.34?C[k]:D[k])}R(7,7,3,3,'#3a2430');P(8,8,'#fff4c8')})),
+ button:mk(7,7,({C,P})=>{C(3,3,3,'#5e1420');C(3,3,2,'#e0384a');P(2,2,'#ff9aa0');P(2,4,'#5e1420');P(4,3,'#5e1420');P(3,1,'#f8707c')}),
+ shell:mk(11,9,({R,P,C})=>{C(5,4,4,'#4a3020');C(5,4,3,'#e8b078');C(5,4,2,'#b8744a');C(5,4,1,'#f4d4a4');P(5,4,'#6a4028');P(3,2,'#fff0d0');R(1,7,9,1,'#4a3020')}),
+ bell:mk(9,11,({R,P})=>{const K='#5a3c14';R(3,0,3,3,K);P(4,1,'#f4dc8c');R(2,2,5,2,K);R(1,3,7,5,K);R(0,7,9,3,K);R(3,3,3,1,'#f8e090');R(2,4,5,4,'#e4b440');R(2,4,1,4,'#fff0b0');R(3,4,1,3,'#f8d870');R(6,4,1,4,'#a87420');R(1,8,7,1,'#f4d068');P(1,8,'#fff4c0');P(7,8,'#a87420');R(3,10,3,1,K);P(4,9,'#c89838')})};
+// where each comes down when he wakes: pixels from his feet, and which way up
+const HLWDOWN={leaf:[24,5,0],sock:[-30,9,1],spoon:[15,10,1],shell:[-15,12,0],button:[6,13,0],pin:[33,-1,0]},hlwLay=(k,q)=>{const im=HLWA[k];if(!q)return im;const c=document.createElement('canvas'),w=c.width=im.height,h=c.height=im.width,g=c.getContext('2d');g.translate(w/2,h/2);g.rotate(k==='sock'?0:Math.PI/2);if(k==='sock'){c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0)}else g.drawImage(im,-im.width/2,-im.height/2);return c};
+// where each sits on him: across, up from his feet, and its tilt. The heroes are not all one height, so it is measured off the stone
+function hlwOn(k){const B=HLW.pic.L||HLW.pic.r;if(!B)return[0,30,0];const x=B.hx-B.width/2,t=B.height-(B.fp||0)-B.hy,u=B.hh;
+  return k==='leaf'?[x,t,-.06]:k==='spoon'?[x+7,t+6,.42]:k==='bird'?[x-3,t+7,0]:k==='sock'?[x+1,t-u*.41,0]:k==='button'?[x-2,t-u*.6,0]:k==='shell'?[x+11,t-u*.33,.12]:k==='pin'?[x-13,t-u*.12,-.3]:k==='top'?[x,t+7,0]:[B.hand[0]-B.width/2,B.height-(B.fp||0)-B.hand[1]-5,0]}
+
+// ---------- what it sounds like: every thing that goes on him goes BOOP, and one after the other they are a tune ----------
+// one soft note: it swells in, so there is no click. o: type, f2 (slides to), at (delay), vib (wobble), in (attack)
+function hlwN(f,d,v,o){if(!AC||muted)return;o=o||{};const t=AC.currentTime+(o.at||0),q=AC.createOscillator(),g=AC.createGain(),a=o.in||.006;q.type=o.type||'sine';q.frequency.setValueAtTime(f,t);if(o.f2)q.frequency.exponentialRampToValueAtTime(o.f2,t+(o.sl||d));
+  if(o.vib){const l=AC.createOscillator(),m=AC.createGain();l.frequency.value=o.vr||7;m.gain.value=f*o.vib;l.connect(m);m.connect(q.frequency);l.start(t);l.stop(t+d+.05)}
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);q.connect(g);g.connect(OUT||master);q.start(t);q.stop(t+d+.05)}
+// a boop, in layers: a round body that drops and springs back up, a wooden tap, a puff of air, a soft bump underneath, and a twinkle on top
+function hlwBoop(f,o){o=o||{};hlwN(f*1.5,.07,.13,{f2:f*.92});hlwN(f*.92,.24,.17,{f2:f*1.12,at:.045,sl:.12});hlwN(f*2,.13,.045,{type:'triangle',at:.05});hlwN(150,.12,.13,{f2:62});
+  noiseF(.03,.1,'bandpass',o.tap||2100,3);noiseF(.12,.045,'bandpass',620,.8,.03);if(!o.dull)[3,4,6].forEach((m,i)=>hlwN(f*m,.34-.05*i,.022-.004*i,{at:.12+i*.055}))}
+// the bell: brass, small, and not quite in tune with itself
+function hlwTing(v,at){for(const[m,d,k]of[[1,1.5,1],[2.01,1.1,.5],[2.76,.8,.42],[5.42,.4,.22]])hlwN(1568*m,d,.1*v*k,{at:at||0,in:.003});noiseF(.02,.05*v,'highpass',5200,.7,at||0);HLW.bell=T+(at||0)}
+const hlwPip=(f,at)=>{hlwN(f,.09,.07,{f2:f*1.5,at});hlwN(f*2,.12,.03,{at:(at||0)+.07})},
+ hlwHum=L=>L.forEach(([f,at,d])=>{hlwN(f,d,.035,{at,in:.05,vib:.012,vr:5.5});hlwN(f*2,d*.8,.011,{type:'triangle',at,in:.05,vib:.012,vr:5.5})});
+
+// ---------- Inch, looking for something for a friend; and the camera, going along to find out who ----------
 // where Inch is and when: seconds, tile x, tile y (its feet), pixels up
-const HLWWAY=[[5,28,12.4,18],[6.1,26,15.6,16],[6.7,26,15.6,12],[7.7,24,16.2,14],[8.4,24,16.2,11],[9.6,20.4,16.4,16],[10.8,16.9,16.6,19],[11.7,14.6,16.5,18],[12.7,14.6,16.5,19],[13.7,16.1,16,28],[14.7,16.2,16,30],[15.5,18.1,16,31],[16.2,18.1,16,30],[17,17.1,15.9,50],[17.9,17.1,15.9,50],[18.7,18.2,15.8,31],[99,18.2,15.8,31]];
-const hlwEase=k=>k<=0?0:k>=1?1:k*k*(3-2*k),HLWASK=19.4;
+const HLWWAY=[[0,13.4,13.4,24],[1.7,12.2,13.6,20],[2.3,11.8,13.7,6],[2.9,11.8,13.7,5],[3.3,11.9,13.6,22],[4.1,12.6,12.9,26],[4.6,12.6,12.9,15],[5.1,12.3,13.1,27],[6.5,10,18,23],[7,9.7,18.7,15],[7.5,9.7,19,2],[8.2,9.7,19,2],[8.6,9.7,18.9,28],[9.4,9.7,18.9,25],[10.4,12.6,17.4,18],[11.6,15.9,16.2,25],[12.1,15.6,16.1,27],[12.9,17.9,16,32],[13.4,17.6,16,31],[14.1,18.1,16,37],[14.7,17.75,16,34],[15.5,17.1,16,62],[16.1,17,16,57],[16.5,18,16,48],[17,18,16,47],[17.4,17.7,16,24],[17.7,17.7,16,26],[18.5,16.42,16,27],[19,15.5,16,36],[19.5,16.2,16,56],[20,17.7,16,46],[20.6,18.2,15.8,31],[99,18.2,15.8,31]];
+const hlwEase=k=>k<=0?0:k>=1?1:k*k*(3-2*k),HLWASK=21.4;
+// when each present is found, and when it goes on him. The bell is tried on his head first
+const HLWGET={button:[2.9,13.4],shell:[4.6,14.7],bell:[8.2,18.5]},HLWTRY=[16.1,17,17.5];
 function hlwPos(t){const L=HLWWAY;let i=0;while(i<L.length-2&&t>=L[i+1][0])i++;const a=L[i],b=L[i+1],k=hlwEase((t-a[0])/(b[0]-a[0])),q=n=>a[n]+(b[n]-a[n])*k;return[q(1)*TW+12,q(2)*TH+TH-2,q(3)]}
+// where a thing is now: [x, ground y, pixels up, tilt, size], or nothing if it has not been found
+function hlwIt(k){const X=TX(HLWAT[0]),Y=FY(HLWAT[1]),t=HLW.t,on=hlwOn(k==='bell'?'hand':k),at=q=>[X+q[0],Y,q[1],q[2],1],mix=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q);
+  if(HLW.off!=null&&k!=='bell'){const D=HLWDOWN[k],e=HLW.off,d=k==='pin'?1.7:k==='leaf'?1.5:.75+hash(k.length,4)*.3,q=Math.min(1,(HLW.w-e)/d),im=k==='pin'?26:HLWA[k].height,h0=on[1],up=k==='pin'?20:k==='leaf'?10:34;return[X+on[0]+(D[0]-on[0])*q+(k==='leaf'?Math.sin(q*9)*9*(1-q):0),Y+D[1]*q,(h0*(1-q)+im/2*q)+4*up*q*(1-q),q<1?on[2]+q*(k==='pin'?.3:k==='leaf'?Math.sin(q*9)*.5:9+k.length)*(1-q*q):D[2]&&k!=='sock'?Math.PI/2:0,1]}
+  const G=HLWGET[k];if(!G)return at(on);const[a,b]=G,pop=s=>1+.55*Math.max(0,1-(t-s)/.3)*Math.cos((t-s)*22);
+  if(k==='bell'){const sw=Math.sin((T-HLW.bell)*15)*.55*Math.exp(-(T-HLW.bell)*2.2);if(t<a)return null;if(t>=b||HLW.st){const p=at(on);p[3]=sw;p[4]=t<b+.4?pop(b):1;if(HLW.grab){const h=leader();return mix(p,[X+(h.lx||0)*TW+3,Y,16+(h.lift||0),sw,1],hlwEase((HLW.w-HLW.grab)/.35))}return p}
+    const p=hlwPos(t),car=[p[0],p[1],p[2]-11,Math.sin(T*6)*.14+sw,1],top=at(hlwOn('top')),[c,e,f]=HLWTRY;if(t<c-.25)return car;if(t<c)return mix(car,top,hlwEase((t-c+.25)/.25));if(t<e){top[3]=Math.sin((t-c)*9)*.2*(t-c+.3);top[4]=pop(c);return top}
+    if(t<f){const q=(t-e)/(f-e);return[top[0]+q*15,Y+2,top[2]+10*q*(1-q)*2-(top[2]-16)*q*q,q*2.6,1]}return t<f+.25?mix([X+15,Y+2,16,2.6,1],car,(t-f)/.25):t>b-.3?mix(car,at(on),hlwEase((t-b+.3)/.3)):car}
+  const i=k==='button'?1:2;if(t<a)return k==='shell'?[TX(12)+13,FY(12)+3,15,.1,1]:null;if(t>=b||HLW.st){const p=at(on);p[4]=t<b+.4?pop(b):1;return p}
+  // on the way, what has been found bobs along behind, in a row
+  const p=hlwPos(t-.17*i),d=hlwPos(t),l=[p[0]+(d[0]>p[0]+1?-1:1)*9*i,p[1],p[2]+4+Math.sin(T*3+i*2)*3,Math.sin(T*2+i)*.25,1];const q=hlwEase((t-a)/.4),z=hlwEase((t-b+.3)/.3);return mix(mix([d[0],d[1],2,0,1],l,q),at(on),z)}
 // a point h pixels up in the air over (x,y): where on the ground the lens would have to look to see it there
 const hlwUp=(x,y,h)=>{if(!C3.D||!c3On())return[x,y-h];return c3Inv(c3X(x,y),c3Y(y)-h*c3S(y))};
 const hlwBu=(x,y,h,...a)=>{const p=hlwUp(x,y,h);burst(p[0],p[1],...a)},hlwTx=(x,y,h,...a)=>{const p=hlwUp(x,y,h);ftext(p[0],p[1],...a)};
-const hlwCam=()=>{if(!hlwLive())return null;const k=hlwEase((HLW.t-1.4)/9.2);return{rx:HLWAT[0]+(1-k)*1.6,ry:3+(HLWAT[1]-1-3)*k}};
-const hlwAt=(s,f)=>{if(HLW.t>=s&&!HLW.said[s]){HLW.said[s]=1;f()}};
+// close beside Inch while it looks; then it stops in front of somebody
+// (on an upright phone it looks higher, at the wood and not at the water, and closer)
+const hlwTall=()=>Math.max(0,Math.min(1,(ch/cw-1)/.8)),hlwCam=()=>{if(!hlwLive()||!HLW.cam)return null;const k=hlwEase((HLW.t-9.6)/2.6),c=HLW.cam;return{rx:c[0]+(HLWAT[0]-c[0])*k,ry:c[1]+(HLWAT[1]-1-c[1])*k-hlwTall()*3.4}};
+// a note you can see, for every note you can hear
+const hlwNote=(k,c)=>{const p=hlwOn(k),X=TX(HLWAT[0])+p[0],Y=FY(HLWAT[1]);hlwTx(X+(p[0]<0?-7:7),Y,p[1]+9,'♪',c||'#fff0b0',1.5,1);hlwBu(X,Y,p[1],c||'#fff0b0',9,44,40,1,.55);hlwBu(X,Y,p[1],'#8ab84a',4,26,120,1,.6)};
+const HLWEV=[[.7,()=>hlwHum([[659,0,.22],[784,.26,.22],[659,.52,.2],[523,.78,.34]])],
+ [2.3,()=>{noiseF(.1,.07,'bandpass',2600,1);noiseF(.12,.07,'bandpass',2100,1,.2);noiseF(.1,.06,'bandpass',2900,1,.42);for(let i=0;i<4;i++)later(i*.14,()=>hlwBu(TX(11)+20,FY(13)+8,4,'#a8ca62',4,34,130,1,.5))}],
+ [2.9,()=>{hlwPip(784);hlwBu(...HLW.in,'#ff9aa0',6,34,60,1,.6)}],[4.6,()=>{hlwPip(988);hlwBu(...HLW.in,'#f4d4a4',6,34,60,1,.6)}],
+ [6.5,()=>{hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+14,'?','#cfefff',1.5,1);tone(620,.12,'sine',.03,900)}],
+ [7.45,()=>{hlwN(420,.16,.12,{f2:1250});hlwN(300,.1,.08,{f2:900,at:.1});noiseF(.16,.07,'bandpass',1500,1);HLW.plip=T;hlwBu(TX(9)+17,FY(19),2,'#cfeade',9,46,150,1,.6)}],
+ [8.2,()=>{hlwN(500,.2,.09,{f2:1500});noiseF(.2,.06,'bandpass',2200,1);HLW.plip=T;hlwBu(TX(9)+17,FY(19),4,'#cfeade',12,60,150,1,.7)}],
+ [8.65,()=>{hlwTing(1);hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+14,'!','#ffe8b0',1.7,1.1);hlwBu(HLW.in[0],HLW.in[1],HLW.in[2]-8,'#ffe08a',12,50,20,1,.8)}],
+ [9.7,()=>{hlwHum([[659,0,.2],[784,.24,.2],[1047,.48,.3],[880,.82,.2],[784,1.06,.4]]);hlwTing(.22,.5);hlwTing(.2,1.2)}],
+ [12.1,()=>{hlwPip(1047);hlwPip(1319,.13)}],
+ [13.4,()=>{hlwBoop(523);hlwN(523,.4,.03,{at:.16,vib:.09,vr:13});hlwNote('button','#ffb0b4')}],
+ [14.7,()=>{hlwBoop(659,{tap:1100});noiseF(.05,.09,'bandpass',900,7,.02);hlwNote('shell','#f8dcb0')}],
+ // on his head there is a bird already, and it is the wrong note
+ [15.75,()=>{HLW.brd={x:TX(HLWAT[0])-3,h:hlwOn('bird')[1],t:0};bird()}],
+ [16.1,()=>{hlwBoop(740,{dull:1});hlwN(700,.55,.07,{f2:392,at:.2,vib:.04});hlwTing(.35,.02);hlwNote('top','#c8d4e0')}],
+ [16.6,()=>{hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+14,'?','#cfefff',1.5,1);tone(620,.12,'sine',.03,900)}],
+ [17,()=>hlwN(1500,.46,.055,{f2:480,vib:.02,vr:11})],[17.5,()=>{hlwPip(587);hlwTing(.4,.02);hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+16,'!','#cfefff',1.4,.8)}],
+ [18.5,()=>{hlwBoop(784);[1047,1319,1568,2093].forEach((f,i)=>{hlwN(f,.6,.055,{at:.13+i*.085});hlwN(f*2,.3,.014,{at:.13+i*.085})});hlwTing(.8,.1);hlwNote('hand','#ffe08a');const p=hlwOn('hand');for(let i=0;i<4;i++)later(.12+i*.09,()=>hlwBu(TX(HLWAT[0])+p[0],FY(HLWAT[1]),p[1]+i*6,'#ffe9a0',5,40,-10,1,.8))}],
+ [19.2,()=>{hlwPip(1047);hlwPip(1319,.12);hlwPip(1568,.24)}],
+ // it goes up his arm and in. Under all that moss, something knocks, twice; and a bit of stone comes off his face
+ [19.75,()=>{for(const a of[0,.24]){hlwN(74,.26,a?.2:.26,{f2:42,at:a});noiseF(.05,.07,'lowpass',240,1,a)}HLW.knock=T;hlwBu(TX(HLWAT[0]),FY(HLWAT[1]),24,'#8ab84a',5,20,130,1,.7)}],
+ [20.5,()=>{const p=hlwOn('leaf');noiseF(.09,.06,'bandpass',1900,1.4);noiseF(.05,.04,'bandpass',2700,2,.1);hlwBu(TX(HLWAT[0])+2,FY(HLWAT[1]),p[1]-9,'#b8b4a8',6,16,150,1,.7)}],
+ [HLWASK,()=>hlwAsk()]];
 function hlwFrame(dt){// a save from when the wood was laid out differently
   if(hlwHere()&&P&&map&&map[P.y]&&map[P.y][P.x]&&!HLW.on&&!cutscene)placeParty(...HLWAT);
   if(!HLW.on){if(HLW.zoom){HLW.zoom=Math.max(0,HLW.zoom-dt*.7);JX.hold=HLW.zoom}return}if(!hlwLive()){HLW.on=0;if(cur.id!=='hollow')HLW.zoom=JX.hold=0;return}
-  HLW.t+=dt;const t=HLW.t,S=HLWAT,hx=TX(S[0]),hy=FY(S[1]);HLW.zoom=.7*hlwEase((t-3)/9)+.6*hlwEase((t-12)/6);JX.hold=HLW.zoom;
-  if(HLW.st===0){HLW.in=hlwPos(t);for(const s of[6.1,7.7])hlwAt(s,()=>{tone(880+s*40,.18,'sine',.03,1200);hlwBu(...HLW.in,'#cfefff',5,24,30,1,.6)});
-    hlwAt(11.2,()=>{HLW.cap='';HLW.brd={x:hx,h:48,t:0};bird();hlwBu(hx,hy,44,'#8ab84a',8,40,120,1,.7)});
-    hlwAt(12.1,()=>{hlwTx(HLW.in[0],HLW.in[1],HLW.in[2]+15,'?','#cfefff',1.5,1.5);tone(620,.12,'sine',.03,900)});
-    hlwAt(17.5,()=>{HLW.cap='leaf';HLW.leaf=null;SFX.step&&SFX.step('dirt',.4);hlwBu(hx,hy,46,'#5ca644',6,26,60,1,.6)});hlwAt(HLWASK,hlwAsk)}
+  HLW.t+=dt;const t=HLW.t,S=HLWAT,hx=TX(S[0]),hy=FY(S[1]);HLW.zoom=.95+.35*hlwEase((t-10)/3.4)+hlwTall()*.45;JX.hold=HLW.zoom;
+  if(HLW.st===0){CSC.black=Math.max(0,CSC.black-dt*.35);HLW.in=hlwPos(t);const c=[(HLW.in[0]-12)/TW-1.6,HLW.in[1]/TH-2.4],q=Math.min(1,dt*2.4);HLW.cam=HLW.cam?HLW.cam.map((v,i)=>v+(c[i]-v)*q):c;while(HLW.ev<HLWEV.length&&t>=HLWEV[HLW.ev][0])HLWEV[HLW.ev++][1]()}
   else if(HLW.st===2)hlwFright(dt,hx,hy);
-  {const p=hlwUp(HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6);tock.x=p[0];tock.y=p[1]}const b=HLW.brd;if(b){b.t+=dt;b.x-=dt*(30+b.t*60);b.h+=dt*(26+b.t*30);if(b.t>2.4)HLW.brd=null}
-  const f=HLW.leaf;if(f&&f!=='in'){f.t+=dt;f.h=Math.max(0,f.h-dt*17);if(f.h)f.x+=(Math.cos(f.t*3.4)*26+5)*dt}}
+  {const p=hlwUp(HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6);tock.x=p[0];tock.y=p[1]}const b=HLW.brd;if(b){b.t+=dt;b.x-=dt*(30+b.t*60);b.h+=dt*(26+b.t*30);if(b.t>2.4)HLW.brd=null}}
 // a tap in a hurry: straight to the question
-function hlwHurry(){if(!hlwLive()||HLW.st||HLW.t<2||HLW.t>=HLWASK-.4||dlg)return;for(const s of[6.1,7.7,11.2,12.1,17.5])HLW.said[s]=1;HLW.cap='leaf';HLW.leaf=HLW.brd=null;HLW.t=HLWASK-.4;CSC.black=Math.min(CSC.black,.5)}
+function hlwHurry(){if(!hlwLive()||HLW.st||HLW.t<2||HLW.t>=HLWASK-.4||dlg)return;HLW.ev=HLWEV.length-1;HLW.brd=null;HLW.t=HLWASK-.4;hlwBoop(784);hlwTing(.6,.1);CSC.black=Math.min(CSC.black,.5)}
 addEventListener('pointerdown',hlwHurry,true);addEventListener('keydown',e=>{if(!e.repeat)hlwHurry()},true);
 
 // ---------- he asks, and leaves a silence, and this time somebody answers ----------
 function hlwAsk(){HLW.st=1;openDlg({id:'wisp0',name:'',talk:()=>({start:'a',a:{who:'wisp0',t:'I can go, if you like.',go:'b'},b:{who:'wisp0',t:'Or I could stay.',go:'c'},c:{who:'narr',t:'. . .',o:[['Move a finger',()=>{later(.25,hlwFinger);return null}]]}})},null)}
-function hlwFinger(){const h=leader();CSC.hold=0;h.wake=T-1.25;delete h.wk1;delete h.wk2;HLW.st=2;HLW.w=0;HLW.did={};HLW.from=HLW.in.slice();SFX.bump();shake(1.5)}
-// neither of them was expecting it
-function hlwFright(dt,hx,hy){const h=leader(),w=HLW.w+=dt,on=(s,f)=>{if(w>=s&&!HLW.did[s]){HLW.did[s]=1;f()}},A=HLW.from,hide=[TX(19)+8,FY(11)+6,17],back=[TX(18)+9,FY(15),31];
-  on(.02,()=>{hlwBu(hx-8,hy,20,'#8a8880',6,30,160,1,.6)});on(.35,()=>{hlwTx(A[0],A[1],A[2]+14,'!','#cfefff',1.4,.9);tone(700,.08,'sine',.03,1100)});
-  on(1.15,()=>{const im=HLW.pic.L||HLW.pic.r;HLW.cap='';HLW.leaf={x:hx+12,h:54,t:0};for(const[c,n,s]of[['#3a6a2a',26,70],['#5c9036',26,95],['#8ab84a',18,80],['#f8ecf0',7,60]])hlwBu(hx,hy,24,c,n,s,130,2,1.5);
-    for(let i=0;i<7;i++)later(.1+i*.13,()=>hlwBu(hx+(fr()-.5)*14,hy,38-i*5,i%2?'#5c9036':'#3a6a2a',5,34,170,2,.7));tone(1500,.3,'sine',.05,2300);later(.08,()=>tone(1900,.2,'sine',.035,900));hlwTx(HLW.in[0]+8,HLW.in[1],HLW.in[2]+12,'!!','#cfefff',1.7,1.1);bird()});
-  on(2.05,()=>{hlwTx(hx,hy,56,'!','#ffe8b0',1.7,1.1);HLW.jump=T;SFX.step&&SFX.step('dirt',1);turnTo(h,1,0)});
+function hlwFinger(){const h=leader();CSC.hold=0;h.wake=T-.45;delete h.wk1;delete h.wk2;HLW.st=2;HLW.w=0;HLW.did={};HLW.off=null;HLW.grab=0;HLW.from=HLW.in.slice()}
+// The bell goes, and nobody rang it. Then neither of them was expecting it
+function hlwFright(dt,hx,hy){const h=leader(),w0=HLW.w+=dt,w=w0-.8,on=(s,f)=>{if(w0>=s&&!HLW.did[s]){HLW.did[s]=1;f()}},A=HLW.from,hide=[TX(19)+8,FY(11)+6,17],back=[TX(18)+9,FY(15),31],bl=()=>{const p=hlwOn('hand');hlwTx(hx+p[0]-8,hy,p[1]+9,'♪','#ffe08a',1.6,1);hlwBu(hx+p[0],hy,p[1],'#ffe08a',7,34,30,1,.6)};
+  on(.05,()=>{hlwTing(1);bl()});on(.45,()=>{hlwTx(A[0],A[1],A[2]+14,'?','#cfefff',1.4,.7);tone(620,.1,'sine',.03,900)});on(1,()=>{hlwTing(1.15);bl();SFX.bump();shake(1.5);hlwBu(hx-14,hy,18,'#8a8880',6,30,160,1,.6)});on(1.25,()=>{hlwTx(A[0],A[1],A[2]+14,'!','#cfefff',1.5,.8);tone(700,.08,'sine',.03,1100)});
+  on(1.95,()=>{HLW.off=w0;HLW.grab=w0+.5;for(const[c,n,s]of[['#3a6a2a',26,70],['#5c9036',26,95],['#8ab84a',18,80],['#f8ecf0',7,60]])hlwBu(hx,hy,24,c,n,s,130,2,1.5);
+    for(let i=0;i<7;i++)later(.1+i*.13,()=>hlwBu(hx+(fr()-.5)*14,hy,38-i*5,i%2?'#5c9036':'#3a6a2a',5,34,170,2,.7));tone(1500,.3,'sine',.05,2300);later(.08,()=>tone(1900,.2,'sine',.035,900));hlwTx(HLW.in[0]+8,HLW.in[1],HLW.in[2]+12,'!!','#cfefff',1.7,1.1);bird();
+    // all his presents, coming down the scale
+    [[.78,1047,1800],[.86,880,1200],[.95,784,2600],[1.04,659,900],[1.5,587,1500],[1.7,523,2000]].forEach(([at,f,tap])=>{hlwN(f,.3,.06,{at});hlwN(f*2,.14,.02,{at});noiseF(.03,.07,'bandpass',tap,4,at)})});
+  on(2.85,()=>{hlwTx(hx,hy,56,'!','#ffe8b0',1.7,1.1);HLW.jump=T;SFX.step&&SFX.step('dirt',1);turnTo(h,1,0);hlwTing(.8,.05)});
   // he goes back a step; Inch goes a good deal further
   if(HLW.jump){const k=(T-HLW.jump)/.34;h.lift=k<1?Math.sin(k*3.1416)*7:0;h.lx=-.32*Math.min(1,k);if(k>=1){h.lift=0;if(w>4.6)h.lx*=Math.max(0,1-(w-4.6)*2)}}
   let p;const go=(a,b,k,up)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k+Math.sin(k*3.1416)*up],up=(a,h)=>[a[0],a[1],a[2]+h];
-  if(w<1.15)p=[A[0]+Math.sin(w*60)*(w>.35?1.4:.3),A[1],A[2]+Math.min(1,w)*3];else if(w<1.75){p=go(A,hide,hlwEase((w-1.15)/.6),26);if(fr()<.7)hlwBu(...p,'#cfefff',1,14,20,1,.6)}
+  if(w<1.15){p=A.slice();if(w>.35)p[0]+=Math.sin(w*60)*1.4}else if(w<1.75){p=go(A,hide,hlwEase((w-1.15)/.6),26);if(fr()<.7)hlwBu(...p,'#cfefff',1,14,20,1,.6)}
   else if(w<3.1)p=up(hide,-9+15*hlwEase((w-2.3)/.5));else p=go(up(hide,6),back,hlwEase((w-3.1)/1.3),10);HLW.in=p;
-  if(w>4.7&&!HLW.did.end){HLW.did.end=1;hlwEnd()}}
+  if(w>4.7&&!HLW.did.end){HLW.did.end=1;flags.inchBell=1;hlwEnd()}}
 function hlwEnd(){const h=leader();h.lx=0;h.lift=0;HLW.jump=0;HLW.st=3;story([['narr','Stone. Then a crack of light. Then breath.'],['tock','You MOVED!'],['tock','You\'re the first I\'ve ever seen come BACK.'],['you','Where are the others?'],['tock','Who?'],
    ['narr','There were three. It was too bright to see. You reach for your own name, and that has gone too.'],['tock','I\'m '+WISP+'. Mostly I ask people things, and wait.']],
-   ()=>{HLW.on=0;cutscene=null;hlwMark();showHud(true);hud();bigText('The Hollow','#ffd877','South of the Petal Road');tutSet(1)})}
-// Inch's leaf, the bird, and the leaf when it falls
-C6.ov.push(()=>{if(!cur||cur.id!=='hollow'||!HLW.on)return;const D=(im,x,y,h,r)=>{const s=w2s(x,y),z=C3.active?c3S(y):SC*(1+JX.zoom);ctx.save();ctx.translate(s[0],s[1]-h*z);if(r)ctx.rotate(r);ctx.scale(z,z);ctx.imageSmoothingEnabled=false;ctx.drawImage(im,-im.width/2,-im.height/2);ctx.restore()},g=FY(HLWAT[1])+2;
-  if(CSC.black<.95){if(HLW.leaf==='in'&&HLW.st===0)D(HLWLEAF,HLW.in[0],HLW.in[1],HLW.in[2]+9+Math.sin(T*2.4)*1.6,Math.sin(T*2.2)*.09);else if(HLW.leaf&&HLW.leaf.t!=null)D(HLWLEAF,HLW.leaf.x,g,HLW.leaf.h,HLW.leaf.h?Math.sin(HLW.leaf.t*3.4)*.5:.1);
-   if(HLW.brd)D(BIRD[Math.floor(T*12)%3],HLW.brd.x,g,HLW.brd.h)}});
+   ()=>{HLW.on=0;HLW.quiet=T+4;hlwTing(.5);cutscene=null;hlwMark();showHud(true);hud();bigText('The Hollow','#ffd877','South of the Petal Road');tutSet(1)})}
+// the presents, the bird, the glint under the water, and Inch in front of all of it
+C6.ov.push(()=>{if(!cur||cur.id!=='hollow'||!HLW.on||CSC.black>.97)return;const v=1-Math.max(0,CSC.black),D=(im,x,y,h,r,k)=>{const s=w2s(x,y),z=(C3.active?c3S(y):SC*(1+JX.zoom))*(k||1);ctx.save();ctx.globalAlpha=v;ctx.translate(s[0],s[1]-h*z/(k||1));if(r)ctx.rotate(r);ctx.scale(z,z);ctx.imageSmoothingEnabled=false;ctx.drawImage(im,-im.width/2,-im.height/2);ctx.restore()},g=FY(HLWAT[1]);
+  const t=HLW.t;if(HLW.pic.L||HLW.pic.r)for(const k of['pin','spoon','leaf','sock','shell','button','bell']){const p=hlwIt(k);if(p)D(k==='pin'?HLWA.pin[Math.floor(T*(HLW.off!=null&&HLW.w-HLW.off<1.7?16:3.4))%4]:HLWA[k],...p)}
+  // the light the bell lets go: along the arm, into his chest, and up behind his face
+  if((t>18.55||HLW.st>0)&&HLW.st<2&&HLW.pic.L){const X=TX(HLWAT[0]),H=hlwOn('hand'),B=hlwOn('button'),L=hlwOn('leaf'),pt=[[H[0],H[1]+5],[B[0]+3,B[1]+7],[2,L[1]-9]],lit=(x,h,r,a,c)=>{const s=w2s(X+x,g),z=C3.active?c3S(g):SC,q=r*z;ctx.globalAlpha=Math.min(1,a)*v;ctx.drawImage(glowOf(c||'255,214,120'),s[0]-q,s[1]-h*z-q,q*2,q*2)};ctx.save();ctx.globalCompositeOperation='lighter';
+    for(let i=0;i<9;i++){const k=(t-18.6-i*.05)/1.15*2;if(k<0||k>2)continue;const n=Math.min(1,k|0),f=k-n;lit(pt[n][0]+(pt[n+1][0]-pt[n][0])*f,pt[n][1]+(pt[n+1][1]-pt[n][1])*f,7-i*.5,.85-i*.09)}
+    const kn=T-(HLW.knock||-9),be=q=>q<0?0:Math.exp(-q*4.5),e=be(kn)+be(kn-.24);if(e>.03)lit(pt[1][0],pt[1][1],15,.75*e);const w=hlwEase((t-19.7)/.7);if(w>0)lit(pt[2][0],pt[2][1],11,w*(.3+.09*Math.sin(T*2.1)));ctx.restore()}
+  if(t<15.75&&HLW.st===0){const p=hlwOn('bird');D(HLWBIRD[T%2.6<.5?1:0],TX(HLWAT[0])+p[0],g,p[1],0)}if(HLW.brd)D(BIRD[Math.floor(T*12)%3],HLW.brd.x,g,HLW.brd.h);
+  if(HLW.st===0){const x=TX(9)+17,y=FY(19),s=w2s(x,y),z=C3.active?c3S(y):SC;ctx.save();ctx.globalCompositeOperation='lighter';if(t>5&&t<8.2){const a=Math.max(0,Math.sin(T*5))*v;ctx.globalAlpha=a*.8;const im=glowOf('255,220,120');ctx.drawImage(im,s[0]-z*9,s[1]-z*6,z*18,z*12);ctx.fillStyle='#fff4c0';ctx.fillRect(s[0]-z*3*a,s[1]-z*.5,z*6*a,z);ctx.fillRect(s[0]-z*.5,s[1]-z*3*a,z,z*6*a)}
+    const q=T-(HLW.plip||-9);if(q<1.3){ctx.strokeStyle='#d8f4e8';ctx.lineWidth=z*.8;for(const d of[0,.22]){const k=(q-d)/1.05;if(k<0||k>1)continue;ctx.globalAlpha=(1-k)*.8*v;ctx.beginPath();ctx.ellipse(s[0],s[1],z*(3+k*20),z*(1.5+k*9),0,0,6.283);ctx.stroke()}}ctx.restore()}
+  if(!(t>7.5&&t<8.2&&HLW.st===0)&&!(HLW.st===2&&HLW.w>2.5&&HLW.w<3.2))D(TOCK2[(T%4.2)<.14?1:0],HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6,0)});
 C6.fr.push(hlwFrame);
+// the name of the place has the screen to itself for a moment
+{const f=drawGoal;drawGoal=function(){if(HLW.quiet>T)return;f()}}
