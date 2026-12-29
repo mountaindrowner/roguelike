@@ -104,8 +104,17 @@ const OST_GAIN=.62,OST_FIGHT=k=>k==='battle'||k==='boss';
 // ostSave: where the place track was when a fight took over, so it picks up there afterwards.
 // ostHang: the battle music holds on this long after the last kill. ostQuiet: a stinger has the floor until then.
 let ostCur=null,ostReq=null,ostSave=null,ostHang=0,ostQuiet=0,ostLatch=0;
-function ostLoad(k){const t=OST[k];if(!t||t.buf||t.p||t.bad||!AC)return;if(location.protocol==='file:'){t.bad=1;return}
-  t.p=fetch('music/'+t.f).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{t.buf=b}).catch(()=>{t.bad=1})}
+// A track is small as a file and huge once unpacked (some 44 MB each; all of them together over 400, more than a phone will give).
+// So the files are kept, and only what is playing or about to be is unpacked: ostTidy lets the rest go.
+function ostFetch(k){const t=OST[k];if(!t||t.raw||t.bad)return;if(location.protocol==='file:'){t.bad=1;return}
+  t.raw=fetch('music/'+t.f).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>{t.got=1;return a}).catch(()=>{t.bad=1;return null})}
+function ostLoad(k){const t=OST[k];if(!t)return;t.at=AC?AC.currentTime:0;if(t.buf||t.p||t.bad||!AC)return;ostFetch(k);if(!t.raw)return;
+  t.p=t.raw.then(a=>a&&AC.decodeAudioData(a.slice(0))).then(b=>{t.p=null;if(b)t.buf=b;else t.bad=1}).catch(()=>{t.p=null;t.bad=1})}
+// kept unpacked: the stingers, what plays, what a fight interrupted, the fight music while he is out in the world, the boss's
+// where there is one, and one more, so that stepping in and out of a door does not unpack a track each time
+function ostKeep(){const S=new Set(),k=ostWant();if(k)S.add(k);if(ostCur)S.add(ostCur.k);if(ostSave)S.add(ostSave.k);if(state==='play'){S.add('battle');if(mons.some(m=>m.boss&&!m.dead))S.add('boss')}return S}
+function ostTidy(){const S=ostKeep(),L=Object.keys(OST).filter(k=>OST[k].buf&&!OST[k].st&&!S.has(k)).sort((a,b)=>(OST[b].at||0)-(OST[a].at||0));
+  for(const k of L.slice(S.size>2?0:1))if(AC.currentTime-(OST[k].at||0)>5)OST[k].buf=null;if(state==='play'&&ostReq)for(const k of S)ostLoad(k)}
 // a real fight: three or more foes (a big one counts twice), an elite, a boss, or a nest in sight. One or two rats keep the place music.
 function ostHeavy(){let s=0;for(const m of mons){if(m.dead||m.ally)continue;
     if(m.k==='nest'){if(typeof vis!=='undefined'&&vis[m.y]&&vis[m.y][m.x])return true;continue}
@@ -134,14 +143,15 @@ function ostKnotUntied(){if(!AC)return 0;const d=ostSting('sting_knot');if(d){os
 // will the battle-start hit play for the fight that is starting? (then the old warning blip stays quiet)
 function ostBattleSting(){return!!(AC&&!muted&&OST.sting_battle.buf&&OST.battle.buf&&(mons.some(m=>m.boss&&m.awake)||ostHeavy()))}
 // returns true while a recorded track has the floor, so the consort stays quiet
-function ostTick(){const k=ostWant(),now=AC.currentTime;if(k)ostLoad(k);
+function ostTick(){const k=ostWant(),now=AC.currentTime;if(k)ostLoad(k);if(now>(ostTidy.t||0)){ostTidy.t=now+2;ostTidy()}
   if(ostCur&&ostCur.k===k){const t=OST[k];
     if(ostCur.wait!=null){if(now>=ostCur.wait)ostCur=ostStart(k,now,0,2)}
     else if(t.gap&&!t.le&&now>ostCur.end-.1){ostCur={k,wait:now+t.gap[0]+Math.random()*(t.gap[1]-t.gap[0])}}
     else if(!t.gap&&now>ostCur.end-4){const old=ostCur;ostCur=ostStart(k,now,t.ls||0,3);ostStop(old,3.5)}
     // once the current track is in, fetch the likely next ones quietly
-    if(!ostReq){ostReq=1;for(const n of['sting_battle','battle','sting_win','knot','boss','sting_knot','night','field','town'])ostLoad(n)}return true}
-  const ready=k&&OST[k].buf;if(!ready){if(ostCur){ostStop(ostCur,k===null&&state==='prologue'?(LST.musFade||1.5):1.5);ostCur=null}return !!(k&&!OST[k].bad&&ostCur)}
+    if(!ostReq){ostReq=1;for(const n of['sting_battle','battle','sting_win','sting_knot'])ostLoad(n);for(const n of['knot','boss','night','field','town'])ostFetch(n)}return true}
+  const ready=k&&OST[k].buf;if(!ready){if(k&&OST[k].got&&OST[k].p&&ostCur)return true;// here in a moment: what plays now plays on
+    if(ostCur){ostStop(ostCur,k===null&&state==='prologue'?(LST.musFade||1.5):1.5);ostCur=null}return !!(k&&!OST[k].bad&&ostCur)}
   const was=ostCur&&ostCur.k,toFight=OST_FIGHT(k),fromFight=OST_FIGHT(was);
   if(toFight&&!fromFight){ // a fight takes over: remember where the place music was; the battle-start hit covers the cut
     ostSave=ostCur&&ostCur.src&&!OST[was].st?{k:was,pos:ostPos(ostCur)}:null;const d=ostSting('sting_battle');

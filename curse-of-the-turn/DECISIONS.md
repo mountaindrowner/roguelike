@@ -952,3 +952,14 @@ Code: `src/90zg_post.js` (the well, the sorting house, shared tools), `90zh_hush
 - **What he keeps cannot be sold.** The wrapper, the seal, the parcel and the six addresses are under "Kept" in the party page. The parcel stays wrapped until C07.
 - **The map page has a second row** for the north, once he has been down the well.
 - **Open for C07:** the six children crossed two hundred and forty years ago, and Linn brings their addresses. The game says only that they are addresses. Whether they are the children's or their families' must be settled before C07 uses them.
+
+## When the device runs short (29 Dec 2026)
+
+The user: "after completing the first knot, nothing would load in the house or outside." Code: `src/99_rescue.js`, `b3Lost`/`b3Revive` in `src/90c_bld3d.js`, `ostTidy` in `src/01_music.js`. Checked by `tools/check/knot_out.js`, `knot_real.js`, `rescue.js`, `sound_mem.js`, `memory.js`.
+
+- **Likely cause, not proven on the user's device**: the game ran it out of memory. Every music track was unpacked at the start and never let go (some 44 MB each, 270 MB in play, 314 after the opening). A browser that cannot give another picture leaves the menus up and the world black, which is what was described.
+- **Music files are kept, and only what plays or is about to play is unpacked**: the place's track, the fight's, the boss's where there is one, and one more. About 110 MB. Any new long sound follows this rule.
+- **At each door the chip lets go of the pictures of the place before.**
+- **A graphics chip taken away is asked for again**, and everything is sent to it anew. Until then the plain pen draws. This works in a Knot, in a talk, and with fast graphics off.
+- **The world is never left empty.** If the pictures are gone, if none can be had, if a place fails to build, or if nothing has drawn for two seconds, the game saves where he is, starts afresh and goes straight back in. Out of a Knot he is put at its mouth with all he found. If it happens again within a minute it says so instead of trying forever.
+- **A shape made in the middle of a frame draws what is waiting first** (`gxFree`). Before, the first shape made outdoors after a Knot was written over with sprites.

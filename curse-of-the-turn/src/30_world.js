@@ -22,7 +22,7 @@ let pathTiles=[];
 function loadMap(id,at,keepParty){travel=null;
   const def=MAPS[id];if(!def){console.error('no map',id);return}
   // behind the title only the plan of the place is needed (its sounds, who is where): nothing of it is seen, so none of it is painted
-  const plan=state==='title';if(!plan)b3Sweep();
+  const plan=state==='title';if(!plan){if(B3.lost)b3Revive();b3Sweep();B3.owed=null}
   cur=def;B=BIO[def.bio];floor=def.tier||1;const rows=def.rows;MH=rows.length;MW=Math.max(...rows.map(r=>r.length));
   map=grid(0);ter=grid(0);fireG=grid(0);smoke=grid(0);thorn=grid(0);traps=[];seen=grid(def.dark?0:1);lamps=[];props=[];fprops=[];mons=[];items=[];npcs=[];bldgs=[];exits=[];trees=[];pathTiles=[];rooms=[];
   const st=ms(id),r0=rng(hashStr(id));let mi=0;

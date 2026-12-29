@@ -39,6 +39,9 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c06_bell.js minute\|win\|ring\|play [phone]` | Frostbell: the minute, winning, ringing it too early, and a simple player that has to win the fight by the rules. |
 | `tools/check/c06_name.js name\|late [phone]` | The dispatch room and his name; Linn's later visit. |
 | `tools/check/c06_walk.js home\|save`, `c06_undo.js bell\|sled` | On foot from the ridge to his name and back; saving and falling at the bell; taking back a turn. |
+| `tools/check/knot_out.js gx\|pen [lose\|back\|gone\|net\|hang]`, `knot_real.js gx\|pen desk\|phone play\|wear\|save` | Out of the first Knot and round the places by it, drawn by the graphics chip (the other tests use the pen): with the chip taken away, pictures that never arrive, every armour and job, and from the save. |
+| `tools/check/rescue.js blank\|full\|build\|frame\|knot\|twice\|lie` | The picture lost for good: the game comes back by itself, where he was. |
+| `tools/check/sound_mem.js`, `memory.js phone\|desk gx\|pen` | How much unpacked music and how many pictures are held. |
 | `tools/check/vend.js` | Every seller: the first greeting, a sale, too little gold, coming back, the word called after him, and what the voice player was asked to say. |
 | `tools/check/H.js`, `cl.js` | The harness the others use. |
 

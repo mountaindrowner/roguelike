@@ -111,7 +111,7 @@ function drawWater(x,y,X,Y){ctx.fillStyle='#1e4a6a';ctx.fillRect(X,Y,TW,TH);ctx.
   if(y>0&&map[y-1][x]!==3){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X,Y,TW,3);ctx.fillStyle='#4a3a28';ctx.fillRect(X,Y,TW,1)}}
 function cloudShade(){if(!cur.indoor&&!cur.dark&&(B.biome==='blossom'||B.biome==='village')){ctx.fillStyle='rgba(0,0,0,.07)';for(let i=0;i<3;i++){const cx=((T*6+i*300)%(MW*TW+400))-200,cy=(i*170+60)%(MH*TH);ctx.beginPath();ctx.ellipse(cx,cy,110,50,0,0,6.283);ctx.fill()}}}
 // the chip draws the frame if it can; if that goes wrong, the plain pen does (see 90a_gx.js)
-function render(){if(gxBegin()){try{paintWorld();gxEnd()}catch(e){ctx=CTX2D;if(++GX.errs>2)gxOff(e&&e.message);throw e}}else{ctx=CTX2D;paintWorld()}}
+function render(){b3Watch();if(gxBegin()){try{paintWorld();gxEnd()}catch(e){ctx=CTX2D;if(++GX.errs>2)gxOff(e&&e.message);throw e}}else{ctx=CTX2D;paintWorld()}}
 function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
   const sx=(fr()-.5)*2*shakeAmt+JX.kx,sy=(fr()-.5)*2*shakeAmt+JX.ky,ZS=SC*(1+JX.zoom);offX=Math.round(cw/2-(camX+sx)*ZS);offY=Math.round(ch/2-(camY+sy)*ZS);ctx.setTransform(ZS,0,0,ZS,offX,offY);ctx.imageSmoothingEnabled=false;
   const on3=c3On();C3.active=false;let x0,y0,x1,y1;
@@ -254,7 +254,7 @@ function perfTick(t){const dt=t-PFT.l;PFT.l=t;if(dt<=0||dt>400||document.hidden)
   if(QFPS){if(!PFT.g)PFT.g=gxChip().slice(0,60)||'no 3D';
     let e=$('fpsT');if(!e){e=document.createElement('div');e.id='fpsT';document.body.appendChild(e)}if(!(PFT.at>t-400)){PFT.at=t;e.style.display='block';e.textContent=Math.round(1000/PFT.a)+' fps  '+PFT.a.toFixed(0)+' ms ('+PFT.js.toFixed(1)+' game)  '+cw+'x'+ch+'  x'+SC+'  '+(GX.on?'chip '+GX.draws+'/'+GX.ups:'pen')+'  '+PFT.g}}
   else if($('fpsT'))$('fpsT').style.display='none'}
-let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{const j=performance.now();update(dt);render();PFT.js+=(performance.now()-j-PFT.js)*.05;perfTick(t)}}catch(e){console.error(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{const ion=state==='title';if(ion!==INTRO.on)introToggle(ion);if(ion)introFrame(dt);else if(state==='prologue')ltFrame(dt);else{const j=performance.now();update(dt);render();PFT.js+=(performance.now()-j-PFT.js)*.05;perfTick(t);RSC.bad=0;rscWatch(t)}}catch(e){console.error(e);rscBad(e);if(!window.__err){window.__err=e}}requestAnimationFrame(loop)}
 
 // the gold cut-corner frame of the interface, for things drawn on the canvas (the corner map). u = one art pixel.
 function uiFrame(c,x,y,w,h,u){const p=3*u,X=x-p,Y=y-p,W=w+2*p,H=h+2*p;

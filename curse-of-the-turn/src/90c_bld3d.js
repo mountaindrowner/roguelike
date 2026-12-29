@@ -38,7 +38,7 @@ function b3Warm(){if(B3.ok!==null||B3.pre)return;try{b3Shaders()}catch(e){return
 function b3First(){const gl=B3.gl,M=b3Mesh('first',M=>b3Q(M,'stone',[0,0,8],[8,0,8],[8,8,8],[0,8,8],8,8,{ref:[4,4,-9]}));
   gl.viewport(0,0,8,8);b3SetLight(B3.noon,[]);gl.uniform1f(B3.L.uM,1);gl.uniform4f(B3.L.uC2,0,8,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,8,8);gl.uniform4f(B3.L.uO,0,-4,0,0);b3Run(b3Place(M,0,0));
   const o=document.createElement('canvas');o.width=o.height=8;o.getContext('2d').drawImage(B3.cv,0,0)}
-function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height=8;
+function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height=8;c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(c===B3.cv)b3Lost()});
     const gl=c.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:false});if(!gl)return;
     const vs=`attribute vec4 aP;attribute vec2 aT;attribute vec4 aE;attribute vec4 aN;
 uniform vec4 uAt;uniform vec2 uTs;uniform vec4 uC;uniform vec4 uC2;uniform vec2 uV;uniform vec4 uO;uniform float uM;
@@ -111,6 +111,20 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
  gl_FragColor=vec4(col,1.);}`;
     const pr=gl.createProgram(),sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(pr,o);return o};
     const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);gl.linkProgram(pr);B3.pre={gl,c,pr,v,f}}
+// ---------- when the device takes the graphics chip away ----------
+// Phones and tired laptops do that: a call, another app, too little memory. Everything on the chip is gone then. The game goes on
+// with the plain pen for a moment, asks for a new chip, and sends it all again. It keeps asking until it gets one.
+function b3Lost(){if(B3.lost)return;B3.lost=1;B3.lostGen=B3.gen;B3.tryT=performance.now()+120;B3.tries=0;gxOff('the graphics chip was taken away');B3.ok=false}
+function b3Revive(){const old=B3.cv;B3.tryT=performance.now()+Math.min(4000,300*2**B3.tries++);B3.pre=null;
+  try{b3Shaders()}catch(e){B3.pre=null}if(!B3.pre||B3.pre.gl.isContextLost()){B3.pre=null;return false}
+  B3.ok=null;if(!b3Init()){B3.pre=null;return false}
+  if(old&&old.parentNode)old.remove();for(const M of B3.mesh.values())b3Up(M);B3.key='';
+  for(const e of GX.big)if(e.s)e.s._gx=null;Object.assign(GX,{ok:null,on:false,L:{},pages:[],big:[],cur:null,set:false,errs:0,css:''});GX.epoch++;gxInit();B3.lost=0;C3.main=null;
+  // a place entered in the meantime was put up without its models
+  B3.owed=B3.gen!==B3.lostGen?cur&&cur.id:null;return true}
+// put that place up again, once nobody is in the middle of anything
+function b3Owed(){if(!cur||cur.id!==B3.owed){B3.owed=null;return}if(state!=='play'||combat||cutscene||dlg||modal||travel||fadeT>0||WND)return;B3.owed=null;loadMap(cur.id,[P.x,P.y])}
+function b3Watch(){if(B3.lost){if(performance.now()>B3.tryT&&!document.hidden)b3Revive()}else if(B3.owed)b3Owed();else if(B3.ok&&(B3.wn=(B3.wn|0)+1)%90===0&&B3.gl.isContextLost())b3Lost()}
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
@@ -375,10 +389,13 @@ function b3Pack(M){const gl=B3.gl,ts=Object.keys(M.g);let nv=0,ni=0;for(const t 
 // a building that leans: every point is pushed sideways by its height (M.lean, in px for each px up)
 function b3Lean(M,D){const k=M.lean;if(!k)return;const G=(D||M).g;for(const t in G){const v=G[t].v;for(let a=0;a<v.length;a+=15)v[a]+=v[a+1]*k}if(D)return;
   for(const n of['ref','chim','hub','skull','brew'])if(M[n])M[n]=[M[n][0]+M[n][1]*k,...M[n].slice(1)];for(const n of['wins','fire','flame','pane','vx'])if(M[n])M[n]=M[n].map(p=>[p[0]+p[1]*k,...p.slice(1)])}
+// send a shape to the chip. What the frame has listed so far is drawn first (gxFree): the pen's list writes into whichever piece
+// of memory was named last, and a shape built halfway through a frame would be written over with sprites, and stay ruined
+function b3Up(M){const gl=B3.gl,p=M.keep;gxFree();M.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M.vb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.STATIC_DRAW);M.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.STATIC_DRAW);M.dvb=M.dib=M.druns=null}
 function b3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M){M.gen=B3.gen;return M}M={g:{},vs:[],ref:[0,20,-20],chim:null};fn(M,f);if(!M.vs.length)return null;b3Lean(M);
   const gl=B3.gl,p=b3Pack(M),at=new Map(),pt=[],tri=new Uint16Array(p.I.length),V=new Int16Array(p.V);
   for(let k=0;k<tri.length;k++){const a=p.I[k]*12,h=V[a]+','+V[a+1]+','+V[a+2];let n=at.get(h);if(n===undefined){n=pt.length/3;at.set(h,n);pt.push(V[a],V[a+1],V[a+2])}tri[k]=n}
-  M.pt=new Int16Array(pt);M.tri=tri;M.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M.vb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.STATIC_DRAW);M.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.STATIC_DRAW);
+  M.pt=new Int16Array(pt);M.tri=tri;M.keep=p;b3Up(M);
   M.runs=p.runs;M.bytes=p.V.byteLength+p.I.byteLength;M.cpu=M.pt.byteLength+tri.byteLength;M.g=M.vs=null;M.gen=B3.gen;B3.mesh.set(key,M);return M}
 // a shape standing at x, z (turned by `rot`, in radians): only what differs from place to place
 function b3Place(M,x,z,rot,dye){if(!M)return null;const c=Math.cos(rot||0),s=Math.sin(rot||0),W=p=>[x+p[0]*c+p[2]*s,p[1],z-p[0]*s+p[2]*c],o={mesh:M,at:[x,z,c,s],dye:dye||null,dyn:M.dyn,vx:M.vx,sailL:M.sailL};
@@ -407,7 +424,7 @@ function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);g
     gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
   b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}
 // parts that move (the mill's sails): rebuilt every frame from the model's own recipe
-function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn(D);b3Lean(M,D);const gl=B3.gl,p=b3Pack(D);if(!M.dvb){M.dvb=gl.createBuffer();M.dib=gl.createBuffer()}
+function b3Dyn(I){if(!I.dyn)return;const M=I.mesh,D={g:{},vs:[],ref:M.ref};M.dyn(D);b3Lean(M,D);const gl=B3.gl,p=b3Pack(D);gxFree();if(!M.dvb){M.dvb=gl.createBuffer();M.dib=gl.createBuffer()}
   gl.bindBuffer(gl.ARRAY_BUFFER,M.dvb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.dib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.DYNAMIC_DRAW);M.druns=p.runs}
 
 // ---------- the flat camera's picture of a model: drawn once, straight on ----------

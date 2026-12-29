@@ -22,8 +22,8 @@ function gxInit(){if(GX.ok!==null)return GX.ok;GX.ok=false;if(GX.want==='0')retu
     GX.buf=new ArrayBuffer(GXN*4*GXST*4);GX.f=new Float32Array(GX.buf);GX.u=new Uint32Array(GX.buf);GX.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,GX.vb);gl.bufferData(gl.ARRAY_BUFFER,GX.buf.byteLength,gl.DYNAMIC_DRAW);
     const ix=new Uint16Array(GXN*6);for(let i=0,j=0;i<GXN*4;i+=4){ix[j++]=i;ix[j++]=i+1;ix[j++]=i+2;ix[j++]=i;ix[j++]=i+2;ix[j++]=i+3}GX.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,GX.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
     // a picture that is painted on again after it was sent has to be sent again: count the strokes on every canvas from here on
-    const P=CanvasRenderingContext2D.prototype;for(const k of['drawImage','fillRect','clearRect','strokeRect','putImageData','fill','stroke','fillText','strokeText']){const o=P[k];P[k]=function(...a){const c=this.canvas;if(c._gx)c._v=(c._v|0)+1;return o.apply(this,a)}}
-    const c=B3.cv;c.id='gv';c.addEventListener('webglcontextlost',e=>{e.preventDefault();gxOff('context lost');B3.ok=false});cv.parentNode.insertBefore(c,cv);
+    const P=CanvasRenderingContext2D.prototype;if(!GX.wrap)for(const k of['drawImage','fillRect','clearRect','strokeRect','putImageData','fill','stroke','fillText','strokeText']){const o=P[k];P[k]=function(...a){const c=this.canvas;if(c._gx)c._v=(c._v|0)+1;return o.apply(this,a)}}
+    GX.wrap=1;const c=B3.cv;c.id='gv';cv.parentNode.insertBefore(c,cv);
     GX.scr=document.createElement('canvas').getContext('2d');GX.ctx=new GxPen();GX.ok=true}
   catch(e){console.warn('plain drawing:',e&&e.message);GX.ok=false}
   return GX.ok}
@@ -65,6 +65,8 @@ function gxFlush(){if(!gxI)return;const gl=GX.gl;
   if(gxB==='lighter')gl.blendFunc(gl.ONE,gl.ONE);else if(gxB==='multiply')gl.blendFunc(gl.DST_COLOR,gl.ONE_MINUS_SRC_ALPHA);else if(gxB==='copy')gl.blendFunc(gl.ONE,gl.ZERO);else gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   // a fresh piece of memory each time, so the chip never has to finish with the last list before this one can be written
   gl.bufferData(gl.ARRAY_BUFFER,GX.f.subarray(0,gxI*4*GXST),gl.DYNAMIC_DRAW);gl.drawElements(gl.TRIANGLES,gxI*6,gl.UNSIGNED_SHORT,0);GX.draws++;gxI=0}
+// something else is about to use the chip's memory: draw what is listed, and name everything again afterwards
+function gxFree(){if(GX.on&&GX.gl){gxFlush();GX.set=false}}
 function gxBatch(tex,comp,smooth){if(tex!==gxT||comp!==gxB||smooth!==gxS||gxI>=GXN){gxFlush();gxT=tex;gxB=comp;gxS=smooth}}
 function gxV(o,x,y,w,u,v,c){const f=GX.f;f[o]=x;f[o+1]=y;f[o+2]=w;f[o+3]=u;f[o+4]=v;GX.u[o+5]=c}
 function gxQ(x0,y0,x1,y1,x2,y2,x3,y3,u0,v0,u1,v1,c){const o=gxI*4*GXST;gxV(o,x0,y0,1,u0,v0,c);gxV(o+GXST,x1,y1,1,u1,v0,c);gxV(o+GXST*2,x2,y2,1,u1,v1,c);gxV(o+GXST*3,x3,y3,1,u0,v1,c);gxI++}
@@ -173,7 +175,7 @@ function gxDash(P,D){const Q=P.closed?[...P,P[0]]:P,R=[];let k=0,left=D[0],on=tr
 
 // ---------- a frame ----------
 // a new place starts with empty sheets, so they hold only what is drawn there
-function gxFresh(){GX.fresh=false;for(const q of GX.pages)GX.gl.deleteTexture(q.t);GX.pages=[];GX.epoch++}
+function gxFresh(){GX.fresh=false;for(const q of GX.pages)GX.gl.deleteTexture(q.t);GX.pages=[];for(const e of GX.big){if(!e.dead)GX.gl.deleteTexture(e.tex.t);if(e.s&&e.s._gx===e)e.s._gx=null}GX.big=[];GX.epoch++}
 function gxBegin(){if(GX.ok===null)gxInit();if(!GX.ok||GX.rest){GX.on=false;return false}const gl=GX.gl,c=B3.cv;if(GX.fresh)gxFresh();GX.on=true;GX.frame++;GX.ups=GX.draws=0;
   if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}if(GX.css!==cv.style.cssText){GX.css=cv.style.cssText;c.style.width=cv.style.width;c.style.height=cv.style.height;c.style.imageRendering=cv.style.imageRendering;c.style.display='block';cv.style.opacity='0';GX.css=cv.style.cssText}
   gxI=0;gxT=null;GX.set=false;GX.cur=null;gxTo('M',cw,ch,false);ctx=GX.ctx;ctx.reset();

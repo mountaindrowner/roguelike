@@ -1,0 +1,12 @@
+// how much unpacked music the game holds, from the title through the first Knot and out again. [PAGE=other] node sound_mem.js
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const kill=setTimeout(()=>{console.log('HARD STOP');process.exit(2)},100000);const p=await(await b.newContext({viewport:{width:900,height:520}})).newPage();const tag=process.env.PAGE||'index';
+ p.on('pageerror',e=>console.log(tag,'ERR',e.message));await p.goto('http://localhost:8771/'+tag+'.html');await p.waitForFunction(()=>typeof state!=='undefined'&&state==='title');await p.mouse.click(5,5);await p.evaluate(()=>{audio();music()});
+ const look=async n=>console.log(tag,n.padEnd(14),await p.evaluate(()=>{let m=0;const L=[];for(const k in OST){const u=OST[k].buf;if(u){const x=u.length*u.numberOfChannels*4/1048576;m+=x;if(!OST[k].st)L.push(k)}}return Math.round(m)+' MB  plays '+(ostCur&&ostCur.k)+(ostCur&&ostCur.src?'':' (waiting)')+'  want '+ostWant()+'  holds '+L.join(' ')}));
+ const wait=ms=>p.waitForTimeout(ms),clear=()=>p.evaluate(()=>{for(let i=0;i<12&&dlg;i++){finishType();choose(0)}cutscene=null});await wait(5000);await look('title');
+ await p.evaluate(()=>{hideTitle();startChapter('Wren','grell');flags.tut=7;flags.tut_done=1;cutscene=null;clock=60000;nextTick=60100;qs.main=2;qs.mill=1;loadMap('road','start')});await wait(6000);await clear();await look('road');
+ await p.evaluate(()=>goMap('millhouse','start'));await wait(5000);await clear();await look('house');
+ await p.evaluate(()=>{const w=WINDINGS[Object.keys(WINDINGS)[0]];window.W0=w;flags['wind_'+w.id]={runs:1,clears:0,hist:[]};windStart(w,{x:P.x,y:P.y-1,to:w.id})});await wait(7000);await clear();await look('knot');
+ await p.evaluate(()=>{WND.fl=3;goMap(windKeeper(W0),'start','stairs')});await wait(5000);await look('keeper');await p.evaluate(()=>{combat=true;for(const m of mons)m.awake=true});await wait(4000);await look('boss fight');
+ await p.evaluate(()=>{WND.cleared=1;for(const m of mons)m.dead=true;mons=[];combat=false;windEnd('clear')});await wait(10000);await clear();await look('house after');
+ for(const m of['road','town','inn'])await p.evaluate(m=>goMap(m,'start'),m),await wait(6000),await clear(),await look(m);
+ await p.evaluate(()=>{clock=clock-clock%144000+134000});await wait(6000);await look('night');clearTimeout(kill);await b.close()})();
