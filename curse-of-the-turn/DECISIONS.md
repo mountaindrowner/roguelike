@@ -917,8 +917,9 @@ Full detail and the working rules are in `VOICES.md`. The records are `voice/cas
 
 ### The voices are chosen (29 Dec 2026)
 
-- **The user picked**: the narrator is the man (take 2 of his), Nell 2, the driver 3, the watchman 1, Snout 2, Bramble 1. They are saved, and all their lines in chapter one are recorded (64).
-- **Inch is being made again**: the user likes take 2 but wants it buzzier, younger, a little higher. Three treated versions of that take and three of a new design are on the voices page. Inch stays text until one is picked.
+- **The user picked**: the narrator is the man (take 2 of his), Nell 2, the driver 3, the watchman 1, Snout 2, Bramble 1. They are saved, and all their lines in chapter one are recorded (77 with Inch).
+- **Inch is take 2, made higher and given a buzz** (pitch up 1.27, the voice driven hard and fluttered at 58 a second underneath). The recipe is `treat` in `voice/cast.json`; `tools/voice.py take` puts it on every new Inch line. The 13 lines are recorded.
+- **All the hero's sounds stay.** Nothing is left to choose on the voices page until new parts are cast.
 - **The hero's fight sounds have two characters**: the plain efforts, and 23 funnier ones (a yelp that cracks, an offended "ow", an "eep", a very dramatic end). They are mixed, so the joke does not come every blow.
 - **One take of each line, measured**, and only the odd ones made again.
 

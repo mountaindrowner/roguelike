@@ -9,6 +9,6 @@ H.run('heard',async h=>{
   let f=0;for(const k in VCD.fx)for(const i of VCD.fx[k]){try{await get('hero/'+k+'_'+i);f++}catch(e){bad.push(k+i+' '+e)}}return{lines:n,secs:Math.round(s),fx:f,bad}});
  h.log(JSON.stringify(r));
  h.log('played',JSON.stringify(await h.ev(async()=>{VC.fxLog=[];const say=[];for(const k in VCD.fx)for(let i=0;i<12;i++){VC.fxAt=-9;VC.fxK={};vcEffort(k);await new Promise(r=>setTimeout(r,30))}await new Promise(r=>setTimeout(r,500));return VC.fxLog.length+' '+[...new Set(VC.fxLog)].length+' kinds of take'})));
- for(const [who,text] of [['nettle','Come up the hill.'],['narr','The lantern pulls him on.'],['snout','Was it attached to a man?']])
+ for(const [who,text] of [['nettle','Come up the hill.'],['narr','The lantern pulls him on.'],['snout','Was it attached to a man?'],['tock','You MOVED!'],['tock',"I'm Inch. Mostly I ask people things, and wait."],['tock','He has left something behind.']])
   h.log(who,JSON.stringify(await h.ev(async([w,t])=>{story([[w,t]],()=>{});await new Promise(r=>setTimeout(r,700));const o={voice:vcVoice(w),playing:!!VC.cur,key:VC.cur&&VC.cur.key};closeDlg();await new Promise(r=>setTimeout(r,300));return o},[who,text])));
 });

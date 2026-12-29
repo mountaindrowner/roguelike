@@ -91,8 +91,8 @@
   "inch": {
    "name": "Inch",
    "role": "main: the wisp",
-   "voice_id": null,
-   "status": "being remade",
+   "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+   "status": "chosen",
    "design": {
     "model": "eleven_ttv_v4",
     "description": "A young adult male with a small, light, airy tenor voice, gentle and clear, like a very small creature speaking close to your ear. Soft neutral English accent. Unhurried and curious. He asks a question and then waits. Calm, kind, never squeaky, never cartoonish. Clean studio recording, close microphone, no reverb.",
@@ -113,7 +113,8 @@
       "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
       "f0_hz": 235,
       "secs": 13.4,
-      "file": "voice/audition/inch_2.mp3"
+      "file": "voice/audition/inch_b_3.mp3",
+      "untreated": "voice/audition/inch_2.mp3"
      },
      {
       "n": 3,
@@ -123,115 +124,17 @@
       "file": "voice/audition/inch_3.mp3"
      }
     ],
-    "picked": null,
-    "show": [
-     2
-    ]
+    "picked": 2
    },
    "direction": "[curious] on questions. [softly] by default. One shout in the whole chapter: You MOVED! takes [excited].",
    "notes": "A faint bell is laid under him in the game, so he sounds like a light and not a person in the room.",
-   "candidate": "take 2, as it was",
-   "round": "inch-2",
-   "note_from_user": "Take 2 is good, but needs more buzz or interesting youth quality, maybe a little higher pitched too."
-  },
-  "inch_b": {
-   "name": "Inch (take 2, treated)",
-   "role": "main: the wisp",
-   "voice_id": null,
-   "status": "candidate",
-   "slot": "inch",
-   "candidate": "take 2, made higher, with a buzz",
-   "notes": "The voice is inch take 2. The treatment is put on every line by tools/voice.py (treat).",
-   "design": {
-    "model": "ffmpeg",
-    "description": "The take you liked, pitched up and smaller, with a wing-like buzz under it. Three strengths.",
-    "text": "I'm Inch. Mostly I ask people things, and wait. You step, and it all steps. You stop, and it stops. Except the rain. I can go, if you like. Or I could stay.",
-    "language": "en",
-    "of": "inch_2",
-    "previews": [
-     {
-      "n": 1,
-      "label": "a light hum",
-      "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
-      "treat": {
-       "pitch": 1.1,
-       "buzz_db": -26,
-       "flutter_hz": 38
-      },
-      "f0_hz": 250,
-      "secs": 13.4,
-      "file": "voice/audition/inch_b_1.mp3"
-     },
-     {
-      "n": 2,
-      "label": "higher, buzzing",
-      "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
-      "treat": {
-       "pitch": 1.18,
-       "buzz_db": -21,
-       "flutter_hz": 46
-      },
-      "f0_hz": 283,
-      "secs": 13.4,
-      "file": "voice/audition/inch_b_2.mp3"
-     },
-     {
-      "n": 3,
-      "label": "highest, most buzz",
-      "generated_voice_id": "wbKxzf7i4ms0W9HXgpqg",
-      "treat": {
-       "pitch": 1.27,
-       "buzz_db": -17,
-       "flutter_hz": 58
-      },
-      "f0_hz": 307,
-      "secs": 13.4,
-      "file": "voice/audition/inch_b_3.mp3"
-     }
-    ],
-    "picked": null
-   }
-  },
-  "inch_c": {
-   "name": "Inch (new design)",
-   "role": "main: the wisp",
-   "voice_id": null,
-   "status": "candidate",
-   "slot": "inch",
-   "candidate": "a new voice, younger and livelier",
-   "notes": "Only one Inch is kept.",
-   "design": {
-    "model": "eleven_ttv_v4",
-    "description": "A very young man of about eighteen with a small, bright, high tenor voice and a light natural buzz to it, a reedy, humming edge, like a firefly that learned to talk. Quick, lively and curious, a little breathless with interest, with a smile in the voice. Soft neutral English accent. He asks a question eagerly, then waits. Playful, kind and odd, close to your ear. Clean studio recording, close microphone, no reverb.",
-    "text": "I'm Inch. Mostly I ask people things, and wait. You step, and it all steps. You stop, and it stops. Except the rain. I can go, if you like. Or I could stay.",
-    "language": "en",
-    "guidance_scale": 5,
-    "seed": 1113,
-    "previews": [
-     {
-      "n": 1,
-      "generated_voice_id": "tg7IqKvQELt8a9RCV0bD",
-      "f0_hz": 242,
-      "secs": 12.1,
-      "file": "voice/audition/inch_c_1.mp3"
-     },
-     {
-      "n": 2,
-      "generated_voice_id": "dWFQgIlJr9Rh12HpX4fh",
-      "f0_hz": 186,
-      "secs": 13.8,
-      "file": "voice/audition/inch_c_2.mp3"
-     },
-     {
-      "n": 3,
-      "generated_voice_id": "tSC4GTH90B1oVCGUbhlj",
-      "f0_hz": 231,
-      "secs": 12.6,
-      "file": "voice/audition/inch_c_3.mp3"
-     }
-    ],
-    "picked": null
-   }
+   "chosen_on": "2026-12-29",
+   "treat": {
+    "pitch": 1.27,
+    "buzz_db": -17,
+    "flutter_hz": 58
+   },
+   "note_from_user": "Picked: take 2, made higher, with a buzz. The highest and buzziest of the three."
   },
   "nell": {
    "name": "Nell",

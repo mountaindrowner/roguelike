@@ -12,7 +12,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
 | Nell | Main | yes | `nell` (chosen) | 69 | 3688 | hall, town, rowcross, nellhouse |  |
 | Linn | Main | yes | **none yet** | 12 | 446 | frostbell | The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself. |
-| Inch | Companion | yes | `inch` (being remade) | 95 | 5290 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
+| Inch | Companion | yes | `inch` (chosen) | 95 | 5290 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
 | Sister Ashlow | Companion | yes | **none yet** | 38 | 2549 | grove, ashhouse, town |  |
 | Tobin | Companion | yes | **none yet** | 25 | 1221 | town, tobinshop |  |
 | Grell | Companion | yes | **none yet** | 21 | 1102 | keep, toll, town |  |
@@ -78,7 +78,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
 **To voice in Act I: 762 lines, 43898 characters.** 27845 characters belong to the 8 voices already designed; 16053 characters belong to 25 people who have no voice yet.
-In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 64 recorded.
+In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 77 recorded.
 
 ## Everyone in the story, all four acts
 

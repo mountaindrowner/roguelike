@@ -1752,7 +1752,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
   "map": "town",
   "kind": "line"
  },
@@ -1794,7 +1794,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
   "map": "town",
   "kind": "branch"
  },
@@ -1829,7 +1829,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
   "map": "town",
   "kind": "branch"
  },
@@ -1864,7 +1864,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
   "map": "town",
   "kind": "branch"
  },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curse of the Turn voices</title>
-<meta name="claude:search" content="Casting page for the voices of the game The Curse of the Turn. Play the audition takes for each character, mark the one to keep and leave a note; the picks are saved. It also plays the lines and fight sounds already recorded for the game. A call sheet with waveforms, also called voice auditions.">
+<meta name="claude:search" content="Casting page for the voices of the game The Curse of the Turn. It plays every line and fight sound recorded for the game, by character. When a new part is being cast it also plays the audition takes, to mark the one to keep and leave a note. A call sheet with waveforms, also called voice auditions.">
 <style>
 :root {
   /* layout: one ruled sheet, 880px wide. Each voice is a band: who it is on the left; the line it reads, then its takes stacked on one time scale, on the right. */
@@ -150,6 +150,7 @@ h1 { font-size: 40px; line-height: 1.1; }
 .out { grid-column: 1 / -1; justify-self: start; }
 
 .foot { color: var(--ink-2); font-size: 13px; }
+[hidden] { display: none !important; }
 
 @media (max-width: 640px) {
   main { padding: 24px 16px 56px; gap: 32px; }
@@ -169,7 +170,7 @@ h1 { font-size: 40px; line-height: 1.1; }
   <header class="top">
     <p class="eyebrow">The Curse of the Turn</p>
     <h1>The voices</h1>
-    <p class="lead">New takes of Inch to choose from, and new fight sounds. Everything recorded so far is underneath.</p>
+    <p class="lead" id="lead">New takes to choose from. Everything recorded so far is underneath.</p>
   </header>
 
   <section class="tally" id="tally" aria-labelledby="tally-n">
@@ -575,7 +576,7 @@ function heroSounds(h) {
           onclick: () => { k.last = t; paintHero(); toggle(t); } });
         fx.append(t.btn);
       }
-      row.append(g.label ? el('div', { class: 'set' }, el('p', { class: 'name' }, el('b', { text: 'New' }), el('span', { text: g.label })), fx) : fx);
+      row.append(g.label ? el('div', { class: 'set' }, el('p', { class: 'name' }, DATA.pick.length ? el('b', { text: 'New' }) : '', el('span', { text: g.label })), fx) : fx);
     }
     k.out = el('button', { class: 'btn out', type: 'button', id: 'out-' + k.kind, hidden: '', onclick: () => leaveOut(k.last.id) });
     row.append(k.out);
@@ -598,6 +599,7 @@ function build() {
     }
   } else {
     $('tally').hidden = true; $('part-choose').hidden = true;
+    $('lead').textContent = 'Every voice is chosen. This is everything recorded so far.';
   }
   for (const v of DATA.said) $('said').append(voiceSaid(v));
   $('fx').append(heroSounds(DATA.hero));

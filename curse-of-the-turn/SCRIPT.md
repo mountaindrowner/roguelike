@@ -91,6 +91,6 @@ python3 tools/script.py                  # writes the five pages in script/
 
 ## Waiting for a decision
 
-1. **The seven voices.** One preview each for the narrator, Inch, Nell, the driver, the watchman, Snout and Bramble. The page of previews has been sent.
-2. **The draft of C06**, `script/drafts/C06.md`: read it, change what is wrong, and say when it can be built.
+1. **Whose addresses.** Are the six addresses Linn brings the children's own, or their descendants'? Needed before C07. Recommended: the children's own.
+2. **New voices, as their chapters are recorded.** The seven in chapter one are chosen and recorded.
 3. **Order of recording.** Proposed: Chapter 1 first, as planned, then the rest of Act I one chapter at a time, designing each new voice when its chapter comes up.

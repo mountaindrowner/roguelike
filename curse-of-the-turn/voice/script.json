@@ -5,20 +5,48 @@
    "voice": "inch",
    "who": "wisp0",
    "text": "I can go, if you like.",
-   "say": "I can go, if you like.",
+   "say": "[curious] I can go, if you like.",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 1.72,
+   "gen": {
+    "generation": "PLUtD9eY8RpR2Ti17eH9",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "2 of 3",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 2.3,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "808ec361",
    "voice": "inch",
    "who": "wisp0",
    "text": "Or I could stay.",
-   "say": "Or I could stay.",
+   "say": "[hopeful] Or I could stay.",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 1.72,
+   "gen": {
+    "generation": "BiHUZgrpqFgdwVggT3GU",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "2 of 3",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 2.4,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "cb8a0b57",
@@ -49,10 +77,24 @@
    "voice": "inch",
    "who": "tock",
    "text": "You MOVED!",
-   "say": "You MOVED!",
+   "say": "[excited] You MOVED!",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 1.12,
+   "gen": {
+    "generation": "TknfHpSJR6ejjptg7A2D",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "2 of 2",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": -4.0,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "a20bf536",
@@ -62,17 +104,45 @@
    "say": "You're the first I've ever seen come BACK.",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 2.4,
+   "gen": {
+    "generation": "G91IsnkWY4Udk75nQER1",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 1",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 2.1,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "c53faef2",
    "voice": "inch",
    "who": "tock",
    "text": "Who?",
-   "say": "Who?",
+   "say": "[curious] Who?",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 0.6,
+   "gen": {
+    "generation": "BvF1Bqbl2NhFJH1F2J4D",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "2 of 2",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 1.3,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "e1d775c7",
@@ -106,7 +176,21 @@
    "say": "I'm Inch. Mostly I ask people things, and wait.",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 4.21,
+   "gen": {
+    "generation": "lrJkhoYOkdNOIRDpd9ux",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 1",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 1.3,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "95479aee",
@@ -116,7 +200,21 @@
    "say": "You step, and it all steps. You stop, and it stops. Except the rain.",
    "ch": "C01",
    "place": "road",
-   "kind": "pass"
+   "kind": "pass",
+   "dur": 5.62,
+   "gen": {
+    "generation": "e4wgwGGEc4gWDiFTm8SQ",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 1",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 0.8,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "836765a7",
@@ -198,7 +296,21 @@
    "say": "Turn-Stone. A chip of the old sundial.",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 3.27,
+   "gen": {
+    "generation": "5zEaThyi4eTD1rQftZE5",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 1",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 2.9,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "6f0134a3",
@@ -229,10 +341,24 @@
    "voice": "inch",
    "who": "tock",
    "text": "Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
-   "say": "Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
+   "say": "[cheerfully] Tip it back, and you can take that one thing back. Then it goes dark until you sleep.",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 5.22,
+   "gen": {
+    "generation": "joPnnXopzhnThOiTilnA",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "3 of 3",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": -0.6,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "44d6b39b",
@@ -746,7 +872,21 @@
    "say": "The little holes say which house has the watch.",
    "ch": "C01",
    "place": "road",
-   "kind": "line"
+   "kind": "line",
+   "dur": 2.74,
+   "gen": {
+    "generation": "zw3rscX4ge1rq3WIfQyJ",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 1",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 0.3,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "b75f49a4",
@@ -780,17 +920,45 @@
    "say": "Goblins built it. They are very good at building things that lean.",
    "ch": "C01",
    "place": "town",
-   "kind": "line"
+   "kind": "line",
+   "dur": 4.21,
+   "gen": {
+    "generation": "3Q8JUXHIvrajoP1CcmX4",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 1",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": -0.9,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "93d875ae",
    "voice": "inch",
    "who": "tock",
    "text": "Everyone is standing so still. No. Some of them ARE still.",
-   "say": "Everyone is standing so still. No. Some of them ARE still.",
+   "say": "[curious] Everyone is standing so still. No. Some of them ARE still.",
    "ch": "C01",
    "place": "town",
-   "kind": "line"
+   "kind": "line",
+   "dur": 4.94,
+   "gen": {
+    "generation": "hra3yNJWuxEWE2arVB2d",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "3 of 3",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 1.5,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "8c87f9dc",
@@ -893,10 +1061,24 @@
    "voice": "inch",
    "who": "tock",
    "text": "He has left something behind.",
-   "say": "He has left something behind.",
+   "say": "[curious] He has left something behind.",
    "ch": "C01",
    "place": "town",
-   "kind": "pass"
+   "kind": "pass",
+   "dur": 1.83,
+   "gen": {
+    "generation": "seSNXegRhKVVZuW6Qnp4",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "2 of 3",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 3.8,
+    "date": "2026-12-29"
+   }
   },
   {
    "key": "1f9e6f8e",
