@@ -11509,6 +11509,96 @@ Object.assign(FL,{schboard:{n:'The Board',d:()=>SCH.names.join('. ')+'. Beside t
  schbed:{n:'A Cot',d:()=>flags.rimeNight?'Made, because somebody would have minded.':'Somebody has left it made.',acts:[{n:'Stay the night',r:'safe',renew:1,f:()=>{later(.15,schStay);return''}},{n:'Not yet',r:'safe',renew:1,f:()=>'Not yet.'}]}});
 {const f=goalPoint;goalPoint=function(){if(c6Live()&&cur){if(Q('north')===2&&cur.id==='rimedry')return{x:2,y:5,label:'A cot'};if(Q('north')===2&&cur.id==='rimeschool')return{x:1,y:2,label:'The drying room'}}return f.apply(this,arguments)}}
 
+// ================= C06, on the ridge: the Wolfgate, which shuts a little with every step, and a brass tube that knocks =================
+// An avalanche stopped in the air over the pass. Under it he can see a sunset. Each step he takes toward it is a turn, and each turn
+// another sheet of ice slides across. Nobody gets through here; what the ridge gives him is the knocking, and the way down to it.
+// flags.gateSeen: he has tried it, with a cone or with his feet. flags.gateTube: he has heard what the tube is doing.
+const WG6={gx:20,gy:11,n:0,sh:[],v:[0,0,0],cone:null,kt:1.6,tube:[34,15]};
+{const t0=p3Textures;p3Textures=function(){t0();
+ b3Tex('wg_seam',b3Paint(72,60,941,({g,F,P,R})=>{for(let y=0;y<60;y++)F(0,y,72,1,b3C('#2a3e5c',.5+y/70));for(let y=22;y<42;y++){const k=1-Math.abs(y-32)/10;F(0,y,72,1,'rgba(255,'+(110+k*110|0)+','+(40+k*90|0)+','+(k*k*.95)+')')}F(0,31,72,2,'#ffe9b0');F(0,33,72,1,'#ffb45a');for(let i=0;i<9;i++){const x=R()*72;g.fillStyle='#1a2a44';g.beginPath();g.moveTo(x-7,36);g.lineTo(x,30+R()*4);g.lineTo(x+8,36);g.fill()}F(0,36,72,24,'#16243c');for(let i=0;i<60;i++)P((R()*72)|0,36+((R()*24)|0),'#24385a');g.fillStyle='#cfdcec';for(let i=0;i<12;i++){g.beginPath();g.moveTo(i*6.4-2,0);g.lineTo(i*6.4+2,8+R()*9);g.lineTo(i*6.4+6,0);g.fill()}}));
+ b3Tex('wg_rock',b3Paint(64,64,943,({g,F,P,R})=>{F(0,0,64,64,'#6c7078');for(let y=0;y<64;y++)F(0,y,64,1,'rgba('+(R()<.5?'40,46,58':'150,156,168')+','+(R()*.12)+')');for(let i=0;i<420;i++)P((R()*64)|0,(R()*64)|0,R()<.5?'#7e828c':'#585c66');for(let i=0;i<9;i++){let x=R()*64,y=R()*64;const d=R()<.7?1:-1;for(let k=0;k<26;k++){P(x&63,y&63,'#2e323c');P((x+1)&63,y&63,'#9a9ea8');x+=d*R()*.9;y+=1}}for(let i=0;i<7;i++){const y=(R()*64)|0,x=(R()*40)|0,w=10+((R()*16)|0);F(x,y,w,1,'#a4a8b2');F(x,y+1,w,2,'#444954')}for(let i=0;i<10;i++){const x=(R()*60)|0,y=(R()*62)|0;F(x,y,3+((R()*4)|0),1,'#dfe8f2')}}));
+ b3Tex('wg_hole',b3Paint(44,40,942,({g,F,P,R})=>{F(0,0,44,40,'#dfe8f3');for(let i=0;i<200;i++)P((R()*44)|0,(R()*40)|0,R()<.5?'#c9d6e6':'#f2f7fd');for(let k=0;k<5;k++){g.fillStyle=['#a8bcd4','#7c94b4','#4c6488','#2a3c5a','#7ab0d0'][k];g.beginPath();g.ellipse(22,24+k*.6,18-k*3,17-k*3,0,0,6.3);g.fill()}g.fillStyle='#a8d8ee';g.beginPath();g.ellipse(22,26.4,6,5,0,0,6.3);g.fill();
+   F(21,21,2,8,'#8a5a30');F(20,20,4,1,'#8a5a30');F(20,28,4,4,'#4c5460');F(20,28,4,1,'#8a94a4');P(19,24,'#ffffff');P(25,29,'#ffffff');g.strokeStyle='#e8f8ff';g.lineWidth=1;g.beginPath();g.moveTo(18,22);g.lineTo(26,31);g.stroke()}));
+ }}
+// the snow that has not landed: an overhanging lip, extruded across the pass
+function wgLip(M,x,z,W,o){const S=[[-70,112],[-34,112],[-4,102],[12,84],[9,68],[-6,56],[-34,49],[-70,48]],N=15,R=rng(o||61),J=[];for(let i=0;i<=N;i++)J.push(S.map(()=>[(R()-.5)*13,(R()-.5)*13]));const P=(i,k)=>{const u=i/N*2-1,e=1-u*u*.3,up=(k>2?1:.55)*30*Math.max(0,1-(u*W/64)**2);return[x+u*W,S[k][1]*(.8+.2*e)+up+J[i][k][1]*(k>4?1:.6),z+S[k][0]*e+J[i][k][0]*(k>1&&k<6?1:.3)]};
+ for(let k=0;k<S.length-1;k++)for(let i=0;i<N;i++)b3Q(M,'c6_snow',P(i,k),P(i+1,k),P(i+1,k+1),P(i,k+1),14,14,{ref:[x+(i/N*2-1)*W,80,z-40],ol:false,sh:k<3?1.12:k<5?.94:.66})}
+ktMore({
+ wggate:{n:'The Wolfgate',g:'The north',big:1,f(M,{x,z}){const c=z-12;M.ref=[x,40,c-60];
+   for(const s of[-1,1]){const X=x+s*56;b3Box(M,'stoneD',X-19,X+19,0,8,c-17,c+17,{top:'stone'});b3Box(M,'stone',X-15,X+15,8,40,c-13,c+13,{top:'stone'});b3Box(M,'stone',X-17,X+17,24,28,c-15,c+15,{top:'stone'});
+     // a wolf's head cut out of the top of each post, looking down the road
+     b3Box(M,'stone',X-14,X+14,40,64,c-12,c+12,{top:'stone'});b3Box(M,'stone',X-8,X+8,41,53,c+10,c+27,{top:'stone'});kbx(M,'soot',X,c+27.6,8,1.6,48.6,53);kbx(M,'soot',X,c+27.4,11,1,43,44.6);for(const e of[-1,1]){kbx(M,'soot',X+e*7,c+12.6,5,1.4,54,57.6);kbx(M,'c6_cream',X+e*6.4,c+13.2,1.4,1,55.4,57);p3Tip(M,'stoneD',X+e*9,c,10,64,79);kbx(M,'c6_cream',X+e*3.8,c+28,1.8,1,40.6,44)}
+     kbx(M,'c6_snow',X,c-1,25,21,64,67);kbx(M,'c6_snow',X,c+18,15,15,53,55);c6Dome(M,'c6_snow',X+s*10,c+18,24,12,13)}
+   kbx(M,'p_iron',x-39,c+14,2,2,14,28);kbx(M,'p_iron',x+39,c+14,2,2,14,28)}},
+ // the mountain: split slabs with snow on every ledge
+ wgcrag:{n:'The ridge',g:'The north',big:1,vs:4,f(M,{x,z,v}){const c=z-14,R=rng(300+v*17);M.ref=[x,40,c-60];for(let i=0;i<4;i++){const X=x-54+i*36+(R()-.5)*14,w=20+R()*9,h=62+R()*46+(v>1?34:0),d=16+R()*8,Z=c-6+(R()-.5)*14,k=(R()-.5)*14;
+     // a leaning slab: four corners at the foot, four at the top
+     const B=[[X-w,0,Z+d],[X+w,0,Z+d],[X+w,0,Z-d],[X-w,0,Z-d]],t=.55+R()*.2,U=[[X-w*t+k,h*(.86+R()*.14),Z+d*.4],[X+w*t+k,h*(.86+R()*.14),Z+d*.4],[X+w*t+k,h,Z-d],[X-w*t+k,h,Z-d]],ref=[X,h*.4,Z-6];
+     for(let q=0;q<4;q++){const n=(q+1)%4;b3Q(M,'wg_rock',B[q],B[n],U[n],U[q],w*1.6,h*.7,{ref,ol:q===0,sh:q===0?.92:q===1?.7:.8})}b3Q(M,'c6_snow',U[0],U[1],U[2],U[3],w,d,{ref,sh:1.1});
+     for(let l=0;l<2;l++){const u=.28+l*.3+R()*.1,Y=h*u,W=w*(1-u*(1-t))*.9;c6Dome(M,'c6_snow',X+k*u+(R()-.5)*8,Z+d*(1-u*.6)+1,W*.8,5+R()*3,5)}}
+   for(let i=0;i<3;i++)c6Dome(M,'c6_snow',x-46+i*44+(R()-.5)*12,c+18,28,13,14+R()*12)}},
+ wghang:{n:'Snow that has not fallen',g:'The north',big:1,f(M,{x,z}){const c=z-12;M.ref=[x,100,c-60];wgLip(M,x,c-12,150);
+   // and what had already broken off it when the hour stopped
+   const R=rng(77);for(let i=0;i<26;i++){const X=x+(R()-.5)*230,h=8+R()*46,Z=c-6+R()*34-h*.2,s=1.6+R()*R()*8;kbx(M,'c6_snow',X,Z,s*1.3,s,h,h+s,{ol:false})}}},
+ wgseam:{n:'A seam of orange light',g:'The north',big:1,f(M,{x,z}){const c=z-12;M.ref=[x,30,c-30];p3Q(M,'wg_seam',[x-38,0,c],[x+38,0,c],[x+38,64,c],[x-38,64,c],{ref:[x,30,c-20],sh:2,ol:false});(M.fire||(M.fire=[])).push([x,30,c+20])}},
+ // one sheet of ice. v&3: how far across it has come; v&4: from the right
+ wgsheet:{n:'A sheet of ice',g:'The north',big:1,vs:8,f(M,{x,z,v}){const c=z-12,k=v&3,s=v&4?1:-1,w=[7,26,46,75][k];M.ref=[x,30,c-20];const a=s<0?x-38:x+38-w,b=a+w;b3Box(M,'c6_ice',a,b,0,59,c-3,c+3,{top:'c6_snow'});for(let i=0;i<4;i++){const X=a+w*(i+.5)/4;kbx(M,'c6_snow',X,c+3.4,w/4.4,1,0,3+((i*7)%4));p3Beam(M,'c6_cream',[X,58,c+3.4],[X+3,18+((i*17)%20),c+3.4],.7)}}},
+ wgdig:{n:'Somebody\'s tunnel',g:'The north',big:1,f(M,{x,z}){const c=z-10;M.ref=[x,20,c-30];c6Dome(M,'c6_snow',x-4,c-8,44,20,52);c6Dome(M,'c6_snow',x+32,c-4,22,14,24);b3Q(M,'wg_hole',[x-20,0,c+13],[x+20,0,c+13],[x+17,37,c+3],[x-17,37,c+3],44,40,{ref:[x,20,c-20],ol:false,sh:1.15});
+   for(const s of[-1,1]){p3Beam(M,'wood',[x+s*18,0,c+15],[x+s*15.4,33,c+7],3.4)}p3Beam(M,'wood',[x-19,33,c+8],[x+19,33,c+8],3.4);c6Dome(M,'c6_snow',x-31,c+14,15,9,11);c6Dome(M,'c6_snow',x+30,c+17,13,8,8);for(let i=0;i<7;i++)kbx(M,'c6_snow',x-24+((i*17)%50),c+20+((i*7)%9),4,3,0,2.6);kbx(M,'p_iron',x+27,c+22,7,7,0,1.4);kbx(M,'p_iron',x+27,c+22,6,6,1.4,9);kbx(M,'c6_snow',x+27,c+22,5,5,7,8.4)}},
+ // the freight tube: brass, on iron brackets. v 1: at the top of a knock
+ wgtube:{n:'The freight tube',g:'The north',big:1,vs:2,f(M,{x,z,v}){const c=z-10,h=16+(v?2.4:0);M.ref=[x,20,c-20];p3LogX(M,'c6_brass','soot',x-37,x+37,h+6,c,6.4);for(const s of[-24,0,24]){kbx(M,'p_iron',x+s,c,3,15,h-2,h+.4);kbx(M,'p_iron',x+s,c-7,3,2,h,h+13);kbx(M,'p_iron',x+s,c+7.2,3,1.6,h,h+12.6)}for(const s of[-24,24]){for(const q of[-6,6])kbx(M,'p_iron',x+s,c+q,2.6,2.6,0,15);kbx(M,'c6_snow',x+s,c+1,9,14,0,2)}for(const s of[-36,36])kbx(M,'c6_cop',x+s,c,3,14.4,h-1,h+13.6);for(const s of[-13,11])kbx(M,'c6_snow',x+s,c-1,17,6,h+12,h+14)}},
+ wgend:{n:'The end of the tube',g:'The north',big:1,vs:2,f(M,{x,z,v}){const c=z-10,h=16+(v?2.4:0);M.ref=[x,20,c-20];p3LogX(M,'c6_brass','soot',x-10,x+22,h+6,c,6.4);b3Box(M,'c6_brass',x-24,x-8,h-4,h+18,c-9,c+9,{top:'c6_brass'});kbx(M,'soot',x-16,c+9.4,10,1,h+1,h+12);p3Beam(M,'c6_brass',[x-21,h+12,c+10],[x-21,h+1,c+17],1.6);kbx(M,'c6_brass',x-14,c+15,12,1.6,h-3,h-1);for(const q of[-6,6])kbx(M,'p_iron',x-16,c+q,3,3,0,13);kbx(M,'c6_snow',x-16,c,17,18,h+18,h+21)}},
+ wgcar:{n:'A mail truck',g:'The north',big:1,f(M,{x,z}){const c=z-12;M.ref=[x,14,c-20];b3Box(M,'p_iron',x-24,x+24,7,9,c-9,c+9,{top:'planks'});for(const s of[-1,1])for(const q of[-15,15])p3Disc(M,'p_iron',x+q,6,c+s*9.6,6,s<0);for(const s of[-1,1])p3Q(M,'planks',[x-24,9,c+s*9],[x+24,9,c+s*9],[x+24,22,c+s*9],[x-24,22,c+s*9],{ref:[x,14,c],dye:'doorP'});for(const s of[-1,1])kbx(M,'planks',x+s*24,c,1.6,18,9,24);for(const[a,b,h]of[[-14,-2,17],[-2,2,19],[11,-1,16]]){kbx(M,'p_sack',x+a,c+b,12,11,9,h+3)}kbx(M,'c6_snow',x-3,c-2,40,12,20,23.4);kbx(M,'c6_brass',x,c+9.8,9,.8,13,18);p3Beam(M,'p_iron',[x+24,8,c],[x+34,14,c],2)}}});
+MAPS.wolfgate=(()=>{const W=46,H=31,g=[];for(let y=0;y<H;y++)g.push([...(y<11?'#':'T').repeat(W)]);const put=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)g[y][x]=c};
+ for(let y=11;y<28;y++)for(let x=0;x<W;x++){const top=11+(x<9?(9-x)*.55:0)+Math.sin(x*.7)*.5,bot=25+Math.sin(x*.9)*.8-(x<8?1.2:0);if(y>=top&&y<bot)put(x,y,'.')}
+ for(let y=3;y<12;y++)for(const x of[19,20,21])put(x,y,y>7?'.':'i');for(const x of[17,18,22,23])put(x,11,'i');
+ const road=[[0,19],[11,19],[17,16],[20,14],[20,12]],r2=[[20,14.5],[28,17.4],[45,18]];for(let y=1;y<H;y++)for(let x=0;x<W;x++){let d=99;for(const q of[road,r2])for(let i=0;i<q.length-1;i++)d=Math.min(d,rtSeg(x,y,q[i],q[i+1]));if(d<.72&&g[y][x]==='.')put(x,y,'=')}
+ for(const y of[18,19,20])put(0,y,'W');for(let y=11;y<28;y++)for(const x of[0,1,43,44,45])if(y<16&&x>2||y>20||y<17&&x<2)put(x,y,'T');for(const y of[17,18,19])put(45,y,'E');
+ for(let x=1;x<14;x++)put(x,17,'r');put(14,17,'C');put(13,17,'i');put(15,17,'i');for(const x of[26,27,28])put(x,11,'i');for(let x=30;x<43;x++)put(x,15,'i');
+ for(const[x,y]of[[9,15],[24,13],[31,20],[37,23],[8,22],[23,20],[42,13]])if(g[y][x]==='.')put(x,y,'d');for(const[x,y]of[[12,14],[35,20],[17,21],[33,12],[30,23],[14,23],[4,22],[6,16],[28,21]])if(g[y][x]==='.')put(x,y,'u');put(40,20,'s');put(16,14,'l');
+ return{id:'wolfgate',name:'The Wolfgate',sub:'',bio:'snow',tier:3,key:2,wisps:0,rows:g.map(r=>r.join('')),
+  legend:{T:ktTree('snowpine','fir','bluespruce','snowpine','deadpine'),i:{m:5},W:exitTo('rimehollow','wolfgate'),E:{exit:{to:'frostbell',at:'start',label:'Down to Frostbell'}},r:ktProp('rails',{solid:0}),C:ktProp('wgcar',{big:1,dye:{doorP:'#2c4a80'}}),d:ktProp('c6drift',{solid:0}),u:ktPlant(['juniper','snowbush','snowbush','stillbush'],{solid:1}),s:pr(SIGN,'wgsign'),l:ktProp('lamppost')},
+  grow:[['snowfield',2,20,8,2,.5],['snowfield',24,19,6,3,.5],['snowfield',34,19,8,2,.5],['snowfield',9,12,7,3,.4]],spawns:{start:[1,19],down:[43,18],gate:[20,13]},nolane:['gate'],
+  ground(g){// under the ice of the pass, the scrapes where each sheet has run across before
+    for(const y of[7,6,5]){g.fillStyle='rgba(140,190,220,.6)';g.fillRect(19*24,y*12+4,72,4);g.fillStyle='rgba(240,250,255,.8)';g.fillRect(19*24,y*12+4,72,1)}for(let i=0;i<40;i++){g.fillStyle=i%2?'rgba(170,200,224,.5)':'rgba(236,244,252,.6)';g.fillRect(19*24+hash(i,1)*70|0,(8+hash(i,2)*4)*12|0,6+hash(i,3)*10|0,1)}},
+  firstVisit(){},
+  onLoad(){WG6.sh=[];WG6.v=[0,0,0];WG6.cone=null;rtPut('wgseam',20,4,{fy:3.6});[5,6,7].forEach((y,i)=>WG6.sh.push(rtPut('wgsheet',20,y,{v:i%2?4:0,fy:y+.2})));rtPut('wghang',20,8,{fy:8.1});[[4,10,0],[11,10,1],[30,10,1],[37,10,0],[44,10,1],[2,6,2],[9,6,3],[15,6,2],[26,6,3],[33,6,2],[40,6,3]].forEach(([x,y,v])=>rtPut('wgcrag',x,y,{v,fy:y-.4}));rtPut('wggate',20,11,{fy:11.3});rtPut('wgdig',27,11,{fy:11.6});rtPut('wgend',30,15,{});for(const x of[32,35,38,41])rtPut('wgtube',x,15,{});lamps.push({x:TX(20),y:FY(4)-20,k:'c',tx:20,ty:8,r:4});
+    if(state==='title')return;if(!flags.ridgeWolves)for(const[x,y]of[[31,18],[33,20]])rhWolf(x,y,'wg1');later(.5,wgArrive)},
+  onBattleEnd(){if(!mons.some(m=>m.k==='rwolf'&&!m.dead))flags.ridgeWolves=1}}})();
+C3MAPS.add('wolfgate');TONE.wolfgate=.35;OST_PLACE.wolfgate='night';
+const wgPan=(x,y)=>{C6.cam=[x,y]},wgFree=()=>c6On('wolfgate')&&!combat&&!dlg&&!cutscene&&fadeT<=0;
+function wgArrive(){if(flags.ridgeSeen||!wgFree())return;flags.ridgeSeen=1;bigText('THE WOLFGATE','#ffd0a0','')}
+function wgSheet(i,k){if(WG6.v[i]===k)return;WG6.v[i]=k;const p=WG6.sh[i];if(p)rwLook(p,k|(i%2?4:0))}
+let wgT=0;const wgWant=[0,0,0];
+C6.fr.push(dt=>{if(!c6On('wolfgate')){WG6.n=0;return}
+  // a step in is a turn, and a turn is a sheet
+  const inn=P.x>=19&&P.x<=21&&P.y<11?Math.min(3,11-P.y):0;if(inn!==WG6.n){if(inn>WG6.n){c6Snd.iron();shake(1.5+inn);noiseF(.6,.16,'bandpass',2400,.7)}else noiseF(.5,.09,'bandpass',1500,.7);WG6.n=inn}
+  for(let i=0;i<3;i++)wgWant[i]=WG6.cone&&WG6.cone.shut===i?3:i<WG6.n?[2,1,3][i]:0;wgT-=dt;if(wgT<=0){wgT=.07;for(let i=0;i<3;i++){const v=WG6.v[i],w=wgWant[i];if(v!==w){wgSheet(i,v+Math.sign(w-v));if(Math.abs(w-v)===1&&w>v){burst(TX(20),FY(5+i)-8,'#e8f6ff',14,50,50,1.4,.5);tone(1400,.12,'triangle',.05,900)}}}}
+  if(WG6.n===3&&!cutscene&&!dlg&&!combat&&fadeT<=0&&WG6.v[2]===3)wgBack();
+  if(WG6.cone)wgCone(dt);
+  // the tube
+  if((WG6.kt-=dt)<0){WG6.kt=2.7+fr()*.5;const near=Math.max(0,1-Math.hypot(P.x-37,(P.y-16)*1.4)/20),L=props.filter(p=>p.kind==='wgtube'||p.kind==='wgend');for(const p of L)rwLook(p,1);if(near>0){tone(392,.3,'triangle',.05*near,370);noise(.04,.1*near,2600)}later(.09,()=>{for(const p of L)rwLook(p,0)});later(.62,()=>{if(c6On('wolfgate')&&near>0){tone(98,.6,'sine',.09*near,82);ring(TX(43),FY(18),'#cfe0f4',30,1)}});for(const x of[31,35,39,43])if(fr()<.7)parts.push({x:TX(x)+fr()*14-7,y:FY(15)-20,vx:fr()*8-4,vy:6,t:0,life:.7,c:'#eef6ff',s:1,g:60})}
+  if(!flags.gateNear&&wgFree()&&Math.hypot(P.x-20,P.y-13)<4.5){flags.gateNear=1;cutscene='c6';travel=null;wgPan(20,9);story([['narr','Through a gap beneath the snow you can see a thin orange seam in the sky. It looks close enough to reach by supper.']],()=>{cutscene=null;C6.cam=null;autoSave()})}
+  if(flags.gateSeen&&!flags.gateTube&&wgFree()&&P.y>10&&!WG6.cone){flags.gateTube=1;cutscene='c6';travel=null;later(.6,()=>{wgPan(36,16);WG6.kt=.9;later(1.1,()=>story([['narr','Below the gate the empty brass freight tube is knocking against its brackets. Every knock is answered under the floor of Frostbell Monastery.']],()=>{cutscene=null;C6.cam=null;questTick();autoSave()}))})}});
+const wgStepLine=()=>{if(flags.gateLine)return[];flags.gateLine=1;return[['tock','It shuts a little for every step. Whoever dug kept on until it shut on the shovel.']]};
+function wgBack(){cutscene='c6';travel=null;shake(4);later(.35,()=>{flash('#e8f6ff',.4);sfGo('hero',[[20,9],[20,12]],5,()=>{P.x=20;P.y=12;turnTo(P,0,-1);const l=wgStepLine();showLine('The ice has closed. You are back where you started.',()=>{const end=()=>{flags.gateSeen=1;cutscene=null;fov();questTick();autoSave()};l.length?story(l,end):end()})})})}
+// the cone goes in as one
+function wgThrow(){if(WG6.cone||cutscene)return'';cutscene='c6';travel=null;const go=()=>{turnTo(P,0,-1);swing(P,0,-1,5);noiseF(.18,.1,'bandpass',1200,.8);later(.16,()=>{WG6.cone={t:0,shut:-1,p:null}})};sfGo('hero',[[20,12]],4,()=>{P.x=20;P.y=12;fov();go()});return'It is a good one.'}
+function wgCone(dt){const c=WG6.cone;c.t+=dt;if(!c.p&&c.t>.62){c.shut=1;later(.12,()=>{shake(5);noise(.25,.3,900);tone(1500,.2,'triangle',.08,500);burst(TX(20),FY(7)-22,'#8a5a30',12,70,60,1.6,.6);c.p=[-1,0,1].map(k=>({x:TX(20),y:6.4,h:22,vx:k*15+fr()*6,vy:4.6+fr()*1.2,vh:60+fr()*30,r:0}))});c.p=[]}
+  if(c.p)for(const q of c.p){if(q.done)continue;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vh-=170*dt;q.h+=q.vh*dt;q.r+=dt*9;if(q.h<0){q.h=0;q.vh*=-.42;q.vx*=.6;q.vy*=.6;tone(300+fr()*90,.05,'square',.03);if(Math.abs(q.vh)<14)q.done=1}}
+  if(c.t>2.5&&!c.said){c.said=1;c.shut=-1;const l=wgStepLine();story([['narr','It passes under the first shelf. At the second, it comes back out in three pieces.'],['tock','It went in as one.'],...l],()=>{flags.gateSeen=1;flags.cone=1;WG6.cone=null;cutscene=null;questTick();autoSave()})}}
+C6.ov.push(()=>{const c=WG6.cone;if(!c||!cur||cur.id!=='wolfgate')return;const D=(x,ty,h,s,r)=>{const p=w2s(x,FY(ty)-h),k=SC*s;ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(r);ctx.fillStyle='#2e1a0c';ctx.fillRect(-k*3,-k*2.2,k*6,k*4.4);ctx.fillStyle='#8a5a30';ctx.fillRect(-k*2.4,-k*1.7,k*4.8,k*3.4);ctx.fillStyle='#c08a50';for(let i=0;i<3;i++)ctx.fillRect(-k*2+i*k*1.6,-k*1.4+(i%2)*k,k,k);ctx.restore()};
+  if(c.t<.72){const u=c.t/.72;D(TX(20),12-u*5.6,24+Math.sin(u*3.1)*16,1,c.t*14)}else if(c.p)for(const q of c.p)D(q.x,q.y,q.h+2,.62,q.r)});
+Object.assign(FL,{wggate:{n:'The Wolfgate',d:()=>'Two stone wolves. A wall of loose snow hangs over the Wolfgate.',acts:[{n:'Throw a pinecone',r:'safe',renew:1,cond:()=>!flags.cone,no:'Three pieces is enough.',f:()=>{later(.12,wgThrow);return''}}]},
+ wghang:{n:'The Snow',d:()=>'A wall of loose snow hangs over the Wolfgate. It has been about to land for two hundred and forty years.',acts:[]},
+ wgseam:{n:'The Orange Seam',d:()=>'Thin and orange, low in the sky. It only looks close.',acts:[]},
+ wgsheet:{n:'The Gap',d:()=>'A little less of it than there was.',acts:[{n:'Throw a pinecone',r:'safe',renew:1,cond:()=>!flags.cone,no:'Three pieces is enough.',f:()=>{later(.12,wgThrow);return''}}]},
+ wgdig:{n:'A Tunnel',d:()=>'Somebody has already tried to dig a tunnel. The last six feet contain a shovel, beautifully preserved.',acts:[]},
+ wgtube:{n:'The Freight Tube',d:()=>'Empty brass. It knocks on its brackets, and something knocks back.',acts:[]},wgend:{n:'The Freight Tube',d:()=>'The hatch for sending. Empty brass, and it knocks, and something knocks back.',acts:[]},
+ wgcar:{n:'A Mail Truck',d:()=>'The upper trail follows the old iron mail rail. This is as far as the last truck got.',acts:[{n:'Look under the sacks',r:'safe',cond:()=>!flags.wgLoot,no:'Nothing else.',f:()=>{flags.wgLoot=1;inv.pot+=2;toast('FOUND','2 potions, wrapped in a porter\'s scarf','gold',4);hud();return'Somebody\'s lunch, once. And two potions.'}}]},
+ wgsign:{n:'A Signpost',d:()=>'FROSTBELL MONASTERY, down. Follow the tube.',acts:[]}});
+{const f=goalPoint;goalPoint=function(){if(c6Live()&&cur&&cur.id==='wolfgate'&&Q('north')===3)return{x:20,y:11,label:'The Wolfgate'};return f.apply(this,arguments)}}
+
 // ================= combat feel: every hit should land in the hands =================
 // Squash and stretch on springs, slash arcs and claw marks, blood that sprays away from the blow and stays on the floor,
 // corpses flung by the killing blow, a camera that kicks and punches in, slow motion on the last kill,
