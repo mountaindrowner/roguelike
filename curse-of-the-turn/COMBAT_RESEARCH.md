@@ -47,7 +47,7 @@ We already have the last row. We have none of the first four.
 
 ## What to build, in order
 
-### 1. Steal the turn
+### 1. Steal the turn (built 29 Dec 2026, `src/46_wits.js`)
 Kill an enemy that is **winding up, stunned, slammed or off balance** and you take its turn: act again at once. The clock hand jumps back, and a count climbs on screen.
 - It is the game's own idea. He is cursed out of taking turns; he takes theirs.
 - Only a *set-up* kill counts. Plain kills are common (39% of the bot's actions), so rewarding every one would be too much.

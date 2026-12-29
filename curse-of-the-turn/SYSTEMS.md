@@ -98,6 +98,10 @@ Few stats, and each one changes how the grid plays.
 - **Level cap per chapter.** Each region raises the cap. This keeps Knots tunable and stops over-levelling from flattening the tactics.
 - **Experience falls off** against enemies well below your level, so old content cannot be ground.
 
+### Reading, winding up, stealing (built 29 Dec 2026)
+
+A plain attack repeated on the same foe from the same spot is read: turned aside, and answered. Foes beside him wind up heavy blows on a red tile; one that misses is off balance. Kill a foe that is set up (winding up, stunned, rooted, frozen, blind, off balance) or kill with a shove, and its turn is his. Numbers: `WITN` in `src/46_wits.js`. Reasons: DECISIONS.md, "Fights have to be thought about". Balance: `node tools/fight_sim.js [jobs] auto,mix [runs] [encounters A-L]`.
+
 ## 5. Gear
 
 Gear should change what you do on the grid, not only the numbers.

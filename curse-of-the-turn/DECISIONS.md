@@ -1021,3 +1021,16 @@ The user: "the map can sometimes be complicated. Can we add a turn view... if my
 - **Everything new is behind `if(C3.a)`**, so the straight view costs and looks what it did.
 - **Anything drawn in the world must say where its feet are** when it is added: `trnAt(x, y, draw)`, or the seventh field of an entry in the draw list. Without that it lies on its side when the view turns.
 - **The night reaches the treetops at the edge of a map**, from every side. (This was wrong before the view could turn, too.)
+
+## Fights have to be thought about (29 Dec 2026)
+
+The user: "I can basically just auto-attack my way through stuff, and it doesn't seem to affect me or kill me. There's not a lot of need for strategy." Code: `src/46_wits.js` (every number is in `WITN`). Measured with `tools/fight_sim.js`: `auto` only ever attacks, `mix` is an ordinary careful player.
+
+- **They read him.** The same plain attack on the same foe from the same spot is turned aside (a third of the damage) and the foe hits back at once. Moving, shoving it, or any ability clears that. A shooter is read for standing still. Things that do not think (slimes, spores, bats, imps, the Rot Mother) never read.
+- **Everyone winds up.** A foe beside him alternates a normal hit with a heavy one on a red tile, over twice the damage. If he is not there, it is off balance: it loses a turn and takes over half as much again.
+- **Being surrounded hurts.** Each other foe beside him adds one damage to every blow. The Warrior's shield covers the first of them: he has to stand among them.
+- **Steal the turn.** Kill a foe that is winding up, stunned, rooted, frozen, blind or off balance, or with a shove, and he acts again at once. The same move cannot steal twice in one chain. **It gives time, never health** (no free heals).
+- **Foes that think have 40% more health, and all but rats and the hand-made bosses hit 20% harder.** Rats, bosses and everything inside a Knot keep their own numbers; Knots were already tuned to be hard.
+- **Everything is on show before it happens.** An open eye over a foe: it has read him. Gold sparks: wide open. Pointing at a foe says what a plain attack would do (`-6`, `KILL`, `READ`, `STEAL`). No level label while one of these is up, so there is one thing to look at. Each rule is told once, in one line, the first time it happens.
+- **A red line shows everywhere the shot could land.** It used to stop at his feet, so stepping straight back looked safe and was not. Use `teleReach` to draw or judge a warning; `teleTiles` is only where it lands now.
+- **The test for any change to fights:** attack-only play should lose or limp home from level 3 on, with every job, and careful play should win. Run the sim before and after.

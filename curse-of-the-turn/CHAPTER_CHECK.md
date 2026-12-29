@@ -48,6 +48,7 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/sound_mem.js`, `memory.js phone\|desk gx\|pen` | How much unpacked music and how many pictures are held. |
 | `tools/check/vend.js` | Every seller: the first greeting, a sale, too little gold, coming back, the word called after him, and what the voice player was asked to say. |
 | `tools/check/turn_view.js` | The view from four sides: taps, keys, facings, fights, houses and scenes straight. `TURN=1` (2, 3) in front of any other test plays it from that side. |
+| `tools/check/fight_rules.js`, `tools/fight_sim.js [jobs] auto,mix [runs] [A-L]` | The four fight rules one by one, with the Turn-Stone; the balance: attack-only play should lose, careful play should win. |
 | `tools/check/H.js`, `cl.js` | The harness the others use. |
 
 New chapters get their own `cNN_*.js` beside these.
