@@ -1066,3 +1066,8 @@ Code: `src/90zp_south.js` (name, gloves, freight sheet, landing, packet), `90zr_
 - **The seven households**: Harrow, Pell, Vane, Dunmore, Ottery, Pell, Marlow. The two Pells are brother and sister and do not speak. They tap.
 - **They leave by themselves** (`flags.outT`). If he goes out into the square within an hour and a half he sees them go up; if not, they have gone.
 - **When a slow machine is given a smaller picture it is painted again at once.** Before, it went black for one frame, everywhere in the game.
+
+## The PixelLab library (30 December 2026)
+
+- **One page holds everything PixelLab made for this game**, used or not: `library/pixellab/`, built by `tools/pixellab_library.py`. The sheets are lossless, so it is also the only copy in the repo of the unused monsters' full animations, the 64 drawings of each icon and the hand takes.
+- Left out: art on the same PixelLab account that belongs to other projects, and 16 characters that failed there and have no picture.

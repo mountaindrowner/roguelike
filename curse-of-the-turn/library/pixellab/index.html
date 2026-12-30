@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PixelLab library</title>
+<meta name="claude:search" content="A library of every piece of pixel art and sound made with PixelLab for the game The Curse of the Turn. Browse animated characters, monsters, icons, props, effects, hands and sounds, search by name, open one to play each animation from each direction, and save the sprite sheet. Dusk-coloured sprite gallery and asset viewer, with a parade of characters across the top.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#1d1830;--bg:#2a2342;--card:#372e54;--lift:#463b69;--line:#5b4e80;--ink:#f6ecdc;--dim:#c3b5cf;--rose:#f0907e;--moss:#7fa86a;--g:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+canvas,img{image-rendering:pixelated;max-width:100%;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+header{position:relative;height:clamp(300px,44vh,430px);overflow:hidden;background:linear-gradient(#2b2450 0,#5b3f70 38%,#b7687a 66%,#f0a88a 82%)}
+header svg{position:absolute;inset:auto 0 0;width:100%;height:78%}
+header canvas{position:absolute;left:0;bottom:0;width:100%;height:210px;max-width:none}
+header div{position:relative;padding:clamp(22px,5vh,46px) var(--g) 0;text-shadow:0 2px 10px #2b2450}
+h1{font-size:clamp(32px,6vw,52px)}header p{margin:8px 0 0;max-width:36em;font-size:18px}
+nav{position:sticky;top:0;z-index:3;background:var(--deep);padding:8px 0;box-shadow:0 6px 18px #1d183088}
+#tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;max-width:1400px;margin:auto;padding-inline:calc(var(--g) - 11px)}
+#tabs button{flex:none;border:0;background:none;padding:0 11px;height:44px;border-radius:8px;color:var(--dim);font-weight:500;white-space:nowrap}
+#tabs button[aria-selected=true]{background:var(--rose);color:#2a1420;font-weight:700}
+#tabs small{font-size:14px;opacity:.8;margin-left:5px;font-variant-numeric:tabular-nums}
+#q{flex:0 1 300px;background:var(--deep)!important;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+#q::placeholder{color:var(--dim)}
+section{padding:18px var(--g) 0;max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}#nt{margin:0;color:var(--dim);flex:1 1 300px}
+main{padding:0 var(--g) 70px;max-width:1400px;margin:auto;min-height:80vh}main>.grid:first-child{margin-top:18px}
+h2{font-size:23px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+.c{border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--card);text-align:center;display:flex;flex-direction:column}
+.c .s{height:134px;width:100%;display:grid;place-items:end center;padding-bottom:14px;background:linear-gradient(#4a3f70 0 62%,#5d6b52 62%,#4b5a48)}
+.c .s.f{place-items:center;padding:0;background:var(--lift)}
+.c span{padding:8px 8px 10px;line-height:1.2;font-weight:500}
+.c:hover{background:var(--lift)}.c:hover .s{filter:brightness(1.12)}
+.ic{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.ic .c .s,.v .c .s{height:76px;padding:0;place-items:center;background:none}
+.v{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}.v .c .s{height:68px}.v .c{border:2px solid transparent}.v .on{border-color:var(--rose);background:var(--lift)}
+.hn{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.hn .s{height:170px;padding:10px}.hn img{max-height:150px;object-fit:contain}
+.sd{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.sd button{border:0;background:var(--card);border-radius:10px;min-height:60px;padding:8px 14px;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;text-align:start;position:relative;overflow:hidden}
+.sd button:hover{background:var(--lift)}.sd svg{width:36px;height:36px}.sd i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--rose)}.sd small{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+.none{padding:40px 0;font-size:19px}
+dialog{border:0;padding:0;margin:auto;width:min(980px,100vw);max-width:none;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:14px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#130f22d9}
+.top{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;background:var(--deep);position:sticky;top:0;z-index:2}.top h3{flex:1;font-size:21px}
+.b{height:44px;min-width:44px;border:0;border-radius:8px;background:var(--card);padding:0 14px;font-weight:500}.b:hover{background:var(--lift)}.b[aria-pressed=true]{background:var(--rose);color:#2a1420;font-weight:700}.b:disabled{opacity:.3;cursor:default}
+.top .b{padding:0 10px;display:grid;place-items:center}.b svg{width:20px;height:20px;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#stage{position:relative;height:min(440px,46dvh);display:grid;place-items:center;background:linear-gradient(#4a3f70 0 66%,#5d6b52 66%,#4b5a48);overflow:hidden}
+#side{padding:16px 18px 20px;display:grid;gap:16px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:6px}#side p{margin:0}#side .d{color:var(--dim)}
+.pad{display:grid;grid-template-columns:repeat(3,44px);gap:5px}.pad .b{padding:0;display:grid;place-items:center}
+.ctl{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ctl>div:last-child{display:grid;gap:6px}
+.wide{padding:16px 18px 22px}.wide p{margin:0 0 12px;color:var(--dim)}
+#note{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#2a1420;padding:10px 16px;border-radius:8px;z-index:9;font-weight:500}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#stage{position:relative;height:38dvh}dialog{border-radius:0;height:100dvh}#q{flex:1 1 100%}.top h3{font-size:18px}.grid{gap:8px}.grid:not(.ic,.v,.hn,.sd){grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.hn{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style></head><body>
+<header>
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#8f5a78" d="M0 150c120-70 200-20 300-60s170-60 270 0 180 10 280-20 220-50 350 30v200H0z"/>
+<path fill="#5c4468" d="M0 190c140-40 220 10 360-15s240-45 380-5 260-30 460 10v120H0z"/>
+<g fill="#463759"><path d="M905 185l8-62h26l8 62z"/><path d="M909 125q17-24 34 0z"/><g stroke="#463759" stroke-width="5"><path d="M926 118l-34-34M926 118l34-34M926 118l34 34M926 118l-34 34"/></g><path d="M240 182v-26l18-15 18 15v26zM282 184v-18l14-12 14 12v18zM850 190v-20l15-13 15 13v20z"/></g>
+<path fill="#4b5a48" d="M0 232c200-22 380 6 600-4s420-14 600 4v70H0z"/><path fill="#3b4a40" d="M0 276c240-14 420 4 640-4s380-6 560 4v30H0z"/></svg>
+<canvas id="walk" aria-hidden="true"></canvas>
+<div><h1>PixelLab library</h1><p id="sum">Everything PixelLab has made for The Curse of the Turn, used or not.</p></div>
+</header>
+<nav><div id="tabs" role="tablist"></div></nav>
+<section><p id="nt"></p><input id="q" type="search" placeholder="Search by name or look" aria-label="Search"></section>
+<main id="m"><p>Loading the library…</p></main>
+<dialog id="dlg" aria-labelledby="dn"><div class="top"><h3 id="dn"></h3><button class="b" id="pv" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M13 3l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button class="b" id="nx" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button class="b" id="cl" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.6"/></svg></button></div><div id="db"></div></dialog>
+<div id="note" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const D8=['north-west','north','north-east','west','','east','south-west','south','south-east'],FLIP={west:'east','south-west':'south-east','north-west':'north-east',east:'west','south-east':'south-west','north-east':'north-west'};
+const CN={still:'Standing',idle:'Idle',walk:'Walk',attack:'Attack',cast:'Cast',revoke:'Lay the curse',hurt:'Hurt',down:'Fall',wait1:'Fidget 1',wait2:'Fidget 2',wait3:'Fidget 3',wait4:'Fidget 4','take 1, idle':'Idle, other take','take 1, attack':'Attack, take 2','take 2, attack':'Attack, take 3'};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,imgs={};
+// pictures come one by one from a folder, or bundled by group on the web
+const packs={},urls={};
+const pack=n=>packs[n]||(packs[n]=fetch('packs/'+n+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{delete packs[n];throw e}));
+const file=async u=>{const n=D.packs?.[u];if(!n){const r=await fetch(u);if(!r.ok)throw r.status;return r.blob()}const s=atob((await pack(n))[u]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new Blob([b],{type:'image/png'})};
+const url=u=>D.packs?.[u]?urls[u]||(urls[u]=file(u).then(b=>URL.createObjectURL(b)).catch(e=>{delete urls[u];throw e})):Promise.resolve(u);
+const img=u=>imgs[u]||(imgs[u]=url(u).then(s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s})).catch(e=>{delete imgs[u];throw e}));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,day=s=>s?new Date(s+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
+const PLAY='<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#f0907e"/><path d="M14 10.500v15l12-7.500z" fill="#2a1420"/></svg>',STOP='<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#f0907e"/><path d="M12 12h12v12H12z" fill="#2a1420"/></svg>';
+let D,tab='cast',list=[],cur=-1,tick=0,live=new Set(),stage=null,dl=null,nt=0;
+const say=t=>{const n=$('#note');n.textContent=t;n.hidden=false;clearTimeout(nt);nt=setTimeout(()=>n.hidden=true,3500)};
+// every moving picture on screen shares one clock
+const seen=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?(live.add(e.target),e.target.draw?.(tick)):live.delete(e.target)},{rootMargin:'150px'});
+setInterval(()=>{if(still||document.hidden)return;tick++;if(!$('#dlg').open)for(const c of live)c.draw?.(tick)},120);
+const strip=(src,frames,w,h,box,most=2)=>{const c=el('canvas');c.width=w;c.height=h;const k=Math.min(most,box[0]/w,box[1]/h),z=k>=1?Math.floor(k*2)/2:k;c.style.width=Math.round(w*z)+'px';c.style.height=Math.round(h*z)+'px';
+  img(src).then(im=>{const g=c.getContext('2d');c.draw=t=>{const f=frames[t%frames.length];g.clearRect(0,0,w,h);g.drawImage(im,f[0],f[1],w,h,0,0,w,h)};c.draw(tick);if(frames.length>1)seen.observe(c)}).catch(()=>{});return c};
+const card=(name,pic,go,cls='')=>{const b=el('button','c');b.type='button';const s=el('div','s '+cls);s.append(pic);b.append(s);if(name)b.append(el('span','',name));b.onclick=go;return b};
+const chars=s=>s.groups.flatMap(g=>g.items.map(i=>({kind:'char',sec:s.id,it:i,n:i.n})));
+const charCard=(x,at)=>{const[X,Y,w,h,n]=x.it.row;return card(x.n,strip('rows/'+x.sec+'.png',Array.from({length:n},(_,t)=>[X+t*(w+1),Y]),w,h,[innerWidth<760?96:126,112]),()=>open(at),x.it.id.startsWith('eq_')?'f':'')};
+const icon=(k,x,y,z=2)=>{const c=el('canvas');c.width=c.height=32;c.style.width=c.style.height=32*z+'px';img('icons/'+k+'.png').then(i=>c.getContext('2d').drawImage(i,x*32,y*32,32,32,0,0,32,32)).catch(()=>{});return c};
+const TABS=()=>[...D.sections.map(s=>[s.id,s.n,chars(s).length]),['icons','Icons',D.icons.length],['props','Props',D.props.length],['fx','Effects',D.fx.length],['hands','Hands',D.hands.length],['sound','Sound',D.sound.length]];
+const grid=(m,h,c)=>{if(h)m.append(el('h2','',h));const g=el('div','grid '+(c||''));m.append(g);return g};
+const put=(g,x)=>{const at=list.length;list.push(x);
+  if(x.kind==='char')g.append(charCard(x,at));
+  else if(x.kind==='icon')g.append(card(null,icon('_chosen',x.at%16,x.at>>4),()=>open(at))),g.lastChild.setAttribute('aria-label',x.n);
+  else if(x.kind==='test')g.append(card(x.n,icon('test_'+x.id,0,0),()=>open(at)));
+  else if(x.kind==='fx'){const f=x.it.f;g.append(card(x.n,strip('fx/'+x.it.id+'.png',f.map(q=>[q[0],q[1]]),f[0][2],f[0][3],[126,118]),()=>open(at),'f'))}
+  else{const i=el('img');url(x.src).then(s=>i.src=s).catch(()=>{});i.alt='';i.loading='lazy';i.width=x.it.w;i.height=x.it.h;const k=x.kind==='prop'?Math.min(2,112/x.it.w):1;if(x.kind==='prop'){i.style.width=x.it.w*(k>=1.5?1.75:1)+'px';i.style.height='auto'}else{i.style.width='auto';i.style.height='auto'}g.append(card(x.n,i,()=>open(at),'f'))}};
+const iconName=i=>cap(i.p.replace(/^(a|an|the) /,''));
+function show(){
+  live.forEach(c=>seen.unobserve(c));live.clear();list=[];stopSound();const m=$('#m'),note=t=>$('#nt').textContent=t,q=$('#q').value.trim().toLowerCase();m.textContent='';
+  for(const b of $('#tabs').children)b.setAttribute('aria-selected',String(!q&&b.dataset.t===tab));
+  if(q){note('');const hit=s=>q.split(/\s+/).every(w=>s.toLowerCase().includes(w));
+    for(const s of D.sections){const L=chars(s).filter(x=>hit(x.n+' '+x.it.desc));if(L.length){const g=grid(m,s.n);L.forEach(x=>put(g,x))}}
+    const I=D.icons.map((i,t)=>({kind:'icon',it:i,at:t,n:iconName(i)})).filter(x=>hit(x.n));if(I.length){const g=grid(m,'Icons','ic');I.forEach(x=>put(g,x))}
+    const P=D.props.filter(x=>hit(x.n));if(P.length){const g=grid(m,'Props');P.forEach(p=>put(g,{kind:'prop',it:p,n:p.n,src:'props/'+p.id+'.png'}))}
+    const F=D.fx.filter(x=>hit(x.n));if(F.length){const g=grid(m,'Effects');F.forEach(f=>put(g,{kind:'fx',it:f,n:f.n}))}
+    const S=D.sound.filter(x=>hit(x.n));if(S.length)sounds(grid(m,'Sound','sd'),S);
+    if(!m.children.length)m.append(el('p','none','Nothing by that name. Try a word for how it looks, such as "hood" or "brass".'));return}
+  const s=D.sections.find(s=>s.id===tab);
+  if(s){note(s.note);for(const G of s.groups){const g=grid(m,G.n);G.items.forEach(i=>put(g,{kind:'char',sec:s.id,it:i,n:i.n}))}}
+  else if(tab==='icons'){note('All in the game. PixelLab drew 64 of each: open one to see the others.');const g=grid(m,'','ic');D.icons.forEach((i,t)=>put(g,{kind:'icon',it:i,at:t,n:iconName(i)}));const h=grid(m,'First tests','');D.tests.forEach(k=>put(h,{kind:'test',id:k,n:cap(k)}))}
+  else if(tab==='props'){note('Drawn for the mill cellar. The game uses its own 3D models instead, so none of these are in it.');const g=grid(m,'');D.props.forEach(p=>put(g,{kind:'prop',it:p,n:p.n,src:'props/'+p.id+'.png'}))}
+  else if(tab==='fx'){note('Made for the cellar fights. The game draws its own effects now, so none of these are in it.');const g=grid(m,'');D.fx.forEach(f=>put(g,{kind:'fx',it:f,n:f.n}))}
+  else if(tab==='hands'){note('Close-ups for the opening scene.');for(const[u,h]of[[1,'In the game'],[0,'Every take']]){const g=grid(m,h,'hn');D.hands.filter(x=>x.used===u).forEach(x=>put(g,{kind:'hand',it:x,n:x.n,src:'hands/'+x.id+'.png'}))}}
+  else{note('The game\'s music and most of its sounds come from elsewhere.');sounds(grid(m,'Music, not used','sd'),D.sound.filter(x=>x.music));for(const[u,h]of[[1,'In the game'],[0,'Not used']]){const L=D.sound.filter(x=>!x.music&&x.used===u);if(L.length)sounds(grid(m,h,'sd'),L)}}
+}
+// sound
+const au=new Audio();let ab=null;const mmss=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'';
+function stopSound(){au.pause();if(ab){ab.firstChild.innerHTML=PLAY;ab.querySelector('i').style.width=0;ab=null}}
+au.ontimeupdate=()=>{if(ab){ab.querySelector('i').style.width=100*au.currentTime/au.duration+'%';ab.querySelector('small').textContent=mmss(au.duration)}};au.onended=stopSound;
+function sounds(g,L){for(const s of L){const b=el('button');b.type='button';const p=el('span');p.innerHTML=PLAY;b.append(p,el('b','',s.n),el('small'),el('i'));b.onclick=()=>{const same=ab===b;stopSound();if(same)return;ab=b;p.innerHTML=STOP;au.src='sound/'+s.id+'.mp3';au.play().catch(()=>{stopSound();say('That sound would not play. Try again.')})};g.append(b)}}
+// one thing, up close
+let st={};
+const save=async(name,cv)=>{try{const b=cv instanceof Blob?cv:await new Promise(r=>cv.toBlob(r,'image/png'));await dl.save({filename:name,data:b})}catch(e){if(e?.code!=='declined')say('It could not be saved here.')}};
+const saveBtn=(t,f)=>{const b=el('button','b',t);b.type='button';b.hidden=!dl;b.dataset.save=1;b.onclick=f;return b};
+const has=(cl,k,d)=>cl[k][d]?[cl[k][d],0]:FLIP[d]&&cl[k][FLIP[d]]?[cl[k][FLIP[d]],1]:null;
+function open(i){cur=i;const x=list[i],b=$('#db');$('#dn').textContent=x.n;$('#pv').disabled=i<=0;$('#nx').disabled=i>=list.length-1;b.textContent='';stage=null;cancelAnimationFrame(st.raf);if(!$('#dlg').open)$('#dlg').showModal();
+  if(x.kind==='char')char(x,b);else if(x.kind==='icon'||x.kind==='test')vars(x,b);else if(x.kind==='fx')effect(x,b);else picture(x,b);
+  $('#dlg').scrollTop=0}
+const frame=b=>{const t=el('div','two'),s=el('div'),r=el('div');s.id='stage';r.id='side';t.append(s,r);b.append(t);return[s,r]};
+function run(cv,box,n,draw,ms){st={n,f:0,play:!still,ms,t:0};const go=t=>{if(!cv.isConnected||!$('#dlg').open)return;st.raf=requestAnimationFrame(go);const m=typeof st.ms==='function'?st.ms(st.f):st.ms;if(st.play&&t-st.t>m){st.t=t;st.f=(st.f+1)%st.n;draw(st.f)}};cancelAnimationFrame(st.raf);st.raf=requestAnimationFrame(go)}
+const fit=(cv,s,w,h,most)=>{const a=(s.clientWidth-20)/w,b=(s.clientHeight-20)/h,k=Math.min(a,b,most);const z=k>=1?Math.floor(k):k;cv.style.width=w*z+'px';cv.style.height=h*z+'px'};
+function char(x,b){const I=x.it,[s,r]=frame(b),cv=el('canvas');cv.width=I.w;cv.height=I.h;s.append(cv);const g=cv.getContext('2d');let[k,d]=I.show,im=null,mir=0,c;
+  const clips=el('div','row'),pad=el('div','pad'),info=el('p','d'),pb=el('button','b');pb.type='button';
+  const draw=f=>{if(!im)return;g.setTransform(mir?-1:1,0,0,1,mir?I.w:0,0);g.clearRect(0,0,I.w,I.h);g.drawImage(im,(c[2]+f)*I.w,c[0]*I.h,I.w,I.h,0,0,I.w,I.h)};
+  const set=()=>{[c,mir]=has(I.clips,k,d)||[];if(!c){d=Object.keys(I.clips[k])[0];[c,mir]=has(I.clips,k,d)}st.n=c[1];st.f=0;draw(0);
+    for(const q of clips.children)q.setAttribute('aria-pressed',String(q.dataset.k===k));for(const q of pad.children)if(q.dataset.d){q.disabled=!has(I.clips,k,q.dataset.d);q.setAttribute('aria-pressed',String(q.dataset.d===d))}
+    info.textContent=(c[1]>1?c[1]+' frames':'One picture')+(mir?', mirrored from the other side':'');pb.hidden=c[1]<2};
+  for(const q in I.clips){const e=el('button','b',CN[q]||cap(q));e.type='button';e.dataset.k=q;e.onclick=()=>{k=q;set()};clips.append(e)}
+  D8.forEach((q,t)=>{if(!q)return pad.append(el('span'));const e=el('button','b');e.type='button';e.dataset.d=q;e.setAttribute('aria-label','Facing '+q.replace('-',' '));const a=[-45,0,45,-90,0,90,-135,180,135][t];e.innerHTML='<svg viewBox="0 0 20 20"><path d="M10 3l6 7h-4v7H8v-7H4z" fill="currentColor" transform="rotate('+a+' 10 10)"/></svg>';e.onclick=()=>{d=q;set()};pad.append(e)});
+  const lab=()=>pb.textContent=st.play?'Pause':'Play';pb.onclick=()=>{st.play=!st.play;lab()};
+  const ctl=el('div','ctl'),rt=el('div');rt.append(info,pb);ctl.append(pad,rt);r.append(clips,ctl);
+  if(I.desc){const p=el('p');p.append(el('span','d','Asked for: '),I.desc.replace(/\s*[.,]?\s*$/,'')+'.');r.append(p)}
+  r.append(el('p','d',[I.made&&'Made '+day(I.made),I.w+' by '+I.h+' pixels',x.sec!=='looks'&&(I.used?'in the game':'not in the game')].filter(Boolean).join(', ')+'.'));
+  const sv=el('div','row');sv.append(saveBtn('Save this animation',async()=>{const o=el('canvas');o.width=I.w*c[1];o.height=I.h;const q=o.getContext('2d');for(let f=0;f<c[1];f++){q.setTransform(mir?-1:1,0,0,1,mir?(2*f+1)*I.w:0,0);q.drawImage(im,(c[2]+f)*I.w,c[0]*I.h,I.w,I.h,f*I.w,0,I.w,I.h)}save(I.id+'_'+k.replace(/\W+/g,'_')+'_'+d+'.png',o)}),saveBtn('Save every frame',async()=>save(I.id+'_all.png',await file('sheets/'+I.id+'.png'))));r.append(sv);
+  const eq=I.id.startsWith('eq_'),size=()=>{const[,,w,h]=I.row,k=Math.max(1,Math.floor(Math.min(s.clientWidth*.92/Math.max(w*1.35,w+16),s.clientHeight*.8/(h*1.15),8)));cv.style.cssText='position:absolute;max-width:none;width:'+I.w*k+'px;height:'+I.h*k+'px;left:'+(s.clientWidth-I.w*k)/2+'px;top:'+(eq?s.clientHeight/2-(I.foot-h/2)*k:s.clientHeight*.86-I.foot*k)+'px'};if(eq)s.style.background='var(--lift)';run(cv,s,1,draw,110);set();lab();size();stage=size;img('sheets/'+I.id+'.png').then(i=>{im=i;draw(st.f)}).catch(()=>say('That picture did not load. Close it and try again.'))}
+function effect(x,b){const F=x.it.f,[s,r]=frame(b),cv=el('canvas'),w=F[0][2],h=F[0][3];s.style.background='var(--lift)';cv.width=w;cv.height=h;s.append(cv);const g=cv.getContext('2d');let im;const draw=f=>{if(im){g.clearRect(0,0,w,h);g.drawImage(im,F[f][0],F[f][1],w,h,0,0,w,h)}};
+  const pb=el('button','b');const lab=()=>pb.textContent=st.play?'Pause':'Play';pb.onclick=()=>{st.play=!st.play;lab()};r.append(el('p','d',F.length+' frames, '+w+' by '+h+' pixels. Not in the game.'));const q=el('div','row');q.append(pb,saveBtn('Save every frame',async()=>save('effect_'+x.it.id+'.png',await file('fx/'+x.it.id+'.png'))));r.append(q);
+  run(cv,s,F.length,draw,f=>F[f][4]);lab();fit(cv,s,w,h,6);stage=()=>fit(cv,s,w,h,6);img('fx/'+x.it.id+'.png').then(i=>{im=i;draw(0)})}
+function picture(x,b){const[s,r]=frame(b),i=el('img');s.style.background='var(--lift)';url(x.src).then(s=>i.src=s).catch(()=>{});i.alt=x.n;s.append(i);r.append(el('p','d',x.it.w+' by '+x.it.h+' pixels, '+(x.it.used?'in the game.':'not in the game.')),saveBtn('Save picture',async()=>save(x.n.toLowerCase().replace(/\W+/g,'_')+'.png',await file(x.src))));fit(i,s,x.it.w,x.it.h,5);stage=()=>fit(i,s,x.it.w,x.it.h,5)}
+function vars(x,b){const w=el('div','wide'),k=x.kind==='test'?'test_'+x.id:x.it.id;w.append(el('p','',x.kind==='test'?'64 drawings from the first test. None were used.':'64 drawings of the same thing. The marked one is in the game.'));const g=el('div','grid v');for(let t=0;t<64;t++){const c=card(null,icon(k,t%16,t>>4),async()=>{if(!dl)return;const i=await img('icons/'+k+'.png'),o=el('canvas');o.width=o.height=32;o.getContext('2d').drawImage(i,t%16*32,(t>>4)*32,32,32,0,0,32,32);save(k+'_'+String(t+1).padStart(2,'0')+'.png',o)});c.setAttribute('aria-label',x.n+', drawing '+(t+1)+(x.it?.pick===t?', in the game':''));if(x.it?.pick===t)c.classList.add('on');g.append(c)}
+  const sv=saveBtn('Save all 64',async()=>save('icon_'+k+'.png',await file('icons/'+k+'.png')));sv.style.marginTop='14px';const tip=el('p','','Press one to save it.');tip.dataset.save=1;tip.hidden=!dl;tip.style.marginTop='14px';w.append(g,tip,sv);b.append(w)}
+const step=n=>{const i=cur+n;if(i>=0&&i<list.length)open(i)};
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#cl').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+$('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+addEventListener('resize',()=>{stage?.();parade()});$('#q').oninput=()=>{clearTimeout(st.q);st.q=setTimeout(show,150)};
+// the parade across the top
+let P=null;const PW=['fighter','tiefling','dwarf','orc','firbolg','nettle','gnome','turnip','ratking','hero_thief','grub','linn','cartpony','beren','sella','wolf','gearmite','hero_mage','snag','fungalstag','bear','sov','knight','cuckoo','windup'];
+function parade(){const c=$('#walk');c.width=Math.ceil(c.clientWidth/2);c.height=105}
+async function march(){parade();const all=Object.fromEntries(D.sections.flatMap(s=>s.groups.flatMap(g=>g.items)).map(i=>[i.id,i]));P=[];let x=0;
+  for(const id of PW){const i=all[id],q=i?.clips.walk||i?.clips.idle,d=q&&(q.east?'east':q['south-east']?'south-east':q.south?'south':0);if(!d)continue;const p={i,c:q[d],x,y:100-(P.length*7%3)*7};x+=i.row[2]+26;P.push(p);img('sheets/'+id+'.png').then(m=>p.m=m).catch(()=>{})}
+  const L=x;let o=0,last=0;const go=t=>{requestAnimationFrame(go);if(t-last<60||scrollY>450||$('#dlg').open)return;if(still&&t>4000)return;last=t;if(!still)o+=.9;const c=$('#walk'),g=c.getContext('2d'),W=c.width;g.clearRect(0,0,W,105);
+    for(const p of [...P].sort((a,b)=>a.y-b.y)){if(!p.m)continue;let X=((p.x+o)%L+L)%L-80;for(;X<W;X+=L){const w=p.i.w,h=p.i.h,f=still?0:Math.floor(t/110)%p.c[1];g.fillStyle='#1d183055';g.beginPath();g.ellipse(X+w/2,p.y-1,p.i.row[2]*.36,3,0,0,7);g.fill();g.drawImage(p.m,(p.c[2]+f)*w,p.c[0]*h,w,h,Math.round(X),Math.round(p.y-(p.i.foot??h)),w,h)}}};requestAnimationFrame(go)}
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const T=$('#tabs');for(const[id,n,c]of TABS()){const b=el('button','',n);b.type='button';b.role='tab';b.dataset.t=id;b.append(el('small','',c));b.onclick=()=>{tab=id;$('#q').value='';show();b.scrollIntoView({block:'nearest',inline:'center'});const top=document.querySelector('header').offsetHeight;if(scrollY>top)scrollTo(0,top)};T.append(b)}
+  const ch=D.sections.filter(s=>s.id!=='looks').reduce((a,s)=>a+chars(s).length,0);$('#sum').textContent='Everything PixelLab has made for The Curse of the Turn, used or not: '+ch+' characters and monsters, '+d.total.frames.toLocaleString()+' frames of animation, icons, props, effects and sound.';show();march()}).catch(()=>{$('#m').textContent='The library did not load. Reload the page to try again.'});
+globalThis.claude?.use?.('downloads').then(x=>{dl=x;if(x)document.querySelectorAll('[data-save]').forEach(b=>b.hidden=false)}).catch(()=>{});
+}
+</script></body></html>

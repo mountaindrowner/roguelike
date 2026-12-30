@@ -4,6 +4,8 @@ Notes on PixelLab (the pixel-art generator behind our characters, icons and anim
 
 Our plan is **Tier 3 (Pixel Architect)**: 10,000 generations a month. About 468 were left on 2026-12-18 after the test batch, before the monthly reset.
 
+**Everything made so far is in `library/pixellab/`** (30 December 2026): a page with every character, monster, icon, prop, effect, hand and sound, used or not, with the words each was asked for with. It is on the web as the private artifact "PixelLab library" (https://claude.ai/artifact/VGBPwhAc21JLyuvr8mHFPR). After adding characters, put their names in `tools/pixellab_library.py`, run it, and send `dist/pixellab/` up. It replaces the old viewer in `art/viewer/`. Look there before making anything new: 32 finished monsters are waiting.
+
 ---
 
 ## Decisions (2026-12-18)
