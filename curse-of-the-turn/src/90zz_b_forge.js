@@ -29,7 +29,7 @@ Object.assign(B3MAT,{fo_brick:5,fo_plate:4,fo_grate:4,fo_dent:4});
 const foX=(x,t)=>x+(t-22)*24;
 ktMore({
  // walls, the furnaces in the back one, and everything overhead
- forock:{n:'The Anvil Deeps',g:'The mountain',big:1,flat:1,f(M,{x,z}){smShell(M,x,z,'anvil',9,{H:176,t:'fo_brick',t2:'fo_brick',flush:1});const X=t=>foX(x,t),Z=r=>z+24*(r-10)+1,w=Z(4);
+ forock:{n:'The Anvil Deeps',g:'The mountain',big:1,flat:1,f(M,{x,z}){smShell(M,x,z,'anvil',9,{H:176,h:(a,b)=>a>=43&&b>=8&&b<=10?0:null,t:'fo_brick',t2:'fo_brick',flush:1});const X=t=>foX(x,t),Z=r=>z+24*(r-10)+1,w=Z(4);
    for(const h of[58,128])b3Box(M,'p_iron',X(1),X(43),h,h+5,w,w+3,{});for(const t of[1.2,6.6,14.8,20.6,28,32.2,38.4,42.6])b3Box(M,'fo_plate',X(t)-7,X(t)+7,0,176,w,w+8,{});
    for(const t of[9,16.6,24.4]){// a furnace mouth, a hood over it, and what it does to the wall
      const f=X(t);b3Box(M,'fo_brick',f-34,f+34,0,66,w,w+13,{top:'p_iron'});b3Box(M,'p_iron',f-24,f+24,52,57,w+13,w+16,{});b3Q(M,'fo_fire',[f-20,12,w+13.6],[f+20,12,w+13.6],[f+20,48,w+13.6],[f-20,48,w+13.6],32,32,{ref:[f,20,w-20],ol:false,sh:.72});for(let i=0;i<6;i++)kbx(M,'p_iron',f-17+i*7,w+15,2,2,12,30);b3Prism(M,'fo_plate',f,w+6,40,14,66,104);p3Drum(M,'c6_cop',null,f,w+6,9,9,100,178);kglow(M,f,28,w+22);(M.fire||(M.fire=[])).push([f,30,w+30])}
@@ -66,7 +66,7 @@ Object.assign(DFOOT,{fodesk:[50,24,34],folever:[20,14,36],focart:[46,24,52],fopi
 MAPS.anvil=(()=>{const g=[];for(let y=0;y<18;y++)g.push([...'X'.repeat(44)]);const box=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};
  box(1,4,42,14,'.');box(3,6,30,6,'i');box(3,7,6,11,'i');box(27,7,30,11,'i');g[12][0]=g[13][0]='W';for(const x of[15,17,18])g[4][x]='i';g[13][18]='i';g[13][10]='i';g[4][12]='i';g[3][35]='G';g[3][40]='U';box(34,2,36,2,'X');g[4][33]='i';g[9][42]=g[10][42]='N';
  return{id:'anvil',name:'The Anvil Deeps',sub:'A foundry, built across the seam',bio:'inside',tier:3,key:3,wisps:0,noTurn:1,rise:()=>0,camBox:[9,7,34,11],deep:{a:.36,l:.98,c:'#d4d4e0'},sea:'#070508',rows:g.map(r=>r.join('')),
-  legend:{X:{m:5},i:{m:5},W:{exit:{to:'seam',at:'east',label:'Back, through the mine'},path:1},G:{exit:{to:'anvilr',at:'start',label:'Under the forge',lock:()=>flags.hammer?null:'A grate. Something behind it is ticking, not quite in time.'},path:1},
+  legend:{X:{m:5},i:{m:5},W:{exit:{to:'seam',at:'east',label:'Back, through the mine',lock:()=>FN.on?'Not with him behind you.':null},path:1},G:{exit:{to:'anvilr',at:'start',label:'Under the forge',lock:()=>flags.hammer?null:'A grate. Something behind it is ticking, not quite in time.'},path:1},
    U:{exit:{to:'hhearth',at:'lift',label:'The public lift',lock:()=>flags.hammer?null:'It isn\'t stopping at this floor. Somebody has seen to that.'},path:1},N:{exit:{to:'hemmer',at:'start',label:'The freight cage, north',lock:()=>flags.scrap?null:flags.sent?'NO PASSENGERS. It says so three times.':'A cage, with its shutter down. NO PASSENGERS.'},path:1}},
   spawns:{start:[2,12],under:[35,4],cage:[41,10],lift:[40,4]},nolane:['start','under','cage','lift'],firstVisit(){},onLoad(){foLoad()},ground2(g){foGround(g)},onWait(){}}})();
 C3MAPS.add('anvil');TONE.anvil=.3;OST_PLACE.anvil='keep';AVDARK.add('anvil');AVLUM.anvil=[[.4,.42,.52],[.62,.62,.72]];
@@ -128,7 +128,7 @@ function foAi(m){if(!FN.on)return true;FN.lev=Math.max(0,FN.lev-1);FN.chain=Math
  if(FN.ph===2){if(FN.run)foShift(1);if(m.daze>0){m.daze--;ftext(wx(m),wy(m)-50,'WINDED','#ffd23a',.9,.8);return true}
   const dx=P.x-m.x,dy=P.y-m.y,ad=Math.abs(dx),bd=Math.abs(dy);if(m.y>11||m.y<7||m.x>26){}
   if(Math.max(ad,bd)<=2&&!(m.cd>0)){const d=ad>=bd?[Math.sign(dx)||1,0]:[0,Math.sign(dy)||1];turnTo(m,d[0],d[1]);m.tele={k:'fofist',d};m.cd=2;SFX.warn();ftext(wx(m),wy(m)-52,'!!','#ff3a2a',1.4,.7);foOnce('fist',()=>tockTip('Sideways! If you back off, the second one gets you!',5));return true}
-  if(m.cd>0)m.cd--;for(let s=0;s<2;s++){let b=null,v=1e9;for(const[a,c]of D4){const x=m.x+a,y=m.y+c;if(x<7||x>31||y<7||y>13||solid(x,y)||entAt(x,y))continue;const w=manh(x,y,P.x,P.y);if(w<v){v=w;b=[x,y,a,c]}}if(!b||manh(m.x,m.y,P.x,P.y)<=1||v>=manh(m.x,m.y,P.x,P.y))break;turnTo(m,b[2],b[3]);m.x=b[0];m.y=b[1];m.moved=T}return true}
+  if(m.cd>0)m.cd--;for(let s=0;s<2;s++){let b=null,v=1e9;for(const[a,c]of D4){const x=m.x+a,y=m.y+c;if(x<7||x>41||y<7||y>13||solid(x,y)||entAt(x,y))continue;const w=manh(x,y,P.x,P.y);if(w<v){v=w;b=[x,y,a,c]}}if(!b||manh(m.x,m.y,P.x,P.y)<=1||v>=manh(m.x,m.y,P.x,P.y))break;turnTo(m,b[2],b[3]);m.x=b[0];m.y=b[1];m.moved=T}return true}
  if(FN.ph===3){foSlip(.5);return true}return true}
 {const f=teleTiles;teleTiles=function(m){const t=m.tele;if(!t||m.k!=='mseconds')return f(m);if(t.k==='fopress')return foRect(t.b,0);if(t.k==='foecho')return foRect(t.b,1);if(t.k==='folane'){const o=[];for(let y=FOLANE[2];y<=FOLANE[3];y++)for(let x=FOLANE[0];x<=FOLANE[1];x++)o.push([x,y]);return o}
   const o=[],[a,b]=t.d,P0=(i,j)=>{const x=m.x+a*i+(a?0:j),y=m.y+b*i+(b?0:j);if(inb(x,y)&&!opaque(x,y)&&(!solid(x,y)||heroAt(x,y)))o.push([x,y])};if(t.k==='fofist'){for(let i=1;i<=2;i++)for(let j=-1;j<=1;j++)P0(i,j)}else for(let i=3;i<=5;i++)P0(i,0);return o}}
