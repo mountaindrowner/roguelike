@@ -1,0 +1,3 @@
+// the drive pins, bed by bed all the way round, and the fight begun from the board. node c09_pins.js
+const H=require('./H.js'),{B,kit}=require('./c09_lib.js');
+H.run('c9pins',async h=>{const K=kit(h);await h.start(B+'flags.seam=1;flags.jam=4;flags.nail=4;flags.seamWon=1;','anvil','start');await h.sleep(1500);await K.at(12,5);await K.prop('foboard',1);await K.play(()=>FN.on&&!cutscene,'injury',420,99);await h.sleep(1500);await K.at(16,12);for(let i=0;i<7;i++){h.log(await h.ev(()=>JSON.stringify([FN.off,FN.pp.map((p,i)=>[p.x,foPin(i)])])));await h.shot('p'+i);await h.ev(()=>foShift(4));await h.sleep(1600)}},{max:70000});
