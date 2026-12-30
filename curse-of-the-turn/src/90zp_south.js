@@ -22,9 +22,9 @@ QUESTS.south={n:'Downhill to the Sea',main:1,st:[
  {t:'Go with Sella after her skiff. At a fork, stop rowing.',auto:()=>flags.sunk},
  {t:'Nineteen bundles, and two lists.',auto:()=>flags.reeds},
  {t:()=>flags.reeds==='up'?'Take the reeds to the dispensary window.':flags.reeds==='abbey'?'Sella has something to do at the pilot exchange.':'See the first transfers ashore.',auto:()=>flags.reedsDone},
- {t:'The tide is out. Go with Inch, over the sand.',auto:()=>flags.replied},
+ {t:()=>flags.glAns?'Look at the register, then back over the sand.':'The tide is out. Go with Inch, over the sand.',auto:()=>flags.replied},
  {t:'The tide will wait. Go aboard.',auto:()=>flags.c7end},
- {t:'The river goes up from here.'}]};
+ {t:'The river goes up from here. (The next chapter is still being written.)'}]};
 const c7Live=()=>!!flags&&Q('south')>=0;
 {const f=questTick;questTick=function(){if(flags&&flags.named&&qs.south==null&&!questBusy&&cutscene!=='c6'){qs.south=0}return f.apply(this,arguments)}}
 {const f=renderQuestHud;renderQuestHud=function(){f();const e=$('quest');if(!e||!c7Live()||tutText())return;const q=QUESTS.south;e.innerHTML='<b>'+q.n+'</b>'+esc(stepText(q.st[Q('south')]))}}

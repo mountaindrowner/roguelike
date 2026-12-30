@@ -29,13 +29,13 @@ function c3Extent(){const[xl,yt]=c3InvV(0,0),[xb,yb]=c3InvV(0,ch);return{hwT:C3.
 let c3SC=0,c3OX=0,c3OY=0;
 function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
   const[xl,yt]=c3Inv(0,0),[xr]=c3Inv(cw,0),[,yb]=c3Inv(0,ch),m=TW*2;
-  C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);C3.bw=Math.min(cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(ch,Math.ceil(yb-yt+WH+m*2));
+  C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);const far=JX.zoom<-.01?4096:0;/* drawn back, the lens sees more ground than the screen has dots */C3.bw=Math.min(far||cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(far||ch,Math.ceil(yb-yt+WH+m*2));
   // turned, the piece of world in view is a tilted wedge: take the box round its four corners
   if(C3.a){const Q=[[0,0],[cw,0],[0,ch],[cw,ch]].map(q=>c3Inv(q[0],q[1])),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),e=WH+m,x0=Math.max(-2*e,Math.min(...X)-m),y0=Math.max(-e,Math.min(...Y)-WH-m);C3.bx=Math.floor(x0);C3.by=Math.floor(y0);
     C3.bw=Math.max(8,Math.min(4096,Math.ceil(Math.min(MW*TW+2*e,Math.max(...X)+m)-x0)));C3.bh=Math.max(8,Math.min(4096,Math.ceil(Math.min(MH*TH+e,Math.max(...Y)+m)-y0)))}
   // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
   c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
-  C3.main=ctx;c3Pad('G',true);ctx.fillStyle=cur.indoor||cur.dark?'#07050a':'#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
+  C3.main=ctx;c3Pad('G',true);ctx.fillStyle=cur.indoor||cur.dark?'#07050a':cur.sea||'#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
   const x0=Math.max(0,Math.floor(C3.bx/TW)-1),y0=Math.max(0,Math.floor(C3.by/TH)-1),x1=Math.min(MW-1,Math.ceil((C3.bx+C3.bw)/TW)+1),y1=Math.min(MH-1,Math.ceil((C3.by+C3.bh)/TH)+4);
   return[x0,y0,x1,y1]}
 function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement('canvas')}if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c}

@@ -66,7 +66,7 @@ const dayNum=()=>Math.floor(minuteOf()/1440)+1;
 const hhmm=()=>{const m=minuteOf()%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function dayLight(){const h=(minuteOf()%1440)/60;if(h>=7&&h<18)return 1;if(h>=18&&h<21)return 1-(h-18)/3*.68;if(h>=5&&h<7)return .32+(h-5)/2*.68;return .32}
 const isNight=()=>dayLight()<.6;
-function ambient(){if(!cur)return 1;if(cur.dark)return 0;if(cur.indoor)return .78;return cur.dim?Math.min(dayLight(),cur.dim):dayLight()}
+function ambient(){if(!cur)return 1;if(cur.dark)return 0;if(cur.indoor)return .78;return cur.dim?Math.min(dayLight(),cur.dim):cur.lum?Math.max(dayLight(),cur.lum):dayLight()}
 
 // sight: every standing hero sees; lamps and the party's own lights push back the dark
 function fov(){vis=grid(false);light=grid(0);const amb0=ambient(),night=!cur.dark&&!cur.indoor&&amb0<.6;

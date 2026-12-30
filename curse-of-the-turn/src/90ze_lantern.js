@@ -182,7 +182,7 @@ function lnDue(){if(flags.lnAt)return minuteOf()>=flags.lnAt;const m=minuteOf()%
 function lnMiss(){if(flags.lnShow||!lnSet())return;flags.lnShow=1;flags.lnMissed=1;if(!flags.scenery)flags.scenery='none';questTick();
   if(cur&&cur.id==='town'&&state==='play'){lnPupSet('even');const k=lnN('lnk0');if(k){k.nudge=17;k.lift=5;turnTo(k,1,0)}const n=lnN('lnnell');if(n)turnTo(n,0,-1);toast('LANTERN NIGHT','The show has started.')}}
 // ---------- every frame ----------
-function lnFrame(dt){{const want=cutscene==='ln'&&LNS.pm&&cur&&cur.id==='town'?.4:0;LNS.zoom=(LNS.zoom||0)+(want-(LNS.zoom||0))*Math.min(1,dt*1.6);if(LNS.zoom<.004&&!want)LNS.zoom=0;if(LNS.zoom||JX.hold)JX.hold=LNS.zoom}
+function lnFrame(dt){{const want=cutscene==='ln'&&LNS.pm&&cur&&cur.id==='town'?.4:0;LNS.zoom=(LNS.zoom||0)+(want-(LNS.zoom||0))*Math.min(1,dt*1.6);if(LNS.zoom<.004&&!want)LNS.zoom=0;if(LNS.zoom||LNS.zh){JX.hold=LNS.zoom;LNS.zh=LNS.zoom>0}}
   if(!cur||cur.id!=='town'||!lnWalk()||state==='title')return;
   // the girl on the watch route
   const g=LNS.girlHold?null:lnN('bootgirl');if(g){LNS.gt+=dt;if(LNS.gt>.52){LNS.gt=0;const N=WKPATH.length,nx=WKPATH[(LNS.gi+1)%N];if(!(heroAt(nx[0],nx[1])||npcAt(nx[0],nx[1])||map[nx[1]][nx[0]]===5)){LNS.gi=(LNS.gi+1)%N;wkMove(g,nx[0],nx[1])}else if(map[nx[1]][nx[0]]===5)LNS.gi=(LNS.gi+1)%N}
