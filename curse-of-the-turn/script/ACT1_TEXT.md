@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (935)
+## What he sees when he looks at things (1100)
 
 
 ### `55_act.js`
@@ -1082,7 +1082,187 @@ None of this is voiced.
 - The pipe kitchen, or the lower lift
 - Up, behind the wall
 
-## The journal (121)
+### `90zz_a_seam.js`
+
+- before you eat
+- **exit**: Not with those behind you.
+- Mind the wall. It's been hit before, and it hasn't finished.
+- There. It'll be happy now.
+- Told you. Leave it alone and it gets on with it.
+- One tap. Then look at something else.
+- **Tap it**: It doesn't need you.
+- **A Timber, and a Nail**: Flush.
+- **A Timber, and a Nail**: It is further in than you left it.
+- **A Timber, and a Nail**: Somebody has started a nail and gone to dinner.
+- It goes in an inch.
+- **Tap the wedge, once**: Once was enough. Turn your back.
+- **A Propped Heading**: All of it, on the floor.
+- **A Propped Heading**: The wedge is moving. Not while you look at it.
+- **A Propped Heading**: Boards, and one wedge holding the lot. Four good blows would do it.
+- **The Crib Table**: Bread, a can of tea, and three picks. Every pick has string round it.
+- **A Notice**: BIND YOUR PICK before you eat. Under it, in pencil: we mean it, Dov.
+- **The Tip**: Clocks. Toys. Anything with a spring in it finds its way down here.
+- **An Ore Truck**: It has a brake, and a second brake.
+- **A Plank**: Worn to the shape of four people.
+- There's always a big one!
+- Quiet again. That's the first quiet since breakfast.
+- An old miner
+
+### `90zz_b_forge.js`
+
+- **exit**: Not with him behind you.
+- **exit**: A grate. Something behind it is ticking, not quite in time.
+- **exit**: It isn't stopping at this floor. Somebody has seen to that.
+- **exit**: NO PASSENGERS. It says so three times.
+- **exit**: A cage, with its shutter down. NO PASSENGERS.
+- You again. With my paper.
+- Mind the beds! They don't mind you!
+- Who put that THERE!
+- Do you know what that PIN costs?
+- That's forty shoes you're standing on!
+- Somebody. SOMEBODY hold the—
+- They run.
+- They stop, and everything on them does not.
+- The beds move on by one.
+- **Pull it**: It needs a moment.
+- **The Bed Lever**: The beds are running. This stops them.
+- **The Bed Lever**: Stopped. This lets them go.
+- **The Bed Lever**: One pull, one bed along.
+- They come off the beds like washing.
+- Off the beds, and quickly.
+- **Haul on it**: It is still running back, or there is nobody on the beds.
+- **The Overhead Chain**: It runs the length of the beds. Pull it, and it takes whoever is on them off them.
+- Somebody is in the way.
+- **Shove it**: It is where it is.
+- **A Carriage**: Right under the head.
+- **A Carriage**: Condemned, by the label. Five baulks of timber, on wheels.
+- Through the apron strings. Now haul.
+- **Hook him**: There is nothing on the end of it.
+- **The Hoist Hook**: Through the back of his apron.
+- **The Hoist Hook**: For lifting castings. He is about that size.
+- What are you— don't— I'll DROP it—
+- **Read it**: It is inside your coat.
+- **Pull it down**: You have it.
+- **The Roster Board**: A clip, and nothing in it.
+- **The Roster Board**: PORT CREWS, NEXT DRAW. Every line has a copper tag pinned beside it.
+- PORT CREWS. NEXT DRAW.
+- Every apprentice on the barge is on it. The boy you pulled off the board is third.
+- **The Brake**: Off. Nobody has touched it since.
+- **The Brake**: Worn to the shape of one hand.
+- **The Wages Desk**: Eleven weeks of envelopes, sealed, named, and empty.
+- **The Wages Desk**: Envelopes. All of them are sealed.
+- **A Grate**: Open. There are steps.
+- **A Grate**: Something behind it is ticking, not quite in time.
+- **A Dent**: It is exactly the shape of a workbench. You can see where the vice was.
+- **The Great Hammer**: Resting on a condemned carriage.
+- **The Great Hammer**: Down.
+- **A Row of Tools**: Taken down, oiled, and hung up with their owners' names on. The ore came in short. Somebody here has been careful about it.
+- **A Drive Pin**: Sheared.
+- **A Drive Pin**: It drives the hammers. It is brass, so that it breaks before they do.
+
+### `90zz_c_crew.js`
+
+- Every stroke comes down twice. The second one's not on the drawing.
+- You don't stand on a bed. If you're standing on a bed, you're stock.
+- See the brass pins? They shear if a head comes down on one. He docks us for pins.
+- There's a chain by the middle. Pull it, and it pulls you.
+- The wages clerk
+- A man in a dressing gown
+- appr.
+- They were already on the stairs. I only had to hold the door.
+- Turn your back on it
+- The Anvil Deeps
+- The roster board
+- The freight cage
+- The lower lift
+
+### `90zz_d_wire.js`
+
+- Lift it with a nail
+- Two work lights go dark. One click.
+- Hold off the right wire. Try the left
+- Click. Clean, and square, and a very long way up.
+- Hold off the left wire. Try the right
+- ...Click. You did not hear that one. It was in the nail.
+- Two wires. Two answers, on their own. One answer, together.
+- That is one of them, on its own.
+- Two lights. Two wires go into it. One answer came out.
+- A brass tongue, as long as your arm. One end is held. The other is free.
+- It finds nobody, and goes back to the start. The anvil is still there.
+- Too soon. The weight is still in the wire.
+- Too late. It has already gone looking.
+- **Look at the tongue**: Not now!
+- **Look underneath it**: A loaf, with a bite missing.
+- **The Receiver**: Two wires, one answer. The left one is the tower's. The right one was dug.
+- **The Receiver**: Two wires go into it, and one brass tongue does the talking.
+- They come off, and the wire twitches, and they go straight back on.
+- Three tallies, into your coat.
+- Six.
+- Nine. The plate under the last one is hot.
+- **Take the names down**: There are none left on it.
+- **Lever the plate loose**: It is still carrying something.
+- **The Tally Board**: A square of brick where a plate was. The plate is face down.
+- **The Tally Board**: Empty. The iron under the last name is still hot.
+- **The Tally Board**: Nine copper tallies. One of them is a boy who wanted to see the boats.
+- Off the board, and on to the anvil.
+- **Clip the lead to it**: The lead is on it.
+- **An Empty Anvil**: Dented. It will always be dented.
+- **An Empty Anvil**: The lead is on it. It is the only thing in the room that will not mind.
+- **An Empty Anvil**: Nobody's name is on it.
+- Something starts down the wire.
+- **Let it come**: Not with the lead where it is.
+- **The Inspection Lever**: SETTLE. It has been pulled a great many times.
+- then get to the switch
+- There is nothing coming down it.
+- **Cut it**: It is cut.
+- **The Return**: Open.
+- **The Return**: A knife switch. It is how the answer gets back up.
+- on the beat
+- The hot plate
+- The empty anvil
+
+### `90zz_e_rest.js`
+
+- for the gull
+- I'll be at the cage. I'm not being early. I'm just going to stand there.
+- You'll want to sit down. That's all. That's the whole of it.
+- A woman on a step
+- A man with a ladle
+- A man mending a wheel
+- That chute goes all the way down. Things come up it. Mostly slag.
+- The north cage goes when it's loaded. It isn't in a hurry. Neither am I.
+- A child in a blue hat
+- I can do our door with my eyes shut. I can do EVERYBODY'S door with my eyes shut.
+- You have to practise. We do it Tuesdays. Then there's cake.
+- There's one more tooth.
+- I always put it. I don't know why.
+- It is very quiet, and everybody
+- keeps thanking me.
+- Any one. I have the page ready.
+- Bag wet. One letter, come
+- Half: north, with the inspector,
+- Parcel: held at the station.
+- To be called for.
+- It's gone red. Is outside usually red?
+- **Get in with the scrap**: Not yet.
+- **The Freight Cage**: Open. It is a very large quantity of scrap.
+- **The Freight Cage**: NO PASSENGERS. It says so three times.
+- **The Freight Cage**: It goes again at midnight. NO PASSENGERS.
+- **The Freight Cage**: Loaded. It goes north when somebody shuts the gate.
+- Nobody comes to ask how long you will be.
+- **The Middle House**: The door is not locked. None of them are.
+- We didn't wake you. There wasn't anything.
+- **A House**: Two handles. The lower one is the one that shines.
+- **A House**: Two handles. There is a small hand-print by the lower one, in jam.
+- **The Repair Shed**: The chute is quiet.
+- **The Repair Shed**: A furnace, and a chute that comes from a very long way away.
+- **A Long Table**: Six bowls, and there are four of them. They always put out more.
+- **Soup**: It is only soup.
+- **Washing**: It froze on Monday. They are leaving it to think.
+- I went down and took a rubbing. Of the loaf. It's gone to your baker. URGENT.
+- Hello? It's stopped shaking. Has it stopped for everybody?
+
+## The journal (132)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -1244,7 +1424,7 @@ None of this is voiced.
 - Seven households. Find who is answering the tube.
 - The public regulator shuts every valve it did not write down.
 - See them up to the high level.
-- Down, to the forge. (The next chapter is still being written.)
+- Down, to the forge.
 
 ### `90zx_behind.js`
 
@@ -1257,7 +1437,21 @@ None of this is voiced.
 - Seven, in chalk. There'll be a hearing. I've hidden the sponge.
 - If somebody opened a valve I'd have to write it down. I'm out of ink. I've checked twice.
 
-## Cards: the big words across the screen (109)
+### `90zz_a_seam.js`
+
+- Hollowhearth's lower lift goes all the way down, to the ore.
+- Through the mine. The rock down here finishes things.
+- The next roster is already on the board.
+- He has his fist around the brake.
+- Under the grate. Find where the weight goes.
+- There is somebody at the foot of the lift, in a dressing gown.
+- Hemmer's Rest. Nobody wants anything.
+- North, with the scrap.
+- Out of the tunnel, at Emberstead. (The next chapter is still being written.)
+- It's gone quiet through there. I tapped a nail in, and it stayed where I put it.
+- My granddad cut that seam for the ore. HE never said anything about selling the hours.
+
+## Cards: the big words across the screen (117)
 
 
 ### `30_world.js`
@@ -1450,7 +1644,24 @@ None of this is voiced.
 - SIX AND SEVEN
 - It has heard them. Now it protects them.
 
-## Notes and refusals: the small words the game says (270)
+### `90zz_a_seam.js`
+
+- THE SEAM OF HOURS
+
+### `90zz_b_forge.js`
+
+- THE ANVIL DEEPS
+- THE MASTER OF SECONDS
+- He has his fist around the brake
+- THE BEDS ARE RUNNING
+- With him on them
+- NOBODY ELSE IS HOLDING IT
+
+### `90zz_e_rest.js`
+
+- HEMMER'S REST
+
+## Notes and refusals: the small words the game says (298)
 
 
 ### `40_time.js`
@@ -1858,13 +2069,56 @@ None of this is voiced.
 - only stone
 - ARMS OFF
 
+### `90zz_a_seam.js`
+
+- AGAIN
+- AGAIN
+- tink
+- AN INCH
+- ANOTHER INCH
+- DOWN
+
+### `90zz_b_forge.js`
+
+- HIS OWN ROLLERS
+- AND AGAIN
+- FLATTENED
+- PIN SHEARED
+- HERE
+- WINDED
+- NOW
+- BOTH SPENT
+- THE RAIL
+- GAUNTLET
+- IT SINKS
+- FLATTENED
+- CLEAR
+- UNDER IT
+- {3-(to-FOCART)} OF 3
+
+### `90zz_c_crew.js`
+
+- **A RUBBING**: A loaf, in soft pencil
+
+### `90zz_d_wire.js`
+
+- THE TOWER
+- THE TONGUE
+- THE LEAD
+- THE ANVIL HAS IT
+- IT WANTS AN ANSWER
+
+### `90zz_e_rest.js`
+
+- **A FREIGHT RECEIPT**: {party.length+1} items, condemned. To be collected
+
 ### `95_input.js`
 
 - {nx.name} leads the way.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (164)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (169)
 
 
 ### `20_data.js`
@@ -2063,3 +2317,14 @@ None of this is voiced.
 ### `90zy_golem.js`
 
 - **The Attendant**: THE ATTENDANT. It puts back whatever was written. Nobody wrote seven households, so it puts back nobody.
+
+### `90zz_a_seam.js`
+
+- **Gearmite**: A brass beetle with somebody's mainspring in it. It never quite stops biting.
+- **Windup Soldier**: A toy, once. The rock has kept winding it. Its halberd arrives twice.
+- **Pendulum**: It swings, and then it swings back.
+- **Cuckoo**: It keeps its distance, and it is always on the hour.
+
+### `90zz_b_forge.js`
+
+- **The Master of Seconds**: THE MASTER OF SECONDS. He does everything twice, and charges once.

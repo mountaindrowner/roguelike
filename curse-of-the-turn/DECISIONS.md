@@ -1071,3 +1071,18 @@ Code: `src/90zp_south.js` (name, gloves, freight sheet, landing, packet), `90zr_
 
 - **One page holds everything PixelLab made for this game**, used or not: `library/pixellab/`, built by `tools/pixellab_library.py`. The sheets are lossless, so it is also the only copy in the repo of the unused monsters' full animations, the 64 drawings of each icon and the hand takes.
 - Left out: art on the same PixelLab account that belongs to other projects, and 16 characters that failed there and have no picture.
+
+## C09, What a second sells for (30 Dec 2026)
+
+Code: `src/90zz_a_seam.js` (the mine), `90zz_b_forge.js` and `90zz_c_crew.js` (the forge and its people), `90zz_d_wire.js` (the receiver, the dragon's knee), `90zz_e_rest.js` (Beren, the clerk, Hemmer's Rest, the ice). Checked by `tools/check/c09_*.js`.
+
+- **In the mine, things finish when nobody is looking.** The nail, the wedge and his own blows all wait until he turns away. An enemy's blow lands again a turn later on the same spot (orange), so he may not stand still.
+- **The forge shows two outlines**: red is the stroke, the narrower one is the stroke that was sold, one bed on. The beds move, so the way to break the drive pins is to bring a pin under a hammer.
+- **The hammer has three ends**: the carriage under it, the Master pulled clear, or neither (`flags.hammer` `cart`, `pull`, `left`). He lives in all three. C17 and C18 recall it.
+- **The receiver is a lesson, not a lock.** Two wires, one tongue: one lamp out is one click. It comes back in C17 and C18, so every step can be seen and heard. The cut must fall on the beat; missing it costs only another go.
+- **Tobin knows the loaf.** With him there, he sits down on the floor. Without him the wages clerk makes a rubbing (by himself, if he is not asked), and Tobin's answer is waiting at Hemmer's Rest with one more tooth drawn in (`flags.rubbing`, `flags.wrapBack`).
+- **Beren comes, or does not** (`flags.beren` `with` or `home`). He never fights. If he was not spoken to he asks at the cage gate. If he stays, he writes on the inside cover of his bird book for a feather (`flags.feather`).
+- **Hemmer's Rest has no quest.** Free soup, a bed, no thanks wanted. Every door has a second, brighter handle by the floor.
+- **Looking up is a choice.** Three breaths under the shovel he saw from the other side in C06.
+- **The mine uses four finished monsters** nobody had met yet: gear-mite, wind-up soldier, cuckoo turret, pendulum automaton. `escapement` is still unused.
+- **A wrap-around texture has to be 64 or 128 on each side**; anything else is drawn black by the graphics chip.

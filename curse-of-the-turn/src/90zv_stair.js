@@ -17,7 +17,7 @@ QUESTS.west={n:'The Western Stair',main:1,st:[
  {t:'Seven households. Find who is answering the tube.',auto:()=>flags.rings},
  {t:'The public regulator shuts every valve it did not write down.',auto:()=>flags.bellsWay},
  {t:'See them up to the high level.',auto:()=>flags.c8end},
- {t:'Down, to the forge. (The next chapter is still being written.)'}]};
+ {t:'Down, to the forge.'}]};
 const avLive=()=>!!flags&&Q('west')>=0;
 {const f=questTick;questTick=function(){if(flags&&flags.c7end&&qs.west==null&&!questBusy&&cutscene!=='c6')qs.west=0;return f.apply(this,arguments)}}
 {const f=renderQuestHud;renderQuestHud=function(){f();const e=$('quest');if(!e||!avLive()||tutText())return;const q=QUESTS.west;e.innerHTML='<b>'+q.n+'</b>'+esc(stepText(q.st[Q('west')]))}}

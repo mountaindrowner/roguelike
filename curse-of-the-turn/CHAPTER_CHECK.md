@@ -51,6 +51,9 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c08_stair.js up\|tooth\|breath\|slow [with\|stays\|later]` | Six days upriver, the landing, the tooth, the apprentice pulled clear, and doing nothing at all. |
 | `tools/check/c08_city.js map\|kitchen\|ledge [rash]\|late\|bells [mash]\|force\|out` | Hollowhearth: the public map, both ways in, the gauge in time and too late, the attendant beaten both ways and lost by attacking only, and the families going up. |
 | `tools/check/c08_mem.js fight\|rooms\|ledge\|fps\|phone\|side [names]`, `c08_turn.js` | Saving and taking back a turn, frame times, phones; the city from four sides. |
+| `tools/check/c09_seam.js walk\|fight plan\|mash`, `c09_forge.js scene\|tobin\|fight plan\|mash [cart\|pull\|left] [1\|2\|3]` | The mine and the forge: walked, fought with care, and by attacking only (which has to lose). `JOB=ranger\|rogue\|tiefling` plays another job; `LOG=1` writes each turn. |
+| `tools/check/c09_wire.js play\|tobin\|miss`, `c09_rest.js down\|hem\|ride with\|home` | The receiver, cut on the beat and off it; the clerk, Beren both ways, Hemmer's Rest, the ice, the end card. |
+| `tools/check/c09_mem.js seam\|forge\|wire\|hem\|fps\|phone\|side [names]`, `c09_dusk.js` | Saving and taking back a turn, frame times, phones; who goes in at nine. |
 | `tools/check/black.js [seconds] [name]` | Watches the picture during a fight for a black frame. |
 | `tools/check/c07_fps.js` | How long a frame takes in each new place, beside Tumbledown. |
 | `tools/check/knot_out.js gx\|pen [lose\|back\|gone\|net\|hang]`, `knot_real.js gx\|pen desk\|phone play\|wear\|save` | Out of the first Knot and round the places by it, drawn by the graphics chip (the other tests use the pen): with the chip taken away, pictures that never arrive, every armour and job, and from the save. |
@@ -206,3 +209,18 @@ Every beat of C08.1 and C08.2 is there. Different on purpose: the three groups o
 Played: every script in the table for C08. Seen on a desktop and on a phone held both ways; the city from four sides. Saving in the middle of the meeting, the ledge and the fight; taking back a turn in the fight gives back exactly the turn before. Frame time in every new place is level with Tumbledown or better. `decorAudit()` 0 unruled and no violations in the city and the air station. No page errors. Earlier checks run again: the turning view, the fight rules, the end of C04, Frostbell, Ferrymoor, the Lost Glimmer, and the picture lost for good.
 
 Not done by real keys: the whole of C08 in one sitting. Nobody in the chapter has a recorded voice yet.
+
+## C09, What a second sells for (30 December 2026)
+
+| Found | Fixed |
+|---|---|
+| At Hemmer's Rest the two who go in at night stayed out until he left and came back. | At nine they walk to their doors and go in, wherever he is. At six they come out. |
+| Beren could be left behind by never speaking to him. | He asks at the cage gate. |
+| Without Tobin, and without asking the clerk, the loaf was never answered. | The clerk sends the rubbing himself. |
+| The west gate of the forge was open in the middle of the fight. | Shut while the Master is fighting. |
+| Green fireflies came out in the mine at night. | None underground. |
+| C08's last line still said the next chapter was being written. | Changed. |
+
+Played: every script in the table for C09. Both fights with all four jobs: careful play wins, attacking only loses. Saving and loading in the middle of the mine, the forge, the receiver, the slip and the ice; a fight begun again after loading starts from its beginning. Taking back a turn in either fight gives back exactly the turn before. Frame time in every new place is level with Tumbledown or better, except the forge, which is a little slower. `decorAudit()` 0 unruled and no violations. Seen on a desktop and on a phone held both ways. Earlier checks run again: C05 old saves, C06's bell, the Lost Glimmer, C08's landing, meeting and way out.
+
+Not done by real keys: the whole of C09 in one sitting. Nobody in the chapter has a recorded voice yet.

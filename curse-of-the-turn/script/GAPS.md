@@ -32,14 +32,15 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | Sella | Companion | 40 | 1771 |
 | King Grubnose | Quest giver | 24 | 1661 |
 | Marigold | Vendor | 23 | 1527 |
+| Tobin | Companion | 30 | 1385 |
+| Beren | Companion | 24 | 1302 |
 | Professor Tinwhistle | Companion | 8 | 1228 |
-| Tobin | Companion | 25 | 1221 |
 | Grell | Companion | 21 | 1102 |
 | Tess Ratchet | Quest giver | 19 | 912 |
 | Linn | Main | 20 | 898 |
 | Mother Rosecap | Quest giver | 8 | 831 |
 | Fennel the Trader | Vendor | 15 | 793 |
-| Beren | Companion | 14 | 733 |
+| The Master of Seconds | Main | 14 | 591 |
 | Dema | Main | 13 | 547 |
 | Moss | Companion | 10 | 520 |
 | Old Dunnet | Quest giver | 13 | 510 |
@@ -59,6 +60,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | The near keeper | Quest giver | 8 | 183 |
 | The mother of the boy | Quest giver | 4 | 165 |
 | Baron Verek Mudgrin | Boss | 3 | 162 |
+| The freight clerk | Quest giver | 3 | 151 |
 | The far keeper | Quest giver | 7 | 137 |
 | The air clerk | Quest giver | 2 | 107 |
 | The dispenser | Quest giver | 2 | 88 |

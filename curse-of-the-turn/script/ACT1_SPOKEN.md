@@ -2716,6 +2716,346 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 - **Inch** *(a note on screen)*: It's empty storage. It finally is.
 
+`90zz_a_seam.js:95 smBeat`
+
+- **Inch** *(a note on screen)*: It hits twice. Once from him, once from the rock. Don't go back to that spot.
+
+`90zz_a_seam.js:98 hurtMon`
+
+- **Inch** *(a note on screen)*: Your swing's still hanging there. Turn round. Go on, don't look at it.
+
+`90zz_a_seam.js:106 smTurn`
+
+- **Inch** *(a note on screen)*: You weren't even looking. IT wasn't even looking.
+
+`90zz_a_seam.js:110 f`
+
+- **Inch** *(a note on screen)*: Now walk away like you don't care.
+
+`90zz_a_seam.js:121 smSpawn`
+
+- **Inch** *(a note on screen)*: Something's ticking. Several somethings.
+
+`90zz_a_seam.js:127 talk`
+
+- **?**: Nail, there. Tap it once and look at me instead.
+- ▸ *He says:* What happens?
+- ▸ *He says:* Later
+- **?**: What always happens. It finishes. Everything finishes, down here. You just have to stop watching it.
+- **?**: Tie your pick before you eat. Dov didn't. It had his sandwich, and then it had the table.
+- ▸ *He says:* How do I get through?
+- ▸ *He says:* I will
+- **?**: It was propped shut for a reason, and the reason ticks. One tap on that wedge. ONE. Then turn your back.
+- **?**: Six shoes before supper. That's what a hammer's for. Twelve was never right.
+  - or: He's got a brass line under that forge. Catches what comes loose here, and sells it by the stroke.
+- **?**: Built half the lake with it. I've a nephew in that nursery. I never know what to say about it.
+
+`90zz_a_seam.js:131 useExit`
+
+- **People of Hollowhearth**: Bells, or the bottom?
+  - or: He's gone down already, your friend. Took the ore cage. Didn't ask what floor.
+- ▸ *He says:* All the way down
+- ▸ *He says:* Under the bells
+- ▸ *He says:* Stay up here
+- **People of Hollowhearth**: Nobody's ever pleased when they get there.
+- **People of Hollowhearth**: Mind them. They breathe out.
+
+`90zz_b_forge.js:93 foMangle`
+
+- **Inch** *(a note on screen)*: Get off before the end! It goes UNDER there!
+
+`90zz_b_forge.js:115 foFight`
+
+- **Inch** *(a note on screen)*: He's behind a rail. His drive pins aren't. The brass ones, on the beds!
+
+`90zz_b_forge.js:121 foShear`
+
+- **Inch** *(a note on screen)*: That was the one he PAID for!
+
+`90zz_b_forge.js:126 foAi`
+
+- **Inch** *(a note on screen)*: The whole red bed, in two beats. Then the thin one, one bed on.
+- **Inch** *(a note on screen)*: Sideways! If you back off, the second one gets you!
+
+`90zz_b_forge.js:137 resolveTele`
+
+- **Inch** *(a note on screen)*: The beds move on after. The pins go with them.
+- **Inch** *(a note on screen)*: He's bent double! NOW!
+
+`90zz_b_forge.js:146 foLaneTip`
+
+- **Inch** *(a note on screen)*: You're standing under it. YOU'RE STANDING UNDER IT.
+
+`90zz_b_forge.js:148 foHalf`
+
+- **The Master of Seconds**: You two. Stay where you are.
+- **People of the Anvil Deeps**: My name's on Thursday's.
+- **The Master of Seconds**: I'll have it taken OFF Thursday's. STAY WHERE YOU ARE.
+- *They run.*
+- **The Master of Seconds**: Fine.
+- *He lets go of the brake, and climbs over his own rail.*
+- **Inch** *(a note on screen)*: Nobody's got the brake! The lever stops them. Or lets them go.
+
+`90zz_b_forge.js:153 foGrate`
+
+- *His back hits the grate. Over his head, something that has been held up all day by a brake stops being held up.*
+- *He puts up his fist, and catches it.*
+- **The Master of Seconds**: I've got it. Get out from— I've GOT it.
+- **Inch** *(a note on screen)*: Carriage, on the right! Shove it under! Or hook him out. Or RUN.
+
+`90zz_b_forge.js:171 f`
+
+- **Inch** *(a note on screen)*: It's under! Now make him let GO!
+
+`90zz_c_crew.js:5 talk`
+
+- **?**: Buying, or lost?
+- ▸ *He says:* Whose air is that?
+- ▸ *He says:* What is the brass line for?
+- ▸ *He says:* Lost
+- **?**: Mine. I paid for it. Ask anybody how bright that nursery is.
+- **?**: Waste. The mountain drops a second and I pick it up. Six shoes before supper. Twelve, if you can afford me.
+- ▸ *He says:* And the board?
+- ▸ *He says:* I see
+- **?**: A private customer. Good weight, old gold. Mind the paint.
+- **?**: I've started filling them. It's very quiet, isn't it? I can hear myself add.
+  - or: They'd like to be paid, and then they'd like him tried. I've drawn up a list.
+- **?**: Eleven weeks. I seal them so that nobody has to look.
+- ▸ *He says:* Who pays you?
+- ▸ *He says:* Good luck
+- **?**: Ha. Oh, you meant it.
+- **?**: A loaf? With a bite out of it? I can take a rubbing. I've a very soft pencil.
+- ▸ *He says:* Send it to a baker. Tumbledown.
+- ▸ *He says:* Not now
+- **?**: It'll be on the next cage. I'll mark it urgent. I've always wanted to.
+- **?**: Go! I'll get the others!
+  - or: My sister painted those stars. This is what paid for the paint.
+- **?**: It's the board I came for. Over there. I can read it from here, and I wish I couldn't.
+
+`90zz_c_crew.js:10`
+
+- **People of the Anvil Deeps**: A man with an envelope
+- **People of the Anvil Deeps**: A woman with a ledger
+- **People of the Anvil Deeps**: A man in an apron
+- **People of the Anvil Deeps**: A woman with a ladle
+- **?**: Try him! In front of everybody!
+- **?**: I've brought my own chair for it.
+- **?**: He can make payroll first. THEN we'll try him.
+- **?**: Eleven weeks, at four and six. I've got it written down.
+- **?**: I forged his railings. He's upstairs behind MY railings.
+- **?**: I'm for trying him. I'm also for being paid.
+- **?**: There's seven families upstairs eating soup. It's their air he was burning.
+- **?**: Somebody hold my place. I want to be at the front for the shouting.
+
+`90zz_c_crew.js:21 foTake`
+
+- *It comes off the clip with a noise like a small bone.*
+- *Every apprentice on the barge is on it. The boy you pulled clear is third from the top.*
+- *Every apprentice on the barge is on it.*
+- *There is something else on the clip, behind it. Brass, and thin as a leaf.*
+- *On the back, a price. In the old weights of gold.*
+- **The Master of Seconds**: Put that back.
+- **The Master of Seconds**: Do you have any idea what a furnace costs to start again?
+- **Tobin**: Four hundred and twelve. With the lining.
+- **The Master of Seconds**: Four hundred and sixty. Lining's gone up.
+- *Tobin takes out his catalogue, and looks at the date on the front of it.*
+- **Tobin**: Oh.
+- **The Master of Seconds**: It was to be an instant each. ONE. They'd not have noticed it gone.
+- ▸ *He says:* You've seen the injury reports
+- ▸ *He says:* Who is the customer?
+- **The Master of Seconds**: ...I've seen the reports.
+- **The Master of Seconds**: Somebody who needed a place to send a thing. I lent him my line. I didn't ask what the thing was.
+- **The Master of Seconds**: I've seen the reports. Since.
+- **The Master of Seconds**: It's a CONTRACT. It's on the board. The board goes in the hammers at six.
+- ▸ *He says:* Not today
+- ▸ *He says:* Fold it, and put it in your coat
+- **Beren**: There's a hundred people up there who'd like to hear this. Don't stand still!
+- *The Master of Seconds locks his fist around the brake.*
+
+`90zz_c_crew.js:30 foAfter`
+
+- *The carriage takes it. It says something, in timber, and goes on taking it.*
+- *It comes down on nobody.*
+- *It comes down the instant nobody is holding it up.*
+- *Under the head there was a dent. It is exactly the shape of a workbench.*
+- **The Master of Seconds**: I've had that up since six this morning.
+- **The Master of Seconds**: You could have let it.
+- *The public lift arrives. It has never held this many people.*
+- **People of the Anvil Deeps**: TRY HIM!
+- **People of the Anvil Deeps**: He can make payroll FIRST.
+- **People of the Anvil Deeps**: ...And then try him.
+- **People of the Anvil Deeps**: Come on, sir. Upstairs. Mind the step. You had it put in.
+- *Behind the grate, something is still ticking. Not quite in time.*
+
+`90zz_d_wire.js:32 rvLoad`
+
+- **Inch** *(a note on screen)*: The plate. Under the last name. It's still hot.
+- **Inch** *(a note on screen)*: It goes tick, and then it goes tick at the wrong time.
+
+`90zz_d_wire.js:71 rvTry`
+
+- **The narrator**: You leave it as it was.
+- **Inch**: Two wires! One's the tower's. That one's asking him to sit. For the inspection.
+- **Inch**: And the other one's been dug. With CLAWS. So when it says down, it isn't him that goes down.
+- *It runs to the board. Nine tallies. Nine apprentices.*
+- **Inch**: And our bell at home keeps telling them he sat. Oh, I hate it. It's CLEVER.
+- **Inch** *(a note on screen)*: Names off. Then give it something else to push on.
+
+`90zz_d_wire.js:74 rvUnder`
+
+- *On the underside, almost worn away: a loaf, with a bite missing.*
+- *Tobin sits down on the floor.*
+- **Tobin**: That's mine.
+- **Tobin**: I stamp it in the bottoms of my tins. I've always... it's just a silly mark.
+- *This tongue is older than the town.*
+- **Tobin**: I didn't know what to put there.
+- **Inch**: That's off the bottom of Tobin's TINS.
+- *It is older than Tobin. It is older than tins.*
+- **Inch** *(a note on screen)*: The clerk upstairs has a pencil. Tobin should SEE this.
+
+`90zz_d_wire.js:75 rvOffRow`
+
+- **Inch** *(a note on screen)*: Nobody on it. Ha! Kneel THAT.
+
+`90zz_d_wire.js:79 rvGo`
+
+- **Inch** *(a note on screen)*: Get to the switch! Cut it when the anvil's got it. Not before!
+
+`90zz_d_wire.js:85 rvCut`
+
+- *The anvil has it. The wire back is open. Nobody answers.*
+- *They ask the anvil again. It is an anvil.*
+- *Then the whole weight turns round and goes home. Up the wire, up the tower, and out the other side.*
+- **Inch** *(a note on screen)*: The plate! Under the last name. It's kept his NUMBER.
+
+`90zz_d_wire.js:87 rvPlate`
+
+- *The iron under the list is still hot. It has kept the shape of the last man's number.*
+- *You lever it loose, and turn it face down.*
+- *The number goes dark. The anvil stays dented.*
+- *A long way away, something very old goes down on one knee.*
+- *His jaw hits black glass. A tooth breaks.*
+- *The metal is still cooling when a slit opens in it.*
+- *It passes over the others.*
+- *It passes over the board, and the wires, and the lights.*
+- *It stops on your bare hand.*
+- **Inch** *(a note on screen)*: Four what?
+- **Inch** *(a note on screen)*: ...I don't think he likes you.
+
+`90zz_d_wire.js:92 f`
+
+- **Inch** *(a note on screen)*: What's it all DO, though? Try the tongue first.
+
+`90zz_e_rest.js:10 berTalk`
+
+- **Beren**: Go on. I'll keep them off the stairs.
+- **Beren**: I've got a bag. Did you see? I've got a BAG.
+- **Beren**: Any feather. I don't mind which.
+- **Beren**: Listen. ...I've never heard it stopped.
+- **Beren**: I finished my time a year ago. I've been looking for a respectable reason to tell Mum I'd like to go outside.
+- ▸ *He says:* There's a cage going north
+- ▸ *He says:* They'll need you here
+- ▸ *He says:* Give me a minute
+- **Beren**: She's packed. She packed in the SPRING.
+- ▸ *He says:* What did she pack?
+- **Beren**: They will. Seven families, and nobody who knows which pipe is which. ...They will, won't they?
+- **Beren**: Then send me a feather. When you see one. I don't mind what it's off.
+
+`90zz_e_rest.js:19 hyBag`
+
+- *Shirts. A book of coastal birds. A drawing of a gull.*
+- *At the very bottom, a piece of bread, carefully wrapped. It is addressed to the gull.*
+- **Beren**: She thinks they'll be hungry.
+
+`90zz_e_rest.js:25 frTalk`
+
+- **?**: I put you down as pig iron. I hope that's all right.
+  - or: It's all weighed. Mind the edges. You're the edges.
+- **?**: It's stopped. The floor. Can I take these out of my ears?
+- ▸ *He says:* You can
+- **?**: Oh. ...Is that what I sound like?
+- ▸ *He says:* We're trying to get north
+- ▸ *He says:* Goodnight
+- **?**: North. There's a cage. I've a diagram.
+- ▸ *He says:* Show me
+
+`90zz_e_rest.js:27 hyClerk`
+
+- **The freight clerk**: The old cage line. It's been shuttered to passengers since the rockfall at Wolfgate.
+- *You reach for your pack.*
+- **The freight clerk**: Passengers.
+- **The freight clerk**: You lot have just bought a very large quantity of scrap.
+- **Inch** *(a note on screen)*: Beren's over there. Looking at us like a dog at a door.
+
+`90zz_e_rest.js:74 talk`
+
+- **?**: Something came up on the cage for you. It was round a loaf. We ate the loaf. I hope that's all right.
+- ▸ *He says:* Thank you
+- **?**: There's a bed in the middle house. You don't have to say anything about it.
+- ▸ *He says:* Why are there two handles?
+- ▸ *He says:* What do we owe you?
+- **?**: Smoke. You go out on your belly, and it's where your hand is. You don't have to be clever.
+- **?**: For what?
+- **?**: Soup?
+- ▸ *He says:* What do you need doing?
+- ▸ *He says:* Please
+- **?**: Nothing. We're all right.
+- ▸ *He says:* Nothing at all?
+- ▸ *He says:* Then soup, please
+- **?**: ...You could sit down? If that's a help?
+- **Inch** *(a note on screen)*: Nobody wants ANYTHING. Is it a trap?
+- **?**: There. Mind, it's hot. That's the only thing wrong with it.
+- **?**: That's your letter, isn't it? I've never had a letter. I've had a lot of notes.
+  - or: Nobody's asked me to carry anything. I don't know what to do with my arms.
+- ▸ *He says:* How is the bag?
+- ▸ *He says:* Sit down, Beren
+- **?**: I've looked in it eleven times. The bread's fine.
+
+`90zz_e_rest.js:88 hyChute`
+
+- **People of Hemmer's Rest**: That's not slag.
+- *A slip of brass comes spinning out of the chute. A claw has pressed four dents into it.*
+- *Under the fourth there is a strip of paper. You know the writing. It was on your parcel.*
+- *"I have the rest of your letter."*
+- **Inch**: He says FOUR like that. And then he writes THIS like that.
+
+`90zz_e_rest.js:90 hyWrap`
+
+- *It is a loaf wrapper. Tobin has drawn his mark, very large, and gone round part of it twice.*
+- *Inside the bite he has put one tooth. The rubbing had missed it.*
+- **Inch**: How does he KNOW that?
+
+`90zz_e_rest.js:92 hyCover`
+
+- *There is something on the cage for you. It is the inside cover of a book of coastal birds.*
+- *"Could you bring me a feather?"*
+
+`90zz_e_rest.js:121 hyBoard`
+
+- *You turn the strip of paper over. It has a postal seal. The date is from the last week of the old calendar.*
+- *The bag got wet, and the letter came apart at the fold. Half of it went north with an inspector. He was after the four.*
+- *The parcel waited at the station. Nobody ever called for it.*
+- *Inch reads the invitation again.*
+- **Inch**: He could be lying.
+- ▸ *He says:* Yes.
+- **Inch**: Are we going anyway?
+- ▸ *He says:* I'd quite like my sheep.
+- **Inch**: It's gone red.
+- **Inch** *(a note on screen)*: The far door's shut till midnight. They sent us back with the empties.
+- *You are weighed. Beren is weighed. The bag is weighed separately.*
+- *You are weighed, and labelled, and shut in.*
+- *North, through blue ice. An emergency lamp goes by, and lights something just above the roof.*
+- **The narrator**: It is over you now.
+- ▸ *He says:* Look up
+- ▸ *He says:* Keep your head down
+- **The narrator**: A shovel. Beautifully preserved.
+- ▸ *He says:* Breathe
+- **The narrator**: You have seen it before. You were on the other side.
+- **The narrator**: Six feet. Whoever it was had six feet to go.
+- ▸ *He says:* It is behind you
+- **The narrator**: It goes over. Whatever it was, it had a handle.
+- ▸ *He says:* Go on
+
 `95_input.js:48 catchWisp`
 
 - **Inch**: Got one! Poor thing. It's fine, Tinwhistle will let it go after. Probably.

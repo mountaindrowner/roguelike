@@ -14,7 +14,9 @@
     "kpletter",
     "kpreceipt",
     "lwletter",
-    "lngoddess"
+    "lngoddess",
+    "hyup",
+    "rvtongue"
    ],
    "story": [
     "narrator"
@@ -1142,7 +1144,9 @@
    "voiced": "yes",
    "voice": null,
    "ids": [
-    "beren"
+    "beren",
+    "fobe",
+    "hembe"
    ],
    "story": [
     "Beren"
@@ -1307,6 +1311,71 @@
    ],
    "story": [],
    "note": "Background: text."
+  },
+  {
+   "key": "master",
+   "name": "The Master of Seconds",
+   "role": "main",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "foms",
+    "mseconds"
+   ],
+   "story": [
+    "The Master of Seconds"
+   ],
+   "note": "Runs the forge in the Anvil Deeps, and sells the second stroke. Huge, one fist of iron, tidy about money. Not a shouter: he states prices. Returns in C17 and C18."
+  },
+  {
+   "key": "frclerk",
+   "name": "The freight clerk",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "frcl"
+   ],
+   "story": [
+    "The freight clerk"
+   ],
+   "note": "In a dressing gown, plugs in his ears for years. Has just heard his own voice. Precise, delighted by paperwork that saves people."
+  },
+  {
+   "key": "forgefolk",
+   "name": "People of the Anvil Deeps",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "foh1",
+    "foh2",
+    "focl",
+    "fow1",
+    "fow2",
+    "fow3",
+    "fow4",
+    "smmin1",
+    "smmin2",
+    "smmin3"
+   ],
+   "story": [],
+   "note": "Miners, handlers, the wages clerk, the crowd after its wages. Background: text."
+  },
+  {
+   "key": "hemmer",
+   "name": "People of Hemmer's Rest",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "hem1",
+    "hem2",
+    "hem3",
+    "hem4"
+   ],
+   "story": [],
+   "note": "They want nothing. Background: text. The child is never voiced."
   }
  ]
 }

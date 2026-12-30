@@ -145,3 +145,7 @@ Twenty-eight characters for the coast: Sella, Dema, the packet's crew, the potat
 ## C08 batch (30 Dec 2026)
 
 Twenty characters for the Western Stair and Hollowhearth: Beren, the girl's father, the grazer, three apprentices, four of the queue, the cook and a kitchen hand, the gauge hand (`attack` is the faint), the mother with the baby, the father, the boy at the tube (`attack` is the shout), the old man with the bird, the air clerk, the liftman and the laundry girl. **251 generations**, of 300 allowed. The stair, the city, every room and the attendant itself are our own 3D models.
+
+## C09 batch (30 Dec 2026)
+
+The Master of Seconds, made with the last of the month's generations, and three miners, two handlers, the wages clerk, the freight clerk, four of the crowd and four people of Hemmer's Rest. The mine's monsters are four of the finished ones that had not been used: gear-mite, wind-up soldier, pendulum automaton, cuckoo turret. **6 generations are left.** The mine, the forge, the receiver, the houses and the cage are our own 3D models.
