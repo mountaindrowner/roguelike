@@ -29,7 +29,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | Who | Part | Lines | Characters |
 |---|---|---:|---:|
 | Sister Ashlow | Companion | 38 | 2549 |
-| Sella | Companion | 39 | 1760 |
+| Sella | Companion | 40 | 1771 |
 | King Grubnose | Quest giver | 24 | 1661 |
 | Marigold | Vendor | 23 | 1527 |
 | Professor Tinwhistle | Companion | 8 | 1228 |
@@ -39,6 +39,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | Linn | Main | 20 | 898 |
 | Mother Rosecap | Quest giver | 8 | 831 |
 | Fennel the Trader | Vendor | 15 | 793 |
+| Beren | Companion | 14 | 733 |
 | Dema | Main | 13 | 547 |
 | Moss | Companion | 10 | 520 |
 | Old Dunnet | Quest giver | 13 | 510 |
@@ -46,19 +47,25 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | Sorrel | Vendor | 11 | 405 |
 | The sergeant | Quest giver | 10 | 342 |
 | The relieved captain | Quest giver | 5 | 330 |
+| The girl's father | Quest giver | 5 | 297 |
 | Lieutenant Snag | Boss | 7 | 283 |
 | The Bell Prior | Boss | 8 | 283 |
 | The Keeper of Replies | Quest giver | 7 | 277 |
 | A young clerk | Quest giver | 6 | 265 |
+| The father | Quest giver | 3 | 228 |
 | Quill | Quest giver | 3 | 226 |
 | The clerk | Quest giver | 4 | 217 |
 | A tired woman | Quest giver | 3 | 185 |
 | The near keeper | Quest giver | 8 | 183 |
+| The mother of the boy | Quest giver | 4 | 165 |
 | Baron Verek Mudgrin | Boss | 3 | 162 |
-| The mother of the boy | Quest giver | 3 | 158 |
 | The far keeper | Quest giver | 7 | 137 |
+| The air clerk | Quest giver | 2 | 107 |
 | The dispenser | Quest giver | 2 | 88 |
+| The mother | Quest giver | 1 | 52 |
+| The man at the forge | Antagonist | 3 | 48 |
 | The eye over the tower | Antagonist | 1 | 8 |
+| The cook of the pipe kitchen | Quest giver | 0 | 0 |
 
 ## 6. To decide: voiced or text
 

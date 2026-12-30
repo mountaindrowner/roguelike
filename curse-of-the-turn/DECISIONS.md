@@ -1051,3 +1051,18 @@ Code: `src/90zp_south.js` (name, gloves, freight sheet, landing, packet), `90zr_
 - **The tooth goes in a pocket** in the paper that held the gloves (`flags.tooth` 2). C08 has the father.
 - **A place may set its own floor of light, sea colour and zoom**: `cur.lum`, `cur.sea`, `GLM.wide` or `JX.hold`. Drawn back, the ground layer may be larger than the screen.
 - **One of Linn's six is on a maker's plate**, on the tow boat at Ferrymoor.
+
+## C08, The Western Stair (30 Dec 2026)
+
+- **Floors have real height.** A map may give `rise:(x,y)=>px` (`src/90bb_rise.js`). Models stand on it by themselves; `p.up` overrides. It holds in all four views.
+- **A place inside a mountain** sets `cur.deep`: one light, no day and night, everything seen, no moss or snow on the stone.
+- **A place built as one model** marks it `p.all` (never dropped, always drawn first) and big things in front of him `p.see` (they thin out).
+- **The breath comes by itself.** If he does nothing on the landing it still comes, and the apprentice still goes down.
+- **Two ways in, and the world keeps the time.** The gauge hand goes down 150 game minutes after he first reaches the city, wherever he is. By the ledge, in time, he catches them (`flags.gauge` `held`); otherwise `late`. By the kitchen there is a place to rest. `flags.behind` is `kitchen` or `lift`.
+- **The vent bells breathe one step in four** and glow the step before. A mistake costs a little and throws him back; it cannot kill.
+- **The attendant cannot be killed.** Its hit points are its arms. It stays where it last put something back, so the trick is to open the far end; the middle needs its arms off. Under its chest the weights go over him. Attack-only play loses.
+- **Every bell is also seen**: it swings, the wall shivers, dust comes down in rings, and the number is written.
+- **`flags.bellsWay`** is `bells` (seven names on the board) or `force` (seven chalk numbers, pending the hearing). The families are safe either way.
+- **The seven households**: Harrow, Pell, Vane, Dunmore, Ottery, Pell, Marlow. The two Pells are brother and sister and do not speak. They tap.
+- **They leave by themselves** (`flags.outT`). If he goes out into the square within an hour and a half he sees them go up; if not, they have gone.
+- **When a slow machine is given a smaller picture it is painted again at once.** Before, it went black for one frame, everywhere in the game.

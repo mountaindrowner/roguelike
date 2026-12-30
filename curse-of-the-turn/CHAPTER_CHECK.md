@@ -48,6 +48,10 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c07_abbey.js look\|up\|abbey\|share` | The Sunk Abbey and the three ways to spend nineteen bundles, with what each leaves behind. |
 | `tools/check/c07_glim.js play\|turn\|board [up\|abbey\|share]` | The ship on the sand, the Room of Replies, the light coming on, and the boat upriver. |
 | `tools/check/c07_mem.js stalk\|abbey\|glim\|friends\|phone [names]` | Saving in the middle of each scene, taking back a turn, friends who cannot fit in the boat, and every place on a phone. |
+| `tools/check/c08_stair.js up\|tooth\|breath\|slow [with\|stays\|later]` | Six days upriver, the landing, the tooth, the apprentice pulled clear, and doing nothing at all. |
+| `tools/check/c08_city.js map\|kitchen\|ledge [rash]\|late\|bells [mash]\|force\|out` | Hollowhearth: the public map, both ways in, the gauge in time and too late, the attendant beaten both ways and lost by attacking only, and the families going up. |
+| `tools/check/c08_mem.js fight\|rooms\|ledge\|fps\|phone\|side [names]`, `c08_turn.js` | Saving and taking back a turn, frame times, phones; the city from four sides. |
+| `tools/check/black.js [seconds] [name]` | Watches the picture during a fight for a black frame. |
 | `tools/check/c07_fps.js` | How long a frame takes in each new place, beside Tumbledown. |
 | `tools/check/knot_out.js gx\|pen [lose\|back\|gone\|net\|hang]`, `knot_real.js gx\|pen desk\|phone play\|wear\|save` | Out of the first Knot and round the places by it, drawn by the graphics chip (the other tests use the pen): with the chip taken away, pictures that never arrive, every armour and job, and from the save. |
 | `tools/check/phone_side.js` | Phones held sideways and upright: no button on top of another, none cut off, walking and fighting. |
@@ -185,3 +189,20 @@ Every beat of C07.1 to C07.5 in `STORY.md` was looked for in the build. There bu
 Played: every script in the table for C07; saving and loading in the middle of the stalker, the arrival at the abbey, the choice, the after-scene, the Room of Replies and the ship's door; taking back a turn in the boat fight gives back exactly the turn before; two friends in the party. Seen on a desktop, on a phone, and from four sides. Then at least one check from each earlier chapter that was touched, because the camera and the evening light were touched: the Hollow, C01's thief, the end of C04, Lantern Night, the well, Hushpine, Frostbell, his name, every seller, the turning view, the fight rules. `decorAudit()` 0 unruled and no violations. No page errors.
 
 Not done by real keys: the whole of C07 in one sitting. Each part starts where the last one ends. Nobody in the chapter has a recorded voice yet.
+
+### C08, The Western Stair (30 Dec 2026)
+
+Every beat of C08.1 and C08.2 is there. Different on purpose: the three groups of bells are two, three and two.
+
+| Found | Fixed |
+|---|---|
+| The picture went black for one frame when a slow machine was given a smaller one. In every place, not only here. | Painted again at once. |
+| The city vanished from two of the four sides. | A place built as one model is never dropped and is drawn first. |
+| The attendant could close a line in the instant it had heard it. | Heard is heard. |
+| Its strikes left no turn free, so it could not be beaten by anybody careful. | Each strike has a rhythm, and close in under it the weights miss. |
+| The meeting behind the wall did not start for somebody loaded back into the middle of it. | It starts whenever he is in the room and it has not been had. |
+| A helpful word meant for the fight could turn up after it. | Only while it lasts. |
+
+Played: every script in the table for C08. Seen on a desktop and on a phone held both ways; the city from four sides. Saving in the middle of the meeting, the ledge and the fight; taking back a turn in the fight gives back exactly the turn before. Frame time in every new place is level with Tumbledown or better. `decorAudit()` 0 unruled and no violations in the city and the air station. No page errors. Earlier checks run again: the turning view, the fight rules, the end of C04, Frostbell, Ferrymoor, the Lost Glimmer, and the picture lost for good.
+
+Not done by real keys: the whole of C08 in one sitting. Nobody in the chapter has a recorded voice yet.

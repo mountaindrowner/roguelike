@@ -72,7 +72,8 @@ INDOOR.hhrooms={rugs:[[12,4,5,3,'#6a4038','#b08a68'],[4,4,3,2,'#40586a','#8aa4ae
 function hhRoomSet(){avPut('hhdoorin',2,2,{dx:12,fy:1.3});avPut('hhoven',8,2,{fy:2.3});avPut('hhtube',12,2,{fy:1.3});avPut('hhshelf',18,2,{dx:12,fy:1.4});avPut('hhladder',23,2,{fy:1.3});avPut('hhladder',22,8,{v:1,fy:7.2,as:'hhduct2'});
  for(const[x,y,v]of[[5,4,0],[16,4,2],[20,4,3],[4,7,4],[9,7,5],[17,7,6]]){const p=avPut('hhcurt',x,y,{v,fy:y-.6,as:'hhcurt'});p.see=1}[[1,6,0],[6,6,1],[18,6,2],[21,6,0]].forEach(([x,y,v])=>avPut('hhcot',x,y,{v,dx:12,fy:y+.3}));if(!flags.c8end)avPut('hhcrib',14,3,{dx:8});
  c6Cold('hhrooms',[[7,3,50,14,130,[1,.76,.48]],[13,4,70,10,150,[1,.8,.54]],[19,4,56,10,120,[1,.74,.46]],[23,3,30,8,70,[1,.7,.4]],[3,6,50,8,100,[.8,.58,.4]],[20,7,50,8,100,[.8,.58,.4]],[12,7,60,0,130,[.7,.56,.44]]]);
- if(state==='title')return;if(!flags.rings)later(.7,hhMeet)}
+ HHM.t=.7}
+const HHM={t:0};C6.fr.push(dt=>{if(!cur||cur.id!=='hhrooms'||flags.rings||state!=='play'||cutscene||dlg||fadeT>0)return;if((HHM.t-=dt)<0){HHM.t=1;hhMeet()}});// not on a one-time call: he may have been loaded back into the middle of it
 for(const id of['hhkitch','hhrooms']){C3MAPS.add(id);TONE[id]=id==='hhkitch'?.7:.8;OST_PLACE[id]='town'}
 // ---------- the ledge under the vent bells ----------
 const HLG=132,LGY=11,LG={b:[0,0,0,0],n:0,hot:0};const LGX=[9,14,19,24],lgOff=[0,1,2,3];

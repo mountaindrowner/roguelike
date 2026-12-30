@@ -2476,6 +2476,246 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **People of the coast**: Mind the ore.
 - **Inch**: I miss her already. Don't tell her.
 
+`90zv_stair.js:145 avUp`
+
+- *The first day, people sell hot mussels over the rail.*
+- *By the third, the banks are too high to see the houses.*
+- *By the sixth, the river has a ceiling. The crew take the mast down without interrupting a game of cards.*
+- *An ore barge comes out of the dark, loaded. It leaves a ridge of water along one wall.*
+- *Sella follows the swell back, into a passage as wide as the boat.*
+- *The pilot follows the swell back, into a passage as wide as the boat.*
+- **Sella**: Breathe in.
+- **The mother of the boy**: Elbows.
+- **People of the coast**: Arms in.
+
+`90zv_stair.js:155 talk`
+
+- **?**: In. In. It leaves whether you've got your good tongs or not.
+- *She finishes a step, thinks about it, and does the next.*
+- ▸ *He says:* Scratch behind a slate
+- ▸ *He says:* Leave her to it
+- *A noise like a millstone, being pleased.*
+
+`90zv_stair.js:161`
+
+- **?**: Six hundred steps. They tell you six hundred at the top.
+- **?**: I got in this line for bread.
+- **?**: I brought it for the drips. It hasn't dripped yet. I live in hope.
+- **?**: One does not sit on the stair. It goes up one's coat.
+- **?**: I was behind a man with a goat. Then there was no man.
+- **?**: It'll be a scarf by the top.
+- **?**: Mam's got a line across Seventh and it's MY turn on the pegs.
+- **?**: I'm not pushing in. I live here.
+- **?**: Flour, up. Always up. Nobody's ever asked me to carry flour down.
+- **?**: Is she still licking it?
+- **?**: After you. No. After me, I think.
+- **?**: They have a list at the top. They also have a list of the lists.
+- **?**: I've tied it to something. I hope it was ours.
+- **?**: Go up. I'll make friends with whoever does the tides in here.
+
+`90zv_stair.js:165 talk`
+
+- **?**: Six days. Bring a book.
+
+`90zv_stair.js:174 avTooth`
+
+- *He is weighing a truck of ore. He does not take his eyes off the needle.*
+- ▸ *He says:* Hold out the folded paper.
+- ▸ *He says:* Leave him to it.
+- **?**: Scale's shut to... Is that from Bly?
+- ▸ *He says:* Continue
+
+`90zv_stair.js:175 avTooth2`
+
+- **The girl's father**: That's the fourth. She's charging me one each.
+- **The girl's father**: I've seen how many are in a grown person. I'm starting to worry.
+- *He folds a tiny paper envelope around a coin.*
+- **The girl's father**: Tell her the rate's the rate.
+- **The girl's father**: They've sent her on? To the sea? She's never been in a bed that didn't move.
+- *He calls across to the next shift, and the one after that. Two men hold up a thumb.*
+- **The girl's father**: That's two shifts for a bunk on the hospital barge. I'll tell her you kept it dry.
+- **Inch**: I've got it! I've had it the whole time. I've been very careful. It's only a bit warm.
+
+`90zv_stair.js:178 avFatherLater`
+
+- **?**: There's a penny in the post to her. There's always a penny in the post to her.
+  - or: My barge is the one after the children's. I've packed. It took a minute.
+  - or: Two shifts. I'd have given them ten.
+
+`90zv_stair.js:184 avBreath`
+
+- *That deep breath again. This time you are looking at the tags.*
+- *One of them is turning red. He is standing on a plank.*
+- ▸ *He says:* Pull him off it.
+- ▸ *He says:* Look at the tag.
+- *You have him by the apron before his knee goes.*
+- *His knee goes down, and the plank goes with it. You get him by the apron.*
+
+`90zv_stair.js:189 avBlow`
+
+- **Beren**: Twice. It's only ever once.
+- **Beren**: Right. In the boat. All of you. Now.
+
+`90zv_stair.js:195 avChest`
+
+- *They stay put.*
+- **Beren**: They're mine till the coast. I finished a year ago. I never really left.
+- *He has a small brass tube to his ear. He is not listening to you.*
+- **Beren**: That's not the pipes.
+
+`90zv_stair.js:202 avTube`
+
+- **?**: Put your ear to that. Tell me I've got it wrong.
+- ▸ *He says:* Take the tube.
+- ▸ *He says:* In a moment.
+- *It is warm from his ear.*
+- ▸ *He says:* Continue
+
+`90zv_stair.js:204 avEar`
+
+- *A baby has been crying for several minutes, behind a wall marked EMPTY STORAGE.*
+- **Beren**: It was a bakery. I used to put my hand through the flour hatch, for the burned ends.
+- **Beren**: There's a map at the air station, up top. If anybody's in there, it'll have to say so.
+
+`90zv_stair.js:217`
+
+- **People of the Western Stair**: Is that somebody's baby?
+- **People of the Western Stair**: Mind the flour. It's all I've got.
+- **People of the Western Stair**: She's done another step.
+- **People of the Western Stair**: They're MY tongs.
+- **People of the Western Stair**: Which one of you is last?
+- **People of the Western Stair**: She does a proper job.
+- **People of the Western Stair**: I LIVE here.
+
+`90zx_behind.js:89 lgBeat`
+
+- **Inch** *(a note on screen)*: They glow first. Go under one the step after it breathes.
+
+`90zx_behind.js:97 talk`
+
+- **?**: They've just rung up. Somebody's sat down on the job, down there. All the way down.
+  - or: Up, down. It's a living. It's about half a living.
+  - or: Mind the bells on the ledge. They breathe out. You'll want to be somewhere else.
+- **?**: I said. I said somebody ought to relieve them.
+  - or: There's one body on the gauge, since six. Nobody's been down to relieve them.
+- **?**: I wash seven plates that don't exist. Every night. Beautifully clean.
+  - or: Storage. That's storage. We just feed it.
+- **?**: After you. I don't fit like I did.
+  - or: It was lower. I was lower.
+- **?**: I can still hear them. Can you? Seven.
+  - or: One's the Harrows. Two's the Pells. We're four. I know everybody.
+- **?**: We're packing. It took seven minutes, for seven households. I'm not proud of that.
+  - or: There's a stone thing up there minds the valves. It puts back whatever's written. We're not written.
+- **?**: He'll shout them down the pipe. You send them where people can hear. Go on, I'll be behind you.
+  - or: That was the oven. That was MY oven.
+
+`90zx_behind.js:110 hhCook`
+
+- **?**: Seven for the high level tonight. I've put it on the board. Out loud.
+  - or: Sit by the pipes if you're tired. Everybody does. I pretend not to see.
+- **?**: If it's about the smell, it's meant to.
+- ▸ *He says:* What's behind that hatch?
+- ▸ *He says:* Goodbye
+- **?**: Storage. It's on the map.
+- **?**: BEREN. Hands where I can see them.
+- **Beren**: I'm twenty-two.
+- **?**: And the tin's empty, before you look. The burned ends go through there now.
+- ▸ *He says:* Through where?
+- *She looks at the hatch, and then at seven plates, drying.*
+- **?**: Nobody's ever sent one back dirty. Go on. Mind the paint.
+
+`90zx_behind.js:116 lgHand`
+
+- **?**: It's come down. Seven, exactly. I've written it in ink.
+  - or: It reads seven too many. Every morning. They told me my gauge was broken.
+- **?**: I'm all right. I only went for a minute. It was quite nice.
+- *Their eyes are shut. They are still holding the wheel.*
+
+`90zx_behind.js:120 lgHold`
+
+- *You get a shoulder under them before their knees go.*
+- **The gauge hand**: I'm not to leave it. It's been going up since six.
+- **The gauge hand**: It reads seven too many. It always has. They told me my gauge was broken.
+
+`90zx_behind.js:122`
+
+- **Inch** *(a note on screen)*: There are stars on the bottom of that house.
+
+`90zx_behind.js:138 hhMeet`
+
+- *The baby is asleep. Her brother is crying for her, into a brass tube.*
+- **The mother**: They're not from the air office. You can stop, love.
+- **The boy at the tube**: It's the only thing that gets an answer.
+- **Beren**: How long did you have to do that?
+- *The boy points up.*
+- **The boy at the tube**: That's where the end of the tube used to be. Dad keeps moving it up.
+- **The father**: Seven households. We pay for our air. It goes to the forge.
+- **The father**: The law says you can't shut a household's shaft. So they wrote down that there aren't any.
+- **Beren**: There's a regulator upstairs. Anybody can open it.
+- **The father**: And a thing made of stone that shuts it again. It puts back whatever's written.
+- **The boy at the tube**: I could shout. I know everybody's number.
+- **Beren**: Down the pipes. And we ring them on the public side, where they'll have to hear it.
+
+`90zy_golem.js:52 gmSet`
+
+- **Inch** *(a note on screen)*: Seven new names. Nobody has rubbed them out.
+  - or: Seven chalk numbers. PENDING THE HEARING.
+
+`90zy_golem.js:57 talk`
+
+- **?**: Number, please.
+- ▸ *He says:* Who is behind EMPTY STORAGE?
+- ▸ *He says:* No number
+- **?**: Storage. It's empty. It says so on the door, and the door says so on the map.
+- **?**: It was between eighteen and nineteen. I'd know the smell. Go on, read it.
+- **?**: Open one and it'll come and shut it. Then it stands there, very pleased.
+- ▸ *He says:* And the big lever?
+- ▸ *He says:* Right
+- **?**: The reset arm. Hold that down and they can do the rest from their side. But they'd only be numbers.
+
+`90zy_golem.js:65 gmRead`
+
+- *Eighteen. A wall. Nineteen.*
+- *Sixteen, seventeen, eighteen. Then a wall. Then nineteen.*
+- *It is a very thick wall. Whoever drew it took a lot of trouble over the shading.*
+- **Beren**: I've had my arm in that wall. Up to the shoulder.
+- **Beren**: The hatch comes out in the pipe kitchen. Or there's the lower lift, if you don't mind the bells.
+
+`90zy_golem.js:88 gmStart`
+
+- **Inch** *(a note on screen)*: It's slow. Open one end, let it come, then run for the other.
+
+`90zy_golem.js:100 gmAi`
+
+- **Inch** *(a note on screen)*: It'll shut that next turn. Break its arms first, if you can.
+- **Inch** *(a note on screen)*: That whole row. Step up or down.
+
+`90zy_golem.js:115 gmWin`
+
+- *Seven bells. The attendant lets go of the valves. It rolls to the middle, and stands in front of them with its arms up.*
+- *On the board, seven brass strips click over, one after another.*
+- **The air clerk**: They've got names. It's given them their names back.
+- *The bypass opens with a sigh that everybody in the city can feel in their teeth.*
+- **The air clerk**: I can't put names. It never heard any. I can put chalk.
+- *One to seven. PENDING THE HEARING.*
+- *Far below, the forge loses its draught. Every lamp in the room leans over.*
+- **The man at the forge**: Who has my air?
+- **The man beside him**: It's gone back to the rooms, sir.
+- **The man at the forge**: Then open the emergency draw.
+- **The man beside him**: That takes it from the nearest room with anyone in it.
+- **The man at the forge**: Yes.
+- *Beren is already putting his coat on.*
+- **Beren**: He's done that before.
+- **Beren**: I'll get them up top, all seven. Then I'm going down there.
+
+`90zy_golem.js:128 hhOut`
+
+- **Inch** *(a note on screen)*: All seven. And a birdcage.
+
+`90zy_golem.js:130 MAPS.hhrooms.onLoad`
+
+- **Inch** *(a note on screen)*: It's empty storage. It finally is.
+
 `95_input.js:48 catchWisp`
 
 - **Inch**: Got one! Poor thing. It's fine, Tinwhistle will let it go after. Probably.

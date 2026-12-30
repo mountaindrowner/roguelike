@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (811)
+## What he sees when he looks at things (935)
 
 
 ### `55_act.js`
@@ -946,7 +946,143 @@ None of this is voiced.
 - **An Anchor**: It held. Everything else went.
 - **A Tide Stake**: Weed, up to about your neck.
 
-## The journal (107)
+### `90zv_stair.js`
+
+- **exit**: Beren has stopped, halfway up. He is listening to a wall.
+- **exit**: The queue would like you to know it is a queue.
+- I am never doing that backwards.
+- Mind the edge. It's wet, and then it isn't there.
+- The weighbridge man
+- I'm going to the coast. I'm going to see a whale.
+- Is that a real sword?
+- He won't let me take the big hammer.
+- Beren says it's only till the hearing.
+- I left my other gloves.
+- Forty sacks. The rope looked at me, and went.
+- It went down three hundred steps. It was beautiful, for about a second.
+- She's been at it since yesterday. She does a proper job.
+- A slate-backed grazer
+- A lady with an umbrella
+- A laundry girl
+- I go down when I'm full. Don't rush them. They're children.
+- High water's at nine. There's no moon. Ask me how.
+- Take me back down to Ferrymoor.
+- Twice?
+- My tongs!
+- My OTHER tongs!
+- The HAMMER.
+- Bye, Beren! I'm going to see a WHALE!
+- **The Weighbridge**: Nothing goes up the mountain or down it without being written in that man's hand.
+- **Split Flour**: What was saved. It is not much.
+- **A Tool Chest**: Six names burned into the lid. None of them can shut it.
+- **The Towboard**: One plank, wet.
+
+### `90zw_hearth.js`
+
+- **exit**: Rope across it, and a card: WASHING. NOT TODAY.
+
+### `90zx_behind.js`
+
+- **exit**: Painted shut. Somebody has written STORAGE on it, and somebody has wiped it off.
+- Shut it! You're letting the soup out!
+- **exit**: A plate, and no handle on this side. Nothing on it says what it is.
+- Blues on the low line. Whites where the drip isn't.
+- If you drop a sock off here it's the lake's. That's the rule.
+- Habit, dear. It only rains underneath.
+- Look up. The little ones' floor. Somebody was very patient with a brush.
+- A kitchen hand
+- Burned ends, two a penny. The good ones are spoken for.
+- He counts them back in. Not the bread. The plates.
+- The gauge hand
+- She sleeps through anything. She was born under a forge.
+- You came in by a wall. You can sit down.
+- An old man with a bird
+- She sings when the air's bad. I wish she'd learn another one.
+- I'm number two. My sister's number six. We don't speak. We tap.
+- You snore in time with the pipes.
+- **The Nursery**: Over your head, on four chains. There is something on the bottom of it.
+- Somebody has painted the underside of the nursery floor to look like a night sky.
+- They ran out of white near the edge, and went on without it.
+- The pipes tick. Somebody puts a coat over you.
+- **Sleep an hour**: It is somebody's place.
+- **A Settle by the Pipes**: Warm right through.
+- **A Settle by the Pipes**: There is a coat on it, saving it for somebody.
+- **The Flour Hatch**: Open. It is just wide enough, if you were nine.
+- **The Flour Hatch**: Painted shut, more than once.
+- **The Range**: Six pots. It has not been out in forty years.
+- **Hot Pipes**: AIR, says one. It is hotter than the soup.
+- **The Long Table**: Set for the shift. And seven plates, set apart.
+- **Flour**: Handled with great respect, since yesterday.
+- **The Old Oven**: Swept out. Two children sleep in it.
+- **The Speaking Tube**: Brass, worn bright at the height of a small mouth.
+- **A Painted Door**: EMPTY STORAGE, on the other side. On this side somebody has drawn a family.
+- **Receipts**: Air, seven households, paid. Air, seven households, paid.
+- **A Blanket on a Line**: A front door, with a number on it.
+- **A Cot**: Made. Tight enough to bounce a coin.
+- **A Crib**: Asleep. Still.
+- **The Pressure Gauge**: Seven over, and written down as seven.
+- **The Pressure Gauge**: It reads seven more than it ought to.
+- **The Lower Lift**: A cage, and a great deal of nothing.
+- **A Bread Barrow**: Still warm.
+- **A Basket of Washing**: Socks. None of them know each other.
+- **A Vent Bell**: It breathes out, one step in four. It glows first.
+
+### `90zy_golem.js`
+
+- The boy, in the pipe
+- The air clerk
+- It does that. It puts things back.
+- Air, for a moment.
+- I'm on my break!
+- I'm on the pipe! Open one and I'll shout!
+- It shut it! It stays where it shut the last one, look!
+- It HEARD us! It's stopping by them!
+- Hold it! Dad's got the bypass! It's stiff!
+- No arms! It can't shut anything! Quick, OUR one!
+- **The Public Shaft Map**: Every shaft in the upper city, with its number.
+- **The Station Board**: Harrow, Pell, Vane, Dunmore, Ottery, Pell, Marlow. New brass.
+- **The Station Board**: 1 2 3 4 5 6 7, in chalk. PENDING THE HEARING.
+- **The Station Board**: Two columns of names. The third has seven empty places, and somebody has polished them.
+- **Hold it down**: Hold it for whom?
+- **The Reset Arm**: Stand by it and Wait. {GM.hold} of {GMHOLD}. It keeps what you have done.
+- **The Reset Arm**: Down, and wired there.
+- **The Reset Arm**: HOLD FOR MANUAL. Nobody has, for years.
+- **The Counter**: NUMBERS ONLY. A pen on a chain, and no ink.
+- **A Bench**: For people waiting to be told.
+- **The Manifold**: Seven bells, for seven lines that are not on the board.
+- **The Attendant**: It is standing in front of the bells with its arms up. Nobody is getting past it.
+- **The Attendant**: It is still trying the arm, now and then.
+- **The Attendant**: Stone, on a rail, with a bell for a head. It is looking at the valves.
+- **Open it**: It is open.
+- Open, and it will stay open.
+- Open. It is answering.
+- Shut. The setting is stamped on it: 0.
+- Lines One and Two
+- Lines Three, Four and Five
+- Lines Six and Seven
+- Harrow.
+- Pell.
+- Vane.
+- Dunmore.
+- Ottery.
+- Marlow.
+- It has not rung in years. Somebody has been dusting it.
+- Number seven's gran
+- Somebody from number five
+- Somebody from number three
+- Mind your backs.
+- I've got my own chair, thank you.
+- She's still asleep. Can you believe it?
+- We're going to be upstairs. UPSTAIRS.
+- She's stopped singing. That's good. That's very good.
+- Which way is up?
+- I left the kettle.
+- The air station
+- The shaft map
+- The pipe kitchen, or the lower lift
+- Up, behind the wall
+
+## The journal (121)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -1096,9 +1232,32 @@ None of this is voiced.
 - Look at the register, then back over the sand.
 - The tide is out. Go with Inch, over the sand.
 - The tide will wait. Go aboard.
-- The river goes up from here. (The next chapter is still being written.)
+- The river goes up from here.
 
-## Cards: the big words across the screen (103)
+### `90zv_stair.js`
+
+- Six days upriver. Go aboard at the quay.
+- The folded paper is for the man at the weighbridge.
+- The apprentices are loading for the coast. Look at their tags.
+- Beren has found something to listen to, halfway up.
+- Up the Stair, to Hollowhearth. Find the way behind that wall.
+- Seven households. Find who is answering the tube.
+- The public regulator shuts every valve it did not write down.
+- See them up to the high level.
+- Down, to the forge. (The next chapter is still being written.)
+
+### `90zx_behind.js`
+
+- Up to Hollowhearth. The public map will say who is behind that wall.
+- In by the kitchen's flour hatch, or along the ledge under the vent bells.
+
+### `90zy_golem.js`
+
+- I read them out every hour. Harrow. Pell. Vane. It isn't policy. I just do it.
+- Seven, in chalk. There'll be a hearing. I've hidden the sponge.
+- If somebody opened a valve I'd have to write it down. I'm out of ink. I've checked twice.
+
+## Cards: the big words across the screen (109)
 
 
 ### `30_world.js`
@@ -1282,7 +1441,16 @@ None of this is voiced.
 - THE REED STALKER
 - It wades where the boats go
 
-## Notes and refusals: the small words the game says (253)
+### `90zy_golem.js`
+
+- THE ATTENDANT
+- It puts back whatever was written
+- ONE AND TWO
+- THREE, FOUR AND FIVE
+- SIX AND SEVEN
+- It has heard them. Now it protects them.
+
+## Notes and refusals: the small words the game says (270)
 
 
 ### `40_time.js`
@@ -1662,7 +1830,33 @@ None of this is voiced.
 ### `90zu_glimmer.js`
 
 - **REMEMBERED**: One hammer stroke. A foundry, up the river.
-- **TO BE CONTINUED**: The Western Stair is still being written.
+
+### `90zv_stair.js`
+
+- standing
+
+### `90zx_behind.js`
+
+- THE BELL!
+
+### `90zy_golem.js`
+
+- ONE!
+- TWO!
+- THREE!
+- FOUR!
+- FIVE!
+- SIX!
+- SEVEN!
+- PUT BACK
+- {GM.hold} OF {GMHOLD}
+- THE COUNTERWEIGHTS!
+- NEW ARMS
+- IT REACHES!
+- THE WEIGHT!
+- miss
+- only stone
+- ARMS OFF
 
 ### `95_input.js`
 
@@ -1670,7 +1864,7 @@ None of this is voiced.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (163)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (164)
 
 
 ### `20_data.js`
@@ -1865,3 +2059,7 @@ None of this is voiced.
 ### `90zs_reeds.js`
 
 - **A Reed Stalker**: It stands so still that things nest in it. From behind it is all reeds. It has to come alongside before there is anything to hit.
+
+### `90zy_golem.js`
+
+- **The Attendant**: THE ATTENDANT. It puts back whatever was written. Nobody wrote seven households, so it puts back nobody.

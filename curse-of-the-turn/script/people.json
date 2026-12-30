@@ -1134,6 +1134,179 @@
    ],
    "story": [],
    "note": "Pilots, sailors, lampfolk. Background: text."
+  },
+  {
+   "key": "beren",
+   "name": "Beren",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "beren"
+   ],
+   "story": [
+    "Beren"
+   ],
+   "note": "Twenty-two, foundry apprentice who got out. Herds the others onto a barge. A Deepholds voice, quick, always half way out of the door."
+  },
+  {
+   "key": "avfather",
+   "name": "The girl's father",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "avfather"
+   ],
+   "story": [],
+   "note": "Works the weighbridge on the Western Stair. Gets the tooth."
+  },
+  {
+   "key": "hhair1",
+   "name": "The air clerk",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "hhair1"
+   ],
+   "story": [],
+   "note": "Keeps the counter in the public air station. Dry, frightened, on the right side by the end."
+  },
+  {
+   "key": "hhmum",
+   "name": "The mother",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "hhmum"
+   ],
+   "story": [],
+   "note": "Household four. A baby asleep on her shoulder, so never loud."
+  },
+  {
+   "key": "hhdad",
+   "name": "The father",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "hhdad"
+   ],
+   "story": [],
+   "note": "Household four. Has moved the end of the air pipe twice."
+  },
+  {
+   "key": "hhboy",
+   "name": "The boy at the tube",
+   "role": "quest",
+   "voiced": "blocked",
+   "voice": null,
+   "ids": [
+    "hhboy"
+   ],
+   "story": [
+    "the boy"
+   ],
+   "note": "A child: text. He shouts the numbers down the pipes."
+  },
+  {
+   "key": "hhvoice",
+   "name": "The man at the forge",
+   "role": "antagonist",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "hhvoice"
+   ],
+   "story": [],
+   "note": "Heard up a brass pipe from a long way down. Never raises it. He says yes, and that is the whole of it. Seen in C09."
+  },
+  {
+   "key": "hhvoice2",
+   "name": "The man beside him",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "hhvoice2"
+   ],
+   "story": [],
+   "note": "Answers him. Text."
+  },
+  {
+   "key": "hhgw",
+   "name": "The gauge hand",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "hhgw"
+   ],
+   "story": [],
+   "note": "At the pressure gauge since six. Text."
+  },
+  {
+   "key": "hhcook",
+   "name": "The cook of the pipe kitchen",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "hhcook"
+   ],
+   "story": [],
+   "note": "Knows Beren's hands. Knows the plates."
+  },
+  {
+   "key": "avfolk",
+   "name": "People of the Western Stair",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "avap1",
+    "avap0",
+    "avap2",
+    "avflour",
+    "avq0",
+    "avq1",
+    "avq2",
+    "avq3",
+    "avq4",
+    "avq5",
+    "avgraz",
+    "avsella",
+    "avmum",
+    "avpub"
+   ],
+   "story": [],
+   "note": "The queue and the apprentices. Background: text."
+  },
+  {
+   "key": "hhfolk",
+   "name": "People of Hollowhearth",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "hhpeg",
+    "hhlman",
+    "hhumb",
+    "hhpot",
+    "hhhand",
+    "hhgran",
+    "hhout0",
+    "hhout1",
+    "hhout2",
+    "hhout3",
+    "hhout4",
+    "hhout5",
+    "hhout6"
+   ],
+   "story": [],
+   "note": "Background: text."
   }
  ]
 }

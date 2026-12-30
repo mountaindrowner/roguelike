@@ -8,20 +8,22 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 | Who | Part | Voiced | Voice | Lines | Characters | Where | Note |
 |---|---|---|---|---:|---:|---|---|
-| The narrator | Narration | yes | `narr` (chosen) | 310 | 19072 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
+| The narrator | Narration | yes | `narr` (chosen) | 343 | 21039 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
 | Nell | Main | yes | `nell` (chosen) | 69 | 3688 | hall, town, rowcross, nellhouse |  |
 | Linn | Main | yes | **none yet** | 20 | 898 | frostbell, landing | The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself. |
 | Dema | Main | yes | **none yet** | 13 | 547 |  | Fifties. Taught Sella to steer, and to lie with lights. Tired, exact, never asks to be forgiven. |
-| Inch | Companion | yes | `inch` (chosen) | 135 | 7137 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
-| Sella | Companion | yes | **none yet** | 39 | 1760 |  | Twenty or so, a pilot. Quick, dry, half a joke ahead of what she feels. Joins in C07. |
+| Inch | Companion | yes | `inch` (chosen) | 145 | 7622 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
+| Sella | Companion | yes | **none yet** | 40 | 1771 |  | Twenty or so, a pilot. Quick, dry, half a joke ahead of what she feels. Joins in C07. |
 | Sister Ashlow | Companion | yes | **none yet** | 38 | 2549 | grove, ashhouse, town |  |
 | Tobin | Companion | yes | **none yet** | 25 | 1221 | town, tobinshop |  |
 | Grell | Companion | yes | **none yet** | 21 | 1102 | keep, toll, town |  |
+| Beren | Companion | yes | **none yet** | 14 | 733 |  | Twenty-two, foundry apprentice who got out. Herds the others onto a barge. A Deepholds voice, quick, always half way out of the door. |
 | Moss | Companion | yes | **none yet** | 10 | 520 | capwood, roots |  |
 | Professor Tinwhistle | Companion | yes | **none yet** | 8 | 1228 | inn |  |
 | Whoever holds the scenery | Companion | yes, in the companion's voice |  | 3 | 137 | town | Tobin, Ashlow or Grell, each with one line. Recorded in that companion's voice. |
 | ??? (the man in the hood) | Antagonist | yes, recorded |  | 11 | 439 |  | The prologue. All eleven lines are recorded already (voice/q01.mp3 to q11.mp3, the ElevenLabs voice "??? (Curse of the Turn)") and played by the prologue's own player. |
+| The man at the forge | Antagonist | yes | **none yet** | 3 | 48 |  | Heard up a brass pipe from a long way down. Never raises it. He says yes, and that is the whole of it. Seen in C09. |
 | The eye over the tower | Antagonist | yes | **none yet** | 1 | 8 |  | One word in Act I, "...TICK.". Unnamed and faceless there by decision. An antagonist, so voiced: his voice is designed when he talks, in C07, and the one word is recorded then. |
 | The Bell Prior | Boss | yes | **none yet** | 8 | 283 | frostbell | Old, certain, has counted the same nine people every minute for 240 years. |
 | Lieutenant Snag | Boss | yes | **none yet** | 7 | 283 |  |  |
@@ -50,19 +52,26 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | A young clerk | Quest giver | yes | **none yet** | 6 | 265 | replies | Glimmerhold. Bright, careful, breaks a rule in pencil. |
 | The relieved captain | Quest giver | yes | **none yet** | 5 | 330 | keep |  |
 | The girl on the cart | Quest giver | text (a child) |  | 5 | 190 |  | A child: text. |
+| The girl's father | Quest giver | yes | **none yet** | 5 | 297 |  | Works the weighbridge on the Western Stair. Gets the tooth. |
 | The clerk | Quest giver | yes | **none yet** | 4 | 217 |  | At the toll. He has the release, and comes back in C13. |
+| The mother of the boy | Quest giver | yes | **none yet** | 4 | 165 |  | An ore tender pilot. Takes him upriver if Sella stays. |
 | A tired woman | Quest giver | yes | **none yet** | 3 | 185 | hall |  |
 | Quill | Quest giver | yes | **none yet** | 3 | 226 | inn | Two lines now. STORY.md gives Quill work to hand out from C12, so a quest giver: voiced, and the voice is designed then. |
-| The mother of the boy | Quest giver | yes | **none yet** | 3 | 158 |  | An ore tender pilot. Takes him upriver if Sella stays. |
+| The father | Quest giver | yes | **none yet** | 3 | 228 |  | Household four. Has moved the end of the air pipe twice. |
+| The boy at the tube | Quest giver | text (a child) |  | 3 | 149 |  | A child: text. He shouts the numbers down the pipes. |
 | The dispenser | Quest giver | yes | **none yet** | 2 | 88 |  | Counts out what there is. Not unkind. |
 | A girl with a spoon | Quest giver | text (a child) |  | 2 | 101 |  | A child: text. Her tooth goes to her father in C08. |
+| The air clerk | Quest giver | yes | **none yet** | 2 | 107 |  | Keeps the counter in the public air station. Dry, frightened, on the right side by the end. |
+| The mother | Quest giver | yes | **none yet** | 1 | 52 |  | Household four. A baby asleep on her shoulder, so never loud. |
+| The cook of the pipe kitchen | Quest giver | yes | **none yet** | 0 |  |  | Knows Beren's hands. Knows the plates. |
 | The courier | The hero | text |  | 6 | 140 |  | Never voiced. His words are choices on screen, or lines shown under his name in a story scene. In a fight he grunts (voice/hero). |
-| People of the coast | Background | text |  | 26 | 782 | landing, packet | Pilots, sailors, lampfolk. Background: text. |
+| People of the coast | Background | text |  | 27 | 790 | landing, packet | Pilots, sailors, lampfolk. Background: text. |
 | Conscripts | Background | text |  | 10 | 374 | laundry |  |
 | Children at the puppet show | Background | text |  | 10 | 297 | town | Children. |
 | The girl with onions and her brother | Background | text |  | 9 | 254 |  | Children. |
 | Children on the coast | Background | text |  | 8 | 261 | packet | Children: text. |
 | The apprentice | Background | text |  | 7 | 192 | tobinshop | Tobin's. Text for now. Look again in C08 and C14, when he comes back. |
+| People of the Western Stair | Background | text |  | 7 | 158 |  | The queue and the apprentices. Background: text. |
 | Customers in the stew queue | Background | text |  | 6 | 178 |  |  |
 | The pump queue | Background | text |  | 6 | 154 |  |  |
 | Vale | Background | text |  | 5 | 240 | road | Named, with two lines STORY.md gives word for word. Hired to guard the cart. Background by the rule, so text. |
@@ -75,6 +84,8 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The cart's passengers | Background | text |  | 2 | 93 |  |  |
 | An old man at Rowcross | Background | text |  | 2 | 63 | rowcross |  |
 | The bell students | Background | text |  | 2 | 85 | frostbell | Two of them, on a later visit. |
+| The man beside him | Background | text |  | 2 | 87 |  | Answers him. Text. |
+| The gauge hand | Background | text |  | 2 | 123 |  | At the pressure gauge since six. Text. |
 | Old Wick | Background | text |  | 1 | 111 | town |  |
 | Dimble | Background | text |  | 1 | 76 | town |  |
 | The bandit with the brass fist | Background | text |  | 1 | 32 |  | One shout, when the girl unhooks his fist. |
@@ -82,12 +93,13 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | A customer at the Lantern Stumps | Background | text |  | 1 | 53 | roots |  |
 | His relief | Background | text |  | 1 | 43 | town | Had the watch for a moment. The watchman took it back. |
 | The last child | Background | text |  | 1 | 27 |  | On the roof of the postal shed. |
+| People of Hollowhearth | Background | text |  | 0 |  |  | Background: text. |
 | The notice board | A thing | text |  | 3 | 228 |  |  |
 | Tobin's workbench | A thing | text |  | 1 | 77 |  |  |
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 964 lines, 53619 characters.** 33445 characters belong to the 8 voices already designed; 20174 characters belong to 32 people who have no voice yet.
+**To voice in Act I: 1037 lines, 57554 characters.** 35897 characters belong to the 8 voices already designed; 21657 characters belong to 39 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 77 recorded.
 
 ## Everyone in the story, all four acts
@@ -153,7 +165,7 @@ Children among them stay text: ElevenLabs will not make a child's voice.
 | the public pilot | vendor | C07 |  |  |  |
 | the mussel sellers | vendor | C08 |  |  |  |
 | the girl's father | quest | C08 |  |  |  |
-| Beren | quest, companion | C08 C09 C10 C16 C24 | 1 | 3 sections |  |
+| Beren | quest, companion | C08 C09 C10 C16 C24 | 1 | 3 sections | yes |
 | the baby's older brother | quest | C08 | 1 | 1 sections |  |
 | the bell golem | boss | C08 |  |  |  |
 | the Master of Seconds | boss, antagonist | C08 C09 | 1 | 1 sections |  |
