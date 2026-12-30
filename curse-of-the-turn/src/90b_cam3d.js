@@ -10,18 +10,19 @@ const C3MAPS=new Set(['town']);
 function c3On(){return C3.on&&!!cur&&C3MAPS.has(cur.id)&&state!=='title'}
 function toggle3d(){C3.on=!C3.on;try{localStorage.setItem('cott_3d',C3.on?'1':'0')}catch(e){}}
 // lens set-up: the same 30° pitch as the art at the centre, and a narrow lens so the perspective is gentle
-function c3Set(ZS,sx,sy){const fv=C3.fov*Math.PI/180;C3.ZS=ZS;C3.F=(ch/2)/Math.tan(fv/2);C3.D=C3.F/ZS;C3.sp=TH/TW;C3.cp=Math.sqrt(1-C3.sp*C3.sp);C3.k=TW/TH;
+function c3Set(ZS,sx,sy){const fv=C3.fov*Math.PI/180;C3.ZS=ZS;C3.F=(ch/2)/Math.tan(fv/2);C3.D=C3.F/ZS+2*(C3.th||0);C3.sp=TH/TW;C3.cp=Math.sqrt(1-C3.sp*C3.sp);C3.tn=C3.sp/C3.cp;C3.k=TW/TH;
   C3.tx=camX+sx;C3.ty=camY+sy;C3.cx=cw/2;C3.cy=ch*C3.cyK}
 // world point (x, y on the ground) -> how far it is toward the lens, its scale, and where it lands on screen
-const c3Rel=y=>(y-C3.ty)*C3.k,c3S=y=>C3.F/(C3.D-c3Rel(y)*C3.cp);
-function c3Y(y){const r=c3Rel(y);return C3.cy+C3.F*r*C3.sp/(C3.D-r*C3.cp)}
-const c3X=(x,y)=>C3.cx+(x-C3.tx)*c3S(y);
+// (h: how high above the ground plane it stands, on a map with real height: see 90bb_rise.js)
+const c3Rel=y=>(y-C3.ty)*C3.k,c3S=(y,h)=>C3.F/(C3.D-c3Rel(y)*C3.cp-(h?h*C3.tn:0));
+function c3Y(y,h){const r=c3Rel(y);return h?C3.cy+C3.F*(r*C3.sp-h)/(C3.D-r*C3.cp-h*C3.tn):C3.cy+C3.F*r*C3.sp/(C3.D-r*C3.cp)}
+const c3X=(x,y,h)=>C3.cx+(x-C3.tx)*c3S(y,h);
 // screen -> the ground point under it
 function c3Inv(X,Y){const v=c3InvV(X,Y);return C3.a?trnW(v[0],v[1]):v}
 function c3InvV(X,Y){const d=Y-C3.cy,r=d*C3.D/(C3.F*C3.sp+d*C3.cp),s=C3.F/(C3.D-r*C3.cp);return[C3.tx+(X-C3.cx)/s,C3.ty+r/C3.k]}
 // world -> screen for anything (labels, numbers, coins): treated as lying on the ground where it is
 // (h: how much of y is height above the ground rather than distance; only a turned view needs to be told)
-function w2s(x,y,h){if(C3.active&&C3.a){const v=trnV(x,y+(h||0));return[c3X(v[0],v[1]),c3Y(v[1])-(h||0)*c3S(v[1])]}return C3.active?[c3X(x,y),c3Y(y)]:[x*SC+offX,y*SC+offY]}
+function w2s(x,y,h){if(C3.active&&cur.rise)return riseS(x,y,h||0);if(C3.active&&C3.a){const v=trnV(x,y+(h||0));return[c3X(v[0],v[1]),c3Y(v[1])-(h||0)*c3S(v[1])]}return C3.active?[c3X(x,y),c3Y(y)]:[x*SC+offX,y*SC+offY]}
 // how much world the lens sees around its target: the camera clamp and the layer size come from this
 function c3Extent(){const[xl,yt]=c3InvV(0,0),[xb,yb]=c3InvV(0,ch);return{hwT:C3.tx-xl,hwB:C3.tx-xb,dyT:C3.ty-yt,dyB:yb-C3.ty}}
 
@@ -29,13 +30,14 @@ function c3Extent(){const[xl,yt]=c3InvV(0,0),[xb,yb]=c3InvV(0,ch);return{hwT:C3.
 let c3SC=0,c3OX=0,c3OY=0;
 function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
   const[xl,yt]=c3Inv(0,0),[xr]=c3Inv(cw,0),[,yb]=c3Inv(0,ch),m=TW*2;
-  C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);const far=JX.zoom<-.01?4096:0;/* drawn back, the lens sees more ground than the screen has dots */C3.bw=Math.min(far||cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(far||ch,Math.ceil(yb-yt+WH+m*2));
+  C3.bx=Math.floor(xl-m);C3.by=Math.floor(yt-WH-m);const far=JX.zoom<-.01||C3.th>1?4096:0;/* drawn back, the lens sees more ground than the screen has dots */C3.bw=Math.min(far||cw,Math.ceil(xr-xl+m*2));C3.bh=Math.min(far||ch,Math.ceil(yb-yt+WH+m*2));
   // turned, the piece of world in view is a tilted wedge: take the box round its four corners
   if(C3.a){const Q=[[0,0],[cw,0],[0,ch],[cw,ch]].map(q=>c3Inv(q[0],q[1])),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),e=WH+m,x0=Math.max(-2*e,Math.min(...X)-m),y0=Math.max(-e,Math.min(...Y)-WH-m);C3.bx=Math.floor(x0);C3.by=Math.floor(y0);
     C3.bw=Math.max(8,Math.min(4096,Math.ceil(Math.min(MW*TW+2*e,Math.max(...X)+m)-x0)));C3.bh=Math.max(8,Math.min(4096,Math.ceil(Math.min(MH*TH+e,Math.max(...Y)+m)-y0)))}
   // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
   c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
   C3.main=ctx;c3Pad('G',true);ctx.fillStyle=cur.indoor||cur.dark?'#07050a':cur.sea||'#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
+  if(cur.rise)return[0,0,MW-1,MH-1];// what stands high up is over ground that is not in the picture
   const x0=Math.max(0,Math.floor(C3.bx/TW)-1),y0=Math.max(0,Math.floor(C3.by/TH)-1),x1=Math.min(MW-1,Math.ceil((C3.bx+C3.bw)/TW)+1),y1=Math.min(MH-1,Math.ceil((C3.by+C3.bh)/TH)+4);
   return[x0,y0,x1,y1]}
 function c3Canvas(k,w,h){let c=C3.cv[k];if(!c){c=C3.cv[k]=document.createElement('canvas')}if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c}
@@ -63,7 +65,7 @@ function c3Cut(k,gradeFn){const id=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.global
 // ---- small things in the air or on the ground, drawn straight onto the screen ----
 // While C3.air is on, whatever is drawn on the screen's own pen in world coordinates is put through the lens: a sprite or a
 // box at its foot, a line or a shape point by point. The code that draws them need not know.
-const c3At=(x,y)=>{if(C3.a)return C3.up||trnJ(x,y);const s=c3S(y),k=Math.max(.05,(c3Y(y+1)-c3Y(y-1))/2);return[s,k,c3X(x,y)-x*s,c3Y(y)-y*k]};
+const c3At=(x,y)=>{if(cur.rise&&!C3.a){const h=riseAt(x,y),s=c3S(y,h),k=Math.max(.05,(c3Y(y+1,h)-c3Y(y-1,h))/2);return[s,k,c3X(x,y,h)-x*s,c3Y(y,h)-y*k]}if(C3.a)return C3.up||trnJ(x,y);const s=c3S(y),k=Math.max(.05,(c3Y(y+1)-c3Y(y-1))/2);return[s,k,c3X(x,y)-x*s,c3Y(y)-y*k]};
 function c3Air(){C3.air=true;const g=ctx;if(g.airy)return;g.airy=1;let last=null;
   const thru=(o,a,x,y,f,flat)=>{const N=o.getTransform(),wx=N.a*x+N.c*y+N.e,wy=N.b*x+N.d*y+N.f,P=last=c3At(wx,wy);if(C3.a){o.setTransform(P[0]*N.a+P[2]*N.b,P[1]*N.a+P[3]*N.b,P[0]*N.c+P[2]*N.d,P[1]*N.c+P[3]*N.d,P[0]*N.e+P[2]*N.f+P[4],P[1]*N.e+P[3]*N.f+P[5]);const r=f.apply(o,a);o.setTransform(N);return r}
     // a box lying on the ground also leans, toward the middle of the view
@@ -76,8 +78,8 @@ function c3Air(){C3.air=true;const g=ctx;if(g.airy)return;g.airy=1;let last=null
 // everything that stands: drawn straight to the screen, each at its feet, at its own scale
 // Close to the lens, trees and houses are big enough to hide the hero. Anything big that stands in front of the hero and
 // covers them is drawn as usual, then what was under the hero's spot is laid back over it, soft-edged, so you see through.
-function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leader();if(!h)return null;const v=trnV(TX(h.rx),FY(h.ry)),fy=v[1],s=c3S(fy);if(s<=0)return null;
-  const X=c3X(v[0],fy),Y=c3Y(fy),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
+function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leader();if(!h)return null;const v=trnV(TX(h.rx),FY(h.ry)),fy=v[1],up=cur.rise?riseAt(TX(h.rx),FY(h.ry)):0,s=c3S(fy,up);if(s<=0)return null;
+  const X=c3X(v[0],fy,up),Y=c3Y(fy,up),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
 function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]&&rect[1]<H.y+H.h&&H.y<rect[1]+rect[3];if(!ov){draw();return}
   const x=Math.max(0,H.cx-H.r),y=Math.max(0,H.cy-H.r),w=Math.min(cw,H.cx+H.r)-x,h=Math.min(ch,H.cy+H.r)-y;if(w<=0||h<=0){draw();return}
   if(GX.on){const l=gxGrab('peek',x,y,w,h);draw();gxSpot(l,x,y,H.cx,H.cy,H.r);return}
@@ -89,9 +91,9 @@ function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const H=c3HeroSpo
   C3.sheet=!!H&&L.some(d=>{const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0];if(!d[4]||fy<=H.fy+3)return false;const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return!!r&&r.sx<H.x+H.w&&H.x<r.sx+r.sw&&r.sy<H.y+H.h&&H.y<r.sy+r.sh}
     if(fy>=H.fy+TH*9)return false;const s=c3S(fy);if(s<=0)return false;const r=v?d[4](s,c3X(v[0],fy)-A[0]*s,c3Y(fy)-A[1]*s):d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s);return!!r&&r[0]<H.x+H.w&&H.x<r[0]+r[2]&&r[1]<H.y+H.h&&H.y<r[1]+r[3]});
   if(C3.sheet)c3Pad('U');ctx.save();
-  for(const d of L){const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0],s=c3S(fy),ox=v?c3X(v[0],fy)-A[0]*s:C3.cx-C3.tx*s,oy=v?c3Y(fy)-A[1]*s:c3Y(fy)-fy*s;if(s<=0)continue;
+  for(const d of L){const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0],up=cur.rise&&d[6]&&!d[3]?riseAt(d[6][0],d[6][1]):0,s=c3S(fy,up),ox=v?c3X(v[0],fy,up)-A[0]*s:C3.cx-C3.tx*s,oy=v?c3Y(fy,up)-A[1]*s:c3Y(fy,up)-fy*s;if(s<=0)continue;
     // what stands below the bottom edge is right against the lens, and drawn enormous: leave out whatever cannot be seen
-    if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy)-(d[5]||96)*s>ch)continue}
+    if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy,up)-(d[5]||96)*s>ch)continue}
     C3.vx0=-ox/s;C3.vx1=(cw-ox)/s;
     const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
     if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);

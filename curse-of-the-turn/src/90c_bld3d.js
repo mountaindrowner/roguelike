@@ -84,7 +84,7 @@ void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
   if(uSnow>.5){vec3 sn=mix(vec3(.8,.87,.95),vec3(.95,.97,1.),h2(floor(px/2.)+5.));float k=smoothstep(.22,.6,up)*(.62+.5*big);if(fm<k){a=sn;if(fm>k-.05)a*=.86;}else if(up<.5){float g=1.-smoothstep(0.,3.+9.*big,h);if(fm<g*.9)a=mix(a,sn,.92);else if(cell>.965)a=mix(a,sn,.6);}}
   if(uSnow<.5&&(is(m,5.)||is(m,6.))&&up<.5){float g=1.-smoothstep(0.,4.+6.*big,h);if(fm<g*.75)a=mix(a,moss*.85,.6);}
   // lichen: pale yellow-green and rust-orange freckles on stone, tile and clay
-  if(is(m,4.)||is(m,5.)||is(m,9.)){float l=h2(floor(px/vec2(2.,1.))+11.);if(l>.982-.02*big)a=mix(a,l>.993?vec3(.82,.56,.3):vec3(.8,.79,.55),.7);}
+  if(abs(uSnow-.5)>.1&&(is(m,4.)||is(m,5.)||is(m,9.))){float l=h2(floor(px/vec2(2.,1.))+11.);if(l>.982-.02*big)a=mix(a,l>.993?vec3(.82,.56,.3):vec3(.8,.79,.55),.7);}
   // hairline cracks in masonry and plaster: thin contours of a slow noise, only in some stretches of wall
   if(is(m,5.)&&up<.6){float cn=vn(px/6.5+17.);if(abs(cn-.5)<.028&&vn(px/23.+5.)>.56)a*=.58;}
   // rain streaks down from the tops of walls and boards
@@ -387,12 +387,12 @@ function b3Pack(M){const gl=B3.gl,ts=Object.keys(M.g);let nv=0,ni=0;for(const t 
   return{V:ab,I,runs,nv}}
 // a finished model: its corners on the graphics chip, and the bare points (each once) for finding it on the screen
 // a building that leans: every point is pushed sideways by its height (M.lean, in px for each px up)
-function b3Lean(M,D){const k=M.lean;if(!k)return;const G=(D||M).g;for(const t in G){const v=G[t].v;for(let a=0;a<v.length;a+=15)v[a]+=v[a+1]*k}if(D)return;
+function b3Lean(M,D){if(M.up)riseMesh(M,D);const k=M.lean;if(!k)return;const G=(D||M).g;for(const t in G){const v=G[t].v;for(let a=0;a<v.length;a+=15)v[a]+=v[a+1]*k}if(D)return;
   for(const n of['ref','chim','hub','skull','brew'])if(M[n])M[n]=[M[n][0]+M[n][1]*k,...M[n].slice(1)];for(const n of['wins','fire','flame','pane','vx'])if(M[n])M[n]=M[n].map(p=>[p[0]+p[1]*k,...p.slice(1)])}
 // send a shape to the chip. What the frame has listed so far is drawn first (gxFree): the pen's list writes into whichever piece
 // of memory was named last, and a shape built halfway through a frame would be written over with sprites, and stay ruined
 function b3Up(M){const gl=B3.gl,p=M.keep;gxFree();M.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,M.vb);gl.bufferData(gl.ARRAY_BUFFER,p.V,gl.STATIC_DRAW);M.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.STATIC_DRAW);M.dvb=M.dib=M.druns=null}
-function b3Mesh(key,fn,f){let M=B3.mesh.get(key);if(M){M.gen=B3.gen;return M}M={g:{},vs:[],ref:[0,20,-20],chim:null};fn(M,f);if(!M.vs.length)return null;b3Lean(M);
+function b3Mesh(key,fn,f){if(f&&f.up)key+='|^'+f.up;let M=B3.mesh.get(key);if(M){M.gen=B3.gen;return M}M={g:{},vs:[],ref:[0,20,-20],chim:null,up:f&&f.up||0};fn(M,f);if(!M.vs.length)return null;b3Lean(M);
   const gl=B3.gl,p=b3Pack(M),at=new Map(),pt=[],tri=new Uint16Array(p.I.length),V=new Int16Array(p.V);
   for(let k=0;k<tri.length;k++){const a=p.I[k]*12,h=V[a]+','+V[a+1]+','+V[a+2];let n=at.get(h);if(n===undefined){n=pt.length/3;at.set(h,n);pt.push(V[a],V[a+1],V[a+2])}tri[k]=n}
   M.pt=new Int16Array(pt);M.tri=tri;M.keep=p;b3Up(M);
@@ -406,11 +406,11 @@ function b3Each(I,fn,still){const{pt}=I.mesh,[x,z,c,s]=I.at;for(let k=0;k<pt.len
 // shapes no place has used since the one before last are let go
 B3.gen=0;function b3Sweep(){B3.gen++;if(!B3.gl)return;for(const[k,M]of B3.mesh)if(M.gen<B3.gen-2){B3.gl.deleteBuffer(M.vb);B3.gl.deleteBuffer(M.ib);if(M.dvb){B3.gl.deleteBuffer(M.dvb);B3.gl.deleteBuffer(M.dib)}B3.mesh.delete(k)}}
 // a house turned to face east (rot 1) or west (rot -1): on the map `w` is then how deep it goes back, and `dep` how wide its front is
-function b3Turned(b,kind,fn){const k=B3.k,s=b.rot>0?1:-1,hw=b.dep*TH*k/2,f={cx:0,dx:0,x0:-hw+3,x1:hw-3,z1:-3,z0:-b.wt*TW+4,flip:0,r:b.r};
+function b3Turned(b,kind,fn){const k=B3.k,s=b.rot>0?1:-1,hw=b.dep*TH*k/2,f={cx:0,dx:0,x0:-hw+3,x1:hw-3,z1:-3,z0:-b.wt*TW+4,flip:0,r:b.r,up:cur&&cur.rise?Math.round(riseAt(b.px,b.py)):0};
   const I=b3Place(b3Mesh([kind,b.dep,f.z0,0,0,b.r?ktKey(b.r):''].join('|'),fn,f),(s>0?b.x0+b.wt:b.x0)*TW,(b.y0+b.dep/2)*TH*k,s*Math.PI/2,b3Dyes(b.dye||b.r&&b.r.dye));if(I)I.mid=b.px;return I}
 function b3Model(b){const kind=b3Kind(b),fn=B3KIND[kind];if(!fn)return null;
   if(b.rot)return b3Turned(b,kind,fn);
-  const k=B3.k,z=(b.y+1)*TH*k,f={cx:0,dx:TX(b.x)+(b.ddx||0)-b.px,x0:-b.wt*TW/2+3,x1:b.wt*TW/2-3,z1:-3,z0:b.y0*TH*k+4-z,flip:(b.x+b.y)%2,r:b.r};
+  const k=B3.k,z=(b.y+1)*TH*k,f={cx:0,dx:TX(b.x)+(b.ddx||0)-b.px,x0:-b.wt*TW/2+3,x1:b.wt*TW/2-3,z1:-3,z0:b.y0*TH*k+4-z,flip:(b.x+b.y)%2,r:b.r,up:cur&&cur.rise?Math.round(riseAt(b.px,b.py)):0};
   return b3Place(b3Mesh([kind,b.wt,f.z0,f.dx,kind==='cottage'?f.flip:0,b.r?ktKey(b.r):''].join('|'),fn,f),b.px,z,0,b3Dyes(b.dye||b.r&&b.r.dye))}
 // ---- dyes: paint a shape's materials another colour as it is drawn; no new picture is made ----
 // {tile:'#4a6a9a'}: each paint keeps its own light and dark and takes the new hue. On B3PART paints (striped cloth, banners,
@@ -419,7 +419,7 @@ const B3PART=new Set(['p_awn','p_val','banner','doorA','doorG','doorP','doorB','
 function b3Dyes(d){if(!d)return null;const o={};for(const t in d){if(!d[t])continue;const n=parseInt(d[t].slice(1),16);o[t]=[(n>>16)/255,(n>>8&255)/255,(n&255)/255]}if(o.tile&&!o.ridge)o.ridge=o.tile;return o}
 function b3Bind(vb,ib){const gl=B3.gl,L=B3.L,st=24;for(const n of['aP','aT','aE','aN'])gl.enableVertexAttribArray(L[n]);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
   gl.vertexAttribPointer(L.aP,4,gl.SHORT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.SHORT,false,st,8);gl.vertexAttribPointer(L.aE,4,gl.SHORT,false,st,12);gl.vertexAttribPointer(L.aN,4,gl.BYTE,false,st,20)}
-function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);gl.uniform1f(U.uSnow,cur&&cur.bio==='snow'?1:0);
+function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare||cur&&cur.deep?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);gl.uniform1f(U.uSnow,cur&&cur.bio==='snow'?1:cur&&cur.deep?.5:0);/* .5: neither snow nor moss */
   const go=runs=>{for(const p of runs){const t=b3T(p.t),d=I.dye&&I.dye[p.t];gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform2f(U.uTs,1/(B3Q*t.w),1/(B3Q*t.h));if(d)gl.uniform4f(U.uDye,d[0]/t.lum,d[1]/t.lum,d[2]/t.lum,B3PART.has(p.t)?-1:1);else gl.uniform4f(U.uDye,0,0,0,0);
     gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
   b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}

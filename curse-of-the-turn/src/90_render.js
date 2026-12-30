@@ -32,7 +32,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   if(fadeT>0){fadeA=Math.min(1,fadeA+real*4);if(fadeA>=1&&!pxHold()){fadeT=0;const f=fadeFn;fadeFn=null;if(f)f()}}else fadeA=Math.max(0,fadeA-real*2.5);
   trnTick(real);const ct=hlwCam()||c6Cam()||lnCam()||lwCam()||tlCam()||hmCam()||rwCam()||tbCam()||swCam()||srCam()||camTarget();
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
-  {const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
+  if(cur&&cur.rise&&c3On()&&state!=='title')riseCam(ct,real);else{C3.th=0;const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
     if(c3On()&&C3.F){// the lens sees further up than down, and widest at the far edge
       c3Set(SC*(1+JX.zoom),0,0);const e=c3Extent(),top=Math.min(e.dyT,vh2+TH*2);const up=rmReady()?RM.up:0,lo=rmReady()?Math.max(padM,64*dpr/SC):Math.max(padM,24*dpr/SC);const hold=(W,Hh)=>{camX=W>e.hwB*2?clamp(camX,e.hwB,W-e.hwB):W/2;camY=Hh+lo+up>top+e.dyB?clamp(camY,top-Math.max(WH,up),Hh-e.dyB+lo):rmReady()?Math.max((Hh+padM-up)/2,Hh-e.dyB+lo):(Hh+padM)/2};if(C3.a)trnClamp(hold);else hold(W,Hh)}
     else{camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh+padM>vh2*2?clamp(camY,vh2-WH,Hh-vh2+padM):(Hh+padM)/2}}
@@ -182,12 +182,12 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   if(on3)c3Cut('D');
   ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;const nightK=cur.dark||cur.indoor?1:Math.max(.25,1-amb0*.85);
   for(const l of lamps){if(l.tx<x0-3||l.tx>x1+3||l.ty<y0-3||l.ty>y1+3||!seen[l.ty][l.tx])continue;const im=LT[l.k],f=.88+.12*Math.sin(T*9+l.tx*3)+.05*Math.sin(T*23+l.ty),s=1.8;ctx.globalAlpha=Math.min(1,f*nightK);trnAt(l.x,Math.max(l.y,FY(l.ty)-2),()=>ctx.drawImage(im,l.x-im.width*s/2,l.y-im.height*s/2,im.width*s,im.height*s))}
-  if(state!=='title'){const uk=cur.id==='culvert';ctx.globalAlpha=(uk&&!flags.bowl?.07:.45)*nightK;const pl=uk?LT.i:LT.w;for(const h of alive())trnAt(h.rx*TW+12,h.ry*TH+TH-2,()=>ctx.drawImage(pl,h.rx*TW+12-pl.width*1.5,h.ry*TH+2-pl.height*1.5,pl.width*3,pl.height*3))}
+  if(state!=='title'){const uk=cur.id==='culvert';ctx.globalAlpha=(uk&&!flags.bowl?.07:.45)*nightK;const pl=uk?LT.i:LT.w;for(const h of alive()){const q=cur.rise?riseD(h.rx*TW+12,h.ry*TH+TH-2):[0,0];trnAt(h.rx*TW+12+q[0],h.ry*TH+TH-2+q[1],()=>ctx.drawImage(pl,h.rx*TW+12-pl.width*1.5+q[0],h.ry*TH+2-pl.height*1.5+q[1],pl.width*3,pl.height*3))}}
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(fireG[y][x]>0&&vis[y][x]){ctx.globalAlpha=.5+.2*Math.sin(T*13+x);const im=LT.f;trnAt(TX(x),FY(y),()=>ctx.drawImage(im,TX(x)-im.width/2,TY(y)-im.height/2))}
   for(const m of mons)if((m.boss||m.glow)&&vis[m.y][m.x]){ctx.globalAlpha=.7;const im=m.glow?LT.p:LT.f;trnAt(wx(m),FY(m.ry),()=>ctx.drawImage(im,wx(m)-im.width,wy(m)-14-im.height,im.width*2,im.height*2))}
   for(const w of wisps){const tx=Math.floor(w.x/TW),ty=Math.floor((w.y+6)/TH);if(!inb(tx,ty)||!vis[ty][tx])continue;const im=LT[B.biome==='blossom'||B.biome==='village'?'w':'b']||LT.p;ctx.globalAlpha=.55+.25*Math.sin(T*3+w.ph);trnAt(w.x,w.y,()=>{ctx.drawImage(im,w.x-im.width*.4,w.y-im.height*.4,im.width*.8,im.height*.8);ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.fillRect(Math.round(w.x)-1,Math.round(w.y)-1,2,2)});hits.push({x:w.x-7,y:w.y-7,w:14,h:14,ref:{t:'wisp',w}})}
   drawFireflies();drawLightLV();vfLights();
-  if(state!=='title'&&flags.prologue){ctx.globalAlpha=.6+.2*Math.sin(T*4);const im=glowOf('190,230,255'),TL0=leader()||P,bx=TL0.rx*TW+12,by=TL0.ry*TH+TH-2;trnAt(bx,by,()=>{ctx.drawImage(im,tock.x-16,tock.y-14,32,32);ctx.globalAlpha=1;blit(TOCK2[(T%4.2)<.14?1:0],tock.x,tock.y+5)});const h={x:tock.x-6,y:tock.y-6,w:12,h:12,ref:{t:'tock'}};if(C3.a&&C3.active){const v=trnV(bx,by),s=c3S(v[1]);h.sx=c3X(v[0],v[1])+(h.x-bx)*s;h.sy=c3Y(v[1])+(h.y-by)*s;h.sw=h.sh=12*s}hits.push(h)}
+  if(state!=='title'&&flags.prologue){ctx.globalAlpha=.6+.2*Math.sin(T*4);const im=glowOf('190,230,255'),TL0=leader()||P,bx=TL0.rx*TW+12,by=TL0.ry*TH+TH-2,q=cur.rise?riseD(bx,by):[0,0];trnAt(bx+q[0],by+q[1],()=>{ctx.drawImage(im,tock.x-16+q[0],tock.y-14+q[1],32,32);ctx.globalAlpha=1;blit(TOCK2[(T%4.2)<.14?1:0],tock.x+q[0],tock.y+5+q[1])});const h={x:tock.x-6+q[0],y:tock.y-6+q[1],w:12,h:12,ref:{t:'tock'}};if(C3.a&&C3.active){const v=trnV(bx,by),s=c3S(v[1]);h.sx=c3X(v[0],v[1])+(h.x-bx)*s;h.sy=c3Y(v[1])+(h.y-by)*s;h.sw=h.sh=12*s}hits.push(h)}
   for(const a of amb){const w=C3.a?trnW(a.x,a.y):[a.x,a.y],tx=Math.floor(w[0]/TW),ty=Math.floor(w[1]/TH);if(!inb(tx,ty)||!seen[ty][tx]||!a.glow)continue;const lv=vis[ty][tx]?.35+.65*light[ty][tx]:.2;ctx.globalAlpha=Math.min(1,a.t*2,(a.life-a.t))*lv;ctx.fillStyle=a.c;trnAt(w[0],w[1],()=>ctx.fillRect(w[0],w[1],a.s+1,a.s+1))}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=false;
   if(on3)c3Cut('L');
@@ -235,7 +235,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   if(flashA>0){ctx.globalAlpha=flashA;ctx.fillStyle=flashC;ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}
   if(fadeA>0){ctx.globalAlpha=fadeA;ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}}
 // the biome's colour grade and the tint of the hour: a flat multiply, the same on screen or in the world
-function gradePass(x,y,w,h,amb0){ctx.globalCompositeOperation='multiply';ctx.fillStyle=BIOME[B.biome].grade;ctx.fillRect(x,y,w,h);
+function gradePass(x,y,w,h,amb0){ctx.globalCompositeOperation='multiply';if(cur.deep){ctx.fillStyle=cur.deep.c;ctx.fillRect(x,y,w,h);ctx.globalCompositeOperation='source-over';return}ctx.fillStyle=BIOME[B.biome].grade;ctx.fillRect(x,y,w,h);
   if(!cur.dark&&!cur.indoor&&amb0<1){const dusk=minuteOf()%1440<12*60?'#d8b8c8':'#e0a070';ctx.fillStyle=amb0>.7?dusk:'#5a6aa8';ctx.globalAlpha=amb0>.7?(1-amb0)*2:1;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1}
   ctx.globalCompositeOperation='source-over'}
 // The eye (Rauth's; nobody in Act I knows the name) opens over the clock tower

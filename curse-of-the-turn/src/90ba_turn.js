@@ -19,7 +19,7 @@ function trnSee(dx,dy){for(let i=trnQ();i>0;i--)[dx,dy]=[-dy,dx];return[dx||0,dy
 // the pen, turned back about an anchor
 // (on the screen's own pen, once the layers are down, it simply stands: C3.up is the pen for it, see c3Air)
 function trnAt(x,y,fn){if(!C3.a||!C3.active){fn();return}
-  if(C3.air){const v=trnV(x,y),k=c3S(v[1]),o=C3.up;if(k<=0)return;C3.up=[k,0,0,k,c3X(v[0],v[1])-x*k,c3Y(v[1])-y*k];try{fn()}finally{C3.up=o}return}
+  if(C3.air){const v=trnV(x,y),h=cur.rise?riseAt(x,y):0,k=c3S(v[1],h),o=C3.up;if(k<=0)return;C3.up=[k,0,0,k,c3X(v[0],v[1],h)-x*k,c3Y(v[1],h)-y*k];try{fn()}finally{C3.up=o}return}
   ctx.save();ctx.translate(x,y);ctx.transform(C3.co,-C3.si/2,2*C3.si,C3.co,0,0);ctx.translate(-x,-y);fn();ctx.restore()}
 // a point h above the ground at (x,y): where it has to be drawn in a flat world layer to show up there
 const trnUp=(x,y,h)=>{if(!C3.a)return[x,y-h];return[x-2*h*C3.si,y-h*C3.co]};
@@ -29,7 +29,7 @@ function trnBase(x,y){let b=null,bd=1e9;for(const L of[party,mons,npcs])for(cons
 function trnEnd(b,x,y,h){const v=trnV(x,y+h),a=trnV(b[0],b[1]);return[b[0]+v[0]-a[0],b[1]+v[1]-a[1]-h]}
 
 // a small patch of ground as the screen sees it: [a,b,c,d,e,f] of the affine map that fits it there
-function trnJ(x,y){const Q=(a,b)=>{const v=trnV(a,b);return[c3X(v[0],v[1]),c3Y(v[1])]},p=Q(x,y),u0=Q(x-1,y),u1=Q(x+1,y),w0=Q(x,y-1),w1=Q(x,y+1),a=(u1[0]-u0[0])/2,b=(u1[1]-u0[1])/2,c=(w1[0]-w0[0])/2,d=(w1[1]-w0[1])/2;return[a,b,c,d,p[0]-a*x-c*y,p[1]-b*x-d*y]}
+function trnJ(x,y){const h=cur.rise?riseAt(x,y):0,Q=(a,b)=>{const v=trnV(a,b);return[c3X(v[0],v[1],h),c3Y(v[1],h)]},p=Q(x,y),u0=Q(x-1,y),u1=Q(x+1,y),w0=Q(x,y-1),w1=Q(x,y+1),a=(u1[0]-u0[0])/2,b=(u1[1]-u0[1])/2,c=(w1[0]-w0[0])/2,d=(w1[1]-w0[1])/2;return[a,b,c,d,p[0]-a*x-c*y,p[1]-b*x-d*y]}
 // the plain pen lays a turned layer on the ground a few rows of the screen at a time
 function trnLay(src,smooth){const st=3,lim=C3.ty+C3.D*.97/(C3.k*C3.cp);ctx.save();ctx.imageSmoothingEnabled=!!smooth;for(let Y=0;Y<ch;Y+=st){const v=c3InvV(cw/2,Y+st/2);if(v[1]>lim)break;const s=c3S(v[1]),k=(c3Y(v[1]+1)-c3Y(v[1]-1))/2,c=C3.co,n=C3.si;
     // view = turn(world - target): X = cx + s(dx c - 2 dy n), Y = Y0 + k((dx n + 2 dy c)/2 - (v - ty))
@@ -96,7 +96,7 @@ function trnWallRows(L){const S=trnWalls();if(!S)return;const q=trnQ(),W=MW*TW,H
 function trnLine(l){const w=l.x1-l.x0;trnPlane(l.x0,l.y,l.x1,l.y,w,()=>{ctx.translate(-l.x0,-l.y);drawLine(l)});for(const x of[l.x0,l.x1]){const v=trnV(x,l.y),s=c3S(v[1]);ctx.setTransform(s,0,0,s,c3X(v[0],v[1]),c3Y(v[1]));blit(LVS.post,0,0)}}
 
 // someone's feet, leaning into a blow and all
-const trnEnt=(e,b)=>C3.a?[(e.rx+(e.lx||0)*.45)*TW+12+(e.nudge||0),(e.ry+(e.ly||0)*.45)*TH+TH-2,b]:null;
+const trnEnt=(e,b)=>C3.a||cur.rise?[(e.rx+(e.lx||0)*.45)*TW+12+(e.nudge||0),(e.ry+(e.ly||0)*.45)*TH+TH-2,b]:null;
 // something measured from a body's feet, on the screen
 function trnFrom(b,x,y){if(!C3.active)return w2s(x,y);const v=trnV(b[0],b[1]),s=c3S(v[1]);return[c3X(v[0],v[1])+(x-b[0])*s,c3Y(v[1])+(y-b[1])*s]}
 // what is hung on a wall in a Knot is on the wall's south face: gone once we stand behind it

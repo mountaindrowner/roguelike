@@ -66,10 +66,10 @@ const dayNum=()=>Math.floor(minuteOf()/1440)+1;
 const hhmm=()=>{const m=minuteOf()%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function dayLight(){const h=(minuteOf()%1440)/60;if(h>=7&&h<18)return 1;if(h>=18&&h<21)return 1-(h-18)/3*.68;if(h>=5&&h<7)return .32+(h-5)/2*.68;return .32}
 const isNight=()=>dayLight()<.6;
-function ambient(){if(!cur)return 1;if(cur.dark)return 0;if(cur.indoor)return .78;return cur.dim?Math.min(dayLight(),cur.dim):cur.lum?Math.max(dayLight(),cur.lum):dayLight()}
+function ambient(){if(!cur)return 1;if(cur.deep)return cur.deep.a;/* under a mountain there is no hour of the day */if(cur.dark)return 0;if(cur.indoor)return .78;return cur.dim?Math.min(dayLight(),cur.dim):cur.lum?Math.max(dayLight(),cur.lum):dayLight()}
 
 // sight: every standing hero sees; lamps and the party's own lights push back the dark
-function fov(){vis=grid(false);light=grid(0);const amb0=ambient(),night=!cur.dark&&!cur.indoor&&amb0<.6;
+function fov(){if(cur.deep){vis=grid(true);for(const r of seen)r.fill(1);light=grid(cur.deep.l);return}vis=grid(false);light=grid(0);const amb0=ambient(),night=!cur.dark&&!cur.indoor&&amb0<.6;
   const mark=(x,y)=>{seen[y][x]=1;if(map[y][x]===1)for(let k=1;k<=3&&y-k>=0&&map[y-k][x]===1;k++)seen[y-k][x]=1};
   for(const h of alive()){const sight=h.sight+(cur.dark?0:cur.indoor?3:night?-1:3)-(h.blind>0?3:0);
     for(let a=0;a<360;a+=1.5){const dx=Math.cos(a*Math.PI/180),dy=Math.sin(a*Math.PI/180);let x=h.x+.5,y=h.y+.5;
