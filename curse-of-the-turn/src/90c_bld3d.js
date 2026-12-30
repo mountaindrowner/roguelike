@@ -144,7 +144,7 @@ function b3T(name){const o=B3.tex[name];if(o.t)return o;const gl=B3.gl,c=o.paint
   o.lum=n?Math.max(.08,s/n):.5;return o}
 
 // ---------- the paint: every material, drawn as pixel art ----------
-function b3C(h,k){const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'}
+function b3C(h,k){const q=h[0]==='#'?null:h.match(/\d+/g),n=q?q[0]<<16|q[1]<<8|q[2]:parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'}
 function b3Paint(w,h,seed,fn){return{w,h,paint(){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),R=rng(seed);
   const F=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh)},P=(x,y,col)=>{g.fillStyle=col;g.fillRect(((x%w)+w)%w,((y%h)+h)%h,1,1)},pick=a=>a[(R()*a.length)|0];
   fn({g,R,F,P,pick,w,h});return c}}}

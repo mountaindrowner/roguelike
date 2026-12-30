@@ -121,7 +121,7 @@ function paintWorld(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='
   if(on3)rmOut();jStains();cartShade();
   // flat ground: water and bridges, lava, ice, spikes
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!seen[y][x])continue;const t=ter[y][x],X=x*TW,Y=y*TH;
-    if(map[y][x]===3){drawWaterFx(x,y,X,Y);continue}if(waterFoam&&waterFoam[y][x])drawFoam(x,y,X,Y);if(map[y][x])continue;
+    if(map[y][x]===3||t==='cut'){drawWaterFx(x,y,X,Y);continue}if(waterFoam&&waterFoam[y][x])drawFoam(x,y,X,Y);if(map[y][x])continue;
     if(t==='bridge'){}
     else if(t==='lava'){ctx.fillStyle='#8e1e10';ctx.fillRect(X,Y,TW,TH);for(let i=0;i<5;i++){const h=hash(x*7+i,y*13),kk=(T*.25+h)%1;ctx.fillStyle=i%2?'#ff7a20':'#f0c040';ctx.fillRect(X+((h*31+T*4*(i%2?1:-1))%TW+TW)%TW,Y+((h*53+kk*TH)|0)%TH,3+(i%3),1)}}
     else if(t==='ice'){ctx.fillStyle='rgba(190,225,255,.5)';ctx.fillRect(X,Y,TW,TH)}

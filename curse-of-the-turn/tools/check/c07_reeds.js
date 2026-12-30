@@ -1,0 +1,17 @@
+// the reed cuts. node c07_reeds.js way|fight <job>|turn
+const H=require('./H.js'),{F}=require('./c07_ferry.js');const g=process.argv[2]||'way',job=process.argv[3]||'',mash=process.argv[4];
+const R=F+"flags.sellaMet=1;flags.bow='line';flags.tally=1;clock=((19.3)*60-360+1440*15)*100;";exports.R=R;
+if(require.main===module)H.run('c07r'+g+job+(mash||''),async h=>{const S=()=>h.ev(()=>JSON.stringify({map:cur.id,P:[P.x,P.y],hp:P.hp,cs:cutscene,st:flags.stalk,q:Q('south')}));
+ await h.start(R+(g==='turn'?'flags.stalk=1;':'')+(g==='fight'?'P.lv=8;P.max=P.hp=66;P.atk+=6;P.def+=2;P.rags=0;'+(job?'P.jobs["'+job+'"]={lv:3,jp:0};P.job="'+job+'";jobFix(P);gearFit(P);setActor(P);':''):''),'reedcuts',g==='way'?'start':'pool');await h.sleep(1200);h.log(await S(),await h.ev(()=>JSON.stringify([...(B3.miss||[])])),await h.ev(()=>JSON.stringify([decorAudit(),props.length])));
+ if(g==='way'){await h.shot('a');const go=async(x,y)=>{await h.ev(([x,y])=>{startTravel(x,y)},[x,y]);await h.wait(q=>P.x===q[0]&&P.y===q[1],60,[x,y])};
+  await go(11,36);await h.sleep(400);await h.ev(()=>act(0,0));await h.sleep(2300);await h.shot('b');await go(18,37);await h.shot('c');await go(11,41);await h.sleep(500);await h.shot('d');await go(13,31);await h.shot('e');await go(21,27);await h.ev(()=>act(0,0));await h.sleep(2200);await h.shot('f');h.log(await S());return}
+ if(g==='turn'){await h.ev(()=>{flags.stalk=1;P.x=P.rx=44;P.y=P.ry=14;fov()});for(const q of[0,1,2,3]){await h.ev(q=>{TRN.q=q},q);await h.sleep(900);await h.shot('q'+q)}return}
+ await h.wait(()=>!!dlg,60);await h.sleep(500);await h.shot('0');await h.say([],3);await h.wait(()=>!!combat,40);await h.sleep(900);await h.shot('1');let n=0,held=0;
+ // plays it: boat into the nearest standing wedge, hit it when it is alongside, step out of the beak
+ for(let k=0;k<160;k++){const r=await h.ev(mash=>{if(state!=='play')return'over';if(dlg){finishType();const b=document.querySelector('#dlgO .dopt');b&&b.click();return''}if(!combat)return'won';if(!canAct())return'';const m=rcM();if(!m)return'';const adj=manh(m.x,m.y,P.x,P.y)===1;if(mash){if(adj){act(m.x-P.x,m.y-P.y);return'mash '+m.hp}const E=bfs(m.x,m.y),o=D4.filter(([dx,dy])=>!solid(P.x+dx,P.y+dy)&&!entAt(P.x+dx,P.y+dy)).sort((p,q)=>E[P.y+p[1]][P.x+p[0]]-E[P.y+q[1]][P.x+q[0]])[0];if(o)act(...o);return'chase'}let a='';
+   if(m.side>0||m.open>0){if(m.tele&&teleReach(m).some(([x,y])=>x===P.x&&y===P.y)){const o=D4.find(([dx,dy])=>!solid(P.x+dx,P.y+dy)&&!entAt(P.x+dx,P.y+dy)&&!teleReach(m).some(([x,y])=>x===P.x+dx&&y===P.y+dy));if(o){act(...o);return'dodge '+m.hp}}if(adj){act(m.x-P.x,m.y-P.y);return'hit '+m.hp}}
+   let b=null,bd=99;const D=bfs(P.x,P.y);for(let y=9;y<23;y++)for(let x=36;x<58;x++)if(!map[y][x]&&rcWedge(x,y)&&D[y][x]<bd){bd=D[y][x];b=[x,y]}if(!b){if(adj)act(m.x-P.x,m.y-P.y);else act(0,0);return'nowedge '+m.hp}
+   if(!bd){act(0,0);return'wait '+m.hp+(m.hook?' hook':'')}const E=bfs(b[0],b[1]),o=D4.filter(([dx,dy])=>inb(P.x+dx,P.y+dy)&&!solid(P.x+dx,P.y+dy)&&!entAt(P.x+dx,P.y+dy)).sort((p,q)=>E[P.y+p[1]][P.x+p[0]]-E[P.y+q[1]][P.x+q[0]])[0];if(o)act(...o);return'go '+b+' '+bd+' hp'+P.hp},!!mash);
+  if(r)h.log(k,r,await h.ev(()=>P.hp));if(r==='over'||r==='won')break;if(/hook/.test(r)&&n<2)await h.shot('h'+n++);if(/^hit/.test(r)&&held<2){await h.sleep(300);await h.shot('s'+held++)}await h.sleep(250)}
+ await h.sleep(1200);await h.shot('z');await h.say([],4);h.log(await S());
+},{max:112000});

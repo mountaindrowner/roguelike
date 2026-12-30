@@ -1,6 +1,6 @@
 // ================= detail: baked ground life, real water, soft light, small creatures, quest marks and the way forward =================
 let waterFoam=null,waterD=null,darkC=null,darkX=null,darkD=null,life=[],birdT=8,hoverPath=null,hoverKey='',mapGraph=null;
-const isWet=(x,y)=>!inb(x,y)||map[y][x]===3||ter[y][x]==='bridge';
+const isWet=(x,y)=>!inb(x,y)||map[y][x]===3||ter[y][x]==='bridge'||ter[y][x]==='cut';
 const isLand=(x,y)=>!isWet(x,y);
 
 // ---------- water, baked once per map: shore-rounded, shallow to deep, with a dirt bank under grass ----------
