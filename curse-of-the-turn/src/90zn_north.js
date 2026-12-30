@@ -1,8 +1,9 @@
 // ================= C06, afterwards: Frostbell on a later visit, friends on the road, the things he keeps, the north on the map =================
 // Linn has gone looking for two people who can keep a count, and for six families. That takes her a day, wherever he is.
-const fbLater=()=>!!flags&&!!flags.named&&clock-(flags.namedAt||0)>144000;
+// she goes to the coast first (90zp_south.js), and is home, with two students, by the time he has reached Ferrymoor
+const fbLater=()=>!!flags&&!!flags.linnBack;
 NPCS.push(
- {id:'linnb',name:'Linn',map:'frostbell',x:12,y:4,still:1,nolane:1,face:1,when:fbLater,spr:()=>S.gob[2],talk:()=>{const first=!flags.linnSix;return{start:first?'a':'d',a:{who:'linn',t:'Two students. One can keep a count. The other is keen.',go:'b'},b:{who:'linn',t:'Six addresses. They cost a hinge each.',go:'c'},c:{who:'linn',t:'One of the names is on the maker\'s plate of a ferry. I had ridden on it.',do:()=>{flags.linnSix=1;flags.sixAddr=1}},d:{who:'linn',t:'Two students. One can keep a count. The other is keen.'}}}},
+ {id:'linnb',name:'Linn',map:'frostbell',x:12,y:4,still:1,nolane:1,face:1,when:fbLater,spr:()=>S.gob[2],talk:()=>{const first=!flags.linnSix;return{start:first?'a':'d',a:{who:'linn',t:'Two students. One can keep a count. The other is keen.',go:'b'},b:{who:'linn',t:'Where the six of them went to live. It cost me a hinge each.',go:'c'},c:{who:'linn',t:'One of the names is on the maker\'s plate of a ferry. I had ridden on it.',do:()=>{flags.linnSix=1;flags.sixAddr=1}},d:{who:'linn',t:'Two students. One can keep a count. The other is keen.'}}}},
  {id:'rbellg',name:'A bell student',map:'frostbell',x:10,y:5,still:1,nolane:1,face:1,when:fbLater,spr:()=>S.gob[1],talk:()=>({start:'a',a:{who:'narr',mute:1,t:'She is counting. She holds up a finger.'}})},
  {id:'rbellb',name:'A bell student',map:'frostbell',x:15,y:4,still:1,nolane:1,face:-1,when:fbLater,spr:()=>S.gob[1],talk:()=>({start:'a',a:{who:'narr',mute:1,t:'Keen.'}})});
 Object.assign(PX_NPC,{linnb:'linn',rbellg:'rbellg',rbellb:'rbellb'});SPEAK.linnb=SPEAK.linn;
@@ -24,7 +25,7 @@ let nthT=0,nthMap='';
 C6.fr.push(dt=>{if(!cur||state!=='play')return;if(cur.id!==nthMap){nthMap=cur.id;nthT=0}if(cutscene||dlg||combat||fadeT>0)return;nthT+=dt;for(const[k,c,m,w,s,say]of NTHL)if(m===cur.id&&!flags[k]&&nthT>s&&nthWith(c)&&w()){flags[k]=1;nthT=-4;say();break}});
 
 // ---------- what he keeps, and nobody can buy ----------
-const nthKeep=()=>[flags.wrapper&&['A biscuit wrapper','Addressed to you, at the house with the painted doors. Nell\'s hand.'],flags.seal&&['A little brass seal on a cord','A replacement. It waited here for you.'],flags.parcel&&['A parcel','Your name on the front. Still wrapped.'],flags.sixAddr&&['Six addresses','They cost a hinge each.']].filter(Boolean);
+const nthKeep=()=>[flags.wrapper&&['A biscuit wrapper','Addressed to you, at the house with the painted doors. Nell\'s hand.'],flags.seal&&['A little brass seal on a cord','A replacement. It waited here for you.'],flags.parcel&&['A parcel','Your name on the front. Still wrapped.'],...c7Keep(),flags.sixAddr&&['Six addresses','Where the six of them went to live.']].filter(Boolean);
 {const f=drawPanel;drawPanel=function(){const r=f.apply(this,arguments);const b=$('pbox');if(!b||!flags)return r;const body=b.querySelector('.pbody')||b;
   if(panelTab==='party'){const K=nthKeep();if(K.length){const d=document.createElement('div');d.innerHTML='<h3>Kept</h3>'+K.map(k=>'<div class="qrow"><b>'+esc(k[0])+'</b><div>'+esc(k[1])+'</div></div>').join('');body.appendChild(d)}}
   if(panelTab==='journal'&&flags.named&&flags.name){const d=document.createElement('div');d.style.cssText='text-align:center;font:italic bold 26px Georgia,serif;color:#f4e2b8;margin:2px 0 10px';d.textContent=flags.name;body.insertBefore(d,body.firstChild)}return r}}

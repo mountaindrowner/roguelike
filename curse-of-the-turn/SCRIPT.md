@@ -91,6 +91,6 @@ python3 tools/script.py                  # writes the five pages in script/
 
 ## Waiting for a decision
 
-1. **Whose addresses.** Are the six addresses Linn brings the children's own, or their descendants'? Needed before C07. Recommended: the children's own.
+1. **Whose addresses.** Settled: the children's own (30 Dec 2026).
 2. **New voices, as their chapters are recorded.** The seven in chapter one are chosen and recorded.
 3. **Order of recording.** Proposed: Chapter 1 first, as planned, then the rest of Act I one chapter at a time, designing each new voice when its chapter comes up.

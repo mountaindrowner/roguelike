@@ -952,7 +952,7 @@ Code: `src/90zg_post.js` (the well, the sorting house, shared tools), `90zh_hush
 - **Linn's students take a day to find**, wherever he is. The bell is rung for practice whether he is listening or not.
 - **What he keeps cannot be sold.** The wrapper, the seal, the parcel and the six addresses are under "Kept" in the party page. The parcel stays wrapped until C07.
 - **The map page has a second row** for the north, once he has been down the well.
-- **Open for C07:** the six children crossed two hundred and forty years ago, and Linn brings their addresses. The game says only that they are addresses. Whether they are the children's or their families' must be settled before C07 uses them.
+- **The six addresses are the children's own** (the user, 30 Dec 2026): where the six of them went to live, two hundred and forty years ago. Linn goes to the coast ahead of him to find them, and is home with two students by the time he reaches Ferrymoor (`flags.linnBack`).
 
 ## When the device runs short (29 Dec 2026)
 

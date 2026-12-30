@@ -93,6 +93,7 @@ function pxFrame(e,id){const C=pxGet(id);if(!C)return null;
   // straight north or south (n, s) after up or down, the side view (e) after sideways, if it has those; else the diagonals (ne, se)
   const V=C3.a?trnFace(e):e,d=V._fy<0?'ne':'se',w=V._ax==='v'?(V._fy<0?'n':'s'):V._ax==='h'?'e':null;
   const show=(A,i,once)=>{const k=w&&A[w]?w:A[d]?d:'se',s=A[k];if(once&&i>=s.length)return null;e._ns=k==='n'||k==='s';return s[((i%s.length)+s.length)%s.length]};
+  if(e.hold!=null&&C.attack){const A=C.attack,k=w&&A[w]?w:A[d]?d:'se';return show(A,Math.min(A[k].length-1,Math.max(0,Math.floor((T-e.hold)*13))))}// a clip played once and kept on its last frame
   if(e.clip&&C[e.clip])return show(C[e.clip],Math.floor(T*4));
   const since=t=>t==null||T<t?1e9:T-t;// a time still to come is left over from another sitting
   if(C.attack&&since(e._atk)<1){const A=C.attack,k=w&&A[w]?w:A[d]?d:'se',hit=(PX_HIT[id]||{})[k]||3;let i=Math.max(0,hit-(e._al==null?2:e._al))+Math.floor(since(e._atk)*16);

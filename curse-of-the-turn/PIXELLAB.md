@@ -135,3 +135,7 @@ PixelLab has an **experimental equipment system**, so the hero can wear differen
 ## C06 batch (29 Dec 2026)
 
 Twelve characters for the north: `linn`, `prior`, `stonemonk` (idle, walk, attack), the fox, the guard, the teacher, three townsfolk, a kneeling monk and two bell students. Buildings and furniture are our own 3D models. The account showed **952 of 10,000 generations left** on 29 Dec.
+
+## C07 batch (30 Dec 2026)
+
+Twenty-eight characters for the coast: Sella, Dema, the packet's crew, the potato village, the tow crews (their `attack` clip is the fall to one knee), the dockhand, the pie seller, the retired pilot, the wet boy and his father, the reed stalker, the abbey's sick, and the two clerks of the Lost Glimmer. **347 generations.** Boats, houses and props are our own 3D models.
