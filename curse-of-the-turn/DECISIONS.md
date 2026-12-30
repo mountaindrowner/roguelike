@@ -1034,3 +1034,20 @@ The user: "I can basically just auto-attack my way through stuff, and it doesn't
 - **Everything is on show before it happens.** An open eye over a foe: it has read him. Gold sparks: wide open. Pointing at a foe says what a plain attack would do (`-6`, `KILL`, `READ`, `STEAL`). No level label while one of these is up, so there is one thing to look at. Each rule is told once, in one line, the first time it happens.
 - **A red line shows everywhere the shot could land.** It used to stop at his feet, so stepping straight back looked safe and was not. Use `teleReach` to draw or judge a warning; `teleTiles` is only where it lands now.
 - **The test for any change to fights:** attack-only play should lose or limp home from level 3 on, with every job, and careful play should win. Run the sim before and after.
+
+## C07, Downhill to the sea (30 Dec 2026)
+
+Code: `src/90zp_south.js` (name, gloves, freight sheet, landing, packet), `90zr_ferry.js` (Ferrymoor, the first bow), `90zs_reeds.js` (the reed cuts, the stalker), `90zt_abbey.js` (the Sunk Abbey, the nineteen, afterwards), `90zu_glimmer.js` (the ship that went inland, the Room of Replies, up the river). Checked by `tools/check/c07_*.js`.
+
+- **The packet is a real journey.** It leaves whether he has looked round or not, days pass, and the drawings of Rauth pile up. RAUTH is named here for the first time.
+- **The bow takes everyone on the tow roster at once**, and only them. Who stayed standing is the clue, and he has to go and ask.
+- **In the reed cuts he is a boat.** He stops rowing at a fork and the water shows the way: two rows of flowers. The lamps are lies. Moss stops the boat for him; Tinwhistle notices that a false lamp does not smoke. Either way the flowers are there for anybody.
+- **The boat holds two and a wisp**, so friends wait on the quay (`inv.ashore`) and rejoin when he is back.
+- **The stalker is fought with the boat.** From behind it hooks and drags. Between two standing chimney pots it has to come alongside, and that is when it can be hurt. It breaks the pots, so the place must be changed. Attack-only play loses.
+- **Nineteen, and no right answer.** Both lists can be read first. `flags.reeds` is `up`, `abbey` or `share`; `flags.sella` is `with`, `stays` or `later`. No extra medicine ever appears. Later chapters read both.
+- **The canvas helps exactly one person**, whichever he chose.
+- **The ship is lit by Inch, not by a switch.** It is dark timber until he comes out with his answer. The camera draws back so that the whole hull is seen at once, and this is the only place it does.
+- **Inch keeps the credit for the picture**: whatever he picks, Inch says no.
+- **The tooth goes in a pocket** in the paper that held the gloves (`flags.tooth` 2). C08 has the father.
+- **A place may set its own floor of light, sea colour and zoom**: `cur.lum`, `cur.sea`, `GLM.wide` or `JX.hold`. Drawn back, the ground layer may be larger than the screen.
+- **One of Linn's six is on a maker's plate**, on the tow boat at Ferrymoor.

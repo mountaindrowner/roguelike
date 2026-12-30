@@ -20,7 +20,7 @@ None. The first keep fight and the first Lantern Night (31 entries in `src/72_qu
 
 ## 4. Speakers
 
-Speaker ids in the code with no entry in `script/people.json`: `?`.
+Speaker ids in the code with no entry in `script/people.json`: `?`, `ferrymoor`, `hero`.
 
 Speaker ids the game would not find a voice for, though the roster gives them one: none. (The game's list of who has which voice is made from the roster by `tools/voice.py build`.)
 
@@ -29,28 +29,35 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | Who | Part | Lines | Characters |
 |---|---|---:|---:|
 | Sister Ashlow | Companion | 38 | 2549 |
+| Sella | Companion | 39 | 1760 |
 | King Grubnose | Quest giver | 24 | 1661 |
 | Marigold | Vendor | 23 | 1527 |
+| Professor Tinwhistle | Companion | 8 | 1228 |
 | Tobin | Companion | 25 | 1221 |
-| Professor Tinwhistle | Companion | 7 | 1155 |
 | Grell | Companion | 21 | 1102 |
 | Tess Ratchet | Quest giver | 19 | 912 |
+| Linn | Main | 20 | 898 |
 | Mother Rosecap | Quest giver | 8 | 831 |
 | Fennel the Trader | Vendor | 15 | 793 |
+| Dema | Main | 13 | 547 |
+| Moss | Companion | 10 | 520 |
 | Old Dunnet | Quest giver | 13 | 510 |
-| Moss | Companion | 9 | 448 |
-| Linn | Main | 12 | 446 |
+| The packet's master | Quest giver | 12 | 429 |
 | Sorrel | Vendor | 11 | 405 |
 | The sergeant | Quest giver | 10 | 342 |
 | The relieved captain | Quest giver | 5 | 330 |
 | Lieutenant Snag | Boss | 7 | 283 |
 | The Bell Prior | Boss | 8 | 283 |
+| The Keeper of Replies | Quest giver | 7 | 277 |
+| A young clerk | Quest giver | 6 | 265 |
 | Quill | Quest giver | 3 | 226 |
 | The clerk | Quest giver | 4 | 217 |
 | A tired woman | Quest giver | 3 | 185 |
 | The near keeper | Quest giver | 8 | 183 |
 | Baron Verek Mudgrin | Boss | 3 | 162 |
+| The mother of the boy | Quest giver | 3 | 158 |
 | The far keeper | Quest giver | 7 | 137 |
+| The dispenser | Quest giver | 2 | 88 |
 | The eye over the tower | Antagonist | 1 | 8 |
 
 ## 6. To decide: voiced or text

@@ -1,0 +1,3 @@
+// time to draw a frame on each place of C07 against Tumbledown (the pen, so much slower than a real device: compare, do not read as fps)
+const H=require('./H.js'),{G}=require('./c07_glim.js');
+H.run('c07fps',async h=>{for(const[m,s,f]of[['town','cart',''],['ferrymoor','quay',''],['reedcuts','start',''],['abbey','start','flags.abSeen=1;'],['glimmer','start','flags.glSeen=1;'],['replies','start','flags.glSeen=flags.glDoor=flags.glAns=flags.glReg=1;']]){await h.start(G+f,m,s);await h.sleep(2200);h.log(m,await h.ev(()=>new Promise(r=>{let n=0,t=performance.now();const g=()=>{if(++n>40)r(((performance.now()-t)/40).toFixed(1)+' ms');else requestAnimationFrame(g)};requestAnimationFrame(g)})))}},{max:60000});

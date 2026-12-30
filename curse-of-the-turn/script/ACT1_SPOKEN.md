@@ -1657,6 +1657,22 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 - **Inch**: Red tiles: that is where they strike next. Step off. Or shove THEM onto one.
 
+`46_wits.js:39 witPlain`
+
+- **Inch**: It knew that one was coming. Step away, shove it, or try something else.
+
+`46_wits.js:49 spend`
+
+- **Inch**: You took its turn! Hit them while they are winding up, stunned or off balance. Different moves keep it going.
+
+`46_wits.js:58 witMiss`
+
+- **Inch**: It missed! Now, while it is off balance.
+
+`46_wits.js:62 hurtP`
+
+- **Inch**: Too many round you. Every one makes the rest hit harder.
+
 `55_act.js:67 useExit`
 
 - **Inch**: The cart is still coming. You said you would go where they go.
@@ -1886,15 +1902,15 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 - **Inch**: I'm not going to say it first.
 
-`90zn_north.js:5 talk`
+`90zn_north.js:6 talk`
 
 - **Linn**: Two students. One can keep a count. The other is keen.
-- **Linn**: Six addresses. They cost a hinge each.
+- **Linn**: Where the six of them went to live. It cost me a hinge each.
 - **Linn**: One of the names is on the maker's plate of a ferry. I had ridden on it.
 - *She is counting. She holds up a finger.*
 - *Keen.*
 
-`90zn_north.js:12`
+`90zn_north.js:13`
 
 - **The bell students** *(in passing)*: Is it one pull for supper, or two?
 - **The bell students** *(in passing)*: We're not to touch a rope till we can do it asleep.
@@ -1903,6 +1919,562 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Grell** *(in passing)*: I'd have gone in too.
 - **Grell** *(in passing)*: Mm. Mind the bell.
 - **Sister Ashlow** *(in passing)*: I'd put a stool under her heels, if it helped.
+
+`90zp_south.js:33 tockHint`
+
+- **Inch**: Our big job: {stepText(QUESTS.south.st[Q('south')])}
+- **Inch**: Press J for the journal, I for the party, M for the map.
+
+`90zp_south.js:142 c7Open`
+
+- *A pair of very good gloves. Somebody has written: "If you lose these I am sending you the sheep."*
+- *The lower half is torn away. You read the top half for longer than it takes.*
+- *She spreads it on the stove. Twelve offices, sending their worn glass here to be recut.*
+- *A later hand has crossed out the tower, and written HEARTFALL.*
+- *Under CONSIGNEE somebody has drawn a dragon. In small letters: RAUTH.*
+- **Inch**: So he has a name as well.
+- *There is a fresh slip in the brass tube. One collection, from the Vale. Received there tonight.*
+- **Linn**: That will be your stone.
+- ▸ *He says:* How do I get there?
+- **Linn**: The walk over the top ends at the avalanche. The ore came under it, in cages.
+- **Linn**: It was landed by barge, inside the mountain. There's no road to it from here.
+- ▸ *He says:* Whose barges?
+- **Linn**: It's stamped in every hinge in the house. Ferrymoor.
+- ▸ *He says:* Continue
+- *Inch is waiting for you to say it.*
+- ▸ *He says:* "{nm}."
+- **Inch**: Do you want to try it again?
+- ▸ *He says:* Continue
+- *You do. More than once, when you think nobody can hear.*
+- **Inch**: I don't think I like it.
+
+`90zp_south.js:156`
+
+- **hero** *(in passing)*: "{nm}, "
+  - or: "{nm}."
+  - or: "{nm}..."
+  - or: "{nm}?"
+- **Inch** *(in passing)*: I wasn't listening.
+
+`90zp_south.js:160 talk`
+
+- **Linn**: They came for the bell. They want to know what I weigh.
+- *He is turning pages.*
+- **The packet's master**: Salt. Slow. Ask me when they've gone.
+- **The packet's master**: Ferrymoor again? You know where the rope is.
+- ▸ *He says:* Go aboard
+- ▸ *He says:* Not today
+- **The packet's master**: Mind the salt.
+- **The packet's master**: She's quick. We're salt. A fortnight to Ferrymoor, if you can haul.
+- ▸ *He says:* I can haul.
+- ▸ *He says:* Not yet
+- **The packet's master**: Then you're not a passenger. Good. I hate passengers.
+
+`90zp_south.js:166 c7Fare`
+
+- *He turns it over. There is a name stamped in the leaf of it.*
+- **Linn**: There's room for one. I'd go by the salt boat, if I were you. It stops everywhere.
+- ▸ *He says:* Good luck with the six.
+- **Linn**: I have the names. I only want the ends of them.
+- ▸ *He says:* Continue
+
+`90zp_south.js:172`
+
+- **People of the coast** *(in passing)*: It isn't under F.
+- **People of the coast** *(in passing)*: It isn't under M either.
+- **Linn** *(in passing)*: Try B. For bell.
+
+`90zq_packet.js:79`
+
+- **?**: packetp
+- **?**: Haul when I say! Now!
+- **?**: Now again!
+- **?**: pkmate
+- **?**: He means the great line. By the mast.
+- **?**: potgirl
+- **?**: Hot potatoes!
+- **?**: potboy
+- **?**: They're not that hot.
+- **?**: They're very hot!
+- **?**: Bell in a minute!
+- **?**: That's the bell. Cast off!
+- **?**: She's taking it over the side!
+- **?**: Pump!
+- **?**: Never mind the hat! Pump!
+- **?**: Lantern Bay. That's the last of the coast.
+- **?**: They light one for every boat that's out.
+
+`90zq_packet.js:83 talk`
+
+- **The packet's master**: She likes to be asked twice.
+- **The packet's master**: They cure everything here. Fish. Hats.
+- **The packet's master**: If you can talk, you can pump.
+- **The packet's master**: Ferrymoor by breakfast.
+- **People of the coast**: The rope that's thicker than you are.
+- **People of the coast**: I had one of theirs once. I can still taste it.
+- **People of the coast**: That's not rain. That's the sea, coming the other way.
+- **People of the coast**: I drew mine with a hat. It's how you'd know him.
+
+`90zq_packet.js:85`
+
+- **People of the coast**: He is counting the salt again.
+
+`90zq_packet.js:86 talk`
+
+- **People of the coast**: I take her round the bar from here. Are you the one asking about Rauth?
+- ▸ *He says:* How big is he?
+- **People of the coast**: He's all wing. There's hardly any dragon in it.
+- **Children on the coast**: One coin. You can hold it till it's cool.
+- ▸ *He says:* Buy one
+- ▸ *He says:* No, thank you
+- ▸ *He says:* I have no money.
+- **Children on the coast**: Don't put it in your pocket.
+- **Children on the coast**: Then hold it for me a minute.
+- **Children on the coast**: Told you.
+- **Children on the coast**: This one's mine. Is that a dragon? You've left out the spikes.
+- **People of the coast**: There. She only wanted asking.
+- **People of the coast**: Rauth? Pump first.
+
+`90zq_packet.js:98 pkDraw`
+
+- *"The size of this boat. I measured."*
+- *"No, no. He's further off than he looks. So, bigger."*
+- *"All wing."*
+- *"And spikes. And he's on fire."*
+- *"Small. It's why nobody's ever found him."*
+- *"I've only seen the back of him."*
+- *"With a hat."*
+
+`90zq_packet.js:116 pkUp`
+
+- **The packet's master** *(in passing)*: That'll do. You can stay.
+  - or: Never mind. It's up.
+- **The packet's master**: Is that a drawing of Rauth? Who did that? A child?
+- **People of the coast**: Give me that.
+
+`90zq_packet.js:118 pkPump`
+
+- **People of the coast**: There. Now. Rauth.
+- **People of the coast**: That's not him.
+
+`90zq_packet.js:119 pkSeven`
+
+- **Inch**: They can't all be right.
+- **People of the coast**: One more. There's a bit of room by the edge.
+- *Seven of him. The smallest one wears a hat.*
+- **Inch**: I hope it's that one.
+
+`90zr_ferry.js:19`
+
+- **Ferrymoor**: The Pilot Exchange
+- **Ferrymoor**: "FULL," says the door. It is full of pilots, all facing the stove.
+- **Ferrymoor**: The Mountain Dispensary
+- **Ferrymoor**: RECEIVING WINDOW. FOR THE WESTERN STAIR. The shutter is
+- **Ferrymoor**: down.
+- **Ferrymoor**: up.
+- **Ferrymoor**: A Tall House
+- **Ferrymoor**: Somebody is practising a horn. Somebody else is asking them not to.
+- **Ferrymoor**: NO RAISINS. It has been painted twice.
+- **Ferrymoor**: A Net Loft
+- **Ferrymoor**: A net comes down past the door, slowly, and goes on coming.
+- **Ferrymoor**: The Raised School
+- **Ferrymoor**: "Before you write your name," says the wall, "read me the lights."
+- **Ferrymoor**: All its shutters open together, and shut together.
+- **Ferrymoor**: NAMES PAINTED. PAID ACCOUNTS ONLY.
+- **Ferrymoor**: Rope by weight, lamp oil by smell.
+- **Ferrymoor**: It leans on its neighbour. Its neighbour allows it.
+
+`90zr_ferry.js:82 talk`
+
+- *She does not look up. She has a stitch between her teeth.*
+- **?**: East end, past the dispensary. I've borrowed the punt. Don't ask who from.
+- ▸ *He says:* Let's go.
+- ▸ *He says:* In a minute.
+- **?**: If I say stop rowing, stop rowing.
+- **?**: That was a good boot.
+  - or: Tell him I'm sorry about his shoulder. No. I'll tell him.
+- **?**: Raisins.
+- **?**: You're the one asking who fell. Here. Is this meant to be hot?
+  - or: Give me a minute. I've got something in my shirt.
+- **?**: No, I stood. I was holding pies.
+  - or: Fish. Plain fish. Whatever you've heard.
+- ▸ *He says:* A pie. (2 gold)
+- ▸ *He says:* Did you take a tally?
+- ▸ *He says:* What have I heard?
+- ▸ *He says:* Goodbye
+- **?**: Eat it while it's shut.
+- **?**: Me? I'm not on the boats. I don't have a hand on any roster.
+  - or: Somebody put raisins in one. In a FISH PIE. In THIS town.
+- **?**: You're not mine any more. You're going up, and I go along.
+  - or: North again on the next tide. Do you want the bunk under the leak?
+- ▸ *He says:* Back to the old landing
+- ▸ *He says:* Not today
+- **?**: Then mind the salt.
+- **?**: Twenty bundles, for the Western Stair. Paid in advance. In wire. I have a boat waiting and nothing to put on it.
+  - or: RECEIVING. Twenty bundles, due today.
+  - or: Nineteen received. I have crossed out the reserve.
+  - or: Is that them?
+  - or: We'll treat who we can, and send the rest to the coast. So will they.
+  - or: I've written to the Stair. They're putting people on the down barges.
+- **?**: She said the date. I wrote it on my arm.
+  - or: We're going to the hospital by the sea. I've never seen the sea. That isn't it, is it?
+  - or: I'm only down here to carry. The rest of us are up the Stair.
+- **?**: Two greens and a white. That's "Come in." We do that before our names.
+- ▸ *He says:* And red?
+- **?**: Go round. Three reds is go home. You can't get it wrong unless somebody's fibbing.
+- **?**: Sella showed me how to do it with a jam jar. I'm not to tell.
+
+`90zr_ferry.js:108 fmCoat`
+
+- *A woman is taking a captain's name out of his coat with a seam ripper. She is halfway down the back.*
+- *The door opens. "Is that done?" says the owner of the coat.*
+- **Sella**: That was going to be the expensive part of my lesson.
+- **Dema**: You'd have got to the collar and found my mother's name.
+- **Sella**: She'd have charged me double.
+- **Dema**: Wire's nine a coil.
+- **Sella**: It was eleven when I ordered.
+- **Dema**: And they're putting raisins in the fish pie.
+- **Sella**: Who is?
+- **Dema**: Nobody will say.
+
+`90zr_ferry.js:120 fmBow`
+
+- *The boom has come loose. The next timber on it is going to be where she is.*
+- *She has the boy. She has not seen it.*
+- ▸ *He says:* Throw her a line
+- ▸ *He says:* Stop the boom
+- *The dockhand has the other end of it before you do.*
+- *You get your shoulder under it.*
+
+`90zr_ferry.js:126 fmDo`
+
+- **Children on the coast**: I was LOOKING at that!
+- **Sella**: He's fine. He bit me.
+- **People of the coast**: Whose arm was on the other end of that? Ow.
+- **Sella**: Has anybody seen a boot?
+- **People of the coast** *(in passing)*: Which knee?
+- **People of the coast** *(in passing)*: Left.
+- **People of the coast** *(in passing)*: Left.
+
+`90zr_ferry.js:134 fmTally`
+
+- *A thin red line runs round the rim, and round again.*
+- **Inch**: That's the colour from the well.
+- **People of the coast**: I took it this morning. We all did. Everyone who went down.
+- *You turn it over.*
+- **Sella**: That's the mountain foundry. They stamp everything that goes up on the ore boats.
+- *The same mark is in every hinge at Frostbell.*
+- **Sella**: I can show you. That's mine, the green one, just by the...
+- ▸ *He says:* By the what?
+- **Sella**: ...That was mine. The green one.
+- ▸ *He says:* What was in it?
+- **Sella**: Twenty bundles of fever reed. The Western Stair paid me in bright wire. I've spent it on a boat.
+- ▸ *He says:* Where's Dema?
+- **Sella**: I can show you where they go. First I'd like to find out where my boat went.
+
+`90zr_ferry.js:143`
+
+- **People of the coast** *(in passing)*: Green, green, white! Come in!
+  - or: Red over white. Go round!
+  - or: Green, dark, green. Wait for me!
+  - or: Three reds. Go home!
+- **People of the coast** *(in passing)*: Ow! Who wants to hold this?
+
+`90zs_reeds.js:66 rcGo`
+
+- **Sella**: She used to let me hang the lights. I was six. I thought it was a game.
+- **Sella**: If I say stop rowing, stop.
+
+`90zs_reeds.js:68 rcAdvice`
+
+- **Professor Tinwhistle**: A real lamp smokes. If it isn't smoking, somebody wants you to follow it.
+- ▸ *He says:* tin
+- **Moss**: Moss knows slow water. Go where the weed is soft. Listen at the corners.
+- ▸ *He says:* moss
+
+`90zs_reeds.js:76 rcStop`
+
+- **Sella** *(in passing)*: There. Loaded boats push it apart. She can't fake that.
+
+`90zs_reeds.js:88 rcRise`
+
+- *Something steps off the bell tower. It makes no splash at all.*
+- **Sella**: Stalker. Don't let it get behind us.
+
+`90zs_reeds.js:96 rcAi`
+
+- **Sella** *(in passing)*: It's stuck! It has to come round! Now!
+- **Inch** *(a note on screen)*: It's alongside. Two good hits, then get out from under the beak.
+- **Inch** *(a note on screen)*: Those won't hold again. Find another pair.
+- **Sella** *(in passing)*: Not from the stern! Put the nose between something!
+- **Inch** *(a note on screen)*: Put the boat between two chimney pots. Then it can't drag you.
+
+`90zs_reeds.js:104 hurtMon`
+
+- **Inch** *(a note on screen)*: That's only reeds. It has to come alongside.
+
+`90zs_reeds.js:106 rcWon`
+
+- *It folds up slowly, one leg and then the other, until it is only reeds.*
+- **Sella**: That's the abbey. That's... there are lights on.
+
+`90zs_reeds.js:118`
+
+- **Inch** *(a note on screen)*: That lamp isn't smoking.
+- **Sella** *(in passing)*: Two greens and a white. That's "Come in." I taught her that one. Stop rowing.
+  - or: There's another. Prettier than the last.
+  - or: She's used the good glass. Don't.
+- **Sella** *(in passing)*: Hold still. Look at the water.
+- **Sella** *(in passing)*: A jam jar. She's kept my jam jar.
+  - or: Nothing. It's only a light on a stick.
+  - or: That's the wrong way round. I always did it the wrong way round.
+
+`90zt_abbey.js:46`
+
+- **?**: Oda Reck, lamps. Six days.
+- **?**: Her sister. Nine days.
+- **?**: Wick Tarrow, 71. Nets.
+- **?**: Two Hallams. Cannot sit up.
+- **?**: Bly, 7. Small spoon.
+- **?**: Old Marrin. Cannot sit up.
+- **?**: Dace, dredger. Cannot sit up.
+- **?**: The Fenn boys, all three.
+- **?**: Isk, who brought them in.
+- **?**: ...and seven more.
+- **?**: Cal Orrin, ore boats. Day 4.
+- **?**: Pell, 9. Fell asleep standing.
+- **?**: The night shift. Five.
+- **?**: Nan Stroud. Cooks for ninety.
+- **?**: Teck and his apprentice.
+- **?**: Rell. Will not lie down.
+- **?**: A. Haldane. Cannot sit up.
+- **?**: Somebody from Heartfall.
+- **?**: Joss, 12. Asks the date.
+- **?**: ...and six more.
+
+`90zt_abbey.js:48 abRead`
+
+- *The Western Stair ordered twenty. One is a reserve.*
+- *There are nineteen people on it who need one each.*
+
+`90zt_abbey.js:50 abScrap`
+
+- *A scrap of paper, tucked under the seat. All it says is "Sella".*
+- **Sella**: You knew I'd jump in after the boy.
+- *Dema nods.*
+- **Sella**: Were you ever going to tell me?
+- **Dema**: I was going to write you something good on the way back.
+
+`90zt_abbey.js:56 talk`
+
+- **?**: They got there. All of them. It rained the second night.
+  - or: Nineteen. I've counted them out loud, so nobody can say.
+  - or: Nine here. It goes slower. It goes.
+- **?**: I can do two spoons at once now.
+  - or: One more and I can stop. That's what I said last time.
+- **?**: A pinch at a time, I told him. They're only little.
+  - or: Mind the shirts. They're the only dry thing in the building.
+- **?**: Boiled. Twice. She checks.
+- **?**: She used to do this. The girl. I'm only doing it till she's back.
+  - or: They like the crust. I like the crust. We're working it out.
+
+`90zt_abbey.js:61 abAsk`
+
+- **?**: You've read them both, then.
+  - or: Both lists are on the stand. I'd want you to read them.
+  - or: I sold that boat twice in my head on the way here.
+- **Dema**: Eight if we're close.
+- *Nineteen bundles.*
+- ▸ *He says:* Carry the reeds up the river.
+- ▸ *He says:* Leave them here.
+- ▸ *He says:* Share them.
+- ▸ *He says:* I'm not ready.
+- *The Stair is treated. These people go to the coast hospital: two nights in an open boat.*
+- ▸ *He says:* Yes.
+- ▸ *He says:* No, wait.
+- *The abbey is treated. The Stair sends its sick down on the barges and shuts the dormitory.*
+- *Fewer are treated at each end. The rest go to the coast. There is no more of it than there was.*
+- *Nobody says well done.*
+- ▸ *He says:* Continue
+
+`90zt_abbey.js:68 abCanvas`
+
+- *There are nine on the first relief list who cannot sit up.*
+- *You give up the canvas over your own bunk. The crew lace it to the end of the sail.*
+- *Nine can lie dry. It helps exactly one person.*
+- *It is the first thing you have done today that you feel sure about.*
+
+`90zt_abbey.js:69 abDone`
+
+- *Sella shoulders the first bundle herself. Dema steps aside.*
+- **Dema**: The one at the window will ask you when. They always ask when.
+- **Dema**: You'll owe every one of those families.
+- **Sella**: I know. I've got their names.
+- **Dema**: I'll cut it thin.
+- **Sella**: I'll see them across. Both lots.
+
+`90zt_abbey.js:72 abTooth`
+
+- **A girl with a spoon**: My father's at the upper landing. Will you give him this?
+- ▸ *He says:* Do you want a receipt?
+- **A girl with a spoon**: I want him to know I've lost the bottom one.
+- ▸ *He says:* Continue
+- *Under the flap is a small white tooth.*
+- *You wrap it in the piece of paper that held your gloves.*
+
+`90zt_abbey.js:81 abCome`
+
+- *The pews are beds. Somebody has hung clean shirts between the saints.*
+- *A girl is trying to swallow water, a spoonful at a time.*
+- *One of the twenty bundles is open.*
+- **Dema**: Nineteen left. It takes nineteen to treat everybody here.
+- **Sella**: The dispensary ordered twenty.
+- **Dema**: And one's a reserve. I used to make the run.
+- **Dema**: There are beds at the coast hospital for whoever gets left out. It's two nights in an open boat.
+- **Sella**: I could sell the skiff.
+- **Dema**: It would fetch four.
+- *Neither of them laughs.*
+
+`90zt_abbey.js:90 fmAfter`
+
+- *The tide has gone a very long way out.*
+- **Inch**: There's something on the sand. Past the end of the planks. ...I think it knows me.
+- *Sella carries the first bundle to the window.*
+- **Children on the coast**: You've got a fish on your coat.
+- **Sella**: I did it myself. It was meant to be a boat.
+- **Children on the coast**: When are you coming back with the rest?
+- **Sella**: Next cutting's the tenth of spring. The tenth. I'll be stood right there.
+- **The dispenser**: Twenty ordered. Nineteen received.
+- *The dispenser crosses out the reserve. It takes one line.*
+- **Sella**: That's my berth paid for. Somebody has to get you up that river.
+- *Sella takes down the card for her first voyage, and turns it over.*
+- **Sella**: Is that one N in Haldane, or two?
+- *She writes down every family she owes. It takes both columns.*
+- **Sella**: I'll work it off. Go on, before I ask you to stay.
+- **The mother of the boy**: You're the one who was there when my boy went in.
+- **The mother of the boy**: I run ore down and people up. There's room on the tender.
+- **The dispenser**: Nine here. Ten there. And the rest of you, by the sea.
+- *Both landings give up their cargo space. There is no extra medicine.*
+- **Sella**: That's every boat on the quay gone to beds. I'll see them across.
+- **Sella**: I'll catch you up. Don't let anybody else steer.
+
+`90zt_abbey.js:96 talk`
+
+- **?**: Four crossed off. I started with the ones who'd shout.
+  - or: She's an ore tender. She steers like a wardrobe. Get in.
+  - or: Tide's out till dinner. Go and see what he's looking at.
+- ▸ *He says:* Let's go up.
+- ▸ *He says:* Not yet.
+- ▸ *He says:* Goodbye
+- **?**: Up the river, then. Backwards, mostly.
+
+`90zt_abbey.js:99 c7Up`
+
+- **?**: We're loaded. She'll wait for you. The tide won't say so.
+- ▸ *He says:* Take us up.
+- ▸ *He says:* Not yet.
+- ▸ *He says:* Goodbye
+
+`90zu_glimmer.js:83`
+
+- **Inch** *(a note on screen)*: It's coming in. It won't go without you. It's only doing it to be rude.
+
+`90zu_glimmer.js:93 glCome`
+
+- *A ship, lying a mile from the sea.*
+- *A rib lights as each wisp goes through it. It looks like an animal learning to breathe.*
+- **Inch**: That's the Court. I'm not late. I'm just very behind.
+
+`90zu_glimmer.js:94 glOpen`
+
+- **Inch**: There's a side door. It knows me.
+- **Inch**: ...You can stop now.
+- *It does not stop.*
+
+`90zu_glimmer.js:105 talk`
+
+- **The Keeper of Replies**: We used to count the letters. Now we read them.
+- **The Keeper of Replies**: The square is full. I keep looking at it.
+- **A young clerk**: A corner off means it got there. No corner means they answered.
+- **A young clerk**: I've done forty. There are only thousands.
+- **A young clerk**: The pilot register's on the stand. It's public. Nobody ever looks.
+
+`90zu_glimmer.js:115 glRegP`
+
+- **?**: Bar, inward. Clear.
+- **?**: Oven, one batch
+- **?**: Relief punts. Two.
+- **?**: Lamp oil, a night
+- **?**: Ferrymoor tow. Out.
+- **?**: Ferry, one crossing
+- **?**: Ferrymoor tow.
+- **?**: One hammer stroke
+- **?**: Bar, outward.
+- **?**: Kiln, an hour
+- **?**: Salt packet. In.
+- **?**: Loom, one row
+
+`90zu_glimmer.js:117 glScene`
+
+- **The Keeper of Replies**: You took my picture.
+- **Inch**: I've got it. It's only creased where it was torn anyway.
+- **Inch**: You'd closed the search.
+- **The Keeper of Replies**: We found a man with a scarred palm, at Rimeglass. We read him the question. We marked it delivered.
+- *The family's copy went home stamped ANSWERED. Ashlow waited months for the next post.*
+- *There are thousands of blue stamps.*
+- **The Keeper of Replies**: Did the man receive the question?
+- **Inch**: Yes.
+- **The Keeper of Replies**: And did he answer?
+- *The Keeper starts to smile.*
+- **Inch**: On the road. When I asked him again.
+
+`90zu_glimmer.js:119 glPouch`
+
+- **The Keeper of Replies**: Your pouch, please.
+- **Inch**: Can I have one thing out of it? It's the score of a school race.
+- *A strip of blue glass.*
+- **Inch**: I take it to the same bed every year. She died. Her little brother says he'll run next time.
+- *The Keeper closes Inch's light around it, and says nothing about regulations.*
+- *The clerk turns a stamp over. On the next envelope, she writes in pencil.*
+- **A young clerk**: So we can tell the two sorts apart.
+- **A young clerk**: And who do I put down for the picture?
+- ▸ *He says:* Say you ordered it.
+- ▸ *He says:* Look at Inch.
+- **Inch**: No. I was very brave while you were asleep. I'd like to keep that.
+- ▸ *He says:* Continue
+- **Inch**: Me. I was very brave while he was asleep. I'd like to keep that.
+- *Inch puts his own light against a blank slip, until there is a tiny brown hole in it.*
+- **A young clerk**: I'll file it under I.
+- **Inch** *(a note on screen)*: What's that one, on the stand? It says Ferrymoor.
+
+`90zu_glimmer.js:122 glRegister`
+
+- *The second Ferrymoor bowed, somebody's foundry bought one extra hammer stroke.*
+- *The same buyer is on hundreds of earlier slips. Nobody on this coast had ever bowed before.*
+- **Inch**: They didn't fall down. They were spent.
+
+`90zu_glimmer.js:129 glOut`
+
+- **Inch**: When I came back with the news about you, I was going to light this whole place up.
+- *You did.*
+- **Inch**: I had a much better entrance planned.
+
+`90zu_glimmer.js:130 glTrust`
+
+- **Inch**: What? You've got a face on.
+- ▸ *He says:* Can I trust you with a tooth?
+- *A little light goes on inside your breast pocket.*
+- ▸ *He says:* Continue
+- **Inch**: It's very small. I'll need both hands.
+
+`90zu_glimmer.js:133`
+
+- **Sella**: Hold the lamp where I can see it. No. Where I can see it.
+- **Inch**: She steers like she's arguing.
+- **The mother of the boy**: That's my boy, waving. He'll be at it till the bend.
+- **Inch**: He's got a very good arm for somebody who drowned.
+- **People of the coast**: Mind the ore.
+- **Inch**: I miss her already. Don't tell her.
 
 `95_input.js:48 catchWisp`
 

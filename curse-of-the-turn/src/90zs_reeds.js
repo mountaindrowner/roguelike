@@ -12,7 +12,7 @@ MAPS.reedcuts=(()=>{const W=60,H=45,g=[];for(let y=0;y<H;y++)g.push([...'~'.repe
  line(RCMAIN);RCFALSE.forEach(line);for(let y=9;y<23;y++)for(let x=36;x<58;x++)if(!((x<38||x>55)&&(y<11||y>20)))put(x,y,',');for(let y=6;y<9;y++)put(46,y,',');put(46,6,'W');put(2,36,'E');put(2,37,'E');
  for(const[x,y]of RCROOF)for(let j=0;j<2;j++)for(let k=-1;k<1;k++)put(x+j-(x>=50?0:1),y+k,'%');for(const[x,y]of RCROOF)put(x,y,'r');for(const[x,y]of RCPOTS)put(x,y,'c');for(let j=-1;j<2;j++)for(let k=-1;k<1;k++)put(RCTOW[0]+j,RCTOW[1]+k,'%');put(...RCTOW,'t');for(const[x,y]of[...RCEND,[18,35],[28,26],[39,33]])put(x,y,'l');put(RCWIN[0]-1,8,'A');
  const cut=o=>Object.assign({t:'cut'},o),sol=o=>Object.assign(o,{t:'cut'});
- return{id:'reedcuts',name:'The Reed Cuts',sub:'A hundred lanterns, and one way through',bio:'village',tier:3,key:3,wisps:0,dim:.8,water:['#142e28','#193830','#20443a','#2c5648','#3e6c58'],fog:{get r(){return combat?7:4.6},get to(){return combat?13:10.5},a:()=>RC.top?.3:combat?.72:.86},lampHoles:1,rows:g.map(r=>r.join('')),
+ return{id:'reedcuts',name:'The Reed Cuts',sub:'A hundred lanterns, and one way through',bio:'village',tier:3,key:3,wisps:0,dim:.8,water:['#142e28','#193830','#20443a','#2c5648','#3e6c58'],fog:{get r(){return combat?7:4.6},get to(){return combat?13:10.5},a:()=>RC.top?.3:combat?.72:.95},lampHoles:1,rows:g.map(r=>r.join('')),
   legend:{',':{t:'cut'},'%':{m:5,t:'cut'},E:cut({exit:{to:'ferrymoor',at:'cuts',label:'Back to Ferrymoor'}}),W:cut({exit:{to:'abbey',at:'start',label:'Through the broken window',lock:()=>flags.stalk?null:'Not with that in the water behind you.'}}),
    r:sol(ktProp('rcroof',{big:1})),c:sol(ktProp('rcpot')),t:sol(ktProp('rctower',{big:1})),l:sol(ktProp('rclamp',{lamp:'w',lh:52,r:5})),A:sol(ktProp('rcabbey',{big:1,dx:24}))},
   spawns:{start:[4,36],pool:[38,22]},nolane:['start','pool'],ground2(g){rcWeed(g)},onLoad(){rcSet()},sync(){rcSync()},onWait(){rcStop()}}})();
@@ -63,7 +63,9 @@ Object.assign(DFOOT,{rclamp:[10,6,60],rcpot:[18,16,38]});
 
 // ---------- setting out ----------
 function rcParty(out){if(out){const me=party.find(isMe)||P;if(party.length>1){inv.ashore=(inv.ashore||[]).concat(party.filter(h=>h!==me));party=[me]}setActor(me)}else if(inv.ashore&&inv.ashore.length){for(const h of inv.ashore)if(party.length<4&&!party.some(q=>q.cid===h.cid&&h.cid)){h.x=P.x;h.y=P.y;h.rx=P.x;h.ry=P.y;party.push(h)}inv.ashore=[]}}
-function rcGo(){if(!flags.tally)return;hideInfo();if(flags.sunk){c7Black(()=>loadMap('abbey','start'));return}c7Black(()=>{const m=minuteOf()%1440/60;if(m<19.3&&m>5)c7Days(0,19.3);loadMap('reedcuts','start')},()=>{if(!rcOn())return;story([['sella','She used to let me hang the lights. I was six. I thought it was a game.'],['sella','If I say stop rowing, stop.']],()=>autoSave())})}
+function rcGo(){if(!flags.tally)return;hideInfo();if(flags.sunk){c7Black(()=>loadMap('abbey','start'));return}const ad=rcAdvice(),go=()=>c7Black(()=>{const m=minuteOf()%1440/60;if(m<19.3&&m>5)c7Days(0,19.3);loadMap('reedcuts','start')},()=>{if(!rcOn())return;story([['sella','She used to let me hang the lights. I was six. I thought it was a game.'],['sella','If I say stop rowing, stop.']],()=>autoSave())});if(ad.length)story(ad,()=>later(.3,go));else go()}
+// friends stay on the quay: the boat holds two and a wisp. Somebody who knows lamps, or water, has something to say first
+function rcAdvice(){const has=n=>party.some(h=>!isMe(h)&&h.name.includes(n)),o=[];RC.tin=RC.moss=0;if(has('Tinwhistle')){RC.tin=1;o.push(['tin','A real lamp smokes. If it isn\'t smoking, somebody wants you to follow it.'])}if(has('Moss')){RC.moss=1;o.push(['moss','Moss knows slow water. Go where the weed is soft. Listen at the corners.'])}return o}
 {const E=MAPS.ferrymoor.legend.E.exit,l=E.lock;E.lock=()=>{const w=l();if(w)return w;later(.05,rcGo);return flags.sunk?'She knows the way now.':'Sella holds the punt still for you.'}}
 {const f=MAPS.ferrymoor.onLoad;MAPS.ferrymoor.onLoad=function(){f.call(this);rcParty(0)}}
 function rcSet(){rcParty(1);rcPlant();Object.assign(RC,{a:0,ta:0,hx:1,hy:0,tr:[],v:null,lt:0,still:0,on:0,said:{},px:P?P.x:4,py:P?P.y:36,fall:0,wave:0,hook:null});const p=rtPut('rcskiff',P?P.x:4,P?P.y:36,{as:'rcskiff'});p.solid=0;p.row=0;RC.b=p;rcWay();if(flags.stalk)rcSync()}
@@ -113,7 +115,7 @@ C6.fr.push(dt=>{if(!cur||cur.id!=='reedcuts'||!P||!RC.b)return;const p=RC.b;P._s
  if(RC.v){RC.v.t+=dt;if(RC.v.t>9)RC.v=null}if(RC.top){RC.top.t+=dt;if(RC.top.go)RC.top.d=(RC.top.d||0)+dt}
  if(state!=='play'||dlg||cutscene||fadeT>0)return;RC.lt+=dt;
  if(RC.on&&!RC.top&&!rcM()&&!combat){rcWon();return}
- if(combat)return;RC.still+=dt;
+ if(combat)return;RC.still+=dt;for(const[i,f]of RCFORK.entries())if(Math.abs(P.x-f[0])+Math.abs(P.y-f[1])<3&&!RC.said['f'+i]){RC.said['f'+i]=1;if(RC.moss)rcStop();else if(RC.tin)tockTip('That lamp isn\'t smoking.',3.6)}
  // Sella says it at the first fork; if he only looks, she stops the boat herself
  if(!flags.stalk&&P.x>36&&P.y<23&&!RC.on)return rcRise();
  for(let i=0;i<3;i++){const[x,y]=RCFORK[i];if(cheb(P.x,P.y,x,y)<=2&&!RC.said['f'+i]){RC.said['f'+i]=1;cartBark('sella',['Two greens and a white. That\'s "Come in." I taught her that one. Stop rowing.','There\'s another. Prettier than the last.','She\'s used the good glass. Don\'t.'][i],4.4)}}

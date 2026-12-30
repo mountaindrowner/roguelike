@@ -42,6 +42,13 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c06_bell.js minute\|win\|ring\|play [phone]` | Frostbell: the minute, winning, ringing it too early, and a simple player that has to win the fight by the rules. |
 | `tools/check/c06_name.js name\|late [phone]` | The dispatch room and his name; Linn's later visit. |
 | `tools/check/c06_walk.js home\|save`, `c06_undo.js bell\|sled` | On foot from the ridge to his name and back; saving and falling at the bell; taking back a turn. |
+| `tools/check/c07_open.js`, `c07_packet.js` | His name, the gloves, the freight sheet, Linn's fare; the salt packet and the drawings of Rauth. |
+| `tools/check/c07_ferry.js line\|boom\|turn` | Ferrymoor, the first bow both ways, who stayed standing, the hot tally; the town from four sides. |
+| `tools/check/c07_reeds.js way\|turn\|fight [job] [mash]` | The reed cuts by boat, from four sides, and the stalker played with care and by attacking only (which has to lose). |
+| `tools/check/c07_abbey.js look\|up\|abbey\|share` | The Sunk Abbey and the three ways to spend nineteen bundles, with what each leaves behind. |
+| `tools/check/c07_glim.js play\|turn\|board [up\|abbey\|share]` | The ship on the sand, the Room of Replies, the light coming on, and the boat upriver. |
+| `tools/check/c07_mem.js stalk\|abbey\|glim\|friends\|phone [names]` | Saving in the middle of each scene, taking back a turn, friends who cannot fit in the boat, and every place on a phone. |
+| `tools/check/c07_fps.js` | How long a frame takes in each new place, beside Tumbledown. |
 | `tools/check/knot_out.js gx\|pen [lose\|back\|gone\|net\|hang]`, `knot_real.js gx\|pen desk\|phone play\|wear\|save` | Out of the first Knot and round the places by it, drawn by the graphics chip (the other tests use the pen): with the chip taken away, pictures that never arrive, every armour and job, and from the save. |
 | `tools/check/phone_side.js` | Phones held sideways and upright: no button on top of another, none cut off, walking and fighting. |
 | `tools/check/rescue.js blank\|full\|build\|frame\|knot\|twice\|lie` | The picture lost for good: the game comes back by itself, where he was. |
@@ -153,3 +160,28 @@ Every beat of C06.1, C06.2 and C06.3 in `STORY.md` was looked for in the build. 
 Played: every script in the table for C06, plus C01 from waking to the candle, the end of C04, C05's well, old saves and friends, and every seller. Frostbell's fight and the dispatch room on a desktop and a phone. Tumbledown, the Petal Road, the Grove, the Capwood and the Keep were looked at again, because the 3D light changed for the snow.
 
 Not done by real keys: the whole of C06 in one sitting. Each part starts where the last one ends.
+
+## C07 (30 December 2026)
+
+Every beat of C07.1 to C07.5 in `STORY.md` was looked for in the build. There but different:
+
+- He never speaks, so his questions are choices on screen or told.
+- "A century" is two hundred and forty years, as everywhere else.
+- Days on the coast pass in black between scenes; the fishing villages are what comes aboard, not places to visit.
+- The Western Stair itself is C08. The chapter ends on the river at night.
+
+| Found | Now |
+|---|---|
+| "It is the first thing you have done today that you feel sure about" was missing after the canvas. | Said. |
+| The maker's plate with one of Linn's six on it was talked of and was nowhere to see. | It is on a tow boat at Ferrymoor. |
+| Tinwhistle and Moss had nothing to say about the false lights. | Each has one line on the quay, and helps at the forks. |
+| Saving between the choice at the abbey and the girl's letter lost the letter. | It carries on from there. |
+| The wall mortar and the sails' seams were black. | The colour helper turned an `rgb()` colour into black. Fixed for every model. |
+| With the camera drawn back, the ground stopped short of the edge of the picture. | It reaches. |
+| On a phone the reed cuts' fog hid the small map and most of the way. | Thinner. |
+| The road sign at an exit said the same name twice ("The reed cuts, via The Reed Cuts"). | Once, everywhere. |
+| The mother of the boy had no picture, which stopped the talk. | She has one. |
+
+Played: every script in the table for C07; saving and loading in the middle of the stalker, the arrival at the abbey, the choice, the after-scene, the Room of Replies and the ship's door; taking back a turn in the boat fight gives back exactly the turn before; two friends in the party. Seen on a desktop, on a phone, and from four sides. Then at least one check from each earlier chapter that was touched, because the camera and the evening light were touched: the Hollow, C01's thief, the end of C04, Lantern Night, the well, Hushpine, Frostbell, his name, every seller, the turning view, the fight rules. `decorAudit()` 0 unruled and no violations. No page errors.
+
+Not done by real keys: the whole of C07 in one sitting. Each part starts where the last one ends. Nobody in the chapter has a recorded voice yet.

@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (644)
+## What he sees when he looks at things (811)
 
 
 ### `55_act.js`
@@ -761,7 +761,192 @@ None of this is voiced.
 - **A Crown**: Briar and small flowers, grown round a ring of dull gold. There are hours marked on the inside.
 - **A Piece of a Dial**: An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.
 
-## The journal (93)
+### `90zp_south.js`
+
+- Half a letter
+- Eight square inches. The lower half is torn away.
+- A freight sheet
+- HEARTFALL. Consignee, a dragon. On the back,
+- seven more of him.
+- nothing yet.
+- Ferrymoor tow roster. It was hot.
+- For a father at the upper landing. There is a tooth in it.
+- Inch has it. It is lit.
+- **door**: One lamp, one window, and a list of signals. The top one has a new tick by it.
+- **exit**: A stair goes down under the snow. Not yet.
+- If you lose
+- these I am
+- the sheep.
+- From: the Vale
+- You could always open that.
+- And what were they wrapped in?
+- Six children went out by those windows. I'd like to know what became of them.
+- I'll be at the old landing. Down the stair, below the Wolfgate.
+- We had a signal from Frostbell. First one in two hundred and forty years.
+- That was me.
+- It says here a passenger from Frostbell is two geese. Or a candle.
+- Which?
+- It doesn't say. We don't carry geese.
+- Would you take a hinge?
+- Ferrymoor. That'll do.
+- **The Tariff Book**: FROSTBELL, one passenger: two geese, or a candle. Below it, in new ink: or a hinge.
+- **The Tariff Book**: It has been open at the wrong page for some time.
+- **A Signpost**: FROSTBELL, up. EVERYWHERE ELSE, down.
+- **The Mail Boat**: Blue, narrow and in a hurry.
+- **The Salt Packet**: Broad, tarred and in no hurry.
+- **Salt**: For fish that have not been caught yet.
+
+### `90zq_packet.js`
+
+- It is made fast.
+- Your heels slide. It gives an arm's length.
+- It gives two.
+- The whole coast starts to move.
+- **The Great Line**: It is thicker than your wrist. The sail is on the other end of it.
+- **The Great Line**: Made fast.
+- It sucks air. She is dry.
+- It coughs, and gives you the sea back.
+- And again.
+- The boards are showing.
+- She lifts.
+- **Pump**: She is dry.
+- **The Pump**: The handle is wet and the deck is wetter.
+- **The Pump**: It has a crack in it, bound with somebody's belt.
+- **The Deckhouse**: Six bunks and a stove. You have the one under the leak.
+- **The Mast**: One tree, a long time ago.
+- **The Hold**: Salt, and things that wish they were not packed in salt.
+- **The Tiller**: You are not asked.
+- **The Capstan**: For the anchor. It takes four, or one and a lot of swearing.
+
+### `90zr_ferry.js`
+
+- **exit**: The tide is in. There is nothing that way but water.
+- **exit**: Fog, and reeds, and somebody else's boats.
+- Mind the boom. She's meant to be tied.
+- My shoulder's gone blue. Good throw, though.
+- I had hold of that rope. Then I was on the floor, and I didn't.
+- You'll want Sella. She knows the cuts.
+- Still blue. Still a good throw.
+- I've tied it twice now.
+- A tow master
+- Wire's down again. Nine a coil. I remember eleven.
+- Left knee. Yours?
+- We don't talk about it. We've all agreed.
+- Forty-one of us, up and down the coast. Same second.
+- A tow hand
+- Took the tally at six. We're out on the tide.
+- Left. I thought it was only me.
+- I put mine in a bucket. The bucket's warm.
+- I took it again. It's work.
+- Copper tally. It means they pay me if I drown.
+- I gave it back. I'll carry pies.
+- I gave it back. I carry pies.
+- He likes to see the boats go out.
+- I took the tally so he could see the boats. I had him. I had him by the feet.
+- He wants to know if he can do it again.
+- He's been told. He's been told by everyone.
+- A wet boy
+- I wasn't scared. I was cross.
+- She's got a fish on her coat. She did it herself.
+- I can swim now. Nearly.
+- The pie seller
+- A retired pilot
+- I'm retired. I just come down to disapprove.
+- I never spilled a drop. I handed my tally in nine years ago.
+- The cuts move. The flowers don't lie, though. Watch which way they're looking.
+- That's a tide with something on its mind.
+- First day on the roster!
+- I was on this boat. Him over there was on that one. We went down together.
+- First day off the roster.
+- They've given me a broom.
+- Mine's the better boat.
+- Same second. I saw his head go.
+- He's waving. Is he waving?
+- Mine's still the better boat.
+- The packet's master
+- A boy at the window
+- A girl reading lights
+- A boy reading lights
+- **A Tow Boat**: The maker's plate says J. OAREN, FERRYMOOR. That is one of Linn's six. He built it to last.
+- **A Tow Boat**: The maker's plate says J. OAREN, FERRYMOOR. The brass is two hundred years older than the boat.
+- **The Exchange Board**: Her advertisement, turned over. Nineteen families, in a small, careful hand. Three are crossed out.
+- **The Exchange Board**: PILOTS WANTED. PILOTS AVAILABLE. A TOOTH, FOUND. And, on good card: SELLA. HER FIRST VOYAGE. ENQUIRE.
+- **The Coat**: She took the coat with her. The owner is still looking.
+- **The Coat**: Half a name. "...AIN OF THE GOOD INTENT."
+- **The Pie Stall**: FISH. A smaller sign: ONLY FISH.
+- **The Cargo Boom**: Tied. Twice.
+- **The Cargo Boom**: It moves a little when nobody is touching it.
+- **The Harbour Bell**: For tides, fog and weddings.
+- **The Reading Lights**: Two greens and a white: come in.
+- **The Steps**: Worn in the middle, by people sitting down.
+- **Nets**: More holes than net, but well tied holes.
+- **A Garden, Floating**: Onions. If it comes loose you follow it.
+- **A Reed Hut**: Somebody is asleep in it, on purpose.
+- **The Dispensary Scale**: It is weighing nothing, very exactly.
+- **A Tow Boat**: Most of her is under the water, pulling.
+- **A Green Skiff**: Low and quick. There is no name on her yet.
+- **An Ore Tender**: Going up empty. Nobody minds passengers when it is empty.
+- **A Relief Punt**: Canvas over, straw under, a light at the front.
+
+### `90zs_reeds.js`
+
+- **exit**: Not with that in the water behind you.
+- She knows the way now.
+- Sella holds the punt still for you.
+- **A Light**: Three jam jars, two bits of green glass. "Come in."
+- **A Bell Tower**: The bell is just above the water. Something has been standing on the roof for a long time.
+- **Chimney Pots**: Somebody's kitchen is under there.
+- **A Roof**: Good tiles. The fish have it.
+
+### `90zt_abbey.js`
+
+- **exit**: Sella is not getting into a boat until somebody decides.
+- A girl with a spoon
+- A man with water
+- An old man
+- How many can sleep dry under the sail?
+- I've decided.
+- That one's breathing better. That's the one I opened.
+- Tide's in an hour. Somebody say something.
+- The boats go whether we're ready or not.
+- **Two Lists**: Side by side, held down with a spoon.
+- **The Reeds**: A pallet, swept.
+- **The Reeds**: Fewer than there were.
+- **The Reeds**: Nineteen, sealed. Each one has a family's name on the tag.
+- **The Altar**: A kettle, some cups, and one bundle, opened very carefully.
+- **Candles**: Lit for whoever, and also to see by.
+- **A Pew**: "In memory of a dry summer," says the plate.
+- **The Green Skiff**: Her boat. It has her name in it, on a scrap.
+- **The Green Skiff**: Her boat. Something is tucked under the seat.
+- The boy's mother
+- My boy's still telling people. It gets deeper every time.
+- Mind the ore. It minds nobody.
+- A public pilot
+- She said you'd want somebody else, and you'd complain about it.
+- I go by the marks. I don't do conversation.
+
+### `90zu_glimmer.js`
+
+- **exit**: It is a very small door. Inch would like to do this part.
+- **exit**: Inch has not finished being brave.
+- **exit**: Inch has stopped at the book on the stand. It says FERRYMOOR.
+- Crews bowed.
+- Same second.
+- **Read it**: Not while he is explaining himself.
+- **Public Pilot Register**: One line is redder than the others.
+- **Public Pilot Register**: Every boat, and every turn sold on the coast.
+- **The Clerk's Desk**: Two piles. One of them has its corners cut.
+- **The Clerk's Desk**: One pile. Every stamp is blue.
+- **Letters**: "Is it still snowing where you are?" ANSWERED.
+- **Letters**: "Did you get the socks?" ANSWERED. In another hand: no.
+- **Letters**: "Is the dog all right?" ANSWERED.
+- **Letters**: "Come home." ANSWERED.
+- **A Square of Wall**: You, more or less. The tear goes through your shoulder.
+- **A Square of Wall**: Nothing. A nail.
+- **An Anchor**: It held. Everything else went.
+- **A Tide Stake**: Weed, up to about your neck.
+
+## The journal (107)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -896,7 +1081,24 @@ None of this is voiced.
 - One of the return drawers at the sorting house still opens on the well side. There may be an answer.
 - A pair, and a spare left.
 
-## Cards: the big words across the screen (101)
+### `90zp_south.js`
+
+- The parcel is still wrapped.
+- Take the stair below the Wolfgate, down to the old landing.
+- The salt packet is slower. Ask her master.
+- Ferrymoor. Ask at the pilot exchange who made the barges.
+- Not everyone fell. Find out who stayed standing.
+- Go with Sella after her skiff. At a fork, stop rowing.
+- Nineteen bundles, and two lists.
+- Take the reeds to the dispensary window.
+- Sella has something to do at the pilot exchange.
+- See the first transfers ashore.
+- Look at the register, then back over the sand.
+- The tide is out. Go with Inch, over the sand.
+- The tide will wait. Go aboard.
+- The river goes up from here. (The next chapter is still being written.)
+
+## Cards: the big words across the screen (103)
 
 
 ### `30_world.js`
@@ -1075,7 +1277,12 @@ None of this is voiced.
 - The Hollow
 - South of the Petal Road
 
-## Notes and refusals: the small words the game says (229)
+### `90zs_reeds.js`
+
+- THE REED STALKER
+- It wades where the boats go
+
+## Notes and refusals: the small words the game says (253)
 
 
 ### `40_time.js`
@@ -1114,6 +1321,13 @@ None of this is voiced.
 - RIPOSTE READY
 - BOYS! TO ME!
 - ...rise...
+
+### `46_wits.js`
+
+- READ
+- TURN STOLEN ×{n}
+- TURN STOLEN
+- OFF BALANCE
 
 ### `50_abilities.js`
 
@@ -1287,6 +1501,11 @@ None of this is voiced.
 - You stop: battle!
 - Game saved.
 
+### `90ba_turn.js`
+
+- **Look around**: ↺ and ↻ turn the view.
+- **Look around**: E and R turn the view.
+
 ### `90n_watch.js`: The Watch (C01.3)
 
 - **KEPT**: A brass tag
@@ -1412,13 +1631,46 @@ None of this is voiced.
 
 - **KEPT**: A little brass seal, and a parcel. Still wrapped.
 
+### `90zp_south.js`
+
+- **KEPT**: Very good gloves, half a letter, a freight sheet
+
+### `90zr_ferry.js`
+
+- his shoulder
+- **KEPT**: A copper tally
+
+### `90zs_reeds.js`
+
+- TANGLED
+- it goes under
+- short
+- IT HOLDS
+- THE POTS GO
+- DRAGGED
+- HOOKED
+- THE HOOK!
+- under
+- REEDS
+- it only leans
+- STAYED
+
+### `90zt_abbey.js`
+
+- **KEPT**: A folded paper
+
+### `90zu_glimmer.js`
+
+- **REMEMBERED**: One hammer stroke. A foundry, up the river.
+- **TO BE CONTINUED**: The Western Stair is still being written.
+
 ### `95_input.js`
 
 - {nx.name} leads the way.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (162)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (163)
 
 
 ### `20_data.js`
@@ -1609,3 +1861,7 @@ None of this is voiced.
 
 - **The Bell Prior**: THE BELL PRIOR. Two hundred and forty years inside this broken piece of the evacuation, cutting each new rope before the alarm.
 - **A Stone Attendant**: A brother who knelt too long. He gets up when the Prior calls.
+
+### `90zs_reeds.js`
+
+- **A Reed Stalker**: It stands so still that things nest in it. From behind it is all reeds. It has to come alongside before there is anything to hit.

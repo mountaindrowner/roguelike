@@ -936,7 +936,8 @@
     "linn",
     "novice",
     "linnb",
-    "linnd"
+    "linnd",
+    "linnl"
    ],
    "story": [
     "Linn"
@@ -986,6 +987,153 @@
     "A bell student"
    ],
    "note": "Two of them, on a later visit."
+  },
+  {
+   "key": "sella",
+   "name": "Sella",
+   "role": "companion",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "sella",
+    "sellaw"
+   ],
+   "story": [
+    "Sella"
+   ],
+   "note": "Twenty or so, a pilot. Quick, dry, half a joke ahead of what she feels. Joins in C07."
+  },
+  {
+   "key": "dema",
+   "name": "Dema",
+   "role": "main",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "dema"
+   ],
+   "story": [
+    "Dema"
+   ],
+   "note": "Fifties. Taught Sella to steer, and to lie with lights. Tired, exact, never asks to be forgiven."
+  },
+  {
+   "key": "glkeep",
+   "name": "The Keeper of Replies",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "glkeep"
+   ],
+   "story": [
+    "The Keeper",
+    "the Keeper of Replies"
+   ],
+   "note": "Very old and made of light. Formal, slow. \"Keeper\" alone still means only the hooded man."
+  },
+  {
+   "key": "glclerk",
+   "name": "A young clerk",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "glclerk"
+   ],
+   "story": [
+    "a young clerk"
+   ],
+   "note": "Glimmerhold. Bright, careful, breaks a rule in pencil."
+  },
+  {
+   "key": "dispenser",
+   "name": "The dispenser",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "dispenser"
+   ],
+   "story": [],
+   "note": "Counts out what there is. Not unkind."
+  },
+  {
+   "key": "packetm",
+   "name": "The packet's master",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "packetm",
+    "packetp"
+   ],
+   "story": [],
+   "note": "Sells a passage for work. Few words."
+  },
+  {
+   "key": "c7mother",
+   "name": "The mother of the boy",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "c7pilot"
+   ],
+   "story": [],
+   "note": "An ore tender pilot. Takes him upriver if Sella stays."
+  },
+  {
+   "key": "abgirl",
+   "name": "A girl with a spoon",
+   "role": "quest",
+   "voiced": "blocked",
+   "voice": null,
+   "ids": [
+    "abgirl"
+   ],
+   "story": [
+    "the girl with the spoon"
+   ],
+   "note": "A child: text. Her tooth goes to her father in C08."
+  },
+  {
+   "key": "c7kids",
+   "name": "Children on the coast",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "potboy",
+    "potgirl",
+    "seaboy",
+    "winboy"
+   ],
+   "story": [],
+   "note": "Children: text."
+  },
+  {
+   "key": "c7folk",
+   "name": "People of the coast",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "mailman",
+    "pilotb",
+    "pilotc",
+    "pkhand",
+    "pkmate",
+    "sailora",
+    "sailorb",
+    "sailorc",
+    "dockhand",
+    "lampa",
+    "lampb",
+    "c7pub"
+   ],
+   "story": [],
+   "note": "Pilots, sailors, lampfolk. Background: text."
   }
  ]
 }
