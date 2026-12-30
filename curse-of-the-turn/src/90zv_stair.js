@@ -103,9 +103,9 @@ MAPS.stair=(()=>{const g=[];for(let y=0;y<AVH;y++)g.push([...(y>=36?'~':'X').rep
   spawns:{start:[17,34],top:[17,4],mid:[12,21]},nolane:['start','top','mid'],firstVisit(){},onLoad(){avSet()}}})();
 C3MAPS.add('stair');TONE.stair=.4;OST_PLACE.stair='night';
 // the light in here is the windows' and the water's: cool from nowhere, warm from the walls
-const AVDARK=new Set(['stair']);
-{const f=b3LightNow;b3LightNow=function(){const L=f();if(!cur||!AVDARK.has(cur.id))return L;return Object.assign({},L,{c:[.34,.38,.46],a:[.62,.66,.78],key:'av'+cur.id})}}
-function avSet(){Object.assign(AV,{t:0,seq:[],shiver:0,breath:0,busy:0});for(let v=0;v<3;v++){const p=rtPut('avmount',18,[30,18,8][v],{v,as:'avmount',fy:-3-v*.1});p.up=0;p.solid=0}
+const AVDARK=new Set(['stair']),AVLUM={};
+{const f=b3LightNow;b3LightNow=function(){const L=f();if(!cur||!AVDARK.has(cur.id))return L;const W=AVLUM[cur.id]||[[.34,.38,.46],[.62,.66,.78]];return Object.assign({},L,{c:W[0],a:W[1],key:'av'+cur.id})}}
+function avSet(){Object.assign(AV,{t:0,seq:[],shiver:0,breath:0,busy:0});for(let v=0;v<3;v++){const p=rtPut('avmount',18,[30,18,8][v],{v,dx:-12,as:'avmount',fy:-3-v*.1});p.up=0;p.all=1}
  avPut('avweigh',7,34,{fy:33.6});avPut('avboard',26,35,{fy:35.2,up:0});avPut('fmore',9,38,{fy:38,up:0});AV.barge=avPut('fmtow',27,38,{v:1,fy:38,up:0});avPut('fmore',17,39,{fy:39,up:0});avPut('avsacks',14,8,{fy:8});avPut('avchest',24,34);
  c6Cold('stair',[[8,32,46,20,150,[1,.7,.4]],[28,32,46,20,150,[1,.7,.4]],[12,20,118,20,130,[1,.72,.42]],[24,20,118,20,130,[1,.72,.42]],[14,9,192,16,120,[1,.74,.46]],[22,9,192,16,120,[1,.74,.46]],[18,3,240,20,170,[1.1,.8,.46]],[18,36,30,60,200,[.3,.5,.62]],[18,26,90,0,140,[.34,.36,.44]],[18,15,160,0,140,[.36,.38,.44]]])}
 // warm light lying on the black water

@@ -459,10 +459,11 @@ function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)retur
 function b3View(p){const dx=p[0]-C3.tx,dz=p[2]-C3.ty*B3.k;return[C3.tx+dx*C3.co-dz*C3.si,p[1],C3.ty*B3.k+dx*C3.si+dz*C3.co]}
 function b3Sc(p){if(C3.a)p=b3View(p);return C3.F/(C3.D-(p[2]-C3.ty*B3.k)*B3.cp-(p[1]/B3.cp)*B3.sp)}
 function b3Proj(p){if(C3.a)p=b3View(p);const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
-function b3Rect(M){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
-  const sp=B3.sp,cp=B3.cp,tz=C3.ty*B3.k;let off=false;const co=C3.co,si=C3.si,tx=C3.tx,trn=C3.a;b3Each(M,(x,h,z)=>{if(trn){const dx=x-tx,dz=z-tz;x=tx+dx*co-dz*si;z=tz+dx*si+dz*co}const rel=z-tz,d=C3.D-rel*cp-h/cp*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return null;
+// (all: the ground of a place built as one model. Part of it is always behind the lens; the chip cuts it off there)
+function b3Rect(M,all){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
+  const sp=B3.sp,cp=B3.cp,tz=C3.ty*B3.k;let off=false;const co=C3.co,si=C3.si,tx=C3.tx,trn=C3.a;b3Each(M,(x,h,z)=>{if(trn){const dx=x-tx,dz=z-tz;x=tx+dx*co-dz*si;z=tz+dx*si+dz*co}const rel=z-tz,d=C3.D-rel*cp-h/cp*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return all?{sx:0,sy:0,sw:cw,sh:ch}:null;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
-function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M);if(r){b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
+function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M,b.all);if(r){b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
   if(C3.a&&trnSwing()&&rmReady())trnOne(todo);
   for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);if(rmReady())rmGlass();const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn

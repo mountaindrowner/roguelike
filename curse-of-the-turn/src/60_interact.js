@@ -87,7 +87,7 @@ let spendLater=0;
 function freeGob(o){inv.pot++;goldO(o,rr(10,16)*floor);o.freed=1;SFX.chest();return'The goblin is free! "Thank you, Boss!" They hand you a potion and their savings.'}
 function doAct(ref,k){if(!canAct())return;const o=ref.o,f=FL[o.kind],a=f.acts[k];if(!a||o.used)return;
   if(a.cond&&!a.cond(o))return say(a.no||'Not now.');if(cheb(P.x,P.y,o.tx,o.ty)>1){goNear(o);return}
-  snap();if(!(f.renew||a.renew)){o.used=1;if(o.pid)ms(cur.id).used[o.pid]=1}SFX.click();const msg=a.f(o)||'';log(f.n+': '+msg,a.r==='safe'?'#9aff9a':'#ffd080');ftext(TX(o.tx),TY(o.ty)-10,a.n.toUpperCase(),'#ffe8b0',.75,1);
+  snap();if(!(f.renew||a.renew)){o.used=1;if(o.pid)ms(cur.id).used[o.pid]=1}SFX.click();const msg=a.f(o)||'';if(msg)log(f.n+': '+msg,a.r==='safe'?'#9aff9a':'#ffd080');ftext(TX(o.tx),TY(o.ty)-10,a.n.toUpperCase(),'#ffe8b0',.75,1);
   hideInfo();const extra=spendLater;spendLater=0;spend(100+extra);renderAbil()}
 function buy(ref,what){if(!canAct())return;const o=ref.o;if(cheb(P.x,P.y,o.tx,o.ty)>1){goNear(o);return}const c=what==='pot'?20+10*floor:30+10*floor;
   if(inv.gold<c)return say('Not enough gold ('+c+').');inv.gold-=c;dispGold=inv.gold;

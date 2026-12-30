@@ -250,9 +250,9 @@ const PFT={js:0,a:16,n:0,l:0,s:0,was:0,off:false,g:'',tr:0,tn:0,ts:0,tw:0};
 function perfTick(t){const dt=t-PFT.l;PFT.l=t;if(dt<=0||dt>400||document.hidden)return;PFT.a+=(Math.min(dt,120)-PFT.a)*.05;PFT.n++;
   if(PFT.tr===1){PFT.tn++;if(PFT.tn>15)PFT.ts+=dt;if(PFT.tn>=45){PFT.tr=2;const pen=PFT.ts/(PFT.tn-15);if(pen>PFT.tw*.85)gxRest(false);else PFT.a=pen;PFT.s=0;PFT.n=0}}
   else if(state==='play'&&!PFT.off){PFT.s=PFT.a>27?PFT.s+1:0;
-    if(PFT.was&&PFT.n>=90){if(PFT.a>PFT.was*.9){QSTEP--;PFT.off=true;if(!QSTEP)B3.low=0;resize()}PFT.was=0;PFT.s=0}
+    if(PFT.was&&PFT.n>=90){if(PFT.a>PFT.was*.9){QSTEP--;PFT.off=true;if(!QSTEP)B3.low=0;resize();render()}PFT.was=0;PFT.s=0}
     else if(!PFT.was&&PFT.s>60){PFT.s=0;if(GX.on&&!PFT.tr&&GX.want!=='1'){PFT.tr=1;PFT.tn=PFT.ts=0;PFT.tw=PFT.a;gxRest(true)}
-      else if(!QFAST){B3.low=1;if(QSTEP<2&&SC>2){PFT.was=PFT.a;PFT.n=0;QSTEP++;resize()}}}}
+      else if(!QFAST){B3.low=1;if(QSTEP<2&&SC>2){PFT.was=PFT.a;PFT.n=0;QSTEP++;resize();render()}}}}
   if(QFPS){if(!PFT.g)PFT.g=gxChip().slice(0,60)||'no 3D';
     let e=$('fpsT');if(!e){e=document.createElement('div');e.id='fpsT';document.body.appendChild(e)}if(!(PFT.at>t-400)){PFT.at=t;e.style.display='block';e.textContent=Math.round(1000/PFT.a)+' fps  '+PFT.a.toFixed(0)+' ms ('+PFT.js.toFixed(1)+' game)  '+cw+'x'+ch+'  x'+SC+'  '+(GX.on?'chip '+GX.draws+'/'+GX.ups:'pen')+'  '+PFT.g}}
   else if($('fpsT'))$('fpsT').style.display='none'}

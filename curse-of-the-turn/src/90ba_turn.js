@@ -78,7 +78,7 @@ function trnShows(o,x,z){const F=trnFoot(o.mesh),[X,Z,c,s]=o.at;if(F[0]>F[1])ret
 const trnSwing=()=>TRN.t<1;
 function trnOne(todo){const R=todo.filter(b=>b.p3==='room'&&b.see||b.row!=null);if(R.length<2)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const b of R){const r=b._r;x0=Math.min(x0,r.sx);y0=Math.min(y0,r.sy);x1=Math.max(x1,r.sx+r.sw);y1=Math.max(y1,r.sy+r.sh)}
   const U={sx:x0,sy:y0,sw:x1-x0,sh:y1-y0};R.forEach((b,i)=>{b._r=U;b._one=i?2:1;b._lead=R[0]})}
-function trnSort(L){const sw=trnSwing()&&rmReady();for(const d of L){const A=trnAnchor(d),v=trnV(A[0],A[1]),b=d[3];let k=v[1]+(A[2]||0);if(b&&b.m3M&&B3.ok&&b.row==null){const n=trnNear(b.m3M);if(n!=null)k=n+(b.p3==='room'?A[2]||0:-.25)}if(sw&&b&&b.row!=null&&b.m3M)k=-1e6;d[7]=k;d[8]=v}L.sort((a,b)=>a[7]-b[7])}
+function trnSort(L){const sw=trnSwing()&&rmReady();for(const d of L){const A=trnAnchor(d),v=trnV(A[0],A[1]),b=d[3];let k=v[1]+(A[2]||0);if(b&&b.m3M&&B3.ok&&b.row==null){const n=trnNear(b.m3M);if(n!=null)k=n+(b.p3==='room'?A[2]||0:-.25)}if(sw&&b&&b.row!=null&&b.m3M)k=-1e6;if(b&&b.all)k=-2e6+trnV(b.x,b.y+(b.fy||0)*40)[1];d[7]=k;d[8]=v}L.sort((a,b)=>a[7]-b[7])}
 
 // ---------- walls of rock out of doors (the keep, the ridge) ----------
 // They are painted a row at a time, facing us. For each side we look from, the map is turned and the same painter paints it again.

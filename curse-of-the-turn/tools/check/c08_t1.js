@@ -1,0 +1,3 @@
+const H=require('./H.js');const[,,map,at,qq]=process.argv;
+H.run('c08t1',async h=>{await h.start('flags.c7end=1;flags.reeds="up";flags.reedsDone=1;flags.sella="with";flags.west=1;flags.toothGiven=flags.tag=flags.berenMet=flags.tubed=1;',map);await h.sleep(700);const[x,y]=at.split(',').map(Number);
+ await h.ev(([q,x,y])=>{TRN.q=q;P.x=P.rx=x;P.y=P.ry=y;fov();hideInfo();$('toasts').innerHTML=''},[+qq,x,y]);for(let i=0;i<4;i++){await h.sleep(900);await h.shot(i);h.log(JSON.stringify(await h.ev(()=>props.filter(p=>/^hhc|hhst/.test(p.kind)).map(p=>[p.kind,!!p.m3M,p._r&&[p._r.sx|0,p._r.sy|0,p._r.sw|0,p._r.sh|0],p.m3M&&p.m3M.mesh.tri.length]).concat([[B3.aw,B3.ah,[...(B3.miss||[])]]]))))}},{max:60000});
