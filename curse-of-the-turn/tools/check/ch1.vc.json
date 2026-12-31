@@ -483,6 +483,13 @@
   "kind": "branch"
  },
  {
+  "who": "toast:NEXT",
+  "voice": null,
+  "text": "He takes every turn you spend. Give yours away: press Space.",
+  "map": "road",
+  "kind": "pass"
+ },
+ {
   "who": "narr",
   "voice": "narr",
   "text": "She hooks the clasp from behind. The brass fist opens.",
@@ -1748,6 +1755,13 @@
   "text": "Goblins built it. They are very good at building things that lean.",
   "map": "town",
   "kind": "branch"
+ },
+ {
+  "who": "toast:Look around",
+  "voice": null,
+  "text": "E and R turn the view.",
+  "map": "town",
+  "kind": "pass"
  },
  {
   "who": "snout",

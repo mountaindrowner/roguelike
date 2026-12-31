@@ -54,20 +54,22 @@ Object.assign(DFOOT,{hhtable:[88,26,20],hhsettle:[54,20,30],hhflour:[34,14,24],h
 // ---------- the hot-pipe kitchen ----------
 const HHI={bio:'inside',indoor:1,tier:3,key:4,wisps:0};
 MAPS.hhkitch=Object.assign({id:'hhkitch',name:'The Hot-pipe Kitchen',sub:'Everybody\'s supper, and the pipes',
- rows:["###################","###################","#.sssss........H..#","#.................#","#.................#","#.....TTTT.......f#","#.................#","#bb...............#","#.................#","########dd#########"],
+ rows:["###################","###################","#.sssss........H..#","#.................#","#.................#","#.....TTTT.......f#","#................##","#bb.............###","##.............####","####....dd...######","#####......########"],
  legend:{s:{m:5},T:{m:5},f:{m:5},b:{m:5},H:{exit:{to:'hhrooms',at:'flour',label:'Through the flour hatch',lock:()=>flags.hatch?null:'Painted shut. Somebody has written STORAGE on it, and somebody has wiped it off.'}},d:{exit:{to:'hhearth',at:'kitch',label:'Out, onto the landing'}}},
  spawns:{start:[8,8],hatch:[15,3]},firstVisit(){},onLoad(){hhKitSet()}},HHI);
-RMSET.hhkitch={H:112,rail:30,low:'hh_brick',up:'hh_red',post:[1,8,12.6,18],beams:1,floor:'flag',win:[],lamps:[]};
+// the pipes are straight; everything else was built round them
+RMSET.hhkitch={H:112,rail:30,low:'hh_brick',up:'hh_red',post:[1,8,12.6,18],beams:1,floor:'flag',win:[],lamps:[],cut:[[17,6],[16,7],[15,8],[1,8],[3,9],[13,9]],lv:["","",".............22222",".............22222",".............22222",".............22222",".............2222"]};
 INDOOR.hhkitch={rugs:[],windows:[],lanes:[[8.5,8,8.5,3],[4,3.6,15,3.6]]};
 function hhKitSet(){rtPut('hhpipes',9.5,2,{as:'hhpipes',fy:1.2}).tx=9;avPut('hhstove',4,2,{fy:2.3});avPut('hhtable',7,5,{dx:12,fy:5.2});avPut('hhsettle',1,7,{dx:12,fy:7.2});avPut('hhflour',17,5);avPut('hhhatch',15,2,{v:flags.hatch?1:0,fy:1.4});
  c6Cold('hhkitch',[[4,3,30,18,120,[1.2,.66,.3]],[8,5,60,10,140,[1,.72,.44]],[15,3,40,10,90,flags.hatch?[1.1,.84,.5]:[.7,.5,.34]],[2,7,46,8,90,[.9,.56,.32]],[12,7,60,0,130,[.7,.52,.38]]]);
  if(state!=='title'&&!flags.kitSeen)later(.7,()=>{if(!c6On('hhkitch')||flags.kitSeen)return;flags.kitSeen=1;avSay('hhcook','Shut it! You\'re letting the soup out!',3.6)})}
 // ---------- seven households ----------
 MAPS.hhrooms=Object.assign({id:'hhrooms',name:'Empty Storage',sub:'Seven households',
- rows:["#########################","#########################","#.xx..ooooo.t.....xx...F#","#.............t.........#","#.......................#","#.......................#","#cc...cc..........cc.cc.#","#.......................#","#.....................L.#","#########################"],
+ rows:["#########################","#########################","#.xx..ooooo.t.....xx...F#","#.............t.........#","#.......................#","#.......................#","#cc...cc..........cc.cc.#","#....#....#.....#.......#","##..###..##.....#.....L.#","##########.....##########","#########################"],
  legend:{x:{m:5},o:{m:5},c:{m:5},t:{m:5},F:{exit:{to:'hhkitch',at:'hatch',label:'The flour hatch'}},L:{exit:{to:'hhledge',at:'gauge',label:'Down to the ledge'}}},
  spawns:{start:[14,7],flour:[23,3],duct:[21,8]},firstVisit(){},onLoad(){hhRoomSet()}},HHI);
-RMSET.hhrooms={H:118,rail:26,low:'hh_brick',up:'hh_wash',post:[1,5.2,11.6,16.6,20.4,24],beams:1,floor:'board',win:[],lamps:[]};
+// a storeroom that seven families have divided up: each has its own bay
+RMSET.hhrooms={H:118,rail:26,low:'hh_brick',up:'hh_wash',post:[1,5.2,11.6,16.6,20.4,24],beams:1,floor:'board',win:[],lamps:[],cut:[[1,8],[4,8],[6,8],[9,8],[15,9]]};
 INDOOR.hhrooms={rugs:[[12,4,5,3,'#6a4038','#b08a68'],[4,4,3,2,'#40586a','#8aa4ae']],windows:[],lanes:[[2,4.6,22,4.6],[14.5,8,14.5,3]]};
 function hhRoomSet(){avPut('hhdoorin',2,2,{dx:12,fy:1.3});avPut('hhoven',8,2,{fy:2.3});avPut('hhtube',12,2,{fy:1.3});avPut('hhshelf',18,2,{dx:12,fy:1.4});avPut('hhladder',23,2,{fy:1.3});avPut('hhladder',22,8,{v:1,fy:7.2,as:'hhduct2'});
  for(const[x,y,v]of[[5,4,0],[16,4,2],[20,4,3],[4,7,4],[9,7,5],[17,7,6]]){const p=avPut('hhcurt',x,y,{v,fy:y-.6,as:'hhcurt'});p.see=1}[[1,6,0],[6,6,1],[18,6,2],[21,6,0]].forEach(([x,y,v])=>avPut('hhcot',x,y,{v,dx:12,fy:y+.3}));if(!flags.c8end)avPut('hhcrib',14,3,{dx:8});

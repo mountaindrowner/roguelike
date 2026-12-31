@@ -124,13 +124,14 @@ MAPS.rowcross={id:'rowcross',name:'Rowcross',sub:'Two rows of houses, one river'
  firstVisit(){later(1.1,()=>{if(Q('line')<0)tockSay('Two rows of houses, and a clothesline between them. They post letters on it.')})},
  onLoad(){Object.assign(RWS,{gate:0,want:0,note:null,bask:null,full:0,seq:null,idle:4,say:2,up:0});questTick();for(const n of npcs){if(n.id==='farkeep')turnTo(n,-1,1);if(n.id==='nearkeep')turnTo(n,1,1)}}};
 MAPS.nellhouse={id:'nellhouse',name:'Nell\'s House',sub:'The house with the painted doors',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#e.abcf.h.S.P#","#............#","#............#","#...iL%%%j...#","#............#","#....dd......#","####....######"],
+ rows:["###################","###################","##.abcf.h.S.P##.e.#","##............#...#","##................#","#...iL%%%j....#...#","#.............#####","#............######","##....dd....#######","####......#########"],
  legend:{e:pr(BED,'bed'),h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),a:ktProp('pdoor'),b:ktProp('pdoor',{v:1}),c:ktProp('pdoor',{v:2}),f:ktProp('pdoor',{v:3}),S:ktProp('bitesun',{big:1}),P:ktProp('paintpots'),
   L:ktProp('longtable',{big:1,dx:36}),'%':{m:5},i:ktProp('chair'),j:ktProp('chair'),d:exitTo('town','nell')},
- spawns:{start:[6,6]},
+ spawns:{start:[6,7]},
  onLoad(){for(const p of props){if(p.kind==='pdoor'&&p.tx===6&&flags.sawdoor)rwLook(p,4);if(p.kind==='longtable'&&rwCake())rwLook(p,1)}}};
-RMSET.nellhouse={H:74,rail:22,low:'rm_panel',up:'plaster',post:[1,2.9,7.4,9.7,13],beams:1,floor:'board',win:[[2.1,2],[12.2,2]],lamps:[[6.5,5]]};
-INDOOR.nellhouse={rugs:[[5,4,4,3,'#4a6a5a','#e0b060']],windows:[[2,2],[12,2]],lanes:[[5.5,7,5.5,4],[3,3,11,3]]};
+// one big room for the table, with a bow in the near corner, and a small bedroom up a step
+RMSET.nellhouse={H:78,rail:22,low:'rm_panel',up:'plaster',post:[2,7.4,9.7,14],beams:1,floor:'board',win:[[[1,4,'nw']],[13.2],[[18,3,'e']]],lamps:[[6.5,5]],zone:[[14,2,17,5,'parq']],cut:[[1,4],[1,8],[13,7],[12,8]],lv:['','','...............222','...............222','..............1222','...............222']};
+INDOOR.nellhouse={rugs:[[5,4,4,3,'#4a6a5a','#e0b060']],windows:[],lanes:[[6.5,8,6.5,6],[3,3,16,4]]};
 
 // ---------- in Tumbledown: the way down, and Nell's house, over bare grass and nowhere else ----------
 const RWNEW=(()=>{const L=[];for(let y=3;y<13;y++)L.push([41,y,'=']);L.push([41,2,'J']);for(let y=14;y<18;y++)L.push([8,y,'=']);for(let x=4;x<8;x++)L.push([x,17,'=']);return L})();

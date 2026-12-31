@@ -47,14 +47,15 @@ ktMore({
  ahbrooms:{n:'Eleven brooms',g:'Sacred',f(M,{x,z}){const c=z-17;for(let i=0;i<11;i++){const a=x-32+i*3,h=6.5-i*.45,l=27-i*.4;p3Beam(M,'woodL',[a,h-1,c+2],[a+.6,l,c-5],1.1,{sh:1.1});kbx(M,i>7?'p_hay':'p_straw',a-.1,c+2.3,2.6,2.2,0,h,{sh:1.1})}}}});
 
 MAPS.ashhouse={id:'ashhouse',name:'Sister Ashlow\'s House',sub:'',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#L%S.q..W.kB.#","#...........e#","#............#","#..r.iT%j....#","#b...........#","#....dd......#","####....######"],
+ rows:["################","################","#L%S.q..W.kB####","#............###","#.............##","#..r.iT%j.....e#","#b............##","##...........###","####..dd..######","####......######"],
  legend:{'%':{m:5},L:ktProp('ahdrawers',{big:1,dx:12}),S:ktProp('ahstove',{big:1,lamp:'f',lh:8,r:4}),q:ktProp('ahsquare',{solid:1}),W:ktProp('ahcup'),k:ktProp('candles',{lamp:'w',lh:18,r:3}),B:ktProp('bookcase',{as:'ahbooks'}),e:ktProp('bed',{as:'ahbed'}),
   r:ktProp('rackdry',{as:'ahrack'}),i:ktProp('stool'),j:ktProp('stool'),T:ktProp('ahtable',{big:1,dx:12}),b:ktProp('ahbroom'),d:exitTo('grove','ashdoor')},
- spawns:{start:[6,6]},firstVisit(){},
+ spawns:{start:[6,7]},firstVisit(){},
  onLoad(){if(flags.joined_ashlow&&!flags.ashTea)flags.ashPane=flags.ashCup=flags.ashTea=flags.ashTold=1;// a save from before this house had an inside
   for(const p of props){if(p.kind==='ahstove'&&flags.ashPane)rwLook(p,1);if(p.kind==='ahcup'&&flags.ashTea)rwLook(p,1);if(p.kind==='ahtable'&&flags.ashTea)rwLook(p,1)}}};
-RMSET.ashhouse={H:84,rail:22,low:'rm_panel',up:'plaster',post:[1,4.6,7.2,10,13],beams:1,floor:'board',win:[[8.5,2]],lamps:[]};
-INDOOR.ashhouse={rugs:[[8,3,4,2,'#7a4a5a','#e0b8a0']],windows:[[8,2]],lanes:[[5.5,7,5.5,6],[2,4,11,4]]};
+// a long room that comes to a point: the bed is in the bow, with light on it from both sides
+RMSET.ashhouse={H:84,rail:22,low:'rm_panel',up:'plaster',post:[1,4.6,7.2,10],beams:1,floor:'board',win:[[8.5],[[13,3,'ne']],[[14,4,'ne']]],lamps:[],zone:[[1,2,4,3,'tile']],cut:[[13,3],[14,4],[14,6],[13,7],[1,7]]};
+INDOOR.ashhouse={rugs:[[8,3,4,2,'#7a4a5a','#e0b8a0']],windows:[],lanes:[[6.5,8,6.5,6],[2,4,11,4]]};
 TONE.ashhouse=.9;OST_PLACE.ashhouse=OST_PLACE.grove||'field';
 {const M=MAPS.grove,ol=M.onLoad;M.spawns.ashdoor=[19,9];M.nolane=[...(M.nolane||[]),'ashdoor'];M.onLoad=function(){ol&&ol.call(this);if(state!=='title')mwPlace('ahbrooms',18,9,{as:'ahbrooms'})}}
 

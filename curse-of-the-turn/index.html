@@ -3916,10 +3916,10 @@ function tutAfterWind(how){if(flags.knot_seen!==1||WND)return;if(dlg||modal||per
   ()=>{SFX.level();questTick();autoSave()})}
 // ---- the miller's house: a furnished interior beside the mill, with the cellar hatch inside ----
 MAPS.millhouse={id:'millhouse',name:'The Miller\'s House',sub:'Old Dunnet keeps it tidy',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#e.e.s.h.s.kK#","#............#","#...t...t...H#","#............#","#............#","#....dd......#","####....######"],
+ rows:["################","##e#e###########","#.....s.h.s.####","#............kK#","#...t...t......#","#............H.#","####...........#","#####...dd...###","######......####"],
  legend:{e:pr(BED,'bed'),s:pr(SHELF,'shelf'),h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),t:pr(TABLE,'table'),k:pr(WP.sacks,'sacks'),K:pr(WP.crates,'crate'),
   H:{hole:{to:'cellar',label:'Cellar hatch',look:'hatch'}},d:exitTo('road','mill')},
- spawns:{start:[5,6]},
+ spawns:{start:[8,6]},
  onLoad(){tutCatchUp()},
  firstVisit(){later(.9,()=>tockSay('Warm. Tidy. And somebody who is still moving.'))}};
 // if the closing scene was missed (a dialog was open, the player walked off), play it at the next chance
@@ -5236,11 +5236,11 @@ function assetsInit(){smokers=[];mice=[];shafts=[];glowAt=[];owls=[];decorPlace(
   const IN=INDOOR[cur.id];if(IN)for(const[x,y]of IN.windows||[]){addC(LVA.window,TX(x),y*TH+1,y*TH-1,{win:1,dp:'R7 window'});shafts.push({x:TX(x),y:y*TH-3})}
   if(IN)for(const[x,y]of IN.sconces||[]){addC(WP.sconce,TX(x),y*TH+2,y*TH-1,{dp:'R7 window'});lamps.push({x:TX(x),y:y*TH-8,k:'w',tx:x,ty:y,r:2})}}
 let camp=null;
-const INDOOR={millhouse:{rugs:[[4,4,5,2,'#6a3a2a','#d8a030']],windows:[[2,2],[8,2]],sconces:[[4,2],[10,2]],lanes:[[5.5,7,5.5,4]]},
-  hall:{rugs:[[7,3,2,7,'#8e2e2a','#d8a030']],windows:[[5,2],[10,2]],lanes:[[7.5,10,7.5,3],[7.5,6,2.5,5],[7.5,6,13,5]],
-    stuff:[[2,5,'dog',4,-1],[13,9,'barrel',-4,2],[13,9,'keg',6,3],[1,9,'barrel',6,2]]},
-  inn:{rugs:[[13,4,4,3,'#3a5a3a','#c8a060']],windows:[[3,2],[9,2]],lanes:[[8.5,10,8.5,6],[8.5,6,16,3],[8.5,6,3,4]],
-    stuff:[[10,2,'keg',0,-7],[10,2,'keg',2,-12],[11,2,'barrel',0,-7],[11,2,'sacks',8,-6]],mice:[8,2]}};
+const INDOOR={millhouse:{rugs:[[4,4,5,2,'#6a3a2a','#d8a030']],windows:[],sconces:[],lanes:[[8,7,8,4]]},
+  hall:{rugs:[[7,4,2,8,'#8e2e2a','#d8a030']],windows:[],lanes:[[7.5,12,7.5,4],[7.5,6,2.5,5],[7.5,6,13,5]],
+    stuff:[[2,5,'dog',4,-1],[14,6,'barrel',-2,2],[14,6,'keg',4,5],[1,6,'barrel',4,2]]},
+  inn:{rugs:[[13,4,4,3,'#3a5a3a','#c8a060'],[18,8,2,3,'#6a3a2a','#d8a030']],windows:[],lanes:[[9.5,10,9.5,6],[9.5,6,16,3],[9.5,6,3,4],[12,8,18,8]],
+    stuff:[[10,2,'keg',0,-7],[10,2,'keg',2,-12],[11,2,'barrel',0,-7],[11,2,'sacks',8,-6]],mice:[9,2]}};
 
 // ---------- the ground under all of it (called after bakeLived) ----------
 function bakeAssets(g){const W=MW*TW,H=MH*TH,R=rng(hashStr(cur.id)+313);
@@ -5788,7 +5788,7 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   if(fadeT>0){fadeA=Math.min(1,fadeA+real*4);if(fadeA>=1&&!pxHold()){fadeT=0;const f=fadeFn;fadeFn=null;if(f)f()}}else fadeA=Math.max(0,fadeA-real*2.5);
   trnTick(real);const ct=hlwCam()||c6Cam()||lnCam()||lwCam()||tlCam()||hmCam()||rwCam()||tbCam()||swCam()||srCam()||camTarget();
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
-  if(cur&&cur.rise&&c3On()&&state!=='title')riseCam(ct,real);else{C3.th=0;const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
+  if(cur&&cur.rise&&cur.rise!==rmRise&&c3On()&&state!=='title')riseCam(ct,real);else{C3.th=0;const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
     if(c3On()&&C3.F){// the lens sees further up than down, and widest at the far edge
       c3Set(SC*(1+JX.zoom),0,0);const e=c3Extent(),top=Math.min(e.dyT,vh2+TH*2);const up=rmReady()?RM.up:0,lo=rmReady()?Math.max(padM,64*dpr/SC):Math.max(padM,24*dpr/SC);const hold=(W,Hh)=>{camX=W>e.hwB*2?clamp(camX,e.hwB,W-e.hwB):W/2;camY=Hh+lo+up>top+e.dyB?clamp(camY,top-Math.max(WH,up),Hh-e.dyB+lo):rmReady()?Math.max((Hh+padM-up)/2,Hh-e.dyB+lo):(Hh+padM)/2};if(C3.a)trnClamp(hold);else hold(W,Hh)}
     else{camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh+padM>vh2*2?clamp(camY,vh2-WH,Hh-vh2+padM):(Hh+padM)/2}}
@@ -5922,7 +5922,7 @@ function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finish
     else if(it.k==='hole')L.push([Y-TH+3,()=>{ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(X,Y-6,10,5,0,0,6.283);ctx.fill();ctx.strokeStyle='rgba(200,160,255,'+(.4+.3*Math.sin(T*3))+')';ctx.lineWidth=1;ctx.stroke();for(let i=0;i<3;i++){const a=T*1.5+i*2.1;ctx.fillStyle='#c8a0ff';ctx.fillRect(X+Math.cos(a)*8,Y-6+Math.sin(a)*4-((T*8+i*5)%10),1,1)}hits.push({x:X-11,y:Y-12,w:22,h:12,ref:{t:'item',it}})},Y+3,,,,[X,Y,-TH+3]]);
     else if(it.k==='chest')L.push([Y,()=>{ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X-8,Y-2,16,3);blit(chest,X,Y);if(it.loot&&!flags['loot_'+it.loot]){ctx.globalAlpha=.3+.25*Math.sin(T*4);blit(sil(chest,'#ffd23a'),X,Y);ctx.globalAlpha=1}hits.push({x:X-9,y:Y-14,w:18,h:14,ref:{t:'item',it}})},,,,,[X,Y,0]]);
     else L.push([Y-3,()=>{const b=Math.round(Math.sin(T*4+it.x)*1.5),img=it.k==='gold'?COIN:it.k==='potion'?POT:it.k==='heart'?HEART:it.k==='mat'?MATI[it.m]:it.k==='strat'?STRAT[it.s].img:it.id==='turnstone'?TSTONE:SCROLL;ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(X-4,Y-2,8,2);blit(img,X,Y-2+b);if(it.k==='mat'||it.k==='strat'||it.k==='key'){ctx.globalAlpha=.35+.3*Math.sin(T*5);blit(sil(img,'#fff8d0'),X,Y-2+b);ctx.globalAlpha=1}hits.push({x:X-6,y:Y-14,w:12,h:14,ref:{t:'item',it}})},,,,,[X,Y,-3]])}
-  for(const n of npcs)if(!n.gone&&inView(n.x,n.y)&&(vis[n.y][n.x]||!cur.dark))L.push([n.zk!=null?n.zk:FY(n.ry)+.1,()=>drawEnt(n,npcImg(n),'npc'),,,,,trnEnt(n,.1)]);
+  for(const n of npcs)if(!n.gone&&inView(n.x,n.y)&&(!cur.dark||vis[n.y]&&vis[n.y][n.x]))L.push([n.zk!=null?n.zk:FY(n.ry)+.1,()=>drawEnt(n,npcImg(n),'npc'),,,,,trnEnt(n,.1)]);
   for(const m of mons)if(vis[m.y][m.x]){if(rm&&m.k==='barrel'&&!(m.flash>0)&&!m.tele){const X=(m.rx+m.lx)*TW+12,Y=(m.ry+m.ly)*TH+TH-2,o=rmObj(m,'barrelm',X,Y+1);if(o){o.hit=()=>rmHit(o,{t:'mon',m},X,Y,18,20);L.push([FY(m.ry),()=>{},Y+1,o]);continue}}L.push([FY(m.ry),()=>drawEnt(m,monImg(m),'mon'),,,,,trnEnt(m,0)])}
   for(const d of dying){d.m.flash=.2;L.push([FY(d.m.ry),()=>drawEnt(d.m,monImg(d.m),'mon'),,,,,trnEnt(d.m,0)])}
   if(state!=='title')for(const h of party)L.push([FY(h.ry)+(h===P?.3:.2),()=>drawEnt(h,heroImg(h),'hero'),,,,,trnEnt(h,h===P?.3:.2)]);
@@ -8318,7 +8318,7 @@ const rmWall=(x,y)=>{if(RM.v)[x,y]=trnTile(RM.v,x,y);return x<0||y<0||x>=MW||y>=
 const rmPier=(x,y)=>rmWall(x,y)&&!rmWall(x,y-1)&&!rmWall(x,y+1)&&!rmWall(x-1,y)&&!rmWall(x+1,y);// a wall one tile big
 
 // ---------- the paint ----------
-Object.assign(B3MAT,{rm_cellar:5,rm_temple:5,rm_rot:9,rm_panel:6,rm_velvet:8,rm_carpet:8,rm_junk:6,rm_mill:5});
+Object.assign(B3MAT,{rf_board:6,rf_flag:5,rf_brick:5,rf_tile:5,rf_parq:6,rf_earth:5,rm_cellar:5,rm_temple:5,rm_rot:9,rm_panel:6,rm_velvet:8,rm_carpet:8,rm_junk:6,rm_mill:5});
 {const kt0=ktTextures3;ktTextures3=function(){kt0();rmTextures()}}
 function rmTextures(){const T=(n,c,r)=>b3Tex(n,c,r),P=b3Paint;
   // cellar: big rough stones, no two alike, set in crumbling mortar
@@ -8339,6 +8339,7 @@ function rmTextures(){const T=(n,c,r)=>b3Tex(n,c,r),P=b3Paint;
     for(let k=0;k<9;k++){let x=(R()*64)|0,w=R()<.4?3:2;for(let y=0;y<64;y++){for(let q=0;q<w;q++)p((x+q)%64,y,q?'#6a5c6a':'#8a7c86');p((x+w)%64,y,'#201522');if(R()<.45)x=(x+(R()<.5?63:1))%64;if(w>1&&y>26&&R()<.05)w--}}
     for(let i=0;i<16;i++){const x=(R()*62)|0,y=(R()*46)|0;p(x,y,'#b8a8c8');p(x+1,y,'#8a7a98')}}),1);
   T('rm_topR',P(32,32,308,({F,P:p,R})=>{F(0,0,32,32,'#241a26');for(let i=0;i<110;i++)p((R()*32)|0,(R()*32)|0,R()<.5?'#1c131e':'#34283a')}),1);
+  for(const k in RMFLOORS)T('rf_'+k,P(128,64,1940,({F,R})=>RMFLOORS[k](F,R,128,64)),1);// the same floors, for the tiles that stand higher
   // the houses
   T('rm_panel',P(32,32,310,({F})=>{F(0,0,32,32,'#6e482c');F(0,8,32,2,'#9a6a42');F(0,10,32,1,'#3a2414');F(0,29,32,3,'#4e301c');F(0,29,32,1,'#8a5e3a');for(const x of[0,16]){F(x,11,2,18,'#7e5434');F(x+3,13,12,14,'#5c3a22');F(x+3,13,12,1,'#2e1c10');F(x+3,13,1,14,'#2e1c10');F(x+5,15,8,10,'#74502f');F(x+5,15,8,1,'#946640')}}),1);
   T('rm_win',P(20,26,311,({F})=>{F(0,0,20,26,'#4a2e1a');F(2,2,16,22,'#e8eef2');F(2,2,16,9,'#ffffff');F(2,18,16,6,'#c8d4d8');F(9,2,2,22,'#4a2e1a');F(2,8,16,1,'#4a2e1a');F(2,15,16,1,'#4a2e1a')}));
@@ -8402,32 +8403,94 @@ Object.assign(P3CLUT,{stool:1,urn:1,candles:1,rubble:1,rack:1,broom:1,logbasket:
 // H wall height; low, up: what the walls are made of, below and above the rail; the rest hangs on the back wall:
 // [what, tile column (middle), height, width, height, paint]
 const RMSET={
-  hall:{H:92,rail:27,low:'stone',up:'plaster',post:[1,4,6.3,9.7,12,15],beams:1,floor:'flag',arch:[[8,33,34,50]],win:[[5,2],[11,2]],lamps:[[4.5,5.2],[11.5,5.2]],sides:'banner'},
-  inn:{H:78,rail:24,low:'rm_panel',up:'plaster',post:[1,4.75,7.35,11,17],beams:1,floor:'board',win:[[3.5,2],[9.5,2]],hang:[['rm_pic',6.1,42,20,14],['rm_map',8.14,42,26,18]],lamps:[[7.35,5.4,1]],mugs:[11.6,15.4]},
-  millhouse:{H:74,rail:22,low:'rm_panel',up:'plaster',post:[1,3.95,8.1,10.05,13],beams:1,floor:'board',win:[[2.95,2],[9,2]],hang:[['rm_clock',5.1,50,16,16]],lamps:[],herbs:[10.4,12.6]}};
-function rmBox(){let y0=0;while(y0<MH&&map[y0].every(v=>v===1))y0++;let y1=MH-1;const wide=y=>map[y].filter(v=>v!==1).length;while(y1>y0&&wide(y1)<MW/2)y1--;return{y0,y1:y1+1}}// first floor row, and the row of the front wall
-function rmShell(S,G){const cx=MW*TW/2,X0=TW-cx,X1=(MW-1)*TW-cx,Z0=G.y0*TW,Z1=G.y1*TW,H=S.H,at=c=>c*TW-cx,back=[0,20,Z0-40];
-  const wall=(M,x,z0,z1,s)=>{const r=[x-s*40,20,(z0+z1)/2],D=z1-z0,q=(t,a,b,o)=>b3Q(M,t,[x,a,s>0?z1:z0],[x,a,s>0?z0:z1],[x,b,s>0?z0:z1],[x,b,s>0?z1:z0],D,b-a,Object.assign({ref:r,ol:false},o));
-    q(S.low,0,S.rail);q(S.up,S.rail,H);const bx=(a,b,h0,h1,d,t)=>b3Box(M,t||'wood',Math.min(x,x+s*d),Math.max(x,x+s*d),h0,h1,a,b,{});
-    bx(z0,z1,S.rail-2,S.rail+1.4,2,'woodL');bx(z0,z1,H-7,H,3);bx(z0,z1,0,3,1.4);for(let z=z0+44;z<z1-10;z+=48)bx(z-2.4,z+2.4,0,H-7,2.6);bx(z1-4,z1,0,H,4);
-    // the wall's cut top and its cut end
-    b3Box(M,'soot',Math.min(x-s,x-s*9),Math.max(x-s,x-s*9),0,H+.4,z0-8,z1-.6,{sh:.34})};
-  const A=M=>{M.ref=back;const W=X1-X0,q=(t,a,b,o)=>b3Q(M,t,[X0,a,Z0],[X1,a,Z0],[X1,b,Z0],[X0,b,Z0],W,b-a,Object.assign({ref:back,ol:false},o));
-    q(S.low,0,S.rail);q(S.up,S.rail,H);b3Box(M,'soot',X0-9,X1+9,H,H+.4,Z0-9,Z0,{sh:.34});
-    const bx=(a,b,h0,h1,d,t)=>b3Box(M,t||'wood',a,b,h0,h1,Z0,Z0+d,{noBack:true});
-    bx(X0,X1,S.rail-2,S.rail+1.4,2.2,'woodL');bx(X0,X1,H-8,H,4);bx(X0,X1,0,3,1.6);for(const c of S.post){const x=Math.max(X0+2.6,Math.min(X1-2.6,at(c)));bx(x-2.6,x+2.6,0,H-8,3);p3Beam(M,'wood',[x,H-26,Z0+2],[x,H-9,Z0+17],3)}
-    // rafter ends reach out over the room and stop where the picture is cut
-    for(const c of S.post)bx(Math.max(X0+2.6,Math.min(X1-2.6,at(c)))-3,Math.max(X0+2.6,Math.min(X1-2.6,at(c)))+3,H-8,H-2,20);
-    for(const s of[-1,1])wall(M,s<0?X0:X1,Z0,Z1,-s);
-    for(const[c]of S.win||[]){const x=at(c),h=38;p3Q(M,'rm_win',[x-10,h,Z0+.8],[x+10,h,Z0+.8],[x+10,h+26,Z0+.8],[x-10,h+26,Z0+.8],{ref:back,sh:1.5});bx(x-12.5,x+12.5,h-2.6,h,5,'woodL');bx(x-12,x+12,h+26,h+28.6,3);bx(x-12.4,x-10,h,h+26,2.4);bx(x+10,x+12.4,h,h+26,2.4);(M.pane||(M.pane=[])).push([x,h+13,Z0+1,10,13])}
-    for(const[c,h,w,t]of S.arch||[]){const x=at(c);p3Q(M,'rm_arch',[x-w/2,h,Z0+.9],[x+w/2,h,Z0+.9],[x+w/2,h+t,Z0+.9],[x-w/2,h+t,Z0+.9],{ref:back,sh:1.5});bx(x-w/2-2,x+w/2+2,h-3,h,5,'stone');(M.pane||(M.pane=[])).push([x,h+t/2,Z0+1,w/2-3,t/2-3])}
-    for(const[t,c,h,w,d]of S.hang||[]){const x=at(c);p3Q(M,t,[x-w/2,h,Z0+1.2],[x+w/2,h,Z0+1.2],[x+w/2,h+d,Z0+1.2],[x-w/2,h+d,Z0+1.2],{ref:back})}
-    if(S.mugs){const[a,b]=S.mugs;bx(at(a),at(b),52,53.6,6,'woodL');for(let x=at(a)+5,i=0;x<at(b)-3;x+=8,i++){b3Box(M,i%3?'p_pot':'p_iron',x-2,x+2,53.6,58,Z0+1.5,Z0+5.5,{});b3Box(M,'k_gold',x-1.6,x+1.6,46.5,50.6,Z0+2,Z0+5,{});b3Box(M,'p_iron',x-.4,x+.4,50.6,52,Z0+3,Z0+4,{})}}
-    if(S.herbs){const[a,b]=S.herbs;bx(at(a),at(b),56,57.4,5);for(let x=at(a)+5,i=0;x<at(b)-3;x+=8,i++){b3Box(M,i%2?'p_leaf':'p_straw',x-2.2,x+2.2,44+i%2*3,54,Z0+1.5,Z0+4.5,{});b3Box(M,'p_rope',x-.6,x+.6,54,56,Z0+2.6,Z0+3.6,{})}}
-    if(S.sides==='banner')for(const s of[-1,1])for(let z=Z0+68;z<Z1-20;z+=48){const x=s<0?X0+1.6:X1-1.6;b3Q(M,'banner',[x,34,z+(s<0?8:-8)],[x,34,z+(s<0?-8:8)],[x,74,z+(s<0?-8:8)],[x,74,z+(s<0?8:-8)],12,32,{ref:[x+s*30,40,z],ol:false})}};
-  // the front: a sill to step over with your eyes, cut where the door is
-  const F=M=>{M.ref=[0,3,Z1-30];let a=-1;for(let x=1;x<=MW-1;x++){const w=x<MW-1&&map[G.y1][x]===1;if(w&&a<0)a=x;if(!w&&a>=0){const x0=Math.max(X0-9,a*TW-cx-(a===1?9:0)),x1=x*TW-cx+(x===MW-1?9:0);b3Box(M,S.low==='stone'?'stoneD':'wood',x0,x1,0,5,Z1,Z1+9,{top:'woodL'});for(const[e,on]of[[x0,a>1],[x1,x<MW-1]])if(on){b3Box(M,'wood',e-3,e+3,0,13,Z1-1,Z1+10,{top:'woodL'})}a=-1}}};
-  return{A,F,cx}}
+  // a cross: the throne in a many-sided apse up four steps' height, a fire in each arm, and a long way in from the door
+  hall:{H:104,rail:27,low:'stone',up:'plaster',post:[4,12],beams:1,floor:'flag',arch:[[8,38,34,50]],win:[[[5,1,'nw']],[[10,1,'ne']],[[0,6,'w']],[[15,6,'e']]],lamps:[[4.2,6.2],[11.8,6.2]],sides:'',riser:'stone',
+    cut:[[5,1],[10,1],[1,7],[14,7],[4,10],[11,10]],lv:['','......4444','....44444444','......2222']},
+  // three rooms in one: beds up a step behind a half wall, the long taproom, and a snug down in the corner with its own window
+  inn:{H:84,rail:24,low:'rm_panel',up:'plaster',post:[1,9,17],beams:1,floor:'board',win:[[3],[5],[9.9],[[21,8,'e']]],hang:[['rm_pic',7,42,20,14],['rm_map',[17,4,'e'],42,26,18]],lamps:[[7.35,6.2,1],[18.8,9.6,1]],mugs:[11.6,15.4],
+    zone:[[1,2,7,3,'parq'],[17,6,20,13,'parq']],cut:[[1,9],[20,6],[16,12],[20,12]],lv:['','','.2222222','.2222222','....111']},
+  // two box beds let into the wall, a kitchen, and a store that sticks out at the side where the cellar hatch is
+  millhouse:{H:74,rail:22,low:'rm_panel',up:'plaster',post:[1,5.9,12],beams:1,floor:'board',win:[[7.1],[9.9]],hang:[['rm_clock',5.1,50,16,16]],lamps:[],herbs:[12.2,14.6],zone:[[12,3,14,6,'flag']],cut:[[3,6],[14,2]]}};
+MAPS.hall.rows=["################","######....######","####b..TT..b####","####........####","#.h..........h.#","#..t.t....t.t..#","#..............#","##.t.t....t.t.##","####........####","####l......l####","#####......#####","#####......#####","#####..dd..#####","######....######"];
+MAPS.hall.spawns.start=[7,11];
+MAPS.inn.rows=["######################","######################","#.e.e.e.#...s.s.h#####","#.......#.......l#####","#................#####","#..t...t...t.....#####","#.......c...........##","#..t...t...t.......t.#","#l...................#","##...x......x..l.....#","####.....dd....#...t.#","########....####.....#","#################...##","######################"];
+// THE PLAN. The walls follow the map's own outline, whatever shape it is. A room may have bays, wings, back rooms and corners cut
+// off at an angle. RMSET[id] may add:
+//   cut:[[x,y],..]    wall tiles sliced corner to corner: a bay, an apse, a tower room (which way is read from the floor beside them)
+//   lv:['..','112']   how high each tile's floor stands, in steps of 4 px (a missing row or a dot is the ground)
+//   zone:[[x0,y0,x1,y1,'flag']]  another floor in part of the room
+//   win/hang/lampside: [what,] column | [x,y,'w'|'e'|'nw'|'ne'] for a side wall or a slanting one (x,y is the WALL tile)
+// A wall with floor behind it is cut down to LOW, as the front is: from where we look a taller one would hide that floor.
+const RMLOW=10;
+function rmBox(){let y0=0;while(y0<MH&&map[y0].every(v=>v===1))y0++;let y1=MH-1;while(y1>y0&&map[y1].every(v=>v===1))y1--;
+  // what lies outside the doors: floor that can only be reached by walking over an exit
+  const out=new Set(),K=(x,y)=>y*MW+x,ex=new Set(exits.map(e=>K(e.x,e.y)));
+  for(const e of exits){const R=new Set(),Q=[[e.x,e.y+1]];while(Q.length&&R.size<13){const[x,y]=Q.pop();if(!inb(x,y)||y<=e.y||map[y][x]===1||ex.has(K(x,y))||R.has(K(x,y)))continue;R.add(K(x,y));Q.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+    if(R.size<13)for(const k of R)out.add(k)}
+  return{y0,y1:out.size?Math.min(...[...out].map(k=>k/MW|0)):y1+1,out}}
+const rmLv=(x,y)=>{const S=RMSET[cur.id],r=S&&S.lv&&S.lv[y],c=r&&r[x];return c>='0'?(c.charCodeAt(0)-48)*4:0};
+// the floor under somebody halfway between two tiles
+function rmRise(rx,ry){const x=Math.floor(rx+1e-4),y=Math.floor(ry+1e-4),u=rx-x,v=ry-y;if(u<.02&&v<.02)return rmLv(x,y);const s=q=>q*q*(3-2*q),a=rmLv(x,y),b=u<.02?a:rmLv(x+1,y),c=v<.02?a:rmLv(x,y+1),d=u<.02?c:v<.02?b:rmLv(x+1,y+1),U=s(Math.min(1,u)),V=s(Math.min(1,v));return(a*(1-U)+b*U)*(1-V)+(c*(1-U)+d*U)*V}
+// a wall one tile thick with the room on both sides of it is a half wall: 'x' runs across, 'z' runs away from us, '+' is a lone post
+function rmPart(x,y){const S=RMSET[cur.id];if(!S||!inb(x,y)||map[y][x]!==1||S.cut&&rmDiag(x,y))return null;const f=(a,b)=>inb(a,b)&&map[b][a]!==1&&!(RM.G&&RM.G.out.has(b*MW+a)),z=f(x-1,y)&&f(x+1,y),h=f(x,y-1)&&f(x,y+1);return z&&h?'+':z?'z':h?'x':null}
+function rmDiag(x,y){const S=RMSET[cur.id];if(!S||!S.cut||!S.cut.some(c=>c[0]===x&&c[1]===y))return null;const f=(a,b)=>inb(a,b)&&map[b][a]!==1;return(f(x,y+1)?'n':'s')+(f(x+1,y)?'w':'e')}
+function rmShell(S,G){const cx=MW*TW/2,H=S.H,X=c=>c*TW-cx,Fl=(x,y)=>inb(x,y)&&map[y][x]!==1&&!G.out.has(y*MW+x),W=(x,y)=>!Fl(x,y)&&!(inb(x,y)&&G.out.has(y*MW+x)),D=(x,y)=>S.cut&&rmDiag(x,y)||rmPart(x,y);
+  const shut=(x,y)=>{for(let j=y;j>=Math.max(0,y-8);j--)if(Fl(x,j))return false;return true};
+  // every stretch of wall: from a to b, facing n, with the room in front of it
+  const seg=[],runs=(horiz,test,mk)=>{const A=horiz?MH:MW,B=horiz?MW:MH;for(let i=0;i<A;i++){let s=-1,cl=null;for(let j=0;j<=B;j++){const c=j<B?test(horiz?j:i,horiz?i:j):null;if(c!==cl){if(cl)seg.push(Object.assign({cl},mk(i,s,j)));s=j;cl=c}}}};
+  runs(1,(x,y)=>Fl(x,y)&&W(x,y-1)&&!D(x,y-1)?shut(x,y-1)?'tall':'low':null,(y,a,b)=>({k:'n',a:[X(a),y*TW],b:[X(b),y*TW],n:[0,1],row:y}));
+  runs(0,(x,y)=>Fl(x,y)&&W(x-1,y)&&!D(x-1,y)?shut(x-1,y)?'tall':'low':null,(x,a,b)=>({k:'w',a:[X(x),b*TW],b:[X(x),a*TW],n:[1,0],row:a}));
+  runs(0,(x,y)=>Fl(x,y)&&W(x+1,y)&&!D(x+1,y)?shut(x+1,y)?'tall':'low':null,(x,a,b)=>({k:'e',a:[X(x+1),a*TW],b:[X(x+1),b*TW],n:[-1,0],row:a}));
+  runs(1,(x,y)=>Fl(x,y)&&W(x,y+1)&&!D(x,y+1)?(Fl(x,y+2)?'low':'sill'):null,(y,a,b)=>({k:'s',a:[X(b),(y+1)*TW],b:[X(a),(y+1)*TW],n:[0,-1],row:y,lv:rmLv(a,y)}));
+  for(const[x,y]of S.cut||[]){const q=D(x,y),r=.7071,P={nw:[[X(x),(y+1)*TW],[X(x+1),y*TW],[r,r]],ne:[[X(x),y*TW],[X(x+1),(y+1)*TW],[-r,r]],sw:[[X(x+1),(y+1)*TW],[X(x),y*TW],[r,-r]],se:[[X(x+1),y*TW],[X(x),(y+1)*TW],[-r,-r]]}[q];seg.push({k:q,a:P[0],b:P[1],n:P[2],row:y,cl:q[0]==='s'?'sill':shut(x,y)?'tall':'low'})}
+  for(const s of seg){s.L=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]);s.u=[(s.b[0]-s.a[0])/s.L,(s.b[1]-s.a[1])/s.L]}
+  // drawing on a wall: along it (u), up it (h), out from it (d)
+  const pt=(s,u,h,d)=>[s.a[0]+s.u[0]*u+s.n[0]*d,h,s.a[1]+s.u[1]*u+s.n[1]*d],rf=s=>pt(s,s.L/2,20,-40);
+  const face=(M,s,t,u0,u1,h0,h1,d,o,w,h)=>{const T=b3TexSize(t);b3Q(M,t,pt(s,u0,h0,d),pt(s,u1,h0,d),pt(s,u1,h1,d),pt(s,u0,h1,d),w||(o&&o.fit?T[0]:u1-u0),h||(o&&o.fit?T[1]:h1-h0),Object.assign({ref:rf(s),ol:false},o))};
+  const bar=(M,s,u0,u1,h0,h1,d0,d1,t,top,o)=>{t=t||'wood';const a=pt(s,u0,0,d0),b=pt(s,u1,0,d1);if(s.n[0]===0||s.n[1]===0){b3Box(M,t,Math.min(a[0],b[0]),Math.max(a[0],b[0]),h0,h1,Math.min(a[2],b[2]),Math.max(a[2],b[2]),Object.assign(top?{top}:{},o));return}
+    const m=pt(s,(u0+u1)/2,(h0+h1)/2,(d0+d1)/2),q=(A,B,C,E,w,h,tx)=>b3Q(M,tx||t,A,B,C,E,w,h,Object.assign({ref:m},o));q(pt(s,u0,h0,d1),pt(s,u1,h0,d1),pt(s,u1,h1,d1),pt(s,u0,h1,d1),u1-u0,h1-h0);q(pt(s,u0,h0,d0),pt(s,u1,h0,d0),pt(s,u1,h1,d0),pt(s,u0,h1,d0),u1-u0,h1-h0);
+    q(pt(s,u0,h1,d1),pt(s,u1,h1,d1),pt(s,u1,h1,d0),pt(s,u0,h1,d0),u1-u0,Math.abs(d1-d0),top);for(const u of[u0,u1])q(pt(s,u,h0,d0),pt(s,u,h0,d1),pt(s,u,h1,d1),pt(s,u,h1,d0),Math.abs(d1-d0),h1-h0)};
+  const sillT=S.sill||(S.low==='stone'?'stoneD':'wood');
+  const tall=(M,s)=>{const L=s.L;face(M,s,S.low,0,L,0,S.rail,0);face(M,s,S.up,0,L,S.rail,H,0);bar(M,s,0,L,H,H+.4,-9,0,'soot',null,{sh:.34});
+    const bk=s.k==='n'||s.k==='nw'||s.k==='ne';bar(M,s,0,L,S.rail-2,S.rail+1.4,0,2.2,'woodL');bar(M,s,0,L,H-8,H,0,bk?4:3);bar(M,s,0,L,0,3,0,1.5);
+    if(s.k==='n'){const w=2.6,P=(S.post||[]).map(c=>c*TW-cx-s.a[0]).filter(u=>u>3&&u<L-3);if(S.beams!==0||S.post.length)P.push(w,L-w);for(const u0 of P){const u=Math.max(w,Math.min(L-w,u0));bar(M,s,u-w,u+w,0,H-8,0,3);if(S.beams&&L>30){bar(M,s,u-3,u+3,H-8,H-2,0,20);p3Beam(M,'wood',pt(s,u,H-26,2),pt(s,u,H-9,17),3)}}}
+    else if(S.beams!==0||S.post.length){for(let u=(L%48)/2+(L>60?24:0);u<L-10;u+=48)if(u>10)bar(M,s,u-2.4,u+2.4,0,H-7,0,2.6)}
+    if(s.k==='w'||s.k==='e'){const f=s.k==='w'?0:L;if(L>30)bar(M,s,Math.min(f,Math.abs(f-4)),Math.max(f,Math.abs(f-4)),0,H,0,4);bar(M,s,-.4,L+.4,0,H+.4,-9,-1,'soot',null,{sh:.34})}
+    if(S.sides==='banner'&&(s.k==='w'||s.k==='e'))for(let u=24;u<L-12;u+=48)face(M,s,'banner',u-8,u+8,34,74,1.6,{},12,32)};
+  const low=(M,s)=>{const L=s.L,h=RMLOW;face(M,s,S.low,0,L,0,h,0);bar(M,s,-1,L+1,0,h-.4,-9,-.4,'soot',null,{sh:.4});bar(M,s,-1,L+1,h-2,h,-9,1.6,'woodL','woodL');for(const u of[1,L-1])bar(M,s,u-2.6,u+2.6,0,h+3,-5,2.2,'wood','woodL')};
+  const sill=(M,s)=>{const h=(s.lv||0)+5,L=s.L;bar(M,s,0,L,0,h,-9,0,sillT,'woodL')};
+  // the hangings: on whichever wall they name
+  const on=(c)=>{if(Array.isArray(c)){const[x,y,k]=c,s=seg.find(s=>s.k===k&&(k.length>1?s.row===y&&s.a[0]===X(x):k==='w'?s.a[0]===X(x+1)&&y*TW>=s.b[1]&&y*TW<s.a[1]:s.a[0]===X(x)&&y*TW>=s.a[1]&&y*TW<s.b[1]));if(!s)return null;return[s,k.length>1?s.L/2:k==='w'?s.a[1]-(y+.5)*TW:(y+.5)*TW-s.a[1]]}
+    const x=c*TW-cx,s=seg.find(s=>s.k==='n'&&s.cl==='tall'&&x>=s.a[0]&&x<=s.b[0]);return s?[s,x-s.a[0]]:null};
+  const put=[];const hang=(c,fn)=>{const q=on(c);if(!q){console.warn('RMSET',cur.id,'nothing to hang on at',c);return}q[0].on=(q[0].on||[]).concat([M=>fn(M,q[0],q[1])])};
+  for(const[c]of S.win||[])hang(c,(M,s,u)=>{const h=38;face(M,s,'rm_win',u-10,u+10,h,h+26,.8,{sh:1.5,fit:1});bar(M,s,u-12.5,u+12.5,h-2.6,h,0,5,'woodL');bar(M,s,u-12,u+12,h+26,h+28.6,0,3);bar(M,s,u-12.4,u-10,h,h+26,0,2.4);bar(M,s,u+10,u+12.4,h,h+26,0,2.4);if(s.n[1]>.9){const p=pt(s,u,h+13,1);(M.pane||(M.pane=[])).push([p[0],p[1],p[2],10*Math.abs(s.u[0]),13])}});
+  for(const[c,h,w,t]of S.arch||[])hang(c,(M,s,u)=>{face(M,s,'rm_arch',u-w/2,u+w/2,h,h+t,.9,{sh:1.5,fit:1});bar(M,s,u-w/2-2,u+w/2+2,h-3,h,0,5,'stone');const p=pt(s,u,h+t/2,1);(M.pane||(M.pane=[])).push([p[0],p[1],p[2],w/2-3,t/2-3])});
+  for(const[t,c,h,w,d]of S.hang||[])hang(c,(M,s,u)=>{face(M,s,t,u-w/2,u+w/2,h,h+d,1.2,{fit:1});if(t==='rm_win'){bar(M,s,u-w/2-2,u+w/2+2,h-2.6,h,0,4,'woodL')}});
+  if(S.mugs){const[a,b]=S.mugs;hang((a+b)/2,(M,s,um)=>{const u0=um-(b-a)*12,u1=um+(b-a)*12;bar(M,s,u0,u1,52,53.6,0,6,'woodL');for(let u=u0+5,i=0;u<u1-3;u+=8,i++){bar(M,s,u-2,u+2,53.6,58,1.5,5.5,i%3?'p_pot':'p_iron');bar(M,s,u-1.6,u+1.6,46.5,50.6,2,5,'k_gold');bar(M,s,u-.4,u+.4,50.6,52,3,4,'p_iron')}})}
+  if(S.herbs){const[a,b]=S.herbs;hang((a+b)/2,(M,s,um)=>{const u0=um-(b-a)*12,u1=um+(b-a)*12;bar(M,s,u0,u1,56,57.4,0,5);for(let u=u0+5,i=0;u<u1-3;u+=8,i++){bar(M,s,u-2.2,u+2.2,44+i%2*3,54,1.5,4.5,i%2?'p_leaf':'p_straw');bar(M,s,u-.6,u+.6,54,56,2.6,3.6,'p_rope')}})}
+  const half=(M,x,y,k)=>{const h=17,cz=(y+.5)*TW,cX=X(x)+12,t=S.half||'wood',w=k==='z'?3.4:12,d=k==='x'?3.4:12,up=k==='z'&&!!rmPart(x,y-1),dn=k==='z'&&!!rmPart(x,y+1),lf=k==='x'&&!!rmPart(x-1,y),rt=k==='x'&&!!rmPart(x+1,y),B=(a,b,h0,h1,c,e,q,top)=>b3Box(M,q,cX+a,cX+b,h0,h1,cz+c,cz+e,{top:top||q});
+    if(k!=='+'){B(-w,w,0,h,-d,d,S.low,'woodL');B(-w-(k==='z'?1.6:0),w+(k==='z'?1.6:0),h-1,h+1.2,-d-(k==='x'?1.6:0),d+(k==='x'?1.6:0),'woodL')}
+    const P=(a,c)=>B(a-3.6,a+3.6,0,h+5,c-3.6,c+3.6,t,'woodL');if(k==='+')P(0,0);if(k==='z'){if(!dn)P(0,8.4)}if(k==='x'){if(!lf)P(-8.4,0);if(!rt)P(8.4,0)}};
+  // into pieces, by how near they stand: the far walls first, and each nearer one after what is behind it
+  const P=new Map(),add=(k,sort,z,s,fn)=>{if(!P.has(k))P.set(k,{k,sort,z,L:[]});P.get(k).L.push([s,fn])};
+  for(const s of seg){if(s.cl==='tall'){const far=s.row<=G.y0+(s.k.length>1?1:0);add('A'+(far?'':s.row),far?-1e6:s.row*TH-1,s.row*TW,s,tall)}
+    else if(s.cl==='low'){const z=s.k==='n'?s.row*TW:Math.max(s.a[1],s.b[1]);add('L'+s.k+s.row+'_'+(s.a[0]|0),s.k==='n'?s.row*TH-1:z/2+(s.k==='s'?1:-1),z,s,low)}
+    else add('F'+s.row+(s.k.length>1?s.k:''),(s.k.length>1?s.row*TH+2:(s.row+1)*TH+1),(s.row+1)*TW,s,sill)}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=rmPart(x,y);if(k)add('H'+x+'_'+y,(y+1)*TH-1,(y+.6)*TW,{k:'n',a:[X(x),y*TW],b:[X(x+1),y*TW],n:[0,1],u:[1,0],L:24},M=>half(M,x,y,k))}
+  const pieces=[...P.values()].map(p=>({k:p.k,sort:p.sort,fy:p.z/2,fn:M=>{for(const[s,f]of p.L){M.ref=rf(s);f(M,s);for(const q of s.on||[])q(M)}}}));
+  // newel posts: either side of the door, and wherever the front turns a corner
+  const nw=[];for(let y=0;y<MH;y++)for(let x=0;x<=MW;x++){const a=inb(x-1,y)&&G.out.has(y*MW+x-1),b=inb(x,y)&&G.out.has(y*MW+x);if(a!==b&&(!inb(x,y-1)||!G.out.has((y-1)*MW+Math.min(MW-1,b?x:x-1))))nw.push([X(x),y*TW])}
+  if(nw.length)pieces.push({k:'N',sort:nw[0][1]/2+1.5,fy:nw[0][1]/2,fn:M=>{M.ref=[0,3,nw[0][1]-30];for(const[x,z]of nw)b3Box(M,'wood',x-3,x+3,0,13,z-1,z+10,{top:'woodL'})}});
+  // floors that stand higher than the rest
+  if(S.lv)pieces.push({k:'U',sort:-9e5,fy:0,fn:M=>rmSteps(M,S,Fl,X)});
+  return{pieces,cx}}
+const b3TexSize=t=>{const T=B3.tex[t];return T?[T.w,T.h]:[16,16]};
+const rmFl=(x,y)=>{const S=RMSET[cur.id];let t=S.floor;for(const z of S.zone||[])if(x>=z[0]&&y>=z[1]&&x<=z[2]&&y<=z[3])t=z[4];return t};
+function rmSteps(M,S,Fl,X){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const h=rmLv(x,y);if(!h||!inb(x,y)||map[y][x]===1)continue;const a=X(x),b=X(x+1),z=y*TW,f=z+TW,t='rf_'+rmFl(x,y),st=rmFl(x,y)==='board'?'wood':'stoneD',R=[(a+b)/2,h-30,z+12];
+    b3Q(M,t,[a,h,f],[b,h,f],[b,h,z],[a,h,z],TW,TH,{ref:R,ol:false,u0:(x*TW)%128,v0:(((MH-y-1)*TH)%64)});
+    const L=[[x,y+1],[x-1,y],[x+1,y]].map(([p,q])=>inb(p,q)&&map[q][p]!==1&&rmLv(p,q)<h?rmLv(p,q):-1);
+    if(L[0]>=0){b3Q(M,S.riser||st,[a,L[0],f],[b,L[0],f],[b,h,f],[a,h,f],TW,h-L[0],{ref:R,ol:false,sh:.55});b3Box(M,st==='wood'?'woodL':'stone',a,b,h-1.4,h+.3,f-2.4,f+1,{ol:false,sh:1.12})}
+    for(const[i,e,s]of[[1,a,-1],[2,b,1]])if(L[i]>=0){b3Q(M,S.riser||st,[e,L[i],z],[e,L[i],f],[e,h,f],[e,h,z],TW,h-L[i],{ref:R,ol:false,sh:.45});b3Box(M,st==='wood'?'woodL':'stone',Math.min(e+s,e-s*2.4),Math.max(e+s,e-s*2.4),h-1.4,h+.3,z,f,{ol:false})}}}
 // a lamp over the middle of the room: an iron ring in the hall, an old cart wheel in a house
 function rmLamp(M,{v}){const r=v?10:15,h=v?62:70;b3Box(M,'p_rope',-.5,.5,h+14,h+40,-.5,.5,{});for(let i=0;i<4;i++){const a=i*1.571+.4;p3Beam(M,'p_rope',[Math.cos(a)*(r-1),h+1,Math.sin(a)*(r-1)],[0,h+15,0],.8)}
   const n=v?8:12;for(let i=0;i<n;i++){const a=i*6.283/n,b=(i+1)*6.283/n;p3Beam(M,v?'wood':'p_iron',[Math.cos(a)*r,h,Math.sin(a)*r],[Math.cos(b)*r,h,Math.sin(b)*r],v?2.6:2.2)}if(v)for(let i=0;i<4;i++){const a=i*.785;p3Beam(M,'woodL',[Math.cos(a)*r,h,Math.sin(a)*r],[-Math.cos(a)*r,h,-Math.sin(a)*r],1.6)}
@@ -8470,9 +8533,9 @@ function rmDeco(M,x,y,c,f,K){const h=hash(x*13+5,y*7+3)*.5;if((x+y)%3||h>.4)retu
 // ---------- putting it together: once for a place, and again if a wall in it changes ----------
 {const bl0=buildLayer;buildLayer=function(){bl0();rmBuild()}}
 function rmBuild(){RM.L=[];RM.up=0;RM.set=null;RM.ladder=RM.ob=null;if(!rmOn())return;
-  if(rmHouse()){const S=RMSET[cur.id],G=rmBox(),{A,F,cx}=rmShell(S,G);RM.up=Math.max(0,S.H-G.y0*TH);RM.set=S;RM.G=G;
-    const put=(k,fn,x,z,sort,f)=>{const m=b3Place(b3Mesh('rm|'+cur.id+'|'+k,fn,f||{}),x,z,0);if(m){m.bare=2;RM.L.push({m3M:m,p3:'room',sort,fy:z/2,rm:k})}};
-    put('A',A,cx,0,-1e6);put('F',F,cx,0,G.y1*TH+1);S.lamps.forEach(([x,y,v],i)=>put('lamp'+(v||0)+'_'+i,rmLamp,x*TW,y*TW,y*TH+1,{v}))}
+  if(rmHouse()){const S=RMSET[cur.id],G=RM.G=rmBox(),{pieces,cx}=rmShell(S,G);RM.up=Math.max(0,S.H-G.y0*TH);RM.set=S;RM.G=G;
+    const put=(k,fn,x,z,sort,f,fy)=>{const m=b3Place(b3Mesh('rm|'+cur.id+'|'+k,fn,f||{}),x,z,0);if(m){m.bare=2;RM.L.push({m3M:m,p3:'room',sort,fy:fy!=null?fy:z/2,rm:k})}};
+    for(const p of pieces)put(p.k,p.fn,cx,0,p.sort,null,p.fy);S.lamps.forEach(([x,y,v],i)=>put('lamp'+(v||0)+'_'+i,rmLamp,x*TW,y*TW,y*TH+1,{v}))}
   else{const K=rmK(),cx=MW*TW/2,sig=hashStr(map.map(r=>r.map(v=>v===1?1:0).join('')).join()+cur.bio);RM.up=K.H;const q=RM.q=trnQ(),W=RM.w=q&1?MH:MW,H=RM.h=q&1?MW:MH;RM.v=q;
     if(q){try{for(let y=0;y<H;y++){let any=false;for(let x=0;x<W&&!any;x++)any=rmWall(x,y)&&rmNear(x,y);if(!any)continue;const a=q*Math.PI/2,co=Math.round(Math.cos(a)),si=Math.round(Math.sin(a)),dz=(y+1)*TW-H*TW/2,X=MW*TW/2+dz*si,Z=MH*TW/2+dz*co;
       const m=b3Place(b3Mesh('rk|'+sig+'|q'+q+'|'+y,M=>rmRow(M,y,K)),X,Z,a);if(m){m.bare=1;const see=[];for(let d=0;d<6;d++)for(let x=0;x<W;x++){const t=trnTile(q,x,y+d);if(inb(t[0],t[1]))see.push(t)}RM.L.push({m3M:m,p3:'room',sort:0,fy:Z/2,row:y,see,trn:[X,Z/2,-TH-1.5]})}}}finally{RM.v=0}}
@@ -8492,9 +8555,9 @@ function rmFlames(I){if(!I.flame)return;ctx.save();ctx.setTransform(1,0,0,1,0,0)
     if(w>1.2&&fr()<.02&&amb.length<300)amb.push({x:(C3.a?trnV(x,z/2)[0]:x)+(fr()-.5)*8,y:(C3.a?trnV(x,z/2)[1]:z/2)-h-6,t:0,ph:fr()*6,s:1,vx:(fr()-.5)*5,vy:-14-fr()*10,life:.8+fr()*.6,c:fr()<.5?'#ffb040':'#ff6a20',glow:1})});ctx.restore()}
 
 // ---------- light through the windows: a beam in the air and a bright patch on the boards ----------
-function rmBeams(){const o=RM.L.find(q=>q.rm==='A'),I=o&&o.m3M;if(!I||!I.pane)return;const L=B3.lt;if(!L)return;const day=Math.max(0,Math.min(1,(dayLight()-.3)/.5)),moon=1-day,gold=L.gold||0,c=day>.3?[255,Math.round(238-46*gold),Math.round(200-90*gold)]:[130,160,230],a=.17*day+.07*moon,lean=Math.max(-34,Math.min(34,-(L.raw?L.raw[0]:.2)*46)),z0=RM.G.y0*TW;
+function rmBeams(){const PN=RM.L.filter(q=>q.rm&&q.rm[0]==='A'&&q.m3M.pane).flatMap(q=>q.m3M.pane);if(!PN.length)return;const L=B3.lt;if(!L)return;const day=Math.max(0,Math.min(1,(dayLight()-.3)/.5)),moon=1-day,gold=L.gold||0,c=day>.3?[255,Math.round(238-46*gold),Math.round(200-90*gold)]:[130,160,230],a=.17*day+.07*moon,lean=Math.max(-34,Math.min(34,-(L.raw?L.raw[0]:.2)*46)),_=0;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='lighter';
-  for(const[x,h,z,w,t]of I.pane){const near=z0+26+(h-t)*.5,far=near+t*1.5,P=[[x-w,h+t,z],[x+w,h+t,z],[x+w,h-t,z],[x-w,h-t,z]].map(b3Proj),G=[[x-w+lean*.7,0,near],[x+w+lean*.7,0,near],[x+w*1.15+lean,0,far],[x-w*1.15+lean,0,far]].map(b3Proj);if([...P,...G].some(q=>!q))continue;
+  for(const[x,h,z,w,t]of PN){const near=z+25+(h-t)*.5,far=near+t*1.5,P=[[x-w,h+t,z],[x+w,h+t,z],[x+w,h-t,z],[x-w,h-t,z]].map(b3Proj),G=[[x-w+lean*.7,0,near],[x+w+lean*.7,0,near],[x+w*1.15+lean,0,far],[x-w*1.15+lean,0,far]].map(b3Proj);if([...P,...G].some(q=>!q))continue;
     const poly=(q,al)=>{ctx.fillStyle='rgba('+c+','+al.toFixed(3)+')';ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()};
     // the patch keeps the shape of the panes
     for(let i=0;i<2;i++)for(let j=0;j<3;j++){const m=(u,v)=>{const A=[0,1].map(k=>G[0][k]+(G[1][k]-G[0][k])*u),B=[0,1].map(k=>G[3][k]+(G[2][k]-G[3][k])*u);return[A[0]+(B[0]-A[0])*v,A[1]+(B[1]-A[1])*v]};poly([m(i*.52,j*.35),m(i*.52+.46,j*.35),m(i*.52+.46,j*.35+.29),m(i*.52,j*.35+.29)],a*1.25)}
@@ -8509,7 +8572,7 @@ function rmBeams(){const o=RM.L.find(q=>q.rm==='A'),I=o&&o.m3M;if(!I||!I.pane)re
 {const la0=b3Lamps;b3Lamps=function(todo){if(!rmReady())return la0(todo);const k=rmKnot()?1.5:1.05+.5*(1-dayLight()),out=[],cx=C3.tx,cz=C3.ty*B3.k;for(const b of todo){const M=b.m3M;if(M.fire)for(const w of M.fire)out.push({p:[w[0],w[1],w[2],b.rm?54:40],c:b.rm?[.42*k,.3*k,.16*k]:[1*k,.55*k,.22*k],d:Math.hypot(w[0]-cx,w[2]-cz)});
     if(b.p3==='prop'&&M.wins&&!M.fire)for(const w of M.wins)out.push({p:[w[0],w[1],w[2],30],c:[.8*k,.55*k,.26*k],d:Math.hypot(w[0]-cx,w[2]-cz)*1.3})}out.sort((a,b)=>a.d-b.d);return out.slice(0,12)}}
 // how the window glass is dyed for the hour
-function rmGlass(){const o=RM.L.find(q=>q.rm==='A');if(!o)return;const d=Math.max(0,Math.min(1,(dayLight()-.25)/.6)),g=B3.lt?B3.lt.gold||0:0,c=b3mix([.16,.22,.42],b3mix([.92,.96,1],[1,.8,.5],g),d);o.m3M.dye={rm_win:c,rm_arch:null}}
+function rmGlass(){const d=Math.max(0,Math.min(1,(dayLight()-.25)/.6)),g=B3.lt?B3.lt.gold||0:0,c=b3mix([.16,.22,.42],b3mix([.92,.96,1],[1,.8,.5],g),d);for(const o of RM.L)if(o.rm&&o.rm[0]==='A')o.m3M.dye={rm_win:c,rm_arch:null}}
 
 // ---------- darkness: a wall is as dark as the floor in front of it ----------
 // The veil is laid on the ground, and what stands up in front of it takes the veil of whatever lies behind. So the tiles a
@@ -8519,10 +8582,23 @@ function rmVeil(A,S){if(!rmReady())return;const n=MW*MH,k=rmKnot(),a=A.slice(),s
     if(sn){A[i]=Math.min(1,b);S[i]=1}else if(!k)A[i]=.2}}
 
 // ---------- floors ----------
+// what a floor is made of. board: wide planks the length of the house; flag: worn stone; brick: laid in rows, for kitchens and forges;
+// tile: small squares, two colours, for somebody house-proud; parq: short boards laid crosswise in squares; earth: trodden hard
+const RMFLOORS={
+  board(F,R,W,H){const C=['#7a5232','#6e482c','#84593a','#74502f','#684228'];for(let y=0;y<H;y+=5){let x=-((R()*60)|0);while(x<W){const w=46+((R()*58)|0),c=C[(R()*5)|0];F(x,y,w,5,c);F(x,y,w,1,b3C(c,1.16));F(x,y+4,w,1,'#36210f');F(x,y,1,5,'#36210f');F(x+2,y+2,1,1,'#2a1a10');F(x+w-3,y+2,1,1,'#2a1a10');for(let k=0;k<w/14;k++)F(x+4+((R()*(w-14))|0),y+1+((R()*3)|0),4+((R()*9)|0),1,b3C(c,.86));if(R()<.22){const kx=x+8+((R()*(w-16))|0);F(kx,y+1,3,2,b3C(c,.66));F(kx+1,y+1,1,1,'#36210f')}x+=w}}},
+  flag(F,R,W,H){const P=['#8a7c68','#7e705c','#948672','#76695a'];for(let y=0;y<H;y+=8){let x=-((R()*18)|0);while(x<W){const w=12+((R()*12)|0),c=P[(R()*4)|0],h=8;F(x,y,w,h,'#3e342a');F(x+1,y,w-1,h-1,c);F(x+1,y,w-1,1,b3C(c,1.18));F(x+1,y+h-2,w-1,1,b3C(c,.82));for(let k=0;k<4;k++)F(x+2+((R()*(w-4))|0),y+1+((R()*(h-3))|0),1+((R()*2)|0),1,b3C(c,R()<.5?.88:1.1));if(R()<.12){let a=x+3+((R()*(w-6))|0);for(let k=0;k<h-2;k++){F(a,y+k,1,1,b3C(c,.6));if(R()<.5)a+=R()<.5?1:-1}}x+=w}}},
+  brick(F,R,W,H){const P=['#8a5440','#7c4a38','#96604a','#734434','#845a48'];F(0,0,W,H,'#3a2820');for(let y=0,r=0;y<H;y+=4,r++)for(let x=-(r%2)*6;x<W;x+=12){const c=P[(R()*5)|0];F(x+1,y,11,3,c);F(x+1,y,11,1,b3C(c,1.16));if(R()<.18)F(x+2+((R()*7)|0),y+1,2,1,b3C(c,.7))}},
+  tile(F,R,W,H){for(let y=0,r=0;y<H;y+=6,r++)for(let x=0,q=0;x<W;x+=12,q++){const c=b3C((r+q)%2?'#a89a80':'#5e7470',.92+R()*.14);F(x,y,12,6,'#3c342c');F(x,y,11,5,c);F(x,y,11,1,b3C(c,1.14));if(R()<.1)F(x+3,y+2,4,1,b3C(c,.76))}},
+  parq(F,R,W,H){const C=['#80563a','#8c6242','#744c32'];for(let y=0,r=0;y<H;y+=12,r++)for(let x=0,q=0;x<W;x+=24,q++)for(let i=0;i<4;i++){const c=C[(R()*3)|0];if((r+q)%2){F(x,y+i*3,24,3,c);F(x,y+i*3,24,1,b3C(c,1.14));F(x,y+i*3+2,24,1,'#3c2616')}else{F(x+i*6,y,6,12,c);F(x+i*6,y,6,1,b3C(c,1.14));F(x+i*6+5,y,1,12,'#3c2616')}}},
+  earth(F,R,W,H){F(0,0,W,H,'#5c4834');for(let i=0;i<W*H/14;i++)F((R()*W)|0,(R()*H)|0,1+((R()*3)|0),1,['#665240','#52402e','#6e5a46','#4a3a2a'][(R()*4)|0]);for(let i=0;i<W*H/500;i++){const x=(R()*W)|0,y=(R()*H)|0;F(x,y,3,2,'#7a6a56');F(x,y+2,3,1,'#3c2e20')}}};
+const rmPaint=(g,k,W,H,R)=>RMFLOORS[k]((x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},R,W,H);
 // drawn over the plain ones, for both cameras: wide boards that run the length of the house, or worn flags in the hall
 function rmFloor(g){const S=RMSET[cur.id],K=rmKnot(),W=MW*TW,Hh=MH*TH;if(!S&&!K)return;const R=rng(hashStr(cur.id)+3),F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+  if(S){const kinds=new Set([S.floor,...(S.zone||[]).map(z=>z[4])]);for(const k of kinds){g.save();g.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]!==1&&map[y][x]!==3&&rmFl(x,y)===k||rmPart(x,y)&&rmFl(x,y)===k)g.rect(x*TW,y*TH,TW,TH);
+      for(const[x,y]of S.cut||[]){const q=rmDiag(x,y),n=rmFl(q[1]==='w'?x+1:x-1,y);if(n===k){const X=x*TW,Y=y*TH,A=[X,Y],B=[X+TW,Y],C=[X+TW,Y+TH],D=[X,Y+TH];({nw:[B,C,D],ne:[A,C,D],sw:[A,B,C],se:[A,B,D]})[q].forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));g.closePath()}}
+      g.clip();rmPaint(g,k,W,Hh,R);g.restore()}}
   g.save();g.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]!==1&&map[y][x]!==3||K&&rmPier(x,y))g.rect(x*TW,y*TH,TW,TH);g.clip();
-  if(S?S.floor==='board':cur.id==='cellar#K'){const C=S?['#7a5232','#6e482c','#84593a','#74502f','#684228']:['#5e4630','#54402c','#665038','#5a4630','#4c3a28'];for(let y=0,r=0;y<Hh;y+=5,r++){let x=-((R()*60)|0);while(x<W){const w=46+((R()*58)|0),c=C[(R()*5)|0];F(x,y,w,5,c);F(x,y,w,1,b3C(c,1.16));F(x,y+4,w,1,'#36210f');F(x,y,1,5,'#36210f');F(x+2,y+2,1,1,'#2a1a10');F(x+w-3,y+2,1,1,'#2a1a10');for(let k=0;k<w/14;k++)F(x+4+((R()*(w-14))|0),y+1+((R()*3)|0),4+((R()*9)|0),1,b3C(c,.86));if(R()<.22){const kx=x+8+((R()*(w-16))|0);F(kx,y+1,3,2,b3C(c,.66));F(kx+1,y+1,1,1,'#36210f')}x+=w}}}
+  if(S);else if(cur.id==='cellar#K'){const C=S?['#7a5232','#6e482c','#84593a','#74502f','#684228']:['#5e4630','#54402c','#665038','#5a4630','#4c3a28'];for(let y=0,r=0;y<Hh;y+=5,r++){let x=-((R()*60)|0);while(x<W){const w=46+((R()*58)|0),c=C[(R()*5)|0];F(x,y,w,5,c);F(x,y,w,1,b3C(c,1.16));F(x,y+4,w,1,'#36210f');F(x,y,1,5,'#36210f');F(x+2,y+2,1,1,'#2a1a10');F(x+w-3,y+2,1,1,'#2a1a10');for(let k=0;k<w/14;k++)F(x+4+((R()*(w-14))|0),y+1+((R()*3)|0),4+((R()*9)|0),1,b3C(c,.86));if(R()<.22){const kx=x+8+((R()*(w-16))|0);F(kx,y+1,3,2,b3C(c,.66));F(kx+1,y+1,1,1,'#36210f')}x+=w}}}
   else{const T=K?cur.bio:'hall',pal={hall:['#8a7c68','#7e705c','#948672','#76695a'],cave:['#6e6250','#645846','#786a56','#5c5040'],temple:['#2c5654','#285050','#326060','#24494a'],shroom:null}[T];
     if(pal){const gap={hall:'#3e342a',cave:'#2c2318',temple:'#112828'}[T];const tw=T==='temple'?24:0;for(let y=0,r=0;y<Hh;y+=T==='temple'?12:T==='hall'?8:7,r++){const h=T==='temple'?12:T==='hall'?8:7;let x=tw?0:-((R()*18)|0);while(x<W){const w=tw||(12+((R()*12)|0)),c=pal[(R()*4)|0],miss=T==='cave'&&R()<.2;
         if(!miss){F(x,y,w,h,gap);F(x+1,y,w-1,h-1,c);F(x+1,y,w-1,1,b3C(c,1.18));F(x+1,y+h-2,w-1,1,b3C(c,.82));for(let k=0;k<4;k++)F(x+2+((R()*(w-4))|0),y+1+((R()*(h-3))|0),1+((R()*2)|0),1,b3C(c,R()<.5?.88:1.1));if(R()<.12){let a=x+3+((R()*(w-6))|0);for(let k=0;k<h-2;k++){F(a,y+k,1,1,b3C(c,.6));if(R()<.5)a+=R()<.5?1:-1}}}
@@ -8533,10 +8609,13 @@ function rmFloor(g){const S=RMSET[cur.id],K=rmKnot(),W=MW*TW,Hh=MH*TH;if(!S&&!K)
   // soft shade where floor meets wall
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===1)continue;const X=x*TW,Y=y*TH;for(let i=0;i<4;i++){const a=[.26,.17,.1,.05][i];g.fillStyle='rgba(8,4,6,'+a+')';if(rmWall(x,y-1)&&y>0)g.fillRect(X,Y+i*2,TW,2);if(rmWall(x-1,y))g.fillRect(X+i*3,Y,3,TH);if(rmWall(x+1,y))g.fillRect(X+TW-3-i*3,Y,3,TH)}}
   g.restore()}
+// the half of a sliced corner that is floor
+function rmTri(g,x,y){const q=rmDiag(x,y),X=x*TW,Y=y*TH,A=[X,Y],B=[X+TW,Y],C=[X+TW,Y+TH],D=[X,Y+TH],P={nw:[B,C,D],ne:[A,C,D],sw:[A,B,C],se:[A,B,D]}[q];g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath()}
 // outside the walls there is nothing: laid over the ground each frame, so the flat camera's picture is left alone
 let rmOutC=null;
-function rmOut(){if(!rmReady())return;if(!rmOutC||rmOutC.of!==map){const c=document.createElement('canvas');c.width=MW*TW;c.height=MH*TH;const g=c.getContext('2d');g.fillStyle='#07050a';for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]===1&&!rmPier(x,y))g.fillRect(x*TW,y*TH,TW,TH);
-    if(RM.G&&rmHouse()){const y=RM.G.y1;for(let x=1;x<MW-1;x++)if(map[y][x]!==1)for(let r=y;r<MH;r++)for(let i=0;i<TH;i+=2){g.fillStyle='rgba(7,5,10,'+Math.min(1,((r-y)*TH+i)/(TH*1.3))+')';g.fillRect(x*TW,r*TH+i,TW,2)}}c.of=map;rmOutC=c}ctx.drawImage(rmOutC,0,0)}
+function rmOut(){if(!rmReady())return;if(!rmOutC||rmOutC.of!==map){const c=document.createElement('canvas');c.width=MW*TW;c.height=MH*TH;const g=c.getContext('2d');g.fillStyle='#07050a';for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]===1&&!rmPier(x,y)&&!(rmHouse()&&rmPart(x,y)))g.fillRect(x*TW,y*TH,TW,TH);
+    if(RM.G&&rmHouse()){for(const k of RM.G.out){const x=k%MW,r=k/MW|0,y=RM.G.y1;for(let i=0;i<TH;i+=2){g.fillStyle='rgba(7,5,10,'+Math.min(1,((r-y)*TH+i)/(TH*1.3))+')';g.fillRect(x*TW,r*TH+i,TW,2)}}
+      for(const[x,y]of RM.set.cut||[]){g.save();g.globalCompositeOperation='destination-out';rmTri(g,x,y);g.fill();g.restore()}}c.of=map;rmOutC=c}ctx.drawImage(rmOutC,0,0)}
 // small things hung on a wall go up it: webs into the corner under the beam, candle brackets to the height of a hand
 function rmHang(c){if(!C3.active||!rmReady())return 0;if(c.n==='cobweb'){const tx=Math.floor(c.x/TW),ty=Math.floor((c.y-2)/TH);return RM.set?RM.set.H-24:Math.max(0,rmTall(tx,Math.max(0,map[ty]&&map[ty][tx]===1?ty:ty-1))-16)}return c.img===WP.sconce?34:0}
 // the way back out, named above the dark so it can be read
@@ -8668,13 +8747,14 @@ MAPS.rowcross={id:'rowcross',name:'Rowcross',sub:'Two rows of houses, one river'
  firstVisit(){later(1.1,()=>{if(Q('line')<0)tockSay('Two rows of houses, and a clothesline between them. They post letters on it.')})},
  onLoad(){Object.assign(RWS,{gate:0,want:0,note:null,bask:null,full:0,seq:null,idle:4,say:2,up:0});questTick();for(const n of npcs){if(n.id==='farkeep')turnTo(n,-1,1);if(n.id==='nearkeep')turnTo(n,1,1)}}};
 MAPS.nellhouse={id:'nellhouse',name:'Nell\'s House',sub:'The house with the painted doors',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#e.abcf.h.S.P#","#............#","#............#","#...iL%%%j...#","#............#","#....dd......#","####....######"],
+ rows:["###################","###################","##.abcf.h.S.P##.e.#","##............#...#","##................#","#...iL%%%j....#...#","#.............#####","#............######","##....dd....#######","####......#########"],
  legend:{e:pr(BED,'bed'),h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),a:ktProp('pdoor'),b:ktProp('pdoor',{v:1}),c:ktProp('pdoor',{v:2}),f:ktProp('pdoor',{v:3}),S:ktProp('bitesun',{big:1}),P:ktProp('paintpots'),
   L:ktProp('longtable',{big:1,dx:36}),'%':{m:5},i:ktProp('chair'),j:ktProp('chair'),d:exitTo('town','nell')},
- spawns:{start:[6,6]},
+ spawns:{start:[6,7]},
  onLoad(){for(const p of props){if(p.kind==='pdoor'&&p.tx===6&&flags.sawdoor)rwLook(p,4);if(p.kind==='longtable'&&rwCake())rwLook(p,1)}}};
-RMSET.nellhouse={H:74,rail:22,low:'rm_panel',up:'plaster',post:[1,2.9,7.4,9.7,13],beams:1,floor:'board',win:[[2.1,2],[12.2,2]],lamps:[[6.5,5]]};
-INDOOR.nellhouse={rugs:[[5,4,4,3,'#4a6a5a','#e0b060']],windows:[[2,2],[12,2]],lanes:[[5.5,7,5.5,4],[3,3,11,3]]};
+// one big room for the table, with a bow in the near corner, and a small bedroom up a step
+RMSET.nellhouse={H:78,rail:22,low:'rm_panel',up:'plaster',post:[2,7.4,9.7,14],beams:1,floor:'board',win:[[[1,4,'nw']],[13.2],[[18,3,'e']]],lamps:[[6.5,5]],zone:[[14,2,17,5,'parq']],cut:[[1,4],[1,8],[13,7],[12,8]],lv:['','','...............222','...............222','..............1222','...............222']};
+INDOOR.nellhouse={rugs:[[5,4,4,3,'#4a6a5a','#e0b060']],windows:[],lanes:[[6.5,8,6.5,6],[3,3,16,4]]};
 
 // ---------- in Tumbledown: the way down, and Nell's house, over bare grass and nowhere else ----------
 const RWNEW=(()=>{const L=[];for(let y=3;y<13;y++)L.push([41,y,'=']);L.push([41,2,'J']);for(let y=14;y<18;y++)L.push([8,y,'=']);for(let x=4;x<8;x++)L.push([x,17,'=']);return L})();
@@ -8831,14 +8911,15 @@ function tbFall(D,x,z,h1,h0,w){for(let i=0;i<4;i++){const a=h0+(h1-h0)*i/4,c=h0+
 
 // ---------- the room ----------
 MAPS.tobinshop={id:'tobinshop',sharpTop:1,name:'Tobin\'s Workshop',sub:'Repairs, light baking',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#ls.V.HfR.U.h#","#............#","#.G..........#","#..........a.#","#c.........t.#","#....dd......#","####....######"],
+ rows:["####################","####################","#ls.V.HfR.U.h#######","#............#######","#.G..........#..h.s#","#..........a.......#","#..................#","##.........t.#..T..#","###.........##....##","###...dd...#########","####......##########"],
  legend:{h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),l:ktProp('tbladder'),s:ktProp('tbtins'),V:ktProp('tbdel',{big:1}),H:ktProp('tbhandle',{big:1}),R:ktProp('tbret',{big:1}),U:ktProp('tbtrough',{big:1}),G:ktProp('tbgrate',{solid:0,big:1}),f:ktProp('tbloft',{solid:0,big:1}),
-  a:ktProp('anvil'),t:ktProp('table'),c:ktProp('crates'),d:exitTo('town','tobin')},
- spawns:{start:[6,6]},
+  a:ktProp('anvil'),t:ktProp('table'),T:ktProp('table'),c:ktProp('crates'),d:exitTo('town','tobin')},
+ spawns:{start:[6,8]},
  firstVisit(){},
  onLoad(){document.body.classList.remove('pumping');Object.assign(TBS,{n:0,rot:0,lever:0,out:null,flow:0,seq:null,wake:3,fill:flags.pip_done?1:0,pud:0});if(!flags.pip_done&&tbTooth()==='d')TBS.w=0;for(const n of npcs)if(n.id==='pipunder')n.cut=17}};
-RMSET.tobinshop={H:114,rail:22,low:'stone',up:'plaster',post:[1,13],beams:1,floor:'board',win:[],hang:[['rm_win',4.6,80,20,24],['rm_clock',7,86,16,16]],lamps:[]};
-INDOOR.tobinshop={rugs:[],windows:[],lanes:[[5.5,7,5.5,4],[3,3,11,3]]};
+// repairs on the left, light baking on the right: a brick bakehouse built on at the side, with its own oven
+RMSET.tobinshop={H:114,rail:22,low:'stone',up:'plaster',post:[1,13.4,18.6],beams:1,floor:'board',win:[],hang:[['rm_win',4.6,80,20,24],['rm_clock',7,86,16,16],['rm_win',[19,6,'e'],50,20,24]],lamps:[[15.8,6.6,1]],zone:[[14,4,18,8,'brick']],cut:[[1,7],[2,8],[13,7],[11,9],[18,8]]};
+INDOOR.tobinshop={rugs:[],windows:[],lanes:[[6.5,9,6.5,4],[3,3,11,3],[8,6,16,6]]};
 TONE.tobinshop=.95;OST_PLACE.tobinshop='town';
 // the way back out
 {const M=MAPS.town,b=M.bld.find(b=>b.m3==='smelter');M.spawns.tobin=[b.x,b.y+1];M.nolane=[...(M.nolane||[]),'tobin']}
@@ -9145,13 +9226,14 @@ function mwSlingH(){if(!mwKids())return 24;const u=(T/9)%1,e=q=>q*q*(3-2*q);retu
 
 // ---------- the mill floor ----------
 MAPS.millfloor={id:'millfloor',sharpTop:1,name:'Dunnet\'s Mill',sub:'It has not stopped. Neither has he',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#.f..%W%..B..#","#.O.........H#","#............#","#o...........#","#...........p#","#t...dd.....k#","####....######"],
+ rows:["##############","##############","#.f..%W%..B.##","#.O.........H#","#............#","#o...........#","#...........p#","#t..........k#","##..........##","###...dd...###","####......####"],
  legend:{f:ktProp('mwloft',{solid:0,big:1}),'%':{m:5},W:ktProp('mwworks',{big:1}),B:ktProp('mwbin'),O:ktProp('mwhoist',{big:1}),H:{hole:{to:'cellar',label:'Cellar hatch',look:'hatch'}},o:ktProp('mwopen'),p:ktProp('mwopen',{v:1}),t:ktProp('mwbowl'),k:ktProp('sackpile'),d:exitTo('road','millin')},
- spawns:{start:[6,6]},
+ spawns:{start:[6,8]},
  firstVisit(){if(mwUnquiet())later(1.1,()=>cartBark('dunnet','Next one. No. That one isn\'t here yet.',4))},
  onLoad(){Object.assign(MWS,{t:0,dt:0,hy:0,rat:null});tutCatchUp()}};
-RMSET.millfloor={H:118,rail:26,low:'stone',up:'plaster',post:[1,4.95,9.2,13],beams:1,floor:'board',win:[],hang:[['rm_win',11.6,62,20,24]],lamps:[[9.6,4.6]]};
-INDOOR.millfloor={rugs:[],windows:[],lanes:[[5.5,7,5.5,4],[3,3,11,3]]};
+// the foot of the tower: its front is many-sided, as the mill is outside
+RMSET.millfloor={H:118,rail:26,low:'stone',up:'plaster',post:[1,4.95,9.2],beams:1,floor:'board',win:[],hang:[['rm_win',[12,2,'ne'],62,20,24],['rm_win',[0,6,'w'],58,20,24]],lamps:[[9.6,4.6]],cut:[[12,2],[1,8],[12,8],[2,9],[11,9]]};
+INDOOR.millfloor={rugs:[],windows:[],lanes:[[6.5,9,6.5,4],[3,3,11,3]]};
 TONE.millfloor=.95;OST_PLACE.millfloor=OST_PLACE.millhouse||'field';
 
 // ---------- on the road: the door, the wall, the sling, and grain all over the lane ----------
@@ -9190,7 +9272,7 @@ function mwShaft(x0,x1,y,H,a,sd){const g0=(l,r,h,lean,al)=>{const A=mlPt(l,0,y),
 
 // ---------- the beat of the wheel, the hoist, and Dunnet, who is always at the wrong one ----------
 function mwFrame(dt){if(!cur||state!=='play')return;gnFrame(dt);mwRatFrame(dt);if(MWS.day)MWS.day.t+=dt;
-  if(cur.id==='millhouse'&&mwAsleep()&&Q('mill')>=2){MWS.z-=dt;if(MWS.z<0){MWS.z=2.6;floats.push({x:TX(1)+8,y:FY(2)-26,text:'z',col:'#e8e0f0',size:.8,t:0,dur:2.2,vy:-9})}}
+  if(cur.id==='millhouse'&&mwAsleep()&&Q('mill')>=2){MWS.z-=dt;if(MWS.z<0){MWS.z=2.6;floats.push({x:TX(2)+8,y:FY(1)-26,text:'z',col:'#e8e0f0',size:.8,t:0,dur:2.2,vy:-9})}}
   if(cur.id!=='millfloor')return;const bad=mwUnquiet(),B=MWS.bt;MWS.t+=dt;if(MWS.t>=B){MWS.t-=B;MWS.n++;tone(bad&&MWS.n%4===3?58:66,.16,'triangle',.1,44);noise(.07,.05,420);tone(190,.05,'square',.012,120,.03);MWS.ran=0}
   const u=Math.min(1,MWS.t/.4);MWS.rot=(MWS.n+u*u*(3-2*u))*Math.PI/8;
   if(bad&&!MWS.ran&&MWS.t>.55&&MWS.n%2){MWS.ran=1;const to=[[2,5],[11,6],[4,6],[9,4]][(MWS.n>>1)%4],p=gnPath([11,3],to);mwRun(MWS.n%4===1?p:p.slice().reverse(),{grain:1})}
@@ -9317,7 +9399,7 @@ function sfShift(){if(cutscene||flags.nettle_ok)return;cutscene='shift';travel=n
 
 // ---------- every frame ----------
 function sfFrame(dt){if(!cur||state!=='play')return;
-  for(const n of[P,...npcs]){const g=n._sf;if(!g)continue;const q=g.pts[0];if(!q){n._sf=null;g.fn&&g.fn();break}const dx=q[0]-g.px,dy=q[1]-g.py,d=Math.hypot(dx,dy),m=g.s*dt;if(d<=m){g.px=n.rx=n.x=q[0];g.py=n.ry=n.y=q[1];g.pts.shift()}else{if(Math.abs(dx)>.01)n.face=Math.sign(dx);n._fy=dy<-.01?-1:1;n.rx=g.px+=dx/d*m;n.ry=g.py+=dy/d*m;n.x=Math.round(n.rx);n.y=Math.round(n.ry)}}
+  for(const n of[P,...npcs]){const g=n._sf;if(!g)continue;const q=g.pts[0];if(!q){n._sf=null;g.fn&&g.fn();break}const dx=q[0]-g.px,dy=q[1]-g.py,d=Math.hypot(dx,dy),m=g.s*dt;if(d<=m){g.px=n.rx=q[0];g.py=n.ry=q[1];n.x=Math.round(q[0]);n.y=Math.round(q[1]);g.pts.shift()}else{if(Math.abs(dx)>.01)n.face=Math.sign(dx);n._fy=dy<-.01?-1:1;n.rx=g.px+=dx/d*m;n.ry=g.py+=dy/d*m;n.x=Math.round(n.rx);n.y=Math.round(n.ry)}}
   if(cur.id==='hall'&&flags.sfDay===dayNum()&&!cutscene){const r=sfN('roadwoman');if(r)r.clip='wait2'}
   // the front of the queue tries the pump again, just to be sure
   if(cur.id==='town'&&!cutscene&&!dlg&&sfOpen('pump')&&(SFS.pump-=dt)<0){SFS.pump=4+Math.random()*3;const n=sfN('buck1');if(n){swing(n,1,-1,0,3);if(Math.hypot(P.x-19,P.y-12)<9){tone(240,.09,'square',.025,150);noise(.09,.05,700,.05);if(!SFS.said&&Math.hypot(P.x-18,P.y-12)<6){SFS.said=1;cartBark('buck1','Nothing. Still nothing.',3)}}}}}
@@ -9366,12 +9448,13 @@ ktMore({
      if(done){kbx(D,'winS',x,c,6,6,H+2,H+7.4,{sh:2.2})}else{kbx(D,'k_gold',x-.6,c,6.6,2.7,H+2,H+4.7,{sh:1.5});kbx(D,'k_gold',x+3.9,c,3,3,H+2,H+5,{sh:1.7})}}}}});
 
 MAPS.clockroom={id:'clockroom',sharpTop:1,name:'Under the Dial',sub:'',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["###############","###############","#C...%%%%%..b.#","#....%%M%%...k#","#....%%%%%....#","#.............#","#.............#","#.....dd......#","#####....######"],
+ rows:["###############","#####%%%%%#####","###C.%%%%%.b###","##...%%M%%..k##","#....%%%%%....#","#.............#","#.............#","##...........##","###...dd....###","####......#####"],
  legend:{'%':{m:5},M:ktProp('ckmodel',{big:1}),C:ktProp('wardrobe',{as:'ckcup'}),b:ktProp('bookcase',{as:'ckbooks'}),k:ktProp('grindstone',{as:'ckstone'}),d:exitTo('town','clock')},
- spawns:{start:[7,6]},firstVisit(){},
+ spawns:{start:[7,7]},firstVisit(){},
  onLoad(){CKS.tick=0;if(state!=='title'&&!flags.clockSeen)later(.9,ckShow)}};
-RMSET.clockroom={H:104,rail:24,low:'stone',up:'rm_panel',post:[1,14],beams:1,floor:'board',win:[],hang:[['rm_win',2.6,62,20,24]],lamps:[[11.5,5.4]]};
-INDOOR.clockroom={rugs:[],windows:[],lanes:[[6.5,7,6.5,5],[2,5,12,5]]};
+// the inside of a tower: as near to round as goblins build
+RMSET.clockroom={H:112,rail:24,low:'stone',up:'rm_panel',post:[],beams:0,floor:'parq',win:[],hang:[['rm_win',[2,2,'nw'],62,20,24],['rm_win',[12,2,'ne'],62,20,24]],lamps:[[11.5,5.4]],cut:[[4,1],[10,1],[2,2],[12,2],[1,3],[13,3],[1,7],[13,7],[2,8],[12,8]]};
+INDOOR.clockroom={rugs:[],windows:[],lanes:[[6.5,8,6.5,5],[2,5,12,5]]};
 TONE.clockroom=.95;OST_PLACE.clockroom='town';
 {const M=MAPS.town;M.spawns.clock=[28,8];M.nolane=[...(M.nolane||[]),'clock']}
 
@@ -9555,14 +9638,15 @@ ktMore({
  ahbrooms:{n:'Eleven brooms',g:'Sacred',f(M,{x,z}){const c=z-17;for(let i=0;i<11;i++){const a=x-32+i*3,h=6.5-i*.45,l=27-i*.4;p3Beam(M,'woodL',[a,h-1,c+2],[a+.6,l,c-5],1.1,{sh:1.1});kbx(M,i>7?'p_hay':'p_straw',a-.1,c+2.3,2.6,2.2,0,h,{sh:1.1})}}}});
 
 MAPS.ashhouse={id:'ashhouse',name:'Sister Ashlow\'s House',sub:'',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#L%S.q..W.kB.#","#...........e#","#............#","#..r.iT%j....#","#b...........#","#....dd......#","####....######"],
+ rows:["################","################","#L%S.q..W.kB####","#............###","#.............##","#..r.iT%j.....e#","#b............##","##...........###","####..dd..######","####......######"],
  legend:{'%':{m:5},L:ktProp('ahdrawers',{big:1,dx:12}),S:ktProp('ahstove',{big:1,lamp:'f',lh:8,r:4}),q:ktProp('ahsquare',{solid:1}),W:ktProp('ahcup'),k:ktProp('candles',{lamp:'w',lh:18,r:3}),B:ktProp('bookcase',{as:'ahbooks'}),e:ktProp('bed',{as:'ahbed'}),
   r:ktProp('rackdry',{as:'ahrack'}),i:ktProp('stool'),j:ktProp('stool'),T:ktProp('ahtable',{big:1,dx:12}),b:ktProp('ahbroom'),d:exitTo('grove','ashdoor')},
- spawns:{start:[6,6]},firstVisit(){},
+ spawns:{start:[6,7]},firstVisit(){},
  onLoad(){if(flags.joined_ashlow&&!flags.ashTea)flags.ashPane=flags.ashCup=flags.ashTea=flags.ashTold=1;// a save from before this house had an inside
   for(const p of props){if(p.kind==='ahstove'&&flags.ashPane)rwLook(p,1);if(p.kind==='ahcup'&&flags.ashTea)rwLook(p,1);if(p.kind==='ahtable'&&flags.ashTea)rwLook(p,1)}}};
-RMSET.ashhouse={H:84,rail:22,low:'rm_panel',up:'plaster',post:[1,4.6,7.2,10,13],beams:1,floor:'board',win:[[8.5,2]],lamps:[]};
-INDOOR.ashhouse={rugs:[[8,3,4,2,'#7a4a5a','#e0b8a0']],windows:[[8,2]],lanes:[[5.5,7,5.5,6],[2,4,11,4]]};
+// a long room that comes to a point: the bed is in the bow, with light on it from both sides
+RMSET.ashhouse={H:84,rail:22,low:'rm_panel',up:'plaster',post:[1,4.6,7.2,10],beams:1,floor:'board',win:[[8.5],[[13,3,'ne']],[[14,4,'ne']]],lamps:[],zone:[[1,2,4,3,'tile']],cut:[[13,3],[14,4],[14,6],[13,7],[1,7]]};
+INDOOR.ashhouse={rugs:[[8,3,4,2,'#7a4a5a','#e0b8a0']],windows:[],lanes:[[6.5,8,6.5,6],[2,4,11,4]]};
 TONE.ashhouse=.9;OST_PLACE.ashhouse=OST_PLACE.grove||'field';
 {const M=MAPS.grove,ol=M.onLoad;M.spawns.ashdoor=[19,9];M.nolane=[...(M.nolane||[]),'ashdoor'];M.onLoad=function(){ol&&ol.call(this);if(state!=='title')mwPlace('ahbrooms',18,9,{as:'ahbrooms'})}}
 
@@ -9796,12 +9880,12 @@ MAPS['sunk#1']=skBase(1,{name:'The Sunken Dial',sub:'The last hour of a summer s
  onLoad(){const s=skS();s.r1=-1;SKS.bolt=T+3;skSync();for(const p of props.slice())if(p.kind==='skbedk'){const q=skGreen(['lettuce','cabbage','herbs','tomato','carrot']).prop;props.push({img:q.pick(p.tx,p.ty),kind:'skgrow',x:p.x+((p.tx*7)%5)-2,y:p.y-3,tx:p.tx,ty:p.ty,ph:p.tx,pid:'g'+p.tx+'_'+p.ty})}
    if(state!=='title')later(1.2,()=>tockTip('That tank is weeping at the seam.',6))}});
 MAPS['sunk#2']=skBase(2,{name:'The Seedling Tank',sub:'',
- rows:["#############","#############","#..<.T%.a.V.#","#q..........#","#...........#","#.b.......p.#","#.........k.#","#.....>.....#","#############","#############"],
+ rows:["#############","#############","##.<.T%.a.V##","#q..........#","#...........#","#.b.......p.#","##.......k###","####..>..####","#####...#####","#############"],
  legend:{'<':skOut,T:ktProp('sktank',{big:1,dx:12}),'%':{m:5},V:ktProp('skvalve'),b:ktProp('barrow'),p:ktProp('pot2'),a:ktProp('stand',{v:2}),q:ktProp('sackpile'),k:ktProp('crates'),'>':skDown('sunk#3',()=>skS().lvl<5?'An iron grate lies over the stair. A float chain runs from it up to the tank.':null)},
  spawns:{start:SKSTART[2]},
  onLoad(){const st=props.find(p=>p.kind==='skstairs'),q=ktProp('skgrate',{solid:0}).prop;if(st)props.push({img:q.img,kind:'skgrate',x:st.x,y:st.y+.5,tx:st.tx,ty:st.ty,ph:0,pid:'grate',m3o:q.m3o,m3k:q.m3k});skSync()}});
 MAPS['sunk#3']=skBase(3,{name:'The Nursery',sub:'',
- rows:["#################","#################","#####..FFF.<#####","#####.......#####","#....S.H........#","#...............#","#.w.....W.....w.#","#...............#","#...............#","#...............#","#...............#","#...............#","#...............#","#################","#################"],
+ rows:["#################","#################","#####..FFF.<#####","#####.......#####","###..S.H......###","##.............##","#.w.....W.....w.#","#...............#","#...............#","#...............#","#...............#","##.............##","####.........####","#################","#################"],
  legend:{'<':{exit:{to:'@back',label:'Climb out through the slats',lock:()=>skS().open?null:'The slats are shut over it.'}},F:{m:5},S:ktProp('skcrow',{big:1}),H:{mon:'skhouse',unique:1},W:ktProp('skwire',{big:1,solid:0}),w:{m:5}},
  spawns:{start:SKSTART[3]},
  onLoad(){const s=skS(),add=(k,tx,ty,o)=>{const q=ktProp(k,Object.assign({solid:0},o)).prop;props.push({img:q.img,kind:q.kind,x:TX(tx),y:FY(ty)+1,tx,ty,ph:0,pid:k,big:1,m3o:q.m3o,m3k:q.m3k})};
@@ -10052,7 +10136,7 @@ function hmBack(){HMS.st=3;HMS.cam=null;loadMap('hall','start');cutscene='hm';P.
   const k=hmN('grubhall')||placeNpc(NPCS.find(q=>q.id==='grubhall')),n=hmN('nettle');k.x=k.rx=6;k.y=k.ry=3;k.face=-1;if(n){n.x=n.rx=4;n.y=n.ry=3;n.face=1}hmDesk(4);turnTo(P,-1,-1);
   hmThen(.9,()=>{swing(k,-1,0,2,3);noise(.18,.05,1200);hmDesk(5);
     hmThen(.7,()=>hmSay([['narr','The king takes off his sash.']],()=>{
-      sfGo('grubhall',[[6,4],[6,8],[7,9],[7,10]],3.4,()=>{k.gone=1;SFX.step('wood',1);noise(.16,.1,300);
+      sfGo('grubhall',[[6,4],[6,8],[7,9],[7,12]],3.4,()=>{k.gone=1;SFX.step('wood',1);noise(.16,.1,300);
         hmSay([['narr','He starts down the hill on foot.'],['nettle','The stone is at Mudgrin\'s keep. East, past the toll gate.'],['nettle','Take this. He never could use it.']],hmEnd)})}))})}
 function hmEnd(){const g=gearPick('w',2);inv.gear.push(g);log('Nell gives you the '+GEAR[g].n+'.','#9cf');toast('GIVEN',GEAR[g].n,'gold',4);shareXP(30);
   flags.hm=2;HMS.st=0;cutscene=null;const n=hmN('nettle');if(n)n.face=1;questTick();renderQuestHud();hud();autoSave()}
@@ -10642,13 +10726,14 @@ function rtFrame(dt){if(!cur||state!=='play')return;
 
 // ---------- under the keep ----------
 MAPS.culvert={id:'culvert',name:'Under the Keep',sub:'Where the stream used to go',bio:'inside',indoor:1,dark:1,tier:2,key:5,wisps:0,
- rows:["####################","####################","#..................#","#..................#","#..................#","#..................#","#..................#","#........dd........#","#######......#######"],
+ rows:["####################","####################","#######.......######","###..............###","##................##","#................###","####...........#####","######..dd..########","######......########"],
  legend:{d:exitTo('roots','arch')},spawns:{start:[9,6]},firstVisit(){},
  onLoad(){const open=!!flags.drainOpen,sees=!!(flags.bowl||flags.drain);rtPut('rtdrain',RT.drain[0],RT.drain[1],{v:open?2:sees?1:0,s:flags.drain?1:0});map[RT.drain[1]][RT.drain[0]]=5;
-  for(const[x,y,k]of[[3,3,'rubble'],[16,5,'rubble'],[15,2,'rockpile']]){rtPut(k,x,y,{as:'rtrubble'});map[y][x]=5}
+  for(const[x,y,k]of[[3,3,'rubble'],[16,5,'rubble'],[15,3,'rockpile']]){rtPut(k,x,y,{as:'rtrubble'});map[y][x]=5}
   if(flags.bowl){lamps.push({x:TX(P.x),y:FY(P.y)-16,k:'i',tx:P.x,ty:P.y,r:4,_bowl:1});if(!RTS.lid){RTS.lid=1;tone(520,.1,'sine',.03);tone(1040,.5,'sine',.03,1300,.1)}}
   qset('roots',2);const said=flags.bowl?null:flags.drain?'Something pale, on the back wall.':'Black as a boot. Sorrel sells light.';if(said&&!open)later(.9,()=>{if(rtOn('culvert'))tockSay(said)});fov()}};
-RMSET.culvert={H:62,rail:16,low:'rm_cellar',up:'rm_cellar',post:[],beams:0,floor:'flag',win:[],lamps:[]};
+// where water used to run: no two of its sides alike
+RMSET.culvert={H:62,rail:16,low:'rm_cellar',up:'rm_cellar',post:[],beams:0,floor:'earth',win:[],lamps:[],cut:[[6,2],[14,2],[2,3],[17,3],[1,4],[17,5],[3,6],[15,6],[5,7],[12,7]],zone:[[7,2,13,3,"flag"]]};
 INDOOR.culvert={lanes:[[9.5,7,9.5,3]]};TONE.culvert=.15;OST_PLACE.culvert=OST_PLACE.roots;
 // without the bowl he sees his own hands and not much else
 {const f=fov;fov=function(){if(cur&&cur.id==='culvert'&&!flags.bowl){const hs=alive();for(const h of hs)h.sight-=4;f();for(const h of hs)h.sight+=4}else f()}}
@@ -10658,13 +10743,14 @@ Object.assign(FL,{rtdrain:{n:'The Back Wall',d:o=>{const v=o.m3o?o.m3o.v:0;retur
 
 // ---------- the old laundry ----------
 MAPS.laundry={id:'laundry',name:'The Old Laundry',sub:'Nobody has washed here since the stream went',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["################","################","#.K%.s...C%....#","#...........L%.#","#..............#","#.b.T%.....M..B#","#..............#","#......dd......#","#####......#####"],
+ rows:["####################","####################","#.K%.s...C%.########","#...........L%..####","#................###","#.b.T%.....M..B...##","##................##","###....dd...#..L%.##","#####......###...###","####################"],
  legend:{'%':{m:5},K:ktProp('rtsink',{big:1,dx:12}),s:ktProp('rtsoap',{solid:1}),C:ktProp('rtcopper',{big:1,dx:12}),L:ktProp('rtsheets',{big:1,dx:12}),b:ktProp('rtbasket'),B:ktProp('rtbasket',{v:1}),T:ktProp('rttubs',{big:1,dx:12}),M:ktProp('rtmangle',{big:1}),d:exitTo('keep','laundry')},
  spawns:{start:[7,6],door:[7,6],drain:[3,3]},firstVisit(){},
  onLoad(){if(!flags.rtOut&&flags.drainOpen){flags.rtOut=1;if(!flags.keep_seen)flags.keepRoute='roots';qset('roots',3);burst(wx(P),wy(P)-8,'#e8e4d8',12,40,50,1,.6);
    later(.7,()=>{if(rtOn('laundry'))story([['narr','You come up out of a stone sink, into a room that smells of soap.']],()=>autoSave())})}}};
-RMSET.laundry={H:84,rail:26,low:'stone',up:'plaster',post:[1,8,15],beams:1,floor:'flag',win:[[12.5,2]],lamps:[]};
-INDOOR.laundry={windows:[[12,2]],lanes:[[7.5,7,7.5,4],[3,3,12,4]]};TONE.laundry=.3;OST_PLACE.laundry=OST_PLACE.keep||OST_PLACE.roots;
+// the wash is at the back; the sheets hang in a bay with light on two sides of it
+RMSET.laundry={H:84,rail:26,low:'stone',up:'plaster',post:[1,8,12],beams:1,floor:'flag',win:[[12.9],[[16,3,'ne']],[[17,4,'ne']]],lamps:[],cut:[[16,3],[17,4],[1,6],[2,7],[13,8],[17,8]],zone:[[1,2,6,3,"tile"],[13,4,18,9,"board"]]};
+INDOOR.laundry={windows:[],lanes:[[7.5,7,7.5,4],[3,3,12,4]]};TONE.laundry=.3;OST_PLACE.laundry=OST_PLACE.keep||OST_PLACE.roots;
 NPCS.push({id:'rtsleep',name:'A conscript',map:'laundry',x:12,y:6,still:1,face:-1,spr:()=>S.gob[1],talk(){const n=flags.rtDoze=(flags.rtDoze||0)+1;return{start:'a',a:{t:n===1?'Mm? Laundry\'s shut. Has been for years.':n===2?'Gate\'s left, out of the door. I didn\'t see you.':'...'}}}});
 Object.assign(FL,{rtsink:{n:'The Stone Sink',d:()=>'The waste goes out through the wall. So, lately, do people.',renew:1,acts:[{n:'Go back down',r:'safe',renew:1,cond:()=>!!flags.drainOpen,no:'It is stopped up, on the far side.',f:()=>{later(.25,()=>goMap('culvert','start'));return'Feet first.'}}]},
  rtsoap:{n:'The Soap Shelf',d:()=>'Small handprints in the old soap, at the height of the drain. Children were sent down it, to clear it.',acts:[]},
@@ -10855,11 +10941,12 @@ ktMore({
    kbx(M,'wood',x,w+5,42,10,18.4,20);for(const a of[-18,18])kbx(M,'wood',x+a,w+8,2,2,0,18.4);for(let i=0;i<3;i++)kbx(M,'woodL',x-12,w+5,13,8,20+i*1.3,21+i*1.3)}},
  kpdoor:{n:'A door',g:'Keep',big:1,f(M,{x,z}){const w=z-3;kbx(M,'stoneD',x,w,34,5,0,50);kbx(M,'doorA',x,w+2.8,24,.8,0,44);kbx(M,'p_iron',x+8,w+3.4,2,.5,20,23);kbx(M,'stoneD',x,w+4,28,6,0,1.6)}}});
 MAPS.mess={id:'mess',name:'The Night Table',sub:'Off duty',bio:'inside',indoor:1,tier:4,key:4,wisps:0,
- rows:["####################","####################","#.D...H%...........#","#..................#","#...s..s..s........#","#...L%%%M%%%.......#","#....s..s..s.......#","#........dd........#","######........######"],
- legend:{'%':{m:5},D:ktProp('kpdraw',{solid:1}),H:ktProp('kphatch',{big:1,dx:12}),L:ktProp('kpmess',{big:1,dx:36,lamp:'w',lh:22,r:4}),M:ktProp('kpmess',{v:1,big:1,dx:36,lamp:'w',lh:22,r:4}),s:ktProp('kpstool'),d:exitTo('keep','mess')},
+ rows:["####################","####################","##.D..H%.......#####","#...............####","#...s..s..s...p..###","#...L%%%M%%%....w###","#....s..s..s...b####","##.......dd....#####","######........######","####################"],
+ legend:{'%':{m:5},D:ktProp('kpdraw',{solid:1}),H:ktProp('kphatch',{big:1,dx:12}),L:ktProp('kpmess',{big:1,dx:36,lamp:'w',lh:22,r:4}),M:ktProp('kpmess',{v:1,big:1,dx:36,lamp:'w',lh:22,r:4}),s:ktProp('kpstool'),p:ktProp('stool'),w:ktProp('rack'),b:ktProp('barrels'),d:exitTo('keep','mess')},
  spawns:{start:[9,6],door:[9,6]},firstVisit(){},onLoad(){KPS.tm=4;KPS.tp=0}};
-C3MAPS.add('mess');RMSET.mess={H:84,rail:26,low:'stone',up:'plaster',post:[1,10,19],beams:1,floor:'flag',win:[[15.5,2]],lamps:[]};
-INDOOR.mess={windows:[[15,2]],lanes:[[9.5,7,9.5,6],[2,3,17,3]]};TONE.mess=.5;OST_PLACE.mess=OST_PLACE.keep;
+C3MAPS.add('mess');// the foot of a corner tower: the night watch eats below, and the look-out is up three steps at the end
+RMSET.mess={H:84,rail:26,low:'stone',up:'plaster',post:[8.6],beams:1,floor:'flag',win:[[12.4],[[16,3,'ne']]],lamps:[],cut:[[1,2],[15,2],[16,3],[1,7],[16,6],[15,7]],lv:["","","..........122233","..........1223333","..........12233333","..........12233333","..........1223333","...........12233"]};
+INDOOR.mess={windows:[],lanes:[[9.5,7,9.5,6],[2,3,14,3]]};TONE.mess=.5;OST_PLACE.mess=OST_PLACE.keep;
 {const men=[['kpm1',5,4,'tollorc','We asked to be let off. He let us off.'],['kpm2',8,4,'tollserg','Then he had the day patrol in two hours early. Every morning since.'],['kpm3',11,4,'watchman','Those are the day patrol\'s places. They are on the wall already.'],
   ['kpm4',4,6,'watchman','He lifted a gate off my brother once. With his hands.'],['kpm5',7,6,'tollboy','Eat, if you like. Nobody is coming for that one.'],['kpm6',10,6,'tollorc',null]];
  for(const[id,x,y,px,t]of men){PX_NPC[id]=px;NPCS.push({id,name:'Night patrol',map:'mess',x,y,still:1,nolane:1,face:y===4?1:-1,spr:()=>S.gob[1],talk:()=>({start:'a',a:t?{t}:{who:'narr',t:'He is asleep on his fist.'}})})}}
@@ -10871,6 +10958,7 @@ function kpTrayTick(dt){if(!cur||cur.id!=='mess'||flags.baron_down||cutscene||dl
  if(!KPS.tp){KPS.tp=1;KPS.tm=99;const n=placeNpc(KPTRAY2);n.tray=1;sfGo('kptray2',[[9,6],[13,6],[13,3],[7,3]],2.6,()=>{if(npcs!==m)return;turnTo(n,0,-1);noise(.1,.04,500);KPS.tp=2;KPS.tm=5})}
  else if(KPS.tp===2){KPS.tp=3;KPS.tm=99;sfGo('kptray2',[[13,3],[13,6],[9,6],[9,7]],2.6,()=>{if(npcs!==m)return;const n=npcs.find(q=>q.id==='kptray2');if(n)n.gone=1;npcs=npcs.filter(q=>q.id!=='kptray2');KPS.tp=0;KPS.tm=26})}}
 {const f=kpFrame;kpFrame=function(dt){f(dt);if(state==='play')kpTrayTick(dt)}}
+for(const[k,n,t]of[['stool','A Stool','Somebody likes to sit here.'],['rack','A Weapon Rack','Everything on it has been cleaned. Nothing on it has been used.'],['barrels','Barrels','Full, by the sound of them.'],['sackpile','Sacks','Tied by somebody who meant it.'],['chair','A Chair','Still a little warm.']])if(!FL[k])FL[k]={n,d:()=>t,acts:[]};
 Object.assign(FL,{kpmess:{n:'The Night Table',d:()=>'Twelve places. Six bowls in use. The other six are clean, and turned over.',acts:[]},kpstool:{n:'A Stool',d:()=>'Pushed in. Nobody has sat here today.',acts:[]},
  kpdraw:{n:'A Child\'s Drawing',d:()=>'The Baron, lifting a gate off two men. The smaller of the two has drawn him as tall as the gatehouse.',acts:[]},
  kphatch:{n:'The Kitchen Hatch',d:()=>flags.baron_down?'One tray is missing from the stack.':'A stack of trays. The top one has been out and back.',acts:[]},
@@ -11385,12 +11473,13 @@ ktMore({
 // ---------- the room ----------
 const pstV=()=>flags.winDoor?3:1;
 MAPS.sorting={id:'sorting',name:'The Sorting House',sub:'Two doors. One of them goes home.',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["#################","#################","#.D.wrrRrr.cl.Ss#","#.............ss#","#...............#","#b..............#","#k.............m#","#...............#","#######dd########"],
+ rows:["####################","####################","#.D.wrrRrr.cl.Ss####","#.............ss####","#...............b..#","#b.................#","#k.............m..k#","##............#...##","###...........######","####...dd...########","#####......#########"],
  legend:{D:{exit:{to:'town',at:'well',label:'Home',lock:()=>flags.winDoor?null:'Not yet. Mark it first, or you will never find it again.'},prop:Object.assign(ktProp('pstdoor',{solid:0,big:1,v:1}).prop,{kind:'pstdoor'})},
   w:ktProp('pstdraw',{big:1}),r:{m:5},R:ktProp('pstrack',{big:1}),c:ktProp('pstwalk',{big:1,solid:0}),l:ktProp('pstlan',{solid:0,lamp:'w',lh:34,r:3}),S:ktProp('pstslide',{big:1}),s:{m:5},b:ktProp('sackpile'),k:ktProp('crates'),m:ktProp('pstmitts'),d:exitTo('hushpine','start')},
- spawns:{start:[7,6],door:[2,3]},firstVisit(){},
+ spawns:{start:[7,7],door:[2,3]},firstVisit(){},
  onLoad(){c6Cold('sorting',[[11,2,36,-4,70,[.3,.7,1.5]],[2,2,34,6,46,[1.1,.75,.4]],[14,2,30,4,60,[.4,.55,.8]]]);const p=props.find(p=>p.kind==='pstdoor');if(p&&p.m3o.v!==pstV())rwLook(p,pstV());const d=props.find(p=>p.kind==='pstdraw'),dv=flags.sockIn?2:flags.letter?1:0;if(d&&d.m3o.v!==dv)rwLook(d,dv);if(state==='play'&&!flags.winDoor)later(.7,()=>{if(c6On('sorting')&&!dlg&&!cutscene)pstArrive()})}};
-RMSET.sorting={H:98,rail:26,low:'stone',up:'rm_panel',post:[1,3.6,11,16],beams:1,floor:'flag',win:[],lamps:[]};
+// the floor runs down to the door like a hopper, and there is a bay at the side for what nobody has claimed
+RMSET.sorting={H:98,rail:26,low:'stone',up:'rm_panel',post:[1,3.6,11,17.4],beams:1,floor:'flag',win:[],lamps:[],cut:[[1,7],[2,8],[3,9],[12,9],[18,7]],zone:[[16,4,18,7,"board"]]};
 INDOOR.sorting={windows:[],lanes:[[7.5,7,7.5,4],[2,3,13,4]]};TONE.sorting=.45;OST_PLACE.sorting='capwood';C3MAPS.add('sorting');
 // the floor: square white tiles, most of them cracked, snow trodden in from the broken door
 {const f=rmFloor;rmFloor=function(g){f(g);if(cur.id!=='sorting')return;const R=rng(417),F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};g.save();g.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]!==1)g.rect(x*TW,y*TH,TW,TH);g.clip();
@@ -11730,20 +11819,22 @@ ktMore({
 // ---------- the classroom ----------
 const schHers=()=>(flags.dried?1:0)|(flags.felt?2:0);
 MAPS.rimeschool={id:'rimeschool',name:'The School',sub:'Seven windows',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["#####################","#####################","#D..................#","#...................#","#.................hH#","#...................#","#...................#","#...................#","#b..................#","#########dd##########"].map(r=>r.slice(0,21)),
+ rows:["#####################","#####################","#D................###","#..................##","#.................hH#","#...................#","##.................##","###...............###","####b............####","######...dd....######","#######......########"],
  legend:{D:{exit:{to:'rimedry',at:'start',label:'The drying room'},prop:Object.assign(ktProp('schdoor',{solid:0,big:1}).prop,{kind:'schdoor'})},h:{m:5},H:{m:5},b:ktProp('schbook'),d:exitTo('rimehollow','school')},
  spawns:{start:[9,7],dry:[1,3]},firstVisit(){},
  onLoad(){const o={big:1};rtPut('schboard',4,2,{dx:12,fy:1.2});SCH.win.slice(0,6).forEach((c,i)=>{const p=schAt('schdesk',c,6,{v:i===4?1:0});map[6][Math.floor(c)]=5});schAt('schwin',SCH.win[6],2,{v:flags.felt?1:0,fy:1.3});rtPut('schhers',18,4,{v:schHers(),dx:12});
    schAt('schfeet',SCH.win[0],5,{fy:4});schAt('schfeet',SCH.win[3],5,{fy:4});schAt('schfeet',SCH.win[6],6,{v:1,fy:5,as:'schfire'});
    c6Cold('rimeschool',[[3,2,46,20,70,[.5,.7,1.1]],[9,2,46,20,80,[.55,.75,1.2]],[13,2,46,20,80,[.55,.75,1.2]],[18,2,44,16,70,[.7,.9,1.4]]]);
    if(state==='title')return;later(.9,()=>{if(!c6On('rimeschool')||dlg||cutscene)return;if(!flags.schoolSeen){flags.schoolSeen=1;tockSay('Six names. Seven rows of feet.')}else if(flags.rimeNight&&flags.felt&&!flags.feltMorn){flags.feltMorn=1;story([['narr','In the morning there is no new snow on her desk.']])}})}};
-RMSET.rimeschool={H:86,rail:24,low:'rm_panel',up:'plaster',post:[1,3.05,6.6,20],beams:1,floor:'board',win:SCH.win.map(c=>[c,2]),lamps:[]};
+// wide where the desks are and narrow at the door, as a hall for listening in should be; the blackboard is up a step
+RMSET.rimeschool={H:86,rail:24,low:'rm_panel',up:'plaster',post:[1,3.05,6.6,20],beams:1,floor:'board',win:SCH.win.map(c=>[c,2]),lamps:[],cut:[[18,2],[19,3],[1,6],[2,7],[3,8],[5,9],[19,6],[18,7],[17,8],[15,9]],lv:["","","..222222","..222222"]};
 INDOOR.rimeschool={windows:SCH.win.map(c=>[Math.floor(c),2]),lanes:[[9.5,9,9.5,4],[1.5,3,19,3.4]]};
 MAPS.rimedry={id:'rimedry',name:'The Drying Room',sub:'A room to spend the night',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["###############","###############","#kS.n..p...%B%#","#.............#","#...........r.#","#b.....T......#","#.............#","#.............#","######dd#######"],
+ rows:["################","################","#kS.n..p...%B%##","#.............##","#...........r..#","#b.....T.......#","#####..........#","#######.......##","########.dd..###","########.....###"],
  legend:{'%':{m:5},k:ktProp('schkind'),S:ktProp('stove',{big:1,lamp:'f',lh:8,r:5,as:'schstove'}),n:ktProp('schnote',{solid:0}),p:ktProp('schpegs',{big:1,solid:0}),B:ktProp('schboots',{big:1}),b:ktProp('bed',{as:'schbed'}),T:ktProp('schtable',{big:1,lamp:'w',lh:20,r:3}),r:ktProp('rackdry',{as:'schrack'}),d:exitTo('rimeschool','dry')},
- spawns:{start:[6,6],desk:[7,6]},firstVisit(){},onLoad(){}};
-RMSET.rimedry={H:80,rail:24,low:'rm_panel',up:'plaster',post:[1,4.1,5.2,10.3,14],beams:1,floor:'board',win:[],lamps:[]};
+ spawns:{start:[9,7],desk:[7,6]},firstVisit(){},onLoad(){}};
+// the bed has the warm corner, up a step; the rest slants down to the door
+RMSET.rimedry={H:80,rail:24,low:'rm_panel',up:'plaster',post:[1,4.1,5.2,10.3],beams:1,floor:'board',win:[[[14,3,'ne']]],lamps:[],cut:[[14,3],[4,6],[6,7],[14,7],[7,8],[13,8]],lv:["","","","","222","222"]};
 INDOOR.rimedry={rugs:[[5,4,4,2,'#3c5478','#e8c860']],windows:[],lanes:[[6.5,8,6.5,5.4],[2,3.4,12,3.4]]};
 for(const id of['rimeschool','rimedry']){C3MAPS.add(id);TONE[id]=.7;OST_PLACE[id]='night'}C6COLD.add('rimeschool');
 Object.assign(PX_NPC,{schteach:'rteacher'});
@@ -11949,7 +12040,7 @@ ktMore({
  fbknife:{n:'A knife',g:'Frostbell',f(M,{x,z}){const b=z-21;kbx(M,'wood',x+4,b+7.6,8,1.8,20,21.8);p3Beam(M,'k_marble',[x-1,20.8,b+7.6],[x-12,20.8,b+5],1.8)}},
  fbstall:{n:'Choir stalls',g:'Frostbell',big:1,f(M,{x,z}){const c=z-10;b3Box(M,'fb_dado',x-34,x+34,0,34,c-8,c-5,{top:'woodL'});b3Box(M,'woodL',x-34,x+34,13,15.4,c-5,c+5,{});for(const a of[-34,-11.5,11.5,34])b3Box(M,'wood',x+a-1.6,x+a+1.6,0,25,c-6,c+5.6,{top:'woodL'});for(const a of[-34,34])p3Tip(M,'c6_brass',x+a,c-6.4,4,34,41)}}});
 MAPS.frostbell={id:'frostbell',name:'Frostbell Monastery',sub:'',bio:'inside',indoor:1,tier:3,key:5,wisps:0,
- rows:["#########################","#########################","#D.........iii........N.#","#.......................#","#............R..........#","#k....................k#","#.......................#","#.......................#","#.ii................ii..#","#.......................#","#......k.........k......#","###########ddd###########"],
+ rows:["#########################","#########################","#D.........iii........N.#","#.......................#","#............R..........#","#k....................k.#","#.......................#","#.......................#","#.ii................ii..#","##.....................##","####..k...........k..####","########.........########","#########.......#########","##########.ddd.##########","##########.....##########"],
  legend:{D:{exit:{to:'dispatch',at:'start',label:'The dispatch room',lock:()=>flags.bellWon?null:'Locked. A brass plate says POST, and to ring.'},prop:Object.assign(ktProp('fbdesk',{solid:0,big:1}).prop,{kind:'fbdesk'})},i:{m:5},N:ktProp('fbstone',{big:1,solid:0}),R:ktProp('fbrope',{big:1}),k:ktProp('fbcand',{big:1}),
   d:{exit:{to:'wolfgate',at:'down',label:'The ridge',lock:()=>FB.on?'The minute is not over.':null}}},
  spawns:{start:[12,9],door:[2,3]},firstVisit(){},
@@ -11957,7 +12048,8 @@ MAPS.frostbell={id:'frostbell',name:'Frostbell Monastery',sub:'',bio:'inside',in
    FBX.forEach((x,i)=>rtPut('fbshut',x,2,{as:'fbshut'+i,fy:1.3}));rtPut('fbbell',12,2,{fy:1.3});rtPut('fbdown',2,8,{dx:12,as:'fbdorm'});rtPut('fbdown',20,8,{dx:12,as:'fbgate'});fbLight();
    const st=fbP('fbdesk');if(st&&flags.bellWon)rwLook(st,1);if(state==='title')return;
    later(.7,()=>{if(!fbOn())return;if(!flags.bellSeen){flags.bellSeen=1;flags.gateSeen=1;questTick();autoSave()}})}};
-RMSET.frostbell={H:120,rail:28,low:'fb_dado',up:'fb_wall',post:[1,3.5,10.9,14.1,21.4,24],beams:1,floor:'flag',win:[],lamps:[]};
+// wide under the bell, and drawn in step by step to a long porch
+RMSET.frostbell={H:120,rail:28,low:'fb_dado',up:'fb_wall',post:[1,3.5,10.9,14.1,21.4,24],beams:1,floor:'flag',win:[],lamps:[],cut:[[1,9],[3,10],[7,11],[8,12],[9,13],[23,9],[21,10],[17,11],[16,12],[15,13]]};
 INDOOR.frostbell={rugs:[[11,5,3,6,'#2c4474','#c8a450']],windows:[],lanes:[[12.5,11,12.5,5],[2,3.4,22,3.4]]};
 C3MAPS.add('frostbell');TONE.frostbell=.8;OST_PLACE.frostbell='night';
 // what the toe of one shoe has done to one tile
@@ -12157,12 +12249,13 @@ ktMore({
  dspholes:{n:'Pigeonholes',g:'Dispatch',big:1,f(M,{x,z}){const b=z-21;M.ref=[x,40,b-9];kbx(M,'wood',x,b+4,52,9,0,20);for(const s of[-1,1])kbx(M,'wood',x+s*25.4,b+4,2.6,9,20,72);kbx(M,'woodL',x,b+4,56,11,71,74);p3Q(M,'dsp_holes',[x-24,20,b+7],[x+24,20,b+7],[x+24,71,b+7],[x-24,71,b+7],{ref:[x,40,b-9],sh:1.15});for(const a of[-13,13]){kbx(M,'woodL',x+a,b+9,22,1.4,3,17);kbx(M,'c6_brass',x+a,b+10,5,1.4,9,11)}}},
  dspdesk:{n:'The dispatcher\'s desk',g:'Dispatch',big:1,vs:2,f(M,{x,z,v}){const c=z-11;for(const[a,d]of[[-20,-7],[20,-7],[-20,7],[20,7]])kbx(M,'wood',x+a,c+d,3,3,0,20);b3Box(M,'planks',x-23,x+23,20,22.6,c-10,c+10,{top:'woodL'});b3Box(M,'wood',x-22,x+22,14,20,c-8,c+8,{});kbx(M,'c6_cream',x-3,c+2,15,10,22.6,23);kbx(M,'c6_brass',x+15,c-3,7,7,22.6,23.6);kbx(M,'soot',x+15,c-3,3.4,3.4,23.6,26);p3Beam(M,'p_bone',[x+15,25,c-3],[x+20,36,c-5],1);kcandle(M,x-17,c-4,22.6);if(v)b3Box(M,'dsp_parcel',x-1,x+17,22.6,30,c-1,c+8,{top:'dsp_parcel'})}}});
 MAPS.dispatch={id:'dispatch',name:'The Dispatch Room',sub:'',bio:'inside',indoor:1,tier:3,key:5,wisps:0,
- rows:["###############","###############","#.H.iPi.M.iTi.#","#.............#","#.............#","#..D..........#","#.............#","#######d#######"],
+ rows:["###############","###############","#.H.iPi.M.iTi.#","#.............#","#.............#","##.D.........##","###.........###","#####..d..#####","######...######"],
  legend:{H:ktProp('dspholes',{big:1}),i:{m:5},P:ktProp('dsppic',{big:1}),M:ktProp('dspmir',{big:1}),T:ktProp('dsphatch',{big:1}),D:ktProp('dspdesk',{big:1}),d:exitTo('frostbell','door')},
  spawns:{start:[7,6]},firstVisit(){},
  onLoad(){c6Cold('dispatch',[[5,2,40,34,80,[.62,.52,.36]],[3,5,40,2,70,[1,.7,.36]],[8,2,40,10,60,[.35,.55,1]],[11,2,44,16,70,[.9,.68,.4]]]);const h=props.find(p=>p.kind==='dsphatch'),m=props.find(p=>p.kind==='dspmir');if(flags.named){if(h)rwLook(h,2);if(m)rwLook(m,1)}
    if(state==='play'&&!flags.named)later(.6,()=>{if(c6On('dispatch')&&!cutscene&&!dlg)dspScene()})}};
-RMSET.dispatch={H:106,rail:26,low:'fb_dado',up:'fb_wall',post:[1,3.9,7.1,9.9,14],beams:1,floor:'board',win:[],lamps:[]};
+// a shield, with the door at the point of it
+RMSET.dispatch={H:106,rail:26,low:'fb_dado',up:'fb_wall',post:[1,3.9,7.1,9.9,14],beams:1,floor:'board',win:[],lamps:[],cut:[[1,5],[2,6],[4,7],[13,5],[12,6],[10,7]]};
 INDOOR.dispatch={rugs:[[6,4,4,2,'#2c4474','#c8a450']],windows:[],lanes:[[7.5,7,7.5,3.4],[2,3.4,13,3.4]]};C3MAPS.add('dispatch');C6COLD.add('dispatch');TONE.dispatch=.85;OST_PLACE.dispatch='night';
 NPCS.push({id:'linnd',name:'Linn',map:'dispatch',x:9,y:4,still:1,nolane:1,face:-1,when:()=>!!flags.bellWon&&!fbLater(),spr:()=>S.gob[2],talk:()=>({start:'a',a:{who:'narr',mute:1,t:flags.named?'She is dusting round the place where his name was.':'She is waiting by the glass.'}})});
 PX_NPC.linnd='linn';SPEAK.linnd=SPEAK.linn;
@@ -13189,11 +13282,11 @@ const ABY={t:0,lt:0,say:0,birds:[]};
 const abOn=()=>c6On('abbey'),abFull=(i)=>{const r=flags.reeds;return !r||!flags.reedsDone||r==='abbey'||(r==='share'?i%2===0:i===5)};
 const ABPEW=[[3,5],[6,5],[3,7],[6,7],[3,9],[6,9],[19,5],[22,5],[19,7],[22,7],[19,9],[22,9]];
 MAPS.abbey=(()=>{const W=27,H=16,g=[];for(let y=0;y<H;y++)g.push([...(y<2||y===H-1?'#'.repeat(W):'#'+'.'.repeat(W-2)+'#')]);for(let y=11;y<H-1;y++)for(let x=1;x<W-1;x++)g[y][x]='~';for(const[x,y]of ABPEW){g[y][x]='p';g[y][x+1]='%'}for(let x=11;x<16;x++)g[11][x]='=';for(let x=12;x<15;x++)g[12][x]='=';g[12][12]=g[12][13]=g[12][14]='b';
- g[3][13]='A';g[3][12]=g[3][14]='%';g[4][16]='L';g[4][10]='K';g[10][2]='n';g[10][24]='n';
+ g[3][13]='A';g[3][12]=g[3][14]='%';g[4][16]='L';g[4][10]='K';g[10][2]='n';g[10][24]='n';for(let x=11;x<16;x++)g[1][x]='.';for(const[y,a]of[[13,3],[14,7]])for(let x=1;x<=a;x++)g[y][x]=g[y][W-1-x]='#';
  return{id:'abbey',name:'The Sunk Abbey',sub:'Pews for beds',bio:'inside',indoor:1,tier:3,key:5,wisps:0,water:['#17332e','#1c3e36','#254a40','#33604f','#4c8068'],rows:g.map(r=>r.join('')),
   legend:{'=':{path:1,t:'plank'},b:{exit:{to:'ferrymoor',at:'cuts',label:'Back by water',lock:()=>flags.reeds?null:'Sella is not getting into a boat until somebody decides.'},t:'plank'},'%':{m:5},p:{m:5},A:ktProp('abaltar',{big:1,lamp:'w',lh:34,r:5}),L:ktProp('ablists'),K:ktProp('abreeds'),n:ktProp('abstand',{lamp:'w',lh:52,r:4})},
   spawns:{start:[13,10]},firstVisit(){},onLoad(){abSet()},ground2(g){c7Planks(g);abEdge(g)}}})();
-RMSET.abbey={H:128,rail:30,low:'ab_wall',up:'ab_wall',post:[1,5.5,9.5,17.5,21.5,26],beams:0,floor:'flag',win:[],lamps:[]};
+RMSET.abbey={H:128,rail:30,low:'ab_wall',up:'ab_wall',post:[1,5.5,9.5,17.5,21.5,26],beams:0,floor:'flag',win:[],lamps:[],cut:[[10,1],[16,1]],lv:['','...........33333','..........3333333','..........3333333','...........11111']};
 INDOOR.abbey={rugs:[[12,4,3,7,'#5a3040','#b89a58']],windows:[],lanes:[[13.5,11,13.5,4],[8.5,4.6,18.5,4.6]]};C3MAPS.add('abbey');TONE.abbey=.9;OST_PLACE.abbey='night';C6COLD.add('abbey');
 // the stone kerb where the floor stops and the water starts, and a green line on it
 function abEdge(g){for(let x=1;x<26;x++){if(map[11][x]!==3)continue;const X=x*24,Y=11*12;if(waterFoam&&waterFoam[11])waterFoam[11][x]=null;g.fillStyle='#54584e';g.fillRect(X,Y-3,24,4);g.fillStyle='#8a8c7c';g.fillRect(X,Y-3,24,1);g.fillStyle='#2e3a30';g.fillRect(X,Y+1,24,6);g.fillStyle='#4c6a40';for(let i=0;i<5;i++)g.fillRect(X+hash(x,i)*22,Y+1+((i*2)%5),3,2);g.fillStyle='rgba(8,24,20,.55)';g.fillRect(X,Y+7,24,5)}}
@@ -13256,7 +13349,7 @@ function abTooth(){openDlg({id:'abgirl',name:'A girl with a spoon',talk:()=>({st
 
 // ---------- coming in ----------
 function abSet(){flags.sunk=1;rcParty(1);Object.assign(ABY,{lt:0,said:{}});ABPEW.forEach(([x,y],i)=>{const n=flags.reedsDone&&!abFull(i)?6:i%6,p=rtPut('abpew',x,y,{v:n,as:'abpew'});p.solid=0});
- [[3,0],[7,1],[20,2],[24,0]].forEach(([x,v],i)=>rtPut('absaint',x,2,{v,as:'absaint',fy:1.3,dx:-12}));for(const x of[5,22])rtPut('abwash',x,2,{as:'abwash',fy:1.6,dx:-12});rtPut('abglass',13,2,{as:'abglass',fy:1.25});
+ [[3,0],[7,1],[20,2],[24,0]].forEach(([x,v],i)=>rtPut('absaint',x,2,{v,as:'absaint',fy:1.3,dx:-12}));for(const x of[5,22])rtPut('abwash',x,2,{as:'abwash',fy:1.6,dx:-12});rtPut('abglass',13,1,{as:'abglass',fy:1.25});
  rtPut('abboat',6,13,{v:flags.reeds?0:0,as:'abskiff',fy:12.6});rtPut('abboat',20,13,{v:2,as:'abpunt',fy:12.6});if(flags.reeds){const p=c7P('abreeds');if(p)rwLook(p,flags.reeds==='up'?1:2)}
  c6Cold('abbey',[[13,3,80,16,170,[.7,.95,.8]],[13,3,30,8,90,[1.1,.8,.46]],[2,10,50,6,80,[1.05,.74,.4]],[24,10,50,6,80,[1.05,.74,.4]],[6,12,30,10,130,[.3,.6,.52]],[20,12,30,10,130,[.3,.6,.52]]]);
  ABY.birds=flags.reedsDone||1?[0,1,2,3,4].map(i=>({x:11+i*.5,y:9.4+(i%2)*.4,h:0,t:i,f:i%2?1:-1})):[];if(!flags.abSeen)later(.8,abCome);else if(flags.reeds&&!flags.tooth&&state!=='title')later(.8,()=>{if(abOn()&&!cutscene&&!flags.tooth){cutscene='c6';flags.canvas?abTooth():(cutscene=null,abCanvas(abTooth))}})/* a game taken up again between the choice and the tooth */}
@@ -13378,11 +13471,11 @@ function glOpen(){GLM.busy=1;flags.glDoor=1;cutscene='c6';travel=null;C6.cam=[19
 
 // ---------- the room of unanswered letters ----------
 MAPS.replies={id:'replies',name:'The Room of Replies',sub:'Every question that ever went out',bio:'inside',indoor:1,tier:3,key:5,wisps:0,
- rows:["###########################","###########################","#.........................#","#s%.........R..........s%.#","#......................G%.#","#s%...R............K......#","#.........................#","#s%....................s%.#","#.........................#","#.........................#","#############ddd###########"].map((r,y)=>y===3?"#s%....................s%.#":y===5?"#s%...R...........K%......#":y===4?"#.........................#":r),
+ rows:["###########################","###########################","#.........................#","#s%....................s%.#","#.........................#","#s%...R...........K%......#","#.........................#","#s%....................s%.#","##.......................##","####...................####","######...............######","###########..ddd..#########","###########.......#########"],
  legend:{s:ktProp('glshelf',{big:1}),'%':{m:5},R:ktProp('glreg'),K:ktProp('gldesk',{big:1}),d:{exit:{to:'glimmer',at:'door',label:'Out, over the sand',lock:()=>!flags.glAns?'Inch has not finished being brave.':flags.glReg?null:'Inch has stopped at the book on the stand. It says FERRYMOOR.'}}},
  spawns:{start:[14,8]},firstVisit(){},onLoad(){glRoom()}};
-RMSET.replies={H:122,rail:26,low:'gl_wain',up:'gl_hole',post:[1,4.6,8.3,18.7,22.4,26],beams:1,floor:'board',win:[],lamps:[]};
-INDOOR.replies={rugs:[[12,4,4,5,'#24405c','#a8c4d0']],windows:[],lanes:[[14.5,10,14.5,4],[4,6.4,23,6.4]]};C3MAPS.add('replies');TONE.replies=.9;OST_PLACE.replies='night';C6COLD.add('replies');
+RMSET.replies={H:122,rail:26,low:'gl_wain',up:'gl_hole',post:[1,4.6,8.3,18.7,22.4,26],beams:1,floor:'board',win:[],lamps:[],cut:[[1,8],[3,9],[5,10],[10,11],[25,8],[23,9],[21,10],[18,11]],lv:["","","2222....................222","2222...................2222","2222...................2222","2222...................2222","2222...................2222","2222...................2222",".222...................222"]};
+INDOOR.replies={rugs:[[12,4,4,5,'#24405c','#a8c4d0']],windows:[],lanes:[[14.5,11,14.5,4],[4,6.4,23,6.4]]};C3MAPS.add('replies');TONE.replies=.9;OST_PLACE.replies='night';C6COLD.add('replies');
 Object.assign(PX_NPC,{glkeep:'wkeeper',glclerk:'wclerk'});
 const glNo=(...t)=>({start:'a',a:{t:t[Math.floor(fr()*t.length)]}});
 NPCS.push({id:'glkeep',name:'The Keeper of Replies',map:'replies',x:12,y:4,still:1,nolane:1,face:1,spr:()=>S.gob[0],talk:()=>glNo('We used to count the letters. Now we read them.','The square is full. I keep looking at it.')},
@@ -13835,20 +13928,22 @@ Object.assign(DFOOT,{hhtable:[88,26,20],hhsettle:[54,20,30],hhflour:[34,14,24],h
 // ---------- the hot-pipe kitchen ----------
 const HHI={bio:'inside',indoor:1,tier:3,key:4,wisps:0};
 MAPS.hhkitch=Object.assign({id:'hhkitch',name:'The Hot-pipe Kitchen',sub:'Everybody\'s supper, and the pipes',
- rows:["###################","###################","#.sssss........H..#","#.................#","#.................#","#.....TTTT.......f#","#.................#","#bb...............#","#.................#","########dd#########"],
+ rows:["###################","###################","#.sssss........H..#","#.................#","#.................#","#.....TTTT.......f#","#................##","#bb.............###","##.............####","####....dd...######","#####......########"],
  legend:{s:{m:5},T:{m:5},f:{m:5},b:{m:5},H:{exit:{to:'hhrooms',at:'flour',label:'Through the flour hatch',lock:()=>flags.hatch?null:'Painted shut. Somebody has written STORAGE on it, and somebody has wiped it off.'}},d:{exit:{to:'hhearth',at:'kitch',label:'Out, onto the landing'}}},
  spawns:{start:[8,8],hatch:[15,3]},firstVisit(){},onLoad(){hhKitSet()}},HHI);
-RMSET.hhkitch={H:112,rail:30,low:'hh_brick',up:'hh_red',post:[1,8,12.6,18],beams:1,floor:'flag',win:[],lamps:[]};
+// the pipes are straight; everything else was built round them
+RMSET.hhkitch={H:112,rail:30,low:'hh_brick',up:'hh_red',post:[1,8,12.6,18],beams:1,floor:'flag',win:[],lamps:[],cut:[[17,6],[16,7],[15,8],[1,8],[3,9],[13,9]],lv:["","",".............22222",".............22222",".............22222",".............22222",".............2222"]};
 INDOOR.hhkitch={rugs:[],windows:[],lanes:[[8.5,8,8.5,3],[4,3.6,15,3.6]]};
 function hhKitSet(){rtPut('hhpipes',9.5,2,{as:'hhpipes',fy:1.2}).tx=9;avPut('hhstove',4,2,{fy:2.3});avPut('hhtable',7,5,{dx:12,fy:5.2});avPut('hhsettle',1,7,{dx:12,fy:7.2});avPut('hhflour',17,5);avPut('hhhatch',15,2,{v:flags.hatch?1:0,fy:1.4});
  c6Cold('hhkitch',[[4,3,30,18,120,[1.2,.66,.3]],[8,5,60,10,140,[1,.72,.44]],[15,3,40,10,90,flags.hatch?[1.1,.84,.5]:[.7,.5,.34]],[2,7,46,8,90,[.9,.56,.32]],[12,7,60,0,130,[.7,.52,.38]]]);
  if(state!=='title'&&!flags.kitSeen)later(.7,()=>{if(!c6On('hhkitch')||flags.kitSeen)return;flags.kitSeen=1;avSay('hhcook','Shut it! You\'re letting the soup out!',3.6)})}
 // ---------- seven households ----------
 MAPS.hhrooms=Object.assign({id:'hhrooms',name:'Empty Storage',sub:'Seven households',
- rows:["#########################","#########################","#.xx..ooooo.t.....xx...F#","#.............t.........#","#.......................#","#.......................#","#cc...cc..........cc.cc.#","#.......................#","#.....................L.#","#########################"],
+ rows:["#########################","#########################","#.xx..ooooo.t.....xx...F#","#.............t.........#","#.......................#","#.......................#","#cc...cc..........cc.cc.#","#....#....#.....#.......#","##..###..##.....#.....L.#","##########.....##########","#########################"],
  legend:{x:{m:5},o:{m:5},c:{m:5},t:{m:5},F:{exit:{to:'hhkitch',at:'hatch',label:'The flour hatch'}},L:{exit:{to:'hhledge',at:'gauge',label:'Down to the ledge'}}},
  spawns:{start:[14,7],flour:[23,3],duct:[21,8]},firstVisit(){},onLoad(){hhRoomSet()}},HHI);
-RMSET.hhrooms={H:118,rail:26,low:'hh_brick',up:'hh_wash',post:[1,5.2,11.6,16.6,20.4,24],beams:1,floor:'board',win:[],lamps:[]};
+// a storeroom that seven families have divided up: each has its own bay
+RMSET.hhrooms={H:118,rail:26,low:'hh_brick',up:'hh_wash',post:[1,5.2,11.6,16.6,20.4,24],beams:1,floor:'board',win:[],lamps:[],cut:[[1,8],[4,8],[6,8],[9,8],[15,9]]};
 INDOOR.hhrooms={rugs:[[12,4,5,3,'#6a4038','#b08a68'],[4,4,3,2,'#40586a','#8aa4ae']],windows:[],lanes:[[2,4.6,22,4.6],[14.5,8,14.5,3]]};
 function hhRoomSet(){avPut('hhdoorin',2,2,{dx:12,fy:1.3});avPut('hhoven',8,2,{fy:2.3});avPut('hhtube',12,2,{fy:1.3});avPut('hhshelf',18,2,{dx:12,fy:1.4});avPut('hhladder',23,2,{fy:1.3});avPut('hhladder',22,8,{v:1,fy:7.2,as:'hhduct2'});
  for(const[x,y,v]of[[5,4,0],[16,4,2],[20,4,3],[4,7,4],[9,7,5],[17,7,6]]){const p=avPut('hhcurt',x,y,{v,fy:y-.6,as:'hhcurt'});p.see=1}[[1,6,0],[6,6,1],[18,6,2],[21,6,0]].forEach(([x,y,v])=>avPut('hhcot',x,y,{v,dx:12,fy:y+.3}));if(!flags.c8end)avPut('hhcrib',14,3,{dx:8});
@@ -13966,10 +14061,11 @@ ktMore({
 Object.assign(DFOOT,{hhdesk:[66,22,40],hhbench:[50,14,28],hhvalve:[24,20,30],hharm:[30,20,56]});
 
 MAPS.hhair=Object.assign({id:'hhair',name:'The Public Air Station',sub:'Air is a public good. Please have your number ready.',
- rows:["###########################","###########################","#mmm..................bbb.#","#.........................#","#....tttttttttttttttttt...#","#.........................#","#.......v....v....v...r...#","#.........................#","#.........................#","#.kkk.....................#","#.....................cc..#","#############dd############"],
+ rows:["###########################","###########################","#mmm..................bbb.#","#.........................#","#....tttttttttttttttttt...#","#.........................#","#.......v....v....v...r...#","#.........................#","#.........................#","#.kkk.....................#","##....................cc.##","####...................####","########.....dd....########","##########........#########"],
  legend:{m:{m:5},b:{m:5},t:{m:5},v:{m:5},r:{m:5},k:{m:5},c:{m:5},d:{exit:{to:'hhearth',at:'air',label:'Out, onto the square'}}},
  spawns:{start:[13,10]},firstVisit(){},onLoad(){gmSet()},onWait(){GM.w=1}},HHI);
-RMSET.hhair={H:124,rail:26,low:'hh_brick',up:'hh_plate',post:[1,4.8,21.6,26],beams:1,floor:'flag',win:[],lamps:[]};
+// a pump hall: the benches and the bells are straight, the front of it is round
+RMSET.hhair={H:124,rail:26,low:'hh_brick',up:'hh_plate',post:[1,4.8,21.6,26],beams:1,floor:'flag',win:[],lamps:[],cut:[[1,10],[3,11],[7,12],[25,10],[23,11],[19,12]]};
 INDOOR.hhair={rugs:[],windows:[],lanes:[[13,10,13,8],[3,5.5,23,5.5]]};C3MAPS.add('hhair');TONE.hhair=.7;OST_PLACE.hhair='keep';
 function gmSet(){Object.assign(GM,{on:0,v:[0,0,0],n:[0,0,0],done:[0,0,0],hold:0,w:0,beat:0,busy:0,gx:13,px:0,pose:0,said:{}});C6.cam=null;if(state!=='title'&&flags.bellsWay&&!flags.c8end){flags.c8end=1;flags.outT=clock}/* stopped in the middle of what they said */const W=flags.bellsWay;if(W==='bells'){GM.done=[1,1,1];GM.pose=1}if(W)GM.v=[1,1,1];
  avPut('hhmap',2,2,{dx:0,fy:1.3}).tx=2;avPut('hhboard',23,2,{v:W==='bells'?1:W?2:0,fy:1.3});rtPut('hhmani',13,2,{as:'hhmani',fy:1.2});GMB.forEach((x,i)=>{const t=Math.floor(x),p=rtPut('hhrbell',t,2,{as:'hhrbell'+i,v:W==='bells'?3:0,dx:(x-t)*24,fy:1.35});p.bx=p.x});
@@ -14424,7 +14520,7 @@ SPEAK.rveye={name:'',img:()=>BLANK1,tint:'#ff7a28'};
  const bd=(n,s,rows)=>b3Tex(n,B(84,60,s,({F,P,R})=>{F(0,0,84,60,'#2a2c32');for(let i=0;i<160;i++)P((R()*84)|0,(R()*60)|0,R()<.5?'#34363e':'#22242a');F(0,0,84,2,'#6a6e78');F(0,58,84,2,'#121318');for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=6+c*26,y=7+r*17;F(x,y,20,12,'#17181d');F(x,y+11,20,1,'#4a4e58');if(r>=rows){F(x+2,y+2,16,8,'#b87438');F(x+2,y+2,16,1,'#e8a868');F(x+4,y+5,9,1,'#5a3214');F(x+4,y+7,6,1,'#5a3214')}}if(rows>=3)F(60,43,16,8,'#e8641c')}));
  [0,1,2,3].forEach(i=>bd('rv_bd'+i,1501+i,i));}}
 ktMore({
- rvrock:{n:'Under the forge',g:'The mountain',big:1,flat:1,f(M,{x,z}){smShell(M,x,z,'anvilr',7,{H:118,t:'fo_brick',t2:'sm_dark'});const X=t=>x+(t-11)*24,Z=r=>z+24*(r-8)+1,w=Z(4);for(const h of[66,96])b3Box(M,'p_iron',X(2),X(20),h,h+4,w,w+3,{});
+ rvrock:{n:'Under the forge',g:'The mountain',big:1,flat:1,f(M,{x,z}){smShell(M,x,z,'anvilr',7,{H:118,t:'fo_brick',t2:'sm_dark',h:(a,b)=>b>=9&&a<20||b>=8&&a<5?7+((a*7+b*5)%4)*3:null});const X=t=>x+(t-11)*24,Z=r=>z+24*(r-8)+1,w=Z(4);for(const h of[66,96])b3Box(M,'p_iron',X(3),X(18),h,h+4,w,w+3,{});
    // the tower's wire: straight, old, clipped every foot. And the other one, in a gutter somebody dug with claws
    for(let i=0;i<7;i++)p3Beam(M,'c6_cop',[X(10.3),118-i*11,w+5],[X(10.3),107-i*11,w+5],2.4);for(let i=0;i<4;i++)kbx(M,'c6_brass',X(10.3),w+5,6,3,52+i*18,54+i*18);
    let px=X(17.6),py=120;for(let i=1;i<=9;i++){const nx=X(17.6)-(X(17.6)-X(11.8))*i/9,ny=120-76*i/9+Math.sin(i*2.1)*6;for(const o of[-5,0,5])p3Beam(M,'soot',[px+o,py,w+2.4],[nx+o,ny,w+2.4],3);p3Beam(M,'c6_brass',[px,py,w+5],[nx,ny,w+5],2.2);px=nx;py=ny}}},
@@ -14437,7 +14533,7 @@ ktMore({
  rvlever:{n:'The lever',g:'The mountain',big:1,vs:2,f(M,{x,z,v}){const c=z-12;kbx(M,'p_iron',x,c,20,13,0,20);const u=v?[x+11,24,c+8]:[x+1,44,c+1];p3Beam(M,'p_iron',[x,18,c],u,3.4);p3Drum(M,'hh_red','hh_red',u[0],u[2],3.6,3.6,u[1]-2,u[1]+6);kbx(M,'c6_cream',x,c+7,14,1,7,14)}},
  rvcut:{n:'The return',g:'The mountain',big:1,vs:2,f(M,{x,z,v}){const c=z-12;kbx(M,'fo_plate',x,c,18,12,0,30);for(const s of[-1,1])kbx(M,'c6_brass',x+s*5,c+6.6,3,2,10,14);for(const s of[-1,1])kbx(M,'c6_brass',x+s*5,c+6.6,3,2,22,26);const a=v?[x,12,c+18]:[x,25,c+8];for(const s of[-1,1])p3Beam(M,'c6_brass',[x+s*5,12,c+8],[a[0]+s*5,a[1],a[2]],2);p3Beam(M,'hh_red',[a[0]-7,a[1]+1,a[2]],[a[0]+7,a[1]+1,a[2]],3)}}});
 Object.assign(DFOOT,{rvcase:[68,26,64],rvanvil:[50,22,36],rvlever:[20,14,44],rvcut:[20,14,32]});
-MAPS.anvilr=(()=>{const g=[];for(let y=0;y<14;y++)g.push([...'X'.repeat(22)]);for(let y=4;y<=10;y++)for(let x=2;x<=19;x++)g[y][x]='.';g[3][4]='U';for(const x of[6,7,8,10,11,12])g[4][x]='i';return{id:'anvilr',name:'Under the Forge',sub:'Two wires, one answer',bio:'inside',tier:3,key:3,wisps:0,noTurn:1,rise:()=>0,camBox:[9,6,12,8],deep:{a:.4,l:.96,c:'#ccd2dc'},sea:'#070608',rows:g.map(r=>r.join('')),legend:{X:{m:5},i:{m:5},U:{exit:{to:'anvil',at:'under',label:'Up, to the hammers'},path:1}},spawns:{start:[4,5]},nolane:['start'],firstVisit(){},onLoad(){rvLoad()},ground2(g){smFloor(g,['#3a3638','#423c3c','#343034','#48403e'])},onWait(){}}})();
+MAPS.anvilr=(()=>{const g=[];for(let y=0;y<14;y++)g.push([...'X'.repeat(22)]);for(const[y,a,b]of[[4,3,17],[5,2,18],[6,2,19],[7,3,19],[8,5,19],[9,8,18],[10,10,16]])for(let x=a;x<=b;x++)g[y][x]='.';g[3][4]='U';for(const x of[6,7,8,10,11,12])g[4][x]='i';return{id:'anvilr',name:'Under the Forge',sub:'Two wires, one answer',bio:'inside',tier:3,key:3,wisps:0,noTurn:1,rise:()=>0,camBox:[9,6,12,8],deep:{a:.4,l:.96,c:'#ccd2dc'},sea:'#070608',rows:g.map(r=>r.join('')),legend:{X:{m:5},i:{m:5},U:{exit:{to:'anvil',at:'under',label:'Up, to the hammers'},path:1}},spawns:{start:[4,5]},nolane:['start'],firstVisit(){},onLoad(){rvLoad()},ground2(g){smFloor(g,['#3a3638','#423c3c','#343034','#48403e'])},onWait(){}}})();
 C3MAPS.add('anvilr');TONE.anvilr=.2;OST_PLACE.anvilr='night';AVDARK.add('anvilr');AVLUM.anvilr=[[.34,.36,.44],[.54,.56,.66]];
 function rvLoad(){Object.assign(AV,{t:0,seq:[]});Object.assign(RV,{run:0,mode:'top',told:{}});const p=rtPut('rvrock',11,7,{dx:-12,as:'rvrock',fy:-3});p.up=0;p.all=1;avPut('rvboard',7,4,{v:Math.min(3,flags.names||0),fy:3.4});avPut('rvcase',11,4,{v:0,fy:4.3});avPut('rvanvil',16,6,{v:flags.sent||flags.cutr?2:flags.lead?1:0});map[6][15]=map[6][16]=map[6][17]=5;avPut('rvlever',12,8,{v:0});map[8][12]=5;avPut('rvcut',15,9,{v:flags.cutr?1:0});map[9][15]=5;
  c6Cold('anvilr',[[10,4,56,14,120,[.74,.56,.4]],[12,4,56,14,120,[.74,.56,.4]],[7,4,80,14,100,[1,.74,.46]],[4,4,60,10,100,[.9,.5,.28]],[16,7,60,10,100,[.5,.52,.62]],[11,9,80,0,130,[.42,.44,.54]],[14,10,80,0,130,[.4,.42,.52]]]);
@@ -14961,15 +15057,18 @@ const TUBW=26,TUBH=15;
 ktMore({
  tubhall:{n:'The baths',g:'The Ashfall',big:1,flat:1,f(M,{x,z}){const X=t=>x+(t-TUBW/2)*24,Z=r=>z+24*(r-8)+1,H=112;M.ref=[x,20,Z(8)];const w=Z(4),L=X(2),E=X(24),F=Z(13);
    // the back wall: teal to the shoulder, a frieze, cream above, and the red outside coming in through two old wheels
-   b3Box(M,'tub_teal',L-10,E+10,0,38,w-10,w,{});b3Box(M,'tub_fri',L-10,E+10,38,46,w-10,w+1,{});b3Box(M,'tub_cream',L-10,E+10,46,H,w-10,w,{top:'soot'});b3Box(M,'c6_brass',L-10,E+10,H,H+4,w-11,w+2,{});
-   for(const s of[-1,1]){const a=s<0?L-10:E;b3Box(M,'tub_teal',a,a+10,0,38,w,F-34,{});b3Box(M,'tub_fri',a-(s>0?1:0),a+10+(s<0?1:0),38,46,w,F-34,{});b3Box(M,'tub_cream',a,a+10,46,H,w,F-120,{top:'soot'});b3Box(M,'tub_cream',a,a+10,46,64,F-120,F-34,{top:'soot'})}
+   // the room is round at the end where you come in, square where the baths are, and bows out in front of the pool
+   for(let i=0;i<TUBO.length;i++){const[p,q,H1]=TUBO[i],[r,s]=TUBO[(i+1)%TUBO.length];if(!H1)continue;const l=Math.hypot(r-p,s-q),nx=(s-q)/l*10,nz=-(r-p)/l*10,a=[X(p),Z(q)],b=[X(r),Z(s)],in_=[(a[0]+b[0])/2-nx*3,20,(a[1]+b[1])/2-nz*3],out=[(a[0]+b[0])/2+nx*3,20,(a[1]+b[1])/2+nz*3];
+     const face=(t,h0,h1,o,k)=>{const A=[a[0]+nx*o,a[1]+nz*o],B=[b[0]+nx*o,b[1]+nz*o];b3Q(M,t,[A[0],h0,A[1]],[B[0],h0,B[1]],[B[0],h1,B[1]],[A[0],h1,A[1]],l*24,h1-h0,{ref:o?in_:out,ol:false,sh:k})};
+     const cap=(t,h)=>b3Q(M,t,[a[0]-nx*.1,h,a[1]-nz*.1],[b[0]-nx*.1,h,b[1]-nz*.1],[b[0]+nx*1.1,h,b[1]+nz*1.1],[a[0]+nx*1.1,h,a[1]+nz*1.1],l*24,12,{ref:[in_[0],-99,in_[2]],ol:false});
+     if(H1<20||TUBO[(i+TUBO.length-1)%TUBO.length][2]<20&&H1)for(const[c,h]of[[a,1],[b,H1<20]])if(h){kbx(M,'tub_teal',c[0]+nx*.4,c[1]+nz*.4,14,14,-6,11,{});kbx(M,'tub_cream',c[0]+nx*.4,c[1]+nz*.4,16,16,11,13,{})}
+     if(H1<20){face('tub_teal',0,H1,0);face('tub_teal',-6,H1,1);cap('tub_cream',H1);continue}
+     face('tub_teal',0,38,0);face('tub_fri',38,46,-.1);face('tub_cream',46,H1,0);face('tub_cream',0,H1,1,.5);cap(H1<H?'soot':'c6_brass',H1)}
    for(const a of[6.6,17.4]){ebCog(M,X(a),82,w+.6,17)}
    // columns, copper, with somebody's gear teeth for a capital
-   for(const a of[3,10,13.5,20])for(const zz of[w+5]){p3Drum(M,'tub_cop',null,X(a),zz,6,5.4,0,H-8);p3Drum(M,'c6_brass',null,X(a),zz,8.4,7,0,5);for(let i=0;i<6;i++){const q=i*1.05;kbx(M,'c6_brass',X(a)+Math.cos(q)*7,zz+Math.sin(q)*6,4,4,H-12,H-5)}}
+   for(const a of[4.6,10,13.5,20])for(const zz of[w+5]){p3Drum(M,'tub_cop',null,X(a),zz,6,5.4,0,H-8);p3Drum(M,'c6_brass',null,X(a),zz,8.4,7,0,5);for(let i=0;i<6;i++){const q=i*1.05;kbx(M,'c6_brass',X(a)+Math.cos(q)*7,zz+Math.sin(q)*6,4,4,H-12,H-5)}}
    // the pipes: hot along the top, and one down to every bath
-   p3LogX(M,'c6_cop','soot',L,E,62,w+7,3.6);p3LogX(M,'eb_plate','soot',L,E,54,w+6,2.4);for(const a of[12,15,18,21.5]){p3Beam(M,'c6_cop',[X(a),60,w+7],[X(a),32,w+9],3);kbx(M,'c6_brass',X(a),w+9,8,3,31,35);p3Disc(M,'p_wheel',X(a),44,w+12,5)}
-   // the front lip, so that the floor has an end
-   b3Box(M,'tub_teal',L-10,X(4),0,8,F,F+10,{top:'tub_cream'});b3Box(M,'tub_teal',X(7),E+10,0,8,F,F+10,{top:'tub_cream'});
+   p3LogX(M,'c6_cop','soot',X(4),E,62,w+7,3.6);p3LogX(M,'eb_plate','soot',X(4),E,54,w+6,2.4);for(const a of[12,15,18,21.5]){p3Beam(M,'c6_cop',[X(a),60,w+7],[X(a),32,w+9],3);kbx(M,'c6_brass',X(a),w+9,8,3,31,35);p3Disc(M,'p_wheel',X(a),44,w+12,5)}
    // the pool: a kerb, and steps down at the shallow end
    const a0=X(9),a1=X(19),z0=Z(7),z1=Z(11);for(const[p,q,r,s]of[[a0-7,a1+7,z0-6,z0],[a0-7,a1+7,z1,z1+6],[a0-7,a0,z0,z1],[a1,a1+7,z0,z1]])b3Box(M,'tub_fri',p,q,0,6,r,s,{top:'tub_cream'});for(const r of[7.6,10.4]){p3Beam(M,'c6_brass',[a0+4,-2,Z(r)],[a0-6,22,Z(r)],2);p3Beam(M,'c6_brass',[a0-6,22,Z(r)],[a0-15,22,Z(r)],2);p3Beam(M,'c6_brass',[a0-15,22,Z(r)],[a0-15,0,Z(r)],2)}
    // over the deep end: a rail, and the town's second memory, pegged up open, where nobody can set fire to it
@@ -14985,12 +15084,15 @@ ktMore({
  tubbench:{n:'A bench',g:'The Ashfall',big:1,f(M,{x,z}){const c=z-10;for(const s of[-1,1])kbx(M,'tub_teal',x+s*20,c,8,11,0,8);kbx(M,'woodL',x,c,58,12,8,10.6);kbx(M,'sr_linen',x+16,c,13,9,10.6,13,{sh:.6})}}});
 Object.assign(DFOOT,{tubdesk:[40,20,30],tubcount:[70,20,30],tubbench:[58,12,12]});
 // ---------- the place ----------
+// its walls, corner by corner, in tiles, and how high each one stands
+const TUBO=[[4,4,112],[24,4,112],[24,8,64],[24,10,8],[22,13,8],[19,13,8],[18,14,8],[10,14,8],[9,13,8],[7,13,0],[4,13,8],[2.6,12,8],[2,10.4,64],[2,8,112],[2,6.6,112],[2.7,5,112]];
 MAPS.embaths=(()=>{const g=[];for(let y=0;y<TUBH;y++)g.push([...'X'.repeat(TUBW)]);const box=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};
- box(2,4,23,12,'.');box(9,7,18,10,'~');g[13][5]='D';for(const[x,y,c]of[[4,6,'c'],[20,8,'k'],[11,12,'b'],[16,12,'b']])g[y][x]=c;g[6][3]=g[6][5]='i';for(const x of[11,12,14,15,17,18,21,22])g[4][x]='i';for(const y of[4,5])g[y][19]='i';
+ box(2,4,23,12,'.');box(10,13,17,13,'.');for(const[y,x]of[[4,2],[4,3],[5,2],[12,2],[11,23],[12,22],[12,23]])g[y][x]='X';box(9,7,18,10,'~');g[13][5]='D';for(const[x,y,c]of[[4,6,'c'],[20,8,'k'],[11,12,'b'],[16,12,'b']])g[y][x]=c;g[6][3]=g[6][5]='i';for(const x of[11,12,14,15,17,18,21,22])g[4][x]='i';for(const y of[4,5])g[y][19]='i';
  return{id:'embaths',name:'The Public Baths',sub:'Open all night, on account of the night',bio:'inside',tier:3,key:4,wisps:0,noTurn:1,rise:()=>0,camBox:[8,6,17,10],water:['#1a4048','#22565c','#2c6c6c','#4a9088','#a8d8c4'],deep:{a:.3,l:1,c:'#e6e2d2'},sea:'#080a0c',rows:g.map(r=>r.join('')),
   legend:{X:{m:5},i:{m:5},D:{exit:{to:'ember',at:'baths',label:'Emberstead'},path:1},c:ktProp('tubcount'),k:ktProp('tubdesk'),b:ktProp('tubbench')},spawns:{start:[5,12]},nolane:['start'],firstVisit(){},onLoad(){tubLoad()},ground2(g){tubGround(g)},onWait(){}}})();
 C3MAPS.add('embaths');TONE.embaths=.9;OST_PLACE.embaths='night';AVDARK.add('embaths');AVLUM.embaths=[[.6,.54,.48],[.8,.8,.78]];
-function tubGround(g){const R=rng(1760),wet=(x,y)=>inb(x,y)&&map[y][x]===3;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(waterFoam&&waterFoam[y])waterFoam[y][x]=null;if(wet(x,y))continue;if(cur.rows[y][x]==='X'){g.fillStyle='#07080a';g.fillRect(x*TW,y*TH,TW,TH);continue}for(let j=0;j<2;j++)for(let i=0;i<2;i++){const X=x*TW+i*12,Y=y*TH+j*6,k=(x*2+i+y*2+j)&1,c=b3C(k?'#a69c82':'#2c625c',.8+hash(x*2+i,y*2+j)*.26);g.fillStyle='#3c4640';g.fillRect(X,Y,12,6);g.fillStyle=c;g.fillRect(X,Y,11,5);g.fillStyle=b3C(c,1.2);g.fillRect(X,Y,11,1);if(R()<.06){g.fillStyle='#4a4c40';g.fillRect(X+3,Y+2,4,1)}}}
+function tubGround(g){const R=rng(1760),wet=(x,y)=>inb(x,y)&&map[y][x]===3;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(waterFoam&&waterFoam[y])waterFoam[y][x]=null;if(wet(x,y))continue;for(let j=0;j<2;j++)for(let i=0;i<2;i++){const X=x*TW+i*12,Y=y*TH+j*6,k=(x*2+i+y*2+j)&1,c=b3C(k?'#a69c82':'#2c625c',.8+hash(x*2+i,y*2+j)*.26);g.fillStyle='#3c4640';g.fillRect(X,Y,12,6);g.fillStyle=c;g.fillRect(X,Y,11,5);g.fillStyle=b3C(c,1.2);g.fillRect(X,Y,11,1);if(R()<.06){g.fillStyle='#4a4c40';g.fillRect(X+3,Y+2,4,1)}}}
+ g.fillStyle='#07080a';g.beginPath();g.rect(0,0,MW*TW,MH*TH);TUBO.forEach(([a,b],i)=>i?g.lineTo(a*TW,b*TH):g.moveTo(a*TW,b*TH));g.closePath();g.rect(4*TW,13*TH-1,3*TW,TH);g.fill('evenodd');
  // wet: where people get out, and the way they go
  for(let i=0;i<46;i++){const x=(3+R()*20)*TW,y=(5+R()*7.6)*TH;if(wet(x/TW|0,y/TH|0))continue;g.fillStyle='rgba(20,44,46,'+(.12+R()*.16)+')';g.beginPath();g.ellipse(x,y,12+R()*26,4+R()*7,0,0,6.3);g.fill();g.fillStyle='rgba(220,240,226,.16)';g.fillRect((x-8)|0,(y-2)|0,10+R()*10,1)}
  for(const[x0,y0,dx,dy,n]of[[8.4,8.6,-.42,.34,9],[8.2,9.4,-.4,-.3,8],[20.6,6,.06,.5,8]])for(let i=0;i<n;i++){g.fillStyle='rgba(18,38,42,.34)';g.fillRect(((x0+dx*i)*TW)|0,((y0+dy*i+(i%2)*.25)*TH)|0,4,2)}
@@ -15398,7 +15500,8 @@ ktMore({
  crgut:{n:'The waste slide',g:'The Cinder Crown',big:1,flat:1,f(M,{x,z}){smShell(M,x,z,'crslide',7,{H:92,t:'eb_plate',t2:'eb_plate',flush:1,sh:.6,h:(a,b)=>b>=10?0:b>=8?5+((a*7+b*3)%5):null});const W=MAPS.crslide.rows[0].length,X=t=>x+(t-W/2)*24,Z=r=>z+24*(r-8)+1;for(let a=3;a<W-2;a+=5){kbx(M,'p_iron',X(a),Z(5)+1,6,5,0,96);kbx(M,'c6_brass',X(a),Z(5)+3,9,3,86,92);kbx(M,'p_iron',X(a),Z(8)+3,6,4,0,9)}for(const h of[30,64])b3Box(M,'p_iron',X(1),X(W-1),h,h+4,Z(5)-1,Z(5)+3,{});b3Box(M,'eb_lava',X(1),X(W-1),2,3.4,Z(5)+1,Z(5)+3,{})}},
  crrub:{n:'What he throws away',g:'The Cinder Crown',big:1,flat:1,f(M,{x,z}){const R=rng(1786),c=z-12;for(let i=0;i<9;i++)b3Prism(M,['eb_plate','eb_soot','p_iron','c6_cop'][i%4],x-24+R()*48,c-8+R()*16,6+R()*5,3+R()*3,R()*6,10+R()*20);p3Disc(M,'c6_brass',x-6,13,c+9,10);for(let i=0;i<8;i++){const a=i*.785;kbx(M,'c6_brass',x-6+Math.cos(a)*10,c+9,3,3,13+Math.sin(a)*10-1.5,13+Math.sin(a)*10+1.5)}p3Beam(M,'p_iron',[x-20,4,c+4],[x+18,26,c-3],4)}},
  // ---- the lip ----
- crlipw:{n:'The iron lip',g:'The Cinder Crown',big:1,flat:1,f(M,{x,z}){smShell(M,x,z,'crlip',6,{H:150,sh:.6,t:'cr_cliff',t2:'eb_plate',flush:1,h:(a,b)=>b>=9?0:null});const X=t=>x+(t-13)*24,Z=r=>z+24*(r-7)+1;for(const a of[2,6.4,19.6,24])kbx(M,'p_iron',X(a),Z(4)+3,8,8,0,158);for(const h of[44,112])for(const[a,b]of[[1,8],[18,25]])b3Box(M,'p_iron',X(a),X(b),h,h+5,Z(4)-1,Z(4)+4,{});for(let a=1;a<25;a+=2){p3Post(M,'p_iron',X(a),Z(9)-3,1.6,0,19)}for(const h of[10,18])b3Box(M,'p_iron',X(1),X(25),h,h+1.6,Z(9)-4,Z(9)-2,{})}},
+ crlipw:{n:'The iron lip',g:'The Cinder Crown',big:1,flat:1,f(M,{x,z}){smShell(M,x,z,'crlip',6,{H:150,sh:.6,t:'cr_cliff',t2:'eb_plate',flush:1,h:(a,b)=>b>=8?0:null});const X=t=>x+(t-13)*24,Z=r=>z+24*(r-7)+1;for(const a of[2,6.4,19.6,24])kbx(M,'p_iron',X(a),Z(4)+3,8,8,0,158);for(const h of[44,112])for(const[a,b]of[[1,8],[18,25]])b3Box(M,'p_iron',X(a),X(b),h,h+5,Z(4)-1,Z(4)+4,{});// the lip bows out over the drop, and the rail goes with it
+   const E=[[1,8],[4,8],[4,9],[6,9],[6,10],[9,10],[9,11],[17,11],[17,10],[20,10],[20,9],[22,9],[22,8],[25,8]];for(let i=0;i<E.length-1;i++){const[p,q]=E[i],[r,s]=E[i+1],n=Math.max(1,Math.round(Math.hypot(r-p,s-q)/2));for(let k=0;k<n;k++)p3Post(M,'p_iron',X(p+(r-p)*k/n),Z(q+(s-q)*k/n)-3,1.6,0,19);for(const h of[10.8,18.8])p3Beam(M,'p_iron',[X(p),h,Z(q)-3],[X(r),h,Z(s)-3],1.7)}}},
  // his door. The bolt across it is the size of a fishing boat, and somebody has been oiling it. v1: it has lifted
  crdoor:{n:'His door',g:'The Cinder Crown',big:1,flat:1,vs:2,f(M,{x,z,v}){const b=z-22,w=106;M.ref=[x,60,b-30];for(const s of[-1,1]){b3Box(M,'eb_brick',x+s*(w+13)-14,x+s*(w+13)+14,0,142,b-6,b+13,{});kbx(M,'p_iron',x+s*(w+13),b+6,34,20,138,146)}b3Box(M,'eb_brick',x-w-30,x+w+30,140,166,b-8,b+12,{});
    if(v){b3Q(M,'bw_glow',[x-w,0,b-2],[x+w,0,b-2],[x+w,140,b-2],[x-w,140,b-2],32,32,{ref:[x,60,b-60],ol:false});for(const s of[-1,1])b3Q(M,'cr_door',[x+s*w,0,b+1],[x+s*w*.62,0,b+34],[x+s*w*.62,140,b+34],[x+s*w,140,b+1],64,140,{ref:[x+s*w*1.4,60,b-20],ol:false,sh:.8});for(const s of[-1,1])b3Q(M,'cr_door',[x+s*w*.62,0,b+34],[x+s*w,0,b+1],[x+s*w,140,b+1],[x+s*w*.62,140,b+34],64,140,{ref:[x-s*20,60,b+40],ol:false,sh:.5})}
@@ -15417,7 +15520,7 @@ MAPS.crpath=(()=>{const g=[];for(let y=0;y<20;y++)g.push([...'X'.repeat(41)]);co
 MAPS.crslide=(()=>{const g=[];for(let y=0;y<13;y++)g.push([...'X'.repeat(34)]);const box=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};box(1,5,32,7,'.');for(const x of[6,14,22,28])box(x,8,x+1,8,'.');g[6][1]=g[5][1]=g[7][1]='D';g[6][32]=g[5][32]=g[7][32]='U';
  return{id:'crslide',name:'The Waste Slide',sub:'Short, and you can\'t',bio:'inside',tier:3,key:4,wisps:0,noTurn:1,rise:()=>0,camBox:[8,6,26,8],deep:{a:.4,l:.96,c:'#e0b49c'},sea:'#0c0608',rows:g.map(r=>r.join('')),
   legend:{X:{m:5},D:{exit:{to:'bellows',at:'slide',label:'Down to the Bellows'},path:1},U:{exit:{to:'crlip',at:'slide',label:'The iron lip'},path:1}},spawns:{start:[3,6],end:[30,6]},nolane:['start','end'],firstVisit(){},onLoad(){cwnSlideLoad()},ground2(g){cwnGut(g)},onWait(){}}})();
-MAPS.crlip=(()=>{const g=[];for(let y=0;y<13;y++)g.push([...'X'.repeat(26)]);const box=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};box(1,5,24,8,'.');box(8,4,17,4,'i');g[7][1]=g[8][1]='P';g[7][24]=g[8][24]='S';for(const x of[4,5,21,22])g[5][x]='i';
+MAPS.crlip=(()=>{const g=[];for(let y=0;y<13;y++)g.push([...'X'.repeat(26)]);const box=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};box(1,5,24,8,'.');box(6,9,19,9,'.');box(9,10,16,10,'.');g[8][2]=g[8][3]=g[8][22]=g[8][23]='X';g[8][1]=g[8][24]='X';box(8,4,17,4,'i');g[6][1]=g[7][1]='P';g[6][24]=g[7][24]='S';for(const x of[4,5,21,22])g[5][x]='i';
  return{id:'crlip',name:'The Iron Lip',sub:'He is in',bio:'inside',tier:3,key:4,wisps:0,noTurn:1,rise:()=>0,camBox:[8,6,17,8],deep:{a:.36,l:.98,c:'#f0c0a8'},sea:'#12080a',rows:g.map(r=>r.join('')),
   legend:{X:{m:5},i:{m:5},P:{exit:{to:'crpath',at:'end',label:'The pilgrims\' path'},path:1},S:{exit:{to:'crslide',at:'end',label:'The waste slide',lock:()=>flags.fork&&!flags.c11end?'It is all going to come out down there. Not this way.':null},path:1}},spawns:{path:[3,7],slide:[22,7],door:[13,7]},nolane:['path','slide','door'],firstVisit(){},onLoad(){cwnLipLoad()},ground2(g){cwnPlate(g)},onWait(){}}})();
 for(const[id,t,a,b]of[['crpath',.4,[.66,.56,.56],[.7,.64,.74]],['crslide',.3,[.58,.5,.46],[.66,.6,.66]],['crlip',.5,[.6,.52,.5],[.66,.6,.7]]]){C3MAPS.add(id);TONE[id]=t;OST_PLACE[id]='night';AVDARK.add(id);AVLUM[id]=[a,b]}
@@ -18897,5 +19000,7 @@ function rscCard(t,s){const e=document.createElement('div');e.id='rsc';e.style.c
 // started afresh: straight back in
 {let go=false;try{go=localStorage.getItem('cott_rsc_go')==='1';localStorage.removeItem('cott_rsc_go')}catch(e){}
   if(go)setTimeout(()=>{if(state==='title')loadGame()},300)}
+// a room whose floor is not all on one level (its row in RMSET has `lv`)
+for(const id in RMSET)if(RMSET[id].lv)MAPS[id].rise=rmRise;
 
 </script></body></html>

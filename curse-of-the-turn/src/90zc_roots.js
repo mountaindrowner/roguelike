@@ -252,13 +252,14 @@ function rtFrame(dt){if(!cur||state!=='play')return;
 
 // ---------- under the keep ----------
 MAPS.culvert={id:'culvert',name:'Under the Keep',sub:'Where the stream used to go',bio:'inside',indoor:1,dark:1,tier:2,key:5,wisps:0,
- rows:["####################","####################","#..................#","#..................#","#..................#","#..................#","#..................#","#........dd........#","#######......#######"],
+ rows:["####################","####################","#######.......######","###..............###","##................##","#................###","####...........#####","######..dd..########","######......########"],
  legend:{d:exitTo('roots','arch')},spawns:{start:[9,6]},firstVisit(){},
  onLoad(){const open=!!flags.drainOpen,sees=!!(flags.bowl||flags.drain);rtPut('rtdrain',RT.drain[0],RT.drain[1],{v:open?2:sees?1:0,s:flags.drain?1:0});map[RT.drain[1]][RT.drain[0]]=5;
-  for(const[x,y,k]of[[3,3,'rubble'],[16,5,'rubble'],[15,2,'rockpile']]){rtPut(k,x,y,{as:'rtrubble'});map[y][x]=5}
+  for(const[x,y,k]of[[3,3,'rubble'],[16,5,'rubble'],[15,3,'rockpile']]){rtPut(k,x,y,{as:'rtrubble'});map[y][x]=5}
   if(flags.bowl){lamps.push({x:TX(P.x),y:FY(P.y)-16,k:'i',tx:P.x,ty:P.y,r:4,_bowl:1});if(!RTS.lid){RTS.lid=1;tone(520,.1,'sine',.03);tone(1040,.5,'sine',.03,1300,.1)}}
   qset('roots',2);const said=flags.bowl?null:flags.drain?'Something pale, on the back wall.':'Black as a boot. Sorrel sells light.';if(said&&!open)later(.9,()=>{if(rtOn('culvert'))tockSay(said)});fov()}};
-RMSET.culvert={H:62,rail:16,low:'rm_cellar',up:'rm_cellar',post:[],beams:0,floor:'flag',win:[],lamps:[]};
+// where water used to run: no two of its sides alike
+RMSET.culvert={H:62,rail:16,low:'rm_cellar',up:'rm_cellar',post:[],beams:0,floor:'earth',win:[],lamps:[],cut:[[6,2],[14,2],[2,3],[17,3],[1,4],[17,5],[3,6],[15,6],[5,7],[12,7]],zone:[[7,2,13,3,"flag"]]};
 INDOOR.culvert={lanes:[[9.5,7,9.5,3]]};TONE.culvert=.15;OST_PLACE.culvert=OST_PLACE.roots;
 // without the bowl he sees his own hands and not much else
 {const f=fov;fov=function(){if(cur&&cur.id==='culvert'&&!flags.bowl){const hs=alive();for(const h of hs)h.sight-=4;f();for(const h of hs)h.sight+=4}else f()}}
@@ -268,13 +269,14 @@ Object.assign(FL,{rtdrain:{n:'The Back Wall',d:o=>{const v=o.m3o?o.m3o.v:0;retur
 
 // ---------- the old laundry ----------
 MAPS.laundry={id:'laundry',name:'The Old Laundry',sub:'Nobody has washed here since the stream went',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["################","################","#.K%.s...C%....#","#...........L%.#","#..............#","#.b.T%.....M..B#","#..............#","#......dd......#","#####......#####"],
+ rows:["####################","####################","#.K%.s...C%.########","#...........L%..####","#................###","#.b.T%.....M..B...##","##................##","###....dd...#..L%.##","#####......###...###","####################"],
  legend:{'%':{m:5},K:ktProp('rtsink',{big:1,dx:12}),s:ktProp('rtsoap',{solid:1}),C:ktProp('rtcopper',{big:1,dx:12}),L:ktProp('rtsheets',{big:1,dx:12}),b:ktProp('rtbasket'),B:ktProp('rtbasket',{v:1}),T:ktProp('rttubs',{big:1,dx:12}),M:ktProp('rtmangle',{big:1}),d:exitTo('keep','laundry')},
  spawns:{start:[7,6],door:[7,6],drain:[3,3]},firstVisit(){},
  onLoad(){if(!flags.rtOut&&flags.drainOpen){flags.rtOut=1;if(!flags.keep_seen)flags.keepRoute='roots';qset('roots',3);burst(wx(P),wy(P)-8,'#e8e4d8',12,40,50,1,.6);
    later(.7,()=>{if(rtOn('laundry'))story([['narr','You come up out of a stone sink, into a room that smells of soap.']],()=>autoSave())})}}};
-RMSET.laundry={H:84,rail:26,low:'stone',up:'plaster',post:[1,8,15],beams:1,floor:'flag',win:[[12.5,2]],lamps:[]};
-INDOOR.laundry={windows:[[12,2]],lanes:[[7.5,7,7.5,4],[3,3,12,4]]};TONE.laundry=.3;OST_PLACE.laundry=OST_PLACE.keep||OST_PLACE.roots;
+// the wash is at the back; the sheets hang in a bay with light on two sides of it
+RMSET.laundry={H:84,rail:26,low:'stone',up:'plaster',post:[1,8,12],beams:1,floor:'flag',win:[[12.9],[[16,3,'ne']],[[17,4,'ne']]],lamps:[],cut:[[16,3],[17,4],[1,6],[2,7],[13,8],[17,8]],zone:[[1,2,6,3,"tile"],[13,4,18,9,"board"]]};
+INDOOR.laundry={windows:[],lanes:[[7.5,7,7.5,4],[3,3,12,4]]};TONE.laundry=.3;OST_PLACE.laundry=OST_PLACE.keep||OST_PLACE.roots;
 NPCS.push({id:'rtsleep',name:'A conscript',map:'laundry',x:12,y:6,still:1,face:-1,spr:()=>S.gob[1],talk(){const n=flags.rtDoze=(flags.rtDoze||0)+1;return{start:'a',a:{t:n===1?'Mm? Laundry\'s shut. Has been for years.':n===2?'Gate\'s left, out of the door. I didn\'t see you.':'...'}}}});
 Object.assign(FL,{rtsink:{n:'The Stone Sink',d:()=>'The waste goes out through the wall. So, lately, do people.',renew:1,acts:[{n:'Go back down',r:'safe',renew:1,cond:()=>!!flags.drainOpen,no:'It is stopped up, on the far side.',f:()=>{later(.25,()=>goMap('culvert','start'));return'Feet first.'}}]},
  rtsoap:{n:'The Soap Shelf',d:()=>'Small handprints in the old soap, at the height of the drain. Children were sent down it, to clear it.',acts:[]},

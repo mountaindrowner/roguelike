@@ -50,7 +50,7 @@ ktMore({
  fbknife:{n:'A knife',g:'Frostbell',f(M,{x,z}){const b=z-21;kbx(M,'wood',x+4,b+7.6,8,1.8,20,21.8);p3Beam(M,'k_marble',[x-1,20.8,b+7.6],[x-12,20.8,b+5],1.8)}},
  fbstall:{n:'Choir stalls',g:'Frostbell',big:1,f(M,{x,z}){const c=z-10;b3Box(M,'fb_dado',x-34,x+34,0,34,c-8,c-5,{top:'woodL'});b3Box(M,'woodL',x-34,x+34,13,15.4,c-5,c+5,{});for(const a of[-34,-11.5,11.5,34])b3Box(M,'wood',x+a-1.6,x+a+1.6,0,25,c-6,c+5.6,{top:'woodL'});for(const a of[-34,34])p3Tip(M,'c6_brass',x+a,c-6.4,4,34,41)}}});
 MAPS.frostbell={id:'frostbell',name:'Frostbell Monastery',sub:'',bio:'inside',indoor:1,tier:3,key:5,wisps:0,
- rows:["#########################","#########################","#D.........iii........N.#","#.......................#","#............R..........#","#k....................k#","#.......................#","#.......................#","#.ii................ii..#","#.......................#","#......k.........k......#","###########ddd###########"],
+ rows:["#########################","#########################","#D.........iii........N.#","#.......................#","#............R..........#","#k....................k.#","#.......................#","#.......................#","#.ii................ii..#","##.....................##","####..k...........k..####","########.........########","#########.......#########","##########.ddd.##########","##########.....##########"],
  legend:{D:{exit:{to:'dispatch',at:'start',label:'The dispatch room',lock:()=>flags.bellWon?null:'Locked. A brass plate says POST, and to ring.'},prop:Object.assign(ktProp('fbdesk',{solid:0,big:1}).prop,{kind:'fbdesk'})},i:{m:5},N:ktProp('fbstone',{big:1,solid:0}),R:ktProp('fbrope',{big:1}),k:ktProp('fbcand',{big:1}),
   d:{exit:{to:'wolfgate',at:'down',label:'The ridge',lock:()=>FB.on?'The minute is not over.':null}}},
  spawns:{start:[12,9],door:[2,3]},firstVisit(){},
@@ -58,7 +58,8 @@ MAPS.frostbell={id:'frostbell',name:'Frostbell Monastery',sub:'',bio:'inside',in
    FBX.forEach((x,i)=>rtPut('fbshut',x,2,{as:'fbshut'+i,fy:1.3}));rtPut('fbbell',12,2,{fy:1.3});rtPut('fbdown',2,8,{dx:12,as:'fbdorm'});rtPut('fbdown',20,8,{dx:12,as:'fbgate'});fbLight();
    const st=fbP('fbdesk');if(st&&flags.bellWon)rwLook(st,1);if(state==='title')return;
    later(.7,()=>{if(!fbOn())return;if(!flags.bellSeen){flags.bellSeen=1;flags.gateSeen=1;questTick();autoSave()}})}};
-RMSET.frostbell={H:120,rail:28,low:'fb_dado',up:'fb_wall',post:[1,3.5,10.9,14.1,21.4,24],beams:1,floor:'flag',win:[],lamps:[]};
+// wide under the bell, and drawn in step by step to a long porch
+RMSET.frostbell={H:120,rail:28,low:'fb_dado',up:'fb_wall',post:[1,3.5,10.9,14.1,21.4,24],beams:1,floor:'flag',win:[],lamps:[],cut:[[1,9],[3,10],[7,11],[8,12],[9,13],[23,9],[21,10],[17,11],[16,12],[15,13]]};
 INDOOR.frostbell={rugs:[[11,5,3,6,'#2c4474','#c8a450']],windows:[],lanes:[[12.5,11,12.5,5],[2,3.4,22,3.4]]};
 C3MAPS.add('frostbell');TONE.frostbell=.8;OST_PLACE.frostbell='night';
 // what the toe of one shoe has done to one tile

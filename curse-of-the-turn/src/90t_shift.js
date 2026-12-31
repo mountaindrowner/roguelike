@@ -80,7 +80,7 @@ function sfShift(){if(cutscene||flags.nettle_ok)return;cutscene='shift';travel=n
 
 // ---------- every frame ----------
 function sfFrame(dt){if(!cur||state!=='play')return;
-  for(const n of[P,...npcs]){const g=n._sf;if(!g)continue;const q=g.pts[0];if(!q){n._sf=null;g.fn&&g.fn();break}const dx=q[0]-g.px,dy=q[1]-g.py,d=Math.hypot(dx,dy),m=g.s*dt;if(d<=m){g.px=n.rx=n.x=q[0];g.py=n.ry=n.y=q[1];g.pts.shift()}else{if(Math.abs(dx)>.01)n.face=Math.sign(dx);n._fy=dy<-.01?-1:1;n.rx=g.px+=dx/d*m;n.ry=g.py+=dy/d*m;n.x=Math.round(n.rx);n.y=Math.round(n.ry)}}
+  for(const n of[P,...npcs]){const g=n._sf;if(!g)continue;const q=g.pts[0];if(!q){n._sf=null;g.fn&&g.fn();break}const dx=q[0]-g.px,dy=q[1]-g.py,d=Math.hypot(dx,dy),m=g.s*dt;if(d<=m){g.px=n.rx=q[0];g.py=n.ry=q[1];n.x=Math.round(q[0]);n.y=Math.round(q[1]);g.pts.shift()}else{if(Math.abs(dx)>.01)n.face=Math.sign(dx);n._fy=dy<-.01?-1:1;n.rx=g.px+=dx/d*m;n.ry=g.py+=dy/d*m;n.x=Math.round(n.rx);n.y=Math.round(n.ry)}}
   if(cur.id==='hall'&&flags.sfDay===dayNum()&&!cutscene){const r=sfN('roadwoman');if(r)r.clip='wait2'}
   // the front of the queue tries the pump again, just to be sure
   if(cur.id==='town'&&!cutscene&&!dlg&&sfOpen('pump')&&(SFS.pump-=dt)<0){SFS.pump=4+Math.random()*3;const n=sfN('buck1');if(n){swing(n,1,-1,0,3);if(Math.hypot(P.x-19,P.y-12)<9){tone(240,.09,'square',.025,150);noise(.09,.05,700,.05);if(!SFS.said&&Math.hypot(P.x-18,P.y-12)<6){SFS.said=1;cartBark('buck1','Nothing. Still nothing.',3)}}}}}

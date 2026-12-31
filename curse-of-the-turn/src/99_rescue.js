@@ -30,3 +30,5 @@ function rscCard(t,s){const e=document.createElement('div');e.id='rsc';e.style.c
 // started afresh: straight back in
 {let go=false;try{go=localStorage.getItem('cott_rsc_go')==='1';localStorage.removeItem('cott_rsc_go')}catch(e){}
   if(go)setTimeout(()=>{if(state==='title')loadGame()},300)}
+// a room whose floor is not all on one level (its row in RMSET has `lv`)
+for(const id in RMSET)if(RMSET[id].lv)MAPS[id].rise=rmRise;

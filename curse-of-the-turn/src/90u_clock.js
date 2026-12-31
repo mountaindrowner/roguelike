@@ -36,12 +36,13 @@ ktMore({
      if(done){kbx(D,'winS',x,c,6,6,H+2,H+7.4,{sh:2.2})}else{kbx(D,'k_gold',x-.6,c,6.6,2.7,H+2,H+4.7,{sh:1.5});kbx(D,'k_gold',x+3.9,c,3,3,H+2,H+5,{sh:1.7})}}}}});
 
 MAPS.clockroom={id:'clockroom',sharpTop:1,name:'Under the Dial',sub:'',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["###############","###############","#C...%%%%%..b.#","#....%%M%%...k#","#....%%%%%....#","#.............#","#.............#","#.....dd......#","#####....######"],
+ rows:["###############","#####%%%%%#####","###C.%%%%%.b###","##...%%M%%..k##","#....%%%%%....#","#.............#","#.............#","##...........##","###...dd....###","####......#####"],
  legend:{'%':{m:5},M:ktProp('ckmodel',{big:1}),C:ktProp('wardrobe',{as:'ckcup'}),b:ktProp('bookcase',{as:'ckbooks'}),k:ktProp('grindstone',{as:'ckstone'}),d:exitTo('town','clock')},
- spawns:{start:[7,6]},firstVisit(){},
+ spawns:{start:[7,7]},firstVisit(){},
  onLoad(){CKS.tick=0;if(state!=='title'&&!flags.clockSeen)later(.9,ckShow)}};
-RMSET.clockroom={H:104,rail:24,low:'stone',up:'rm_panel',post:[1,14],beams:1,floor:'board',win:[],hang:[['rm_win',2.6,62,20,24]],lamps:[[11.5,5.4]]};
-INDOOR.clockroom={rugs:[],windows:[],lanes:[[6.5,7,6.5,5],[2,5,12,5]]};
+// the inside of a tower: as near to round as goblins build
+RMSET.clockroom={H:112,rail:24,low:'stone',up:'rm_panel',post:[],beams:0,floor:'parq',win:[],hang:[['rm_win',[2,2,'nw'],62,20,24],['rm_win',[12,2,'ne'],62,20,24]],lamps:[[11.5,5.4]],cut:[[4,1],[10,1],[2,2],[12,2],[1,3],[13,3],[1,7],[13,7],[2,8],[12,8]]};
+INDOOR.clockroom={rugs:[],windows:[],lanes:[[6.5,8,6.5,5],[2,5,12,5]]};
 TONE.clockroom=.95;OST_PLACE.clockroom='town';
 {const M=MAPS.town;M.spawns.clock=[28,8];M.nolane=[...(M.nolane||[]),'clock']}
 

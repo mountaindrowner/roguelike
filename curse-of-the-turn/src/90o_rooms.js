@@ -15,7 +15,7 @@ const rmWall=(x,y)=>{if(RM.v)[x,y]=trnTile(RM.v,x,y);return x<0||y<0||x>=MW||y>=
 const rmPier=(x,y)=>rmWall(x,y)&&!rmWall(x,y-1)&&!rmWall(x,y+1)&&!rmWall(x-1,y)&&!rmWall(x+1,y);// a wall one tile big
 
 // ---------- the paint ----------
-Object.assign(B3MAT,{rm_cellar:5,rm_temple:5,rm_rot:9,rm_panel:6,rm_velvet:8,rm_carpet:8,rm_junk:6,rm_mill:5});
+Object.assign(B3MAT,{rf_board:6,rf_flag:5,rf_brick:5,rf_tile:5,rf_parq:6,rf_earth:5,rm_cellar:5,rm_temple:5,rm_rot:9,rm_panel:6,rm_velvet:8,rm_carpet:8,rm_junk:6,rm_mill:5});
 {const kt0=ktTextures3;ktTextures3=function(){kt0();rmTextures()}}
 function rmTextures(){const T=(n,c,r)=>b3Tex(n,c,r),P=b3Paint;
   // cellar: big rough stones, no two alike, set in crumbling mortar
@@ -36,6 +36,7 @@ function rmTextures(){const T=(n,c,r)=>b3Tex(n,c,r),P=b3Paint;
     for(let k=0;k<9;k++){let x=(R()*64)|0,w=R()<.4?3:2;for(let y=0;y<64;y++){for(let q=0;q<w;q++)p((x+q)%64,y,q?'#6a5c6a':'#8a7c86');p((x+w)%64,y,'#201522');if(R()<.45)x=(x+(R()<.5?63:1))%64;if(w>1&&y>26&&R()<.05)w--}}
     for(let i=0;i<16;i++){const x=(R()*62)|0,y=(R()*46)|0;p(x,y,'#b8a8c8');p(x+1,y,'#8a7a98')}}),1);
   T('rm_topR',P(32,32,308,({F,P:p,R})=>{F(0,0,32,32,'#241a26');for(let i=0;i<110;i++)p((R()*32)|0,(R()*32)|0,R()<.5?'#1c131e':'#34283a')}),1);
+  for(const k in RMFLOORS)T('rf_'+k,P(128,64,1940,({F,R})=>RMFLOORS[k](F,R,128,64)),1);// the same floors, for the tiles that stand higher
   // the houses
   T('rm_panel',P(32,32,310,({F})=>{F(0,0,32,32,'#6e482c');F(0,8,32,2,'#9a6a42');F(0,10,32,1,'#3a2414');F(0,29,32,3,'#4e301c');F(0,29,32,1,'#8a5e3a');for(const x of[0,16]){F(x,11,2,18,'#7e5434');F(x+3,13,12,14,'#5c3a22');F(x+3,13,12,1,'#2e1c10');F(x+3,13,1,14,'#2e1c10');F(x+5,15,8,10,'#74502f');F(x+5,15,8,1,'#946640')}}),1);
   T('rm_win',P(20,26,311,({F})=>{F(0,0,20,26,'#4a2e1a');F(2,2,16,22,'#e8eef2');F(2,2,16,9,'#ffffff');F(2,18,16,6,'#c8d4d8');F(9,2,2,22,'#4a2e1a');F(2,8,16,1,'#4a2e1a');F(2,15,16,1,'#4a2e1a')}));
@@ -99,32 +100,94 @@ Object.assign(P3CLUT,{stool:1,urn:1,candles:1,rubble:1,rack:1,broom:1,logbasket:
 // H wall height; low, up: what the walls are made of, below and above the rail; the rest hangs on the back wall:
 // [what, tile column (middle), height, width, height, paint]
 const RMSET={
-  hall:{H:92,rail:27,low:'stone',up:'plaster',post:[1,4,6.3,9.7,12,15],beams:1,floor:'flag',arch:[[8,33,34,50]],win:[[5,2],[11,2]],lamps:[[4.5,5.2],[11.5,5.2]],sides:'banner'},
-  inn:{H:78,rail:24,low:'rm_panel',up:'plaster',post:[1,4.75,7.35,11,17],beams:1,floor:'board',win:[[3.5,2],[9.5,2]],hang:[['rm_pic',6.1,42,20,14],['rm_map',8.14,42,26,18]],lamps:[[7.35,5.4,1]],mugs:[11.6,15.4]},
-  millhouse:{H:74,rail:22,low:'rm_panel',up:'plaster',post:[1,3.95,8.1,10.05,13],beams:1,floor:'board',win:[[2.95,2],[9,2]],hang:[['rm_clock',5.1,50,16,16]],lamps:[],herbs:[10.4,12.6]}};
-function rmBox(){let y0=0;while(y0<MH&&map[y0].every(v=>v===1))y0++;let y1=MH-1;const wide=y=>map[y].filter(v=>v!==1).length;while(y1>y0&&wide(y1)<MW/2)y1--;return{y0,y1:y1+1}}// first floor row, and the row of the front wall
-function rmShell(S,G){const cx=MW*TW/2,X0=TW-cx,X1=(MW-1)*TW-cx,Z0=G.y0*TW,Z1=G.y1*TW,H=S.H,at=c=>c*TW-cx,back=[0,20,Z0-40];
-  const wall=(M,x,z0,z1,s)=>{const r=[x-s*40,20,(z0+z1)/2],D=z1-z0,q=(t,a,b,o)=>b3Q(M,t,[x,a,s>0?z1:z0],[x,a,s>0?z0:z1],[x,b,s>0?z0:z1],[x,b,s>0?z1:z0],D,b-a,Object.assign({ref:r,ol:false},o));
-    q(S.low,0,S.rail);q(S.up,S.rail,H);const bx=(a,b,h0,h1,d,t)=>b3Box(M,t||'wood',Math.min(x,x+s*d),Math.max(x,x+s*d),h0,h1,a,b,{});
-    bx(z0,z1,S.rail-2,S.rail+1.4,2,'woodL');bx(z0,z1,H-7,H,3);bx(z0,z1,0,3,1.4);for(let z=z0+44;z<z1-10;z+=48)bx(z-2.4,z+2.4,0,H-7,2.6);bx(z1-4,z1,0,H,4);
-    // the wall's cut top and its cut end
-    b3Box(M,'soot',Math.min(x-s,x-s*9),Math.max(x-s,x-s*9),0,H+.4,z0-8,z1-.6,{sh:.34})};
-  const A=M=>{M.ref=back;const W=X1-X0,q=(t,a,b,o)=>b3Q(M,t,[X0,a,Z0],[X1,a,Z0],[X1,b,Z0],[X0,b,Z0],W,b-a,Object.assign({ref:back,ol:false},o));
-    q(S.low,0,S.rail);q(S.up,S.rail,H);b3Box(M,'soot',X0-9,X1+9,H,H+.4,Z0-9,Z0,{sh:.34});
-    const bx=(a,b,h0,h1,d,t)=>b3Box(M,t||'wood',a,b,h0,h1,Z0,Z0+d,{noBack:true});
-    bx(X0,X1,S.rail-2,S.rail+1.4,2.2,'woodL');bx(X0,X1,H-8,H,4);bx(X0,X1,0,3,1.6);for(const c of S.post){const x=Math.max(X0+2.6,Math.min(X1-2.6,at(c)));bx(x-2.6,x+2.6,0,H-8,3);p3Beam(M,'wood',[x,H-26,Z0+2],[x,H-9,Z0+17],3)}
-    // rafter ends reach out over the room and stop where the picture is cut
-    for(const c of S.post)bx(Math.max(X0+2.6,Math.min(X1-2.6,at(c)))-3,Math.max(X0+2.6,Math.min(X1-2.6,at(c)))+3,H-8,H-2,20);
-    for(const s of[-1,1])wall(M,s<0?X0:X1,Z0,Z1,-s);
-    for(const[c]of S.win||[]){const x=at(c),h=38;p3Q(M,'rm_win',[x-10,h,Z0+.8],[x+10,h,Z0+.8],[x+10,h+26,Z0+.8],[x-10,h+26,Z0+.8],{ref:back,sh:1.5});bx(x-12.5,x+12.5,h-2.6,h,5,'woodL');bx(x-12,x+12,h+26,h+28.6,3);bx(x-12.4,x-10,h,h+26,2.4);bx(x+10,x+12.4,h,h+26,2.4);(M.pane||(M.pane=[])).push([x,h+13,Z0+1,10,13])}
-    for(const[c,h,w,t]of S.arch||[]){const x=at(c);p3Q(M,'rm_arch',[x-w/2,h,Z0+.9],[x+w/2,h,Z0+.9],[x+w/2,h+t,Z0+.9],[x-w/2,h+t,Z0+.9],{ref:back,sh:1.5});bx(x-w/2-2,x+w/2+2,h-3,h,5,'stone');(M.pane||(M.pane=[])).push([x,h+t/2,Z0+1,w/2-3,t/2-3])}
-    for(const[t,c,h,w,d]of S.hang||[]){const x=at(c);p3Q(M,t,[x-w/2,h,Z0+1.2],[x+w/2,h,Z0+1.2],[x+w/2,h+d,Z0+1.2],[x-w/2,h+d,Z0+1.2],{ref:back})}
-    if(S.mugs){const[a,b]=S.mugs;bx(at(a),at(b),52,53.6,6,'woodL');for(let x=at(a)+5,i=0;x<at(b)-3;x+=8,i++){b3Box(M,i%3?'p_pot':'p_iron',x-2,x+2,53.6,58,Z0+1.5,Z0+5.5,{});b3Box(M,'k_gold',x-1.6,x+1.6,46.5,50.6,Z0+2,Z0+5,{});b3Box(M,'p_iron',x-.4,x+.4,50.6,52,Z0+3,Z0+4,{})}}
-    if(S.herbs){const[a,b]=S.herbs;bx(at(a),at(b),56,57.4,5);for(let x=at(a)+5,i=0;x<at(b)-3;x+=8,i++){b3Box(M,i%2?'p_leaf':'p_straw',x-2.2,x+2.2,44+i%2*3,54,Z0+1.5,Z0+4.5,{});b3Box(M,'p_rope',x-.6,x+.6,54,56,Z0+2.6,Z0+3.6,{})}}
-    if(S.sides==='banner')for(const s of[-1,1])for(let z=Z0+68;z<Z1-20;z+=48){const x=s<0?X0+1.6:X1-1.6;b3Q(M,'banner',[x,34,z+(s<0?8:-8)],[x,34,z+(s<0?-8:8)],[x,74,z+(s<0?-8:8)],[x,74,z+(s<0?8:-8)],12,32,{ref:[x+s*30,40,z],ol:false})}};
-  // the front: a sill to step over with your eyes, cut where the door is
-  const F=M=>{M.ref=[0,3,Z1-30];let a=-1;for(let x=1;x<=MW-1;x++){const w=x<MW-1&&map[G.y1][x]===1;if(w&&a<0)a=x;if(!w&&a>=0){const x0=Math.max(X0-9,a*TW-cx-(a===1?9:0)),x1=x*TW-cx+(x===MW-1?9:0);b3Box(M,S.low==='stone'?'stoneD':'wood',x0,x1,0,5,Z1,Z1+9,{top:'woodL'});for(const[e,on]of[[x0,a>1],[x1,x<MW-1]])if(on){b3Box(M,'wood',e-3,e+3,0,13,Z1-1,Z1+10,{top:'woodL'})}a=-1}}};
-  return{A,F,cx}}
+  // a cross: the throne in a many-sided apse up four steps' height, a fire in each arm, and a long way in from the door
+  hall:{H:104,rail:27,low:'stone',up:'plaster',post:[4,12],beams:1,floor:'flag',arch:[[8,38,34,50]],win:[[[5,1,'nw']],[[10,1,'ne']],[[0,6,'w']],[[15,6,'e']]],lamps:[[4.2,6.2],[11.8,6.2]],sides:'',riser:'stone',
+    cut:[[5,1],[10,1],[1,7],[14,7],[4,10],[11,10]],lv:['','......4444','....44444444','......2222']},
+  // three rooms in one: beds up a step behind a half wall, the long taproom, and a snug down in the corner with its own window
+  inn:{H:84,rail:24,low:'rm_panel',up:'plaster',post:[1,9,17],beams:1,floor:'board',win:[[3],[5],[9.9],[[21,8,'e']]],hang:[['rm_pic',7,42,20,14],['rm_map',[17,4,'e'],42,26,18]],lamps:[[7.35,6.2,1],[18.8,9.6,1]],mugs:[11.6,15.4],
+    zone:[[1,2,7,3,'parq'],[17,6,20,13,'parq']],cut:[[1,9],[20,6],[16,12],[20,12]],lv:['','','.2222222','.2222222','....111']},
+  // two box beds let into the wall, a kitchen, and a store that sticks out at the side where the cellar hatch is
+  millhouse:{H:74,rail:22,low:'rm_panel',up:'plaster',post:[1,5.9,12],beams:1,floor:'board',win:[[7.1],[9.9]],hang:[['rm_clock',5.1,50,16,16]],lamps:[],herbs:[12.2,14.6],zone:[[12,3,14,6,'flag']],cut:[[3,6],[14,2]]}};
+MAPS.hall.rows=["################","######....######","####b..TT..b####","####........####","#.h..........h.#","#..t.t....t.t..#","#..............#","##.t.t....t.t.##","####........####","####l......l####","#####......#####","#####......#####","#####..dd..#####","######....######"];
+MAPS.hall.spawns.start=[7,11];
+MAPS.inn.rows=["######################","######################","#.e.e.e.#...s.s.h#####","#.......#.......l#####","#................#####","#..t...t...t.....#####","#.......c...........##","#..t...t...t.......t.#","#l...................#","##...x......x..l.....#","####.....dd....#...t.#","########....####.....#","#################...##","######################"];
+// THE PLAN. The walls follow the map's own outline, whatever shape it is. A room may have bays, wings, back rooms and corners cut
+// off at an angle. RMSET[id] may add:
+//   cut:[[x,y],..]    wall tiles sliced corner to corner: a bay, an apse, a tower room (which way is read from the floor beside them)
+//   lv:['..','112']   how high each tile's floor stands, in steps of 4 px (a missing row or a dot is the ground)
+//   zone:[[x0,y0,x1,y1,'flag']]  another floor in part of the room
+//   win/hang/lampside: [what,] column | [x,y,'w'|'e'|'nw'|'ne'] for a side wall or a slanting one (x,y is the WALL tile)
+// A wall with floor behind it is cut down to LOW, as the front is: from where we look a taller one would hide that floor.
+const RMLOW=10;
+function rmBox(){let y0=0;while(y0<MH&&map[y0].every(v=>v===1))y0++;let y1=MH-1;while(y1>y0&&map[y1].every(v=>v===1))y1--;
+  // what lies outside the doors: floor that can only be reached by walking over an exit
+  const out=new Set(),K=(x,y)=>y*MW+x,ex=new Set(exits.map(e=>K(e.x,e.y)));
+  for(const e of exits){const R=new Set(),Q=[[e.x,e.y+1]];while(Q.length&&R.size<13){const[x,y]=Q.pop();if(!inb(x,y)||y<=e.y||map[y][x]===1||ex.has(K(x,y))||R.has(K(x,y)))continue;R.add(K(x,y));Q.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+    if(R.size<13)for(const k of R)out.add(k)}
+  return{y0,y1:out.size?Math.min(...[...out].map(k=>k/MW|0)):y1+1,out}}
+const rmLv=(x,y)=>{const S=RMSET[cur.id],r=S&&S.lv&&S.lv[y],c=r&&r[x];return c>='0'?(c.charCodeAt(0)-48)*4:0};
+// the floor under somebody halfway between two tiles
+function rmRise(rx,ry){const x=Math.floor(rx+1e-4),y=Math.floor(ry+1e-4),u=rx-x,v=ry-y;if(u<.02&&v<.02)return rmLv(x,y);const s=q=>q*q*(3-2*q),a=rmLv(x,y),b=u<.02?a:rmLv(x+1,y),c=v<.02?a:rmLv(x,y+1),d=u<.02?c:v<.02?b:rmLv(x+1,y+1),U=s(Math.min(1,u)),V=s(Math.min(1,v));return(a*(1-U)+b*U)*(1-V)+(c*(1-U)+d*U)*V}
+// a wall one tile thick with the room on both sides of it is a half wall: 'x' runs across, 'z' runs away from us, '+' is a lone post
+function rmPart(x,y){const S=RMSET[cur.id];if(!S||!inb(x,y)||map[y][x]!==1||S.cut&&rmDiag(x,y))return null;const f=(a,b)=>inb(a,b)&&map[b][a]!==1&&!(RM.G&&RM.G.out.has(b*MW+a)),z=f(x-1,y)&&f(x+1,y),h=f(x,y-1)&&f(x,y+1);return z&&h?'+':z?'z':h?'x':null}
+function rmDiag(x,y){const S=RMSET[cur.id];if(!S||!S.cut||!S.cut.some(c=>c[0]===x&&c[1]===y))return null;const f=(a,b)=>inb(a,b)&&map[b][a]!==1;return(f(x,y+1)?'n':'s')+(f(x+1,y)?'w':'e')}
+function rmShell(S,G){const cx=MW*TW/2,H=S.H,X=c=>c*TW-cx,Fl=(x,y)=>inb(x,y)&&map[y][x]!==1&&!G.out.has(y*MW+x),W=(x,y)=>!Fl(x,y)&&!(inb(x,y)&&G.out.has(y*MW+x)),D=(x,y)=>S.cut&&rmDiag(x,y)||rmPart(x,y);
+  const shut=(x,y)=>{for(let j=y;j>=Math.max(0,y-8);j--)if(Fl(x,j))return false;return true};
+  // every stretch of wall: from a to b, facing n, with the room in front of it
+  const seg=[],runs=(horiz,test,mk)=>{const A=horiz?MH:MW,B=horiz?MW:MH;for(let i=0;i<A;i++){let s=-1,cl=null;for(let j=0;j<=B;j++){const c=j<B?test(horiz?j:i,horiz?i:j):null;if(c!==cl){if(cl)seg.push(Object.assign({cl},mk(i,s,j)));s=j;cl=c}}}};
+  runs(1,(x,y)=>Fl(x,y)&&W(x,y-1)&&!D(x,y-1)?shut(x,y-1)?'tall':'low':null,(y,a,b)=>({k:'n',a:[X(a),y*TW],b:[X(b),y*TW],n:[0,1],row:y}));
+  runs(0,(x,y)=>Fl(x,y)&&W(x-1,y)&&!D(x-1,y)?shut(x-1,y)?'tall':'low':null,(x,a,b)=>({k:'w',a:[X(x),b*TW],b:[X(x),a*TW],n:[1,0],row:a}));
+  runs(0,(x,y)=>Fl(x,y)&&W(x+1,y)&&!D(x+1,y)?shut(x+1,y)?'tall':'low':null,(x,a,b)=>({k:'e',a:[X(x+1),a*TW],b:[X(x+1),b*TW],n:[-1,0],row:a}));
+  runs(1,(x,y)=>Fl(x,y)&&W(x,y+1)&&!D(x,y+1)?(Fl(x,y+2)?'low':'sill'):null,(y,a,b)=>({k:'s',a:[X(b),(y+1)*TW],b:[X(a),(y+1)*TW],n:[0,-1],row:y,lv:rmLv(a,y)}));
+  for(const[x,y]of S.cut||[]){const q=D(x,y),r=.7071,P={nw:[[X(x),(y+1)*TW],[X(x+1),y*TW],[r,r]],ne:[[X(x),y*TW],[X(x+1),(y+1)*TW],[-r,r]],sw:[[X(x+1),(y+1)*TW],[X(x),y*TW],[r,-r]],se:[[X(x+1),y*TW],[X(x),(y+1)*TW],[-r,-r]]}[q];seg.push({k:q,a:P[0],b:P[1],n:P[2],row:y,cl:q[0]==='s'?'sill':shut(x,y)?'tall':'low'})}
+  for(const s of seg){s.L=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]);s.u=[(s.b[0]-s.a[0])/s.L,(s.b[1]-s.a[1])/s.L]}
+  // drawing on a wall: along it (u), up it (h), out from it (d)
+  const pt=(s,u,h,d)=>[s.a[0]+s.u[0]*u+s.n[0]*d,h,s.a[1]+s.u[1]*u+s.n[1]*d],rf=s=>pt(s,s.L/2,20,-40);
+  const face=(M,s,t,u0,u1,h0,h1,d,o,w,h)=>{const T=b3TexSize(t);b3Q(M,t,pt(s,u0,h0,d),pt(s,u1,h0,d),pt(s,u1,h1,d),pt(s,u0,h1,d),w||(o&&o.fit?T[0]:u1-u0),h||(o&&o.fit?T[1]:h1-h0),Object.assign({ref:rf(s),ol:false},o))};
+  const bar=(M,s,u0,u1,h0,h1,d0,d1,t,top,o)=>{t=t||'wood';const a=pt(s,u0,0,d0),b=pt(s,u1,0,d1);if(s.n[0]===0||s.n[1]===0){b3Box(M,t,Math.min(a[0],b[0]),Math.max(a[0],b[0]),h0,h1,Math.min(a[2],b[2]),Math.max(a[2],b[2]),Object.assign(top?{top}:{},o));return}
+    const m=pt(s,(u0+u1)/2,(h0+h1)/2,(d0+d1)/2),q=(A,B,C,E,w,h,tx)=>b3Q(M,tx||t,A,B,C,E,w,h,Object.assign({ref:m},o));q(pt(s,u0,h0,d1),pt(s,u1,h0,d1),pt(s,u1,h1,d1),pt(s,u0,h1,d1),u1-u0,h1-h0);q(pt(s,u0,h0,d0),pt(s,u1,h0,d0),pt(s,u1,h1,d0),pt(s,u0,h1,d0),u1-u0,h1-h0);
+    q(pt(s,u0,h1,d1),pt(s,u1,h1,d1),pt(s,u1,h1,d0),pt(s,u0,h1,d0),u1-u0,Math.abs(d1-d0),top);for(const u of[u0,u1])q(pt(s,u,h0,d0),pt(s,u,h0,d1),pt(s,u,h1,d1),pt(s,u,h1,d0),Math.abs(d1-d0),h1-h0)};
+  const sillT=S.sill||(S.low==='stone'?'stoneD':'wood');
+  const tall=(M,s)=>{const L=s.L;face(M,s,S.low,0,L,0,S.rail,0);face(M,s,S.up,0,L,S.rail,H,0);bar(M,s,0,L,H,H+.4,-9,0,'soot',null,{sh:.34});
+    const bk=s.k==='n'||s.k==='nw'||s.k==='ne';bar(M,s,0,L,S.rail-2,S.rail+1.4,0,2.2,'woodL');bar(M,s,0,L,H-8,H,0,bk?4:3);bar(M,s,0,L,0,3,0,1.5);
+    if(s.k==='n'){const w=2.6,P=(S.post||[]).map(c=>c*TW-cx-s.a[0]).filter(u=>u>3&&u<L-3);if(S.beams!==0||S.post.length)P.push(w,L-w);for(const u0 of P){const u=Math.max(w,Math.min(L-w,u0));bar(M,s,u-w,u+w,0,H-8,0,3);if(S.beams&&L>30){bar(M,s,u-3,u+3,H-8,H-2,0,20);p3Beam(M,'wood',pt(s,u,H-26,2),pt(s,u,H-9,17),3)}}}
+    else if(S.beams!==0||S.post.length){for(let u=(L%48)/2+(L>60?24:0);u<L-10;u+=48)if(u>10)bar(M,s,u-2.4,u+2.4,0,H-7,0,2.6)}
+    if(s.k==='w'||s.k==='e'){const f=s.k==='w'?0:L;if(L>30)bar(M,s,Math.min(f,Math.abs(f-4)),Math.max(f,Math.abs(f-4)),0,H,0,4);bar(M,s,-.4,L+.4,0,H+.4,-9,-1,'soot',null,{sh:.34})}
+    if(S.sides==='banner'&&(s.k==='w'||s.k==='e'))for(let u=24;u<L-12;u+=48)face(M,s,'banner',u-8,u+8,34,74,1.6,{},12,32)};
+  const low=(M,s)=>{const L=s.L,h=RMLOW;face(M,s,S.low,0,L,0,h,0);bar(M,s,-1,L+1,0,h-.4,-9,-.4,'soot',null,{sh:.4});bar(M,s,-1,L+1,h-2,h,-9,1.6,'woodL','woodL');for(const u of[1,L-1])bar(M,s,u-2.6,u+2.6,0,h+3,-5,2.2,'wood','woodL')};
+  const sill=(M,s)=>{const h=(s.lv||0)+5,L=s.L;bar(M,s,0,L,0,h,-9,0,sillT,'woodL')};
+  // the hangings: on whichever wall they name
+  const on=(c)=>{if(Array.isArray(c)){const[x,y,k]=c,s=seg.find(s=>s.k===k&&(k.length>1?s.row===y&&s.a[0]===X(x):k==='w'?s.a[0]===X(x+1)&&y*TW>=s.b[1]&&y*TW<s.a[1]:s.a[0]===X(x)&&y*TW>=s.a[1]&&y*TW<s.b[1]));if(!s)return null;return[s,k.length>1?s.L/2:k==='w'?s.a[1]-(y+.5)*TW:(y+.5)*TW-s.a[1]]}
+    const x=c*TW-cx,s=seg.find(s=>s.k==='n'&&s.cl==='tall'&&x>=s.a[0]&&x<=s.b[0]);return s?[s,x-s.a[0]]:null};
+  const put=[];const hang=(c,fn)=>{const q=on(c);if(!q){console.warn('RMSET',cur.id,'nothing to hang on at',c);return}q[0].on=(q[0].on||[]).concat([M=>fn(M,q[0],q[1])])};
+  for(const[c]of S.win||[])hang(c,(M,s,u)=>{const h=38;face(M,s,'rm_win',u-10,u+10,h,h+26,.8,{sh:1.5,fit:1});bar(M,s,u-12.5,u+12.5,h-2.6,h,0,5,'woodL');bar(M,s,u-12,u+12,h+26,h+28.6,0,3);bar(M,s,u-12.4,u-10,h,h+26,0,2.4);bar(M,s,u+10,u+12.4,h,h+26,0,2.4);if(s.n[1]>.9){const p=pt(s,u,h+13,1);(M.pane||(M.pane=[])).push([p[0],p[1],p[2],10*Math.abs(s.u[0]),13])}});
+  for(const[c,h,w,t]of S.arch||[])hang(c,(M,s,u)=>{face(M,s,'rm_arch',u-w/2,u+w/2,h,h+t,.9,{sh:1.5,fit:1});bar(M,s,u-w/2-2,u+w/2+2,h-3,h,0,5,'stone');const p=pt(s,u,h+t/2,1);(M.pane||(M.pane=[])).push([p[0],p[1],p[2],w/2-3,t/2-3])});
+  for(const[t,c,h,w,d]of S.hang||[])hang(c,(M,s,u)=>{face(M,s,t,u-w/2,u+w/2,h,h+d,1.2,{fit:1});if(t==='rm_win'){bar(M,s,u-w/2-2,u+w/2+2,h-2.6,h,0,4,'woodL')}});
+  if(S.mugs){const[a,b]=S.mugs;hang((a+b)/2,(M,s,um)=>{const u0=um-(b-a)*12,u1=um+(b-a)*12;bar(M,s,u0,u1,52,53.6,0,6,'woodL');for(let u=u0+5,i=0;u<u1-3;u+=8,i++){bar(M,s,u-2,u+2,53.6,58,1.5,5.5,i%3?'p_pot':'p_iron');bar(M,s,u-1.6,u+1.6,46.5,50.6,2,5,'k_gold');bar(M,s,u-.4,u+.4,50.6,52,3,4,'p_iron')}})}
+  if(S.herbs){const[a,b]=S.herbs;hang((a+b)/2,(M,s,um)=>{const u0=um-(b-a)*12,u1=um+(b-a)*12;bar(M,s,u0,u1,56,57.4,0,5);for(let u=u0+5,i=0;u<u1-3;u+=8,i++){bar(M,s,u-2.2,u+2.2,44+i%2*3,54,1.5,4.5,i%2?'p_leaf':'p_straw');bar(M,s,u-.6,u+.6,54,56,2.6,3.6,'p_rope')}})}
+  const half=(M,x,y,k)=>{const h=17,cz=(y+.5)*TW,cX=X(x)+12,t=S.half||'wood',w=k==='z'?3.4:12,d=k==='x'?3.4:12,up=k==='z'&&!!rmPart(x,y-1),dn=k==='z'&&!!rmPart(x,y+1),lf=k==='x'&&!!rmPart(x-1,y),rt=k==='x'&&!!rmPart(x+1,y),B=(a,b,h0,h1,c,e,q,top)=>b3Box(M,q,cX+a,cX+b,h0,h1,cz+c,cz+e,{top:top||q});
+    if(k!=='+'){B(-w,w,0,h,-d,d,S.low,'woodL');B(-w-(k==='z'?1.6:0),w+(k==='z'?1.6:0),h-1,h+1.2,-d-(k==='x'?1.6:0),d+(k==='x'?1.6:0),'woodL')}
+    const P=(a,c)=>B(a-3.6,a+3.6,0,h+5,c-3.6,c+3.6,t,'woodL');if(k==='+')P(0,0);if(k==='z'){if(!dn)P(0,8.4)}if(k==='x'){if(!lf)P(-8.4,0);if(!rt)P(8.4,0)}};
+  // into pieces, by how near they stand: the far walls first, and each nearer one after what is behind it
+  const P=new Map(),add=(k,sort,z,s,fn)=>{if(!P.has(k))P.set(k,{k,sort,z,L:[]});P.get(k).L.push([s,fn])};
+  for(const s of seg){if(s.cl==='tall'){const far=s.row<=G.y0+(s.k.length>1?1:0);add('A'+(far?'':s.row),far?-1e6:s.row*TH-1,s.row*TW,s,tall)}
+    else if(s.cl==='low'){const z=s.k==='n'?s.row*TW:Math.max(s.a[1],s.b[1]);add('L'+s.k+s.row+'_'+(s.a[0]|0),s.k==='n'?s.row*TH-1:z/2+(s.k==='s'?1:-1),z,s,low)}
+    else add('F'+s.row+(s.k.length>1?s.k:''),(s.k.length>1?s.row*TH+2:(s.row+1)*TH+1),(s.row+1)*TW,s,sill)}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=rmPart(x,y);if(k)add('H'+x+'_'+y,(y+1)*TH-1,(y+.6)*TW,{k:'n',a:[X(x),y*TW],b:[X(x+1),y*TW],n:[0,1],u:[1,0],L:24},M=>half(M,x,y,k))}
+  const pieces=[...P.values()].map(p=>({k:p.k,sort:p.sort,fy:p.z/2,fn:M=>{for(const[s,f]of p.L){M.ref=rf(s);f(M,s);for(const q of s.on||[])q(M)}}}));
+  // newel posts: either side of the door, and wherever the front turns a corner
+  const nw=[];for(let y=0;y<MH;y++)for(let x=0;x<=MW;x++){const a=inb(x-1,y)&&G.out.has(y*MW+x-1),b=inb(x,y)&&G.out.has(y*MW+x);if(a!==b&&(!inb(x,y-1)||!G.out.has((y-1)*MW+Math.min(MW-1,b?x:x-1))))nw.push([X(x),y*TW])}
+  if(nw.length)pieces.push({k:'N',sort:nw[0][1]/2+1.5,fy:nw[0][1]/2,fn:M=>{M.ref=[0,3,nw[0][1]-30];for(const[x,z]of nw)b3Box(M,'wood',x-3,x+3,0,13,z-1,z+10,{top:'woodL'})}});
+  // floors that stand higher than the rest
+  if(S.lv)pieces.push({k:'U',sort:-9e5,fy:0,fn:M=>rmSteps(M,S,Fl,X)});
+  return{pieces,cx}}
+const b3TexSize=t=>{const T=B3.tex[t];return T?[T.w,T.h]:[16,16]};
+const rmFl=(x,y)=>{const S=RMSET[cur.id];let t=S.floor;for(const z of S.zone||[])if(x>=z[0]&&y>=z[1]&&x<=z[2]&&y<=z[3])t=z[4];return t};
+function rmSteps(M,S,Fl,X){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const h=rmLv(x,y);if(!h||!inb(x,y)||map[y][x]===1)continue;const a=X(x),b=X(x+1),z=y*TW,f=z+TW,t='rf_'+rmFl(x,y),st=rmFl(x,y)==='board'?'wood':'stoneD',R=[(a+b)/2,h-30,z+12];
+    b3Q(M,t,[a,h,f],[b,h,f],[b,h,z],[a,h,z],TW,TH,{ref:R,ol:false,u0:(x*TW)%128,v0:(((MH-y-1)*TH)%64)});
+    const L=[[x,y+1],[x-1,y],[x+1,y]].map(([p,q])=>inb(p,q)&&map[q][p]!==1&&rmLv(p,q)<h?rmLv(p,q):-1);
+    if(L[0]>=0){b3Q(M,S.riser||st,[a,L[0],f],[b,L[0],f],[b,h,f],[a,h,f],TW,h-L[0],{ref:R,ol:false,sh:.55});b3Box(M,st==='wood'?'woodL':'stone',a,b,h-1.4,h+.3,f-2.4,f+1,{ol:false,sh:1.12})}
+    for(const[i,e,s]of[[1,a,-1],[2,b,1]])if(L[i]>=0){b3Q(M,S.riser||st,[e,L[i],z],[e,L[i],f],[e,h,f],[e,h,z],TW,h-L[i],{ref:R,ol:false,sh:.45});b3Box(M,st==='wood'?'woodL':'stone',Math.min(e+s,e-s*2.4),Math.max(e+s,e-s*2.4),h-1.4,h+.3,z,f,{ol:false})}}}
 // a lamp over the middle of the room: an iron ring in the hall, an old cart wheel in a house
 function rmLamp(M,{v}){const r=v?10:15,h=v?62:70;b3Box(M,'p_rope',-.5,.5,h+14,h+40,-.5,.5,{});for(let i=0;i<4;i++){const a=i*1.571+.4;p3Beam(M,'p_rope',[Math.cos(a)*(r-1),h+1,Math.sin(a)*(r-1)],[0,h+15,0],.8)}
   const n=v?8:12;for(let i=0;i<n;i++){const a=i*6.283/n,b=(i+1)*6.283/n;p3Beam(M,v?'wood':'p_iron',[Math.cos(a)*r,h,Math.sin(a)*r],[Math.cos(b)*r,h,Math.sin(b)*r],v?2.6:2.2)}if(v)for(let i=0;i<4;i++){const a=i*.785;p3Beam(M,'woodL',[Math.cos(a)*r,h,Math.sin(a)*r],[-Math.cos(a)*r,h,-Math.sin(a)*r],1.6)}
@@ -167,9 +230,9 @@ function rmDeco(M,x,y,c,f,K){const h=hash(x*13+5,y*7+3)*.5;if((x+y)%3||h>.4)retu
 // ---------- putting it together: once for a place, and again if a wall in it changes ----------
 {const bl0=buildLayer;buildLayer=function(){bl0();rmBuild()}}
 function rmBuild(){RM.L=[];RM.up=0;RM.set=null;RM.ladder=RM.ob=null;if(!rmOn())return;
-  if(rmHouse()){const S=RMSET[cur.id],G=rmBox(),{A,F,cx}=rmShell(S,G);RM.up=Math.max(0,S.H-G.y0*TH);RM.set=S;RM.G=G;
-    const put=(k,fn,x,z,sort,f)=>{const m=b3Place(b3Mesh('rm|'+cur.id+'|'+k,fn,f||{}),x,z,0);if(m){m.bare=2;RM.L.push({m3M:m,p3:'room',sort,fy:z/2,rm:k})}};
-    put('A',A,cx,0,-1e6);put('F',F,cx,0,G.y1*TH+1);S.lamps.forEach(([x,y,v],i)=>put('lamp'+(v||0)+'_'+i,rmLamp,x*TW,y*TW,y*TH+1,{v}))}
+  if(rmHouse()){const S=RMSET[cur.id],G=RM.G=rmBox(),{pieces,cx}=rmShell(S,G);RM.up=Math.max(0,S.H-G.y0*TH);RM.set=S;RM.G=G;
+    const put=(k,fn,x,z,sort,f,fy)=>{const m=b3Place(b3Mesh('rm|'+cur.id+'|'+k,fn,f||{}),x,z,0);if(m){m.bare=2;RM.L.push({m3M:m,p3:'room',sort,fy:fy!=null?fy:z/2,rm:k})}};
+    for(const p of pieces)put(p.k,p.fn,cx,0,p.sort,null,p.fy);S.lamps.forEach(([x,y,v],i)=>put('lamp'+(v||0)+'_'+i,rmLamp,x*TW,y*TW,y*TH+1,{v}))}
   else{const K=rmK(),cx=MW*TW/2,sig=hashStr(map.map(r=>r.map(v=>v===1?1:0).join('')).join()+cur.bio);RM.up=K.H;const q=RM.q=trnQ(),W=RM.w=q&1?MH:MW,H=RM.h=q&1?MW:MH;RM.v=q;
     if(q){try{for(let y=0;y<H;y++){let any=false;for(let x=0;x<W&&!any;x++)any=rmWall(x,y)&&rmNear(x,y);if(!any)continue;const a=q*Math.PI/2,co=Math.round(Math.cos(a)),si=Math.round(Math.sin(a)),dz=(y+1)*TW-H*TW/2,X=MW*TW/2+dz*si,Z=MH*TW/2+dz*co;
       const m=b3Place(b3Mesh('rk|'+sig+'|q'+q+'|'+y,M=>rmRow(M,y,K)),X,Z,a);if(m){m.bare=1;const see=[];for(let d=0;d<6;d++)for(let x=0;x<W;x++){const t=trnTile(q,x,y+d);if(inb(t[0],t[1]))see.push(t)}RM.L.push({m3M:m,p3:'room',sort:0,fy:Z/2,row:y,see,trn:[X,Z/2,-TH-1.5]})}}}finally{RM.v=0}}
@@ -189,9 +252,9 @@ function rmFlames(I){if(!I.flame)return;ctx.save();ctx.setTransform(1,0,0,1,0,0)
     if(w>1.2&&fr()<.02&&amb.length<300)amb.push({x:(C3.a?trnV(x,z/2)[0]:x)+(fr()-.5)*8,y:(C3.a?trnV(x,z/2)[1]:z/2)-h-6,t:0,ph:fr()*6,s:1,vx:(fr()-.5)*5,vy:-14-fr()*10,life:.8+fr()*.6,c:fr()<.5?'#ffb040':'#ff6a20',glow:1})});ctx.restore()}
 
 // ---------- light through the windows: a beam in the air and a bright patch on the boards ----------
-function rmBeams(){const o=RM.L.find(q=>q.rm==='A'),I=o&&o.m3M;if(!I||!I.pane)return;const L=B3.lt;if(!L)return;const day=Math.max(0,Math.min(1,(dayLight()-.3)/.5)),moon=1-day,gold=L.gold||0,c=day>.3?[255,Math.round(238-46*gold),Math.round(200-90*gold)]:[130,160,230],a=.17*day+.07*moon,lean=Math.max(-34,Math.min(34,-(L.raw?L.raw[0]:.2)*46)),z0=RM.G.y0*TW;
+function rmBeams(){const PN=RM.L.filter(q=>q.rm&&q.rm[0]==='A'&&q.m3M.pane).flatMap(q=>q.m3M.pane);if(!PN.length)return;const L=B3.lt;if(!L)return;const day=Math.max(0,Math.min(1,(dayLight()-.3)/.5)),moon=1-day,gold=L.gold||0,c=day>.3?[255,Math.round(238-46*gold),Math.round(200-90*gold)]:[130,160,230],a=.17*day+.07*moon,lean=Math.max(-34,Math.min(34,-(L.raw?L.raw[0]:.2)*46)),_=0;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='lighter';
-  for(const[x,h,z,w,t]of I.pane){const near=z0+26+(h-t)*.5,far=near+t*1.5,P=[[x-w,h+t,z],[x+w,h+t,z],[x+w,h-t,z],[x-w,h-t,z]].map(b3Proj),G=[[x-w+lean*.7,0,near],[x+w+lean*.7,0,near],[x+w*1.15+lean,0,far],[x-w*1.15+lean,0,far]].map(b3Proj);if([...P,...G].some(q=>!q))continue;
+  for(const[x,h,z,w,t]of PN){const near=z+25+(h-t)*.5,far=near+t*1.5,P=[[x-w,h+t,z],[x+w,h+t,z],[x+w,h-t,z],[x-w,h-t,z]].map(b3Proj),G=[[x-w+lean*.7,0,near],[x+w+lean*.7,0,near],[x+w*1.15+lean,0,far],[x-w*1.15+lean,0,far]].map(b3Proj);if([...P,...G].some(q=>!q))continue;
     const poly=(q,al)=>{ctx.fillStyle='rgba('+c+','+al.toFixed(3)+')';ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()};
     // the patch keeps the shape of the panes
     for(let i=0;i<2;i++)for(let j=0;j<3;j++){const m=(u,v)=>{const A=[0,1].map(k=>G[0][k]+(G[1][k]-G[0][k])*u),B=[0,1].map(k=>G[3][k]+(G[2][k]-G[3][k])*u);return[A[0]+(B[0]-A[0])*v,A[1]+(B[1]-A[1])*v]};poly([m(i*.52,j*.35),m(i*.52+.46,j*.35),m(i*.52+.46,j*.35+.29),m(i*.52,j*.35+.29)],a*1.25)}
@@ -206,7 +269,7 @@ function rmBeams(){const o=RM.L.find(q=>q.rm==='A'),I=o&&o.m3M;if(!I||!I.pane)re
 {const la0=b3Lamps;b3Lamps=function(todo){if(!rmReady())return la0(todo);const k=rmKnot()?1.5:1.05+.5*(1-dayLight()),out=[],cx=C3.tx,cz=C3.ty*B3.k;for(const b of todo){const M=b.m3M;if(M.fire)for(const w of M.fire)out.push({p:[w[0],w[1],w[2],b.rm?54:40],c:b.rm?[.42*k,.3*k,.16*k]:[1*k,.55*k,.22*k],d:Math.hypot(w[0]-cx,w[2]-cz)});
     if(b.p3==='prop'&&M.wins&&!M.fire)for(const w of M.wins)out.push({p:[w[0],w[1],w[2],30],c:[.8*k,.55*k,.26*k],d:Math.hypot(w[0]-cx,w[2]-cz)*1.3})}out.sort((a,b)=>a.d-b.d);return out.slice(0,12)}}
 // how the window glass is dyed for the hour
-function rmGlass(){const o=RM.L.find(q=>q.rm==='A');if(!o)return;const d=Math.max(0,Math.min(1,(dayLight()-.25)/.6)),g=B3.lt?B3.lt.gold||0:0,c=b3mix([.16,.22,.42],b3mix([.92,.96,1],[1,.8,.5],g),d);o.m3M.dye={rm_win:c,rm_arch:null}}
+function rmGlass(){const d=Math.max(0,Math.min(1,(dayLight()-.25)/.6)),g=B3.lt?B3.lt.gold||0:0,c=b3mix([.16,.22,.42],b3mix([.92,.96,1],[1,.8,.5],g),d);for(const o of RM.L)if(o.rm&&o.rm[0]==='A')o.m3M.dye={rm_win:c,rm_arch:null}}
 
 // ---------- darkness: a wall is as dark as the floor in front of it ----------
 // The veil is laid on the ground, and what stands up in front of it takes the veil of whatever lies behind. So the tiles a
@@ -216,10 +279,23 @@ function rmVeil(A,S){if(!rmReady())return;const n=MW*MH,k=rmKnot(),a=A.slice(),s
     if(sn){A[i]=Math.min(1,b);S[i]=1}else if(!k)A[i]=.2}}
 
 // ---------- floors ----------
+// what a floor is made of. board: wide planks the length of the house; flag: worn stone; brick: laid in rows, for kitchens and forges;
+// tile: small squares, two colours, for somebody house-proud; parq: short boards laid crosswise in squares; earth: trodden hard
+const RMFLOORS={
+  board(F,R,W,H){const C=['#7a5232','#6e482c','#84593a','#74502f','#684228'];for(let y=0;y<H;y+=5){let x=-((R()*60)|0);while(x<W){const w=46+((R()*58)|0),c=C[(R()*5)|0];F(x,y,w,5,c);F(x,y,w,1,b3C(c,1.16));F(x,y+4,w,1,'#36210f');F(x,y,1,5,'#36210f');F(x+2,y+2,1,1,'#2a1a10');F(x+w-3,y+2,1,1,'#2a1a10');for(let k=0;k<w/14;k++)F(x+4+((R()*(w-14))|0),y+1+((R()*3)|0),4+((R()*9)|0),1,b3C(c,.86));if(R()<.22){const kx=x+8+((R()*(w-16))|0);F(kx,y+1,3,2,b3C(c,.66));F(kx+1,y+1,1,1,'#36210f')}x+=w}}},
+  flag(F,R,W,H){const P=['#8a7c68','#7e705c','#948672','#76695a'];for(let y=0;y<H;y+=8){let x=-((R()*18)|0);while(x<W){const w=12+((R()*12)|0),c=P[(R()*4)|0],h=8;F(x,y,w,h,'#3e342a');F(x+1,y,w-1,h-1,c);F(x+1,y,w-1,1,b3C(c,1.18));F(x+1,y+h-2,w-1,1,b3C(c,.82));for(let k=0;k<4;k++)F(x+2+((R()*(w-4))|0),y+1+((R()*(h-3))|0),1+((R()*2)|0),1,b3C(c,R()<.5?.88:1.1));if(R()<.12){let a=x+3+((R()*(w-6))|0);for(let k=0;k<h-2;k++){F(a,y+k,1,1,b3C(c,.6));if(R()<.5)a+=R()<.5?1:-1}}x+=w}}},
+  brick(F,R,W,H){const P=['#8a5440','#7c4a38','#96604a','#734434','#845a48'];F(0,0,W,H,'#3a2820');for(let y=0,r=0;y<H;y+=4,r++)for(let x=-(r%2)*6;x<W;x+=12){const c=P[(R()*5)|0];F(x+1,y,11,3,c);F(x+1,y,11,1,b3C(c,1.16));if(R()<.18)F(x+2+((R()*7)|0),y+1,2,1,b3C(c,.7))}},
+  tile(F,R,W,H){for(let y=0,r=0;y<H;y+=6,r++)for(let x=0,q=0;x<W;x+=12,q++){const c=b3C((r+q)%2?'#a89a80':'#5e7470',.92+R()*.14);F(x,y,12,6,'#3c342c');F(x,y,11,5,c);F(x,y,11,1,b3C(c,1.14));if(R()<.1)F(x+3,y+2,4,1,b3C(c,.76))}},
+  parq(F,R,W,H){const C=['#80563a','#8c6242','#744c32'];for(let y=0,r=0;y<H;y+=12,r++)for(let x=0,q=0;x<W;x+=24,q++)for(let i=0;i<4;i++){const c=C[(R()*3)|0];if((r+q)%2){F(x,y+i*3,24,3,c);F(x,y+i*3,24,1,b3C(c,1.14));F(x,y+i*3+2,24,1,'#3c2616')}else{F(x+i*6,y,6,12,c);F(x+i*6,y,6,1,b3C(c,1.14));F(x+i*6+5,y,1,12,'#3c2616')}}},
+  earth(F,R,W,H){F(0,0,W,H,'#5c4834');for(let i=0;i<W*H/14;i++)F((R()*W)|0,(R()*H)|0,1+((R()*3)|0),1,['#665240','#52402e','#6e5a46','#4a3a2a'][(R()*4)|0]);for(let i=0;i<W*H/500;i++){const x=(R()*W)|0,y=(R()*H)|0;F(x,y,3,2,'#7a6a56');F(x,y+2,3,1,'#3c2e20')}}};
+const rmPaint=(g,k,W,H,R)=>RMFLOORS[k]((x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},R,W,H);
 // drawn over the plain ones, for both cameras: wide boards that run the length of the house, or worn flags in the hall
 function rmFloor(g){const S=RMSET[cur.id],K=rmKnot(),W=MW*TW,Hh=MH*TH;if(!S&&!K)return;const R=rng(hashStr(cur.id)+3),F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+  if(S){const kinds=new Set([S.floor,...(S.zone||[]).map(z=>z[4])]);for(const k of kinds){g.save();g.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]!==1&&map[y][x]!==3&&rmFl(x,y)===k||rmPart(x,y)&&rmFl(x,y)===k)g.rect(x*TW,y*TH,TW,TH);
+      for(const[x,y]of S.cut||[]){const q=rmDiag(x,y),n=rmFl(q[1]==='w'?x+1:x-1,y);if(n===k){const X=x*TW,Y=y*TH,A=[X,Y],B=[X+TW,Y],C=[X+TW,Y+TH],D=[X,Y+TH];({nw:[B,C,D],ne:[A,C,D],sw:[A,B,C],se:[A,B,D]})[q].forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));g.closePath()}}
+      g.clip();rmPaint(g,k,W,Hh,R);g.restore()}}
   g.save();g.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]!==1&&map[y][x]!==3||K&&rmPier(x,y))g.rect(x*TW,y*TH,TW,TH);g.clip();
-  if(S?S.floor==='board':cur.id==='cellar#K'){const C=S?['#7a5232','#6e482c','#84593a','#74502f','#684228']:['#5e4630','#54402c','#665038','#5a4630','#4c3a28'];for(let y=0,r=0;y<Hh;y+=5,r++){let x=-((R()*60)|0);while(x<W){const w=46+((R()*58)|0),c=C[(R()*5)|0];F(x,y,w,5,c);F(x,y,w,1,b3C(c,1.16));F(x,y+4,w,1,'#36210f');F(x,y,1,5,'#36210f');F(x+2,y+2,1,1,'#2a1a10');F(x+w-3,y+2,1,1,'#2a1a10');for(let k=0;k<w/14;k++)F(x+4+((R()*(w-14))|0),y+1+((R()*3)|0),4+((R()*9)|0),1,b3C(c,.86));if(R()<.22){const kx=x+8+((R()*(w-16))|0);F(kx,y+1,3,2,b3C(c,.66));F(kx+1,y+1,1,1,'#36210f')}x+=w}}}
+  if(S);else if(cur.id==='cellar#K'){const C=S?['#7a5232','#6e482c','#84593a','#74502f','#684228']:['#5e4630','#54402c','#665038','#5a4630','#4c3a28'];for(let y=0,r=0;y<Hh;y+=5,r++){let x=-((R()*60)|0);while(x<W){const w=46+((R()*58)|0),c=C[(R()*5)|0];F(x,y,w,5,c);F(x,y,w,1,b3C(c,1.16));F(x,y+4,w,1,'#36210f');F(x,y,1,5,'#36210f');F(x+2,y+2,1,1,'#2a1a10');F(x+w-3,y+2,1,1,'#2a1a10');for(let k=0;k<w/14;k++)F(x+4+((R()*(w-14))|0),y+1+((R()*3)|0),4+((R()*9)|0),1,b3C(c,.86));if(R()<.22){const kx=x+8+((R()*(w-16))|0);F(kx,y+1,3,2,b3C(c,.66));F(kx+1,y+1,1,1,'#36210f')}x+=w}}}
   else{const T=K?cur.bio:'hall',pal={hall:['#8a7c68','#7e705c','#948672','#76695a'],cave:['#6e6250','#645846','#786a56','#5c5040'],temple:['#2c5654','#285050','#326060','#24494a'],shroom:null}[T];
     if(pal){const gap={hall:'#3e342a',cave:'#2c2318',temple:'#112828'}[T];const tw=T==='temple'?24:0;for(let y=0,r=0;y<Hh;y+=T==='temple'?12:T==='hall'?8:7,r++){const h=T==='temple'?12:T==='hall'?8:7;let x=tw?0:-((R()*18)|0);while(x<W){const w=tw||(12+((R()*12)|0)),c=pal[(R()*4)|0],miss=T==='cave'&&R()<.2;
         if(!miss){F(x,y,w,h,gap);F(x+1,y,w-1,h-1,c);F(x+1,y,w-1,1,b3C(c,1.18));F(x+1,y+h-2,w-1,1,b3C(c,.82));for(let k=0;k<4;k++)F(x+2+((R()*(w-4))|0),y+1+((R()*(h-3))|0),1+((R()*2)|0),1,b3C(c,R()<.5?.88:1.1));if(R()<.12){let a=x+3+((R()*(w-6))|0);for(let k=0;k<h-2;k++){F(a,y+k,1,1,b3C(c,.6));if(R()<.5)a+=R()<.5?1:-1}}}
@@ -230,10 +306,13 @@ function rmFloor(g){const S=RMSET[cur.id],K=rmKnot(),W=MW*TW,Hh=MH*TH;if(!S&&!K)
   // soft shade where floor meets wall
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===1)continue;const X=x*TW,Y=y*TH;for(let i=0;i<4;i++){const a=[.26,.17,.1,.05][i];g.fillStyle='rgba(8,4,6,'+a+')';if(rmWall(x,y-1)&&y>0)g.fillRect(X,Y+i*2,TW,2);if(rmWall(x-1,y))g.fillRect(X+i*3,Y,3,TH);if(rmWall(x+1,y))g.fillRect(X+TW-3-i*3,Y,3,TH)}}
   g.restore()}
+// the half of a sliced corner that is floor
+function rmTri(g,x,y){const q=rmDiag(x,y),X=x*TW,Y=y*TH,A=[X,Y],B=[X+TW,Y],C=[X+TW,Y+TH],D=[X,Y+TH],P={nw:[B,C,D],ne:[A,C,D],sw:[A,B,C],se:[A,B,D]}[q];g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath()}
 // outside the walls there is nothing: laid over the ground each frame, so the flat camera's picture is left alone
 let rmOutC=null;
-function rmOut(){if(!rmReady())return;if(!rmOutC||rmOutC.of!==map){const c=document.createElement('canvas');c.width=MW*TW;c.height=MH*TH;const g=c.getContext('2d');g.fillStyle='#07050a';for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]===1&&!rmPier(x,y))g.fillRect(x*TW,y*TH,TW,TH);
-    if(RM.G&&rmHouse()){const y=RM.G.y1;for(let x=1;x<MW-1;x++)if(map[y][x]!==1)for(let r=y;r<MH;r++)for(let i=0;i<TH;i+=2){g.fillStyle='rgba(7,5,10,'+Math.min(1,((r-y)*TH+i)/(TH*1.3))+')';g.fillRect(x*TW,r*TH+i,TW,2)}}c.of=map;rmOutC=c}ctx.drawImage(rmOutC,0,0)}
+function rmOut(){if(!rmReady())return;if(!rmOutC||rmOutC.of!==map){const c=document.createElement('canvas');c.width=MW*TW;c.height=MH*TH;const g=c.getContext('2d');g.fillStyle='#07050a';for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]===1&&!rmPier(x,y)&&!(rmHouse()&&rmPart(x,y)))g.fillRect(x*TW,y*TH,TW,TH);
+    if(RM.G&&rmHouse()){for(const k of RM.G.out){const x=k%MW,r=k/MW|0,y=RM.G.y1;for(let i=0;i<TH;i+=2){g.fillStyle='rgba(7,5,10,'+Math.min(1,((r-y)*TH+i)/(TH*1.3))+')';g.fillRect(x*TW,r*TH+i,TW,2)}}
+      for(const[x,y]of RM.set.cut||[]){g.save();g.globalCompositeOperation='destination-out';rmTri(g,x,y);g.fill();g.restore()}}c.of=map;rmOutC=c}ctx.drawImage(rmOutC,0,0)}
 // small things hung on a wall go up it: webs into the corner under the beam, candle brackets to the height of a hand
 function rmHang(c){if(!C3.active||!rmReady())return 0;if(c.n==='cobweb'){const tx=Math.floor(c.x/TW),ty=Math.floor((c.y-2)/TH);return RM.set?RM.set.H-24:Math.max(0,rmTall(tx,Math.max(0,map[ty]&&map[ty][tx]===1?ty:ty-1))-16)}return c.img===WP.sconce?34:0}
 // the way back out, named above the dark so it can be read

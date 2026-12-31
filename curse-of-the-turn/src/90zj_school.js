@@ -50,20 +50,22 @@ ktMore({
 // ---------- the classroom ----------
 const schHers=()=>(flags.dried?1:0)|(flags.felt?2:0);
 MAPS.rimeschool={id:'rimeschool',name:'The School',sub:'Seven windows',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["#####################","#####################","#D..................#","#...................#","#.................hH#","#...................#","#...................#","#...................#","#b..................#","#########dd##########"].map(r=>r.slice(0,21)),
+ rows:["#####################","#####################","#D................###","#..................##","#.................hH#","#...................#","##.................##","###...............###","####b............####","######...dd....######","#######......########"],
  legend:{D:{exit:{to:'rimedry',at:'start',label:'The drying room'},prop:Object.assign(ktProp('schdoor',{solid:0,big:1}).prop,{kind:'schdoor'})},h:{m:5},H:{m:5},b:ktProp('schbook'),d:exitTo('rimehollow','school')},
  spawns:{start:[9,7],dry:[1,3]},firstVisit(){},
  onLoad(){const o={big:1};rtPut('schboard',4,2,{dx:12,fy:1.2});SCH.win.slice(0,6).forEach((c,i)=>{const p=schAt('schdesk',c,6,{v:i===4?1:0});map[6][Math.floor(c)]=5});schAt('schwin',SCH.win[6],2,{v:flags.felt?1:0,fy:1.3});rtPut('schhers',18,4,{v:schHers(),dx:12});
    schAt('schfeet',SCH.win[0],5,{fy:4});schAt('schfeet',SCH.win[3],5,{fy:4});schAt('schfeet',SCH.win[6],6,{v:1,fy:5,as:'schfire'});
    c6Cold('rimeschool',[[3,2,46,20,70,[.5,.7,1.1]],[9,2,46,20,80,[.55,.75,1.2]],[13,2,46,20,80,[.55,.75,1.2]],[18,2,44,16,70,[.7,.9,1.4]]]);
    if(state==='title')return;later(.9,()=>{if(!c6On('rimeschool')||dlg||cutscene)return;if(!flags.schoolSeen){flags.schoolSeen=1;tockSay('Six names. Seven rows of feet.')}else if(flags.rimeNight&&flags.felt&&!flags.feltMorn){flags.feltMorn=1;story([['narr','In the morning there is no new snow on her desk.']])}})}};
-RMSET.rimeschool={H:86,rail:24,low:'rm_panel',up:'plaster',post:[1,3.05,6.6,20],beams:1,floor:'board',win:SCH.win.map(c=>[c,2]),lamps:[]};
+// wide where the desks are and narrow at the door, as a hall for listening in should be; the blackboard is up a step
+RMSET.rimeschool={H:86,rail:24,low:'rm_panel',up:'plaster',post:[1,3.05,6.6,20],beams:1,floor:'board',win:SCH.win.map(c=>[c,2]),lamps:[],cut:[[18,2],[19,3],[1,6],[2,7],[3,8],[5,9],[19,6],[18,7],[17,8],[15,9]],lv:["","","..222222","..222222"]};
 INDOOR.rimeschool={windows:SCH.win.map(c=>[Math.floor(c),2]),lanes:[[9.5,9,9.5,4],[1.5,3,19,3.4]]};
 MAPS.rimedry={id:'rimedry',name:'The Drying Room',sub:'A room to spend the night',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["###############","###############","#kS.n..p...%B%#","#.............#","#...........r.#","#b.....T......#","#.............#","#.............#","######dd#######"],
+ rows:["################","################","#kS.n..p...%B%##","#.............##","#...........r..#","#b.....T.......#","#####..........#","#######.......##","########.dd..###","########.....###"],
  legend:{'%':{m:5},k:ktProp('schkind'),S:ktProp('stove',{big:1,lamp:'f',lh:8,r:5,as:'schstove'}),n:ktProp('schnote',{solid:0}),p:ktProp('schpegs',{big:1,solid:0}),B:ktProp('schboots',{big:1}),b:ktProp('bed',{as:'schbed'}),T:ktProp('schtable',{big:1,lamp:'w',lh:20,r:3}),r:ktProp('rackdry',{as:'schrack'}),d:exitTo('rimeschool','dry')},
- spawns:{start:[6,6],desk:[7,6]},firstVisit(){},onLoad(){}};
-RMSET.rimedry={H:80,rail:24,low:'rm_panel',up:'plaster',post:[1,4.1,5.2,10.3,14],beams:1,floor:'board',win:[],lamps:[]};
+ spawns:{start:[9,7],desk:[7,6]},firstVisit(){},onLoad(){}};
+// the bed has the warm corner, up a step; the rest slants down to the door
+RMSET.rimedry={H:80,rail:24,low:'rm_panel',up:'plaster',post:[1,4.1,5.2,10.3],beams:1,floor:'board',win:[[[14,3,'ne']]],lamps:[],cut:[[14,3],[4,6],[6,7],[14,7],[7,8],[13,8]],lv:["","","","","222","222"]};
 INDOOR.rimedry={rugs:[[5,4,4,2,'#3c5478','#e8c860']],windows:[],lanes:[[6.5,8,6.5,5.4],[2,3.4,12,3.4]]};
 for(const id of['rimeschool','rimedry']){C3MAPS.add(id);TONE[id]=.7;OST_PLACE[id]='night'}C6COLD.add('rimeschool');
 Object.assign(PX_NPC,{schteach:'rteacher'});

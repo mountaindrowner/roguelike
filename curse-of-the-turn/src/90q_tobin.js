@@ -68,14 +68,15 @@ function tbFall(D,x,z,h1,h0,w){for(let i=0;i<4;i++){const a=h0+(h1-h0)*i/4,c=h0+
 
 // ---------- the room ----------
 MAPS.tobinshop={id:'tobinshop',sharpTop:1,name:'Tobin\'s Workshop',sub:'Repairs, light baking',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#ls.V.HfR.U.h#","#............#","#.G..........#","#..........a.#","#c.........t.#","#....dd......#","####....######"],
+ rows:["####################","####################","#ls.V.HfR.U.h#######","#............#######","#.G..........#..h.s#","#..........a.......#","#..................#","##.........t.#..T..#","###.........##....##","###...dd...#########","####......##########"],
  legend:{h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),l:ktProp('tbladder'),s:ktProp('tbtins'),V:ktProp('tbdel',{big:1}),H:ktProp('tbhandle',{big:1}),R:ktProp('tbret',{big:1}),U:ktProp('tbtrough',{big:1}),G:ktProp('tbgrate',{solid:0,big:1}),f:ktProp('tbloft',{solid:0,big:1}),
-  a:ktProp('anvil'),t:ktProp('table'),c:ktProp('crates'),d:exitTo('town','tobin')},
- spawns:{start:[6,6]},
+  a:ktProp('anvil'),t:ktProp('table'),T:ktProp('table'),c:ktProp('crates'),d:exitTo('town','tobin')},
+ spawns:{start:[6,8]},
  firstVisit(){},
  onLoad(){document.body.classList.remove('pumping');Object.assign(TBS,{n:0,rot:0,lever:0,out:null,flow:0,seq:null,wake:3,fill:flags.pip_done?1:0,pud:0});if(!flags.pip_done&&tbTooth()==='d')TBS.w=0;for(const n of npcs)if(n.id==='pipunder')n.cut=17}};
-RMSET.tobinshop={H:114,rail:22,low:'stone',up:'plaster',post:[1,13],beams:1,floor:'board',win:[],hang:[['rm_win',4.6,80,20,24],['rm_clock',7,86,16,16]],lamps:[]};
-INDOOR.tobinshop={rugs:[],windows:[],lanes:[[5.5,7,5.5,4],[3,3,11,3]]};
+// repairs on the left, light baking on the right: a brick bakehouse built on at the side, with its own oven
+RMSET.tobinshop={H:114,rail:22,low:'stone',up:'plaster',post:[1,13.4,18.6],beams:1,floor:'board',win:[],hang:[['rm_win',4.6,80,20,24],['rm_clock',7,86,16,16],['rm_win',[19,6,'e'],50,20,24]],lamps:[[15.8,6.6,1]],zone:[[14,4,18,8,'brick']],cut:[[1,7],[2,8],[13,7],[11,9],[18,8]]};
+INDOOR.tobinshop={rugs:[],windows:[],lanes:[[6.5,9,6.5,4],[3,3,11,3],[8,6,16,6]]};
 TONE.tobinshop=.95;OST_PLACE.tobinshop='town';
 // the way back out
 {const M=MAPS.town,b=M.bld.find(b=>b.m3==='smelter');M.spawns.tobin=[b.x,b.y+1];M.nolane=[...(M.nolane||[]),'tobin']}

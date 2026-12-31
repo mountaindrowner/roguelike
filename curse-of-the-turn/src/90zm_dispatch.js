@@ -34,12 +34,13 @@ ktMore({
  dspholes:{n:'Pigeonholes',g:'Dispatch',big:1,f(M,{x,z}){const b=z-21;M.ref=[x,40,b-9];kbx(M,'wood',x,b+4,52,9,0,20);for(const s of[-1,1])kbx(M,'wood',x+s*25.4,b+4,2.6,9,20,72);kbx(M,'woodL',x,b+4,56,11,71,74);p3Q(M,'dsp_holes',[x-24,20,b+7],[x+24,20,b+7],[x+24,71,b+7],[x-24,71,b+7],{ref:[x,40,b-9],sh:1.15});for(const a of[-13,13]){kbx(M,'woodL',x+a,b+9,22,1.4,3,17);kbx(M,'c6_brass',x+a,b+10,5,1.4,9,11)}}},
  dspdesk:{n:'The dispatcher\'s desk',g:'Dispatch',big:1,vs:2,f(M,{x,z,v}){const c=z-11;for(const[a,d]of[[-20,-7],[20,-7],[-20,7],[20,7]])kbx(M,'wood',x+a,c+d,3,3,0,20);b3Box(M,'planks',x-23,x+23,20,22.6,c-10,c+10,{top:'woodL'});b3Box(M,'wood',x-22,x+22,14,20,c-8,c+8,{});kbx(M,'c6_cream',x-3,c+2,15,10,22.6,23);kbx(M,'c6_brass',x+15,c-3,7,7,22.6,23.6);kbx(M,'soot',x+15,c-3,3.4,3.4,23.6,26);p3Beam(M,'p_bone',[x+15,25,c-3],[x+20,36,c-5],1);kcandle(M,x-17,c-4,22.6);if(v)b3Box(M,'dsp_parcel',x-1,x+17,22.6,30,c-1,c+8,{top:'dsp_parcel'})}}});
 MAPS.dispatch={id:'dispatch',name:'The Dispatch Room',sub:'',bio:'inside',indoor:1,tier:3,key:5,wisps:0,
- rows:["###############","###############","#.H.iPi.M.iTi.#","#.............#","#.............#","#..D..........#","#.............#","#######d#######"],
+ rows:["###############","###############","#.H.iPi.M.iTi.#","#.............#","#.............#","##.D.........##","###.........###","#####..d..#####","######...######"],
  legend:{H:ktProp('dspholes',{big:1}),i:{m:5},P:ktProp('dsppic',{big:1}),M:ktProp('dspmir',{big:1}),T:ktProp('dsphatch',{big:1}),D:ktProp('dspdesk',{big:1}),d:exitTo('frostbell','door')},
  spawns:{start:[7,6]},firstVisit(){},
  onLoad(){c6Cold('dispatch',[[5,2,40,34,80,[.62,.52,.36]],[3,5,40,2,70,[1,.7,.36]],[8,2,40,10,60,[.35,.55,1]],[11,2,44,16,70,[.9,.68,.4]]]);const h=props.find(p=>p.kind==='dsphatch'),m=props.find(p=>p.kind==='dspmir');if(flags.named){if(h)rwLook(h,2);if(m)rwLook(m,1)}
    if(state==='play'&&!flags.named)later(.6,()=>{if(c6On('dispatch')&&!cutscene&&!dlg)dspScene()})}};
-RMSET.dispatch={H:106,rail:26,low:'fb_dado',up:'fb_wall',post:[1,3.9,7.1,9.9,14],beams:1,floor:'board',win:[],lamps:[]};
+// a shield, with the door at the point of it
+RMSET.dispatch={H:106,rail:26,low:'fb_dado',up:'fb_wall',post:[1,3.9,7.1,9.9,14],beams:1,floor:'board',win:[],lamps:[],cut:[[1,5],[2,6],[4,7],[13,5],[12,6],[10,7]]};
 INDOOR.dispatch={rugs:[[6,4,4,2,'#2c4474','#c8a450']],windows:[],lanes:[[7.5,7,7.5,3.4],[2,3.4,13,3.4]]};C3MAPS.add('dispatch');C6COLD.add('dispatch');TONE.dispatch=.85;OST_PLACE.dispatch='night';
 NPCS.push({id:'linnd',name:'Linn',map:'dispatch',x:9,y:4,still:1,nolane:1,face:-1,when:()=>!!flags.bellWon&&!fbLater(),spr:()=>S.gob[2],talk:()=>({start:'a',a:{who:'narr',mute:1,t:flags.named?'She is dusting round the place where his name was.':'She is waiting by the glass.'}})});
 PX_NPC.linnd='linn';SPEAK.linnd=SPEAK.linn;

@@ -57,7 +57,7 @@ function hmBack(){HMS.st=3;HMS.cam=null;loadMap('hall','start');cutscene='hm';P.
   const k=hmN('grubhall')||placeNpc(NPCS.find(q=>q.id==='grubhall')),n=hmN('nettle');k.x=k.rx=6;k.y=k.ry=3;k.face=-1;if(n){n.x=n.rx=4;n.y=n.ry=3;n.face=1}hmDesk(4);turnTo(P,-1,-1);
   hmThen(.9,()=>{swing(k,-1,0,2,3);noise(.18,.05,1200);hmDesk(5);
     hmThen(.7,()=>hmSay([['narr','The king takes off his sash.']],()=>{
-      sfGo('grubhall',[[6,4],[6,8],[7,9],[7,10]],3.4,()=>{k.gone=1;SFX.step('wood',1);noise(.16,.1,300);
+      sfGo('grubhall',[[6,4],[6,8],[7,9],[7,12]],3.4,()=>{k.gone=1;SFX.step('wood',1);noise(.16,.1,300);
         hmSay([['narr','He starts down the hill on foot.'],['nettle','The stone is at Mudgrin\'s keep. East, past the toll gate.'],['nettle','Take this. He never could use it.']],hmEnd)})}))})}
 function hmEnd(){const g=gearPick('w',2);inv.gear.push(g);log('Nell gives you the '+GEAR[g].n+'.','#9cf');toast('GIVEN',GEAR[g].n,'gold',4);shareXP(30);
   flags.hm=2;HMS.st=0;cutscene=null;const n=hmN('nettle');if(n)n.face=1;questTick();renderQuestHud();hud();autoSave()}

@@ -95,12 +95,12 @@ MAPS['sunk#1']=skBase(1,{name:'The Sunken Dial',sub:'The last hour of a summer s
  onLoad(){const s=skS();s.r1=-1;SKS.bolt=T+3;skSync();for(const p of props.slice())if(p.kind==='skbedk'){const q=skGreen(['lettuce','cabbage','herbs','tomato','carrot']).prop;props.push({img:q.pick(p.tx,p.ty),kind:'skgrow',x:p.x+((p.tx*7)%5)-2,y:p.y-3,tx:p.tx,ty:p.ty,ph:p.tx,pid:'g'+p.tx+'_'+p.ty})}
    if(state!=='title')later(1.2,()=>tockTip('That tank is weeping at the seam.',6))}});
 MAPS['sunk#2']=skBase(2,{name:'The Seedling Tank',sub:'',
- rows:["#############","#############","#..<.T%.a.V.#","#q..........#","#...........#","#.b.......p.#","#.........k.#","#.....>.....#","#############","#############"],
+ rows:["#############","#############","##.<.T%.a.V##","#q..........#","#...........#","#.b.......p.#","##.......k###","####..>..####","#####...#####","#############"],
  legend:{'<':skOut,T:ktProp('sktank',{big:1,dx:12}),'%':{m:5},V:ktProp('skvalve'),b:ktProp('barrow'),p:ktProp('pot2'),a:ktProp('stand',{v:2}),q:ktProp('sackpile'),k:ktProp('crates'),'>':skDown('sunk#3',()=>skS().lvl<5?'An iron grate lies over the stair. A float chain runs from it up to the tank.':null)},
  spawns:{start:SKSTART[2]},
  onLoad(){const st=props.find(p=>p.kind==='skstairs'),q=ktProp('skgrate',{solid:0}).prop;if(st)props.push({img:q.img,kind:'skgrate',x:st.x,y:st.y+.5,tx:st.tx,ty:st.ty,ph:0,pid:'grate',m3o:q.m3o,m3k:q.m3k});skSync()}});
 MAPS['sunk#3']=skBase(3,{name:'The Nursery',sub:'',
- rows:["#################","#################","#####..FFF.<#####","#####.......#####","#....S.H........#","#...............#","#.w.....W.....w.#","#...............#","#...............#","#...............#","#...............#","#...............#","#...............#","#################","#################"],
+ rows:["#################","#################","#####..FFF.<#####","#####.......#####","###..S.H......###","##.............##","#.w.....W.....w.#","#...............#","#...............#","#...............#","#...............#","##.............##","####.........####","#################","#################"],
  legend:{'<':{exit:{to:'@back',label:'Climb out through the slats',lock:()=>skS().open?null:'The slats are shut over it.'}},F:{m:5},S:ktProp('skcrow',{big:1}),H:{mon:'skhouse',unique:1},W:ktProp('skwire',{big:1,solid:0}),w:{m:5}},
  spawns:{start:SKSTART[3]},
  onLoad(){const s=skS(),add=(k,tx,ty,o)=>{const q=ktProp(k,Object.assign({solid:0},o)).prop;props.push({img:q.img,kind:q.kind,x:TX(tx),y:FY(ty)+1,tx,ty,ph:0,pid:k,big:1,m3o:q.m3o,m3k:q.m3k})};

@@ -1,0 +1,4 @@
+// how long a frame takes in each room, and what the room keeps in memory: node rm_fps.js hall,inn   (PAGE=old.html to compare)
+const H=require('./H.js');
+H.run('fps',async h=>{await h.start('flags.hour=1','town','start');const out=[];for(const id of (process.argv[2]||'hall,inn').split(',')){const t=Date.now();await h.ev(id=>{for(let i=0;i<9&&dlg;i++)closeDlg();cutscene=null;clock=60000;loadMap(id,'start')},id);await h.sleep(3000);
+ out.push(id+' '+await h.ev(()=>new Promise(r=>{for(let i=0;i<9&&dlg;i++)closeDlg();const R=render,a=[];render=function(...x){const s=performance.now();R(...x);a.push(performance.now()-s);if(a.length>40){render=R;a.sort((p,q)=>p-q);r(a[20].toFixed(1)+'ms worst '+a[38].toFixed(1)+' canvases '+(document.querySelectorAll('canvas').length)+' walls '+RM.L.length)}}})))}h.log('\n'+out.join('\n'))},{max:70000});

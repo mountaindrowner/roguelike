@@ -24,15 +24,18 @@ const TUBW=26,TUBH=15;
 ktMore({
  tubhall:{n:'The baths',g:'The Ashfall',big:1,flat:1,f(M,{x,z}){const X=t=>x+(t-TUBW/2)*24,Z=r=>z+24*(r-8)+1,H=112;M.ref=[x,20,Z(8)];const w=Z(4),L=X(2),E=X(24),F=Z(13);
    // the back wall: teal to the shoulder, a frieze, cream above, and the red outside coming in through two old wheels
-   b3Box(M,'tub_teal',L-10,E+10,0,38,w-10,w,{});b3Box(M,'tub_fri',L-10,E+10,38,46,w-10,w+1,{});b3Box(M,'tub_cream',L-10,E+10,46,H,w-10,w,{top:'soot'});b3Box(M,'c6_brass',L-10,E+10,H,H+4,w-11,w+2,{});
-   for(const s of[-1,1]){const a=s<0?L-10:E;b3Box(M,'tub_teal',a,a+10,0,38,w,F-34,{});b3Box(M,'tub_fri',a-(s>0?1:0),a+10+(s<0?1:0),38,46,w,F-34,{});b3Box(M,'tub_cream',a,a+10,46,H,w,F-120,{top:'soot'});b3Box(M,'tub_cream',a,a+10,46,64,F-120,F-34,{top:'soot'})}
+   // the room is round at the end where you come in, square where the baths are, and bows out in front of the pool
+   for(let i=0;i<TUBO.length;i++){const[p,q,H1]=TUBO[i],[r,s]=TUBO[(i+1)%TUBO.length];if(!H1)continue;const l=Math.hypot(r-p,s-q),nx=(s-q)/l*10,nz=-(r-p)/l*10,a=[X(p),Z(q)],b=[X(r),Z(s)],in_=[(a[0]+b[0])/2-nx*3,20,(a[1]+b[1])/2-nz*3],out=[(a[0]+b[0])/2+nx*3,20,(a[1]+b[1])/2+nz*3];
+     const face=(t,h0,h1,o,k)=>{const A=[a[0]+nx*o,a[1]+nz*o],B=[b[0]+nx*o,b[1]+nz*o];b3Q(M,t,[A[0],h0,A[1]],[B[0],h0,B[1]],[B[0],h1,B[1]],[A[0],h1,A[1]],l*24,h1-h0,{ref:o?in_:out,ol:false,sh:k})};
+     const cap=(t,h)=>b3Q(M,t,[a[0]-nx*.1,h,a[1]-nz*.1],[b[0]-nx*.1,h,b[1]-nz*.1],[b[0]+nx*1.1,h,b[1]+nz*1.1],[a[0]+nx*1.1,h,a[1]+nz*1.1],l*24,12,{ref:[in_[0],-99,in_[2]],ol:false});
+     if(H1<20||TUBO[(i+TUBO.length-1)%TUBO.length][2]<20&&H1)for(const[c,h]of[[a,1],[b,H1<20]])if(h){kbx(M,'tub_teal',c[0]+nx*.4,c[1]+nz*.4,14,14,-6,11,{});kbx(M,'tub_cream',c[0]+nx*.4,c[1]+nz*.4,16,16,11,13,{})}
+     if(H1<20){face('tub_teal',0,H1,0);face('tub_teal',-6,H1,1);cap('tub_cream',H1);continue}
+     face('tub_teal',0,38,0);face('tub_fri',38,46,-.1);face('tub_cream',46,H1,0);face('tub_cream',0,H1,1,.5);cap(H1<H?'soot':'c6_brass',H1)}
    for(const a of[6.6,17.4]){ebCog(M,X(a),82,w+.6,17)}
    // columns, copper, with somebody's gear teeth for a capital
-   for(const a of[3,10,13.5,20])for(const zz of[w+5]){p3Drum(M,'tub_cop',null,X(a),zz,6,5.4,0,H-8);p3Drum(M,'c6_brass',null,X(a),zz,8.4,7,0,5);for(let i=0;i<6;i++){const q=i*1.05;kbx(M,'c6_brass',X(a)+Math.cos(q)*7,zz+Math.sin(q)*6,4,4,H-12,H-5)}}
+   for(const a of[4.6,10,13.5,20])for(const zz of[w+5]){p3Drum(M,'tub_cop',null,X(a),zz,6,5.4,0,H-8);p3Drum(M,'c6_brass',null,X(a),zz,8.4,7,0,5);for(let i=0;i<6;i++){const q=i*1.05;kbx(M,'c6_brass',X(a)+Math.cos(q)*7,zz+Math.sin(q)*6,4,4,H-12,H-5)}}
    // the pipes: hot along the top, and one down to every bath
-   p3LogX(M,'c6_cop','soot',L,E,62,w+7,3.6);p3LogX(M,'eb_plate','soot',L,E,54,w+6,2.4);for(const a of[12,15,18,21.5]){p3Beam(M,'c6_cop',[X(a),60,w+7],[X(a),32,w+9],3);kbx(M,'c6_brass',X(a),w+9,8,3,31,35);p3Disc(M,'p_wheel',X(a),44,w+12,5)}
-   // the front lip, so that the floor has an end
-   b3Box(M,'tub_teal',L-10,X(4),0,8,F,F+10,{top:'tub_cream'});b3Box(M,'tub_teal',X(7),E+10,0,8,F,F+10,{top:'tub_cream'});
+   p3LogX(M,'c6_cop','soot',X(4),E,62,w+7,3.6);p3LogX(M,'eb_plate','soot',X(4),E,54,w+6,2.4);for(const a of[12,15,18,21.5]){p3Beam(M,'c6_cop',[X(a),60,w+7],[X(a),32,w+9],3);kbx(M,'c6_brass',X(a),w+9,8,3,31,35);p3Disc(M,'p_wheel',X(a),44,w+12,5)}
    // the pool: a kerb, and steps down at the shallow end
    const a0=X(9),a1=X(19),z0=Z(7),z1=Z(11);for(const[p,q,r,s]of[[a0-7,a1+7,z0-6,z0],[a0-7,a1+7,z1,z1+6],[a0-7,a0,z0,z1],[a1,a1+7,z0,z1]])b3Box(M,'tub_fri',p,q,0,6,r,s,{top:'tub_cream'});for(const r of[7.6,10.4]){p3Beam(M,'c6_brass',[a0+4,-2,Z(r)],[a0-6,22,Z(r)],2);p3Beam(M,'c6_brass',[a0-6,22,Z(r)],[a0-15,22,Z(r)],2);p3Beam(M,'c6_brass',[a0-15,22,Z(r)],[a0-15,0,Z(r)],2)}
    // over the deep end: a rail, and the town's second memory, pegged up open, where nobody can set fire to it
@@ -48,12 +51,15 @@ ktMore({
  tubbench:{n:'A bench',g:'The Ashfall',big:1,f(M,{x,z}){const c=z-10;for(const s of[-1,1])kbx(M,'tub_teal',x+s*20,c,8,11,0,8);kbx(M,'woodL',x,c,58,12,8,10.6);kbx(M,'sr_linen',x+16,c,13,9,10.6,13,{sh:.6})}}});
 Object.assign(DFOOT,{tubdesk:[40,20,30],tubcount:[70,20,30],tubbench:[58,12,12]});
 // ---------- the place ----------
+// its walls, corner by corner, in tiles, and how high each one stands
+const TUBO=[[4,4,112],[24,4,112],[24,8,64],[24,10,8],[22,13,8],[19,13,8],[18,14,8],[10,14,8],[9,13,8],[7,13,0],[4,13,8],[2.6,12,8],[2,10.4,64],[2,8,112],[2,6.6,112],[2.7,5,112]];
 MAPS.embaths=(()=>{const g=[];for(let y=0;y<TUBH;y++)g.push([...'X'.repeat(TUBW)]);const box=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y][x]=c};
- box(2,4,23,12,'.');box(9,7,18,10,'~');g[13][5]='D';for(const[x,y,c]of[[4,6,'c'],[20,8,'k'],[11,12,'b'],[16,12,'b']])g[y][x]=c;g[6][3]=g[6][5]='i';for(const x of[11,12,14,15,17,18,21,22])g[4][x]='i';for(const y of[4,5])g[y][19]='i';
+ box(2,4,23,12,'.');box(10,13,17,13,'.');for(const[y,x]of[[4,2],[4,3],[5,2],[12,2],[11,23],[12,22],[12,23]])g[y][x]='X';box(9,7,18,10,'~');g[13][5]='D';for(const[x,y,c]of[[4,6,'c'],[20,8,'k'],[11,12,'b'],[16,12,'b']])g[y][x]=c;g[6][3]=g[6][5]='i';for(const x of[11,12,14,15,17,18,21,22])g[4][x]='i';for(const y of[4,5])g[y][19]='i';
  return{id:'embaths',name:'The Public Baths',sub:'Open all night, on account of the night',bio:'inside',tier:3,key:4,wisps:0,noTurn:1,rise:()=>0,camBox:[8,6,17,10],water:['#1a4048','#22565c','#2c6c6c','#4a9088','#a8d8c4'],deep:{a:.3,l:1,c:'#e6e2d2'},sea:'#080a0c',rows:g.map(r=>r.join('')),
   legend:{X:{m:5},i:{m:5},D:{exit:{to:'ember',at:'baths',label:'Emberstead'},path:1},c:ktProp('tubcount'),k:ktProp('tubdesk'),b:ktProp('tubbench')},spawns:{start:[5,12]},nolane:['start'],firstVisit(){},onLoad(){tubLoad()},ground2(g){tubGround(g)},onWait(){}}})();
 C3MAPS.add('embaths');TONE.embaths=.9;OST_PLACE.embaths='night';AVDARK.add('embaths');AVLUM.embaths=[[.6,.54,.48],[.8,.8,.78]];
-function tubGround(g){const R=rng(1760),wet=(x,y)=>inb(x,y)&&map[y][x]===3;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(waterFoam&&waterFoam[y])waterFoam[y][x]=null;if(wet(x,y))continue;if(cur.rows[y][x]==='X'){g.fillStyle='#07080a';g.fillRect(x*TW,y*TH,TW,TH);continue}for(let j=0;j<2;j++)for(let i=0;i<2;i++){const X=x*TW+i*12,Y=y*TH+j*6,k=(x*2+i+y*2+j)&1,c=b3C(k?'#a69c82':'#2c625c',.8+hash(x*2+i,y*2+j)*.26);g.fillStyle='#3c4640';g.fillRect(X,Y,12,6);g.fillStyle=c;g.fillRect(X,Y,11,5);g.fillStyle=b3C(c,1.2);g.fillRect(X,Y,11,1);if(R()<.06){g.fillStyle='#4a4c40';g.fillRect(X+3,Y+2,4,1)}}}
+function tubGround(g){const R=rng(1760),wet=(x,y)=>inb(x,y)&&map[y][x]===3;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(waterFoam&&waterFoam[y])waterFoam[y][x]=null;if(wet(x,y))continue;for(let j=0;j<2;j++)for(let i=0;i<2;i++){const X=x*TW+i*12,Y=y*TH+j*6,k=(x*2+i+y*2+j)&1,c=b3C(k?'#a69c82':'#2c625c',.8+hash(x*2+i,y*2+j)*.26);g.fillStyle='#3c4640';g.fillRect(X,Y,12,6);g.fillStyle=c;g.fillRect(X,Y,11,5);g.fillStyle=b3C(c,1.2);g.fillRect(X,Y,11,1);if(R()<.06){g.fillStyle='#4a4c40';g.fillRect(X+3,Y+2,4,1)}}}
+ g.fillStyle='#07080a';g.beginPath();g.rect(0,0,MW*TW,MH*TH);TUBO.forEach(([a,b],i)=>i?g.lineTo(a*TW,b*TH):g.moveTo(a*TW,b*TH));g.closePath();g.rect(4*TW,13*TH-1,3*TW,TH);g.fill('evenodd');
  // wet: where people get out, and the way they go
  for(let i=0;i<46;i++){const x=(3+R()*20)*TW,y=(5+R()*7.6)*TH;if(wet(x/TW|0,y/TH|0))continue;g.fillStyle='rgba(20,44,46,'+(.12+R()*.16)+')';g.beginPath();g.ellipse(x,y,12+R()*26,4+R()*7,0,0,6.3);g.fill();g.fillStyle='rgba(220,240,226,.16)';g.fillRect((x-8)|0,(y-2)|0,10+R()*10,1)}
  for(const[x0,y0,dx,dy,n]of[[8.4,8.6,-.42,.34,9],[8.2,9.4,-.4,-.3,8],[20.6,6,.06,.5,8]])for(let i=0;i<n;i++){g.fillStyle='rgba(18,38,42,.34)';g.fillRect(((x0+dx*i)*TW)|0,((y0+dy*i+(i%2)*.25)*TH)|0,4,2)}

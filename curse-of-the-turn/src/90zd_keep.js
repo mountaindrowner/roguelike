@@ -163,11 +163,12 @@ ktMore({
    kbx(M,'wood',x,w+5,42,10,18.4,20);for(const a of[-18,18])kbx(M,'wood',x+a,w+8,2,2,0,18.4);for(let i=0;i<3;i++)kbx(M,'woodL',x-12,w+5,13,8,20+i*1.3,21+i*1.3)}},
  kpdoor:{n:'A door',g:'Keep',big:1,f(M,{x,z}){const w=z-3;kbx(M,'stoneD',x,w,34,5,0,50);kbx(M,'doorA',x,w+2.8,24,.8,0,44);kbx(M,'p_iron',x+8,w+3.4,2,.5,20,23);kbx(M,'stoneD',x,w+4,28,6,0,1.6)}}});
 MAPS.mess={id:'mess',name:'The Night Table',sub:'Off duty',bio:'inside',indoor:1,tier:4,key:4,wisps:0,
- rows:["####################","####################","#.D...H%...........#","#..................#","#...s..s..s........#","#...L%%%M%%%.......#","#....s..s..s.......#","#........dd........#","######........######"],
- legend:{'%':{m:5},D:ktProp('kpdraw',{solid:1}),H:ktProp('kphatch',{big:1,dx:12}),L:ktProp('kpmess',{big:1,dx:36,lamp:'w',lh:22,r:4}),M:ktProp('kpmess',{v:1,big:1,dx:36,lamp:'w',lh:22,r:4}),s:ktProp('kpstool'),d:exitTo('keep','mess')},
+ rows:["####################","####################","##.D..H%.......#####","#...............####","#...s..s..s...p..###","#...L%%%M%%%....w###","#....s..s..s...b####","##.......dd....#####","######........######","####################"],
+ legend:{'%':{m:5},D:ktProp('kpdraw',{solid:1}),H:ktProp('kphatch',{big:1,dx:12}),L:ktProp('kpmess',{big:1,dx:36,lamp:'w',lh:22,r:4}),M:ktProp('kpmess',{v:1,big:1,dx:36,lamp:'w',lh:22,r:4}),s:ktProp('kpstool'),p:ktProp('stool'),w:ktProp('rack'),b:ktProp('barrels'),d:exitTo('keep','mess')},
  spawns:{start:[9,6],door:[9,6]},firstVisit(){},onLoad(){KPS.tm=4;KPS.tp=0}};
-C3MAPS.add('mess');RMSET.mess={H:84,rail:26,low:'stone',up:'plaster',post:[1,10,19],beams:1,floor:'flag',win:[[15.5,2]],lamps:[]};
-INDOOR.mess={windows:[[15,2]],lanes:[[9.5,7,9.5,6],[2,3,17,3]]};TONE.mess=.5;OST_PLACE.mess=OST_PLACE.keep;
+C3MAPS.add('mess');// the foot of a corner tower: the night watch eats below, and the look-out is up three steps at the end
+RMSET.mess={H:84,rail:26,low:'stone',up:'plaster',post:[8.6],beams:1,floor:'flag',win:[[12.4],[[16,3,'ne']]],lamps:[],cut:[[1,2],[15,2],[16,3],[1,7],[16,6],[15,7]],lv:["","","..........122233","..........1223333","..........12233333","..........12233333","..........1223333","...........12233"]};
+INDOOR.mess={windows:[],lanes:[[9.5,7,9.5,6],[2,3,14,3]]};TONE.mess=.5;OST_PLACE.mess=OST_PLACE.keep;
 {const men=[['kpm1',5,4,'tollorc','We asked to be let off. He let us off.'],['kpm2',8,4,'tollserg','Then he had the day patrol in two hours early. Every morning since.'],['kpm3',11,4,'watchman','Those are the day patrol\'s places. They are on the wall already.'],
   ['kpm4',4,6,'watchman','He lifted a gate off my brother once. With his hands.'],['kpm5',7,6,'tollboy','Eat, if you like. Nobody is coming for that one.'],['kpm6',10,6,'tollorc',null]];
  for(const[id,x,y,px,t]of men){PX_NPC[id]=px;NPCS.push({id,name:'Night patrol',map:'mess',x,y,still:1,nolane:1,face:y===4?1:-1,spr:()=>S.gob[1],talk:()=>({start:'a',a:t?{t}:{who:'narr',t:'He is asleep on his fist.'}})})}}
@@ -179,6 +180,7 @@ function kpTrayTick(dt){if(!cur||cur.id!=='mess'||flags.baron_down||cutscene||dl
  if(!KPS.tp){KPS.tp=1;KPS.tm=99;const n=placeNpc(KPTRAY2);n.tray=1;sfGo('kptray2',[[9,6],[13,6],[13,3],[7,3]],2.6,()=>{if(npcs!==m)return;turnTo(n,0,-1);noise(.1,.04,500);KPS.tp=2;KPS.tm=5})}
  else if(KPS.tp===2){KPS.tp=3;KPS.tm=99;sfGo('kptray2',[[13,3],[13,6],[9,6],[9,7]],2.6,()=>{if(npcs!==m)return;const n=npcs.find(q=>q.id==='kptray2');if(n)n.gone=1;npcs=npcs.filter(q=>q.id!=='kptray2');KPS.tp=0;KPS.tm=26})}}
 {const f=kpFrame;kpFrame=function(dt){f(dt);if(state==='play')kpTrayTick(dt)}}
+for(const[k,n,t]of[['stool','A Stool','Somebody likes to sit here.'],['rack','A Weapon Rack','Everything on it has been cleaned. Nothing on it has been used.'],['barrels','Barrels','Full, by the sound of them.'],['sackpile','Sacks','Tied by somebody who meant it.'],['chair','A Chair','Still a little warm.']])if(!FL[k])FL[k]={n,d:()=>t,acts:[]};
 Object.assign(FL,{kpmess:{n:'The Night Table',d:()=>'Twelve places. Six bowls in use. The other six are clean, and turned over.',acts:[]},kpstool:{n:'A Stool',d:()=>'Pushed in. Nobody has sat here today.',acts:[]},
  kpdraw:{n:'A Child\'s Drawing',d:()=>'The Baron, lifting a gate off two men. The smaller of the two has drawn him as tall as the gatehouse.',acts:[]},
  kphatch:{n:'The Kitchen Hatch',d:()=>flags.baron_down?'One tray is missing from the stack.':'A stack of trays. The top one has been out and back.',acts:[]},

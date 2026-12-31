@@ -109,12 +109,13 @@ ktMore({
 // ---------- the room ----------
 const pstV=()=>flags.winDoor?3:1;
 MAPS.sorting={id:'sorting',name:'The Sorting House',sub:'Two doors. One of them goes home.',bio:'inside',indoor:1,tier:2,key:5,wisps:0,
- rows:["#################","#################","#.D.wrrRrr.cl.Ss#","#.............ss#","#...............#","#b..............#","#k.............m#","#...............#","#######dd########"],
+ rows:["####################","####################","#.D.wrrRrr.cl.Ss####","#.............ss####","#...............b..#","#b.................#","#k.............m..k#","##............#...##","###...........######","####...dd...########","#####......#########"],
  legend:{D:{exit:{to:'town',at:'well',label:'Home',lock:()=>flags.winDoor?null:'Not yet. Mark it first, or you will never find it again.'},prop:Object.assign(ktProp('pstdoor',{solid:0,big:1,v:1}).prop,{kind:'pstdoor'})},
   w:ktProp('pstdraw',{big:1}),r:{m:5},R:ktProp('pstrack',{big:1}),c:ktProp('pstwalk',{big:1,solid:0}),l:ktProp('pstlan',{solid:0,lamp:'w',lh:34,r:3}),S:ktProp('pstslide',{big:1}),s:{m:5},b:ktProp('sackpile'),k:ktProp('crates'),m:ktProp('pstmitts'),d:exitTo('hushpine','start')},
- spawns:{start:[7,6],door:[2,3]},firstVisit(){},
+ spawns:{start:[7,7],door:[2,3]},firstVisit(){},
  onLoad(){c6Cold('sorting',[[11,2,36,-4,70,[.3,.7,1.5]],[2,2,34,6,46,[1.1,.75,.4]],[14,2,30,4,60,[.4,.55,.8]]]);const p=props.find(p=>p.kind==='pstdoor');if(p&&p.m3o.v!==pstV())rwLook(p,pstV());const d=props.find(p=>p.kind==='pstdraw'),dv=flags.sockIn?2:flags.letter?1:0;if(d&&d.m3o.v!==dv)rwLook(d,dv);if(state==='play'&&!flags.winDoor)later(.7,()=>{if(c6On('sorting')&&!dlg&&!cutscene)pstArrive()})}};
-RMSET.sorting={H:98,rail:26,low:'stone',up:'rm_panel',post:[1,3.6,11,16],beams:1,floor:'flag',win:[],lamps:[]};
+// the floor runs down to the door like a hopper, and there is a bay at the side for what nobody has claimed
+RMSET.sorting={H:98,rail:26,low:'stone',up:'rm_panel',post:[1,3.6,11,17.4],beams:1,floor:'flag',win:[],lamps:[],cut:[[1,7],[2,8],[3,9],[12,9],[18,7]],zone:[[16,4,18,7,"board"]]};
 INDOOR.sorting={windows:[],lanes:[[7.5,7,7.5,4],[2,3,13,4]]};TONE.sorting=.45;OST_PLACE.sorting='capwood';C3MAPS.add('sorting');
 // the floor: square white tiles, most of them cracked, snow trodden in from the broken door
 {const f=rmFloor;rmFloor=function(g){f(g);if(cur.id!=='sorting')return;const R=rng(417),F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};g.save();g.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(map[y][x]!==1)g.rect(x*TW,y*TH,TW,TH);g.clip();

@@ -6,11 +6,11 @@ const ABY={t:0,lt:0,say:0,birds:[]};
 const abOn=()=>c6On('abbey'),abFull=(i)=>{const r=flags.reeds;return !r||!flags.reedsDone||r==='abbey'||(r==='share'?i%2===0:i===5)};
 const ABPEW=[[3,5],[6,5],[3,7],[6,7],[3,9],[6,9],[19,5],[22,5],[19,7],[22,7],[19,9],[22,9]];
 MAPS.abbey=(()=>{const W=27,H=16,g=[];for(let y=0;y<H;y++)g.push([...(y<2||y===H-1?'#'.repeat(W):'#'+'.'.repeat(W-2)+'#')]);for(let y=11;y<H-1;y++)for(let x=1;x<W-1;x++)g[y][x]='~';for(const[x,y]of ABPEW){g[y][x]='p';g[y][x+1]='%'}for(let x=11;x<16;x++)g[11][x]='=';for(let x=12;x<15;x++)g[12][x]='=';g[12][12]=g[12][13]=g[12][14]='b';
- g[3][13]='A';g[3][12]=g[3][14]='%';g[4][16]='L';g[4][10]='K';g[10][2]='n';g[10][24]='n';
+ g[3][13]='A';g[3][12]=g[3][14]='%';g[4][16]='L';g[4][10]='K';g[10][2]='n';g[10][24]='n';for(let x=11;x<16;x++)g[1][x]='.';for(const[y,a]of[[13,3],[14,7]])for(let x=1;x<=a;x++)g[y][x]=g[y][W-1-x]='#';
  return{id:'abbey',name:'The Sunk Abbey',sub:'Pews for beds',bio:'inside',indoor:1,tier:3,key:5,wisps:0,water:['#17332e','#1c3e36','#254a40','#33604f','#4c8068'],rows:g.map(r=>r.join('')),
   legend:{'=':{path:1,t:'plank'},b:{exit:{to:'ferrymoor',at:'cuts',label:'Back by water',lock:()=>flags.reeds?null:'Sella is not getting into a boat until somebody decides.'},t:'plank'},'%':{m:5},p:{m:5},A:ktProp('abaltar',{big:1,lamp:'w',lh:34,r:5}),L:ktProp('ablists'),K:ktProp('abreeds'),n:ktProp('abstand',{lamp:'w',lh:52,r:4})},
   spawns:{start:[13,10]},firstVisit(){},onLoad(){abSet()},ground2(g){c7Planks(g);abEdge(g)}}})();
-RMSET.abbey={H:128,rail:30,low:'ab_wall',up:'ab_wall',post:[1,5.5,9.5,17.5,21.5,26],beams:0,floor:'flag',win:[],lamps:[]};
+RMSET.abbey={H:128,rail:30,low:'ab_wall',up:'ab_wall',post:[1,5.5,9.5,17.5,21.5,26],beams:0,floor:'flag',win:[],lamps:[],cut:[[10,1],[16,1]],lv:['','...........33333','..........3333333','..........3333333','...........11111']};
 INDOOR.abbey={rugs:[[12,4,3,7,'#5a3040','#b89a58']],windows:[],lanes:[[13.5,11,13.5,4],[8.5,4.6,18.5,4.6]]};C3MAPS.add('abbey');TONE.abbey=.9;OST_PLACE.abbey='night';C6COLD.add('abbey');
 // the stone kerb where the floor stops and the water starts, and a green line on it
 function abEdge(g){for(let x=1;x<26;x++){if(map[11][x]!==3)continue;const X=x*24,Y=11*12;if(waterFoam&&waterFoam[11])waterFoam[11][x]=null;g.fillStyle='#54584e';g.fillRect(X,Y-3,24,4);g.fillStyle='#8a8c7c';g.fillRect(X,Y-3,24,1);g.fillStyle='#2e3a30';g.fillRect(X,Y+1,24,6);g.fillStyle='#4c6a40';for(let i=0;i<5;i++)g.fillRect(X+hash(x,i)*22,Y+1+((i*2)%5),3,2);g.fillStyle='rgba(8,24,20,.55)';g.fillRect(X,Y+7,24,5)}}
@@ -73,7 +73,7 @@ function abTooth(){openDlg({id:'abgirl',name:'A girl with a spoon',talk:()=>({st
 
 // ---------- coming in ----------
 function abSet(){flags.sunk=1;rcParty(1);Object.assign(ABY,{lt:0,said:{}});ABPEW.forEach(([x,y],i)=>{const n=flags.reedsDone&&!abFull(i)?6:i%6,p=rtPut('abpew',x,y,{v:n,as:'abpew'});p.solid=0});
- [[3,0],[7,1],[20,2],[24,0]].forEach(([x,v],i)=>rtPut('absaint',x,2,{v,as:'absaint',fy:1.3,dx:-12}));for(const x of[5,22])rtPut('abwash',x,2,{as:'abwash',fy:1.6,dx:-12});rtPut('abglass',13,2,{as:'abglass',fy:1.25});
+ [[3,0],[7,1],[20,2],[24,0]].forEach(([x,v],i)=>rtPut('absaint',x,2,{v,as:'absaint',fy:1.3,dx:-12}));for(const x of[5,22])rtPut('abwash',x,2,{as:'abwash',fy:1.6,dx:-12});rtPut('abglass',13,1,{as:'abglass',fy:1.25});
  rtPut('abboat',6,13,{v:flags.reeds?0:0,as:'abskiff',fy:12.6});rtPut('abboat',20,13,{v:2,as:'abpunt',fy:12.6});if(flags.reeds){const p=c7P('abreeds');if(p)rwLook(p,flags.reeds==='up'?1:2)}
  c6Cold('abbey',[[13,3,80,16,170,[.7,.95,.8]],[13,3,30,8,90,[1.1,.8,.46]],[2,10,50,6,80,[1.05,.74,.4]],[24,10,50,6,80,[1.05,.74,.4]],[6,12,30,10,130,[.3,.6,.52]],[20,12,30,10,130,[.3,.6,.52]]]);
  ABY.birds=flags.reedsDone||1?[0,1,2,3,4].map(i=>({x:11+i*.5,y:9.4+(i%2)*.4,h:0,t:i,f:i%2?1:-1})):[];if(!flags.abSeen)later(.8,abCome);else if(flags.reeds&&!flags.tooth&&state!=='title')later(.8,()=>{if(abOn()&&!cutscene&&!flags.tooth){cutscene='c6';flags.canvas?abTooth():(cutscene=null,abCanvas(abTooth))}})/* a game taken up again between the choice and the tooth */}

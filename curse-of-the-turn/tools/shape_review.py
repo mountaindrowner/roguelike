@@ -19,8 +19,8 @@ for o in sorted(out,key=lambda o:(o['indoor'],-o['fill'])):print('%-11s %-22s %s
 
 # ---- read by eye with the numbers beside it: a plain box / a box with something done to it / a shape of its own
 ROOMS='hall inn millhouse nellhouse tobinshop millfloor clockroom ashhouse culvert laundry mess sorting rimeschool rimedry frostbell dispatch abbey replies hhkitch hhrooms hhair embaths anvilr sunk#1 sunk#2 sunk#3'.split()
-SOME='clockroom frostbell sunk#1 sunk#3 heartfall bellows rimehollow ferrymoor seam wolfgate rowcross'.split()
-OWN='stair roots reedcuts hollow landing hhearth hhledge hushpine crpath'.split()
+SOME='sunk#1 hhrooms abbey mess hhair anvilr heartfall bellows rimehollow ferrymoor seam wolfgate rowcross'.split()
+OWN='hall inn millhouse nellhouse tobinshop millfloor clockroom ashhouse culvert laundry sorting rimeschool rimedry frostbell dispatch replies hhkitch embaths sunk#2 sunk#3 crlip stair roots reedcuts hollow landing hhearth hhledge hushpine crpath'.split()
 O={o['id']:o for o in out};M={m['id']:m for m in D};G=[('A plain box',[i for i in O if i not in SOME+OWN],(226,92,72)),('A box with something done to it',SOME,(238,190,92)),('A shape of its own',OWN,(112,190,150))]
 assert sum(len(g[1]) for g in G)==len(O)
 for t,ids,_ in G:

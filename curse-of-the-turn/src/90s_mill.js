@@ -75,13 +75,14 @@ function mwSlingH(){if(!mwKids())return 24;const u=(T/9)%1,e=q=>q*q*(3-2*q);retu
 
 // ---------- the mill floor ----------
 MAPS.millfloor={id:'millfloor',sharpTop:1,name:'Dunnet\'s Mill',sub:'It has not stopped. Neither has he',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#.f..%W%..B..#","#.O.........H#","#............#","#o...........#","#...........p#","#t...dd.....k#","####....######"],
+ rows:["##############","##############","#.f..%W%..B.##","#.O.........H#","#............#","#o...........#","#...........p#","#t..........k#","##..........##","###...dd...###","####......####"],
  legend:{f:ktProp('mwloft',{solid:0,big:1}),'%':{m:5},W:ktProp('mwworks',{big:1}),B:ktProp('mwbin'),O:ktProp('mwhoist',{big:1}),H:{hole:{to:'cellar',label:'Cellar hatch',look:'hatch'}},o:ktProp('mwopen'),p:ktProp('mwopen',{v:1}),t:ktProp('mwbowl'),k:ktProp('sackpile'),d:exitTo('road','millin')},
- spawns:{start:[6,6]},
+ spawns:{start:[6,8]},
  firstVisit(){if(mwUnquiet())later(1.1,()=>cartBark('dunnet','Next one. No. That one isn\'t here yet.',4))},
  onLoad(){Object.assign(MWS,{t:0,dt:0,hy:0,rat:null});tutCatchUp()}};
-RMSET.millfloor={H:118,rail:26,low:'stone',up:'plaster',post:[1,4.95,9.2,13],beams:1,floor:'board',win:[],hang:[['rm_win',11.6,62,20,24]],lamps:[[9.6,4.6]]};
-INDOOR.millfloor={rugs:[],windows:[],lanes:[[5.5,7,5.5,4],[3,3,11,3]]};
+// the foot of the tower: its front is many-sided, as the mill is outside
+RMSET.millfloor={H:118,rail:26,low:'stone',up:'plaster',post:[1,4.95,9.2],beams:1,floor:'board',win:[],hang:[['rm_win',[12,2,'ne'],62,20,24],['rm_win',[0,6,'w'],58,20,24]],lamps:[[9.6,4.6]],cut:[[12,2],[1,8],[12,8],[2,9],[11,9]]};
+INDOOR.millfloor={rugs:[],windows:[],lanes:[[6.5,9,6.5,4],[3,3,11,3]]};
 TONE.millfloor=.95;OST_PLACE.millfloor=OST_PLACE.millhouse||'field';
 
 // ---------- on the road: the door, the wall, the sling, and grain all over the lane ----------
@@ -120,7 +121,7 @@ function mwShaft(x0,x1,y,H,a,sd){const g0=(l,r,h,lean,al)=>{const A=mlPt(l,0,y),
 
 // ---------- the beat of the wheel, the hoist, and Dunnet, who is always at the wrong one ----------
 function mwFrame(dt){if(!cur||state!=='play')return;gnFrame(dt);mwRatFrame(dt);if(MWS.day)MWS.day.t+=dt;
-  if(cur.id==='millhouse'&&mwAsleep()&&Q('mill')>=2){MWS.z-=dt;if(MWS.z<0){MWS.z=2.6;floats.push({x:TX(1)+8,y:FY(2)-26,text:'z',col:'#e8e0f0',size:.8,t:0,dur:2.2,vy:-9})}}
+  if(cur.id==='millhouse'&&mwAsleep()&&Q('mill')>=2){MWS.z-=dt;if(MWS.z<0){MWS.z=2.6;floats.push({x:TX(2)+8,y:FY(1)-26,text:'z',col:'#e8e0f0',size:.8,t:0,dur:2.2,vy:-9})}}
   if(cur.id!=='millfloor')return;const bad=mwUnquiet(),B=MWS.bt;MWS.t+=dt;if(MWS.t>=B){MWS.t-=B;MWS.n++;tone(bad&&MWS.n%4===3?58:66,.16,'triangle',.1,44);noise(.07,.05,420);tone(190,.05,'square',.012,120,.03);MWS.ran=0}
   const u=Math.min(1,MWS.t/.4);MWS.rot=(MWS.n+u*u*(3-2*u))*Math.PI/8;
   if(bad&&!MWS.ran&&MWS.t>.55&&MWS.n%2){MWS.ran=1;const to=[[2,5],[11,6],[4,6],[9,4]][(MWS.n>>1)%4],p=gnPath([11,3],to);mwRun(MWS.n%4===1?p:p.slice().reverse(),{grain:1})}

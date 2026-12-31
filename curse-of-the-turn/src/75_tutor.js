@@ -46,10 +46,10 @@ function tutAfterWind(how){if(flags.knot_seen!==1||WND)return;if(dlg||modal||per
   ()=>{SFX.level();questTick();autoSave()})}
 // ---- the miller's house: a furnished interior beside the mill, with the cellar hatch inside ----
 MAPS.millhouse={id:'millhouse',name:'The Miller\'s House',sub:'Old Dunnet keeps it tidy',bio:'inside',indoor:1,tier:1,key:5,wisps:0,
- rows:["##############","##############","#e.e.s.h.s.kK#","#............#","#...t...t...H#","#............#","#............#","#....dd......#","####....######"],
+ rows:["################","##e#e###########","#.....s.h.s.####","#............kK#","#...t...t......#","#............H.#","####...........#","#####...dd...###","######......####"],
  legend:{e:pr(BED,'bed'),s:pr(SHELF,'shelf'),h:pr(HEARTH,'hearth',{anim:1,lamp:'f',lh:8,r:4}),t:pr(TABLE,'table'),k:pr(WP.sacks,'sacks'),K:pr(WP.crates,'crate'),
   H:{hole:{to:'cellar',label:'Cellar hatch',look:'hatch'}},d:exitTo('road','mill')},
- spawns:{start:[5,6]},
+ spawns:{start:[8,6]},
  onLoad(){tutCatchUp()},
  firstVisit(){later(.9,()=>tockSay('Warm. Tidy. And somebody who is still moving.'))}};
 // if the closing scene was missed (a dialog was open, the player walked off), play it at the next chance

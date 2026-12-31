@@ -39,10 +39,11 @@ ktMore({
 Object.assign(DFOOT,{hhdesk:[66,22,40],hhbench:[50,14,28],hhvalve:[24,20,30],hharm:[30,20,56]});
 
 MAPS.hhair=Object.assign({id:'hhair',name:'The Public Air Station',sub:'Air is a public good. Please have your number ready.',
- rows:["###########################","###########################","#mmm..................bbb.#","#.........................#","#....tttttttttttttttttt...#","#.........................#","#.......v....v....v...r...#","#.........................#","#.........................#","#.kkk.....................#","#.....................cc..#","#############dd############"],
+ rows:["###########################","###########################","#mmm..................bbb.#","#.........................#","#....tttttttttttttttttt...#","#.........................#","#.......v....v....v...r...#","#.........................#","#.........................#","#.kkk.....................#","##....................cc.##","####...................####","########.....dd....########","##########........#########"],
  legend:{m:{m:5},b:{m:5},t:{m:5},v:{m:5},r:{m:5},k:{m:5},c:{m:5},d:{exit:{to:'hhearth',at:'air',label:'Out, onto the square'}}},
  spawns:{start:[13,10]},firstVisit(){},onLoad(){gmSet()},onWait(){GM.w=1}},HHI);
-RMSET.hhair={H:124,rail:26,low:'hh_brick',up:'hh_plate',post:[1,4.8,21.6,26],beams:1,floor:'flag',win:[],lamps:[]};
+// a pump hall: the benches and the bells are straight, the front of it is round
+RMSET.hhair={H:124,rail:26,low:'hh_brick',up:'hh_plate',post:[1,4.8,21.6,26],beams:1,floor:'flag',win:[],lamps:[],cut:[[1,10],[3,11],[7,12],[25,10],[23,11],[19,12]]};
 INDOOR.hhair={rugs:[],windows:[],lanes:[[13,10,13,8],[3,5.5,23,5.5]]};C3MAPS.add('hhair');TONE.hhair=.7;OST_PLACE.hhair='keep';
 function gmSet(){Object.assign(GM,{on:0,v:[0,0,0],n:[0,0,0],done:[0,0,0],hold:0,w:0,beat:0,busy:0,gx:13,px:0,pose:0,said:{}});C6.cam=null;if(state!=='title'&&flags.bellsWay&&!flags.c8end){flags.c8end=1;flags.outT=clock}/* stopped in the middle of what they said */const W=flags.bellsWay;if(W==='bells'){GM.done=[1,1,1];GM.pose=1}if(W)GM.v=[1,1,1];
  avPut('hhmap',2,2,{dx:0,fy:1.3}).tx=2;avPut('hhboard',23,2,{v:W==='bells'?1:W?2:0,fy:1.3});rtPut('hhmani',13,2,{as:'hhmani',fy:1.2});GMB.forEach((x,i)=>{const t=Math.floor(x),p=rtPut('hhrbell',t,2,{as:'hhrbell'+i,v:W==='bells'?3:0,dx:(x-t)*24,fy:1.35});p.bx=p.x});

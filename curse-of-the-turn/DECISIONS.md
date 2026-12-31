@@ -1146,3 +1146,15 @@ Code: `src/90zz_m_home.js` (the quest, what the chapter's parts share, what he c
 - `tools/check/worldmap_data.js` lists every map and its ways out; `worldmap_shots.js a,b,c` takes each one drawn back whole, with its fog and dark lifted; `tools/worldmap_page.py` puts them on the painted world map and on a plan of each region (`tools/worldpage/index.html`, written to `dist/worldpage/`). Run all three after each chapter.
 - Places the painted map does not name (the Hollow, Rowcross, the Toll Road, the Old Landing, the Seam, Hemmer's Rest, the Old Junction) are put where the story and the game's own exits say, roughly.
 - To fix with C13: the last objective says "Saltstair, by the freight line". C13 opens at the night market in Tumbledown, where Saltstair is told, and then goes to Plumstairs.
+
+## Every room its own shape (31 Dec)
+
+The user: every room should have its own look and shape, as long as it fits. A few templates may serve ordinary rooms, but a unique building must feel unique.
+
+- **The rule: nothing is built as a plain box from now on**, indoors or out, unless the story needs one. A room's shape comes from what the room is for: the sorting house runs down to its door like a hopper, the baths are round where you come in and square where the tubs stand, the night watch eats at the foot of a corner tower.
+- **How** (`RMSET` in `src/90o_rooms.js`). The walls follow the map's outline by themselves: tall where nothing lies behind them, cut low where they would hide the floor. Then: `cut` slices a wall tile diagonally, `lv` lifts parts of the floor (4 px steps, at most 16), `zone` lays another floor, windows and lamps can go on side and slanted walls, `half` is the wood of a half wall. A wall one tile thick with floor on both sides is a half wall by itself. The remarks beside `RMSET` say how each is written.
+- **Changing an old room:** keep the places of furniture, people and scenes, because saves and scenes go by tile. Take away unused corners; add bays to the right and the front; move the door outward and its `start` with it.
+- **Rooms with their own wall code:** `TUBO` is the baths' outline, corner by corner. The receiver, the Iron Lip and the Sunken Dial follow their map rows.
+- **Check:** `node rm_look.js id,id tag` in `tools/check` takes a picture and lists floor nobody can reach, things out of reach and people in walls. `shape_data.js` then `tools/shape_review.py` measure every floor in the game.
+- The Petal Road and Tumbledown are the user's maps, so their shapes wait for an answer.
+- **Nobody stands on half a tile.** A walk may end between tiles for the eye (`rx`, `ry`), but `x` and `y` are always whole. Emberstead's bath queue broke this, and the world was not drawn while they stood there. `node npc_row.js map` looks for it.

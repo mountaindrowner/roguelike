@@ -95,11 +95,11 @@ function glOpen(){GLM.busy=1;flags.glDoor=1;cutscene='c6';travel=null;C6.cam=[19
 
 // ---------- the room of unanswered letters ----------
 MAPS.replies={id:'replies',name:'The Room of Replies',sub:'Every question that ever went out',bio:'inside',indoor:1,tier:3,key:5,wisps:0,
- rows:["###########################","###########################","#.........................#","#s%.........R..........s%.#","#......................G%.#","#s%...R............K......#","#.........................#","#s%....................s%.#","#.........................#","#.........................#","#############ddd###########"].map((r,y)=>y===3?"#s%....................s%.#":y===5?"#s%...R...........K%......#":y===4?"#.........................#":r),
+ rows:["###########################","###########################","#.........................#","#s%....................s%.#","#.........................#","#s%...R...........K%......#","#.........................#","#s%....................s%.#","##.......................##","####...................####","######...............######","###########..ddd..#########","###########.......#########"],
  legend:{s:ktProp('glshelf',{big:1}),'%':{m:5},R:ktProp('glreg'),K:ktProp('gldesk',{big:1}),d:{exit:{to:'glimmer',at:'door',label:'Out, over the sand',lock:()=>!flags.glAns?'Inch has not finished being brave.':flags.glReg?null:'Inch has stopped at the book on the stand. It says FERRYMOOR.'}}},
  spawns:{start:[14,8]},firstVisit(){},onLoad(){glRoom()}};
-RMSET.replies={H:122,rail:26,low:'gl_wain',up:'gl_hole',post:[1,4.6,8.3,18.7,22.4,26],beams:1,floor:'board',win:[],lamps:[]};
-INDOOR.replies={rugs:[[12,4,4,5,'#24405c','#a8c4d0']],windows:[],lanes:[[14.5,10,14.5,4],[4,6.4,23,6.4]]};C3MAPS.add('replies');TONE.replies=.9;OST_PLACE.replies='night';C6COLD.add('replies');
+RMSET.replies={H:122,rail:26,low:'gl_wain',up:'gl_hole',post:[1,4.6,8.3,18.7,22.4,26],beams:1,floor:'board',win:[],lamps:[],cut:[[1,8],[3,9],[5,10],[10,11],[25,8],[23,9],[21,10],[18,11]],lv:["","","2222....................222","2222...................2222","2222...................2222","2222...................2222","2222...................2222","2222...................2222",".222...................222"]};
+INDOOR.replies={rugs:[[12,4,4,5,'#24405c','#a8c4d0']],windows:[],lanes:[[14.5,11,14.5,4],[4,6.4,23,6.4]]};C3MAPS.add('replies');TONE.replies=.9;OST_PLACE.replies='night';C6COLD.add('replies');
 Object.assign(PX_NPC,{glkeep:'wkeeper',glclerk:'wclerk'});
 const glNo=(...t)=>({start:'a',a:{t:t[Math.floor(fr()*t.length)]}});
 NPCS.push({id:'glkeep',name:'The Keeper of Replies',map:'replies',x:12,y:4,still:1,nolane:1,face:1,spr:()=>S.gob[0],talk:()=>glNo('We used to count the letters. Now we read them.','The square is full. I keep looking at it.')},
