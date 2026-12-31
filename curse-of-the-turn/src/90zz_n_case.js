@@ -223,7 +223,7 @@ function cseWake(){if(!cseHeld()||cutscene)return;if(dlg||!canAct()){cseThen(.4,
  cseThen(4,()=>{step('hk',1,1.5,()=>{CSE.hl=0});step('hl',.2,1.4);tone(392,2,'sine',.05,523);tone(587,2.2,'sine',.035,784,.3);SFX.heal&&SFX.heal()});
  cseThen(6.2,()=>{c6Hide();step('k',1,1.3);for(let i=0;i<22;i++)parts.push({x:TX(29)+8+fr()*10-5,y:FY(12)-18+fr()*8,vx:fr()*50-25,vy:-14-fr()*26,g:12,t:0,life:1.2+fr(),c:fr()<.5?'#f8cad6':'#ffe9dc',s:1.4})});
  cseThen(7.9,()=>{const X=TX(29),Y=FY(12)-34;noiseF(.5,.24,'bandpass',900,.6);noiseF(.7,.12,'highpass',2000,.5,.1);csePuff(X,Y,26,-1);csePuff(X,Y,8,.4);CSE.soot=null;CSE.spot=1;P.lx=-.18;shake(2)});
- cseThen(8.8,()=>story([['narr','The first breath sends soot into both your faces.']],()=>cseTalkO({start:'a',a:{t:'Where are the four?',o:[['I think I was one of...','b']]},b:{who:'narr',t:'Orris looks at you.',o:[['...','c']]},c:{t:'Oh, hell.',o:[['...','d']]},d:{who:'narr',t:'He wipes the soot away with the heel of his hand.',do:()=>{CSE.spot=0;noiseF(.12,.06,'bandpass',2200,1);csePuff(TX(29),FY(12)-34,5,.4)},o:[['...','e']]},e:{t:'You were supposed to wait for me.',o:[['I did. Just now.',null]]}},()=>{
+ cseThen(8.8,()=>story([['narr','The first breath sends soot into both your faces.']],()=>cseTalkO({start:'a',a:{t:'Where are the four?',o:[['I think I was one of...','b']]},b:{who:'narr',t:'Orris looks at you.',o:[['Continue','c']]},c:{t:'Oh, hell.',o:[['Continue','d']]},d:{who:'narr',t:'He wipes the soot away with the heel of his hand.',do:()=>{CSE.spot=0;noiseF(.12,.06,'bandpass',2200,1);csePuff(TX(29),FY(12)-34,5,.4)},o:[['Continue','e']]},e:{t:'You were supposed to wait for me.',o:[['I did. Just now.',null]]}},()=>{
    cutscene='c6';flags.orris=1;cseBoot(0);cseStand();autoSave();cseThen(1.3,cseCase)})))}
 // he gets up. The chair stays where it is
 function cseStand(){if(HRT.third){props=props.filter(p=>p!==HRT.third);HRT.third=null}let n=npcs.find(q=>q.id==='orris');if(!n){n=placeNpc(NPCS.find(q=>q.id==='orris'));n.y=n.ry=13;n.x=n.rx=29}n.lift=5;later(.12,()=>{n.lift=0});turnTo(n,-1,1);SFX.step('stone',0);noise(.2,.08,500);burst(TX(29),FY(13),'#a89a94',10,30,30,1.6,.7);return n}
@@ -233,23 +233,23 @@ function cseCase(){if(!cseOn()||flags.case||!flags.orris)return;if(dlg||fadeT>0|
  const pic=()=>{CSE.pan=CSE.panTo=0;c6Show(csePlateP,{w:200,h:116,s:3.6,top:'6%'});noiseF(.5,.07,'bandpass',2400,2);tone(1500,1.2,'triangle',.03,1470)};
  cseGo(27,13,()=>{turnTo(P,1,0);turnTo(n,-1,0);cseThen(.3,()=>cseTalkO({start:'a',
   a:{t:'It\'s a survey. It says what\'s standing on the Clock. It was for the four of you.',o:[['What happened?','b']]},
-  b:{t:'I missed you by one departure. Then the dial came apart, and I had my hand on the lock.',o:[['...','c']]},
-  c:{who:'rauth',t:'I found him. I took the case. I was careful.',do:()=>{hrtVoice(2);hrtSet({hx:1,hy:.4});C6.cam=[24,12.6]},o:[['...','d']]},
-  d:{who:'narr',t:'The strap has been torn off.',do:()=>{C6.cam=[26.4,12.4]},o:[['...','e']]},
+  b:{t:'I missed you by one departure. Then the dial came apart, and I had my hand on the lock.',o:[['Continue','c']]},
+  c:{who:'rauth',t:'I found him. I took the case. I was careful.',do:()=>{hrtVoice(2);hrtSet({hx:1,hy:.4});C6.cam=[24,12.6]},o:[['Continue','d']]},
+  d:{who:'narr',t:'The strap has been torn off.',do:()=>{C6.cam=[26.4,12.4]},o:[['Continue','e']]},
   e:{who:'rauth',t:'It had a blank side. I put down the last thing I saw up there.',do:()=>hrtVoice(2),o:[['Turn it over','f']]},
-  f:{who:'narr',t:'Four people on the dais. A long blade, starting down behind them.',do:pic,o:[['...','g']]},
-  g:{who:'narr',t:'A great bright hand, reaching after the fourth as the world broke apart.',o:[['...','h']]},
+  f:{who:'narr',t:'Four people on the dais. A long blade, starting down behind them.',do:pic,o:[['Continue','g']]},
+  g:{who:'narr',t:'A great bright hand, reaching after the fourth as the world broke apart.',o:[['Continue','h']]},
   h:{who:'rauth',t:'I watched him stop you. I never saw what you meant to cut.',do:()=>hrtVoice(3),o:[['I don\'t remember.','i']]},
   i:{who:'narr',t:'Orris looks at the plate, and not at you.',o:[['What\'s this underneath?','j']]},
-  j:{who:'narr',t:'An older engraving. Worn brass goes back to the tower, under a sea no boat can cross.',do:()=>{CSE.panTo=1;noiseF(.4,.05,'bandpass',2000,2)},o:[['...','k']]},
+  j:{who:'narr',t:'An older engraving. Worn brass goes back to the tower, under a sea no boat can cross.',do:()=>{CSE.panTo=1;noiseF(.4,.05,'bandpass',2000,2)},o:[['Continue','k']]},
   k:{who:'rauth',t:'I want somebody to walk into his house who has never once had to ask him for a turn.',do:()=>{hrtVoice(3)},o:[['Do you mean me?','l']]},
-  l:{who:'rauth',t:'It is a short list.',do:()=>{c6Hide();hrtVoice(1);hrtSet({hx:.7,hy:.3})},o:[['...','m']]},
+  l:{who:'rauth',t:'It is a short list.',do:()=>{c6Hide();hrtVoice(1);hrtSet({hx:.7,hy:.3})},o:[['Continue','m']]},
   m:{t:'You\'ll have to sign for it.',do:()=>turnTo(n,-1,0),o:[['Offer him the seal','o']]},
-  o:{who:'narr',t:'Orris snaps the case shut.',do:()=>{tone(420,.06,'square',.1,200);noise(.09,.3,1500);noise(.05,.2,600,.05);shake(4);swing(n,-1,0,.1,2)},o:[['...','p']]},
+  o:{who:'narr',t:'Orris snaps the case shut.',do:()=>{tone(420,.06,'square',.1,200);noise(.09,.3,1500);noise(.05,.2,600,.05);shake(4);swing(n,-1,0,.1,2)},o:[['Continue','p']]},
   p:{t:'You signed the last one from upstairs.',o:[['The last what?','q']]},
-  q:{who:'narr',t:'A loose page has fallen out. The hearing was in Saltstair. The first witness was nine years old.',do:()=>{c6Show(csePageP,{w:200,h:120,s:3.6,top:'6%'});noiseF(.4,.08,'bandpass',2800,1.4)},o:[['...','r']]},
+  q:{who:'narr',t:'A loose page has fallen out. The hearing was in Saltstair. The first witness was nine years old.',do:()=>{c6Show(csePageP,{w:200,h:120,s:3.6,top:'6%'});noiseF(.4,.08,'bandpass',2800,1.4)},o:[['Continue','r']]},
   r:{who:'narr',t:'The surname beside hers is the one on his badge.',o:[['Hold it out to him','s']]},
-  s:{who:'narr',t:'He puts it away without reading it.',do:()=>{c6Hide();swing(n,-1,0,.1,2);noiseF(.2,.07,'bandpass',2600,1.4)},o:[['...','u']]},
+  s:{who:'narr',t:'He puts it away without reading it.',do:()=>{c6Hide();swing(n,-1,0,.1,2);noiseF(.2,.07,'bandpass',2600,1.4)},o:[['Continue','u']]},
   u:{t:'I\'ll keep the plate. I\'ll deliver it myself, in front of a roomful of people.',o:[['All right.',null]]}},()=>{flags.case=1;hrtSet({hx:0,hy:.2});cseEnd();cseLines();CSE.ot=7;cseThen(2.2,cseTell)}))})}
 const cseTell=()=>{if(flags.names||cseRead().length)return;if(dlg||cutscene){cseThen(.8,cseTell);return}tockTip('There\'s NAMES on them! On the BACKS! Any of them! I\'ll remember, you write!',6.5)};
 
@@ -292,16 +292,16 @@ C6.fr.push(dt=>{if(!cseOn())return;CSE.t+=dt;if(cutscene==='c6')hover=null;if(CS
  if(cseOpenBook()&&!cutscene&&!dlg){CSE.ot-=dt;if(CSE.ot<0){CSE.ot=7+fr()*6;const n=npcs.find(q=>q.id==='orris'&&!q.gone),S=[[29,13],[26,13],[30,15],[28,16],[26,15]];if(n&&!n._sf){const s=S[(fr()*S.length)|0];if(!solid(...s)&&!entAt(...s)&&!(s[0]===n.x&&s[1]===n.y)){const p=gnPath([n.x,n.y],s).slice(1);if(p.length&&p.length<12&&!p.some(([x,y])=>heroAt(x,y)))sfGo('orris',p,2.4)}else turnTo(n,fr()<.5?-1:1,1)}}}});
 // the daylight comes down the shaft, and it does go round
 C6.gr.push(()=>{if(!cseHeld())return;const k=CSE.sun,X=TX(22.6+k*6.6),Y=FY(15.4-k*2.5),im=glowOf('224,230,250');ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.5;ctx.drawImage(im,X-74,Y-30,148,56);ctx.globalAlpha=.4;ctx.drawImage(im,X-40,Y-16,80,30);ctx.restore()});
-{const f=goalPoint;goalPoint=function(){if(cseOn()&&!flags.case)return flags.csePetal?null:{x:29,y:12,label:'The third chair'};return f.apply(this,arguments)}}
+{const f=goalPoint;goalPoint=function(){if(cseOn()&&!flags.case)return flags.csePetal||innerHeight<460?null:{x:29,y:12,label:'The third chair'};return f.apply(this,arguments)}}
 {const f=renderQuestHud;renderQuestHud=function(){f();const e=$('quest');if(e&&cseHeld()&&!tutText()){const b=e.querySelector('b');e.innerHTML=(b?b.outerHTML:'')+'<i>Wait longer than you think.</i>'}}}
 NPCS.push({id:'orris',name:'Orris',map:'heartfall',x:29,y:13,still:1,nolane:1,face:-1,when:()=>!!flags.orris&&!flags.names,spr:()=>S.gob[1],talk(){if(!flags.case)return{start:'a',a:{t:'Give me a moment.',do:()=>{later(.2,cseCase)}}};
-  if(!flags.cseDay)return{start:'a',a:{t:'What day is it?',o:[['It has been two hundred and forty years.','b'],['Later than you think.','b']]},b:{who:'narr',t:'He looks at the lock of the case for a while.',do:()=>{flags.cseDay=1},o:[['...','c']]},c:{t:'Then I\'m late.'}};
+  if(!flags.cseDay)return{start:'a',a:{t:'What day is it?',o:[['It has been two hundred and forty years.','b'],['Later than you think.','b']]},b:{who:'narr',t:'He looks at the lock of the case for a while.',do:()=>{flags.cseDay=1},o:[['Continue','c']]},c:{t:'Then I\'m late.'}};
   return{start:'a',a:{t:pick(['In front of a roomful of people. That\'s how it says to do it.','There ought to be a form for this.','My coat\'s done up wrong. Nobody said.'])}}}});
 
 // ---------- things to look at, and on the backs of them ----------
 {const act={n:'Read the back',r:'safe',renew:1,cond:()=>cseOpenBook(),no:'You have the names already.',f:o=>{later(.05,()=>cseReadIt(o));return''}},say=(o,d)=>{const w=cseOn()&&flags.case&&cseWho(o),h=w&&cseRead().find(q=>q[0]===w.k);if(h)return h[2]===1?CSENM[h[1]][2]:CSEWN[h[1]][2];return flags.homed&&w?(CSENM[w.n]&&!cseRead().some(q=>q[2]===1&&q[1]===w.n)?'A paper tag. '+CSENM[w.n][2]:'A paper tag. There is a number on it, and room for a name.'):cseOpenBook()?'There is something cut into the back of it.':d(o)};
  for(const k of['hfseat','hfloose0','hfloose1','hfloose2']){const F=FL[k],d=F.d;F.d=o=>say(o,d);const A=k==='hfseat'?F.acts=[]:F.acts;A.push(act)}}
-{const F=FL.hfthird,d=F.d;F.d=()=>!flags.c11end?d():flags.orris?'Empty. It still faces the door.':flags.csePetal?'The petal is on his sleeve.':d();F.acts=[{n:'Wake him',r:'safe',renew:1,cond:()=>!!flags.c11end&&!flags.csePetal,no:'He is awake.',f:()=>{later(.05,cseWakeHim);return''}},{n:'Wait with him',r:'safe',renew:1,cond:()=>cseHeld(),no:'Not yet.',f:()=>{cseWaited();return''}}]}
+{const F=FL.hfthird,d=F.d;F.d=()=>!flags.c11end?d():flags.orris?'Empty. It still faces the door.':flags.csePetal?'The petal is on his sleeve. Wait longer than you think.':d();F.acts=[{n:'Wake him',r:'safe',renew:1,cond:()=>!!flags.c11end&&!flags.csePetal,no:'He is awake.',f:()=>{later(.05,cseWakeHim);return''}},{n:'Wait with him',r:'safe',renew:1,cond:()=>cseHeld(),no:'Not yet.',f:()=>{cseWaited();return''}}]}
 {const f=infoHtml;infoHtml=function(ref){const o=ref&&ref.t==='prop'&&ref.o;if(!o||!FL[o.kind]||!/^hf(seat|third|loose)/.test(o.kind))return f.apply(this,arguments);const F=FL[o.kind],A=F.acts;const keep=A.filter(a=>o.kind==='hfthird'?a.cond():a.n==='Read the back'?cseOpenBook():!flags.c11end);if(keep.length===A.length)return f.apply(this,arguments);// what cannot be done is not offered
   const s=A.slice(),ix=keep.map(a=>s.indexOf(a));let h=f.apply(this,arguments);s.forEach((a,i)=>{if(!ix.includes(i))h=h.replace(new RegExp('<button[^>]*data-a="'+i+'"[^>]*>[\\s\\S]*?</button>'),'')});return h}}
 Object.assign(FL,{cseown:{n:'His Own Chair',d:()=>flags.homed?'He has turned it round. It faces the door.':'It faces him. He has never fitted in it. He keeps it dusted.',acts:[]},cseboot:{n:'Your Boot',d:()=>'It can stay there.',acts:[]},csereel:{n:'A Measuring Tape',d:()=>'It goes all the way down.',acts:[]}});
