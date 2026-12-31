@@ -429,6 +429,30 @@ def bwsoup(f):   # the woman who reads the soup: grey plait tied up in a rag, br
     f.recol([(lambda h,s,v,y,x:y<=13 and 10<=h<=32 and s>=36 and v<=52,'4e4a50 77727a a29ca2 cbc5c6',12,50),
              (lambda h,s,v,y,x:y>=13 and 190<=h<=250 or y>=13 and s<=12 and 12<=v<=40,'4a1814 74281c 9c3e28 bc5c3c',12,44)])
     turban(f,'6a2418 a43c22 d0603a');ashy(f)
+def orris(f):   # Orris: hair going grey, a long bottle-green coat with every button one hole out, a leather case with a torn strap
+    f.recol([(lambda h,s,v,y,x:195<=h<=225 and s>=30 and y>=31,'1c120e 38241a 543828 6e4c36',12,62),
+             (lambda h,s,v,y,x:195<=h<=225 and s>=30,'101f1c 1d3a32 2f5748 48775f 6a977a',12,62),
+             (lambda h,s,v,y,x:y<=12 and v<=36 and v>=5 and s<=75,'3a322e 5c5149 857a70 b3aaa0',5,36)])
+    robe(f,22,31,'101f1c 1d3a32 2f5748 48775f',wide=0,flare=1)
+    x0=f.cx+f.f
+    if f.v in('s','se'):
+        for k in range(13,31):f.put(x0+(k%7==0)-(k>22),f.top+k,hexc('16302a'))          # the edge of the coat, which wanders
+        for i,(a,b) in enumerate([(-2,15),(-1,19),(-2,23),(-1,27)]):f.put(x0+a,f.top+b,hexc('e2b75a'));f.put(x0+a+3,f.top+b+2,hexc('0c1614'))   # a button, and the empty hole beside it
+        for a in(0,1,2):f.put(x0-4+a,f.top+32,hexc('2f5748'))                          # one side hangs lower
+        for a in(2,3):f.put(x0+a,f.top+15,hexc('b98d3e'))                               # the badge
+        for a,b,c in[(-2,13,'d8d0bc'),(-1,13,'f0ead8'),(0,13,'d8d0bc')]:f.put(x0+a,f.top+b,hexc(c))
+    X=f.cx+({'s':-9,'se':-8,'e':1,'ne':5,'n':5}[f.v]);Y=f.top+25
+    if f.v in('s','se','e'):
+        for j in range(7):
+            for i in range(9):f.put(X+i,Y+j,hexc(('3a1c0e' if i in(0,8) or j in(0,6) else 'b3723c' if j==1 else '8a4e26' if j<4 else '6e3c1c')))
+        for i in(2,6):
+            for j in range(1,6):f.put(X+i,Y+j,hexc('4a2612'))
+        f.put(X+4,Y+3,hexc('f0c868'));f.put(X+4,Y+4,hexc('a8782c'))
+        for i in(3,4,5):f.put(X+i,Y-1,hexc('4a2612'))
+        for a,b in[(0,7),(-1,8),(-1,9),(0,10)]:f.put(X+a,Y+b,hexc('8a4e26'))            # what is left of the strap
+    elif f.v=='ne':
+        for j in range(6):
+            for i in range(5):f.put(X+i,Y+j,hexc('3a1c0e' if i==4 or j in(0,5) else '8a4e26'))
 def tow(cloth,ker,hat=None,trow='1c1a20 2e2a30 443e42 5c5456'):
     def g(f):
         f.recol([(lambda h,s,v,y,x:13<=y<25 and not(8<=h<=26 and s>=36 and v>=48),cloth,14,72),
@@ -456,6 +480,7 @@ CAST={ # id: (base figure, painter, rows taken out, what it is)
  'beadg':('potgirl',beadg,(),'sells beads'),
  'beadb':('potboy',beadb,(2,10),'sells beads'),
  'stoker':('sailorc',stoker,(),'stokes the baths'),
+ 'orris':('wagea',orris,(),'Orris, with the leather case'),
  'bwfore':('seamum',bwfore,(),'the forewoman at the Bellows'),
  'bwsoup':('carer',bwsoup,(),'reads the soup'),
  'bwtowa':('sailora',tow('2a1c18 4a3228 6e4c38 8e6a4e','7a2c10 b8501c e07c30'),(),'tows the kitchen'),
