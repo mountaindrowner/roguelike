@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1191)
+## What he sees when he looks at things (1277)
 
 
 ### `55_act.js`
@@ -759,6 +759,9 @@ None of this is voiced.
 - A god's tears, or a dragon's spit. Two for a gold.
 - A dragon's offer
 - Your seal, in the bridge, and it goes on for ever. He thinks you are thinking about it.
+- Seven feet of ash wood, and an iron end. Lent.
+- Still in its little brass jaws. Still running.
+- A row of scratches, under the lip.
 
 ### `90zo_hollow.js`: The Hollow: he wakes (C01.2)
 
@@ -1362,7 +1365,102 @@ None of this is voiced.
 - **A Bench**: Damp, in the shape of somebody.
 - **A Screen**: PRIVATE BATHS EXTRA.
 
-## The journal (139)
+### `90zz_i_bellow.js`
+
+- **exit**: Not with it behind you.
+- **exit**: Not with it behind you.
+- **exit**: The forewoman wants a word before you go up.
+- **exit**: The hooks are on that sled. Nobody goes up without one.
+- **exit**: It goes up to Heartfall. Not yet. Not without knowing what he wants.
+- A woman with a spoon
+- Pull from the knees. The rest of you's only there to complain.
+- If the pot's swinging, it isn't your bowl.
+- It's turnip. When we're here, it's turnip. When we were over THERE, it was turnip.
+- One of the six
+- Sit. Eat. Then talk.
+- Four hours and nobody's said a number. I don't like it. I've sat DOWN.
+- Path's long and you can see. Slide's short and you can't. The beetles'll tell you when something's coming down.
+- You! You're thin. Sit.
+- HUP!
+- Mind your back.
+- Fourteen!
+- Bowls UP!
+- That's OURS, that is!
+- You. Courier. Come here.
+- It pulls the ash in from all round.
+- **Open the damper**: It is open.
+- **A Cold Vent**: Open. It pulls at your sleeve.
+- **A Cold Vent**: They fit a lid when one dies. Put your hand near it: it breathes IN.
+- **The Tool Sled**: Home. Two of the hooks are already out.
+- **The Tool Sled**: Picks, rope, and five long hooks. There are tooth marks in the crate.
+- **Breakfast**: Seven bowls. Nobody's is more than half full, and nobody has asked why.
+- **A Bench**: It has runners. Everything has runners.
+- **The Kitchen**: It has moved {flags.bwN\|\|9} times. The pans have been hung so that they all swing the same way.
+- **A Row Of Bunks**: Two people are arguing about where to put the first hook.
+- **A Row Of Bunks**: The far end is over the crack. Somebody has made the beds.
+- **A Number On A Stick**: Where the stove was, that time.
+- **Where The Path Starts**: Two rails, and a strip of cloth from everybody who has gone up. There are fewer from people who came down.
+- **The Foot Of The Slide**: Everything he has ever thrown away came out of here. Most of it is a town now.
+- **Where The Stove Was**: It knows exactly where the stove was.
+
+### `90zz_j_crown.js`
+
+- **exit**: It is all going to come out down there. Not this way.
+- The next call will come out into an empty slide.
+- **Open it**: It is wedged. Leave it.
+- **A Maintenance Hatch**: Wedged. It hums a little.
+- **A Maintenance Hatch**: INSPECTION. OPEN BEFORE CALLING. Nobody has opened it in a long time.
+- **A Loose Rivet**: One of the beetles has put it down, and gone to look for where it was going.
+- **One Pane Of Glass**: Chairs. A slope you take for the far wall, until it goes up, and down.
+- **Something To Stand Behind**: Somebody has piled three stones at the foot of it, to say it worked.
+- **His Door**: It is open.
+- **His Door**: The bolt is the size of a fishing boat. There is one clean place on the iron, about as high as a hand.
+- Wait! Wait. Whoever calls him calls everybody. It comes out in the BATHS.
+- There was a hatch. Back along the wall.
+
+### `90zz_k_heart.js`
+
+- **exit**: Not past him.
+- MIND THE CHAIRS.
+- **Open the damper**: It has gone hot. Give it a while.
+- **A Cold Vent**: Open, and pulling.
+- **A Cold Vent**: It breathes in. He must have fitted the lid.
+- Something is in the way.
+- **Drag it clear**: It is all right where it is.
+- **Somebody's Chair**: On its side.
+- **Somebody's Chair**: A stone person, looking at where a dragon usually is.
+- The grate is open. The hook only turns in it.
+- **Haul on the hook**: Not now.
+- **Rauth**: A very large animal, listening to his own chest.
+- **Rauth**: The grate has shut on the hook.
+- **Rauth**: The hook is in the grate. The grate is open.
+- **A Chair**: The cushion has been patched. Then somebody patched the patch.
+- **A House**: There is a light on. It has been swept.
+- **The One Facing The Door**: A man with one hand over the lock of a leather case. His coat is buttoned wrong.
+- **The One Facing The Door**: He was on his way out.
+- **A Rack Of Umbrellas**: Forty or so. He has never once been rained on.
+- **A Rib Of Brass**: Too hot to stand near.
+- **A Rib Of Brass**: One of his. An old one. He has grown out of it.
+
+### `90zz_l_pulse.js`
+
+- Sit, if you like. There is one with nobody in it.
+- It is doing it again. Listen.
+- You may borrow an umbrella. ONE.
+- I turned them every spring, so nobody would fade.
+- Mind the small one. The spectacles are loose.
+- **Wind it**: It will not turn.
+- **A Floor Chain**: It runs across the glass, and in under him. Somebody used to use this on him.
+- **Break it**: Not now.
+- **A Brass Hinge**: Broken, and a good thing too.
+- **A Brass Hinge**: It holds a plate the size of a door. There is a gallery, so that somebody could oil it.
+- **A Cooling Cup**: The Heart of the works. It is about the size of a cabbage. It ticks as it cools.
+- **A Cooling Cup**: For something hot, and round, and about the size of a cabbage.
+- **A Sloping Rail**: From his chest to the cup. He has never let anybody use it.
+- **An Inspection Gallery**: For looking at a dragon from the side.
+- **Talk**: He is busy.
+
+## The journal (149)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -1561,7 +1659,20 @@ None of this is voiced.
 - He is expecting you, up the pilgrims' road. (The next chapter is still being written.)
 - Out of the tunnel, at Emberstead.
 
-## Cards: the big words across the screen (118)
+### `90zz_i_bellow.js`
+
+- He is expecting you, up the pilgrims' road.
+- He was expecting you.
+- The Bellows. Sit down and eat something.
+- A drake has the camp's tool sled. The hooks are on it.
+- The forewoman has something to lend you.
+- Up to Heartfall. The path is long. The slide is short.
+- The next call must reach him alone. Turn the bath line, and wedge it.
+- Put your hand on his door.
+- He is in.
+- The third one. Behind the umbrellas. (The next chapter is still being written.)
+
+## Cards: the big words across the screen (127)
 
 
 ### `30_world.js`
@@ -1775,7 +1886,25 @@ None of this is voiced.
 
 - EMBERSTEAD
 
-## Notes and refusals: the small words the game says (301)
+### `90zz_i_bellow.js`
+
+- THE BELLOWS
+- THE SCARRED DRAKE
+- It has the tool sled
+
+### `90zz_k_heart.js`
+
+- HEARTFALL
+- RAUTH
+- The hook is in. It wants to come out
+
+### `90zz_l_pulse.js`
+
+- THE LAST INSPECTION
+- The plates are turning inward
+- A PULSE OF HIS OWN
+
+## Notes and refusals: the small words the game says (352)
 
 
 ### `40_time.js`
@@ -1978,7 +2107,6 @@ None of this is voiced.
 - Stay a moment.
 - Walk with the cart to Tumbledown.
 - Equipped: {K.map(id=>GEAR[id].n).join(', ')}. See your gear in the party panel.
-- Inch: {t}
 
 ### `75b_cart.js`: One more passenger: the cart (C01.2 and the ride of C01.3)
 
@@ -2235,13 +2363,77 @@ None of this is voiced.
 - **KEPT**: A second piece of the letter
 - her knee
 
+### `90zz_i_bellow.js`
+
+- **KEPT**: An ore hook
+- ACROSS THE COLD
+- NO BREATH
+- IT LOOKS AT THE GAP
+- IT BREATHES IN
+- NOW
+- koff
+- SHIELDED
+- IT WHEELS
+- BOTH SPENT
+- IT WAS LEAVING
+- HIDE
+- IT HAS HAD ENOUGH
+
+### `90zz_j_crown.js`
+
+- WHOA
+- **KEPT**: A rivet, still warm
+- **KEPT**: A rivet
+
+### `90zz_k_heart.js`
+
+- HE LOSES IT
+- THE WHITE LINE
+- THE CLAW
+- HE DRAWS BREATH
+- {HRT.win}
+- IT EASES
+- NOW
+- IN THE SHADE
+- HIDE
+- HE FELT THAT
+- STUCK FAST
+- IT'S COMING
+- {Math.floor(HRT.pull)} OF 4
+- HE WAITS FOR YOU
+
+### `90zz_l_pulse.js`
+
+- **KEPT**: Tumbledown's Hour-Stone
+- THE LEFT PIN
+- THE RIGHT PIN
+- THE HINGE
+- THE CHAIN
+- THEY ALL TURN
+- HE CAN'T HELP IT
+- NOW
+- NOW
+- IN THE SHADE
+- TIGHTER
+- IT WINDS
+- SHEARED
+- THE HINGE GOES
+- IT CRACKS
+- IT BENDS
+- {HRT.notch} OF 8
+- IT WAITS A BEAT
+- NOTHING LEFT TO SHEAR
+- HIDE
+- ONE MORE
+- **KEPT**: The town's brass collar
+
 ### `95_input.js`
 
 - {nx.name} leads the way.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (169)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (171)
 
 
 ### `20_data.js`
@@ -2451,3 +2643,11 @@ None of this is voiced.
 ### `90zz_b_forge.js`
 
 - **The Master of Seconds**: THE MASTER OF SECONDS. He does everything twice, and charges once.
+
+### `90zz_i_bellow.js`
+
+- **The Scarred Drake**: It lunges, and then it lunges at wherever you went. The scar is from somebody with a hook.
+
+### `90zz_k_heart.js`
+
+- **Rauth**: RAUTH. His hide does not care. Something he swallowed does.

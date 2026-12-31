@@ -1492,6 +1492,47 @@
    ],
    "story": [],
    "note": "The queue, pilgrims, bathers, bead children, the stoker, the crowd. Background: text."
+  },
+  {
+   "key": "bwfore",
+   "name": "The forewoman of the Bellows",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "bwfore"
+   ],
+   "story": [],
+   "note": "Runs a camp that will not stay put. Dry, tired, never raises her voice. Lends the ore hook."
+  },
+  {
+   "key": "bwsoup",
+   "name": "A woman with a spoon",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "bwsoup"
+   ],
+   "story": [],
+   "note": "Reads the ground off the top of the soup. Calls out one number, and is right."
+  },
+  {
+   "key": "bellowsfolk",
+   "name": "People of the Bellows",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "bwt0",
+    "bwt1",
+    "bwt2",
+    "bwt3",
+    "bwt4",
+    "bwt5"
+   ],
+   "story": [],
+   "note": "The six who tow the huts. Background: text."
   }
  ]
 }

@@ -153,3 +153,7 @@ The Master of Seconds, made with the last of the month's generations, and three 
 ## C10: stand-ins, not PixelLab (31 Dec 2026)
 
 Nineteen people for Emberstead were made here by `tools/standins.py`, from the frames of finished figures: the bath attendant, the auctioneer, the miner, the weighing clerk, the jeweller, the stoker, the queue, two pilgrims, three bathers in robes, two bead children, and the two boys (wet, and in each kind of coat). **To make for real when the generations renew.** Their names are in `CAST` in that script. They are left out of the PixelLab library page.
+
+## C11: stand-ins, not PixelLab (31 Dec 2026)
+
+Made here, to be made for real when the generations renew: the people of the Bellows (the forewoman, the woman with the spoon, the towers, in `CAST` in `tools/standins.py`), and three from `tools/beasts.py`: the scarred drake (`drake`), the hundred seated stone people (`sitters`), and Rauth at his real size (`rauth`), which is cut into seven layers so that jaw, claws, wings and neck can move. A replacement for Rauth needs the same seven layers.

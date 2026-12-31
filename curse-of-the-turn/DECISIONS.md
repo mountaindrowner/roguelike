@@ -1101,3 +1101,19 @@ Code: `src/90zz_f_ember.js` (the town), `90zz_g_lots.js` (the night in the barn,
 - **He does not say no.** The seal comes out of the bridge again and Rauth is left to expect him (`flags.bridge`). C11, C12 and C22 use it.
 - **Bathers stand about in robes.** Nobody is in the water.
 - **Somebody walking across the only way through no longer cancels a click.** He waits up to two and a half seconds for them. Everywhere in the game.
+
+## C11, The camp that moves (31 Dec 2026)
+
+Code: `src/90zz_i_bellow.js` (the camp, the drake), `90zz_j_crown.js` (the climb, the fork, his door), `90zz_k_heart.js` (Heartfall and the first fight), `90zz_l_pulse.js` (the last inspection and the ending). Checked by `tools/check/c11_*.js`.
+
+- **The camp moves by itself.** The kitchen, the bunks and the people shift on a clock of their own, and a new vent opens where the stove stood. Nobody waits for him to look.
+- **The drake teaches the dragon.** One lunge at him, then one at the square he dodged into, warned by a white line on its ribs. Rauth uses the same white line. Cold vents and a damper stop both of them.
+- **Rauth is drawn, not a sprite.** Seven layers, moved every frame (`hrtDraw`), in depth order with the ribs and the gallery (a prop may now have its own `draw`). He is as tall as the house under his wing.
+- **The first fight is about where to stand.** Three fifths of the floor, then the other two fifths. Freeze the grate by opening a cold vent and standing so that he breathes across it, then haul. Four hauls. However far off the vent is, there is always time to get back and haul twice. Hitting his hide does next to nothing. Attack-only loses; standing still loses.
+- **The second fight is not about him.** The marks turn on his own fastenings. Pins, hinge or chain, eight pieces of work, in any mixture. Now and then everything turns at once, and the ribs are the only shade.
+- **Nothing is fought twice.** The glass (`flags.cradle`) and his lying still (`flags.still`) are both safe points. A second go starts with at least three fifths of his health.
+- **Cold abilities:** no job has one yet, so the vents do it alone.
+- **He keeps his word and his chair.** `flags.collar` is the town's brass collar, with scratches under the lip, for C12. The chair that faces the door is Orris's. Paper tags on the chairs, and Rauth's own chair, are C12's.
+- **Heartfall sets its own camera distance** from the window, so that all of him fits.
+- **Inch's tips are shown once**, on the card. They used to be repeated in the line at the bottom.
+- **The people of the camp and the drake's scars are stand-ins** (see PIXELLAB.md).

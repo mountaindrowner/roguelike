@@ -238,7 +238,7 @@ The volcanic highlands where the Heart of the Sun-Clock fell, burning. Ash falls
 - **People:** ash-miners in fortified outposts; pilgrims of the Abeyance, who come to look at the fire.
 - **Under the curse:** **Cindermaw** lives here. He roosts in **Heartfall Crater**, on the black glass and brass gears of the wreck, with the Heart burning in his chest. His hoard includes Turn-Stones and Still statues. *(See STORY.md.)*
 - **Its shard:** the Heart.
-- **Places:** *Heartfall Crater*, *the Cinder Crown* (peaks), *the Bellows* (lava vents), *Emberstead* (a mining town built from what the dragon throws out: the public baths, the barn on the hot pipe, the jeweller, the auction on a clock face; reached by the ice cage from Hemmer's Rest).
+- **Places:** *Heartfall Crater* (a bowl of black glass, a hundred chairs, a house under a wing, and a shaft that frames the tip of the Gnomon), *the Cinder Crown* (peaks), *the Bellows* (lava vents, and a camp of huts on runners that moves whenever the ground opens; two ways up from it, the pilgrims' path and the waste slide, both to an iron lip and a door with a bolt the size of a fishing boat), *Emberstead* (a mining town built from what the dragon throws out: the public baths, the barn on the hot pipe, the jeweller, the auction on a clock face; reached by the ice cage from Hemmer's Rest).
 - **Dangers:** Cindermaw, fire, the Twice-Turned that feed on his scraps.
 
 ---

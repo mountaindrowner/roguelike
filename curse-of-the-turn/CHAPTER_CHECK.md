@@ -56,6 +56,10 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c09_mem.js seam\|forge\|wire\|hem\|fps\|phone\|side [names]`, `c09_dusk.js` | Saving and taking back a turn, frame times, phones; who goes in at nine. |
 | `tools/check/c10_play.js g\|n press\|lift [ash]` | All of C10 from the cage to the end card: with Grell and Sella or without, pressing or lifting, with Ashlow or by post. |
 | `tools/check/c10_life.js`, `c10_save.js`, `c10_door.js`, `c10_pics.js`, `c10_look.js`, `c10_mem.js save\|phone\|side`, `c10_undo.js` | The town left to itself and frame times; an old save and every stage; the bath door through the queue; every drawn picture; any place from any side (`TURN=1\|2\|3`); stopping in the middle of each scene and loading; phones; taking back a turn. |
+| `tools/check/c11_camp.js eat\|off\|dead\|mash [ash]`, `c11_climb.js`, `c11_stop.js still\|fight\|climb\|flow` | Breakfast and the camp moving; the drake let go, killed, and only ever attacked (which has to lose); the climb; stopping anywhere and loading; on foot from Emberstead. |
+| `tools/check/c11_heart.js talk\|play\|mash\|hide`, `c11_pulse.js pins\|chain\|mash\|end` | Heartfall: the talk, the first fight straight into the second, attack-only and standing still (both have to lose), each way of getting the works out, the ending. `JOB=ranger\|rogue\|tiefling`; `ALL=1` writes each turn. |
+| `tools/check/c11_after.js door\|back\|with\|gx`, `c11_misc.js undo1\|undo2\|undod\|die\|phone\|pad`, `c11_look.js`, `c11_pose.js` | His door, the world afterwards, with friends, on the graphics chip (`GX=1`); taking back a turn, falling, phones; any place from any side; Rauth in any pose. |
+| `tools/check/resize.js` | The picture keeps to the window: bigger, smaller, sideways, stepped down for speed, and after a frame that broke half way. |
 | `tools/check/black.js [seconds] [name]` | Watches the picture during a fight for a black frame. |
 | `tools/check/c07_fps.js` | How long a frame takes in each new place, beside Tumbledown. |
 | `tools/check/knot_out.js gx\|pen [lose\|back\|gone\|net\|hang]`, `knot_real.js gx\|pen desk\|phone play\|wear\|save` | Out of the first Knot and round the places by it, drawn by the graphics chip (the other tests use the pen): with the chip taken away, pictures that never arrive, every armour and job, and from the save. |
@@ -242,3 +246,18 @@ Not done by real keys: the whole of C09 in one sitting. Nobody in the chapter ha
 Played: from the cage at Hemmer's Rest to the end card, both ways (Grell, Sella and Ashlow with him, pressing down; alone, lifting clear), and the auction seen, asked about and missed. The queue, pilgrims, lots and sluice run with him elsewhere. An old save from the end of C09 rides on. Each of the five scenes stopped in the middle, saved and loaded begins again. Taking back a turn gives back the same place and time. 60 frames a second in the street. `decorAudit()` 0 unruled and no violations. Seen from four sides and on a phone held both ways. Earlier checks run again: C05's night and missed show, C06's walk home, C07's ferry, C08's way out, C09's mine, forge fight and ride.
 
 Not done by real keys: the whole of C10 in one sitting. Its 19 new people are stand-ins, and nobody in it has a recorded voice yet.
+
+### C11, The camp that moves (31 Dec 2026)
+
+Every beat of C11.1 to C11.3 is there, and all eighteen lines of talk are word for word. Different on purpose: no job has a cold ability yet, so only the vents freeze the grate.
+
+- **Played through:** breakfast to the third chair. The first Rauth fight as all four jobs (about 40 turns, ending with 49 to 51 of 80 health), the second by pins, hinge and chain (about 66 to 96 turns). Attack-only loses all three fights; hiding behind a rib loses too.
+- **Found and mended here:**
+  - On the graphics chip Rauth was not drawn at all, nor anything after him. The chip's pen had no curves and no clipping. It has curves now, for every place in the game, and `GX=1` in front of a test looks for more.
+  - A frame that broke half way left the camera at the wrong size for good. It puts itself right now. The first mend for that also undid every change of window size; that is mended too, and `resize.js` watches it.
+  - The outer vents froze the grate for too short a time to walk back. The time now fits the distance.
+  - Falling in the second fight brought him back with next to no health.
+  - Stopping after the last blow meant fighting him again.
+  - On a wide window his head was above the picture and his own feet below it.
+- **Checked again, unchanged:** C07's bow, C08's bells, C09's receiver, C10 from cage to end card, the sellers, the turning view.
+- **Note on C08's bells:** the plain test player, who uses no abilities, wins about one time in three. That was so before this chapter.

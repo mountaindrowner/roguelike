@@ -20,7 +20,7 @@ None. The first keep fight and the first Lantern Night (31 entries in `src/72_qu
 
 ## 4. Speakers
 
-Speaker ids in the code with no entry in `script/people.json`: `?`, `ferrymoor`, `hero`.
+Speaker ids in the code with no entry in `script/people.json`: `?`, `crbt*`, `ferrymoor`, `hero`.
 
 Speaker ids the game would not find a voice for, though the roster gives them one: none. (The game's list of who has which voice is made from the roster by `tools/voice.py build`.)
 
@@ -41,6 +41,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | Mother Rosecap | Quest giver | 8 | 831 |
 | Fennel the Trader | Vendor | 15 | 793 |
 | The Master of Seconds | Main | 14 | 591 |
+| The eye over the tower | Antagonist | 19 | 568 |
 | Dema | Main | 13 | 547 |
 | Moss | Companion | 10 | 520 |
 | Old Dunnet | Quest giver | 13 | 510 |
@@ -58,7 +59,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | The clerk | Quest giver | 4 | 217 |
 | A tired woman | Quest giver | 3 | 185 |
 | The near keeper | Quest giver | 8 | 183 |
-| The eye over the tower | Antagonist | 5 | 167 |
+| The forewoman of the Bellows | Quest giver | 3 | 177 |
 | The mother of the boy | Quest giver | 4 | 165 |
 | Baron Verek Mudgrin | Boss | 3 | 162 |
 | The bath attendant | Quest giver | 4 | 161 |
@@ -71,6 +72,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | The mother | Quest giver | 1 | 52 |
 | The man at the forge | Antagonist | 3 | 48 |
 | The weighing clerk | Quest giver | 1 | 37 |
+| A woman with a spoon | Quest giver | 1 | 5 |
 | The cook of the pipe kitchen | Quest giver | 0 | 0 |
 | The jeweller | Vendor | 0 | 0 |
 

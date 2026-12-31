@@ -4,8 +4,8 @@
 // The first fight is about where to stand. His breath marks three fifths of the floor, and a second white line on his ribs says the
 // other two fifths are next, so the safe place is the wrong place to stay. Ribs of brass give shade until they glow. He has to draw a
 // breath to do it, and the grate opens when he does: open a cold vent and stand so that he draws across it, and the grate shuts on the
-// cold with the hook in it. Then haul. Three hauls and the cradle comes out. Hitting his hide does very nearly nothing.
-// flags.hf: his door is open · flags.hftalk: they have talked · flags.cradle: the glass is out of him (the second fight starts from here)
+// cold with the hook in it. Then haul. Four hauls and the cradle comes out. Hitting his hide does very nearly nothing.
+// flags.hf: his door is open · flags.hftalk: they have talked · flags.cradle: the glass is out of him (the second fight starts from here) · flags.still: he has stopped (the ending starts from here)
 const HRT={on:0,ph:0,t:0,st:0,c:2,win:0,pull:0,damp:[0,0,0],spent:[0,0,0],rib:[0,0,0,0],loose:[0,0,0],flinch:0,told:{},v:{},to:{}};
 const HRTX=20,HRTY=12,HRW=41,HRH=27,HRR=[[14,15],[17,18],[23,18],[26,15]],HRV=[[12,14],[20,16],[28,14]],HRL=[[15,19],[22,20],[27,18]],HRLO=[[10,20],[18,20],[30,19]],HREXIT=[29,12];
 const hrtOn=()=>avOn('heartfall'),hrtMon=()=>mons.find(m=>m.k==='rauthf'&&!m.dead),hrtOnce=(k,f)=>{if(HRT.told[k])return;HRT.told[k]=1;f()};
@@ -83,7 +83,7 @@ function hrtLoad(){Object.assign(HRT,{on:0,ph:0,t:0,st:0,win:0,pull:0,damp:[0,0,
  const p=HRT.p={kind:'hfrauth',img:HRPX,x:TX(20),y:FY(11),tx:20,ty:12,fy:11.2,ph:0,pid:'hfrauth',solid:0,draw:hrtDraw};props.push(p);
  c6Cold('heartfall',[[20,13,54,10,210,[1,.46,.2]],[20,18,120,0,190,[.4,.44,.56]],[14,8,30,20,80,[.26,.24,.24]],[6,14,50,0,170,[.4,.28,.3]],[34,14,50,0,170,[.4,.28,.3]],[14,22,60,0,180,[.36,.3,.36]],[26,22,60,0,180,[.36,.3,.36]],[27,12,30,10,90,[.4,.4,.46]]]);
  hrtLater();if(state==='title')return;if(flags.c11end){hrtSet({low:1,hy:.2,heat:.25});return}
- if(!flags.hftalk)later(.6,hrtCome);else later(.9,()=>hrtOn()&&!HRT.on&&(flags.cradle?hrtTwo():hrtBack()))}
+ if(!flags.hftalk)later(.6,hrtCome);else later(.9,()=>hrtOn()&&!HRT.on&&(flags.still?hrtStill():flags.cradle?hrtTwo():hrtBack()))}
 const hrtN=(x,y)=>{P.x=x;P.y=y;P.face=1;P._ax='v';P._fy=-1;travel=null;let i=0;for(const h of party)if(h!==P){const s=freeNear(x+(i++?-2:2),y+1);if(s){h.x=s[0];h.y=s[1]}}fov()};
 {const f=pxNeeds;pxNeeds=function(id){const s=f(id);if(id==='heartfall'){s.add('rauth');s.add('sitters')}if(id==='embaths')s.add('rauth');return s}}
 {const f=loadMap;loadMap=function(id){JX.hold=0;return f.apply(this,arguments)}}

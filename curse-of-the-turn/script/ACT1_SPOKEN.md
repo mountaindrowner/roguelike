@@ -1756,7 +1756,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *You are waist-deep before anyone can stop you.*
 - *The first one comes apart in your arms. Willow strips. Old wool. A little tin whale sewn inside a collar.*
 - *Willow and wool. Nobody is in it.*
-- **?**: There are five more.
+- *There are five more.*
 - **Inch**: Come out of the water. There's a stove.
 - *You see the children first. Half a dozen little bodies drifting face down in the flooded schoolyard.*
 - **Inch**: Wait.
@@ -3221,6 +3221,237 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Not yet. Let him expect me.
 - **Inch**: Oh. Oh, that's SNEAKY.
 - *You take your seal out of the bridge, and put it in your pocket.*
+
+`90zz_i_bellow.js:114 talk`
+
+- **?**: Not now. {Math.ceil(BW.left)}.
+  - or: It shivers before it goes. Rings, if it's far off. When it goes to LACE, I put my spoon down.
+- ▸ *He says:* And the number?
+- ▸ *He says:* Is it good soup?
+- ▸ *He says:* I'll mind mine
+- **?**: How long we've got. I've been wrong once. That's why the stove's new.
+- **?**: I've never noticed.
+
+`90zz_i_bellow.js:115`
+
+- **?**: He used to make somebody else carry it. Whatever it is. Now he does it lying down, and we get the rest.
+- **?**: I can do a guy rope in my sleep. I did, Tuesday.
+- **?**: I sleep in the end bunk. I don't turn over.
+- **?**: Nine moves. I've unpacked once.
+- **?**: The drake's hungry, that's all. It isn't personal. It ate a shovel.
+- **?**: You smell of baths.
+
+`90zz_i_bellow.js:116 talk`
+
+- **?**: I've been up. I sat outside his door a day and a night.
+- ▸ *He says:* Did he come out?
+- ▸ *He says:* Good
+- **?**: I heard him mending something.
+- **?**: They put the houses on SKATES.
+- ▸ *He says:* Do you like it?
+- ▸ *He says:* Mind the crack
+- **?**: I'd want a wall behind me. But I'd want it to come along.
+
+`90zz_i_bellow.js:118 bwFore`
+
+- **?**: It's a lunge and then it's another lunge. Everybody dodges the first.
+- ▸ *He says:* And the second?
+- ▸ *He says:* Any weakness?
+- ▸ *He says:* I'll be back
+- **?**: It goes for where you dodged TO. White line down the ribs. When you see that, don't be where you are.
+- **?**: Those vents with lids on have gone cold. They suck. Open one, fetch it over the top, and it can't get its breath.
+- **?**: Well. That's a lot of stew.
+  - or: It'll be back when it's hungry. So will we.
+- **?**: Take a hook. A falling cage can tear a climber in half. This'll pull a hot brass fitting free, and nobody has to put a hand on it.
+- ▸ *He says:* Which way up?
+- ▸ *He says:* Thank you
+- **?**: Path's long and you can see. Slide's short and you can't.
+
+`90zz_i_bellow.js:141 bwEat`
+
+- *The huts stand on runners.*
+- *A woman lifts a spoonful of soup, and looks at the top of it.*
+- **A woman with a spoon**: Nine.
+- *Everybody has lifted their bowl. You are the only one who has spilled anything.*
+- **The forewoman of the Bellows**: Nine times in thirteen days. He braces himself, up there, and it opens down here.
+- **The forewoman of the Bellows**: That's my bunks, over that crack.
+- **The forewoman of the Bellows**: And that's my hooks, that'd shift them. On the sled. With THAT.
+- **Inch**: I've got a really good feeling about staying here.
+
+`90zz_i_bellow.js:179 bwFight`
+
+- **Inch** *(a note on screen)*: Wide and slow, first. Then it aims at where you went!
+
+`90zz_i_bellow.js:187 bwCross`
+
+- **Inch** *(a note on screen)*: It's swallowed the cold! Stand there and let it TRY!
+
+`90zz_i_bellow.js:213 resolveTele`
+
+- **Inch** *(a note on screen)*: White line! It's after the square you're ON. Move AGAIN!
+
+`90zz_i_bellow.js:218 hurtMon`
+
+- **Inch** *(a note on screen)*: It wants to go! Let it, if you like. Or don't.
+
+`90zz_j_crown.js:69 cwnGust`
+
+- **Inch** *(a note on screen)*: The rags are up! Get BEHIND something!
+
+`90zz_j_crown.js:82 cwnLook`
+
+- *The smoke blows apart.*
+- *A great many chairs. Nobody down there is moving, and one of them is breathing.*
+
+`90zz_j_crown.js:85 talk`
+
+- **A furnace beetle**: It has gone back for another one.
+- **A furnace beetle**: It has one rivet. It holds it up.
+- ▸ *He says:* Take the rivet
+- ▸ *He says:* Leave it
+- **A furnace beetle**: It seems relieved.
+
+`90zz_j_crown.js:88 cwnFall`
+
+- **Inch** *(a note on screen)*: The beetles have all gone off to one side. I'd go where the BEETLES went!
+
+`90zz_j_crown.js:113 cwnFork`
+
+- *One pipe in, two out. The one to the baths is still wet.*
+- ▸ *He says:* Turn it to the slide
+- ▸ *He says:* Leave it
+- *It creeps back the moment you let go.*
+- ▸ *He says:* narr
+- ▸ *He says:* Wedge it with the rivet
+- ▸ *He says:* Hold it there and think
+- ▸ *He says:* Let go of it
+- *You can't stand here all day. Something small and iron would do it for you.*
+- ▸ *He says:* Go and look
+
+`90zz_j_crown.js:122 cwnKnock`
+
+- *The iron is as warm as a teapot.*
+
+`90zz_k_heart.js:109 hrtCome`
+
+- *A hundred chairs, round a bowl of black glass. There is somebody in all of them.*
+- *Some have cushions. Someone has put spectacles on a child.*
+- *It is hard to say how big he is.*
+- *Then he moves a wing, and there is a house behind it.*
+- *You know the broken tooth. You know the glass behind the grate, too. It belongs to a town.*
+- ▸ *He says:* You said four.
+- **The eye over the tower**: You were the fourth through the door.
+- ▸ *He says:* Were you there?
+- **The eye over the tower**: The other three looked up.
+- ▸ *He says:* Why the chairs?
+- **The eye over the tower**: They were standing when I found them.
+- ▸ *He says:* Who does the mending?
+- *He folds one claw out of sight.*
+- ▸ *He says:* About your offer.
+- **The eye over the tower**: You used a knee. I have provided a better surface.
+  - or: You took your hand away. Have you reconsidered?
+- ▸ *He says:* Put your hand in it
+- ▸ *He says:* Put the hook in it
+- **Inch**: NOT the HAND! You've got a HOOK! That is what the HOOK is FOR!
+- ▸ *He says:* Put the hook in it
+- *You put the iron end of the hook in the hollow.*
+- ▸ *He says:* Hold on
+
+`90zz_k_heart.js:119 hrtGrip`
+
+- *He closes his fist on it. You pull.*
+- *Something in his chest comes half an inch out of its socket.*
+- *Every chair in the bowl rattles.*
+- *Then the furnace goes white.*
+
+`90zz_k_heart.js:123 hrtBack`
+
+- **The eye over the tower**: Again? You could have sat down.
+
+`90zz_k_heart.js:135 hrtFight`
+
+- **Inch** *(a note on screen)*: The hook's stuck till that grate shuts! Make it SHUT!
+
+`90zz_k_heart.js:137 hrtShut`
+
+- **Inch** *(a note on screen)*: It's SHUTTING! Get up there and HAUL!
+
+`90zz_k_heart.js:142 hrtAi`
+
+- **Inch** *(a note on screen)*: AGAIN! The bit that was safe ISN'T! Go where he's just been!
+- **Inch** *(a note on screen)*: Cold vents! Open one, and stand so he breathes ACROSS it! Or get behind a rib!
+
+`90zz_k_heart.js:152 resolveTele`
+
+- **Inch** *(a note on screen)*: That rib's GLOWING. It won't hide you now!
+
+`90zz_k_heart.js:161 hurtMon`
+
+- **Inch** *(a note on screen)*: That's just HIDE! There's plenty more HIDE! The HOOK!
+
+`90zz_l_pulse.js:21 hrtFree`
+
+- *The whole cradle comes out at once, jaws and all, and you sit down with it in your lap.*
+- *Tumbledown's hour. It is still running.*
+
+`90zz_l_pulse.js:24 hrtDown`
+
+- *Then a breath, a very long way up. You have heard it before. On the quay. Under the mountain.*
+- **The eye over the tower**: West.
+- *He sends it west. Outside, an empty slide goes off like a cannon.*
+- *So it comes down on him.*
+- **The eye over the tower**: Oh, no. Not kneeling.
+
+`90zz_l_pulse.js:26 hrtStart2`
+
+- **Inch** *(a note on screen)*: It's not him doing that! Get that thing OUT of him! Pins, hinge, chain, ANYTHING!
+
+`90zz_l_pulse.js:33 hrtAi2`
+
+- **Inch** *(a note on screen)*: They hit where the RED is! Work on a different one! Keep MOVING!
+- **Inch** *(a note on screen)*: ALL of it! Get behind a rib! The blue bits!
+
+`90zz_l_pulse.js:52 hrtOut`
+
+- **Inch** *(a note on screen)*: He's still going for the HOOK!
+
+`90zz_l_pulse.js:66 hrtStill`
+
+- *He lies still.*
+- *You wait. You are counting, and nobody has told you to.*
+- *Under the iron, something small knocks. Once, not very well.*
+- *Then nothing, for a long time.*
+- *Then two more.*
+- **Inch**: Is that his? Has he got his OWN one?
+- *He has. Nobody had needed it to do anything.*
+- **The eye over the tower**: He used to make me kneel.
+- ▸ *He says:* Is that why you swallowed the Heart?
+- **The eye over the tower**: For the second turn.
+- *He looks down at his chest.*
+- **The eye over the tower**: I liked having two.
+- ▸ *He says:* And the men on the quay?
+- ▸ *He says:* Pick up the collar
+
+`90zz_l_pulse.js:68 hrtCollar`
+
+- *It is lighter than you expected. There is a row of scratches under the lip.*
+- ▸ *He says:* You could have asked us for the stone.
+- **The eye over the tower**: I could have eaten you, and kept it.
+
+`90zz_l_pulse.js:73 hrtRoll`
+
+- *He rolls onto his other side. There is a rack of umbrellas under him.*
+- *You hold up the piece of letter. There is a drawing on the back.*
+- **The eye over the tower**: Which one's me?
+- ▸ *He says:* The one with the hat.
+- *A curl of smoke climbs out of the broken tooth.*
+- ▸ *He says:* Where is the man who wore the badge?
+- **The eye over the tower**: Third one. Behind the umbrellas.
+
+`90zz_l_pulse.js:75 hrtEnd`
+
+- *His coat is buttoned wrong. One hand is over the lock of a leather case.*
+- *His is the only chair that faces the door.*
 
 `95_input.js:48 catchWisp`
 
