@@ -1,6 +1,6 @@
 // node c12_supper_scenes.js seat|turn|stew|table [wxh] : one scene, a picture of every box; says if a picture and a box overlap or a button is off the screen
 const H=require('./H.js'),{B,AT,at,kit}=require('./c12_supper_lib.js'),[,,sc,vp='1280x720',only]=process.argv,[W,Ht]=vp.split('x').map(Number);
 const S={seat:['homed',9,'clockroom','start',"sppSeat()"],turn:['reset',18.6,'town','well',"sppTurn()"],stew:['mark',19.4,'town','well',"sppStew()"],table:['stew',20.4,'inn','start',"sppTable()"]}[sc];
-H.run('c12sc_'+sc+'_'+W+(process.env.GX?'gx':''),async h=>{const K=kit(h);await h.start(B+AT[S[0]]+'flags.sppIn=1;'+at(S[1]),S[2],S[3]);await h.sleep(800);await h.ev(s=>{if(!cutscene)eval(s)},S[4]);let n=0;
+H.run('c12sc_'+sc+'_'+W+(process.env.GX?'gx':''),async h=>{const K=kit(h);await h.start(B+AT[S[0]]+'flags.sppIn=1;'+at(S[1]),S[2],S[3]);await h.sleep(800);if(process.env.TURN)await h.ev(n=>{for(let i=0;i<n;i++)trnGo(1)},+process.env.TURN);await h.ev(s=>{if(!cutscene)eval(s)},S[4]);let n=0;
  for(let i=0;i<24;i++){await h.wait(()=>!!dlg||!!SPP.file||!cutscene,130);await h.sleep(i?1500:2600);if(await h.ev(()=>!!SPP.file)){await h.shot('file');await K.file(12,900);h.log('filed',await h.ev(()=>flags.file));continue}if(await h.ev(()=>!cutscene))break;await h.shot((n<10?'0':'')+n++);h.log(await K.step('I did'))}
  await h.sleep(1500);await h.shot('end');h.log(await K.st())},{max:100000,ctx:{viewport:{width:W,height:Ht},...(W<900?{isMobile:true,hasTouch:true,deviceScaleFactor:2}:{})}});
