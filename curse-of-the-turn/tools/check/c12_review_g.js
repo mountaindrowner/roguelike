@@ -1,0 +1,2 @@
+const R=require('./c12_review_lib.js');
+R.go('rvg',{from:'r1_end',max:60},async h=>{h.L(await h.ev(()=>JSON.stringify(Object.keys(QUESTS).map(k=>[k,qs[k],QUESTS[k].st.length-1]).filter(a=>a[1]>a[2]))));await h.ev(()=>{for(const k in QUESTS)if(qs[k]>QUESTS[k].st.length-1)qs[k]=QUESTS[k].st.length-1});await h.key('j',900);await h.shot('journal');const s=await h.p.$('details summary');if(s){await s.click();await h.zz(300);await h.shot('sofar')}await h.key('Escape');await h.key('m',900);await h.shot('map');await h.key('Escape');await h.key('i',900);await h.shot('bag')});

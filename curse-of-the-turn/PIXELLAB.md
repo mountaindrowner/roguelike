@@ -157,3 +157,7 @@ Nineteen people for Emberstead were made here by `tools/standins.py`, from the f
 ## C11: stand-ins, not PixelLab (31 Dec 2026)
 
 Made here, to be made for real when the generations renew: the people of the Bellows (the forewoman, the woman with the spoon, the towers, in `CAST` in `tools/standins.py`), and three from `tools/beasts.py`: the scarred drake (`drake`), the hundred seated stone people (`sitters`), and Rauth at his real size (`rauth`), which is cut into seven layers so that jaw, claws, wings and neck can move. A replacement for Rauth needs the same seven layers.
+
+## C12: a stand-in, not PixelLab (31 Dec 2026)
+
+**Orris** (`orris` in `tools/standins.py`): grey hair, a long bottle-green coat with every button one hole out, a leather case with a torn strap. To be made for real when the generations renew, seated and standing; the seated stone one in Heartfall is cut from the same figure by the game. Everybody else in the chapter had a figure already.

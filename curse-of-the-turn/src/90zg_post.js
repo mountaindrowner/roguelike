@@ -158,7 +158,7 @@ MAPS.town.spawns.well=[19,12];MAPS.town.nolane=[...(MAPS.town.nolane||[]),'well'
   FL.well.d=function(o){return flags.winDoor?'Dry, and warm for three rungs. There is a chalk mark on the door.':d.call(this,o)}}
 // home again: whoever is at the well says so
 {const f=loadMap;loadMap=function(id,at){const from=cur&&cur.id,r=f.apply(this,arguments);if(id==='town'&&at==='well'&&from==='sorting'&&state==='play'&&flags.winDoor){turnTo(P,0,1);c6Snd.latch();
-   later(.9,()=>{if(!c6On('town')||dlg||combat)return;const n=flags.winHome=(flags.winHome||0)+1;if(flags.sockSaid||!flags.sock)cartBark('nettle','Shut that. You\'re letting the north in.',4.5);if(n%3===1)later(2.4,()=>{if(c6On('town')&&!dlg)cartBark('tess','The marks match. I look when I wind.',4.5)})})}return r}}
+   later(.9,()=>{if(!c6On('town')||dlg||combat)return;const n=flags.winHome=(flags.winHome||0)+1;if(flags.lifted&&!flags.reset)return;if(flags.sockSaid||!flags.sock)cartBark('nettle','Shut that. You\'re letting the north in.',4.5);if(n%3===1)later(2.4,()=>{if(c6On('town')&&!dlg)cartBark('tess','The marks match. I look when I wind.',4.5)})})}return r}}
 // after the sock
 {const n=NPCS.find(n=>n.id==='nettle'),L=[n,NPCS.find(n=>n.id==='lwnell')].filter(Boolean);for(const q of L){const t=q.talk;q.talk=function(){if(flags.sock&&!flags.sockSaid)return{start:'a',a:{who:'nettle',t:'Did it fit?',o:[['It had biscuit in it.','b']]},b:{who:'nettle',t:'That was packing.',do:()=>{flags.sockSaid=1}}};return t.apply(this,arguments)}}}
 

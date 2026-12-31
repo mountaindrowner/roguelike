@@ -1,0 +1,2 @@
+const R=require('./c12_review_lib.js');
+R.go('rvq',{js:R.C11,max:60,touch:1,vp:[390,844],dpr:1},async h=>{const c=()=>h.ev(()=>JSON.stringify({P:[P.x,P.y],cam:typeof cam!=='undefined'?cam:0,c6:C6.cam,look:typeof LOOK!=='undefined'?LOOK:0,scr:typeof scr==='function'?scr(P):0}));h.L(await c());for(const t of [[24,20],[29,17],[31,14],[29,11]]){await h.walk(...t,8);h.L(await c());await h.shot('a')}await h.zz(3000);h.L(await c());await h.shot('b')});

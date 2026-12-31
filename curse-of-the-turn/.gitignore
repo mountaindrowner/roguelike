@@ -7,3 +7,4 @@ tools/package.json
 tools/package-lock.json
 tools/__pycache__/
 tools/check/log/
+tools/check/ck/

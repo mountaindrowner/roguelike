@@ -1,0 +1,8 @@
+// what happens to a player who took a turn back, and plays on
+const R=require('./c12_review_lib.js');const w=process.argv[2];
+const M={
+ orris:['u_case',async h=>{await h.ev(()=>{inv.stones=1});h.L(await h.S());for(const k of ['Space','Space','Space'])await h.key(k,900);await h.ev(()=>0);h.L('no snap after load?');}],
+ orris2:[R.C11,async h=>{await h.prop('hfthird','Wake');await h.read(['Or I could'],{ms:40,end:9,until:()=>flags.csePetal&&!cutscene&&!dlg});for(let i=0;i<60&&!await h.ev(()=>!!cutscene);i++){await h.key('Space',500);if(await h.ev(()=>!!dlg))await h.read([],{ms:40})}await h.read([],{ms:40,end:14,until:()=>flags.case&&!cutscene&&!dlg});await h.free();await h.key('u',1500);h.L('after U',await h.S());for(let i=0;i<6;i++){await h.key('Space',800);h.L(await h.S())}h.L(await h.look());await h.read([],{ms:40,end:8,until:()=>flags.case&&!cutscene&&!dlg});h.L(await h.S());await h.shot('again')}],
+ mark:['r1_reset',async h=>{await h.walk(38,19,12);await h.person('sppgirl',['Sit with'],{ms:30,until:()=>!!cutscene});await h.read([],{ms:30,end:12,until:()=>flags.mark&&!cutscene});await h.free(15);await h.zz(400);await h.key('u',1200);h.L('after U',await h.S());await h.person('sppgirl',['Sit with'],{ms:60,end:4});h.L('girl',await h.S());await h.person('sppnell',['Sit down'],{ms:60,end:4});h.L('nell',await h.S());
+   const g=await h.spotP({kind:'spprim'}).catch(()=>null);h.L('rim',g);await h.walk(20,13,14);h.L(await h.S(),await h.look());await h.zz(25000);await h.drain();h.L('later',await h.S(),await h.look());await h.shot('well');await h.person('sppnell',['Sit down'],{ms:60,end:4});h.L('nell',await h.S())}]};
+R.go('rvf_'+w,M[w][0]===R.C11?{js:R.C11,max:115}:{from:M[w][0],max:112},M[w][1]);

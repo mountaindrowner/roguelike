@@ -59,4 +59,4 @@ function tutCatchUp(){if(flags.knot_seen===1&&flags.cellar_done&&!WND)later(1.6,
   R.legend.H={};R.legend.M={};R.spawns.mill=[37,21];
   R.bld=[{s:MILLBIG,m3:'windmill',x:30,y:19,w:3,dep:3,n:'The Windmill',door:{say:'The mill door is barred from inside. The sails turn anyway: the wind keeps no turns at all.'},ov:b=>{if(C3.active&&b.m3M)return;if(b.hub){ctx.save();ctx.translate(b.hub[0],b.hub[1]);ctx.scale(1.3,1.3);millSailsBig(ctx,0,0,mlA);ctx.restore()}else millSailsBig(ctx,b.px,b.py-109,mlA)}},
    {s:MHOUSE,m3:'mhouse',x:37,y:20,w:7,dep:4,lit:1,n:'The Miller\'s House',door:{to:'millhouse',at:'start'}}];
-  const I=MAPS.inn,fv=I&&I.firstVisit;if(I)I.firstVisit=function(){fv&&fv.call(this);later(1.6,()=>tockTip('Marigold can train you here: jobs and loadout. Press K to see yours.',9))}})();
+  const I=MAPS.inn,fv=I&&I.firstVisit;if(I)I.firstVisit=function(){fv&&fv.call(this);later(1.6,()=>flags.homed&&!flags.c12end||tockTip('Marigold can train you here: jobs and loadout. Press K to see yours.',9))}})();

@@ -20,7 +20,7 @@ None. The first keep fight and the first Lantern Night (31 entries in `src/72_qu
 
 ## 4. Speakers
 
-Speaker ids in the code with no entry in `script/people.json`: `?`, `crbt*`, `ferrymoor`, `hero`, `jncdrv`, `jncdrw`, `jncw0`.
+Speaker ids in the code with no entry in `script/people.json`: `?`, `crbt*`, `ferrymoor`, `hero`, `spporw`.
 
 Speaker ids the game would not find a voice for, though the roster gives them one: none. (The game's list of who has which voice is made from the roster by `tools/voice.py build`.)
 

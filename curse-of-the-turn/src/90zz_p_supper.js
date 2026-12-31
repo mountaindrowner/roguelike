@@ -204,6 +204,7 @@ function sppSat(g,k,x,y,f,t,o){const K=pxGet(k),im=K&&K.idle&&K.idle.se;if(!im)r
    const W=w+4,H=h+6,m=g.getImageData(0,0,W,H),d=m.data,s=new Uint8ClampedArray(d),a=(x,y)=>x<0||y<0||x>=W||y>=H?0:s[(y*W+x)*4+3]>127;const L=o.lx>0?1:-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=(y*W+x)*4;if(d[p+3]<128){d[p+3]=0;continue}d[p+3]=255;const u=L>0?x/W:1-x/W,q=(SPQ.by[(y&3)*4+(x&3)]/16-.47)*.3;let v=Math.round(Math.max(0,u*1.15-.06)*(1-Math.max(0,y/H-.55)*.9)*(o.far?.45:1)*6+q)/6;let e=0;for(let n=1;n<3;n++)if(!a(x+L*n,y)){e=3-n;break}if(!e&&!a(x,y-1)&&u>.4)e=1;const lum=s[p]+s[p+1]+s[p+2];
      d[p]=Math.min(255,s[p]*(.62+v*.84));d[p+1]=Math.min(255,s[p+1]*(.58+v*.6));d[p+2]=Math.min(255,s[p+2]*(.72+v*.24));if(e&&u>.3&&!(o.far&&e<2)){const z=e>1?1:.5;d[p]=Math.min(255,d[p]+(lum<90?120:92)*z);d[p+1]=Math.min(255,d[p+1]+(lum<90?74:58)*z);d[p+2]=Math.min(255,d[p+2]+20*z)}}g.putImageData(m,0,0)});
   g.drawImage(cv,Math.round(x-w/2-2),Math.round(y-h-4+(i.fp||0)))}
+const b3H=c=>'rgb('+c.map(v=>v|0)+')',sppGlowN=(g,x,y,r,k)=>{const q=g.createRadialGradient(x,y,1,x,y,r);q.addColorStop(0,'rgba(255,196,96,'+.5*k+')');q.addColorStop(1,'rgba(255,170,70,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2);g.restore()};
 const sppWellP=(R,t,g)=>{const W=SPQ.w,H=SPQ.h,X=SPQ.x,Y=SPQ.y;g.imageSmoothingEnabled=false;
   g.drawImage(sppLayer('dusk',g=>{sppDuskSky(g);const E=sppLayer('duskE',()=>{}),e=E.getContext('2d'),put=(f,o)=>{const c=sppLayer('duskT',()=>{}),q=c.getContext('2d');q.clearRect(0,0,W,H);f(q);sppLight(q,o);g.drawImage(c,0,0)},house={amb:[.4,.36,.54],r:112,k:.6,back:.5,win:[]};
    put(q=>sppGround(q),{near:104,r:92,ky:1.5,k:.9,far:88,win:[[186,88,34,15,.85,-.9],[8,86,26,12,.7,.6],[36,82,24,9,.28]]});
@@ -213,6 +214,8 @@ const sppWellP=(R,t,g)=>{const W=SPQ.w,H=SPQ.h,X=SPQ.x,Y=SPQ.y;g.imageSmoothingE
    // the shadow it throws, away from its own lamp
    g.fillStyle='rgba(14,12,26,.55)';for(let y=0;y<9;y++)g.fillRect(X-58+y*1.4,Y+25+y-3,116-y*2.8,1);
    put(q=>sppWell(q,0),{r:60,k:.8});put(q=>sppWell(q,1),{r:74,k:.95,back:.3});put(q=>sppWell(q,2),{r:66,ky:2.6,k:.8,near:112})}),0,0);
+  // the later he is the less is left of the sunset: everything but what the lamps reach
+  {const n=clamp((sppDay()/60-19)/2.4,.12,1);if(sppDay()>=1080||sppDay()<360){const q=g.createRadialGradient(X,58,14,X,58,118);q.addColorStop(0,'#ffffff');q.addColorStop(.42,b3H(b3mix([255,255,255],[176,160,190],n)));q.addColorStop(1,b3H(b3mix([255,255,255],[66,72,128],n)));g.save();g.globalCompositeOperation='multiply';g.fillStyle=q;g.fillRect(0,0,W,H);g.restore();for(const[a,b]of[[8,67],[186,70],[208,70]])sppGlowN(g,a,b,16,n)}}
   // smoke, and the light going round behind the houses
   for(let i=0;i<10;i++){const u=(t*.055+i/10)%1,x=202+u*12+Math.sin(u*7+i*2)*2.2,y=11-u*20,r=1+u*3.4;g.fillStyle=u<.25?'rgba(196,150,150,.5)':u<.6?'rgba(140,112,140,.4)':'rgba(96,84,124,.28)';g.fillRect(Math.round(x-r),Math.round(y-r*.6),Math.round(r*2),Math.max(1,Math.round(r*1.2)));g.fillRect(Math.round(x-r*.6),Math.round(y-r),Math.round(r*1.2),Math.round(r*2))}
   {const u=(t*.012+.16)%1,x=Math.round(56+u*112),y=70;if(x>58&&(x<73||x>93)&&(x<151||x>159)){g.fillStyle='#241a30';g.fillRect(x-2,y-9,4,3);g.fillRect(x-1,y-6,3,5);g.fillRect(x-1,y-1,1,2);g.fillRect(x+1,y-1+(Math.floor(t*4)%2),1,2);g.fillStyle='#ffd070';g.fillRect(x+3,y-5,2,2);g.fillStyle='#fff6d0';g.fillRect(x+3,y-5,1,1);sppGlow(g,x+4,y-4,9,'255,190,96',.55)}}
@@ -415,7 +418,7 @@ function sppGirlPut(){let n=sfN('sppgirl');if(!n){n=placeNpc(NPCS.find(q=>q.id==
 
 // ---------- every frame ----------
 const SPLNK=[28.2,27,25,23,21,20.3];
-function sppFrame(dt){{const v=C6.img&&SPP.own===C6.img?'hidden':'',e=$('toasts');if(e.style.visibility!==v)e.style.visibility=v}/* nothing is announced over a picture */if(SPP.file)sppFileF(dt);if(SPP.an){const f=SPP.an;if(f(dt)&&SPP.an===f)SPP.an=null}
+function sppFrame(dt){{const v=C6.img&&(SPP.own===C6.img||dlg&&cseOn())?'hidden':'',e=$('toasts');if(e.style.visibility!==v)e.style.visibility=v}/* nothing is announced over a picture */if(SPP.file)sppFileF(dt);if(SPP.an){const f=SPP.an;if(f(dt)&&SPP.an===f)SPP.an=null}
   if(!sppOn('town')||!sppHome())return;
   // Orris has come up behind him, and does not stop: he knows where the table is
   if(SPP.orr&&!cutscene){SPP.orr=0;const D=NPCS.find(n=>n.id==='spporw'),w=[[18,12],[19,13],[20,13],[18,13]].find(a=>!heroAt(a[0],a[1])&&!npcs.some(n=>!n.gone&&n.x===a[0]&&n.y===a[1]));if(D&&w&&!flags.stew){const n=placeNpc(D);n.x=n.rx=w[0];n.y=n.ry=w[1];n._go=1;turnTo(n,-1,0);later(.9,()=>{if(!sppOn('town'))return;cartBark('spporw','I\'ll want a table. A long one.',4);sfGo('spporw',sppPath(w,[10,13]),2.6,()=>{n.gone=true;if(Math.hypot(P.x-10,P.y-13)<10)tone(170,.12,'sine',.04,130)})})}}
@@ -451,7 +454,7 @@ function sppSee(d,o){c6Show(d,o);if(sppTall()&&C6.img){C6.img.style.top='9%';C6.
 function sppGrow(vh){const c=C6.img;if(!c)return;c.style.transition='height 1.4s ease-in-out,opacity .4s';c.style.height='min('+(vh||(sppTall()?74:66))+'vh,'+Math.round(92*c.height/c.width)+'vw)'}
 const sppAsk=(who,node,after)=>openDlg({id:who,name:'',talk:()=>node},null,after);
 const sppPut1=(id,x,y,f,up)=>{let n=sfN(id);if(!n)n=placeNpc(NPCS.find(q=>q.id===id));n._sf=null;n._go=1;n.nudge=n.lift=0;n.x=n.rx=x;n.y=n.ry=y;turnTo(n,f,up||0);return n};
-const sppEnd=()=>{cutscene=null;C6.cam=null;SPP.an=null;SPP.file=null;c6Hide();sppFree();hud();questTick();renderQuestHud();autoSave()};
+const sppEnd=()=>{undoSnap=null;cutscene=null;C6.cam=null;SPP.an=null;SPP.file=null;c6Hide();sppFree();hud();questTick();renderQuestHud();autoSave()};
 const sppHero=(x,y,f,up)=>{P._sf=null;P.x=P.rx=x;P.y=P.ry=y;turnTo(P,f,up||0);for(const h of party.slice(1)){if(h.down)continue;const s=freeNear(x+1,y+1);if(s&&cheb(h.x,h.y,x,y)<2){h.x=h.rx=s[0];h.y=h.ry=s[1]}}fov()};
 const sppLip=o=>{SPP.L=sppLipNew(o);if(flags.file==='rough')SPP.L.sc=[[203,84,215,87],[201,92,212,94]]};
 // ---------- the stone, the collar, the slip, the three boxes ----------
@@ -555,7 +558,9 @@ function sppTable(){if(!sppOn('inn')||!flags.stew||flags.c12end||cutscene)return
      story([['narr','You turn to the little girl\'s testimony.'],['narr','The spoon catches the edge of the bowl. Your hand is shaking too hard to eat.',()=>{cl();for(const t of[.35,.8,1.1,1.7])later(t,()=>SPP.m===0&&C6.img&&cl())}],
       ['narr','Nell takes the page away from you, and sets it face down.',()=>{SPP.m=1;SPP.t1=T;later(.7,()=>noiseF(.3,.08,'highpass',2400,.6));later(1.9,()=>{tone(150,.08,'sine',.06,120)});later(2.5,()=>{if(SPP.m===1)SPP.m=2})}],['nettle','Finish that while it\'s warm.']],
       ()=>sppAsk('narr',{start:'a',a:{who:'narr',t:'...',do:()=>{SPP.m=2},o:[['Put a hand around the bowl','b']]},b:{who:'narr',t:'It is cold.',do:()=>{SPP.m=3;SPP.t1=T},o:[['Keep it there','c']]},c:{who:'narr',t:'She swaps it for hers.',do:()=>{SPP.m=4;SPP.t1=T;later(.6,()=>noiseF(1.1,.06,'bandpass',500,.8))},o:[['Eat',null]]}},()=>{sppGrow();later(3.6,sppClose)}))}))})}
-function sppClose(){if(!sppOn('inn'))return;c7Black(()=>{c6Hide();C6.cam=null},()=>{flags.c12end=1;const jl=()=>party.reduce((a,h)=>a+Object.values(h.jobs||{}).reduce((b,j)=>b+(j.lv||0),0)+(h.lv||0),0),j0=jl();shareXP(120);const up=jl()>j0;const s=sppDay();if(s<22*60&&s>=18*60)sppTo(22*60);fov();sppEnd();const say=()=>{if(modal)later(.6,say);else if(state==='play')bigText('SUPPER, EVENTUALLY','#ffd08a','The road opens')};later(up?5:.1,say)})}
+function sppClose(){if(!sppOn('inn'))return;c7Black(()=>{c6Hide();C6.cam=null},()=>{flags.c12end=1;const s=sppDay();if(s<22*60&&s>=18*60)sppTo(22*60);fov();sppEnd();const say=()=>{if(modal)later(.6,say);else if(state==='play')bigText('SUPPER, EVENTUALLY','#ffd08a','The road opens')};later(.1,say)})}
+// what the day was worth is counted up outside, afterwards. Not at the table
+{const f=loadMap;loadMap=function(id){const r=f.apply(this,arguments);if(id!=='inn'&&state==='play'&&flags&&flags.c12end&&!flags.sppPaid){flags.sppPaid=1;later(2,()=>shareXP(120))}return r}}
 
 // ================= what it says when you look =================
 const sppFL=(k,f)=>{const o=FL[k];if(!o)return;const d=o.d;o.d=function(q){const r=sppHome()&&f(q);return r||(typeof d==='function'?d.call(this,q):d)}};

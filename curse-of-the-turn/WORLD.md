@@ -227,7 +227,7 @@ Pine forest and snow under a fog that hasn't lifted in a hundred years. *(Chapte
 - **People:** almost none. There's a frozen monastery, Still villages, and wolves.
 - **Under the curse:** the morning mist never burned off, because the sun never reached it. Nobody has come here in a hundred years, so very little has acted, and the land is almost completely Still.
 - **Its shard:** somewhere in **the Frostbell Monastery**, where the monks went Still mid-prayer.
-- **Places:** *Hushpine Forest*, *the Frostbell Monastery*, *Rimehollow* (a Still village), *the Wolfgate*.
+- **Places:** *Hushpine Forest*, *the Frostbell Monastery*, *Rimehollow* (a Still village), *the Wolfgate*, and under it *the Old Junction*: a frozen freight station with an inspection lift that never stops. The ore line from the Bellows runs in at the bottom; the lift comes up through the ice by the monastery's dispatch room. Since C12 it stops for people, one tooth to every beat of the Heart.
 - **Dangers:** wolves, cold, the fog itself.
 
 ### XII · The Ashfall

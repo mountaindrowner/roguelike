@@ -1,0 +1,2 @@
+const H=require('./H.js'),{B}=require('./c12_lib.js');
+H.run('c12sit',async h=>{await h.start(B,'heartfall',[28,12]);await h.sleep(900);await h.p.screenshot({path:'cam/sit0.png'});await h.ev(()=>{turnTo(P,-1,1);P.sat=1});await h.sleep(500);await h.p.screenshot({path:'cam/sit1.png'});h.log(await h.ev(()=>JSON.stringify([P.x,P.y,w2s(TX(P.x),FY(P.y)),cw])))},{ctx:{viewport:{width:1280,height:720},deviceScaleFactor:2}});

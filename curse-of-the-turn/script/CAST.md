@@ -8,7 +8,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 | Who | Part | Voiced | Voice | Lines | Characters | Where | Note |
 |---|---|---|---|---:|---:|---|---|
-| The narrator | Narration | yes | `narr` (chosen) | 535 | 31758 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
+| The narrator | Narration | yes | `narr` (chosen) | 535 | 31764 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
 | Nell | Main | yes | `nell` (chosen) | 72 | 3752 | hall, town, rowcross, nellhouse |  |
 | Linn | Main | yes | **none yet** | 20 | 898 | frostbell, landing | The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself. |
@@ -42,14 +42,14 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The girl on the step | Quest giver | text (a child) |  | 26 | 919 | town | The watchman's daughter. ElevenLabs will not make a child's voice, so she stays text. |
 | Tess Ratchet | Quest giver | yes | **none yet** | 22 | 1000 | town, clockroom |  |
 | The watchman | Quest giver | yes | `watchman` (chosen) | 20 | 860 | town |  |
+| Snout | Quest giver | yes | `snout` (chosen) | 15 | 1144 | town |  |
 | The driver | Quest giver | yes | `driver` (chosen) | 14 | 552 |  |  |
-| Snout | Quest giver | yes | `snout` (chosen) | 13 | 1036 | town |  |
 | Old Dunnet | Quest giver | yes | **none yet** | 13 | 510 | millfloor |  |
 | The packet's master | Quest giver | yes | **none yet** | 12 | 429 | landing, packet | Sells a passage for work. Few words. |
 | The sergeant | Quest giver | yes | **none yet** | 10 | 342 |  | The toll store. Decides whether the stew is shared. |
+| Pebble | Quest giver | text (a child) |  | 10 | 715 | town | A child: text. Turnip is her goat. |
 | Mother Rosecap | Quest giver | yes | **none yet** | 8 | 831 | capwood |  |
 | The near keeper | Quest giver | yes | **none yet** | 8 | 183 | rowcross |  |
-| Pebble | Quest giver | text (a child) |  | 8 | 587 | town | A child: text. Turnip is her goat. |
 | Quill | Quest giver | yes | **none yet** | 8 | 361 | inn | Two lines now. STORY.md gives Quill work to hand out from C12, so a quest giver: voiced, and the voice is designed then. |
 | The far keeper | Quest giver | yes | **none yet** | 7 | 137 | rowcross |  |
 | The Keeper of Replies | Quest giver | yes | **none yet** | 7 | 277 | replies | Very old and made of light. Formal, slow. "Keeper" alone still means only the hooded man. |
@@ -94,14 +94,15 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | People of Hollowhearth | Background | text |  | 4 | 169 |  | Background: text. |
 | Porters and the woman with string | Background | text |  | 4 | 270 | heartfall, crlip | Heartfall afterwards: tags on chairs, measuring for a lift. Background: text. |
 | Ser Thorne | Background | text |  | 3 | 196 | road |  |
+| Old Wick | Background | text |  | 3 | 221 | town |  |
+| Dimble | Background | text |  | 3 | 190 | town |  |
+| People of the Bellows | Background | text |  | 3 | 72 |  | The six who tow the huts. Background: text. |
 | Lark | Background | text |  | 2 | 169 | inn |  |
 | The cart's passengers | Background | text |  | 2 | 93 |  |  |
 | An old man at Rowcross | Background | text |  | 2 | 63 | rowcross |  |
 | The bell students | Background | text |  | 2 | 85 | frostbell | Two of them, on a later visit. |
 | The man beside him | Background | text |  | 2 | 87 |  | Answers him. Text. |
 | The gauge hand | Background | text |  | 2 | 123 |  | At the pressure gauge since six. Text. |
-| Old Wick | Background | text |  | 1 | 111 | town |  |
-| Dimble | Background | text |  | 1 | 76 | town |  |
 | The bandit with the brass fist | Background | text |  | 1 | 32 |  | One shout, when the girl unhooks his fist. |
 | A cook | Background | text |  | 1 | 48 | town |  |
 | A customer at the Lantern Stumps | Background | text |  | 1 | 53 | roots |  |
@@ -109,13 +110,12 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The last child | Background | text |  | 1 | 27 |  | On the roof of the postal shed. |
 | People of Hemmer's Rest | Background | text |  | 1 | 16 |  | They want nothing. Background: text. The child is never voiced. |
 | People of Emberstead | Background | text |  | 0 |  |  | The queue, pilgrims, bathers, bead children, the stoker, the crowd. Background: text. |
-| People of the Bellows | Background | text |  | 0 |  |  | The six who tow the huts. Background: text. |
 | The notice board | A thing | text |  | 3 | 228 |  |  |
 | Tobin's workbench | A thing | text |  | 1 | 77 |  |  |
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 1405 lines, 75662 characters.** 50081 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
+**To voice in Act I: 1407 lines, 75776 characters.** 50195 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 77 recorded.
 
 ## Everyone in the story, all four acts

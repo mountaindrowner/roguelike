@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1473)
+## What he sees when he looks at things (1478)
 
 
 ### `55_act.js`
@@ -1463,6 +1463,10 @@ None of this is voiced.
 ### `90zz_m_home.js`
 
 - Off the backs of a hundred chairs. As many as could be read.
+- A goblin town, four minutes slow
+- A goblin town, getting by
+- A goblin town, on time
+- A goblin town, stuck at the Hour
 
 ### `90zz_n_case.js`
 
@@ -1474,6 +1478,7 @@ None of this is voiced.
 - I tried asking. I was LOUD.
 - This one is only the STICKS.
 - Is it meant to take this long?
+- Was that YOU?
 - I'm taking a watchman his collar back. If you've got something going that way, I can take it.
 - Read the back
 - Write it down
@@ -1500,7 +1505,7 @@ None of this is voiced.
 - **F**: Captain. It was on the hat.
 - **F**: The Patient Ann. That might be the boat.
 - **F**: M. Hale. It was on the collar, for the laundry.
-- **F**: Pell. It was tattooed on, with a heart round it.
+- **F**: Oaks. It was tattooed on, with a heart round it.
 - **F**: Old Ned. Somebody called it out, and he heard.
 - **F**: Finch. It was on the back of a playing card.
 - **F**: H. Mossop. The rest was on his sandwiches.
@@ -1668,7 +1673,7 @@ None of this is voiced.
 - **Two Tables**: The survey, the map, and one page face down.
 - **Two Tables**: They are not quite the same height. Somebody has put a coaster under one leg.
 
-## The journal (159)
+## The journal (161)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -1888,12 +1893,14 @@ None of this is voiced.
 - The old junction, under the Wolfgate. The brake needs the beat.
 - Follow the mittens to the marked door.
 - Tess has her hand out.
+- The watch has changed. There is another tomorrow, at seven.
 - Stay for the change of watch.
+- Nell will be on the well after seven, with two bowls.
 - Somebody is sitting on the well, with two bowls.
 - The inn. Orris wants a bigger table.
 - Saltstair, by the freight line. (The next chapter is still being written.)
 
-## Cards: the big words across the screen (131)
+## Cards: the big words across the screen (130)
 
 
 ### `30_world.js`
@@ -2124,10 +2131,6 @@ None of this is voiced.
 - THE LAST INSPECTION
 - The plates are turning inward
 - A PULSE OF HIS OWN
-
-### `90zz_o_lift.js`
-
-- THE OLD JUNCTION
 
 ### `90zz_p_supper.js`
 

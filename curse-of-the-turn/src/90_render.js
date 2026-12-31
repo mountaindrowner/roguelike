@@ -80,8 +80,12 @@ function wakeImg(h,img){const k=T-h.wake;if(k<0||k>WAKE_STONE+WAKE_CRACK+.2){del
   wakeC.fp=st.fp;wakeC.px=img.px;wakeC.port=img.port;return wakeC}
 function wakeBurst(h){(SFX.hitSynth||SFX.hit)();shake(4);flashA=.25;flashC='#e8e2d4';const x=wx(h),y=wy(h);burst(x,y-10,'#9a9890',22,70,160,2,.9);burst(x,y-4,'#c8c4b8',12,40,120,1,.7);burst(x,y-12,'#d8c070',14,90,180,2,.9);burst(x,y-8,'#6a86d8',10,80,170,2,.8);
   for(let i=0;i<8;i++)later(.12+i*.12,()=>burst(x+(fr()-.5)*10,y-18+i*2,'#8a8880',3,30,200,1,.5))}
-function heroImgBase(h){const pk=pxHero(h);if(pk&&pxGet(pk))return pxFrame(h,pk);return h.bear>0?BEAR[(h.step+(T-(h.mt||0)<.2?1:0))%2]:(HSPR[hdOf(h).spr]||HSPR.fighter)[h.step]}
-function npcImg(n){const im=npcImg0(n);return n.cut?cutLegs(im,n.cut):im}
+function heroImgBase(h){const pk=pxHero(h);if(pk&&pxGet(pk)){const im=pxFrame(h,pk);return h.sat?sitOf(im):im}return h.bear>0?BEAR[(h.step+(T-(h.mt||0)<.2?1:0))%2]:(HSPR[hdOf(h).spr]||HSPR.fighter)[h.step]}
+function npcImg(n){const im=npcImg0(n);if(n.sat)return sitOf(im);return n.cut?cutLegs(im,n.cut):im}
+// somebody who has had to sit down: the same figure with its legs folded under it (h.sat)
+const sitC=new WeakMap();
+function sitOf(im){if(!im||!im.getContext)return im;let c=sitC.get(im);if(c)return c;const fp=im.fp||0,H=im.height-fp,d=im.getContext('2d').getImageData(0,0,im.width,im.height).data;let y0=0;t:for(;y0<H;y0++)for(let x=0;x<im.width;x++)if(d[(y0*im.width+x)*4+3]>40)break t;
+  const h=H-y0,L=Math.round(h*.4),l=Math.round(L*.34),cut=L-l;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.imageSmoothingEnabled=false;const w=im.width;g.drawImage(im,0,H-L,w,L,-w*.09,H-l,w*1.18,l);g.drawImage(im,0,0,w,H-L,0,cut,w,H-L);for(const k of['px','fp','port'])if(im[k]!=null)c[k]=im[k];sitC.set(im,c);return c}
 // someone sitting in the cart: the side of it hides their legs
 const cutC=new WeakMap();
 function cutLegs(im,k){if(!im)return im;let m=cutC.get(im);if(!m)cutC.set(im,m={});if(m[k])return m[k];const c=document.createElement('canvas'),h=Math.max(1,im.height-(im.fp||0)-k);c.width=im.width;c.height=h;c.getContext('2d').drawImage(im,0,0);c.px=im.px||1;c.port=im.port;return m[k]=c}

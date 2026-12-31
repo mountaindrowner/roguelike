@@ -3453,6 +3453,28 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *His coat is buttoned wrong. One hand is over the lock of a leather case.*
 - *His is the only chair that faces the door.*
 
+`90zz_m_home.js:36`
+
+- **Old Wick**: It's four minutes slow. So am I. It's never been a better clock.
+- **Old Wick**: I did both sides of the road. Somebody had to.
+- **Dimble**: —and the turnip said, "That's not my hat." There. All WINTER I waited to finish that.
+- **Dimble**: Do you want to hear it again?
+- **Snout**: There's a rota now. I'm on it. I'm OFF it at eight.
+- **Snout**: She goes round eight times. I counted. I wasn't asked to.
+- **Pebble**: Turnip ate a sleeve. A long one. It was somebody's from a mountain.
+- **Pebble**: You're allowed to be up late if you're on the watch. I asked.
+
+`90zz_m_home.js:38 n.talk`
+
+- **?**: It's four minutes slow. So am I. It's never been a better clock.
+- **?**: I did both sides of the road. Somebody had to.
+- **?**: —and the turnip said, "That's not my hat." There. All WINTER I waited to finish that.
+- **?**: Do you want to hear it again?
+- **?**: There's a rota now. I'm on it. I'm OFF it at eight.
+- **?**: She goes round eight times. I counted. I wasn't asked to.
+- **?**: Turnip ate a sleeve. A long one. It was somebody's from a mountain.
+- **?**: You're allowed to be up late if you're on the watch. I asked.
+
 `90zz_n_case.js:179`
 
 - **?**: Worn away. Somebody very large leans on this one.
@@ -3476,12 +3498,12 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: That's mine! That's what I said to YOU.
 - ▸ *He says:* It worked.
 
-`90zz_n_case.js:226 cseSay`
+`90zz_n_case.js:227 cseSay`
 
 - *A piece of soot settles on the tip of his nose, and stays there.*
 - ▸ *He says:* I don't know if you can hear me.
 
-`90zz_n_case.js:239 cseWake`
+`90zz_n_case.js:240 cseWake`
 
 - *The first breath sends soot into both your faces.*
 - **?**: Where are the four?
@@ -3493,7 +3515,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **?**: You were supposed to wait for me.
 - ▸ *He says:* I did. Just now.
 
-`90zz_n_case.js:248 cseCase`
+`90zz_n_case.js:249 cseCase`
 
 - **?**: It's a survey. It says what's standing on the Clock. It was for the four of you.
 - ▸ *He says:* What happened?
@@ -3534,11 +3556,11 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **?**: I'll keep the plate. I'll deliver it myself, in front of a roomful of people.
 - ▸ *He says:* All right.
 
-`90zz_n_case.js:267 cseTell`
+`90zz_n_case.js:268 cseTell`
 
 - **Inch** *(a note on screen)*: There's NAMES on them! On the BACKS! Any of them! I'll remember, you write!
 
-`90zz_n_case.js:277 cseNames`
+`90zz_n_case.js:278 cseNames`
 
 - *By the last ring you have sixty-one names. The rest have worn off, or were never known.*
 - *Sister Ashlow takes the list. She knows people who can move the Still.*
@@ -3547,7 +3569,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Orris**: The chairs stay where they are until somebody comes. I've told him so.
 - **The eye over the tower**: He has told me so.
 
-`90zz_n_case.js:310 talk`
+`90zz_n_case.js:311 talk`
 
 - **Orris**: Give me a moment.
 - **Orris**: What day is it?
@@ -3564,7 +3586,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Porters and the woman with string**: It has to take a chair with somebody in it, and not tip them out.
 - **Porters and the woman with string**: Thirty-one feet to the first bend. We're putting a lift in. He asked if he could HELP.
 
-`90zz_n_case.js:329`
+`90zz_n_case.js:330`
 
 - **?**: Thirty-one!
 - **?**: Go round him!
@@ -3580,7 +3602,8 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* And then?
 - ▸ *He says:* We're ready
 - ▸ *He says:* Not yet
-- **?**: There's a lift. Nobody's ever caught it.
+- **?**: It stops for people now. We had to make a rota.
+  - or: There's a lift. Nobody's ever caught it.
 - **?**: Sit on the ore. Not on the brass.
 - **?**: Mind the chain.
 - **?**: It's still going. I've stopped looking at it. That's how you know.
@@ -3600,73 +3623,73 @@ Every line the game can say, in the order it is played. Read from the code by `t
 `90zz_o_lift.js:120 jncSeat`
 
 - *It can keep distant machines in step. It cannot make their owners agree.*
-- **jncw0**: That's noon, then.
-- **jncdrw**: That's YOUR noon.
+- **People of the Bellows**: That's noon, then.
+- **People of the Bellows**: That's YOUR noon.
 
-`90zz_o_lift.js:177 jncLine`
+`90zz_o_lift.js:186 jncLine`
 
 - *They ship you with the ore. Nobody has ever asked the ore for a ticket.*
 - *The rock goes by black. Then it goes by blue.*
 - **Inch**: That's the Wolfgate. We're UNDER it.
 
-`90zz_o_lift.js:228 jncBrake`
+`90zz_o_lift.js:237 jncBrake`
 
 - *The lift has never stopped. The hooks scrape past it.*
-- **jncdrv**: That's all anybody's ever seen it do.
+- **People of the Bellows**: That's all anybody's ever seen it do.
 - *The Heart beats. The lift goes up one tooth, and stands still.*
 
-`90zz_o_lift.js:244 jncRise`
+`90zz_o_lift.js:253 jncRise`
 
 - *The hooks hold. The floor goes away.*
 - *Old ice. The post is still in it.*
 - **Inch**: That's the counterweight? That's PARCELS.
 - **Orris**: I can hear feet.
 
-`90zz_o_lift.js:251 o.onLoad`
+`90zz_o_lift.js:260 o.onLoad`
 
 - **Inch** *(a note on screen)*: A bell. An actual bell. We're up.
 
-`90zz_o_lift.js:294 jncTrail`
+`90zz_o_lift.js:303 jncTrail`
 
 - *The bell goes at six. You hear it from the ridge.*
 - *There is a row of small boots outside the school. All of them are wet.*
 - *Going this way, the mittens get bigger.*
-- *He has spent a season taking the long way around a distance he can now cross in a few days.*
+- *You have spent a season taking the long way around a distance you can now cross in a few days.*
 
-`90zz_o_lift.js:300 useExit`
+`90zz_o_lift.js:309 useExit`
 
 - *Over the ridge, past the school, and then the mittens. You know it now.*
 - ▸ *He says:* Follow the mittens home
 - ▸ *He says:* Walk it
 - ▸ *He says:* Not yet
 
-`90zz_o_lift.js:311 jncClimb`
+`90zz_o_lift.js:320 jncClimb`
 
 - *Orris will not put the case down to climb. It takes a while.*
 - *Four rungs from the top, it stops being winter.*
 
-`90zz_o_lift.js:315 loadMap`
+`90zz_o_lift.js:324 loadMap`
 
-- *He has spent a season taking the long way around a distance he can now cross in a few days.*
+- *You have spent a season taking the long way around a distance you can now cross in a few days.*
 
-`90zz_p_supper.js:319`
+`90zz_p_supper.js:376`
 
 - *She has two bowls of stew. There is room on the rim.*
 - ▸ *He says:* Sit down
 - ▸ *He says:* Not yet
 
-`90zz_p_supper.js:323 wt`
+`90zz_p_supper.js:380 wt`
 
 - **?**: He slept right through it. Nobody liked to wake him. It's tonight.
   - or: It's at seven. I've got my nail.
 - ▸ *He says:* Sit with her until seven
 - ▸ *He says:* Not yet
 
-`90zz_p_supper.js:324`
+`90zz_p_supper.js:381`
 
 - **?**: You can hold the lamp.
 
-`90zz_p_supper.js:327 n.talk`
+`90zz_p_supper.js:384 n.talk`
 
 - **King Grubnose**: We are resting Our knees. They were in all the lifting.
 - *She has her hand out. She doesn't say what for.*
@@ -3677,12 +3700,13 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Marigold**: I heard it strike. I dropped a whole tray. Worth it.
   - or: You're back. Your bed's made. It's been made for weeks.
 
-`90zz_p_supper.js:360 sppFrame`
+`90zz_p_supper.js:424 sppFrame`
 
+- **Orris** *(in passing)*: I'll want a table. A long one.
 - **King Grubnose** *(in passing)*: Hup. And out from the knee.
 - **Inch** *(a note on screen)*: He's GOOD at it.
 
-`90zz_p_supper.js:400 sppSeat`
+`90zz_p_supper.js:465 sppSeat`
 
 - *Tess seats the Hour-Stone.*
 - *She holds out her hand for the old collar.*
@@ -3696,27 +3720,27 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *You start to say yes.*
 - ▸ *He says:* Show me how to file the edge of a mark. Without scratching the one beside it.
 
-`90zz_p_supper.js:409 sppShow`
+`90zz_p_supper.js:474 sppShow`
 
 - **The girl on the step**: That's my dad's. Something's bent it.
 - **The girl on the step**: You go along it. Slow. You're not cross with it.
 - **The girl on the step**: The one next to it's my great-grandad.
 
-`90zz_p_supper.js:441 sppFiled`
+`90zz_p_supper.js:506 sppFiled`
 
 - **The girl on the step**: You got my great-grandad.
 - **The girl on the step**: He won't mind. He's dead.
 - **The girl on the step**: You didn't touch my great-grandad.
 - *She runs her thumb down it. It doesn't catch.*
 
-`90zz_p_supper.js:445 sppCollar`
+`90zz_p_supper.js:510 sppCollar`
 
 - *Tess turns the collar home.*
 - *Under the dial, the second man gets up and walks with the first.*
 - **Tess Ratchet**: It's four minutes slow. It's allowed.
 - **The girl on the step**: I'm on at seven.
 
-`90zz_p_supper.js:454 sppTurn`
+`90zz_p_supper.js:519 sppTurn`
 
 - *The girl bends over the lip with a blunt nail.*
 - *Her mark is considerably bigger than anybody else's.*
@@ -3725,27 +3749,28 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *She looks at the scratches you made. She goes slower than you did.*
 - *He does the first inch. She does the rest.*
 
-`90zz_p_supper.js:458 sppHand2`
+`90zz_p_supper.js:523 sppHand2`
 
 - **The watchman**: Eight times round. Not eighteen.
 - **The girl on the step**: I KNOW, Dad.
 
-`90zz_p_supper.js:467 sppStew`
+`90zz_p_supper.js:532 sppStew`
 
 - **Nell**: You said supper.
 - *She gives you the colder bowl.*
 - ▸ *He says:* Eat it
 - **Nell**: It was hot at seven.
 
-`90zz_p_supper.js:480 n.talk`
+`90zz_p_supper.js:545 n.talk`
 
 - **Quill**: Mine goes underneath.
 
-`90zz_p_supper.js:483 talk`
+`90zz_p_supper.js:548 talk`
 
+- **Orris**: It is a good inn. You can hear the clock from it. You could.
 - **Orris**: Two tables. It'll do.
 
-`90zz_p_supper.js:489 sppTable`
+`90zz_p_supper.js:555 sppTable`
 
 - *Quill unrolls a freight map.*
 - **Quill**: Every line there is. Some of them say TEMPORARY.

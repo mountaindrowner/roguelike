@@ -45771,14 +45771,15 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 15,
+   "line": 16,
    "kind": "journal",
    "who": "journal",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Stay for the change of watch.",
-   "alt": null
+   "text": "The watch has changed. There is another tomorrow, at seven.",
+   "alt": "90zz_m_home.js:1",
+   "how": "or"
   },
   {
    "file": "90zz_m_home.js",
@@ -45788,12 +45789,37 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Somebody is sitting on the well, with two bowls.",
-   "alt": null
+   "text": "Stay for the change of watch.",
+   "alt": "90zz_m_home.js:1",
+   "how": "or"
   },
   {
    "file": "90zz_m_home.js",
    "line": 17,
+   "kind": "journal",
+   "who": "journal",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Nell will be on the well after seven, with two bowls.",
+   "alt": "90zz_m_home.js:2",
+   "how": "or"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 17,
+   "kind": "journal",
+   "who": "journal",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Somebody is sitting on the well, with two bowls.",
+   "alt": "90zz_m_home.js:2",
+   "how": "or"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 18,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -45804,7 +45830,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 18,
+   "line": 19,
    "kind": "journal",
    "who": "journal",
    "name": null,
@@ -45812,6 +45838,198 @@
    "fn": "",
    "text": "Saltstair, by the freight line. (The next chapter is still being written.)",
    "alt": null
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 36,
+   "kind": "line",
+   "who": "wick",
+   "name": "Old Wick",
+   "map": "town",
+   "fn": "",
+   "text": "It's four minutes slow. So am I. It's never been a better clock.",
+   "alt": "90zz_m_home.js:3",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 36,
+   "kind": "line",
+   "who": "wick",
+   "name": "Old Wick",
+   "map": "town",
+   "fn": "",
+   "text": "I did both sides of the road. Somebody had to.",
+   "alt": "90zz_m_home.js:3",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 36,
+   "kind": "line",
+   "who": "dimble",
+   "name": "Dimble",
+   "map": "town",
+   "fn": "",
+   "text": "—and the turnip said, \"That's not my hat.\" There. All WINTER I waited to finish that.",
+   "alt": "90zz_m_home.js:4",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 36,
+   "kind": "line",
+   "who": "dimble",
+   "name": "Dimble",
+   "map": "town",
+   "fn": "",
+   "text": "Do you want to hear it again?",
+   "alt": "90zz_m_home.js:4",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 37,
+   "kind": "line",
+   "who": "snout",
+   "name": "Snout",
+   "map": "town",
+   "fn": "",
+   "text": "There's a rota now. I'm on it. I'm OFF it at eight.",
+   "alt": "90zz_m_home.js:5",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 37,
+   "kind": "line",
+   "who": "snout",
+   "name": "Snout",
+   "map": "town",
+   "fn": "",
+   "text": "She goes round eight times. I counted. I wasn't asked to.",
+   "alt": "90zz_m_home.js:5",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 37,
+   "kind": "line",
+   "who": "pebble",
+   "name": "Pebble",
+   "map": "town",
+   "fn": "",
+   "text": "Turnip ate a sleeve. A long one. It was somebody's from a mountain.",
+   "alt": "90zz_m_home.js:6",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 37,
+   "kind": "line",
+   "who": "pebble",
+   "name": "Pebble",
+   "map": "town",
+   "fn": "",
+   "text": "You're allowed to be up late if you're on the watch. I asked.",
+   "alt": "90zz_m_home.js:6",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "It's four minutes slow. So am I. It's never been a better clock.",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "I did both sides of the road. Somebody had to.",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "—and the turnip said, \"That's not my hat.\" There. All WINTER I waited to finish that.",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "Do you want to hear it again?",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "There's a rota now. I'm on it. I'm OFF it at eight.",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "She goes round eight times. I counted. I wasn't asked to.",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "Turnip ate a sleeve. A long one. It was somebody's from a mountain.",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 38,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "n.talk",
+   "text": "You're allowed to be up late if you're on the watch. I asked.",
+   "alt": "90zz_m_home.js:7",
+   "how": "list"
   },
   {
    "file": "90zz_n_case.js",
@@ -45974,7 +46192,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 226,
+   "line": 227,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -45985,7 +46203,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 226,
+   "line": 227,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -45997,7 +46215,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -46008,7 +46226,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46019,7 +46237,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46030,7 +46248,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46041,7 +46259,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46052,7 +46270,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46063,7 +46281,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46074,7 +46292,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46085,7 +46303,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 239,
+   "line": 240,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46096,7 +46314,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 248,
+   "line": 249,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46107,7 +46325,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 248,
+   "line": 249,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46118,7 +46336,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 249,
+   "line": 250,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46129,7 +46347,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 249,
+   "line": 250,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46140,7 +46358,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 250,
+   "line": 251,
    "kind": "line",
    "who": "rauth",
    "name": "Rauth",
@@ -46151,7 +46369,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 250,
+   "line": 251,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46162,7 +46380,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 251,
+   "line": 252,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46173,7 +46391,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 251,
+   "line": 252,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46184,7 +46402,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 252,
+   "line": 253,
    "kind": "line",
    "who": "rauth",
    "name": "Rauth",
@@ -46195,7 +46413,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 252,
+   "line": 253,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46206,7 +46424,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 253,
+   "line": 254,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46217,7 +46435,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 253,
+   "line": 254,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46228,7 +46446,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 254,
+   "line": 255,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46239,7 +46457,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 254,
+   "line": 255,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46250,7 +46468,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 255,
+   "line": 256,
    "kind": "line",
    "who": "rauth",
    "name": "Rauth",
@@ -46261,7 +46479,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 255,
+   "line": 256,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46272,7 +46490,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 256,
+   "line": 257,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46283,7 +46501,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 256,
+   "line": 257,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46294,7 +46512,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 257,
+   "line": 258,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46305,7 +46523,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 257,
+   "line": 258,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46316,7 +46534,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 258,
+   "line": 259,
    "kind": "line",
    "who": "rauth",
    "name": "Rauth",
@@ -46327,7 +46545,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 258,
+   "line": 259,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46338,7 +46556,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 259,
+   "line": 260,
    "kind": "line",
    "who": "rauth",
    "name": "Rauth",
@@ -46349,7 +46567,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 259,
+   "line": 260,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46360,7 +46578,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 260,
+   "line": 261,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46371,7 +46589,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 260,
+   "line": 261,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46382,7 +46600,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 261,
+   "line": 262,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46393,7 +46611,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 261,
+   "line": 262,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46404,7 +46622,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 262,
+   "line": 263,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46415,7 +46633,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 262,
+   "line": 263,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46426,7 +46644,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 263,
+   "line": 264,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46437,7 +46655,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 263,
+   "line": 264,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46448,7 +46666,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 264,
+   "line": 265,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46459,7 +46677,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 264,
+   "line": 265,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46470,7 +46688,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 265,
+   "line": 266,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -46481,7 +46699,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 265,
+   "line": 266,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46492,7 +46710,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 266,
+   "line": 267,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -46503,7 +46721,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 266,
+   "line": 267,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -46514,7 +46732,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 267,
+   "line": 268,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -46525,7 +46743,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 277,
+   "line": 278,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -46536,7 +46754,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 277,
+   "line": 278,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -46548,7 +46766,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 277,
+   "line": 278,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -46560,7 +46778,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 277,
+   "line": 278,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -46571,7 +46789,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 277,
+   "line": 278,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -46582,7 +46800,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 277,
+   "line": 278,
    "kind": "line",
    "who": "rauth",
    "name": "Rauth",
@@ -46593,7 +46811,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 278,
+   "line": 279,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -46606,7 +46824,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 310,
+   "line": 311,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -46617,7 +46835,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 311,
+   "line": 312,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -46628,7 +46846,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 311,
+   "line": 312,
    "kind": "choice",
    "who": "you",
    "name": "Orris",
@@ -46640,7 +46858,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 311,
+   "line": 312,
    "kind": "choice",
    "who": "you",
    "name": "Orris",
@@ -46652,7 +46870,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 311,
+   "line": 312,
    "kind": "line",
    "who": "narr",
    "name": "Orris",
@@ -46664,7 +46882,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 311,
+   "line": 312,
    "kind": "choice",
    "who": "you",
    "name": "Orris",
@@ -46676,7 +46894,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 311,
+   "line": 312,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -46687,7 +46905,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 312,
+   "line": 313,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -46699,7 +46917,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 312,
+   "line": 313,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -46711,7 +46929,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 312,
+   "line": 313,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -46723,7 +46941,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 315,
+   "line": 316,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46736,7 +46954,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46750,7 +46968,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46764,7 +46982,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46778,7 +46996,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46792,7 +47010,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46806,7 +47024,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46820,7 +47038,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46834,7 +47052,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46848,7 +47066,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46862,7 +47080,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46876,7 +47094,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46890,7 +47108,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46904,7 +47122,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46918,13 +47136,13 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Pell. It was tattooed on, with a heart round it.",
+   "text": "Oaks. It was tattooed on, with a heart round it.",
    "alt": "90zz_n_case.js:4",
    "how": "or",
    "key": "d",
@@ -46932,7 +47150,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46946,7 +47164,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46960,7 +47178,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46974,7 +47192,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -46988,7 +47206,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47002,7 +47220,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47016,7 +47234,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47030,7 +47248,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47044,7 +47262,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47058,7 +47276,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47072,7 +47290,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 316,
+   "line": 317,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47086,7 +47304,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 317,
+   "line": 318,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47100,7 +47318,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 317,
+   "line": 318,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47114,7 +47332,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 317,
+   "line": 318,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47127,7 +47345,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 317,
+   "line": 318,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47140,7 +47358,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 320,
+   "line": 321,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47154,7 +47372,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 320,
+   "line": 321,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47168,7 +47386,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 320,
+   "line": 321,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47181,7 +47399,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 320,
+   "line": 321,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47194,7 +47412,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 321,
+   "line": 322,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47208,7 +47426,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 321,
+   "line": 322,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47222,7 +47440,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 321,
+   "line": 322,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47236,7 +47454,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 321,
+   "line": 322,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47250,7 +47468,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 324,
+   "line": 325,
    "kind": "line",
    "who": "csetagw",
    "name": "A woman with string",
@@ -47262,7 +47480,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 324,
+   "line": 325,
    "kind": "line",
    "who": "csetagw",
    "name": "A woman with string",
@@ -47274,7 +47492,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 325,
+   "line": 326,
    "kind": "line",
    "who": "cseporta",
    "name": "A porter",
@@ -47285,7 +47503,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 326,
+   "line": 327,
    "kind": "line",
    "who": "cseportb",
    "name": "A porter with a pencil",
@@ -47296,7 +47514,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 329,
+   "line": 330,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -47307,24 +47525,13 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 329,
+   "line": 330,
    "kind": "line",
    "who": "?",
    "name": null,
    "map": null,
    "fn": "",
    "text": "Go round him!",
-   "alt": null
-  },
-  {
-   "file": "90zz_o_lift.js",
-   "line": 91,
-   "kind": "card",
-   "who": "card",
-   "name": null,
-   "map": null,
-   "fn": "jncLoad",
-   "text": "THE OLD JUNCTION",
    "alt": null
   },
   {
@@ -47434,8 +47641,21 @@
    "name": null,
    "map": null,
    "fn": "talk",
+   "text": "It stops for people now. We had to make a rota.",
+   "alt": "90zz_o_lift.js:1",
+   "how": "or"
+  },
+  {
+   "file": "90zz_o_lift.js",
+   "line": 101,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "talk",
    "text": "There's a lift. Nobody's ever caught it.",
-   "alt": null
+   "alt": "90zz_o_lift.js:1",
+   "how": "or"
   },
   {
    "file": "90zz_o_lift.js",
@@ -47604,7 +47824,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 175,
+   "line": 184,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -47616,7 +47836,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 177,
+   "line": 186,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47627,7 +47847,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 177,
+   "line": 186,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47638,7 +47858,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 177,
+   "line": 186,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -47649,7 +47869,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 225,
+   "line": 234,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -47661,7 +47881,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 228,
+   "line": 237,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47672,7 +47892,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 228,
+   "line": 237,
    "kind": "line",
    "who": "jncdrv",
    "name": null,
@@ -47683,7 +47903,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 229,
+   "line": 238,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47694,7 +47914,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 244,
+   "line": 253,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47705,7 +47925,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 244,
+   "line": 253,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47716,7 +47936,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 244,
+   "line": 253,
    "kind": "line",
    "who": "tock",
    "name": "Inch",
@@ -47727,7 +47947,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 244,
+   "line": 253,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -47738,7 +47958,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 247,
+   "line": 256,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -47750,7 +47970,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 251,
+   "line": 260,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -47761,7 +47981,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 294,
+   "line": 303,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -47773,54 +47993,54 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 294,
+   "line": 303,
    "kind": "narr",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "jncTrail",
    "text": "The bell goes at six. You hear it from the ridge.",
-   "alt": "90zz_o_lift.js:1",
+   "alt": "90zz_o_lift.js:2",
    "how": "list"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 294,
+   "line": 303,
    "kind": "narr",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "jncTrail",
    "text": "There is a row of small boots outside the school. All of them are wet.",
-   "alt": "90zz_o_lift.js:1",
+   "alt": "90zz_o_lift.js:2",
    "how": "list"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 294,
+   "line": 303,
    "kind": "narr",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "jncTrail",
    "text": "Going this way, the mittens get bigger.",
-   "alt": "90zz_o_lift.js:1",
+   "alt": "90zz_o_lift.js:2",
    "how": "list"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 294,
+   "line": 303,
    "kind": "narr",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "jncTrail",
-   "text": "He has spent a season taking the long way around a distance he can now cross in a few days.",
+   "text": "You have spent a season taking the long way around a distance you can now cross in a few days.",
    "alt": null
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 300,
+   "line": 309,
    "kind": "line",
    "who": "narr",
    "name": "The way home",
@@ -47831,7 +48051,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 300,
+   "line": 309,
    "kind": "choice",
    "who": "you",
    "name": "The way home",
@@ -47843,7 +48063,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 300,
+   "line": 309,
    "kind": "choice",
    "who": "you",
    "name": "The way home",
@@ -47855,7 +48075,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 300,
+   "line": 309,
    "kind": "choice",
    "who": "you",
    "name": "The way home",
@@ -47867,7 +48087,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 311,
+   "line": 320,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47878,7 +48098,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 311,
+   "line": 320,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -47889,7 +48109,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 313,
+   "line": 322,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -47901,18 +48121,18 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 315,
+   "line": 324,
    "kind": "narr",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "loadMap",
-   "text": "He has spent a season taking the long way around a distance he can now cross in a few days.",
+   "text": "You have spent a season taking the long way around a distance you can now cross in a few days.",
    "alt": null
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47925,7 +48145,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47938,49 +48158,49 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "The governor turns. Somebody has hung a coat on it already.",
-   "alt": "90zz_o_lift.js:2",
+   "alt": "90zz_o_lift.js:3",
    "how": "or",
    "key": "d",
    "of": "The Ore Cage"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "The governor turns with the Heart. So does everything it is joined to.",
-   "alt": "90zz_o_lift.js:2",
+   "alt": "90zz_o_lift.js:3",
    "how": "or",
    "key": "d",
    "of": "The Ore Cage"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "It is still coming down.",
-   "alt": "90zz_o_lift.js:2",
+   "alt": "90zz_o_lift.js:3",
    "how": "or",
    "key": "d",
    "of": "The Ore Cage"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 322,
+   "line": 331,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -47993,7 +48213,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 322,
+   "line": 331,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48006,35 +48226,35 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 322,
+   "line": 331,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "Hooked on, both sides. There is room for four, and a case.",
-   "alt": "90zz_o_lift.js:3",
+   "alt": "90zz_o_lift.js:4",
    "how": "or",
    "key": "d",
    "of": "The Inspection Basket"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 322,
+   "line": 331,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "Wicker, and a brake with two hooks. The hooks are polished from missing.",
-   "alt": "90zz_o_lift.js:3",
+   "alt": "90zz_o_lift.js:4",
    "how": "or",
    "key": "d",
    "of": "The Inspection Basket"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 323,
+   "line": 332,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48047,7 +48267,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48060,7 +48280,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48073,7 +48293,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48086,7 +48306,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48099,49 +48319,49 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 325,
+   "line": 334,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "It goes up a tooth, and stands. You could set a watch by it.",
-   "alt": "90zz_o_lift.js:4",
+   "alt": "90zz_o_lift.js:5",
    "how": "or",
    "key": "d",
    "of": "The Inspection Lift"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 325,
+   "line": 334,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "It goes up a tooth, and stands. Most of the teeth are worn.",
-   "alt": "90zz_o_lift.js:4",
+   "alt": "90zz_o_lift.js:5",
    "how": "or",
    "key": "d",
    "of": "The Inspection Lift"
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 325,
+   "line": 334,
    "kind": "look",
    "who": "narr",
    "name": null,
    "map": null,
    "fn": "",
    "text": "Two racks, going up. They have not stopped since it was built.",
-   "alt": "90zz_o_lift.js:4",
+   "alt": "90zz_o_lift.js:5",
    "how": "or",
    "key": "d",
    "of": "The Inspection Lift"
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 319,
+   "line": 376,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48152,7 +48372,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 319,
+   "line": 376,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48163,7 +48383,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 319,
+   "line": 376,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48174,7 +48394,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 323,
+   "line": 380,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -48186,7 +48406,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 323,
+   "line": 380,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -48198,7 +48418,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 323,
+   "line": 380,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48209,7 +48429,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 323,
+   "line": 380,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48220,7 +48440,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 324,
+   "line": 381,
    "kind": "line",
    "who": "?",
    "name": null,
@@ -48231,7 +48451,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 332,
+   "line": 389,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48243,7 +48463,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 332,
+   "line": 389,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48255,7 +48475,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 332,
+   "line": 389,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48267,7 +48487,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 333,
+   "line": 390,
    "kind": "line",
    "who": "tess",
    "name": "Tess Ratchet",
@@ -48278,7 +48498,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 335,
+   "line": 392,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -48290,7 +48510,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 335,
+   "line": 392,
    "kind": "line",
    "who": "marigold",
    "name": "Marigold",
@@ -48302,7 +48522,18 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 360,
+   "line": 424,
+   "kind": "pass",
+   "who": "spporw",
+   "name": "Orris",
+   "map": "town",
+   "fn": "sppFrame",
+   "text": "I'll want a table. A long one.",
+   "alt": null
+  },
+  {
+   "file": "90zz_p_supper.js",
+   "line": 425,
    "kind": "pass",
    "who": "grub",
    "name": "King Grubnose",
@@ -48313,7 +48544,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 360,
+   "line": 425,
    "kind": "tip",
    "who": "tock",
    "name": "Inch",
@@ -48324,7 +48555,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 383,
+   "line": 448,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -48337,7 +48568,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 400,
+   "line": 465,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48348,7 +48579,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 400,
+   "line": 465,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48359,7 +48590,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 400,
+   "line": 465,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48370,7 +48601,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 401,
+   "line": 466,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48381,7 +48612,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 402,
+   "line": 467,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48393,7 +48624,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 402,
+   "line": 467,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48405,7 +48636,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 403,
+   "line": 468,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48416,7 +48647,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 404,
+   "line": 469,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48427,7 +48658,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 404,
+   "line": 469,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48438,7 +48669,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 405,
+   "line": 470,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48449,7 +48680,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 405,
+   "line": 470,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48460,7 +48691,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 409,
+   "line": 474,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48471,7 +48702,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 409,
+   "line": 474,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48482,7 +48713,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 409,
+   "line": 474,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48493,7 +48724,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 441,
+   "line": 506,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48504,7 +48735,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 441,
+   "line": 506,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48515,7 +48746,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 441,
+   "line": 506,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48526,7 +48757,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 441,
+   "line": 506,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48537,7 +48768,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 445,
+   "line": 510,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48548,7 +48779,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 445,
+   "line": 510,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48559,7 +48790,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 445,
+   "line": 510,
    "kind": "line",
    "who": "tessin",
    "name": "Tess Ratchet",
@@ -48570,7 +48801,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 445,
+   "line": 510,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48581,7 +48812,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 454,
+   "line": 519,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48592,7 +48823,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 454,
+   "line": 519,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48603,7 +48834,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 454,
+   "line": 519,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48614,7 +48845,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 455,
+   "line": 520,
    "kind": "line",
    "who": "watchman",
    "name": "The watchman",
@@ -48625,7 +48856,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 455,
+   "line": 520,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48637,7 +48868,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 455,
+   "line": 520,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48649,7 +48880,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 458,
+   "line": 523,
    "kind": "line",
    "who": "watchman",
    "name": "The watchman",
@@ -48660,7 +48891,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 458,
+   "line": 523,
    "kind": "line",
    "who": "bootgirl",
    "name": "The girl on the step",
@@ -48671,7 +48902,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 467,
+   "line": 532,
    "kind": "line",
    "who": "nettle",
    "name": "Nell",
@@ -48682,7 +48913,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 467,
+   "line": 532,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48693,7 +48924,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 467,
+   "line": 532,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48704,7 +48935,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 469,
+   "line": 534,
    "kind": "line",
    "who": "nettle",
    "name": "Nell",
@@ -48715,7 +48946,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 472,
+   "line": 537,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48727,7 +48958,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 473,
+   "line": 538,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48739,7 +48970,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 475,
+   "line": 540,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -48750,7 +48981,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 489,
+   "line": 555,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48761,7 +48992,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 489,
+   "line": 555,
    "kind": "line",
    "who": "quill",
    "name": "Quill",
@@ -48772,7 +49003,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 490,
+   "line": 556,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48783,7 +49014,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 490,
+   "line": 556,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -48794,7 +49025,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 490,
+   "line": 556,
    "kind": "line",
    "who": "quill",
    "name": "Quill",
@@ -48805,7 +49036,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 490,
+   "line": 556,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -48816,7 +49047,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 491,
+   "line": 557,
    "kind": "line",
    "who": "quill",
    "name": "Quill",
@@ -48827,7 +49058,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 491,
+   "line": 557,
    "kind": "line",
    "who": "orris",
    "name": "Orris",
@@ -48838,7 +49069,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 491,
+   "line": 557,
    "kind": "line",
    "who": "quill",
    "name": "Quill",
@@ -48849,7 +49080,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 492,
+   "line": 558,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48860,7 +49091,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 492,
+   "line": 558,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48871,7 +49102,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 493,
+   "line": 559,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -48882,7 +49113,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 493,
+   "line": 559,
    "kind": "line",
    "who": "nettle",
    "name": "Nell",
@@ -48893,7 +49124,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 494,
+   "line": 560,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48904,7 +49135,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 494,
+   "line": 560,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48915,7 +49146,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 494,
+   "line": 560,
    "kind": "line",
    "who": "narr",
    "name": null,
@@ -48926,7 +49157,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 494,
+   "line": 560,
    "kind": "choice",
    "who": "you",
    "name": null,
@@ -48937,7 +49168,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 495,
+   "line": 561,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -48948,7 +49179,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 495,
+   "line": 561,
    "kind": "card",
    "who": "card",
    "name": null,
@@ -48960,7 +49191,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 503,
+   "line": 571,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48974,7 +49205,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 503,
+   "line": 571,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -48988,7 +49219,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 504,
+   "line": 572,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -49001,7 +49232,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 504,
+   "line": 572,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -49014,7 +49245,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 504,
+   "line": 572,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -49027,7 +49258,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 504,
+   "line": 572,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -49040,7 +49271,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 505,
+   "line": 573,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -49053,7 +49284,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 505,
+   "line": 573,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -49067,7 +49298,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 505,
+   "line": 573,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54122,7 +54353,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 28,
+   "line": 30,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54131,6 +54362,54 @@
    "text": "Off the backs of a hundred chairs. As many as could be read.",
    "alt": null,
    "where": "const HOMK"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 34,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "A goblin town, four minutes slow",
+   "alt": null,
+   "where": ".get"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 34,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "A goblin town, getting by",
+   "alt": null,
+   "where": ".get"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 34,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "A goblin town, on time",
+   "alt": null,
+   "where": ".get"
+  },
+  {
+   "file": "90zz_m_home.js",
+   "line": 34,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "A goblin town, stuck at the Hour",
+   "alt": null,
+   "where": ".get"
   },
   {
    "file": "90zz_n_case.js",
@@ -54230,7 +54509,19 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 226,
+   "line": 222,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "cseBeat",
+   "text": "Was that YOU?",
+   "alt": null,
+   "where": "cseBark()"
+  },
+  {
+   "file": "90zz_n_case.js",
+   "line": 227,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54242,7 +54533,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 272,
+   "line": 273,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54254,7 +54545,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 274,
+   "line": 275,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54266,7 +54557,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 274,
+   "line": 275,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54278,7 +54569,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 274,
+   "line": 275,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54290,7 +54581,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 280,
+   "line": 281,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54302,7 +54593,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 284,
+   "line": 285,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54314,7 +54605,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 284,
+   "line": 285,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54326,7 +54617,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 284,
+   "line": 285,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54338,7 +54629,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 284,
+   "line": 285,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54350,7 +54641,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 284,
+   "line": 285,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54362,7 +54653,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 315,
+   "line": 316,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54374,7 +54665,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 329,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54386,7 +54677,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 329,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54398,7 +54689,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 329,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54410,7 +54701,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 329,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54422,7 +54713,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 329,
+   "line": 330,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54662,7 +54953,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 217,
+   "line": 226,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54674,7 +54965,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 220,
+   "line": 229,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54686,7 +54977,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 220,
+   "line": 229,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54698,7 +54989,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 220,
+   "line": 229,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54710,7 +55001,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 220,
+   "line": 229,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54722,7 +55013,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 220,
+   "line": 229,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54734,7 +55025,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 222,
+   "line": 231,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54746,7 +55037,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 222,
+   "line": 231,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54758,7 +55049,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 251,
+   "line": 260,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54770,7 +55061,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 251,
+   "line": 260,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54782,7 +55073,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 125,
+   "line": 118,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54794,7 +55085,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 125,
+   "line": 118,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54806,7 +55097,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 220,
+   "line": 278,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54818,7 +55109,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 237,
+   "line": 295,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54830,7 +55121,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 311,
+   "line": 368,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54842,7 +55133,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 311,
+   "line": 368,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54854,7 +55145,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 311,
+   "line": 368,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54866,7 +55157,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 311,
+   "line": 368,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54878,7 +55169,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 311,
+   "line": 368,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54890,7 +55181,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 311,
+   "line": 368,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54902,7 +55193,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 312,
+   "line": 369,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54914,7 +55205,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 312,
+   "line": 369,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54926,7 +55217,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 312,
+   "line": 369,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54938,7 +55229,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 312,
+   "line": 369,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54950,7 +55241,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 313,
+   "line": 370,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54962,7 +55253,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 313,
+   "line": 370,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54974,7 +55265,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 313,
+   "line": 370,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54986,7 +55277,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 313,
+   "line": 370,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -54998,7 +55289,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 314,
+   "line": 371,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55010,7 +55301,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 315,
+   "line": 372,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55022,7 +55313,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 316,
+   "line": 373,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55034,7 +55325,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 316,
+   "line": 373,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55046,7 +55337,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 316,
+   "line": 373,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55058,7 +55349,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 316,
+   "line": 373,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55070,7 +55361,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 318,
+   "line": 375,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55082,7 +55373,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 318,
+   "line": 375,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55094,7 +55385,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 318,
+   "line": 375,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55106,7 +55397,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 318,
+   "line": 375,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55118,7 +55409,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 318,
+   "line": 375,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55130,7 +55421,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 318,
+   "line": 375,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55142,7 +55433,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55154,7 +55445,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55166,7 +55457,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55178,7 +55469,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55190,7 +55481,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55202,7 +55493,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55214,7 +55505,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55226,7 +55517,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 322,
+   "line": 379,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55238,7 +55529,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 324,
+   "line": 381,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55250,7 +55541,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 325,
+   "line": 382,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55262,7 +55553,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 327,
+   "line": 384,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55274,7 +55565,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 327,
+   "line": 384,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55286,7 +55577,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 327,
+   "line": 384,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55298,7 +55589,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 327,
+   "line": 384,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55310,7 +55601,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 327,
+   "line": 384,
    "kind": "other",
    "who": "grub",
    "name": "King Grubnose",
@@ -55322,7 +55613,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 331,
+   "line": 388,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55334,7 +55625,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 331,
+   "line": 388,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55346,7 +55637,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 334,
+   "line": 391,
    "kind": "other",
    "who": "tessin",
    "name": "Tess Ratchet",
@@ -55358,7 +55649,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 335,
+   "line": 392,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55370,7 +55661,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 335,
+   "line": 392,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55382,7 +55673,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 389,
+   "line": 454,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55394,7 +55685,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 417,
+   "line": 482,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55406,7 +55697,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 424,
+   "line": 489,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55418,7 +55709,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 424,
+   "line": 489,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55430,7 +55721,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 424,
+   "line": 489,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55442,7 +55733,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 445,
+   "line": 510,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55454,7 +55745,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 467,
+   "line": 532,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55466,7 +55757,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 469,
+   "line": 534,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55478,7 +55769,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 472,
+   "line": 537,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55490,7 +55781,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 473,
+   "line": 538,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55502,7 +55793,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 479,
+   "line": 544,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55514,7 +55805,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 479,
+   "line": 544,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55526,7 +55817,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 479,
+   "line": 544,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55538,7 +55829,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 479,
+   "line": 544,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55550,7 +55841,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 480,
+   "line": 545,
    "kind": "other",
    "who": "quill",
    "name": "Quill",
@@ -55562,7 +55853,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 482,
+   "line": 547,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55574,7 +55865,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 482,
+   "line": 547,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55586,7 +55877,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 482,
+   "line": 547,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55598,7 +55889,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 482,
+   "line": 547,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55610,7 +55901,19 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 483,
+   "line": 548,
+   "kind": "other",
+   "who": "spporw",
+   "name": "Orris",
+   "map": "town",
+   "fn": "talk",
+   "text": "It is a good inn. You can hear the clock from it. You could.",
+   "alt": null,
+   "where": "sppA()"
+  },
+  {
+   "file": "90zz_p_supper.js",
+   "line": 549,
    "kind": "other",
    "who": "spporris",
    "name": "Orris",
@@ -55622,7 +55925,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 484,
+   "line": 550,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55634,7 +55937,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 484,
+   "line": 550,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55646,7 +55949,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 494,
+   "line": 560,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55658,7 +55961,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 499,
+   "line": 567,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55670,7 +55973,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 499,
+   "line": 567,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55682,7 +55985,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 500,
+   "line": 568,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55694,7 +55997,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 501,
+   "line": 569,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55706,7 +56009,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 502,
+   "line": 570,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55718,7 +56021,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 502,
+   "line": 570,
    "kind": "look",
    "who": "narr",
    "name": null,
@@ -55835,7 +56138,7 @@
    },
    {
     "file": "90zz_n_case.js",
-    "line": 226,
+    "line": 227,
     "names": [
      ""
     ],
@@ -55843,7 +56146,7 @@
    },
    {
     "file": "90zz_n_case.js",
-    "line": 274,
+    "line": 275,
     "names": [
      ""
     ],
@@ -55851,7 +56154,7 @@
    },
    {
     "file": "90zz_o_lift.js",
-    "line": 300,
+    "line": 309,
     "names": [
      "The way home"
     ],
@@ -57305,7 +57608,7 @@
    },
    {
     "file": "90zz_n_case.js",
-    "line": 310,
+    "line": 311,
     "names": [
      "Orris"
     ],
@@ -57315,7 +57618,7 @@
   "csetagw": [
    {
     "file": "90zz_n_case.js",
-    "line": 324,
+    "line": 325,
     "names": [
      "A woman with string"
     ],
@@ -57325,7 +57628,7 @@
   "cseporta": [
    {
     "file": "90zz_n_case.js",
-    "line": 325,
+    "line": 326,
     "names": [
      "A porter"
     ],
@@ -57335,17 +57638,27 @@
   "cseportb": [
    {
     "file": "90zz_n_case.js",
-    "line": 326,
+    "line": 327,
     "names": [
      "A porter with a pencil"
     ],
     "map": "crlip"
    }
   ],
+  "spporw": [
+   {
+    "file": "90zz_p_supper.js",
+    "line": 548,
+    "names": [
+     "Orris"
+    ],
+    "map": "town"
+   }
+  ],
   "spporris": [
    {
     "file": "90zz_p_supper.js",
-    "line": 483,
+    "line": 549,
     "names": [
      "Orris"
     ],
@@ -73745,7 +74058,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 23,
+   "line": 25,
    "where": ".label",
    "ui": true,
    "text": "The chairs",
@@ -73754,7 +74067,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 23,
+   "line": 25,
    "where": ".label",
    "ui": true,
    "text": "The Bellows",
@@ -73763,7 +74076,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 24,
+   "line": 26,
    "where": ".label",
    "ui": true,
    "text": "The well",
@@ -73772,7 +74085,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 24,
+   "line": 26,
    "where": ".label",
    "ui": true,
    "text": "The well",
@@ -73781,7 +74094,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 24,
+   "line": 26,
    "where": ".label",
    "ui": true,
    "text": "The Sleeping Turn",
@@ -73790,7 +74103,7 @@
   },
   {
    "file": "90zz_m_home.js",
-   "line": 25,
+   "line": 27,
    "where": ".label",
    "ui": true,
    "text": "The third chair",
@@ -73853,7 +74166,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 308,
+   "line": 309,
    "where": ".label",
    "ui": true,
    "text": "The third chair",
@@ -73862,7 +74175,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 317,
+   "line": 318,
    "where": ".n",
    "ui": true,
    "text": "Wake him",
@@ -73871,7 +74184,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 317,
+   "line": 318,
    "where": ".n",
    "ui": true,
    "text": "Wait with him",
@@ -73880,7 +74193,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 320,
+   "line": 321,
    "where": ".n",
    "ui": true,
    "text": "His Own Chair",
@@ -73889,7 +74202,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 320,
+   "line": 321,
    "where": ".n",
    "ui": true,
    "text": "Your Boot",
@@ -73898,7 +74211,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 320,
+   "line": 321,
    "where": ".n",
    "ui": true,
    "text": "A Measuring Tape",
@@ -73907,7 +74220,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 321,
+   "line": 322,
    "where": ".n",
    "ui": true,
    "text": "An Umbrella",
@@ -73916,7 +74229,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 324,
+   "line": 325,
    "where": ".name",
    "ui": true,
    "text": "A woman with string",
@@ -73925,7 +74238,7 @@
   },
   {
    "file": "90zz_n_case.js",
-   "line": 326,
+   "line": 327,
    "where": ".name",
    "ui": true,
    "text": "A porter with a pencil",
@@ -74123,7 +74436,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 300,
+   "line": 309,
    "where": ".name",
    "ui": true,
    "text": "The way home",
@@ -74132,7 +74445,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 319,
+   "line": 328,
    "where": ".label",
    "ui": true,
    "text": "The ore cage",
@@ -74141,7 +74454,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 319,
+   "line": 328,
    "where": ".label",
    "ui": true,
    "text": "The lift",
@@ -74150,7 +74463,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 319,
+   "line": 328,
    "where": ".label",
    "ui": true,
    "text": "The ore cage",
@@ -74159,7 +74472,25 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 320,
+   "line": 329,
+   "where": ".label",
+   "ui": true,
+   "text": "The way down",
+   "fn": "goalPoint",
+   "who": null
+  },
+  {
+   "file": "90zz_o_lift.js",
+   "line": 329,
+   "where": ".label",
+   "ui": true,
+   "text": "The Bellows",
+   "fn": "goalPoint",
+   "who": null
+  },
+  {
+   "file": "90zz_o_lift.js",
+   "line": 329,
    "where": ".label",
    "ui": true,
    "text": "The ore cage",
@@ -74168,7 +74499,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 320,
+   "line": 329,
    "where": ".label",
    "ui": true,
    "text": "The lift",
@@ -74177,7 +74508,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "where": ".n",
    "ui": true,
    "text": "The Ore Cage",
@@ -74186,7 +74517,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "where": ".n",
    "ui": true,
    "text": "Ride to the old junction",
@@ -74195,7 +74526,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 321,
+   "line": 330,
    "where": ".n",
    "ui": true,
    "text": "Ride back to the Bellows",
@@ -74204,7 +74535,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 322,
+   "line": 331,
    "where": ".n",
    "ui": true,
    "text": "The Inspection Basket",
@@ -74213,7 +74544,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 322,
+   "line": 331,
    "where": ".n",
    "ui": true,
    "text": "Work the brake",
@@ -74222,7 +74553,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 322,
+   "line": 331,
    "where": ".n",
    "ui": true,
    "text": "Ride up to Frostbell",
@@ -74231,7 +74562,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 323,
+   "line": 332,
    "where": ".n",
    "ui": true,
    "text": "The Inspection Basket",
@@ -74240,7 +74571,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 323,
+   "line": 332,
    "where": ".n",
    "ui": true,
    "text": "Ride down to the junction",
@@ -74249,7 +74580,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "where": ".n",
    "ui": true,
    "text": "The Sorting Wall",
@@ -74258,7 +74589,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "where": ".n",
    "ui": true,
    "text": "Names in Chalk",
@@ -74267,7 +74598,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "where": ".n",
    "ui": true,
    "text": "A Station Sign",
@@ -74276,7 +74607,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 324,
+   "line": 333,
    "where": ".n",
    "ui": true,
    "text": "The Old Cage Line",
@@ -74285,7 +74616,7 @@
   },
   {
    "file": "90zz_o_lift.js",
-   "line": 325,
+   "line": 334,
    "where": ".n",
    "ui": true,
    "text": "The Inspection Lift",
@@ -74294,7 +74625,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 201,
+   "line": 259,
    "where": "dot()",
    "ui": false,
    "text": "The Escapement",
@@ -74303,7 +74634,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 267,
+   "line": 325,
    "where": ".n",
    "ui": true,
    "text": "A cupboard door",
@@ -74312,7 +74643,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 274,
+   "line": 331,
    "where": ".n",
    "ui": true,
    "text": "Two bowls of stew",
@@ -74321,7 +74652,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 276,
+   "line": 333,
    "where": ".n",
    "ui": true,
    "text": "Two tables",
@@ -74330,7 +74661,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 325,
+   "line": 382,
    "where": "sppMan()",
    "ui": false,
    "text": "The watchman",
@@ -74339,7 +74670,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 499,
+   "line": 567,
    "where": "sppFL()",
    "ui": false,
    "text": "It says",
@@ -74348,7 +74679,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 503,
+   "line": 571,
    "where": ".n",
    "ui": true,
    "text": "One of Nell's doors",
@@ -74357,7 +74688,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 504,
+   "line": 572,
    "where": ".n",
    "ui": true,
    "text": "The Pump",
@@ -74366,7 +74697,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 504,
+   "line": 572,
    "where": ".n",
    "ui": true,
    "text": "Two Bowls of Stew",
@@ -74375,7 +74706,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 505,
+   "line": 573,
    "where": ".n",
    "ui": true,
    "text": "Two Tables",
@@ -74384,7 +74715,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 505,
+   "line": 573,
    "where": ".n",
    "ui": true,
    "text": "Look at the maps",
@@ -74393,7 +74724,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 508,
+   "line": 576,
    "where": ".label",
    "ui": true,
    "text": "The tower",
@@ -74402,7 +74733,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 509,
+   "line": 577,
    "where": ".label",
    "ui": true,
    "text": "The well",
@@ -74411,7 +74742,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 510,
+   "line": 578,
    "where": ".label",
    "ui": true,
    "text": "The Sleeping Turn",
@@ -74420,7 +74751,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 511,
+   "line": 579,
    "where": ".label",
    "ui": true,
    "text": "The tower",
@@ -74429,7 +74760,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 511,
+   "line": 579,
    "where": ".label",
    "ui": true,
    "text": "The girl",
@@ -74438,7 +74769,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 511,
+   "line": 579,
    "where": ".label",
    "ui": true,
    "text": "The well",
@@ -74447,7 +74778,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 511,
+   "line": 579,
    "where": ".label",
    "ui": true,
    "text": "The well, after seven",
@@ -74456,7 +74787,7 @@
   },
   {
    "file": "90zz_p_supper.js",
-   "line": 512,
+   "line": 580,
    "where": ".label",
    "ui": true,
    "text": "Two tables",

@@ -1,0 +1,2 @@
+const H=require('./H.js'),{B,AT,kit}=require('./c12_lib.js');
+H.run('c12fg',async h=>{for(const q of['names','homed','stew'])for(const m of['heartfall','crlip','crpath','crslide','bellows','frostbell','wolfgate'])if(q!=='stew'||m[0]!=='w'){await h.start(B+AT[q],m,'start').catch(()=>{});await h.ev(()=>{questTick()});h.log(q,m,await h.ev(()=>JSON.stringify([cur.id,goalPoint(),exits.map(e=>e.to).filter((v,i,a)=>a.indexOf(v)===i),stepText(QUESTS.home.st[Q('home')])])))}},{max:100000});

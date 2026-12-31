@@ -1,0 +1,3 @@
+const R=require('./c12_review_lib.js');
+R.go('rvk',{from:'r1_case',max:60},async h=>{h.L(await h.ev(()=>{const a=props.filter(p=>/^hf(seat|loose)/.test(p.kind)&&cseWho(p)).map(p=>[cseWho(p).n,p.tx,p.ty,CSENM[cseWho(p).n]]).filter(a=>a[3]);return JSON.stringify(a.map(a=>[a[0],a[1],a[2],a[3][0]]))}));
+ const p=await h.ev(()=>{const p=props.find(p=>/^hf(seat|loose)/.test(p.kind)&&cseWho(p)&&/pell/i.test(JSON.stringify(CSENM[cseWho(p).n]||'')));window.RVP=p;return p&&[p.tx,p.ty]});h.L('pell',p);if(p){await h.walk(p[0],p[1],12,1);await h.prop(o=>o===window.RVP,'Read');await h.zz(900);await h.shot('pell');await h.read([],{ms:300})}});
