@@ -37,7 +37,7 @@ function smShell(M,x,z,id,ty,o){const rows=MAPS[id].rows,W=rows[0].length,H=rows
  for(let b=0;b<H;b++)for(let a=0;a<W;a++){if(fl(a,b))continue;let near=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(fl(a+i,b+j))near=Math.max(near,Math.max(Math.abs(i),Math.abs(j))===1?2:1);if(!near)continue;
    let up=99;for(let k=1;k<=7;k++)if(fl(a,b-k)||k<3&&(fl(a-1,b-k)||fl(a+1,b-k))){up=k;break}
    let h=(o.H||110)*(.86+R()*.28)*(near===1?1.12:1);if(up<99)h=Math.min(h,up===1?6+R()*9:up===2?12+R()*14:up*17+R()*10);const q=o.h&&o.h(a,b);if(q!=null)h=q;if(h<=0)continue;
-   const j=()=>(R()-.5)*5,t=near===1?(o.t2||'sm_dark'):(o.t||'sm_rock'),f=fl(a,b+1)&&!o.flush?R()*5:0;b3Box(M,t,X(a)-1+j()*.3,X(a+1)+1+j()*.3,0,h,Z(b)-2,Z(b+1)+f,{top:'sm_dark'});
+   const j=()=>(R()-.5)*5,t=near===1?(o.t2||'sm_dark'):(o.t||'sm_rock'),f=fl(a,b+1)&&!o.flush?R()*5:0;b3Box(M,t,X(a)-1+j()*.3,X(a+1)+1+j()*.3,0,h,Z(b)-2,Z(b+1)+f,{top:'sm_dark',sh:o.sh});
    if(h>60&&!o.flush){const n=1+((R()*2)|0);for(let i=0;i<n;i++)b3Prism(M,t,X(a+.2+R()*.6),Z(b+.3+R()*.4),9+R()*7,2+R()*4,h-3,h+10+R()*22)}
    // what has come off the wall, at the foot of it
    if(near===2&&up===99&&fl(a,b+1)&&R()<.34)b3Prism(M,t,X(a+R()),Z(b+1)+4+R()*4,3+R()*4,1.6,0,3+R()*5)}
