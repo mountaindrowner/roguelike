@@ -20,7 +20,7 @@ None. The first keep fight and the first Lantern Night (31 entries in `src/72_qu
 
 ## 4. Speakers
 
-Speaker ids in the code with no entry in `script/people.json`: `?`, `crbt*`, `ferrymoor`, `hero`.
+Speaker ids in the code with no entry in `script/people.json`: `?`, `crbt*`, `ferrymoor`, `hero`, `jncdrv`, `jncdrw`, `jncw0`.
 
 Speaker ids the game would not find a voice for, though the roster gives them one: none. (The game's list of who has which voice is made from the roster by `tools/voice.py build`.)
 
@@ -30,23 +30,25 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 |---|---|---:|---:|
 | Sister Ashlow | Companion | 41 | 2655 |
 | Sella | Companion | 41 | 1782 |
-| King Grubnose | Quest giver | 24 | 1661 |
-| Marigold | Vendor | 23 | 1527 |
+| King Grubnose | Quest giver | 26 | 1743 |
+| Marigold | Vendor | 25 | 1634 |
 | Tobin | Companion | 30 | 1385 |
 | Beren | Companion | 24 | 1302 |
 | Professor Tinwhistle | Companion | 8 | 1228 |
 | Grell | Companion | 23 | 1137 |
-| Tess Ratchet | Quest giver | 19 | 912 |
+| Tess Ratchet | Quest giver | 22 | 1000 |
 | Linn | Main | 20 | 898 |
+| The eye over the tower | Antagonist | 25 | 853 |
 | Mother Rosecap | Quest giver | 8 | 831 |
 | Fennel the Trader | Vendor | 15 | 793 |
 | The Master of Seconds | Main | 14 | 591 |
-| The eye over the tower | Antagonist | 19 | 568 |
 | Dema | Main | 13 | 547 |
 | Moss | Companion | 10 | 520 |
 | Old Dunnet | Quest giver | 13 | 510 |
 | The packet's master | Quest giver | 12 | 429 |
 | Sorrel | Vendor | 11 | 405 |
+| Orris | Main | 12 | 372 |
+| Quill | Quest giver | 8 | 361 |
 | The sergeant | Quest giver | 10 | 342 |
 | The relieved captain | Quest giver | 5 | 330 |
 | The girl's father | Quest giver | 5 | 297 |
@@ -55,7 +57,6 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | The Keeper of Replies | Quest giver | 7 | 277 |
 | A young clerk | Quest giver | 6 | 265 |
 | The father | Quest giver | 3 | 228 |
-| Quill | Quest giver | 3 | 226 |
 | The clerk | Quest giver | 4 | 217 |
 | A tired woman | Quest giver | 3 | 185 |
 | The near keeper | Quest giver | 8 | 183 |
@@ -88,7 +89,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 |---|---:|---|---|---|---|---|
 | Bramble | 23 | yes | Back again. I kept your bowl. | There. Don't waste it. | Count again. I'll wait. | Go on. Eat something. |
 | Fennel the Trader | 15 | yes | The walker returns! With coin, I trust. | Sold. Don't look too closely. | You're short. The price isn't. | Come back richer! |
-| Marigold | 23 | no | Your bed's as you left it, love. Everything is. | Morning, love. Kettle's on.; There. Told you I'd wake you. | — | Door sticks, love. Shove it. |
+| Marigold | 25 | no | Your bed's as you left it, love. Everything is. | Morning, love. Kettle's on.; There. Told you I'd wake you. | — | Door sticks, love. Shove it. |
 | Sorrel | 11 | no | Still got the bowl? Good. | — | — | Mind your teeth. |
 | The salve woman | 2 | no | — | — | — | — |
 | The wick man | 2 | no | — | — | — | — |

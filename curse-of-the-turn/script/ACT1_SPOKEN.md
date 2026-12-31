@@ -3453,6 +3453,318 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *His coat is buttoned wrong. One hand is over the lock of a leather case.*
 - *His is the only chair that faces the door.*
 
+`90zz_n_case.js:179`
+
+- **?**: Worn away. Somebody very large leans on this one.
+- **?**: A question mark. He has gone over it twice.
+- **?**: Two names, one on top of the other. You can't read either.
+- **?**: That isn't a name. You write it down anyway.
+
+`90zz_n_case.js:203 cseWakeHim`
+
+- *You take off your boot.*
+- *There is a folded paper in the toe of it. There is a petal in the paper.*
+- *There is a folded paper in the toe of it. The watchman's request, in your own hand.*
+- *Inside the fold, where the petal lay against it, somebody has written a line. It is Ashlow's hand.*
+- *"Wait longer than you think."*
+- *For a moment you have to sit down.*
+
+`90zz_n_case.js:207 csePut`
+
+- *You put the petal against his sleeve.*
+- ▸ *He says:* I can go, if you like.
+- **Inch**: That's mine! That's what I said to YOU.
+- ▸ *He says:* It worked.
+
+`90zz_n_case.js:226 cseSay`
+
+- *A piece of soot settles on the tip of his nose, and stays there.*
+- ▸ *He says:* I don't know if you can hear me.
+
+`90zz_n_case.js:239 cseWake`
+
+- *The first breath sends soot into both your faces.*
+- **?**: Where are the four?
+- ▸ *He says:* I think I was one of...
+- *Orris looks at you.*
+- ▸ *He says:* Continue
+- **?**: Oh, hell.
+- *He wipes the soot away with the heel of his hand.*
+- **?**: You were supposed to wait for me.
+- ▸ *He says:* I did. Just now.
+
+`90zz_n_case.js:248 cseCase`
+
+- **?**: It's a survey. It says what's standing on the Clock. It was for the four of you.
+- ▸ *He says:* What happened?
+- **?**: I missed you by one departure. Then the dial came apart, and I had my hand on the lock.
+- ▸ *He says:* Continue
+- **The eye over the tower**: I found him. I took the case. I was careful.
+- ▸ *He says:* Continue
+- *The strap has been torn off.*
+- ▸ *He says:* Continue
+- **The eye over the tower**: It had a blank side. I put down the last thing I saw up there.
+- ▸ *He says:* Turn it over
+- *Four people on the dais. A long blade, starting down behind them.*
+- ▸ *He says:* Continue
+- *A great bright hand, reaching after the fourth as the world broke apart.*
+- ▸ *He says:* Continue
+- **The eye over the tower**: I watched him stop you. I never saw what you meant to cut.
+- ▸ *He says:* I don't remember.
+- *Orris looks at the plate, and not at you.*
+- ▸ *He says:* What's this underneath?
+- *An older engraving. Worn brass goes back to the tower, under a sea no boat can cross.*
+- ▸ *He says:* Continue
+- **The eye over the tower**: I want somebody to walk into his house who has never once had to ask him for a turn.
+- ▸ *He says:* Do you mean me?
+- **The eye over the tower**: It is a short list.
+- ▸ *He says:* Continue
+- **?**: You'll have to sign for it.
+- ▸ *He says:* Offer him the seal
+- *Orris snaps the case shut.*
+- ▸ *He says:* Continue
+- **?**: You signed the last one from upstairs.
+- ▸ *He says:* The last what?
+- *A loose page has fallen out. The hearing was in Saltstair. The first witness was nine years old.*
+- ▸ *He says:* Continue
+- *The surname beside hers is the one on his badge.*
+- ▸ *He says:* Hold it out to him
+- *He puts it away without reading it.*
+- ▸ *He says:* Continue
+- **?**: I'll keep the plate. I'll deliver it myself, in front of a roomful of people.
+- ▸ *He says:* All right.
+
+`90zz_n_case.js:267 cseTell`
+
+- **Inch** *(a note on screen)*: There's NAMES on them! On the BACKS! Any of them! I'll remember, you write!
+
+`90zz_n_case.js:277 cseNames`
+
+- *By the last ring you have sixty-one names. The rest have worn off, or were never known.*
+- *Sister Ashlow takes the list. She knows people who can move the Still.*
+- *The list goes to Sister Ashlow. She knows people who can move the Still.*
+- **Inch**: I've got the other one. I LEARNED it.
+- **Orris**: The chairs stay where they are until somebody comes. I've told him so.
+- **The eye over the tower**: He has told me so.
+
+`90zz_n_case.js:310 talk`
+
+- **Orris**: Give me a moment.
+- **Orris**: What day is it?
+- ▸ *He says:* It has been two hundred and forty years.
+- ▸ *He says:* Later than you think.
+- *He looks at the lock of the case for a while.*
+- ▸ *He says:* Continue
+- **Orris**: Then I'm late.
+- **Orris**: In front of a roomful of people. That's how it says to do it.
+  - or: There ought to be a form for this.
+  - or: My coat's done up wrong. Nobody said.
+- **Porters and the woman with string**: Sister Ashlow sent us. Nobody gets lifted until everybody's got a tag.
+  - or: He holds the string for me. He's ever so careful.
+- **Porters and the woman with string**: It has to take a chair with somebody in it, and not tip them out.
+- **Porters and the woman with string**: Thirty-one feet to the first bend. We're putting a lift in. He asked if he could HELP.
+
+`90zz_n_case.js:329`
+
+- **?**: Thirty-one!
+- **?**: Go round him!
+
+`90zz_o_lift.js:100 talk`
+
+- **?**: It says noon. We all heard it say noon.
+- ▸ *He says:* And is it?
+- ▸ *He says:* Good
+- **?**: Depends which of us you ask.
+- **?**: Not now. It's got to go in straight.
+- **?**: There's an old junction under the Wolfgate. I'll take you that far.
+- ▸ *He says:* And then?
+- ▸ *He says:* We're ready
+- ▸ *He says:* Not yet
+- **?**: There's a lift. Nobody's ever caught it.
+- **?**: Sit on the ore. Not on the brass.
+- **?**: Mind the chain.
+- **?**: It's still going. I've stopped looking at it. That's how you know.
+- **?**: That lift's never stood still. Not for anybody.
+- ▸ *He says:* What have they tried?
+- ▸ *He says:* We've brought it something
+- **?**: Hooks. Longer hooks. Crew Seven tried shouting.
+
+`90zz_o_lift.js:103 bwFore`
+
+- **?**: It keeps time. Eleven pits have written to say it's the wrong time.
+- ▸ *He says:* What did you say?
+- ▸ *He says:* Good luck
+- **?**: That they're all wrong together now. It's a start.
+- **?**: Don't talk to me. Talk to me when it's in.
+
+`90zz_o_lift.js:120 jncSeat`
+
+- *It can keep distant machines in step. It cannot make their owners agree.*
+- **jncw0**: That's noon, then.
+- **jncdrw**: That's YOUR noon.
+
+`90zz_o_lift.js:177 jncLine`
+
+- *They ship you with the ore. Nobody has ever asked the ore for a ticket.*
+- *The rock goes by black. Then it goes by blue.*
+- **Inch**: That's the Wolfgate. We're UNDER it.
+
+`90zz_o_lift.js:228 jncBrake`
+
+- *The lift has never stopped. The hooks scrape past it.*
+- **jncdrv**: That's all anybody's ever seen it do.
+- *The Heart beats. The lift goes up one tooth, and stands still.*
+
+`90zz_o_lift.js:244 jncRise`
+
+- *The hooks hold. The floor goes away.*
+- *Old ice. The post is still in it.*
+- **Inch**: That's the counterweight? That's PARCELS.
+- **Orris**: I can hear feet.
+
+`90zz_o_lift.js:251 o.onLoad`
+
+- **Inch** *(a note on screen)*: A bell. An actual bell. We're up.
+
+`90zz_o_lift.js:294 jncTrail`
+
+- *The bell goes at six. You hear it from the ridge.*
+- *There is a row of small boots outside the school. All of them are wet.*
+- *Going this way, the mittens get bigger.*
+- *He has spent a season taking the long way around a distance he can now cross in a few days.*
+
+`90zz_o_lift.js:300 useExit`
+
+- *Over the ridge, past the school, and then the mittens. You know it now.*
+- ▸ *He says:* Follow the mittens home
+- ▸ *He says:* Walk it
+- ▸ *He says:* Not yet
+
+`90zz_o_lift.js:311 jncClimb`
+
+- *Orris will not put the case down to climb. It takes a while.*
+- *Four rungs from the top, it stops being winter.*
+
+`90zz_o_lift.js:315 loadMap`
+
+- *He has spent a season taking the long way around a distance he can now cross in a few days.*
+
+`90zz_p_supper.js:319`
+
+- *She has two bowls of stew. There is room on the rim.*
+- ▸ *He says:* Sit down
+- ▸ *He says:* Not yet
+
+`90zz_p_supper.js:323 wt`
+
+- **?**: He slept right through it. Nobody liked to wake him. It's tonight.
+  - or: It's at seven. I've got my nail.
+- ▸ *He says:* Sit with her until seven
+- ▸ *He says:* Not yet
+
+`90zz_p_supper.js:324`
+
+- **?**: You can hold the lamp.
+
+`90zz_p_supper.js:327 n.talk`
+
+- **King Grubnose**: We are resting Our knees. They were in all the lifting.
+- *She has her hand out. She doesn't say what for.*
+- ▸ *He says:* Give her the Hour-Stone
+- ▸ *He says:* Not yet
+- **Tess Ratchet**: Mind your head on the dial.
+- **Tess Ratchet**: Well? Is it still going?
+- **Marigold**: I heard it strike. I dropped a whole tray. Worth it.
+  - or: You're back. Your bed's made. It's been made for weeks.
+
+`90zz_p_supper.js:360 sppFrame`
+
+- **King Grubnose** *(in passing)*: Hup. And out from the knee.
+- **Inch** *(a note on screen)*: He's GOOD at it.
+
+`90zz_p_supper.js:400 sppSeat`
+
+- *Tess seats the Hour-Stone.*
+- *She holds out her hand for the old collar.*
+- ▸ *He says:* Give her the collar
+- *The little slip from your boot comes out with it. The girl knows it.*
+- **The girl on the step**: That's what my dad says.
+  - or: That's how my dad folds things.
+- *She points to the three boxes on the other paper in your hand.*
+- **The girl on the step**: Did you get them too?
+- ▸ *He says:* Yes
+- *You start to say yes.*
+- ▸ *He says:* Show me how to file the edge of a mark. Without scratching the one beside it.
+
+`90zz_p_supper.js:409 sppShow`
+
+- **The girl on the step**: That's my dad's. Something's bent it.
+- **The girl on the step**: You go along it. Slow. You're not cross with it.
+- **The girl on the step**: The one next to it's my great-grandad.
+
+`90zz_p_supper.js:441 sppFiled`
+
+- **The girl on the step**: You got my great-grandad.
+- **The girl on the step**: He won't mind. He's dead.
+- **The girl on the step**: You didn't touch my great-grandad.
+- *She runs her thumb down it. It doesn't catch.*
+
+`90zz_p_supper.js:445 sppCollar`
+
+- *Tess turns the collar home.*
+- *Under the dial, the second man gets up and walks with the first.*
+- **Tess Ratchet**: It's four minutes slow. It's allowed.
+- **The girl on the step**: I'm on at seven.
+
+`90zz_p_supper.js:454 sppTurn`
+
+- *The girl bends over the lip with a blunt nail.*
+- *Her mark is considerably bigger than anybody else's.*
+- **The girl on the step**: That's so they can find it.
+- **The watchman**: Take the edge off. Or it'll have the next one's sleeve.
+- *She looks at the scratches you made. She goes slower than you did.*
+- *He does the first inch. She does the rest.*
+
+`90zz_p_supper.js:458 sppHand2`
+
+- **The watchman**: Eight times round. Not eighteen.
+- **The girl on the step**: I KNOW, Dad.
+
+`90zz_p_supper.js:467 sppStew`
+
+- **Nell**: You said supper.
+- *She gives you the colder bowl.*
+- ▸ *He says:* Eat it
+- **Nell**: It was hot at seven.
+
+`90zz_p_supper.js:480 n.talk`
+
+- **Quill**: Mine goes underneath.
+
+`90zz_p_supper.js:483 talk`
+
+- **Orris**: Two tables. It'll do.
+
+`90zz_p_supper.js:489 sppTable`
+
+- *Quill unrolls a freight map.*
+- **Quill**: Every line there is. Some of them say TEMPORARY.
+- *Orris lays the survey over it.*
+- **Orris**: Look where it says TEMPORARY.
+- **Quill**: That's a whole district.
+- **Orris**: It was temporary when he wrote it.
+- **Quill**: And that's a market.
+- **Orris**: A hundred miles of road.
+- **Quill**: I've WALKED that road.
+- *You turn to the little girl's testimony.*
+- *The spoon catches the edge of the bowl. Your hand is shaking too hard to eat.*
+- *Nell takes the page away from you, and sets it face down.*
+- **Nell**: Finish that while it's warm.
+- *It is cold.*
+- ▸ *He says:* Keep it there
+- *She swaps it for hers.*
+- ▸ *He says:* Eat
+
 `95_input.js:48 catchWisp`
 
 - **Inch**: Got one! Poor thing. It's fine, Tinwhistle will let it go after. Probably.

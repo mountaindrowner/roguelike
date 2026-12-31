@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1277)
+## What he sees when he looks at things (1473)
 
 
 ### `55_act.js`
@@ -1460,7 +1460,215 @@ None of this is voiced.
 - **An Inspection Gallery**: For looking at a dragon from the side.
 - **Talk**: He is busy.
 
-## The journal (149)
+### `90zz_m_home.js`
+
+- Off the backs of a hundred chairs. As many as could be read.
+
+### `90zz_n_case.js`
+
+- "IM Fell English","Palatino Linotype",Palatino,Georgia,serif
+- 07130f 7cbc98 479072 2d6a54 1d4a3c 12302a 2a2630 f4efe0 2a141a f2cea4 e0ac82 dcd4c4 c58763 b7aeac 8b8492 9c5f50 6e3f4c f0cdb2 dfb096 8a5550 f8e6d0 c08a74 2e1612 f4d4b8 fbe9d4 e4ba9a cc8e66 a86a4c c88e74 7c463c 94584a f6d4aa e6b288 24140e f6dc96 e6bc62 9a6428 c8923c 6a3f1c 120e12
+- Record of the hearing. Witnesses, in order.
+- We'll be at the umbrellas. We're not LEAVING.
+- I'll be at the umbrellas. I'm not LEAVING.
+- I tried asking. I was LOUD.
+- This one is only the STICKS.
+- Is it meant to take this long?
+- I'm taking a watchman his collar back. If you've got something going that way, I can take it.
+- Read the back
+- Write it down
+- I did the letters with one claw.
+- Is it spelled right?
+- I'll be at the bottom. Don't sign anything.
+- They are building a LIFT. People may come UP.
+- I have been asked not to help.
+- When they come in, do I look at them?
+- I went through their pockets. For the NAMES.
+- He was grey for so long. I had got used to it.
+- **Read the back**: You have the names already.
+- A paper tag.
+- **F**: Tib. He is about six.
+- **F**: Hesper. It was sewn into her mitten.
+- **F**: Joss Tully. His lunch is still in his pocket. Somebody dusts it.
+- **F**: Gran. It was on the parcel in her lap.
+- **F**: B. Askew. Off the handle of a pick.
+- **F**: Dear Sir. It was the only letter he had on him.
+- **F**: A. Lowe. Two ferry tickets in his hat, and one of them is a child's.
+- **F**: Sister Ade. She wore it on a pin, so that people would ask.
+- **F**: Counter 3. That was on his badge.
+- **F**: Edda. It was inside her ring, with half of another name.
+- **F**: Captain. It was on the hat.
+- **F**: The Patient Ann. That might be the boat.
+- **F**: M. Hale. It was on the collar, for the laundry.
+- **F**: Pell. It was tattooed on, with a heart round it.
+- **F**: Old Ned. Somebody called it out, and he heard.
+- **F**: Finch. It was on the back of a playing card.
+- **F**: H. Mossop. The rest was on his sandwiches.
+- **F**: Ilse. It says so in the left boot. The right boot says Anna.
+- **F**: Worn away. Somebody very large leans on this one.
+- **F**: A question mark. He has gone over it twice.
+- **F**: Two names, one on top of the other. You can't read either.
+- **F**: That isn't a name. You write it down anyway.
+- **F**: A paper tag. {CSENM[w.n][2]}
+- **F**: A paper tag. There is a number on it, and room for a name.
+- **F**: There is something cut into the back of it.
+- **F**: Empty. It still faces the door.
+- **F**: The petal is on his sleeve. Wait longer than you think.
+- **Wake him**: He is awake.
+- **Wait with him**: Not yet.
+- **His Own Chair**: He has turned it round. It faces the door.
+- **His Own Chair**: It faces him. He has never fitted in it. He keeps it dusted.
+- **Your Boot**: It can stay there.
+- **A Measuring Tape**: It goes all the way down.
+- **An Umbrella**: Good as new. He has never been rained on.
+- **An Umbrella**: It is for somebody about four.
+- **An Umbrella**: Only the sticks.
+- **An Umbrella**: There is a name in the handle. It is the maker's.
+- A voice, down the slide
+- Thirty-ONE?
+- A porter with a pencil
+- There's a BEETLE on it!
+- Thirty-TWO!
+
+### `90zz_o_lift.js`
+
+- Mind the ice. It lives here.
+- It is putting out more than it takes in. I checked.
+- I counted the crew. They are all here.
+- I missed a connection here once.
+- There is a hook by the door. For coats.
+- It was a road, when I drew it.
+- Small boots. All in pairs.
+- Somebody labelled a wood.
+- I would have put a handrail.
+- I have it. Go on.
+- Let's follow the mittens home
+- A little further on foot
+- A hand from the Forge
+- It went in without you.
+- The machines agree. The owners don't.
+- It's in!
+- West line's clear. I can run you to the old junction.
+- Down a hand!
+- Straight! I said STRAIGHT!
+- Most of the teeth are worn. Let them go by. One is not.
+- Worn. It skates off.
+- Not that one. Let it go by.
+- The hook slides. The rack does not mind.
+- The lamp on the hook lights when the gap is level.
+- Watch the bright one come up. Let the others pass.
+- One. You are hanging crooked.
+- Now the other side.
+- So THAT'S where the draught comes from.
+- It is quicker than I remember. Nobody took my ticket.
+- **Ride to the old junction**: Not from here.
+- **Ride back to the Bellows**: This is the Bellows.
+- **The Ore Cage**: The governor turns. Somebody has hung a coat on it already.
+- **The Ore Cage**: The governor turns with the Heart. So does everything it is joined to.
+- **The Ore Cage**: It is still coming down.
+- **Work the brake**: It is set.
+- **Ride up to Frostbell**: Not until the hooks hold.
+- **The Inspection Basket**: Hooked on, both sides. There is room for four, and a case.
+- **The Inspection Basket**: Wicker, and a brake with two hooks. The hooks are polished from missing.
+- **The Inspection Basket**: Two boards by the dispatch room. Everybody had been walking round them.
+- **The Sorting Wall**: Seventy-two holes. The bottom row is all one address: TO BE CALLED FOR.
+- **Names in Chalk**: Everybody who has come down to look at the lift. Beside each one: NO. Crew Seven came twice.
+- **A Station Sign**: Somebody used to polish it.
+- **The Old Cage Line**: Swept. There are new sleepers as far as the lamp goes.
+- **The Inspection Lift**: It goes up a tooth, and stands. You could set a watch by it.
+- **The Inspection Lift**: It goes up a tooth, and stands. Most of the teeth are worn.
+- **The Inspection Lift**: Two racks, going up. They have not stopped since it was built.
+
+### `90zz_p_supper.js`
+
+- For stone. For him.
+- Bring the brass.
+- Counted on foot. O.
+- First witness, age 9
+- It comes down from Tobin's. We used to run. Nobody runs now.
+- Don't look at the bucket. Look at the next person.
+- I got a new bucket. I miss the hole.
+- Nine yards each. We measured it.
+- It is still the one queue. We face the other way.
+- I am end man. I pour.
+- Four o'clock used to come and get me. Now I use a candle.
+- I marked the candle. It says DOUGH, then it says PANIC.
+- Four o'clock came this morning. I burnt one, from nerves.
+- I gave the candle to my sister. She likes the PANIC part.
+- Breakfast. We had a vote about when it is.
+- You can have it twice. Most people do.
+- Breakfast ENDS now. It's the best thing about it.
+- It's at seven! It was at seven yesterday, too!
+- A water carrier
+- A girl selling breakfast
+- Pair seven. We do from the bread to the singing.
+- We don't stop. We don't have to, we just don't.
+- I have carried things. I am unbearable about it.
+- He counts. I do the lantern.
+- Tess first. She has had her hand out since Tuesday.
+- There's a rota. You're Thursdays.
+- It isn't ready.
+- Out of the way. You're standing in the smoke.
+- It's still face down. I checked.
+- You ate both bowls. I'm not cross. I'm counting.
+- That's forty-one. Forty of them are spoons.
+- You have to press, and not mean it.
+- She sings now. Eleven volunteers, and they all sing.
+- I had a sit down on Tuesday. I might have another.
+- Mine's the big one.
+- I did it again last night. By myself. A dog came.
+- I slept. On purpose. Lying down.
+- She walks it faster than me. She doesn't look at the moon.
+- The girl on the step
+- I'm to go to bed after. In the bed.
+- We are third from the end. It is a position of trust.
+- Out from the knee. We tell the others.
+- A callus. We grew it Ourselves.
+- Hark. It is ten past. It was not ten past for WEEKS.
+- Four minutes slow. It's allowed.
+- Tick. Then it does the other one. I'd forgotten the other one.
+- Two bowls out, two bowls back. I count them.
+- Beds are free. They have been since you left. I aired yours.
+- height 1.4s ease-in-out,opacity .4s
+- Along the bright edge. Slowly.
+- That was the one beside it.
+- He won't mind. Slowly.
+- Slowly.
+- That took you two all afternoon.
+- I did.
+- Bring that in. Orris has got two tables.
+- It is nearly seven. You can hear somebody practising.
+- They want you at the tower
+- Somebody is sitting on the well, with two bowls.
+- Something smells of onions
+- He has measured every table in here. He measured Marigold's tray.
+- I've got a freight map this size. We've been waiting for a table.
+- I've walked that road. I had lunch on it.
+- Every map is right. That's what's wrong with them.
+- It needs a bigger table.
+- Finish at the clock. I've been late before. I can wait for a table.
+- I'm not leaving it on the table. I'm sitting here.
+- Mind the gravy.
+- Eat something. It's not going anywhere.
+- I kept yours. It hasn't got any warmer.
+- Put a hand around the bowl
+- . It is four minutes slow, and nobody has mentioned it.
+- It says five to twelve. It has said so for weeks. People still look up.
+- Two brass watchmen walk the short stretch together. The hour is back in its socket.
+- Forty years of them. Today's says: "Stone in. Collar in. One mark filed, visitor."
+- The rim is still warm in two places. Cold pine air comes up the shaft.
+- Cold pine air comes up the shaft. Somebody has swept the rim.
+- **One of Nell's doors**: It has been wiped. It says THANK YOU, and BRING BACK THE BUCKETS.
+- **One of Nell's doors**: The rota, chalked over a wood. Eleven pairs for the watch. Pair twelve is you, and a question mark.
+- **The Pump**: A sign, in dark ink: PUSH DOWN. NOT YOU, MAJESTY.
+- **A Half-barrel**: It is full. It came here hand to hand.
+- **A Bucket**: On its way.
+- **Two Bowls of Stew**: One is steaming.
+- **Look at the maps**: Not tonight.
+- **Two Tables**: The survey, the map, and one page face down.
+- **Two Tables**: They are not quite the same height. Somebody has put a coaster under one leg.
+
+## The journal (159)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -1672,7 +1880,20 @@ None of this is voiced.
 - He is in.
 - The third one. Behind the umbrellas. (The next chapter is still being written.)
 
-## Cards: the big words across the screen (127)
+### `90zz_m_home.js`
+
+- The third one. Behind the umbrellas.
+- The chairs have names. Write down as many as you can read.
+- The Bellows. They are putting the Heart to work.
+- The old junction, under the Wolfgate. The brake needs the beat.
+- Follow the mittens to the marked door.
+- Tess has her hand out.
+- Stay for the change of watch.
+- Somebody is sitting on the well, with two bowls.
+- The inn. Orris wants a bigger table.
+- Saltstair, by the freight line. (The next chapter is still being written.)
+
+## Cards: the big words across the screen (131)
 
 
 ### `30_world.js`
@@ -1904,7 +2125,17 @@ None of this is voiced.
 - The plates are turning inward
 - A PULSE OF HIS OWN
 
-## Notes and refusals: the small words the game says (352)
+### `90zz_o_lift.js`
+
+- THE OLD JUNCTION
+
+### `90zz_p_supper.js`
+
+- {String(Math.floor(m/60)).padStart(2,'0')}:{String(m%60).padStart(2,'0')}
+- SUPPER, EVENTUALLY
+- The road opens
+
+## Notes and refusals: the small words the game says (359)
 
 
 ### `40_time.js`
@@ -2426,6 +2657,22 @@ None of this is voiced.
 - HIDE
 - ONE MORE
 - **KEPT**: The town's brass collar
+
+### `90zz_n_case.js`
+
+- **KEPT**: A list of names
+
+### `90zz_o_lift.js`
+
+- Not while someone is hurt.
+- Not while someone is hurt.
+- Not while someone is hurt.
+- Not while someone is hurt.
+- A day on the road.
+
+### `90zz_p_supper.js`
+
+- **SEVEN O'CLOCK**: The change of watch. At the tower.
 
 ### `95_input.js`
 

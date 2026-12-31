@@ -8,13 +8,14 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 | Who | Part | Voiced | Voice | Lines | Characters | Where | Note |
 |---|---|---|---|---:|---:|---|---|
-| The narrator | Narration | yes | `narr` (chosen) | 474 | 28586 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
+| The narrator | Narration | yes | `narr` (chosen) | 535 | 31758 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
-| Nell | Main | yes | `nell` (chosen) | 69 | 3688 | hall, town, rowcross, nellhouse |  |
+| Nell | Main | yes | `nell` (chosen) | 72 | 3752 | hall, town, rowcross, nellhouse |  |
 | Linn | Main | yes | **none yet** | 20 | 898 | frostbell, landing | The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself. |
 | The Master of Seconds | Main | yes | **none yet** | 14 | 591 |  | Runs the forge in the Anvil Deeps, and sells the second stroke. Huge, one fist of iron, tidy about money. Not a shouter: he states prices. Returns in C17 and C18. |
 | Dema | Main | yes | **none yet** | 13 | 547 |  | Fifties. Taught Sella to steer, and to lie with lights. Tired, exact, never asks to be forgiven. |
-| Inch | Companion | yes | `inch` (chosen) | 210 | 10659 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
+| Orris | Main | yes | **none yet** | 12 | 372 | heartfall, inn | A travelling post inspector of the Meridian. In his fifties, exact, dry, very tired, kind without saying so. Was stone in the third chair, his hand on a lock, for two hundred and forty years. Never raises his voice. |
+| Inch | Companion | yes | `inch` (chosen) | 217 | 10936 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
 | Sister Ashlow | Companion | yes | **none yet** | 41 | 2655 | grove, ashhouse, town |  |
 | Sella | Companion | yes | **none yet** | 41 | 1782 |  | Twenty or so, a pilot. Quick, dry, half a joke ahead of what she feels. Joins in C07. |
 | Tobin | Companion | yes | **none yet** | 30 | 1385 | town, tobinshop |  |
@@ -23,25 +24,25 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | Moss | Companion | yes | **none yet** | 10 | 520 | capwood, roots |  |
 | Professor Tinwhistle | Companion | yes | **none yet** | 8 | 1228 | inn |  |
 | Whoever holds the scenery | Companion | yes, in the companion's voice |  | 3 | 137 | town | Tobin, Ashlow or Grell, each with one line. Recorded in that companion's voice. |
-| The eye over the tower | Antagonist | yes | **none yet** | 19 | 568 |  | One word in Act I, "...TICK.". Unnamed and faceless there by decision. An antagonist, so voiced: his voice is designed when he talks, in C07, and the one word is recorded then. |
+| The eye over the tower | Antagonist | yes | **none yet** | 25 | 853 |  | One word in Act I, "...TICK.". Unnamed and faceless there by decision. An antagonist, so voiced: his voice is designed when he talks, in C07, and the one word is recorded then. |
 | ??? (the man in the hood) | Antagonist | yes, recorded |  | 11 | 439 |  | The prologue. All eleven lines are recorded already (voice/q01.mp3 to q11.mp3, the ElevenLabs voice "??? (Curse of the Turn)") and played by the prologue's own player. |
 | The man at the forge | Antagonist | yes | **none yet** | 3 | 48 |  | Heard up a brass pipe from a long way down. Never raises it. He says yes, and that is the whole of it. Seen in C09. |
 | The Bell Prior | Boss | yes | **none yet** | 8 | 283 | frostbell | Old, certain, has counted the same nine people every minute for 240 years. |
 | Lieutenant Snag | Boss | yes | **none yet** | 7 | 283 |  |  |
 | Baron Verek Mudgrin | Boss | yes | **none yet** | 3 | 162 |  |  |
+| Marigold | Vendor | yes | **none yet** | 25 | 1634 | inn | Keeps the inn: beds (free), jobs and talk. Not in STORY.md. |
 | Bramble | Vendor | yes | `bramble` (chosen) | 23 | 908 | town, tollyard | Cook, and she sells potions. Also gives the stew job. |
-| Marigold | Vendor | yes | **none yet** | 23 | 1527 | inn | Keeps the inn: beds (free), jobs and talk. Not in STORY.md. |
 | Fennel the Trader | Vendor | yes | **none yet** | 15 | 793 | town | Not in STORY.md. |
 | Sorrel | Vendor | yes | **none yet** | 11 | 405 | roots, grove | Lends the glow bowl at the Lantern Stumps. She sells nothing, so she has no lines about a sale. |
 | The salve woman | Vendor | text |  | 2 | 84 | roots | A stall at the Lantern Stumps. Two lines. She sells nothing yet: text until she does. |
 | The wick man | Vendor | text |  | 2 | 71 | roots | A stall at the Lantern Stumps. Two lines. He sells nothing yet: text until he does. |
 | A girl selling breakfast | Vendor | text (a child) |  | 2 | 85 | town | A child: text. She sells nothing yet. |
 | The jeweller | Vendor | yes | **none yet** | 0 |  |  | Sells dragon-glass tears, and knows what they are. |
-| King Grubnose | Quest giver | yes | **none yet** | 24 | 1661 | town |  |
-| Tess Ratchet | Quest giver | yes | **none yet** | 19 | 912 | town, clockroom |  |
-| The watchman | Quest giver | yes | `watchman` (chosen) | 18 | 773 | town |  |
+| King Grubnose | Quest giver | yes | **none yet** | 26 | 1743 | town |  |
+| The girl on the step | Quest giver | text (a child) |  | 26 | 919 | town | The watchman's daughter. ElevenLabs will not make a child's voice, so she stays text. |
+| Tess Ratchet | Quest giver | yes | **none yet** | 22 | 1000 | town, clockroom |  |
+| The watchman | Quest giver | yes | `watchman` (chosen) | 20 | 860 | town |  |
 | The driver | Quest giver | yes | `driver` (chosen) | 14 | 552 |  |  |
-| The girl on the step | Quest giver | text (a child) |  | 14 | 581 | town | The watchman's daughter. ElevenLabs will not make a child's voice, so she stays text. |
 | Snout | Quest giver | yes | `snout` (chosen) | 13 | 1036 | town |  |
 | Old Dunnet | Quest giver | yes | **none yet** | 13 | 510 | millfloor |  |
 | The packet's master | Quest giver | yes | **none yet** | 12 | 429 | landing, packet | Sells a passage for work. Few words. |
@@ -49,6 +50,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | Mother Rosecap | Quest giver | yes | **none yet** | 8 | 831 | capwood |  |
 | The near keeper | Quest giver | yes | **none yet** | 8 | 183 | rowcross |  |
 | Pebble | Quest giver | text (a child) |  | 8 | 587 | town | A child: text. Turnip is her goat. |
+| Quill | Quest giver | yes | **none yet** | 8 | 361 | inn | Two lines now. STORY.md gives Quill work to hand out from C12, so a quest giver: voiced, and the voice is designed then. |
 | The far keeper | Quest giver | yes | **none yet** | 7 | 137 | rowcross |  |
 | The Keeper of Replies | Quest giver | yes | **none yet** | 7 | 277 | replies | Very old and made of light. Formal, slow. "Keeper" alone still means only the hooded man. |
 | A young clerk | Quest giver | yes | **none yet** | 6 | 265 | replies | Glimmerhold. Bright, careful, breaks a rule in pencil. |
@@ -59,7 +61,6 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The mother of the boy | Quest giver | yes | **none yet** | 4 | 165 |  | An ore tender pilot. Takes him upriver if Sella stays. |
 | The bath attendant | Quest giver | yes | **none yet** | 4 | 161 |  | Runs the public baths at Emberstead. Dry, tired, fair. Counts pins. |
 | A tired woman | Quest giver | yes | **none yet** | 3 | 185 | hall |  |
-| Quill | Quest giver | yes | **none yet** | 3 | 226 | inn | Two lines now. STORY.md gives Quill work to hand out from C12, so a quest giver: voiced, and the voice is designed then. |
 | The father | Quest giver | yes | **none yet** | 3 | 228 |  | Household four. Has moved the end of the air pipe twice. |
 | The boy at the tube | Quest giver | text (a child) |  | 3 | 149 |  | A child: text. He shouts the numbers down the pipes. |
 | The freight clerk | Quest giver | yes | **none yet** | 3 | 151 |  | In a dressing gown, plugs in his ears for years. Has just heard his own voice. Precise, delighted by paperwork that saves people. |
@@ -91,6 +92,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | A soldier, with a tray | Background | text |  | 4 | 159 | keep, mess |  |
 | Volunteers at the well | Background | text |  | 4 | 195 | town |  |
 | People of Hollowhearth | Background | text |  | 4 | 169 |  | Background: text. |
+| Porters and the woman with string | Background | text |  | 4 | 270 | heartfall, crlip | Heartfall afterwards: tags on chairs, measuring for a lift. Background: text. |
 | Ser Thorne | Background | text |  | 3 | 196 | road |  |
 | Lark | Background | text |  | 2 | 169 | inn |  |
 | The cart's passengers | Background | text |  | 2 | 93 |  |  |
@@ -113,7 +115,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 1302 lines, 70993 characters.** 46481 characters belong to the 8 voices already designed; 24512 characters belong to 48 people who have no voice yet.
+**To voice in Act I: 1405 lines, 75662 characters.** 50081 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 77 recorded.
 
 ## Everyone in the story, all four acts
@@ -188,7 +190,7 @@ Children among them stay text: ElevenLabs will not make a child's voice.
 | the auction children | vendor | C10 |  |  |  |
 | the jeweler | vendor | C10 |  |  |  |
 | the miner | quest | C10 |  | 1 sections |  |
-| Orris | main | C10 C11 C12 C13 C14 C18 C20 C21 | 7 | 5 sections |  |
+| Orris | main | C10 C11 C12 C13 C14 C18 C20 C21 | 7 | 5 sections | yes |
 | the forewoman | quest | C11 |  |  |  |
 | the scarred drake | antagonist | C11 |  |  |  |
 | the companions | companion | C11 |  |  |  |
