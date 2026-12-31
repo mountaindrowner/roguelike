@@ -10,16 +10,16 @@ const C3MAPS=new Set(['town']);
 function c3On(){return C3.on&&!!cur&&C3MAPS.has(cur.id)&&state!=='title'}
 function toggle3d(){C3.on=!C3.on;try{localStorage.setItem('cott_3d',C3.on?'1':'0')}catch(e){}}
 // lens set-up: the same 30° pitch as the art at the centre, and a narrow lens so the perspective is gentle
-function c3Set(ZS,sx,sy){const fv=C3.fov*Math.PI/180;C3.ZS=ZS;C3.F=(ch/2)/Math.tan(fv/2);C3.D=C3.F/ZS+2*(C3.th||0);C3.sp=TH/TW;C3.cp=Math.sqrt(1-C3.sp*C3.sp);C3.tn=C3.sp/C3.cp;C3.k=TW/TH;
+function c3Set(ZS,sx,sy){const fv=C3.fov*Math.PI/180;C3.ZS=ZS;C3.F=(ch/2)/Math.tan(fv/2);C3.D=C3.F/ZS+2*(C3.th||0);C3.sp=C3.pit==null?TH/TW:Math.sin(C3.pit);C3.cp=Math.sqrt(1-C3.sp*C3.sp);C3.tn=C3.pit==null?C3.sp/C3.cp:C3.sp/B3.cp;C3.hk=C3.pit==null?1:C3.cp/B3.cp;C3.k=TW/TH;
   C3.tx=camX+sx;C3.ty=camY+sy;C3.cx=cw/2;C3.cy=ch*C3.cyK}
 // world point (x, y on the ground) -> how far it is toward the lens, its scale, and where it lands on screen
 // (h: how high above the ground plane it stands, on a map with real height: see 90bb_rise.js)
 const c3Rel=y=>(y-C3.ty)*C3.k,c3S=(y,h)=>C3.F/(C3.D-c3Rel(y)*C3.cp-(h?h*C3.tn:0));
-function c3Y(y,h){const r=c3Rel(y);return h?C3.cy+C3.F*(r*C3.sp-h)/(C3.D-r*C3.cp-h*C3.tn):C3.cy+C3.F*r*C3.sp/(C3.D-r*C3.cp)}
+function c3Y(y,h){const r=c3Rel(y);return h?C3.cy+C3.F*(r*C3.sp-h*C3.hk)/(C3.D-r*C3.cp-h*C3.tn):C3.cy+C3.F*r*C3.sp/(C3.D-r*C3.cp)}
 const c3X=(x,y,h)=>C3.cx+(x-C3.tx)*c3S(y,h);
 // screen -> the ground point under it
 function c3Inv(X,Y){const v=c3InvV(X,Y);return C3.a?trnW(v[0],v[1]):v}
-function c3InvV(X,Y){const d=Y-C3.cy,r=d*C3.D/(C3.F*C3.sp+d*C3.cp),s=C3.F/(C3.D-r*C3.cp);return[C3.tx+(X-C3.cx)/s,C3.ty+r/C3.k]}
+function c3InvV(X,Y){const d=Y-C3.cy,w=C3.F*C3.sp+d*C3.cp,r=C3.pit!=null&&w<C3.F*.06?-1600:d*C3.D/w,s=C3.F/(C3.D-r*C3.cp);return[C3.tx+(X-C3.cx)/s,C3.ty+r/C3.k]}
 // world -> screen for anything (labels, numbers, coins): treated as lying on the ground where it is
 // (h: how much of y is height above the ground rather than distance; only a turned view needs to be told)
 function w2s(x,y,h){if(C3.active&&cur.rise)return riseS(x,y,h||0);if(C3.active&&C3.a){const v=trnV(x,y+(h||0));return[c3X(v[0],v[1]),c3Y(v[1])-(h||0)*c3S(v[1])]}return C3.active?[c3X(x,y),c3Y(y)]:[x*SC+offX,y*SC+offY]}

@@ -1174,3 +1174,18 @@ The user said yes to reshaping Tumbledown and the Petal Road, "those 2 first". T
 - **Check:** `GX=1 node land_look.js map out x,y,turn,clock` takes pictures and lists sloping water, things out of reach and rules broken for decorations.
 - A place with no walls no longer keeps empty pictures of them, so the bigger maps use no more memory than the small ones did.
 - **A tap on a hill** goes to the ground he can see: where a crest hides the tile behind it, the nearer tile wins. `GX=1 node land_tap.js map x,y …` checks it from all four sides.
+
+## The battle test: a turn-based RPG fight in its own arena (31 Dec 2026)
+
+Asked for: fights that pop, like a classic turn-based RPG with Golden Sun's effects and moments; roaming creatures, a big transition, an arena per dungeon, and free movement outside fights. On trial in the mill cellar only. It is off unless the page sets `window.COTT_BATTLE` or the address has `?battle`; the public game does not change until it is judged.
+
+**The camera** (asked for: "how Golden Sun and similar do their camera work, so it's not just a flat plane"). What those two games do, from reviews and fan write-ups found by search (their pages could not be opened from here):
+- While you choose, the lens stands behind the party and looks over their shoulders.
+- Once you commit, it swings away and goes round to whoever is acting; the widest swings come round far enough to see the party's faces.
+- The fighters are flat pictures. What moves is where they stand, how big they are, and the backdrop. A little chance in the angle keeps two swings from matching.
+
+What we do with it:
+- An arena is a whole round room, built on all sides (`src/92a_arena.js`), never a stage with one back wall. The wall between the lens and the fight is taken away as it passes (`btSee`).
+- The grandest thing in the room stands where the party looks: -28 degrees.
+- A shot is a few numbers (`btShot`): which way, how steep, how wide, how near, looking at what. The lens drifts, never stands quite still, and never lands on the same angle twice.
+- The lens can now tilt (`C3.pit`). `null` is the 30 degrees everything else is drawn at.

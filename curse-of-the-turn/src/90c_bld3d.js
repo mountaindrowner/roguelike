@@ -44,9 +44,9 @@ function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height
 uniform vec4 uAt;uniform vec2 uTs;uniform vec4 uC;uniform vec4 uC2;uniform vec4 uR;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 vec2 turn(vec2 p){return vec2(p.x*uAt.z+p.y*uAt.w,p.y*uAt.z-p.x*uAt.w);}
-uniform float uUp;void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*uC2.w-uUp;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;vec2 rr=p.xz-uR.zw;p.xz=vec2(rr.x*uR.x-rr.y*uR.y,rr.x*uR.y+rr.y*uR.x)+uR.zw;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/cp;
+uniform float uUp;void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*.8660254-uUp;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;vec2 rr=p.xz-uR.zw;p.xz=vec2(rr.x*uR.x-rr.y*uR.y,rr.x*uR.y+rr.y*uR.x)+uR.zw;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/.8660254,yy=ht*cp;
  if(uM>.5){float X=p.x-uO.x,Y=p.z*sp-p.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
- else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(p.x-uC2.x)/d,Y=uC.w-uC.x*(p.y-rel*sp)/d;
+ else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(p.x-uC2.x)/d,Y=uC.w-uC.x*(yy-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
     // flat light per face, and a dark line one texel in from every edge: the outline pixel art has, in 3D
     // light: the hour's sun (its angle and colour) over a sky fill; lamps and lit windows near by; a glint off iron, water and glass;
@@ -457,21 +457,21 @@ function b3Scaled(b){const im0=Array.isArray(b.img)?b.img[0]:b.img;if(!im0)retur
 // people still walk in front and behind.
 // (a turned view turns the point first; b3Sc is the scale of what is drawn there)
 function b3View(p){const dx=p[0]-C3.tx,dz=p[2]-C3.ty*B3.k;return[C3.tx+dx*C3.co-dz*C3.si,p[1],C3.ty*B3.k+dx*C3.si+dz*C3.co]}
-function b3Sc(p){if(C3.a)p=b3View(p);return C3.F/(C3.D-(p[2]-C3.ty*B3.k)*B3.cp-(p[1]/B3.cp)*B3.sp)}
-function b3Proj(p){if(C3.a)p=b3View(p);const sp=B3.sp,cp=B3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(p[1]-rel*sp)/d]}
+function b3Sc(p){if(C3.a)p=b3View(p);return C3.F/(C3.D-(p[2]-C3.ty*B3.k)*C3.cp-(p[1]/B3.cp)*C3.sp)}
+function b3Proj(p){if(C3.a)p=b3View(p);const sp=C3.sp,cp=C3.cp,rel=p[2]-C3.ty*B3.k,ht=p[1]/B3.cp,d=C3.D-rel*cp-ht*sp;return d<20?null:[C3.cx+C3.F*(p[0]-C3.tx)/d,C3.cy-C3.F*(ht*cp-rel*sp)/d]}
 // (all: the ground of a place built as one model. Part of it is always behind the lens; the chip cuts it off there)
 function b3Rect(M,all){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
-  const sp=B3.sp,cp=B3.cp,tz=C3.ty*B3.k;let off=false;const co=C3.co,si=C3.si,tx=C3.tx,trn=C3.a;b3Each(M,(x,h,z)=>{if(trn){const dx=x-tx,dz=z-tz;x=tx+dx*co-dz*si;z=tz+dx*si+dz*co}const rel=z-tz,d=C3.D-rel*cp-h/cp*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return all?{sx:0,sy:0,sw:cw,sh:ch}:null;
+  const sp=C3.sp,cp=C3.cp,c0=B3.cp,tz=C3.ty*B3.k;let off=false;const co=C3.co,si=C3.si,tx=C3.tx,trn=C3.a;b3Each(M,(x,h,z)=>{if(trn){const dx=x-tx,dz=z-tz;x=tx+dx*co-dz*si;z=tz+dx*si+dz*co}const rel=z-tz,d=C3.D-rel*cp-h/c0*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h/c0*cp-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return all?{sx:0,sy:0,sw:cw,sh:ch}:null;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
 function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M,b.all);if(r){b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
   if(C3.a&&trnSwing()&&rmReady())trnOne(todo);
   for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);if(rmReady())rmGlass();const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
-  const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,C3.a*50].map(v=>v.toFixed(2)).join()+[,cw,ch,Lt.key,lamps.length].join(',')+'|'+todo.map(b=>(b._id||(b._id=++B3.ids))+(b.p3==='room'?'@'+b.m3M.at[0].toFixed(1)+'_'+b.m3M.at[1].toFixed(1):'')).join(',');
+  const key=[C3.tx,C3.ty,C3.F,C3.D,C3.cx,C3.cy,C3.a*50,C3.sp*99].map(v=>v.toFixed(2)).join()+[,cw,ch,Lt.key,lamps.length].join(',')+'|'+todo.map(b=>(b._id||(b._id=++B3.ids))+(b.p3==='room'?'@'+b.m3M.at[0].toFixed(1)+'_'+b.m3M.at[1].toFixed(1):'')).join(',');
   const gl=B3.gl,still=key===B3.key;let draw=todo;
   if(still)draw=todo.filter(b=>b.m3M.dyn);else{B3.key=key;b3Cells(todo)}
   if(!draw.length){if(GX.on)gxBack();return}const c=B3.cv,q=B3.q;if(GX.on)gxLend(gxLay('B',B3.aw,B3.ah,true));else if(c.width!==B3.aw||c.height!==B3.ah){c.width=B3.aw;c.height=B3.ah}
-  gl.viewport(0,0,B3.aw,B3.ah);gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uR,C3.co,C3.si,C3.tx,C3.ty*B3.k);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,B3.sp,B3.cp);gl.uniform2f(B3.L.uV,B3.aw,B3.ah);gl.enable(gl.SCISSOR_TEST);
+  gl.viewport(0,0,B3.aw,B3.ah);gl.uniform1f(B3.L.uM,0);gl.uniform4f(B3.L.uR,C3.co,C3.si,C3.tx,C3.ty*B3.k);gl.uniform4f(B3.L.uC2,C3.tx,C3.ty*B3.k,C3.sp,C3.cp);gl.uniform2f(B3.L.uV,B3.aw,B3.ah);gl.enable(gl.SCISSOR_TEST);
   if(!still){gl.scissor(0,0,B3.aw,B3.ah);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
   // each model in its own cell, through the lens shifted so that its place on the screen falls on the cell
   for(const b of draw){const r=b._r,a=b._a;gl.scissor(a[0],B3.ah-a[1]-a[3],a[2],a[3]);if(still)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
