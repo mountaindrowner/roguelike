@@ -1533,6 +1533,36 @@
    ],
    "story": [],
    "note": "The six who tow the huts. Background: text."
+  },
+  {
+   "key": "orris",
+   "name": "Orris",
+   "role": "main",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "orris",
+    "jncorris",
+    "spporris"
+   ],
+   "story": [
+    "Orris"
+   ],
+   "note": "A travelling post inspector of the Meridian. In his fifties, exact, dry, very tired, kind without saying so. Was stone in the third chair, his hand on a lock, for two hundred and forty years. Never raises his voice."
+  },
+  {
+   "key": "csefolk",
+   "name": "Porters and the woman with string",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "csetagw",
+    "cseporta",
+    "cseportb"
+   ],
+   "story": [],
+   "note": "Heartfall afterwards: tags on chairs, measuring for a lift. Background: text."
   }
  ]
 }

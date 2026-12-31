@@ -1117,3 +1117,18 @@ Code: `src/90zz_i_bellow.js` (the camp, the drake), `90zz_j_crown.js` (the climb
 - **Heartfall sets its own camera distance** from the window, so that all of him fits.
 - **Inch's tips are shown once**, on the card. They used to be repeated in the line at the bottom.
 - **The people of the camp and the drake's scars are stand-ins** (see PIXELLAB.md).
+
+## C12, The man with the leather case (31 Dec 2026)
+
+Code: `src/90zz_m_home.js` (the quest, what the chapter's parts share, what he carries), `90zz_n_case.js` (Orris, the names, Heartfall afterwards), `90zz_o_lift.js` (the governor, the old junction, the brake, the way home), `90zz_p_supper.js` (Tumbledown and the inn). Checked by `tools/check/c12_*.js`.
+
+- **Waking Orris is only waiting.** Eighteen waits, at most one a second or so, and no meter. Things happen meanwhile: the umbrellas open one by one, soot lands, Rauth asks whether it is meant to take this long. Walking away loses nothing, but nobody wakes for someone who leaves.
+- **The dragon drew what he saw** on the back of the survey plate. The older engraving lies under it. Neither says what the hero meant to cut.
+- **Six names end the list**; the rest of the hundred is implied. Ashlow gets one copy, Inch learns the other. `flags.cseN` holds which he read.
+- **Heartfall afterwards** (`flags.homed`): tags on the chairs, porters measuring the slide, Rauth's own chair turned to the door.
+- **Hands in pictures are painted by a tool**, `tools/check/c12_case_hand.js`, and kept as pixel runs. Change the tool, not the numbers.
+- **The Heart goes into the ore cage on the crews' own clock.** If he is somewhere else, it goes in without him and they say so.
+- **The brake is about letting teeth go by.** The lift climbs one tooth a beat; most are worn. It is timed on the clock, not on frames or sound. A miss costs only another go.
+- **The lift stays.** From then on Frostbell, the old junction and the Bellows are one ride apart, both ways.
+- **Three days home**, by three pictures or on foot.
+- **The goal arrow** used to flip when a goal was far behind the camera, and could hide under the buttons on a phone. Mended everywhere.
