@@ -1138,3 +1138,5 @@ Code: `src/90zz_m_home.js` (the quest, what the chapter's parts share, what he c
 - **The testimony shows one line only**: Saltstair, first witness, age nine. The rest is C13's.
 - **Anything carried in town is a small 2D piece.** One moving 3D prop makes the whole town redraw.
 - **The goal arrow** used to flip when a goal was far behind the camera, and could hide under the buttons on a phone. Mended everywhere.
+
+- **C12 after the playtest.** Before naming a flag, search for it in every earlier chapter; test start states must hold what those chapters really leave. `camBox` is for wide windows: `riseCam` lets go of it before he leaves the screen or goes behind the buttons. XP for a quiet ending is paid at the next door, not on the scene. Cards leave out what cannot be done from here.

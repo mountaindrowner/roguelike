@@ -418,7 +418,7 @@ function sppGirlPut(){let n=sfN('sppgirl');if(!n){n=placeNpc(NPCS.find(q=>q.id==
 
 // ---------- every frame ----------
 const SPLNK=[28.2,27,25,23,21,20.3];
-function sppFrame(dt){{const v=C6.img&&(SPP.own===C6.img||dlg&&cseOn())?'hidden':'',e=$('toasts');if(e.style.visibility!==v)e.style.visibility=v}/* nothing is announced over a picture */if(SPP.file)sppFileF(dt);if(SPP.an){const f=SPP.an;if(f(dt)&&SPP.an===f)SPP.an=null}
+function sppFrame(dt){{const v=C6.img&&(SPP.own===C6.img||dlg&&cseOn())?'hidden':'',e=$('toasts');if(e.style.visibility!==v)e.style.visibility=v;const b=$('big'),w=C6.img&&SPP.own===C6.img?'hidden':'';if(b.style.visibility!==w)b.style.visibility=w}/* nothing is announced over a picture */if(SPP.file)sppFileF(dt);if(SPP.an){const f=SPP.an;if(f(dt)&&SPP.an===f)SPP.an=null}
   if(!sppOn('town')||!sppHome())return;
   // Orris has come up behind him, and does not stop: he knows where the table is
   if(SPP.orr&&!cutscene){SPP.orr=0;const D=NPCS.find(n=>n.id==='spporw'),w=[[18,12],[19,13],[20,13],[18,13]].find(a=>!heroAt(a[0],a[1])&&!npcs.some(n=>!n.gone&&n.x===a[0]&&n.y===a[1]));if(D&&w&&!flags.stew){const n=placeNpc(D);n.x=n.rx=w[0];n.y=n.ry=w[1];n._go=1;turnTo(n,-1,0);later(.9,()=>{if(!sppOn('town'))return;cartBark('spporw','I\'ll want a table. A long one.',4);sfGo('spporw',sppPath(w,[10,13]),2.6,()=>{n.gone=true;if(Math.hypot(P.x-10,P.y-13)<10)tone(170,.12,'sine',.04,130)})})}}

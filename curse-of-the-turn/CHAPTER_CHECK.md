@@ -261,3 +261,26 @@ Every beat of C11.1 to C11.3 is there, and all eighteen lines of talk are word f
   - On a wide window his head was above the picture and his own feet below it.
 - **Checked again, unchanged:** C07's bow, C08's bells, C09's receiver, C10 from cage to end card, the sellers, the turning view.
 - **Note on C08's bells:** the plain test player, who uses no abilities, wins about one time in three. That was so before this chapter.
+
+### C12, The man with the leather case (31 Dec 2026)
+
+Every beat of C12.1 to C12.3 is there. 38 lines are word for word; a dozen are the same thought in fewer words, or said by somebody who is in the room (the table of maps is Quill and Orris talking, not a description). "He has spent a season" is "You have", as all the narration is.
+
+Three parts were built side by side, then played from end to end by somebody who had built none of it, with a mouse and with a thumb.
+
+- **Found and mended here:**
+  - The flag that says the chairs are written down was called `names`, and C09 already counts its copper tallies in `flags.names`. Anybody who had really played C09 could not finish C11: the forewoman never lent the hook. It is `flags.chairs` now, and the shared start states of the tests carry what C09 really leaves behind.
+  - On a narrow window he could walk off the side of the picture, or in behind the buttons, in every place with a `camBox` (thirteen, since C08). The lens follows him now, however narrow it is.
+  - "We're ready" did nothing. The driver goes when he is told.
+  - Level-ups landed on the last quiet beat at the table. They are paid outside, afterwards.
+  - Six people spoke at once when he came up the well. Now it is Orris, then the king.
+  - Missed, the change of watch and the bowls say when they come round again.
+  - Nothing showed the way out of Heartfall.
+  - An open journal did not stop the Heart going in behind it.
+  - A chair had Pell's name on it, who belongs to C21.
+  - `sat` was set in C09 and drawn nowhere. People who sit down now sit down.
+  - Redrawn: the ore cage and the Heart on it, the hand on the survey, the well as it gets later.
+- **Played:** desktop, from C11's last flag to C12's; and on an upright phone. Slow, impatient and clumsy players; pictures or on foot; saved and loaded in nine places; old saves from C01, C09 and C11.
+- **Not done:** real phones; sound by ear; a single save carried from C09 to here (each join was checked by itself).
+- **Known and left:** walking back up the mitten road after the chapter takes hours, where the first time it took days. The big map has no list of places.
+
