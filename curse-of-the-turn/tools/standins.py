@@ -414,6 +414,28 @@ def stoker(f):   # shovels under the baths: bare arms, leather apron, a wet clot
     f.recol([(lambda h,s,v,y,x:20<=h<=40 and s<=30 and y>=12 and v>=14,'2a1c16 4a3224 6e4c34 8e6648',14,50),
              (lambda h,s,v,y,x:s>=70 and v>=26,'50585c 7c868a a8b2b2 ccd4d0',26,76)])
     scarf(f,'8a9496 c0c8c4 e6e8de',12,False);soot(f,2)
+# C11, the Bellows: people who live on runners. Charcoal, leather and one hot colour each; ash on every shoulder
+def bwfore(f):   # the forewoman: brim helmet, brass goggles pushed up on it, a leather apron, an orange kerchief
+    f.recol([(lambda h,s,v,y,x:y>=13 and 185<=h<=220,'7a2c10 b04a18 dc7428 f49a48',14,70),
+             (lambda h,s,v,y,x:y>=13 and 10<=h<=32 and s>=40 and v<=62 and abs(x)<7,'2a1a14 4a3022 6a4830 8a6442',14,60)])
+    helmet(f,'3a1c12 6e3420 a4512c c87844',False);ashy(f)
+    if f.front:
+        x=f.cx+f.f
+        for a in(-3,2):
+            for i,j,c in[(0,0,'ffe6a0'),(1,0,'d8a040'),(0,1,'c08830'),(1,1,'7a5218')]:f.put(x+a+i,f.top+0+j,hexc(c))
+        for a in(-1,0,1):f.put(x+a,f.top+0,hexc('5a3c18'))
+    soot(f,1)
+def bwsoup(f):   # the woman who reads the soup: grey plait tied up in a rag, brick-red dress, the bowl
+    f.recol([(lambda h,s,v,y,x:y<=13 and 10<=h<=32 and s>=36 and v<=52,'4e4a50 77727a a29ca2 cbc5c6',12,50),
+             (lambda h,s,v,y,x:y>=13 and 190<=h<=250 or y>=13 and s<=12 and 12<=v<=40,'4a1814 74281c 9c3e28 bc5c3c',12,44)])
+    turban(f,'6a2418 a43c22 d0603a');ashy(f)
+def tow(cloth,ker,hat=None,trow='1c1a20 2e2a30 443e42 5c5456'):
+    def g(f):
+        f.recol([(lambda h,s,v,y,x:13<=y<25 and not(8<=h<=26 and s>=36 and v>=48),cloth,14,72),
+                 (lambda h,s,v,y,x:y>=25 and v>=14,trow,12,46)])
+        if hat:hat(f)
+        scarf(f,ker,12,False);ashy(f);soot(f,1)
+    return g
 CAST={ # id: (base figure, painter, rows taken out, what it is)
  'bathk':('carer',bathk,(),'the bath attendant'),
  'ashboya':('potboy',ashboya,(),'the bigger wet boy'),
@@ -434,6 +456,14 @@ CAST={ # id: (base figure, painter, rows taken out, what it is)
  'beadg':('potgirl',beadg,(),'sells beads'),
  'beadb':('potboy',beadb,(2,10),'sells beads'),
  'stoker':('sailorc',stoker,(),'stokes the baths'),
+ 'bwfore':('seamum',bwfore,(),'the forewoman at the Bellows'),
+ 'bwsoup':('carer',bwsoup,(),'reads the soup'),
+ 'bwtowa':('sailora',tow('2a1c18 4a3228 6e4c38 8e6a4e','7a2c10 b8501c e07c30'),(),'tows the kitchen'),
+ 'bwtowb':('minera',tow('22242a 383c44 545a64 747c86','6a1c18 a03028 c84c3c',lambda f:helmet(f,'26221f 443c36 665a4e 857664',False)),(),'tows the kitchen'),
+ 'bwtowc':('sailorb',tow('3a2418 6a3e22 96592e bc7a42','2c3c44 4a626c 6e8a92'),(),'tows the kitchen'),
+ 'bwtowd':('roadwoman',tow('2c2620 4a4034 6a5c4a 8a7a62','8a5a14 c08a24 e4b84a'),(),'tows the kitchen'),
+ 'bwtowe':('waged',tow('40201c 6a342a 90503c b07054','a89878 d0c4a4 eee6cc',lambda f:turban(f,'8a5a14 bc8622 e2b448')),(),'tows the kitchen'),
+ 'bwtowf':('peggirl',tow('2a2e2c 444a46 626a64 848c82','7a2c10 b8501c e07c30'),(),'cooks, and tows'),
 }
 def specks(im,least=5):
     p=im.load();seen=set()
