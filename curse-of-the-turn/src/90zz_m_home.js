@@ -28,3 +28,5 @@ Object.assign(PX_NPC,{orris:'orris',jncorris:'orris',spporris:'orris'});
 const HOMK=[()=>flags.names&&['A list of names','Off the backs of a hundred chairs. As many as could be read.']];
 const homKeep=()=>HOMK.map(f=>f()).filter(Boolean);
 SPEAK.orris={name:'Orris',img:()=>pxGet('orris')&&PX.orris.port||BLANK1};
+// the town's banner keeps up with its clock
+Object.defineProperty(MAPS.town,'sub',{enumerable:true,configurable:true,get(){const f=typeof flags==='object'&&flags||{};return f.reset?'A goblin town, four minutes slow':f.hour_taken?'A goblin town, getting by':f.hour_home?'A goblin town, on time':'A goblin town, stuck at the Hour'}});

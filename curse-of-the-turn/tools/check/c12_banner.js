@@ -1,0 +1,2 @@
+// the town's banner in each state of its clock
+const H=require('./H.js'),{B,AT}=require('./c12_lib.js');H.run('c12_banner',async h=>{await h.start(B+AT.homed,'town','start');h.log(await h.ev(()=>{const o=[];const s={...flags};for(const f of[{hour_home:0,hour_taken:0,reset:0},{hour_home:1,hour_taken:0,reset:0},{hour_taken:1,reset:0},{reset:1}]){Object.assign(flags,f);o.push(MAPS.town.sub+' / '+cur.sub)}flags=s;return JSON.stringify(o)}))});

@@ -1131,4 +1131,10 @@ Code: `src/90zz_m_home.js` (the quest, what the chapter's parts share, what he c
 - **The brake is about letting teeth go by.** The lift climbs one tooth a beat; most are worn. It is timed on the clock, not on frames or sound. A miss costs only another go.
 - **The lift stays.** From then on Frostbell, the old junction and the Bellows are one ride apart, both ways.
 - **Three days home**, by three pictures or on foot.
+- **Tumbledown got by without him.** A bucket line, a rota on a door, a baker with a candle. The people of the night the stone was taken are gone from `flags.homed` on. The king is third from the end, and goes in at half past six.
+- **The town's clock runs from `flags.reset`**, four minutes slow, on the tower and on every model of it.
+- **The filing cannot fail**, but it can be rough (`flags.file` `gentle` or `rough`), and the scratches stay.
+- **The change of watch and the two bowls come round again** the next evening if he misses them. A bed, a rest, or sitting with the girl brings him there.
+- **The testimony shows one line only**: Saltstair, first witness, age nine. The rest is C13's.
+- **Anything carried in town is a small 2D piece.** One moving 3D prop makes the whole town redraw.
 - **The goal arrow** used to flip when a goal was far behind the camera, and could hide under the buttons on a phone. Mended everywhere.
