@@ -107,8 +107,8 @@ function drawEnt(e,img,kind){if(!img)return;/* its picture is still on the way: 
   if(e.burn>0&&Math.floor(T*10+(e.ph||0))%2){ctx.fillStyle=K.f1;ctx.fillRect(cx-3+Math.round(Math.sin(T*9)*3),y-img.height+4,2,2)}
   if(_J)ctx.restore();
   if(!BTL.st&&kind==='mon'&&e.lv&&e.awake&&!e.ally&&e.hp>0&&!e.tele&&!(e.open>0)&&!witRead(e)){ctx.font='bold 7px monospace';ctx.textAlign='center';const ly=Math.round(y-img.height-(e.hp<e.max?7:3)),tx='Lv'+e.lv;ctx.fillStyle='#000';ctx.fillText(tx,cx+1,ly+1);ctx.fillStyle=lvCol(e);ctx.fillText(tx,cx,ly)}
-  if(kind==='mon'&&e.hp<e.max&&e.hp>0){const bw=e.boss?40:16,bx=Math.round(cx-bw/2),bt=Math.round(y-img.height-4);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt-1,bw+2,4);ctx.fillStyle='#401010';ctx.fillRect(bx,bt,bw,2);ctx.fillStyle=e.ally?'#6ac8e8':e.boss?'#ff7a20':'#e0503a';ctx.fillRect(bx,bt,Math.ceil(bw*e.hp/e.max),2)}
-  if(isH&&party.length>1&&(combat||e.hp<e.max)){const bw=14,bx=Math.round(cx-bw/2),bt=Math.round(by+2);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt,bw+2,3);ctx.fillStyle=e.hp<e.max*.3?'#e0503a':'#4ac04a';ctx.fillRect(bx,bt+1,Math.ceil(bw*Math.max(0,e.hp)/e.max),1)}
+  if(!BTL.st&&kind==='mon'&&e.hp<e.max&&e.hp>0){const bw=e.boss?40:16,bx=Math.round(cx-bw/2),bt=Math.round(y-img.height-4);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt-1,bw+2,4);ctx.fillStyle='#401010';ctx.fillRect(bx,bt,bw,2);ctx.fillStyle=e.ally?'#6ac8e8':e.boss?'#ff7a20':'#e0503a';ctx.fillRect(bx,bt,Math.ceil(bw*e.hp/e.max),2)}
+  if(!BTL.st&&isH&&party.length>1&&(combat||e.hp<e.max)){const bw=14,bx=Math.round(cx-bw/2),bt=Math.round(by+2);ctx.fillStyle='#000';ctx.fillRect(bx-1,bt,bw+2,3);ctx.fillStyle=e.hp<e.max*.3?'#e0503a':'#4ac04a';ctx.fillRect(bx,bt+1,Math.ceil(bw*Math.max(0,e.hp)/e.max),1)}
   hits.push({x:cx-img.width/2,y:y-img.height,w:img.width,h:img.height,ref:isH?{t:'hero',h:e}:kind==='npc'?{t:'npc',n:e}:{t:'mon',m:e}})}
 function tileRect(x,y){const m=map[y][x]===1,sw=y+1<MH&&map[y+1][x]===1;return m?[x*TW,y*TH-WH,TW,TH+(sw?0:WH)]:[x*TW,y*TH,TW,TH-(sw?WH:0)]}
 function drawWater(x,y,X,Y){ctx.fillStyle='#1e4a6a';ctx.fillRect(X,Y,TW,TH);ctx.fillStyle='#2a6088';ctx.fillRect(X,Y+2,TW,TH-4);
