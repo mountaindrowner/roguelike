@@ -1,0 +1,9 @@
+// C10's memory and phones. node c10_mem.js save|phone|side
+const H=require('./H.js'),{B,kit}=require('./c10_lib.js');const part=process.argv[2]||'save',E="flags.emb=1;flags.barn=1;";
+const P1=[['first',B,'ember','cage'],['night',B+E+"qs.ember=1;",'ember','barn'],['sale',B+E+"flags.coats='lost';qs.ember=2;",'ember','barn'],['book',B+E+"flags.coats='lost';flags.badge='saw';qs.ember=3;",'embaths','start'],['offer',B+E+"flags.coats='lost';flags.badge='saw';flags.dupe=1;qs.ember=4;",'embaths','start']];
+H.run('c10m'+part,async h=>{const K=kit(h);const go=async n=>n==='night'?K.prop('ebbarn',0):h.ev(n=>{if(n==='sale')ebSale('saw');if(n==='book')tubBook();if(n==='offer')tubOffer()},n);
+ for(const[n,c,m,s]of P1){await h.start(c+'inv.stoneMax=inv.stones=9;',m,s);await h.sleep(900);if(n!=='first')await go(n);await h.wait(()=>!!dlg,90);await h.sleep(700);await h.ev(()=>finishType());await h.shot(n);
+  if(part==='save'){await h.ev(()=>{finishType();autoSave()});await h.p.reload();await h.p.waitForFunction(()=>typeof state!=='undefined'&&state==='title',null,{timeout:20000});await h.ev(()=>loadGame());await h.sleep(2600);
+   const S=()=>h.ev(()=>JSON.stringify({m:cur.id,P:[P.x,P.y],cs:cutscene,dlg:!!dlg,can:canAct(),q:qs.ember,hud:$('quest').innerText.split('\n')[1]}));h.log(n,'loaded in the middle',await S());if(n!=='first'){await go(n);await h.wait(()=>!!dlg,80);h.log(n,'begins again',await h.ev(()=>$('dlgT').innerText.slice(0,40)))}}
+  else{if(n==='offer'){await h.ev(()=>{closeDlg();c6Hide();TUB.m='bolts';cutscene=null;loadMap('embaths','start')});await h.sleep(900);await h.shot('room')}if(n==='sale'){await h.ev(()=>{c6Hide();cutscene=null;closeDlg();loadMap('ember','baths')});await h.sleep(1200);await h.shot('street')}}}
+},{max:88000,...(part==='phone'?{ctx:{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}}:part==='side'?{ctx:{viewport:{width:844,height:390},deviceScaleFactor:2,isMobile:true,hasTouch:true}}:{})});

@@ -104,7 +104,8 @@ function startTravel(x,y,o,npc){travel={x,y,o,npc,seen:mons.filter(m=>vis[m.y][m
 function travelStep(){const tr=travel;if(!tr||!canAct()||targeting)return;if(tr.combat&&P.hp<tr.hp){travel=null;return}if(P.x===tr.x&&P.y===tr.y){travel=null;if(tr.o){turnTo(P,tr.o.tx-P.x,tr.o.ty-P.y);showInfo({t:'prop',o:tr.o},true)}if(tr.npc&&!tr.npc.gone)talkTo(tr.npc);if(tr.door){lastAct=0;act(0,-1)}return}
   const nowSeen=mons.filter(m=>vis[m.y][m.x]&&m.awake&&!m.obj).length;if(nowSeen>tr.seen||combat&&!tr.combat){travel=null;if(combat)log('You stop: battle!','#ffd080');return}
   const d=bfs(tr.x,tr.y);let best=null,bv=d[P.y][P.x];for(const[dx,dy]of D4){const x=P.x+dx,y=P.y+dy;const it=itemAt(x,y);if(inb(x,y)&&d[y][x]<bv&&!monAt(x,y)&&(!npcAt(x,y)||cartInWay(npcAt(x,y)))&&!(it&&it.k==='hole'&&(x!==tr.x||y!==tr.y))){bv=d[y][x];best=[dx,dy]}}
-  if(!best){travel=null;return}lastAct=0;const ex=exits.find(e=>e.x===P.x+best[0]&&e.y===P.y+best[1]);if(ex&&!(tr.x===ex.x&&tr.y===ex.y)&&!exits.some(e=>e.x===tr.x&&e.y===tr.y&&e.to===ex.to)){travel=null;return}/* the next tile of the same wide way out is the way out */if(!act(best[0],best[1]))travel=null}
+  // somebody walking across the only way through: he waits for them (two and a half seconds at most), he does not give up
+  if(!best){if(!combat&&(tr.w=(tr.w||0)+1)<26&&npcs.some(n=>n._sf&&!n.gone&&cheb(P.x,P.y,Math.round(n.rx),Math.round(n.ry))<4))return;travel=null;return}tr.w=0;lastAct=0;const ex=exits.find(e=>e.x===P.x+best[0]&&e.y===P.y+best[1]);if(ex&&!(tr.x===ex.x&&tr.y===ex.y)&&!exits.some(e=>e.x===tr.x&&e.y===tr.y&&e.to===ex.to)){travel=null;return}/* the next tile of the same wide way out is the way out */if(!act(best[0],best[1]))travel=null}
 
 // ================= the big screens: journal (J), party (I), map (M) =================
 let panelTab=null,panelHero=0;

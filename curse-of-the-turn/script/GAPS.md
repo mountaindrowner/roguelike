@@ -28,14 +28,14 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 
 | Who | Part | Lines | Characters |
 |---|---|---:|---:|
-| Sister Ashlow | Companion | 38 | 2549 |
-| Sella | Companion | 40 | 1771 |
+| Sister Ashlow | Companion | 41 | 2655 |
+| Sella | Companion | 41 | 1782 |
 | King Grubnose | Quest giver | 24 | 1661 |
 | Marigold | Vendor | 23 | 1527 |
 | Tobin | Companion | 30 | 1385 |
 | Beren | Companion | 24 | 1302 |
 | Professor Tinwhistle | Companion | 8 | 1228 |
-| Grell | Companion | 21 | 1102 |
+| Grell | Companion | 23 | 1137 |
 | Tess Ratchet | Quest giver | 19 | 912 |
 | Linn | Main | 20 | 898 |
 | Mother Rosecap | Quest giver | 8 | 831 |
@@ -58,16 +58,21 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | The clerk | Quest giver | 4 | 217 |
 | A tired woman | Quest giver | 3 | 185 |
 | The near keeper | Quest giver | 8 | 183 |
+| The eye over the tower | Antagonist | 5 | 167 |
 | The mother of the boy | Quest giver | 4 | 165 |
 | Baron Verek Mudgrin | Boss | 3 | 162 |
+| The bath attendant | Quest giver | 4 | 161 |
 | The freight clerk | Quest giver | 3 | 151 |
+| The ash miner | Quest giver | 2 | 151 |
 | The far keeper | Quest giver | 7 | 137 |
+| The auctioneer | Quest giver | 2 | 137 |
 | The air clerk | Quest giver | 2 | 107 |
 | The dispenser | Quest giver | 2 | 88 |
 | The mother | Quest giver | 1 | 52 |
 | The man at the forge | Antagonist | 3 | 48 |
-| The eye over the tower | Antagonist | 1 | 8 |
+| The weighing clerk | Quest giver | 1 | 37 |
 | The cook of the pipe kitchen | Quest giver | 0 | 0 |
+| The jeweller | Vendor | 0 | 0 |
 
 ## 6. To decide: voiced or text
 
@@ -86,6 +91,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | The salve woman | 2 | no | — | — | — | — |
 | The wick man | 2 | no | — | — | — | — |
 | A girl selling breakfast | 2 | no | — | — | — | — |
+| The jeweller | 0 | no | — | — | — | — |
 
 Marigold's beds are free, so in place of a sale she has what she says when he wakes. Sorrel lends her bowl and sells nothing. The salve woman and the wick man sell nothing yet and stay text.
 

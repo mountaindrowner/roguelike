@@ -54,6 +54,8 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c09_seam.js walk\|fight plan\|mash`, `c09_forge.js scene\|tobin\|fight plan\|mash [cart\|pull\|left] [1\|2\|3]` | The mine and the forge: walked, fought with care, and by attacking only (which has to lose). `c09_pins.js` runs the beds all the way round. `JOB=ranger\|rogue\|tiefling` plays another job; `LOG=1` writes each turn. |
 | `tools/check/c09_wire.js play\|tobin\|miss`, `c09_rest.js down\|hem\|ride with\|home` | The receiver, cut on the beat and off it; the clerk, Beren both ways, Hemmer's Rest, the ice, the end card. |
 | `tools/check/c09_mem.js seam\|forge\|wire\|hem\|fps\|phone\|side [names]`, `c09_dusk.js` | Saving and taking back a turn, frame times, phones; who goes in at nine. |
+| `tools/check/c10_play.js g\|n press\|lift [ash]` | All of C10 from the cage to the end card: with Grell and Sella or without, pressing or lifting, with Ashlow or by post. |
+| `tools/check/c10_life.js`, `c10_save.js`, `c10_door.js`, `c10_pics.js`, `c10_look.js`, `c10_mem.js save\|phone\|side`, `c10_undo.js` | The town left to itself and frame times; an old save and every stage; the bath door through the queue; every drawn picture; any place from any side (`TURN=1\|2\|3`); stopping in the middle of each scene and loading; phones; taking back a turn. |
 | `tools/check/black.js [seconds] [name]` | Watches the picture during a fight for a black frame. |
 | `tools/check/c07_fps.js` | How long a frame takes in each new place, beside Tumbledown. |
 | `tools/check/knot_out.js gx\|pen [lose\|back\|gone\|net\|hang]`, `knot_real.js gx\|pen desk\|phone play\|wear\|save` | Out of the first Knot and round the places by it, drawn by the graphics chip (the other tests use the pen): with the chip taken away, pictures that never arrive, every armour and job, and from the save. |
@@ -225,3 +227,18 @@ Not done by real keys: the whole of C08 in one sitting. Nobody in the chapter ha
 Played: every script in the table for C09. Both fights with all four jobs: careful play wins, attacking only loses. Saving and loading in the middle of the mine, the forge, the receiver, the slip and the ice; a fight begun again after loading starts from its beginning. Taking back a turn in either fight gives back exactly the turn before. Frame time in every new place is level with Tumbledown or better, except the forge, which is a little slower. `decorAudit()` 0 unruled and no violations. Seen on a desktop and on a phone held both ways. Earlier checks run again: C05 old saves, C06's bell, the Lost Glimmer, C08's landing, meeting and way out.
 
 Not done by real keys: the whole of C09 in one sitting. Nobody in the chapter has a recorded voice yet.
+
+## C10, The town built from his rubbish (31 December 2026)
+
+| Found | Fixed |
+|---|---|
+| Somebody from the queue in the bathhouse doorway made a click on the door do nothing. | He waits for whoever is crossing. This was true of every narrow way in the game. |
+| Beren's feather could arrive on top of the first sight of the town, and the first sight was then lost. | The note waits; the arrival tries again until it can play. |
+| Some choices had an action but not their own words ("Goodbye" in place of "Press down"). Three were in C09. | All say what they do. |
+| The wet boys had a goblin's portrait, and Rauth had none. | Theirs, and one eye. |
+| The baths' upper walls were white with light, and the ledgers looked pinned to the wall. | Darker tile, lower lamps, ledgers on lines over the deep end. |
+| The cup had no handle, his sleeve was a bare arm, the bucket was a heap. | Redrawn. |
+
+Played: from the cage at Hemmer's Rest to the end card, both ways (Grell, Sella and Ashlow with him, pressing down; alone, lifting clear), and the auction seen, asked about and missed. The queue, pilgrims, lots and sluice run with him elsewhere. An old save from the end of C09 rides on. Each of the five scenes stopped in the middle, saved and loaded begins again. Taking back a turn gives back the same place and time. 60 frames a second in the street. `decorAudit()` 0 unruled and no violations. Seen from four sides and on a phone held both ways. Earlier checks run again: C05's night and missed show, C06's walk home, C07's ferry, C08's way out, C09's mine, forge fight and ride.
+
+Not done by real keys: the whole of C10 in one sitting. Its 19 new people are stand-ins, and nobody in it has a recorded voice yet.

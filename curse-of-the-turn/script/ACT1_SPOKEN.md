@@ -1683,7 +1683,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Go in
 - ▸ *He says:* Not yet
 
-`80_ui.js:143 drawPanel`
+`80_ui.js:144 drawPanel`
 
 - ▸ *He says:* Quit to title
 - ▸ *He says:* Keep playing
@@ -3041,7 +3041,6 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: Are we going anyway?
 - ▸ *He says:* I'd quite like my sheep.
 - **Inch**: It's gone red.
-- **Inch** *(a note on screen)*: The far door's shut till midnight. They sent us back with the empties.
 - *You are weighed. Beren is weighed. The bag is weighed separately.*
 - *You are weighed, and labelled, and shut in.*
 - *North, through blue ice. An emergency lamp goes by, and lights something just above the roof.*
@@ -3055,6 +3054,173 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* It is behind you
 - **The narrator**: It goes over. Whatever it was, it had a handle.
 - ▸ *He says:* Go on
+
+`90zz_f_ember.js:151 talk`
+
+- **?**: Shh. Selling.
+  - or: Everything here has been refused by a dragon. You won't find a better reference.
+- ▸ *He says:* What's next?
+- ▸ *He says:* Not today
+- **?**: Pipe. Then more pipe. The good things come in the morning, when they've cooled.
+  - or: Pipe.
+  - or: Forty to forty-three. One owner.
+- **?**: The tears of the last god. Set in silver. Forty gold.
+- ▸ *He says:* They look like brass
+- ▸ *He says:* What was he crying about?
+- ▸ *He says:* No thank you
+- **?**: They are brass. He was a very practical god.
+- **?**: Nobody's ever asked. ...I'll say the prices.
+- **?**: I felt it weep, in my hand. It was warm.
+- ▸ *He says:* It was very recently on fire
+- ▸ *He says:* I'm glad
+- **?**: So is anybody, when they weep.
+- **?**: He spits, it drops in the wet, it goes round. Two for a gold.
+- ▸ *He says:* Two, please
+- ▸ *He says:* And the silver ones?
+- ▸ *He says:* No thanks
+- **?**: Mind. That one's still cross.
+- **?**: Same ones. He puts a hat on them.
+- **?**: Somebody opened the sluice. I've narrowed it down to me.
+  - or: Hot water's out at the top of the hour. All of it. I shout first.
+- ▸ *He says:* Did you shout?
+- ▸ *He says:* Good night
+- **?**: I thought about shouting.
+- **?**: I've put the tent up. Inside.
+- ▸ *He says:* There's a sky out here
+- ▸ *He says:* Very wise
+- **?**: I've seen it. On the whole I think the span is excessive.
+
+`90zz_f_ember.js:183 ebFirst`
+
+- *You have spent the last mile imagining a wasteland.*
+- *There is a queue.*
+- *There is a notice, apologising for the length of the queue.*
+- **Inch**: I like it here.
+
+`90zz_g_lots.js:66 ebNight`
+
+- *In the night, somebody opens the sluice.*
+- *Two boys. They have lost the scraps, their shoes and most of their confidence.*
+- **Grell**: Where's my coat?
+- **Sella**: On the boy.
+- **Grell**: He's got a brother.
+- *Sella takes off her coat.*
+- *In the morning Grell has a bucket of hot water. He is trying to shrink his coat to fit the smaller one.*
+- *Sella watches for several minutes. Then she goes to get a needle.*
+- **The bath attendant**: Lost property. That one's a lady's. Don't be difficult about it.
+- **The two boys of the runoff**: It's got pins in.
+- **The bath attendant**: Eleven pins. I want eleven back. Say it.
+- **The two boys of the runoff**: ...Eleven.
+
+`90zz_g_lots.js:72 ebMiner`
+
+- **?**: You missed it. ...You've a face like you'd have wanted to see it.
+  - or: I'm forty to forty-three. It's only a box.
+- ▸ *He says:* What was in it?
+- ▸ *He says:* Can I see?
+- ▸ *He says:* Good luck
+- **?**: He's not collected it yet. Quick.
+  - or: Before he starts, then.
+
+`90zz_g_lots.js:75 ebSale`
+
+- **?**: Forty to forty-three. One owner.
+- *He tips it out. Bent spectacles. A blue cup. A badge.*
+- *A post inspector, named Orris. Two holes, clean through.*
+- **Inch**: That's the same as the holes in your PARCEL.
+- **The ash miner**: I know the vent. Every few years he clears the front of his shelf. Last time a whole dining room came down.
+- **The ash miner**: This week it's one bag. One thing at a time.
+- *One thing at a time, so that somebody would notice.*
+- **Inch**: He's laying a trail. Is it for us?
+- **Inch**: It is, isn't it.
+- ▸ *He says:* I expect so.
+- ▸ *He says:* It might be for somebody else
+- **The auctioneer**: Sold! It goes in the book. The archive's burned down twice, so we keep another at the baths.
+- **The auctioneer**: Nobody's managed to set fire to the deep end.
+
+`90zz_h_baths.js:70 tubAtt`
+
+- **?**: It bends. It's only a knee. ...You asked, this time. You did ask to come in.
+  - or: I've burnt the towel. It kept trying to get up.
+- ▸ *He says:* Did you get your pins?
+- ▸ *He says:* Good night
+- **?**: Ten. I'm not angry. I'm just going to keep saying it.
+- **?**: You're not in the queue.
+- ▸ *He says:* We need a bed
+- ▸ *He says:* What is the queue for?
+- **?**: It's for the baths. We've apologised about it.
+- **?**: We've a barn. The hot pipe goes through it. Mind the two boys, they fish the runoff all night.
+- **?**: The end one's yours tonight. Copper. It's paid for.
+- ▸ *He says:* Who paid?
+- ▸ *He says:* Thank you
+- **?**: It was in the tin. It was still hot.
+
+`90zz_h_baths.js:75 tubClerk`
+
+- **?**: Lot forty-two. I drew it before he cleaned it. People will clean things.
+- ▸ *He says:* Can I see?
+- ▸ *He says:* In a minute
+
+`90zz_h_baths.js:160 tubBook`
+
+- **The weighing clerk**: Lot forty-two. That's how it came in.
+- *Behind the pin, folded four times, there is some paper. She has been using it to keep her place.*
+- *"...and if you go on shaking hands with every sick person we come across I am going to sew them to your cuffs. A."*
+- *Sister Ashlow asks for his glove. She turns back the seam.*
+- *She takes a needle out of her sleeve and ties one knot. It is the one in every finger.*
+- **Sister Ashlow**: I don't remember any of it.
+- **Sister Ashlow**: I was hoping it was somebody who was going to turn out to be rich.
+- **Sister Ashlow**: Did you know?
+- *You trace the seam of the glove, and post it to the shrine.*
+- *The answer is a row of the same knots, and a demand for the rest of her stationery.*
+
+`90zz_h_baths.js:168 tubOffer`
+
+- *After dark. The water in the end bath is going round.*
+- *Then it stops, and goes round the other way.*
+- *A claw puts something down in the reflection. A brass collar. There is a row of scratches under the lip.*
+- **Inch**: That's OURS. That's off the CLOCK.
+- **The eye over the tower**: Leave the handprint on the glass. Take your town home.
+- *A plate comes up through the water. It has a hollow for a palm, and a column of tiny marks.*
+- *You have seen it before, at the forge. This is where the sailors' names ought to be. The brass is clean.*
+
+`90zz_h_baths.js:171 tubAsk`
+
+- **The eye over the tower**: It is a very good offer.
+- ▸ *He says:* What happens after tonight?
+- ▸ *He says:* Where are their names?
+- ▸ *He says:* Show me the price.
+- *A hooked nail draws a circle in the steam. Then it draws it again. And again.*
+- ▸ *He says:* And after that?
+- **The eye over the tower**: You would not notice. Nobody does.
+- **The eye over the tower**: I took them off. I thought you would prefer it.
+
+`90zz_h_baths.js:173 tubPrice`
+
+- *You roll the edge of your seal along the rim.*
+- *One bolt slides home. A second one stays out.*
+- *You lay your wrist in the hollow. Beside it is a needle, marked ROLL OF TURNS. It does not move.*
+- *Something else does.*
+- *A red thread, feeling its way along the tiles. Toward the copper badge on the attendant's apron.*
+- *It wants a little more weight than you have given it.*
+- ▸ *He says:* Lift clear
+- ▸ *He says:* Press down
+
+`90zz_h_baths.js:184 tubTalk`
+
+- **The bath attendant**: Private baths cost extra.
+- **The bath attendant**: If you want to use my hand, ask.
+- *You cannot look at her. You had been trying to work out whether it was small enough.*
+- *She shows you where it went. All the way to where she would have been.*
+- *She turns the plate over, with the tongs.*
+- *Under the rim there is a groove. It runs round to a second name.*
+- *Press a seal in there, and the order stays alive, even with the old line cut. It takes what is missing from the next name along.*
+- **Inch**: So he needs somebody who goes everywhere. To sign for it.
+- **Inch**: That's YOU. You go everywhere.
+- **Inch**: Are you going to tell him no?
+- ▸ *He says:* Not yet. Let him expect me.
+- **Inch**: Oh. Oh, that's SNEAKY.
+- *You take your seal out of the bridge, and put it in your pocket.*
 
 `95_input.js:48 catchWisp`
 

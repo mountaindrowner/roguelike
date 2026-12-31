@@ -14,5 +14,5 @@ H.run('ln5',async h=>{await h.start(PRE,'town','start');await h.sleep(1200);awai
  h.log('lamp',await h.ev(()=>JSON.stringify({lamp:flags.lnLamp,sea:(p=>p&&p.m3o.v)(props.find(p=>p.kind==='lnsea')),a:(a=>({u:a.unruled,v:a.violations&&a.violations.length}))(decorAudit())})));
  // and on the spot, at 19:40, when he is standing in the town
  await h.ev(()=>{flags.lnShow=0;flags.lnMissed=0;flags.lnLamp=0;flags.scenery=0;clock=(19*60+38-360)*100;nextTick=clock+100;loadMap('town','start')});await h.sleep(800);await h.say();
- await h.wait(()=>flags.lnShow,60);h.log('onspot',await h.ev(()=>JSON.stringify({m:hhmm(),miss:flags.lnMissed,pm:LNS.pm})));
+ await h.clean();for(let i=0;i<6&&!await h.ev(()=>flags.lnShow);i++){await h.key(' ',1,500);await h.sleep(300)}await h.wait(()=>flags.lnShow,60);h.log('onspot',await h.ev(()=>JSON.stringify({m:hhmm(),miss:flags.lnMissed,pm:LNS.pm})));
 },{max:100000});

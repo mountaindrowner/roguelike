@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1100)
+## What he sees when he looks at things (1191)
 
 
 ### `55_act.js`
@@ -754,6 +754,11 @@ None of this is voiced.
 - A little brass seal on a cord
 - A replacement. It waited here for you.
 - Your name on the front. Still wrapped.
+- "...I am going to sew them to your cuffs. A."
+- Two hard beads
+- A god's tears, or a dragon's spit. Two for a gold.
+- A dragon's offer
+- Your seal, in the bridge, and it goes on for ever. He thinks you are thinking about it.
 
 ### `90zo_hollow.js`: The Hollow: he wakes (C01.2)
 
@@ -1262,7 +1267,102 @@ None of this is voiced.
 - I went down and took a rubbing. Of the loaf. It's gone to your baker. URGENT.
 - Hello? It's stopped shaking. Has it stopped for everybody?
 
-## The journal (132)
+### `90zz_f_ember.js`
+
+- of the queue.
+- **exit**: Up there, he is expecting you. (The next chapter is still being written.)
+- **exit**: It goes up to Heartfall. Not yet. Not without knowing what he wants.
+- I came for a wash. In the spring.
+- I'm only in it to see what it's for.
+- It moves. You have to not look at it.
+- Somebody let me in front once. I've never got over it.
+- Is this the queue for the queue?
+- Somebody in the queue
+- Up to Heartfall by morning. He's said to be in. He's always in.
+- A boy with tongs
+- I've got one with a bubble in. I'm not selling that.
+- Got a hinge. Got a hinge and a BIT of hinge.
+- Don't stand there, you're in front of the fish.
+- A boy in a coat
+- She put me a pocket in. It goes all the way down.
+- There's eleven pins. I've got to give back eleven.
+- His brother, in a coat
+- It USED to be the biggest coat in the world.
+- I sat on one.
+- I bid on a door last week. It turned out to be a tooth.
+- A dealer in pipe
+- It's all pipe, if you look at it long enough.
+- I dug this up. I'm buying it back. It's complicated.
+- It'll want letting out by spring. Boys do that.
+- I've looked at the sluice gate. I don't like who tied it.
+- Is that it? Is that the sky? ...It just keeps going, doesn't it.
+- A pipe.
+- Half a hinge. The good half.
+- Eleven yards of chain. It says it's twelve.
+- A door, no handle.
+- A handle.
+- A very large spoon.
+- One boot, brass.
+- Forty to forty-three. One owner. Sold, to the ledger.
+- WATER! ...That's me shouting.
+- **o**: EMPTIES. It goes back when it is full of them.
+- **o**: North again, whenever somebody shuts the gate.
+- **Ride to Emberstead**: Not yet.
+- **A Painted Notice**: WE ARE SORRY about the length of the queue. Somebody has repainted it often.
+- **The Jeweller**: Small lights in the window. Every one of them was hot this morning.
+- **The Archive**: It has burned down twice. A card on the door: SEE THE BATHS.
+- **The Dial**: It came down whole. It took nine years to stop being too hot to stand on.
+- **The Sluice**: Open. The water comes down like a lot of people leaving a theatre.
+- **The Sluice**: Shut. It ticks as it cools.
+- **A Wheel**: Too big to sell. They have named it, and moved on.
+- **Beads, Cooling**: Brass, spat hot, dropped in water. They go round by themselves.
+- **Lots**: Ticketed. Everything here has been refused once already.
+- **A Bench**: It says REJECT on the underneath, where you put your hand.
+- **Lie down**: Ask at the baths first.
+- It is warm the whole way up.
+- **Lie down for a bit**: Not yet.
+- **The Barn**: Straw. A tent. The tent is indoors.
+- **The Barn**: Straw, and a stove pipe that goes through it on the way to somewhere else.
+
+### `90zz_g_lots.js`
+
+- Lot thirty-seven! It's pipe!
+- Went for four gold, the lot. I'd have liked the cup.
+- If you're after the badge, it's been written down. Twice.
+
+### `90zz_h_baths.js`
+
+- The bath attendant
+- The weighing clerk
+- I came in for ten minutes. What year is it? ...Don't tell me.
+- They hang the books over the deep end. I read the 1st to the 9th while I soak.
+- Mind the end one. The water's been going round the wrong way.
+- It says private baths cost extra. It doesn't say extra what.
+- Across the street, by the warm water. It's a barn. You can't miss it, it's got straw in.
+- Eleven pins. I'm counting.
+- Whoever sewed that pocket has done it before.
+- Duplicate sales. Everything twice. Is it wet? Good. It's meant to be.
+- Somebody's written in tonight's page. I don't remember a lot four hundred.
+- I've had to find something else to keep my place. It's a biscuit.
+- Badge. See drawing
+- It is mine. I don't remember it.
+- Send me the rest of my
+- stationery.
+- the next name
+- You. The copper one on the end's been paid for. Tonight. I didn't see who.
+- It's only a knee. It bends.
+- **Wait for the evening**: It is not yours.
+- **The End Bath**: Cold. Somebody has put the plug in, and a brick on the plug.
+- **The End Bath**: Paid for. The water is going round.
+- **The End Bath**: Copper. PRIVATE BATHS EXTRA.
+- **A Copper Bath**: Somebody's towel. Somebody's bath.
+- **Look up lot forty-two**: You do not know which lot.
+- **The Duplicate Book**: Every sale in Emberstead, for the second time. The pages are wavy.
+- **Towels**: Warm. Counted.
+- **A Bench**: Damp, in the shape of somebody.
+- **A Screen**: PRIVATE BATHS EXTRA.
+
+## The journal (139)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -1451,7 +1551,17 @@ None of this is voiced.
 - It's gone quiet through there. I tapped a nail in, and it stayed where I put it.
 - My granddad cut that seam for the ore. HE never said anything about selling the hours.
 
-## Cards: the big words across the screen (117)
+### `90zz_f_ember.js`
+
+- Emberstead. Ask at the baths about a bed.
+- The barn, by the warm water.
+- There is an auction, down on the dial.
+- They keep a second set of books at the baths.
+- The copper bath at the end. After dark.
+- He is expecting you, up the pilgrims' road. (The next chapter is still being written.)
+- Out of the tunnel, at Emberstead.
+
+## Cards: the big words across the screen (118)
 
 
 ### `30_world.js`
@@ -1661,7 +1771,11 @@ None of this is voiced.
 
 - HEMMER'S REST
 
-## Notes and refusals: the small words the game says (298)
+### `90zz_f_ember.js`
+
+- EMBERSTEAD
+
+## Notes and refusals: the small words the game says (301)
 
 
 ### `40_time.js`
@@ -2111,6 +2225,15 @@ None of this is voiced.
 ### `90zz_e_rest.js`
 
 - **A FREIGHT RECEIPT**: {party.length+1} items, condemned. To be collected
+
+### `90zz_f_ember.js`
+
+- **KEPT**: Two hard round beads
+
+### `90zz_h_baths.js`
+
+- **KEPT**: A second piece of the letter
+- her knee
 
 ### `95_input.js`
 

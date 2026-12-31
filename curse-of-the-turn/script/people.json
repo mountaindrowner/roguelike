@@ -170,7 +170,8 @@
    "voiced": "yes",
    "voice": null,
    "ids": [
-    "lwvoid"
+    "lwvoid",
+    "rauth"
    ],
    "story": [
     "Rauth"
@@ -998,7 +999,8 @@
    "voice": null,
    "ids": [
     "sella",
-    "sellaw"
+    "sellaw",
+    "ebsel"
    ],
    "story": [
     "Sella"
@@ -1146,7 +1148,8 @@
    "ids": [
     "beren",
     "fobe",
-    "hembe"
+    "hembe",
+    "ebber"
    ],
    "story": [
     "Beren"
@@ -1376,6 +1379,119 @@
    ],
    "story": [],
    "note": "They want nothing. Background: text. The child is never voiced."
+  },
+  {
+   "key": "bathk",
+   "name": "The bath attendant",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "bathk"
+   ],
+   "story": [
+    "The bath attendant"
+   ],
+   "note": "Runs the public baths at Emberstead. Dry, tired, fair. Counts pins."
+  },
+  {
+   "key": "ebauct",
+   "name": "The auctioneer",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "ebauct"
+   ],
+   "story": [
+    "The auctioneer"
+   ],
+   "note": "Fast and cheerful about rubbish."
+  },
+  {
+   "key": "ebminer",
+   "name": "The ash miner",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "ebmin"
+   ],
+   "story": [
+    "The miner"
+   ],
+   "note": "Knows the vent. Slow, exact, not easily frightened."
+  },
+  {
+   "key": "ebclerk",
+   "name": "The weighing clerk",
+   "role": "quest",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "ebwc"
+   ],
+   "story": [
+    "The weighing clerk"
+   ],
+   "note": "Draws every lot before it is cleaned. Proud of it."
+  },
+  {
+   "key": "ebjewl",
+   "name": "The jeweller",
+   "role": "vendor",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "ebjewl"
+   ],
+   "story": [],
+   "note": "Sells dragon-glass tears, and knows what they are."
+  },
+  {
+   "key": "ebboys",
+   "name": "The two boys of the runoff",
+   "role": "quest",
+   "voiced": "blocked",
+   "voice": null,
+   "ids": [
+    "ebboy",
+    "ebb1",
+    "ebb2",
+    "ebc1",
+    "ebc2",
+    "ebl1",
+    "ebl2"
+   ],
+   "story": [],
+   "note": "Children: text only."
+  },
+  {
+   "key": "emberfolk",
+   "name": "People of Emberstead",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "ebq0",
+    "ebq1",
+    "ebq2",
+    "ebq3",
+    "ebq4",
+    "ebp0",
+    "ebp1",
+    "ebbg",
+    "ebbb",
+    "ebstk",
+    "ebcr1",
+    "ebcr2",
+    "ebcr3",
+    "ebr1",
+    "ebr2",
+    "ebr3"
+   ],
+   "story": [],
+   "note": "The queue, pilgrims, bathers, bead children, the stoker, the crowd. Background: text."
   }
  ]
 }

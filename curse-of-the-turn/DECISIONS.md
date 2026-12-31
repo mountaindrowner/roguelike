@@ -1086,3 +1086,18 @@ Code: `src/90zz_a_seam.js` (the mine), `90zz_b_forge.js` and `90zz_c_crew.js` (t
 - **Looking up is a choice.** Three breaths under the shovel he saw from the other side in C06.
 - **The mine uses four finished monsters** nobody had met yet: gear-mite, wind-up soldier, cuckoo turret, pendulum automaton. `escapement` is still unused.
 - **A wrap-around texture has to be 64 or 128 on each side**; anything else is drawn black by the graphics chip.
+
+## C10, The town built from his rubbish (31 Dec 2026)
+
+Code: `src/90zz_f_ember.js` (the town), `90zz_g_lots.js` (the night in the barn, the auction), `90zz_h_baths.js` (the baths, the offer). Checked by `tools/check/c10_*.js`.
+
+- **The people here are stand-ins.** PixelLab had 6 generations left, so all 19 were drawn by `tools/standins.py` from finished figures. When the generations renew, put the real export in `art/px/<id>/`, take the name out of `CAST` in that script, and pack again. Nothing else changes.
+- **The town is what the dragon threw out**: cog walls, a street of slabs stamped REJECT, a sawn bell for the bathhouse porch, a clock face for the auction floor. It is always red midnight there.
+- **C09 now rides straight in.** The end card is followed by Emberstead, not by a walk back to Hemmer's Rest. The cage goes both ways. An old save made at the end of C09 finds "Ride to Emberstead" on the cage.
+- **The queue, the pilgrims, the lots and the sluice run on their own clocks.** If he does not come for lots forty to forty-three they are sold, and the miner lets him look before they are collected.
+- **Who gives the coats** (`flags.coats`): `theirs` if Grell and Sella are both with him, otherwise `lost` (the attendant's lost property, with eleven pins). They come back in the ending either way.
+- **The badge**: `flags.badge` `saw` or `asked`. **The knots**: `flags.knots` `here` (Ashlow ties one) or `post` (she writes back).
+- **The offer is one scene in the end bath.** Every question can be asked. The red thread crosses the real floor to the attendant. Press or lift (`flags.bathPress`) changes what he almost did, not what follows.
+- **He does not say no.** The seal comes out of the bridge again and Rauth is left to expect him (`flags.bridge`). C11, C12 and C22 use it.
+- **Bathers stand about in robes.** Nobody is in the water.
+- **Somebody walking across the only way through no longer cancels a click.** He waits up to two and a half seconds for them. Everywhere in the game.

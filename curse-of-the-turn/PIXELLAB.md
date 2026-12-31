@@ -149,3 +149,7 @@ Twenty characters for the Western Stair and Hollowhearth: Beren, the girl's fath
 ## C09 batch (30 Dec 2026)
 
 The Master of Seconds, made with the last of the month's generations, and three miners, two handlers, the wages clerk, the freight clerk, four of the crowd and four people of Hemmer's Rest. The mine's monsters are four of the finished ones that had not been used: gear-mite, wind-up soldier, pendulum automaton, cuckoo turret. **6 generations are left.** The mine, the forge, the receiver, the houses and the cage are our own 3D models.
+
+## C10: stand-ins, not PixelLab (31 Dec 2026)
+
+Nineteen people for Emberstead were made here by `tools/standins.py`, from the frames of finished figures: the bath attendant, the auctioneer, the miner, the weighing clerk, the jeweller, the stoker, the queue, two pilgrims, three bathers in robes, two bead children, and the two boys (wet, and in each kind of coat). **To make for real when the generations renew.** Their names are in `CAST` in that script. They are left out of the PixelLab library page.
