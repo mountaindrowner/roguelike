@@ -1140,3 +1140,9 @@ Code: `src/90zz_m_home.js` (the quest, what the chapter's parts share, what he c
 - **The goal arrow** used to flip when a goal was far behind the camera, and could hide under the buttons on a phone. Mended everywhere.
 
 - **C12 after the playtest.** Before naming a flag, search for it in every earlier chapter; test start states must hold what those chapters really leave. `camBox` is for wide windows: `riseCam` lets go of it before he leaves the screen or goes behind the buttons. XP for a quiet ending is paid at the next door, not on the scene. Cards leave out what cannot be done from here.
+
+## The map of everything built (31 Dec)
+
+- `tools/check/worldmap_data.js` lists every map and its ways out; `worldmap_shots.js a,b,c` takes each one drawn back whole, with its fog and dark lifted; `tools/worldmap_page.py` puts them on the painted world map and on a plan of each region (`tools/worldpage/index.html`, written to `dist/worldpage/`). Run all three after each chapter.
+- Places the painted map does not name (the Hollow, Rowcross, the Toll Road, the Old Landing, the Seam, Hemmer's Rest, the Old Junction) are put where the story and the game's own exits say, roughly.
+- To fix with C13: the last objective says "Saltstair, by the freight line". C13 opens at the night market in Tumbledown, where Saltstair is told, and then goes to Plumstairs.

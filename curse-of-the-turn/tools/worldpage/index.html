@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hourlands so far</title>
+<meta name="claude:search" content="Overhead world map of The Curse of the Turn, a 2D-HD fantasy RPG. A painted continent is lit where the game is built, with the hero's route and numbered stops. Tapping a stop opens a picture of that place taken from the game. Below, a plan of each region shows which places join. Other names: world atlas, game level map, area connections.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--sea:#1d3143;--deep:#132331;--ink:#f3e8cf;--soft:#c3cdd0;--road:#e8604c;--gold:#f0c66b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(25px,3vw,36px)}p{margin:.4em 0 0;max-width:64ch}
+header{padding:26px max(3vw,16px) 18px}header p{color:var(--soft)}
+.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+#map{position:relative;width:100%;min-width:900px;aspect-ratio:10/7}
+#map img,#map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pin{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:2px solid #2a1810;background:var(--gold);color:#2a1810;font:700 17px/1 'Alegreya Sans',sans-serif;cursor:pointer;padding:0;box-shadow:0 2px 0 #2a1810}
+.pin::after{content:"";position:absolute;inset:-5px}
+.pin:hover,.pin[aria-pressed=true]{background:var(--road);color:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#stop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--deep);padding:26px max(3vw,16px)}
+#stop img{width:100%;max-height:480px;object-fit:contain;display:block}
+#stop h2{margin-bottom:8px}#stop p{color:var(--soft)}
+.go{display:flex;gap:10px;margin-top:18px}.go button{min-height:44px;padding:0 18px;border:2px solid var(--gold);background:none;color:var(--ink);font:700 16px 'Alegreya Sans',sans-serif;cursor:pointer;border-radius:4px}.go button:hover{background:var(--gold);color:#2a1810}
+section{padding:44px 0 8px}section:nth-of-type(odd){background:#24394b}section:last-of-type{padding-bottom:50px}
+.head{padding:0 max(3vw,16px) 16px}.head p{color:var(--soft)}
+.board{position:relative;width:1500px;margin:0 auto}
+.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.n{position:absolute;margin:0}.n img{width:100%;display:block;border:2px solid #0b141c;border-radius:4px;box-shadow:0 5px 0 #0b141c66}
+.n figcaption{position:absolute;left:6px;bottom:6px;background:#0b141ce8;padding:1px 9px 2px;border-radius:3px;font-weight:700;font-size:17px;line-height:1.3}
+.n small{display:block;font-weight:500;font-size:14px;color:var(--gold)}
+.away{position:absolute;color:#fff;font-weight:700;background:#a8382a;padding:5px 12px;border-radius:3px;font-size:16px;line-height:1.25}
+@media(max-width:700px){#map{min-width:1100px}.pin{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:15px}.pin::after{inset:-7px}#stop{grid-template-columns:1fr;gap:14px}}
+</style></head><body>
+<header><h1>The Hourlands so far</h1><p id="sum"></p></header>
+<div class="scroll"><div id="map"><img src="map.jpg" alt="Painted map of the Hourlands"><svg viewBox="0 0 2000 1400" id="over" aria-hidden="true"></svg></div></div>
+<div id="stop" aria-live="polite"></div>
+<div id="regions"></div>
+<script>{
+/*DATA*/
+const $=i=>document.getElementById(i);
+$('sum').textContent=`Chapters 1 to 12: ${COUNT} places you can walk in. The bright parts of the map are built and the dark parts aren't yet. The red line is the hero's road. Tap a number to see the place.`;
+// x, y on the painted map; id; chapter; what joins it
+const S=[
+[950,1204,'hollow','Chapter 1','Where he is found, grown over with moss. The path climbs north to the Petal Road.'],
+[1000,1020,'town','Chapters 1 to 5, and 12','Home, and the middle of everything. Roads lead west to the Grove, east to the Capwood, south to the Petal Road and north-east to Rowcross. The old well goes to the Mistlands.'],
+[1010,1146,'road','Chapter 1','South of town. The windmill stands here, with the Mill Cellar Knot under it.'],
+[1088,968,'rowcross','Chapter 2','Two rows of houses across a brown river, north-east of town.'],
+[910,1078,'grove','Chapter 3','West of town: the shrine, the stone garden and Sister Ashlow’s house.'],
+[950,915,'sunk1','Chapter 3','Under the Grove. Three water rooms, going down.'],
+[1108,1088,'toll','Chapter 4','East along the Petal Road. The Lantern Stumps lie beyond it, and a drain there runs under the Keep.'],
+[1090,1153,'keep','Chapter 4','Two ways in: through the gate from the Toll Road, or up through the old laundry.'],
+[1290,944,'capwood','Chapter 4','East of town, and it runs south to the Keep. The Rot Below, a Knot, is here.'],
+[580,408,'hushpine','Chapter 6','The well in Tumbledown opens here, through the Sorting House.'],
+[350,418,'rimehollow','Chapter 6','A frozen village and its school.'],
+[620,264,'wolfgate','Chapter 6','The mail rail climbs here. One way leads to Frostbell, the other down to the sea.'],
+[470,285,'frostbell','Chapters 6 and 12','The monastery. The inspection lift comes up beside its dispatch room.'],
+[445,215,'landing','Chapter 7','Where the salt packet calls. The ship sails down the west coast.'],
+[310,572,'ferrymoor','Chapter 7','A town on stilts. East into the reeds, west over the sand to Glimmerhold.'],
+[350,824,'abbey','Chapter 7','By boat through the Reed Cuts, in at a broken window.'],
+[240,734,'glimmer','Chapter 7','The wisps’ town. A side door leads to the Room of Replies.'],
+[670,460,'stair','Chapter 8','Six days upriver by ship, then up the steps.'],
+[610,614,'hhearth','Chapter 8','The city hung under the mountain. Lifts go down to the vent bells and the mine.'],
+[505,700,'seam','Chapter 9','The mine that hums, between the city and the forge.'],
+[570,747,'anvil','Chapter 9','The foundry. A public lift goes back to Hollowhearth, and a freight cage goes north.'],
+[745,540,'hemmer','Chapter 9','The end of the freight line. An ice cage goes on north from here.'],
+[850,369,'ember','Chapter 10','The ash town, with its baths and its auction yard.'],
+[985,196,'bellows','Chapter 11','A camp on runners. Two ways up from it: the pilgrims’ path and the waste slide.'],
+[930,250,'heartfall','Chapters 11 and 12','The dragon’s crater and the hundred chairs, behind the iron lip.'],
+[560,335,'junction','Chapter 12','The ore line from the Bellows ends here. Its lift climbs to Frostbell, and that’s the way home.']];
+const at=i=>S[i-1];
+const veil=S.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]==='capwood'?62:s[2]==='hhearth'||s[2]==='wolfgate'?120:98}"/>`).join('');
+const P=(d,o='')=>`<path d="${d}" fill="none" stroke="#fff3da" stroke-width="11" stroke-linecap="round" opacity=".55" ${o}/><path d="${d}" fill="none" stroke="#c5301f" stroke-width="5.5" stroke-linecap="round" ${o}/>`;
+const M=(a,b,c='')=>`M${at(a)[0]} ${at(a)[1]}${c||'L'}${at(b)[0]} ${at(b)[1]}`,L=(a,b)=>M(a,b);
+const dash='stroke-dasharray="4 15"';
+$('over').innerHTML=`<defs><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter><mask id="m"><rect width="2000" height="1400" fill="#fff"/><g filter="url(#b)" fill="#000">${veil}</g></mask></defs>
+<rect width="2000" height="1400" fill="#0c1722" opacity=".64" mask="url(#m)"/>`
++[[1,3],[3,2],[2,4],[2,5],[5,6],[3,7],[7,8],[2,9],[9,8],[10,11],[13,12],[12,14],[15,17],[18,19],[19,20],[20,21],[23,24],[24,25],[26,13]].map(q=>P(L(...q))).join('')
++P(M(11,12,'C430 380 520 330 '))+P(M(15,16,'C400 660 400 760 '))
++P(M(14,15,'C300 190 90 300 120 470 S220 590 '))+P(M(15,18,'C330 520 470 560 540 500 S610 480 '))
++P(M(21,22,'C700 740 760 620 '))+P(M(22,23,'C745 450 800 410 '))
++P(M(24,26,'C860 150 760 330 '))
++[[1,-32,8,'end'],[3,-32,8,'end'],[4,32,6,'start'],[7,32,6,'start'],[14,0,-34],[20,-32,6,'end'],[22,32,6,'start'],[26,-32,8,'end']].map(([i,dx,dy,a='middle'])=>`<text x="${at(i)[0]+dx}" y="${at(i)[1]+dy}" text-anchor="${a}" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="21" fill="#3a2015" stroke="#f6ead0" stroke-width="5" paint-order="stroke">${N[at(i)[2]]}</text>`).join('')
++P(M(2,10,'C960 600 760 340 '),dash);
+const pins=S.map((s,i)=>{const b=document.createElement('button');b.className='pin';b.id='pin'+(i+1);b.textContent=i+1;b.style.left=s[0]/20+'%';b.style.top=s[1]/14+'%';b.setAttribute('aria-label',N[s[2]]);b.onclick=()=>show(i);$('map').append(b);return b});
+const show=i=>{i=(i+S.length)%S.length;const s=S[i];pins.forEach((p,k)=>p.setAttribute('aria-pressed',k===i));
+ $('stop').innerHTML=`<img src="p/${s[2]}.jpg" alt="${N[s[2]]} from above"><div><h2>${i+1}. ${N[s[2]]}</h2><p><b>${s[3]}</b></p><p>${s[4]}</p><div class="go"><button id="prev">Back</button><button id="next">Next stop</button></div></div>`;
+ $('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);const w=$('map').parentNode;w.scrollTo({left:s[0]/2000*$('map').offsetWidth-w.clientWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};show(1);
+// boards: [id, x, y, width, note]; joins between them; signs to other regions [text, x, y, id joined]
+const R=[
+{t:'The Petal Vale',d:'Chapters 1 to 5, and supper in Chapter 12. North is up.',h:1240,n:[['town',520,300,470],['hall',430,20,190],['inn',650,20,190],['clockroom',870,20,190],['tobinshop',1090,20,180],['nellhouse',1300,20,180],['rowcross',1080,235,250],['tollyard',1035,475,200],['capwood',1270,455,215,'Knot: the Rot Below'],['grove',130,330,320],['ashhouse',20,190,190],['sunk1',20,610,200],['sunk2',20,810,200],['sunk3',20,995,200],['road',500,690,440],['millfloor',270,730,190,'Knot: the Mill Cellar'],['millhouse',270,930,190],['hollow',540,1000,280],['toll',975,790,275],['roots',900,1070,300],['culvert',1240,1090,220],['laundry',1260,890,215],['keep',1250,650,235],['mess',1030,665,160]],
+ j:'town-hall town-inn town-clockroom town-tobinshop town-nellhouse town-rowcross town-tollyard town-capwood town-grove grove-ashhouse grove-sunk1 sunk1-sunk2 sunk2-sunk3 town-road road-millfloor road-millhouse road-hollow road-toll toll-roots roots-culvert culvert-laundry laundry-keep toll-keep keep-mess capwood-keep',s:[['Down the old well, to the Sorting House',20,40,'town']]},
+{t:'The Mistlands',d:'Chapters 6 and 12.',h:860,n:[['sorting',30,90,230],['hushpine',330,60,340],['rimehollow',330,370,340],['rimeschool',30,400,230],['rimedry',30,620,230],['wolfgate',750,300,340],['frostbell',1160,330,300],['dispatch',1190,120,230],['landing',750,600,340],['junction',1160,590,310]],
+ j:'sorting-hushpine hushpine-rimehollow rimehollow-rimeschool rimeschool-rimedry rimehollow-wolfgate wolfgate-frostbell frostbell-dispatch wolfgate-landing junction-frostbell',s:[['Up the well, to Tumbledown',30,20,'sorting'],['By ship, to Ferrymoor',420,740,'landing'],['Ore line from the Bellows',1200,815,'junction']]},
+{t:'The Lanternmarsh',d:'Chapter 7.',h:640,n:[['packet',30,60,310],['glimmer',30,350,330],['replies',400,470,230],['ferrymoor',480,130,420],['reedcuts',1010,60,420],['abbey',1050,390,300]],
+ j:'packet-ferrymoor ferrymoor-glimmer glimmer-replies ferrymoor-reedcuts reedcuts-abbey abbey-ferrymoor',s:[['From the Old Landing',60,10,'packet'],['Upriver, to the Western Stair',700,540,'ferrymoor']]},
+{t:'The Deepholds',d:'Chapters 8 and 9. This one goes down, so lower is deeper.',h:1130,n:[['stair',40,70,320],['hhearth',500,60,400],['hhair',1010,40,250],['hhkitch',1010,220,250],['hhrooms',1240,390,240],['hhledge',900,500,330],['seam',500,640,360],['anvil',500,870,400],['anvilr',130,880,270],['hemmer',1020,880,400]],
+ j:'stair-hhearth hhearth-hhair hhearth-hhkitch hhkitch-hhrooms hhrooms-hhledge hhearth-hhledge hhearth-seam seam-anvil anvil-anvilr anvil-hemmer',s:[['By ship, from Ferrymoor',60,15,'stair'],['Ice cage, to Emberstead',1130,800,'hemmer']]},
+{t:'The Ashfall',d:'Chapters 10 to 12. The way up to the dragon.',h:830,n:[['embaths',60,60,270],['ember',30,340,400],['bellows',530,320,400],['crpath',540,50,340],['crslide',560,620,340],['crlip',1020,300,250],['heartfall',1060,20,400]],
+ j:'ember-embaths ember-bellows bellows-crpath bellows-crslide crpath-crlip crslide-crlip crlip-heartfall',s:[['Ice cage, from Hemmer’s Rest',60,650,'ember'],['Ore line, to the Old Junction',1060,650,'bellows']]}];
+$('regions').innerHTML=R.map(r=>{const c={};r.n.forEach(([i,x,y,w])=>c[i]=[x+w/2,y+w*A[i]/2]);
+ const ln=(a,b)=>`<path d="M${a}L${b}" stroke="#0b141c" stroke-width="13"/><path d="M${a}L${b}" stroke="#f0c66b" stroke-width="5"/>`;
+ return `<section><div class="head"><h2>${r.t}</h2><p>${r.d}</p></div><div class="scroll"><div class="board" style="height:${r.h}px"><svg viewBox="0 0 1500 ${r.h}" aria-hidden="true">${r.j.split(' ').map(q=>{const[a,b]=q.split('-');return ln(c[a],c[b])}).join('')}${r.s.map(s=>`<path d="M${s[1]+90} ${s[2]+16}L${c[s[3]]}" stroke="#e8604c" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>`).join('')}</svg>${r.n.map(([i,x,y,w,k])=>`<figure class="n" style="left:${x}px;top:${y}px;width:${w}px"><img src="p/${i}.jpg" loading="lazy" alt=""><figcaption>${N[i]}${k?`<small>${k}</small>`:''}</figcaption></figure>`).join('')}${r.s.map(s=>`<div class="away" style="left:${s[1]}px;top:${s[2]}px">${s[0]}</div>`).join('')}</div></div></section>`}).join('');
+}</script></body></html>
