@@ -37,7 +37,7 @@ function aoBake(){const n=clutter.reduce((s,c)=>s+(c.m3M?1:0),0),m=props.reduce(
 const MMC={key:'',c:null};
 function miniMap(){const key=[cur.id,clock,P.x,P.y,Math.floor(T*2)].join();if(MMC.key===key)return MMC.c;MMC.key=key;let c=MMC.c;if(!c||c.width!==MW||c.height!==MH){c=MMC.c=document.createElement('canvas');c.width=MW;c.height=MH;MMC.d=null}
   const g=c.getContext('2d'),im=MMC.d||(MMC.d=g.createImageData(MW,MH)),d=new Uint32Array(im.data.buffer);
-  for(let y=0,k=0;y<MH;y++)for(let x=0;x<MW;x++,k++){const m=map[y][x];d[k]=!seen[y][x]||m===1||m===2?0:m===3?0xff8a5a2a:m===4?0xff3a5a8a:vis[y][x]?0xff5a6a7a:0xff2c343e}
+  for(let y=0,k=0;y<MH;y++)for(let x=0;x<MW;x++,k++){const m=map[y][x];d[k]=!seen[y][x]||m===1||m===2||m===4&&ter[y][x]==='deep'?0:ter[y][x]==='rock'?0xff6a7078:m===3?0xff8a5a2a:m===4?0xff3a5a8a:vis[y][x]?0xff5a6a7a:0xff2c343e}
   g.putImageData(im,0,0);return c}
 
 // ---------- where the interface is: asked of the page a few times a second, not several times a frame ----------

@@ -36,6 +36,8 @@ function pathTufts(g,edges){const BI=BIOME[B.biome],lt=BI.t[0],dk=BI.t[1];
 const WSTY={village:'earth',blossom:'earth',cave:'rock',fort:'rock',shroom:'shroom',snow:'snow',temple:'masonry'};
 const WRH=TH+WH+6; // a wall row's canvas: the tile's top, its face below, and room for rubble
 function bakeWalls(img,W,H){
+  // a place without one wall in it needs no pictures of walls: every row is the same empty dot
+  if(!map.some(r=>r.includes(1))){const c=document.createElement('canvas');c.width=c.height=1;return map.map(()=>c)}
   const gd=img.data,sty=WSTY[cur.bio]||'rock',seed=hashStr(cur.id)+77,isW=(x,y)=>!inb(x,y)||map[y][x]===1,F=tileField(isW);
   const amp={rock:.66,shroom:.62,earth:.56,snow:.5,masonry:.34}[sty],bias={rock:.15,shroom:.15,earth:.12,snow:.12,masonry:.08}[sty];
   const N1=gnoise(rng(seed),8,W,H),N2=gnoise(rng(seed+1),2.5,W,H),NL=gnoise(rng(seed+2),sty==='earth'?3.5:sty==='snow'?9:5.5,W,H),NC=gnoise(rng(seed+3),16,W,H),NJ=gnoise(rng(seed+4),4,W,H+40);

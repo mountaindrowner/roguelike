@@ -112,7 +112,7 @@ function trnFly(){const go=(a,fn)=>{const b=a.b||(a.b=trnBase(a.x1,a.y1)),h=Math
 // The darkness lies flat on the ground, but the trees at the far edge stand up past it. Whatever it was at each tile of that
 // edge, it is carried on up the screen from there.
 function trnTop(){const DA=drawDark.a,q=trnQ(),n=q&1?MH:MW,E=WH+TW*2;if(!DA||DA.length!==MW*MH||rmReady()||cur.dark&&!C3.a)return;const am=ambient(),
-    at=i=>{const w=q===0?[i*TW,-E]:q===2?[i*TW,MH*TH+E]:q===1?[-2*E,i*TH]:[MW*TW+2*E,i*TH],v=trnV(w[0],w[1]);return[c3X(v[0],v[1]),c3Y(v[1])]};
+    at=i=>{const w=q===0?[i*TW,-E]:q===2?[i*TW,MH*TH+E]:q===1?[-2*E,i*TH]:[MW*TW+2*E,i*TH],v=trnV(w[0],w[1]),h=cur.land&&cur.rise?landAt(w[0]/TW,w[1]/TH):0;return[c3X(v[0],v[1],h),c3Y(v[1],h)]};
   let a=at(0);const back=at(n)[0]<a[0];for(let i=0;i<n;i++){const b=at(i+1),y=Math.round((a[1]+b[1])/2),k=q===0?i:q===2?(MH-1)*MW+i:q===1?i*MW:i*MW+MW-1;let l=Math.round(Math.min(a[0],b[0])),r=Math.round(Math.max(a[0],b[0]));a=b;if(i===0)back?r=cw:l=0;if(i===n-1)back?l=0:r=cw;
     l=Math.max(0,l);r=Math.min(cw,r);if(y<=0||r<=l)continue;gradePass(l,0,r-l,y,am);const d=1-DA[k]*.97,c=(v,o)=>Math.round(v*(1-d)+255*d);ctx.globalCompositeOperation='multiply';ctx.fillStyle='rgb('+c(6)+','+c(4)+','+c(14)+')';ctx.fillRect(l,0,r-l,y)}}
 

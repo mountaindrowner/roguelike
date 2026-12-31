@@ -293,7 +293,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 *30 spoken, 3 narration, 7 things he can say. To voice: 24 lines, 1238 characters.*
 
-`90q_tobin.js:88 talk`
+`90q_tobin.js:89 talk`
 
 - **Tobin**: Mind the grate. The water came out of the wrong end last time. I'd like to see it happen again.
 - ▸ *He says:* What do I do?
@@ -307,12 +307,12 @@ Every line the game can say, in the order it is played. Read from the code by `t
   - or: It came up last time. So I'm holding it upside down.
 - **A cook**: You sent us the first bucket. These are for you.
 
-`90q_tobin.js:96 n.talk`
+`90q_tobin.js:97 n.talk`
 
 - **The girl on the step**: There was water, so I washed Dad's lantern. Look what was under the soot.
 - *A mark, stamped in the brass: a fist over a gate.*
 
-`90q_tobin.js:127 tbBark`
+`90q_tobin.js:128 tbBark`
 
 - **Tobin** *(in passing)*: Wrong end!
   - or: Too soon. It came back down.
@@ -320,7 +320,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
   - or: It's coming out of your good boot!
 - **The apprentice** *(in passing)*: It's in the trough!
 
-`90q_tobin.js:129 tbAfter`
+`90q_tobin.js:130 tbAfter`
 
 - **Tobin**: Click {TBS.w}. Did you count?
 - **Tobin**: There's a loose tooth on the delivery wheel. It makes the water late. The return wheel could use one.
@@ -328,7 +328,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Tobin**: Look at the blue flag. It isn't late any more.
 - **Tobin** *(in passing)*: Water on click {TBS.w}. Put the tooth there.
 
-`90q_tobin.js:133 tbDone`
+`90q_tobin.js:134 tbDone`
 
 - *Clean water, right up to the mark. Upstairs, the boot gives back one last cupful.*
 - *A hand comes out from under the grate. You pass it a tool.*
@@ -351,14 +351,14 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 *8 spoken, 1 narration, 3 things he can say. To voice: 9 lines, 437 characters.*
 
-`90u_clock.js:51 talk`
+`90u_clock.js:52 talk`
 
 - **Tess Ratchet**: Two of them now. Look at him go.
 - **Tess Ratchet**: Only the king can say if he signed it. At present he is holding a vegetable.
   - or: That stretch takes two. He waits every time.
   - or: The cupboard. Go on, have a look.
 
-`90u_clock.js:54 n.talk`
+`90u_clock.js:55 n.talk`
 
 - ▸ *He says:* Show me the clock again
 - ▸ *He says:* What's wrong with the clock?
@@ -366,7 +366,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Tess Ratchet**: Mind your head on the dial.
   - or: Nothing. Come and look.
 
-`90u_clock.js:57 ckShow`
+`90u_clock.js:58 ckShow`
 
 - *Tess lifts a panel off the side of the clock. Under the dial, a little model of the town is turning.*
 - **Tess Ratchet**: He goes all the way round. Then he stops there.
@@ -492,11 +492,11 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 - **Old Dunnet** *(in passing)*: Next one. No. That one isn't here yet.
 
-`90s_mill.js:95 M.firstVisit`
+`90s_mill.js:96 M.firstVisit`
 
 - **Inch**: Nobody has slept in that bed for a week.
 
-`90s_mill.js:137 talk`
+`90s_mill.js:138 talk`
 
 - *His eyelids are propped open with floury fingers. One thumb has gone grey round the nail.*
 - **Old Dunnet**: Is that sack up? I've started another.
@@ -525,18 +525,18 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Home first
 - **Nell**: Suit yourself. It has been there longer than me.
 
-`90s_mill.js:147 n.talk`
+`90s_mill.js:148 n.talk`
 
 - **Nell**: You marked the mill wall? My grandfather cut the old one. The shadow used to fit it.
 
-`90s_mill.js:151 mwMark`
+`90s_mill.js:152 mwMark`
 
 - *You chalk a line where the shadow ends. It is a fingernail from the old one.*
 - *You chalk a line where the shadow ends. It is a fingernail from the old one.*
 - **Nell**: My grandfather cut that. The shadow used to fit it.
 - **Nell**: Come on. These sheets won't hang themselves.
 
-`90s_mill.js:154 mwWalk`
+`90s_mill.js:155 mwWalk`
 
 - **Nell**: Home by the mill. The children like to see the basket.
 ### A shift changes (C02.2)
@@ -584,7 +584,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 - **Inch**: Two rows of houses, and a clothesline between them. They post letters on it.
 
-`90p_rowcross.js:149 n.talk`
+`90p_rowcross.js:150 n.talk`
 
 - **Nell**: The new watch beds have no sheets. Rowcross has some, across the river. You carry the basket.
 - **Nell**: Steps go down past the workshop, in the far meadow. I'll be by the line.
@@ -593,7 +593,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Anything to do here?
 - ▸ *He says:* Goodbye
 
-`90p_rowcross.js:155 talk`
+`90p_rowcross.js:156 talk`
 
 - **The near keeper**: He was late again. You saw him.
   - or: Works first time, every time. It's him that doesn't.
@@ -624,38 +624,38 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Nell**: Mind the wet ones.
   - or: Trees are easy. It's the gaps.
 
-`90p_rowcross.js:184 f`
+`90p_rowcross.js:185 f`
 
 - **The near keeper** *(in passing)*: Is it up?
 - **The far keeper** *(in passing)*: Is it up?
 
-`90p_rowcross.js:187`
+`90p_rowcross.js:188`
 
 - ▸ *He says:* Goat?
 
-`90p_rowcross.js:187 f`
+`90p_rowcross.js:188 f`
 
 - **Nell**: King. He wanted a moon as well.
 
-`90p_rowcross.js:197`
+`90p_rowcross.js:198`
 
 - **The near keeper** *(in passing)*: Sheets. Nine.
 - *Nine sheets. "Why don't they pull together?"*
 - **Nell**: Because he's still angry about the boat.
 
-`90p_rowcross.js:204 rwKnots`
+`90p_rowcross.js:205 rwKnots`
 
 - *You tie them so well that Nell has to fetch a knife.*
 - *She pays you with the corner of a broken ginger cake.*
 - *"What did you do, before the king went Still?"*
 - **Nell**: I made scenery. Come and see.
 
-`90p_rowcross.js:205 rwDoor`
+`90p_rowcross.js:206 rwDoor`
 
 - *The price of a room, in a town called Wickstrand.*
 - *Nell turns that one to the wall.*
 
-`90p_rowcross.js:218 rwFrame`
+`90p_rowcross.js:219 rwFrame`
 
 - **The near keeper**: We won.
 - **The far keeper**: You did not.
@@ -705,7 +705,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 *25 spoken, 6 narration, 7 things he can say. To voice: 30 lines, 1823 characters.*
 
-`90w_ashlow.js:67 talk`
+`90w_ashlow.js:68 talk`
 
 - **Sister Ashlow**: By the stove. Thank you.
 - **Sister Ashlow**: Some come twice a day to talk to someone who's gone Still. Some pay us to come instead.
@@ -737,7 +737,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Sister Ashlow**: Then the Order will find you. Take these.
 - **Sister Ashlow**: I'll get my other broom.
 
-`90w_ashlow.js:91 ahTea`
+`90w_ashlow.js:92 ahTea`
 
 - *She takes the cup out of the window.*
 - *It is very thoroughly stewed. You have to ask if it was tea.*
@@ -952,18 +952,18 @@ Every line the game can say, in the order it is played. Read from the code by `t
   - or: Black as a boot. Sorrel sells light.
 - *You come up out of a stone sink, into a room that smells of soap.*
 
-`90zc_roots.js:278 talk`
+`90zc_roots.js:280 talk`
 
 - **A conscript**: Mm? Laundry's shut. Has been for years.
   - or: Gate's left, out of the door. I didn't see you.
 
-`90zc_roots.js:297 rtInside`
+`90zc_roots.js:299 rtInside`
 
 - **Lieutenant Snag**: Fifty gold, or your... You are behind me.
 - **Lieutenant Snag**: How are you BEHIND me?
 ### Mudgrin's Keep (C04.1, C04.2)
 
-*45 spoken, 10 narration, 9 things he can say. To voice: 46 lines, 2708 characters.*
+*49 spoken, 10 narration, 9 things he can say. To voice: 46 lines, 2708 characters.*
 
 `90zd_keep.js:39 kpGrellTalk`
 
@@ -1030,7 +1030,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *He looks at the stairs. For the first time he can think of nothing he wants to do next. Grey climbs his boots.*
 - *A soldier bends to take the breakfast tray away. After a moment he puts it back within reach.*
 
-`90zd_keep.js:171`
+`90zd_keep.js:172`
 
 - **Night patrol**: We asked to be let off. He let us off.
 - **Night patrol**: Then he had the day patrol in two hours early. Every morning since.
@@ -1038,11 +1038,21 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Night patrol**: He lifted a gate off my brother once. With his hands.
 - **Night patrol**: Eat, if you like. Nobody is coming for that one.
 
-`90zd_keep.js:173 talk`
+`90zd_keep.js:174 talk`
 
 - *He is asleep on his fist.*
 - **A soldier, with a tray**: Untouched. Again.
   - or: That drawing? I was six. He was taller then.
+
+`90zd_keep.js:183`
+
+- **?**: Somebody likes to sit here.
+- **?**: Full, by the sound of them.
+- **?**: Tied by somebody who meant it.
+- **?**: Still a little warm.
+
+`90zd_keep.js:196 talk`
+
 - **The relieved captain**: Relieved. I had forgotten the word. Is there anything standing?
 - ▸ *He says:* There is a man in your cell.
 - ▸ *He says:* Goodbye
@@ -1056,7 +1066,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Grell**: The children's is on top. I counted it in, I can count it out.
 - **Grell**: The boat is out. They read the loop before the words.
 
-`90zd_keep.js:211 M.onLoad`
+`90zd_keep.js:213 M.onLoad`
 
 - *Grell wades in and digs the toll box out of the shallows. There is a small fish living in it.*
 - *He takes the money out, and puts the box back.*
@@ -1693,7 +1703,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: Our big job: {stepText(QUESTS.north.st[Q('north')])}
 - **Inch**: Press J for the journal, I for the party, M for the map.
 
-`90zg_post.js:136 pstDown`
+`90zg_post.js:137 pstDown`
 
 - **?**: A king ought to have two buckets. One looks as if we're short.
 - **?**: He spills the one. Two, and he spills on both sides.
@@ -1702,7 +1712,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *Four rungs down, snow falls up your sleeve.*
 - **Inch**: It has a letter slot. In a well.
 
-`90zg_post.js:146 pstArrive`
+`90zg_post.js:147 pstArrive`
 
 - *Through one of the iron doors you can see the sole of Nell's boot.*
 - **Nell**: I was watching the well.
@@ -1710,12 +1720,12 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Nell**: It opens. Wipe your feet when you use it.
 - *You can get home.*
 
-`90zg_post.js:161 loadMap`
+`90zg_post.js:162 loadMap`
 
 - **Nell** *(in passing)*: Shut that. You're letting the north in.
 - **Tess Ratchet** *(in passing)*: The marks match. I look when I wind.
 
-`90zg_post.js:163 q.talk`
+`90zg_post.js:164 q.talk`
 
 - **Nell**: Did it fit?
 - ▸ *He says:* It had biscuit in it.
@@ -1766,15 +1776,15 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: Six names. Seven rows of feet.
 - *In the morning there is no new snow on her desk.*
 
-`90zj_school.js:70 talk`
+`90zj_school.js:72 talk`
 
 - *Stone, on her toes. The class register is under her other arm.*
 
-`90zj_school.js:78 schDone`
+`90zj_school.js:80 schDone`
 
 - *You dry the book. Where she had been trying to shut the window, you fit a strip of felt into the crack.*
 
-`90zj_school.js:91 schStay`
+`90zj_school.js:93 schStay`
 
 - *Inch has never seen a person write a letter they have no intention of sending.*
 - **Inch**: What do you put at the top if you don't know who it's for?
@@ -1798,18 +1808,18 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *It passes under the first shelf. At the second, it comes back out in three pieces.*
 - **Inch**: It went in as one.
 
-`90zl_bell.js:79 talk`
+`90zl_bell.js:80 talk`
 
 - *Still kneeling.*
 - **The Bell Prior**: Nine, standing.
 - *Not stopping.*
 
-`90zl_bell.js:104 fbMinute`
+`90zl_bell.js:105 fbMinute`
 
 - *People run toward a gate that can open only a finger's width in a single turn. The nine nearest the front go down.*
 - *Everything draws back in a rush. The novice has her rope again.*
 
-`90zl_bell.js:109 fbTalk`
+`90zl_bell.js:110 fbTalk`
 
 - **The Bell Prior**: So I cut the rope. She gets another. I cut that.
 - **The Bell Prior**: That bell killed nine people.
@@ -1818,37 +1828,37 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* And the lower dormitory?
 - **The Bell Prior**: The dormitory is not at the gate. I count the gate. Nine, standing.
 
-`90zl_bell.js:123 fbPriorAi`
+`90zl_bell.js:124 fbPriorAi`
 
 - **Inch** *(a note on screen)*: He'll cut it next turn. Hit him, or shove him off it.
 
-`90zl_bell.js:127 fbMonkAi`
+`90zl_bell.js:128 fbMonkAi`
 
 - **Inch** *(a note on screen)*: He'll bar it next turn. Hit him first.
 
-`90zl_bell.js:132 hurtMon`
+`90zl_bell.js:133 hurtMon`
 
 - **Inch** *(a note on screen)*: He'll be up again in five turns. The minute sees to that. Go to her.
 
-`90zl_bell.js:139 fbProp`
+`90zl_bell.js:140 fbProp`
 
 - **Inch** *(a note on screen)*: All four. Now the bell, and it isn't yours.
 
-`90zl_bell.js:144 fbBeat`
+`90zl_bell.js:145 fbBeat`
 
 - **Inch** *(a note on screen)*: The school had seven windows. This aisle has shutters.
 - **Inch** *(a note on screen)*: Wait beside her. Give her your turn.
 
-`90zl_bell.js:152 fbRing`
+`90zl_bell.js:153 fbRing`
 
 - **The Bell Prior**: Nine. Now you have counted them too.
 - **Inch** *(a note on screen)*: It went back. Ringing it first is the part he is right about.
 
-`90zl_bell.js:162 fbGive`
+`90zl_bell.js:163 fbGive`
 
 - **Inch** *(a note on screen)*: Stay by her and Wait. Three pulls.
 
-`90zl_bell.js:163 fbLinnTalk`
+`90zl_bell.js:164 fbLinnTalk`
 
 - *She is watching the rope.*
 - **Linn**: Not you. You don't know the count.
@@ -1860,7 +1870,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
   - or: Not yet. Get them open.
 - *You take it out of her hand.*
 
-`90zl_bell.js:188 fbWin`
+`90zl_bell.js:189 fbWin`
 
 - **The Bell Prior**: Who are they?
 - **Linn**: The lower dormitory.
@@ -1869,7 +1879,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *The last child puts a boot through a roof tile. You catch him by the belt.*
 - **The last child**: My boot's gone in the shed.
 
-`90zl_bell.js:194 fbAfter`
+`90zl_bell.js:195 fbAfter`
 
 - *Outside the echo the nine names are still on the stone.*
 - *But in the present, the novice finally takes her first breath in two hundred and forty years.*
@@ -1881,24 +1891,24 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* The dormitory got out.
 - **Linn**: I know. I heard them go.
 
-`90zl_bell.js:206`
+`90zl_bell.js:207`
 
 - *A young woman in a novice's coat has worn a bright place in the floor with the toe of her shoe.*
 - **Inch**: Pulled tight, here. Listen for the pipe.
 
-`90zm_dispatch.js:44 talk`
+`90zm_dispatch.js:45 talk`
 
 - *She is dusting round the place where his name was.*
   - or: She is waiting by the glass.
 
-`90zm_dispatch.js:79 dspScene`
+`90zm_dispatch.js:80 dspScene`
 
 - **Sister Ashlow**: That isn't a halo behind him. It's a dial.
 - *The glass is empty where it was.*
 - ▸ *He says:* He was in a hurry.
 - **Linn**: Witnesses always were.
 
-`90zm_dispatch.js:93 dspNamed`
+`90zm_dispatch.js:94 dspNamed`
 
 - **Inch**: I'm not going to say it first.
 
@@ -2587,11 +2597,11 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **People of the Western Stair**: She does a proper job.
 - **People of the Western Stair**: I LIVE here.
 
-`90zx_behind.js:89 lgBeat`
+`90zx_behind.js:91 lgBeat`
 
 - **Inch** *(a note on screen)*: They glow first. Go under one the step after it breathes.
 
-`90zx_behind.js:97 talk`
+`90zx_behind.js:99 talk`
 
 - **?**: They've just rung up. Somebody's sat down on the job, down there. All the way down.
   - or: Up, down. It's a living. It's about half a living.
@@ -2609,7 +2619,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **?**: He'll shout them down the pipe. You send them where people can hear. Go on, I'll be behind you.
   - or: That was the oven. That was MY oven.
 
-`90zx_behind.js:110 hhCook`
+`90zx_behind.js:112 hhCook`
 
 - **?**: Seven for the high level tonight. I've put it on the board. Out loud.
   - or: Sit by the pipes if you're tired. Everybody does. I pretend not to see.
@@ -2624,24 +2634,24 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *She looks at the hatch, and then at seven plates, drying.*
 - **?**: Nobody's ever sent one back dirty. Go on. Mind the paint.
 
-`90zx_behind.js:116 lgHand`
+`90zx_behind.js:118 lgHand`
 
 - **?**: It's come down. Seven, exactly. I've written it in ink.
   - or: It reads seven too many. Every morning. They told me my gauge was broken.
 - **?**: I'm all right. I only went for a minute. It was quite nice.
 - *Their eyes are shut. They are still holding the wheel.*
 
-`90zx_behind.js:120 lgHold`
+`90zx_behind.js:122 lgHold`
 
 - *You get a shoulder under them before their knees go.*
 - **The gauge hand**: I'm not to leave it. It's been going up since six.
 - **The gauge hand**: It reads seven too many. It always has. They told me my gauge was broken.
 
-`90zx_behind.js:122`
+`90zx_behind.js:124`
 
 - **Inch** *(a note on screen)*: There are stars on the bottom of that house.
 
-`90zx_behind.js:138 hhMeet`
+`90zx_behind.js:140 hhMeet`
 
 - *The baby is asleep. Her brother is crying for her, into a brass tube.*
 - **The mother**: They're not from the air office. You can stop, love.
@@ -2656,12 +2666,12 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **The boy at the tube**: I could shout. I know everybody's number.
 - **Beren**: Down the pipes. And we ring them on the public side, where they'll have to hear it.
 
-`90zy_golem.js:52 gmSet`
+`90zy_golem.js:53 gmSet`
 
 - **Inch** *(a note on screen)*: Seven new names. Nobody has rubbed them out.
   - or: Seven chalk numbers. PENDING THE HEARING.
 
-`90zy_golem.js:57 talk`
+`90zy_golem.js:58 talk`
 
 - **?**: Number, please.
 - ▸ *He says:* Who is behind EMPTY STORAGE?
@@ -2673,7 +2683,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Right
 - **?**: The reset arm. Hold that down and they can do the rest from their side. But they'd only be numbers.
 
-`90zy_golem.js:65 gmRead`
+`90zy_golem.js:66 gmRead`
 
 - *Eighteen. A wall. Nineteen.*
 - *Sixteen, seventeen, eighteen. Then a wall. Then nineteen.*
@@ -2681,16 +2691,16 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Beren**: I've had my arm in that wall. Up to the shoulder.
 - **Beren**: The hatch comes out in the pipe kitchen. Or there's the lower lift, if you don't mind the bells.
 
-`90zy_golem.js:88 gmStart`
+`90zy_golem.js:89 gmStart`
 
 - **Inch** *(a note on screen)*: It's slow. Open one end, let it come, then run for the other.
 
-`90zy_golem.js:100 gmAi`
+`90zy_golem.js:101 gmAi`
 
 - **Inch** *(a note on screen)*: It'll shut that next turn. Break its arms first, if you can.
 - **Inch** *(a note on screen)*: That whole row. Step up or down.
 
-`90zy_golem.js:115 gmWin`
+`90zy_golem.js:116 gmWin`
 
 - *Seven bells. The attendant lets go of the valves. It rolls to the middle, and stands in front of them with its arms up.*
 - *On the board, seven brass strips click over, one after another.*
@@ -2708,11 +2718,11 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Beren**: He's done that before.
 - **Beren**: I'll get them up top, all seven. Then I'm going down there.
 
-`90zy_golem.js:128 hhOut`
+`90zy_golem.js:129 hhOut`
 
 - **Inch** *(a note on screen)*: All seven. And a birdcage.
 
-`90zy_golem.js:130 MAPS.hhrooms.onLoad`
+`90zy_golem.js:131 MAPS.hhrooms.onLoad`
 
 - **Inch** *(a note on screen)*: It's empty storage. It finally is.
 
@@ -3138,7 +3148,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **The auctioneer**: Sold! It goes in the book. The archive's burned down twice, so we keep another at the baths.
 - **The auctioneer**: Nobody's managed to set fire to the deep end.
 
-`90zz_h_baths.js:70 tubAtt`
+`90zz_h_baths.js:76 tubAtt`
 
 - **?**: It bends. It's only a knee. ...You asked, this time. You did ask to come in.
   - or: I've burnt the towel. It kept trying to get up.
@@ -3155,13 +3165,13 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Thank you
 - **?**: It was in the tin. It was still hot.
 
-`90zz_h_baths.js:75 tubClerk`
+`90zz_h_baths.js:81 tubClerk`
 
 - **?**: Lot forty-two. I drew it before he cleaned it. People will clean things.
 - ▸ *He says:* Can I see?
 - ▸ *He says:* In a minute
 
-`90zz_h_baths.js:160 tubBook`
+`90zz_h_baths.js:166 tubBook`
 
 - **The weighing clerk**: Lot forty-two. That's how it came in.
 - *Behind the pin, folded four times, there is some paper. She has been using it to keep her place.*
@@ -3174,7 +3184,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *You trace the seam of the glove, and post it to the shrine.*
 - *The answer is a row of the same knots, and a demand for the rest of her stationery.*
 
-`90zz_h_baths.js:168 tubOffer`
+`90zz_h_baths.js:174 tubOffer`
 
 - *After dark. The water in the end bath is going round.*
 - *Then it stops, and goes round the other way.*
@@ -3184,7 +3194,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *A plate comes up through the water. It has a hollow for a palm, and a column of tiny marks.*
 - *You have seen it before, at the forge. This is where the sailors' names ought to be. The brass is clean.*
 
-`90zz_h_baths.js:171 tubAsk`
+`90zz_h_baths.js:177 tubAsk`
 
 - **The eye over the tower**: It is a very good offer.
 - ▸ *He says:* What happens after tonight?
@@ -3195,7 +3205,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **The eye over the tower**: You would not notice. Nobody does.
 - **The eye over the tower**: I took them off. I thought you would prefer it.
 
-`90zz_h_baths.js:173 tubPrice`
+`90zz_h_baths.js:179 tubPrice`
 
 - *You roll the edge of your seal along the rim.*
 - *One bolt slides home. A second one stays out.*
@@ -3206,7 +3216,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Lift clear
 - ▸ *He says:* Press down
 
-`90zz_h_baths.js:184 tubTalk`
+`90zz_h_baths.js:190 tubTalk`
 
 - **The bath attendant**: Private baths cost extra.
 - **The bath attendant**: If you want to use my hand, ask.
@@ -3294,16 +3304,16 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 - **Inch** *(a note on screen)*: It wants to go! Let it, if you like. Or don't.
 
-`90zz_j_crown.js:69 cwnGust`
+`90zz_j_crown.js:70 cwnGust`
 
 - **Inch** *(a note on screen)*: The rags are up! Get BEHIND something!
 
-`90zz_j_crown.js:82 cwnLook`
+`90zz_j_crown.js:83 cwnLook`
 
 - *The smoke blows apart.*
 - *A great many chairs. Nobody down there is moving, and one of them is breathing.*
 
-`90zz_j_crown.js:85 talk`
+`90zz_j_crown.js:86 talk`
 
 - **A furnace beetle**: It has gone back for another one.
 - **A furnace beetle**: It has one rivet. It holds it up.
@@ -3311,11 +3321,11 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Leave it
 - **A furnace beetle**: It seems relieved.
 
-`90zz_j_crown.js:88 cwnFall`
+`90zz_j_crown.js:89 cwnFall`
 
 - **Inch** *(a note on screen)*: The beetles have all gone off to one side. I'd go where the BEETLES went!
 
-`90zz_j_crown.js:113 cwnFork`
+`90zz_j_crown.js:114 cwnFork`
 
 - *One pipe in, two out. The one to the baths is still wet.*
 - ▸ *He says:* Turn it to the slide
@@ -3328,7 +3338,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *You can't stand here all day. Something small and iron would do it for you.*
 - ▸ *He says:* Go and look
 
-`90zz_j_crown.js:122 cwnKnock`
+`90zz_j_crown.js:123 cwnKnock`
 
 - *The iron is as warm as a teapot.*
 
@@ -3789,6 +3799,14 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - ▸ *He says:* Keep it there
 - *She swaps it for hers.*
 - ▸ *He says:* Eat
+
+`90zz_q_vale.js:75 talk`
+
+- **The boy with the apple, his sister and their dog**: She always gets it.
+  - or: Watch this. No, wait. Now.
+- **The boy with the apple, his sister and their dog**: I've got it. I've got ages.
+  - or: Don't help.
+- *He does not look at you. He is looking at the apple.*
 
 `95_input.js:48 catchWisp`
 

@@ -1156,5 +1156,20 @@ The user: every room should have its own look and shape, as long as it fits. A f
 - **Changing an old room:** keep the places of furniture, people and scenes, because saves and scenes go by tile. Take away unused corners; add bays to the right and the front; move the door outward and its `start` with it.
 - **Rooms with their own wall code:** `TUBO` is the baths' outline, corner by corner. The receiver, the Iron Lip and the Sunken Dial follow their map rows.
 - **Check:** `node rm_look.js id,id tag` in `tools/check` takes a picture and lists floor nobody can reach, things out of reach and people in walls. `shape_data.js` then `tools/shape_review.py` measure every floor in the game.
-- The Petal Road and Tumbledown are the user's maps, so their shapes wait for an answer.
+- The Petal Road and Tumbledown: the user said yes on 31 Dec. See the next section.
 - **Nobody stands on half a tile.** A walk may end between tiles for the eye (`rx`, `ry`), but `x` and `y` are always whole. Emberstead's bath queue broke this, and the world was not drawn while they stood there. `node npc_row.js map` looks for it.
+
+## Hills, and the first two maps with a shape (31 Dec)
+
+The user said yes to reshaping Tumbledown and the Petal Road, "those 2 first". The other outdoor maps and Chapter 13 wait for a look at these.
+
+- **Nothing that stood there has moved.** Old places keep their tiles, because saves, scenes and walks go by tile. Maps only grow to the right and downward.
+- **Tumbledown** (46×32 to 66×52): the hall and the clock stand on a hill. Three new ways: *the lower lane* (down past Pebble's: three houses, a brook, the stone bridge with the apple), *the turnip terraces* (through past Fennel's: numbered beds, dry walls, the judging tent), *the lookout* (above the Rowcross meadow: a fire you light once and it stays lit, `flags.beaconLit`).
+- **The Petal Road** (50×34 to 74×52): the north-west meadow is *the bluff*, with rock all round and one ramp; the mill stands on a knoll. New: *the ford* (stepping stones to an island with a weeping cherry and a bench) and *the miller's rye* with its barn. Each side way ends in a chest or something to do.
+- **The apple** (STORY C02.1) is built on the lane's bridge: it hangs over the dog's nose while the girl gets her hand under it, and again. They go in at dusk. In a later chapter she misses, and the dog gets it (STORY line 2336).
+- **How:** `landOn(id,(x,y)=>px)` in `90bc_land.js` gives a map a lie; people, trees, models, lights and the camera ride on it. `landRock(id)` in `90j_rocks.js` turns ground too steep to walk into rock. `vlGrow(id,w,h,fn)` in `90zz_q_vale.js` adds ground and puts deep, dark wood behind the trees.
+- **Height never decides where he can walk.** With Fast graphics, or no graphics chip, the same map is flat and plays the same; the rock is then a low ridge.
+- Water stays on one level. Buildings stand on flat ground. Slopes people walk on are gentle.
+- **Never let `tools/maps.py` repaint `town` or `road`.**
+- **Check:** `GX=1 node land_look.js map out x,y,turn,clock` takes pictures and lists sloping water, things out of reach and rules broken for decorations.
+- A place with no walls no longer keeps empty pictures of them, so the bigger maps use no more memory than the small ones did.

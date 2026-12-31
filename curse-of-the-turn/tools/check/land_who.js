@@ -1,0 +1,3 @@
+// what stands within two tiles of a place: node land_who.js map x,y
+const H=require('./H.js'),{B,AT}=require('./c12_lib.js');const[map,at]=process.argv.slice(2),[x,y]=at.split(',').map(Number);
+H.run('who',async h=>{await h.start(B+AT.stew+"flags.c12end=1;",map,null);h.log(JSON.stringify(await h.ev(([x,y])=>{const n=(o,a,b)=>Math.abs(o[a]-x)<4&&Math.abs(o[b]-y)<4;return{npc:npcs.filter(o=>n(o,'x','y')).map(o=>[o.id,o.x,o.y]),mon:mons.filter(o=>n(o,'x','y')).map(o=>[o.k,o.x,o.y]),prop:props.concat(fprops).filter(o=>n(o,'tx','ty')&&o.kind!=='crag'&&o.kind!=='turnips').map(o=>[o.kind,o.tx,o.ty]),clut:clutter.filter(o=>Math.abs(o.x/24-x)<4&&Math.abs(o.y/12-y)<4).map(o=>o.k||o.n||Object.keys(o).join())}},[x,y])))},{max:50000});

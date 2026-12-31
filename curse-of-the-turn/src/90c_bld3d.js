@@ -44,7 +44,7 @@ function b3Shaders(){const c=document.createElement('canvas');c.width=8;c.height
 uniform vec4 uAt;uniform vec2 uTs;uniform vec4 uC;uniform vec4 uC2;uniform vec4 uR;uniform vec2 uV;uniform vec4 uO;uniform float uM;
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 vec2 turn(vec2 p){return vec2(p.x*uAt.z+p.y*uAt.w,p.y*uAt.z-p.x*uAt.w);}
-void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*uC2.w;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;vec2 rr=p.xz-uR.zw;p.xz=vec2(rr.x*uR.x-rr.y*uR.y,rr.x*uR.y+rr.y*uR.x)+uR.zw;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/cp;
+uniform float uUp;void main(){vec2 g=turn(aP.xz/64.)+uAt.xy;vec3 p=vec3(g.x,aP.y/64.,g.y);vT=aT*uTs;vE=aE/64.;vS=aP.w/8192.;vH=p.y*uC2.w-uUp;vec2 nn=turn(aN.xz);vN=vec3(nn.x,aN.y,nn.y);vW=vec3(p.x,vH,p.z);vMt=aN.w;vec2 rr=p.xz-uR.zw;p.xz=vec2(rr.x*uR.x-rr.y*uR.y,rr.x*uR.y+rr.y*uR.x)+uR.zw;float sp=uC2.z,cp=uC2.w,rel=p.z-uC2.y,ht=p.y/cp;
  if(uM>.5){float X=p.x-uO.x,Y=p.z*sp-p.y-uO.y,dz=(-rel*cp-ht*sp)/1200.;gl_Position=vec4(X/uV.x*2.-1.,1.-Y/uV.y*2.,dz,1.);}
  else{float d=uC.y-rel*cp-ht*sp;float X=uC.z+uC.x*(p.x-uC2.x)/d,Y=uC.w-uC.x*(p.y-rel*sp)/d;
   float n=20.,f=8000.;float zn=(f+n)/(f-n)-2.*n*f/(f-n)/d;gl_Position=vec4((X/uV.x*2.-1.)*d,(1.-Y/uV.y*2.)*d,zn*d,d);}}`;
@@ -128,7 +128,7 @@ function b3Watch(){if(B3.lost){if(performance.now()>B3.tryT&&!document.hidden)b3
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uC','uC2','uR','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uUp','uC','uC2','uR','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();if(typeof ktTextures3==='function')ktTextures3();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
@@ -419,7 +419,7 @@ const B3PART=new Set(['p_awn','p_val','banner','doorA','doorG','doorP','doorB','
 function b3Dyes(d){if(!d)return null;const o={};for(const t in d){if(!d[t])continue;const n=parseInt(d[t].slice(1),16);o[t]=[(n>>16)/255,(n>>8&255)/255,(n&255)/255]}if(o.tile&&!o.ridge)o.ridge=o.tile;return o}
 function b3Bind(vb,ib){const gl=B3.gl,L=B3.L,st=24;for(const n of['aP','aT','aE','aN'])gl.enableVertexAttribArray(L[n]);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
   gl.vertexAttribPointer(L.aP,4,gl.SHORT,false,st,0);gl.vertexAttribPointer(L.aT,2,gl.SHORT,false,st,8);gl.vertexAttribPointer(L.aE,4,gl.SHORT,false,st,12);gl.vertexAttribPointer(L.aN,4,gl.BYTE,false,st,20)}
-function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uIvy,I.bare||cur&&cur.deep?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);gl.uniform1f(U.uSnow,cur&&cur.bio==='snow'?1:cur&&cur.deep?.5:0);/* .5: neither snow nor moss */
+function b3Run(I){const gl=B3.gl,U=B3.L,M=I.mesh;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uT,0);gl.uniform4f(U.uAt,I.at[0],I.at[1],I.at[2],I.at[3]);gl.uniform1f(U.uUp,cur&&cur.land?M.foot!=null?M.foot:M.up||0:0);gl.uniform1f(U.uIvy,I.bare||cur&&cur.deep?0:1);gl.uniform1f(U.uIn,cur&&cur.indoor&&rmHouse()?1:0);gl.uniform1f(U.uSnow,cur&&cur.bio==='snow'?1:cur&&cur.deep?.5:0);/* .5: neither snow nor moss */
   const go=runs=>{for(const p of runs){const t=b3T(p.t),d=I.dye&&I.dye[p.t];gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform2f(U.uTs,1/(B3Q*t.w),1/(B3Q*t.h));if(d)gl.uniform4f(U.uDye,d[0]/t.lum,d[1]/t.lum,d[2]/t.lum,B3PART.has(p.t)?-1:1);else gl.uniform4f(U.uDye,0,0,0,0);
     gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,p.o)}};
   b3Bind(M.vb,M.ib);go(M.runs);if(M.druns){b3Bind(M.dvb,M.dib);go(M.druns)}}

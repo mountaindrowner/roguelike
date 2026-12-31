@@ -683,6 +683,20 @@
    "note": "Children."
   },
   {
+   "key": "apples",
+   "name": "The boy with the apple, his sister and their dog",
+   "role": "background",
+   "voiced": "no",
+   "voice": null,
+   "ids": [
+    "appleboy",
+    "applegirl",
+    "appledog"
+   ],
+   "story": [],
+   "note": "Children, on the lower lane bridge. The apple of C02.1."
+  },
+  {
    "key": "cook",
    "name": "A cook",
    "role": "background",

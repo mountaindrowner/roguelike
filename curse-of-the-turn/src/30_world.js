@@ -52,7 +52,7 @@ function loadMap(id,at,keepParty){travel=null;
   if(Array.isArray(at))sp=at;
   placeParty(sp[0],sp[1]);
   wisps=[];const wn=def.wisps!=null?def.wisps:4;for(let i=0;i<wn;i++){let x,y,t=0;do{x=rr(1,MW-2);y=rr(1,MH-2);t++}while(map[y][x]&&t<50);wisps.push({x:TX(x),y:TY(y),tx:TX(x),ty:TY(y),ph:fr()*6,home:[x,y]})}
-  if(!plan){livedInit();assetsInit();buildLayer()}amb=[];life=[];placeReverb();
+  if(!plan){landProps();livedInit();assetsInit();buildLayer()}amb=[];life=[];placeReverb();
   if(def.onLoad)def.onLoad();
   combat=false;for(const h of party)h.nt=clock;fov();if(!plan)pxEnter(id);
   if(state==='title'){}else if(!st.seen){st.seen=1;if(CSC.black>0){}else if(THR.cross===2)THR.sub=def.sub||'';else later(.35,()=>bigText(def.name,'#ffd877',def.sub||'','A NEW PLACE'));if(def.firstVisit)later(.8,def.firstVisit)}

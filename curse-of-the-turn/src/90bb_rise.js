@@ -10,7 +10,7 @@ const riseAt=(x,y)=>cur&&cur.rise?cur.rise((x-12)/TW,(y-10)/TH):0;
 // a point whose y carries h of height above its floor -> the screen
 function riseS(x,y,h){const v=trnV(x,y+h),up=riseAt(x,y+h),s=c3S(v[1],up);return[c3X(v[0],v[1],up),c3Y(v[1],up)-h*s]}
 // how far a flat world layer has to be pushed for something at (x,y) to show up where its floor really is
-function riseD(x,y){if(!C3.active)return[0,0];const v=trnV(x,y),up=riseAt(x,y),g=c3Inv(c3X(v[0],v[1],up),c3Y(v[1],up));return[g[0]-x,g[1]-y]}
+function riseD(x,y){if(!C3.active||cur.land)return[0,0];const v=trnV(x,y),up=riseAt(x,y),g=c3Inv(c3X(v[0],v[1],up),c3Y(v[1],up));return[g[0]-x,g[1]-y]}
 function riseMesh(M,D){const u=M.up,G=(D||M).g;for(const t in G){const v=G[t].v;for(let a=1;a<v.length;a+=15)v[a]+=u}if(D)return;
   for(const n of['ref','chim','hub','skull','brew'])if(M[n])M[n]=[M[n][0],M[n][1]+u,...M[n].slice(2)];for(const n of['wins','fire','flame','pane','vx'])if(M[n])M[n]=M[n].map(p=>[p[0],p[1]+u,...p.slice(2)]);
   if(M.door)M.door=[M.door[0],M.door[1],M.door[2]+u,...M.door.slice(3)]}

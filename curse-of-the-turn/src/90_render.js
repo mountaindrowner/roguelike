@@ -30,12 +30,13 @@ function update(dt){T+=dt;const real=dt;if(freeze>0){freeze-=dt;dt*=.04}dt=jTime
   if(inv){if(!flyers.length)dispGold=inv.gold;const g=Math.round(Math.min(dispGold,inv.gold));if(g!==lastG){$('gold').textContent=g;lastG=g}}
   shakeAmt=Math.max(0,shakeAmt-real*36*Math.max(.3,shakeAmt/4));flashA=Math.max(0,flashA-real*2.2);
   if(fadeT>0){fadeA=Math.min(1,fadeA+real*4);if(fadeA>=1&&!pxHold()){fadeT=0;const f=fadeFn;fadeFn=null;if(f)f()}}else fadeA=Math.max(0,fadeA-real*2.5);
-  trnTick(real);const ct=hlwCam()||c6Cam()||lnCam()||lwCam()||tlCam()||hmCam()||rwCam()||tbCam()||swCam()||srCam()||camTarget();
+  landUncam();landTick();trnTick(real);const ct=hlwCam()||c6Cam()||lnCam()||lwCam()||tlCam()||hmCam()||rwCam()||tbCam()||swCam()||srCam()||camTarget();
   if(state==='title'){camX=TW*22+Math.sin(T*.12)*TW*8;camY=TH*14+Math.sin(T*.09)*TH*5}else if(ct){camX+=(ct.rx*TW+12-camX)*Math.min(1,real*8);camY+=(ct.ry*TH+6-camY)*Math.min(1,real*8)}
-  if(cur&&cur.rise&&cur.rise!==rmRise&&c3On()&&state!=='title')riseCam(ct,real);else{C3.th=0;const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
+  if(cur&&cur.rise&&cur.rise!==rmRise&&!cur.land&&c3On()&&state!=='title')riseCam(ct,real);else{C3.th=0;const vw2=cw/SC/2,vh2=ch/SC/2,W=MW*TW,Hh=MH*TH,pe=$('pad'),padM=pe&&pe.offsetHeight?pe.offsetHeight*dpr/SC*.85:0;
     if(c3On()&&C3.F){// the lens sees further up than down, and widest at the far edge
       c3Set(SC*(1+JX.zoom),0,0);const e=c3Extent(),top=Math.min(e.dyT,vh2+TH*2);const up=rmReady()?RM.up:0,lo=rmReady()?Math.max(padM,64*dpr/SC):Math.max(padM,24*dpr/SC);const hold=(W,Hh)=>{camX=W>e.hwB*2?clamp(camX,e.hwB,W-e.hwB):W/2;camY=Hh+lo+up>top+e.dyB?clamp(camY,top-Math.max(WH,up),Hh-e.dyB+lo):rmReady()?Math.max((Hh+padM-up)/2,Hh-e.dyB+lo):(Hh+padM)/2};if(C3.a)trnClamp(hold);else hold(W,Hh)}
     else{camX=W>vw2*2?clamp(camX,vw2,W-vw2):W/2;camY=Hh+padM>vh2*2?clamp(camY,vh2-WH,Hh-vh2+padM):(Hh+padM)/2}}
+  if(cur&&cur.land&&ct&&state!=='title'&&c3On()&&cur.rise)landCam(ct,real);
   if(travel){tStep-=real;if(tStep<=0){tStep=.1;travelStep()}}
   if(targeting)tPrompt();
   // drifting motes, wisps on their own time, and Tock bobbing at your shoulder
@@ -145,8 +146,9 @@ function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finish
   for(const p of props)if(inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.fy!=null?p.fy:p.ty)-.3,()=>{if(p.draw){p.draw();return}/* something with a body of its own */let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
     if(p.kind==='mill')millSails(ctx,p.x,p.y-38,T*.9)},on3&&p3Get(p)?p.y:undefined,on3&&p.m3M?p:undefined,p.big?(s,ox,oy)=>{const im=frameOf(p.img,p.tx);return im?[(p.x-im.width/2)*s+ox,(p.y-im.height)*s+oy,im.width*s,im.height*s]:null}:null,,[p.x,p.y,-.3]]);
   for(const f of fprops)if(inView(f.tx,f.ty,1)&&seen[f.ty][f.tx])L.push([FY(f.ty)-TH+2,()=>{const im=frameOf(f.img,f.tx);blitSway(im,f.x,f.y,SWAMP[f.kind]||0,f.ph);if(FL[f.kind])hits.push({x:f.x-im.width/2,y:f.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:f},prop:1})},f.y,,,,[f.x,f.y,-1]]);
+  const hills=on3&&cur.land&&cur.rise;
   for(let y=y0;y<=y1;y++){let gr=0;const row=[];for(let x=x0;x<=x1;x++){if(!seen[y][x]||map[y][x])continue;const t=ter[y][x],X=x*TW,yy=y,xx=x;
-    if(t==='grass'){if(C3.a){L.push([0,()=>grassRow(yy,[xx]),undefined,undefined,undefined,20,[TX(x),FY(y),.6]]);continue}if(!gr)L.push([FY(y)+.6,()=>grassRow(yy,row),undefined,undefined,undefined,20]);gr=1;row.push(x);continue}
+    if(t==='grass'){if(C3.a||hills&&landRise(x,y)){L.push([0,()=>grassRow(yy,[xx]),undefined,undefined,undefined,20,[TX(x),FY(y),.6]]);continue}if(!gr)L.push([FY(y)+.6,()=>grassRow(yy,row),undefined,undefined,undefined,20]);gr=1;row.push(x);continue}
     if(t==='pod')L.push([FY(y)-1,()=>blit(POD[Math.floor(T*2+xx)%2],TX(xx),FY(yy)+1),,,,,[TX(x),FY(y),-1]]);
     if(thorn[y][x]>0)L.push([FY(y)-.5,()=>blit(THORN[Math.floor(T*3+xx)%2],TX(xx),FY(yy)+2),,,,,[TX(x),FY(y),-.5]]);
     if(fireG[y][x]>0)L.push([FY(y)+.7,()=>{for(let i=0;i<5;i++){const h=hash(xx*5+i,yy*9),fh=6+((T*9+h*10)%6),fx=X+3+i*4;ctx.fillStyle=i%2?K.f1:K.f0;ctx.fillRect(fx,FY(yy)-fh,3,fh);ctx.fillStyle=K.f2;ctx.fillRect(fx+1,FY(yy)-fh+2,1,fh-3)}},,,,,[TX(x),FY(y),.7]])}}
@@ -170,6 +172,7 @@ function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finish
   for(const m of mons)if(vis[m.y][m.x]){if(rm&&m.k==='barrel'&&!(m.flash>0)&&!m.tele){const X=(m.rx+m.lx)*TW+12,Y=(m.ry+m.ly)*TH+TH-2,o=rmObj(m,'barrelm',X,Y+1);if(o){o.hit=()=>rmHit(o,{t:'mon',m},X,Y,18,20);L.push([FY(m.ry),()=>{},Y+1,o]);continue}}L.push([FY(m.ry),()=>drawEnt(m,monImg(m),'mon'),,,,,trnEnt(m,0)])}
   for(const d of dying){d.m.flash=.2;L.push([FY(d.m.ry),()=>drawEnt(d.m,monImg(d.m),'mon'),,,,,trnEnt(d.m,0)])}
   if(state!=='title')for(const h of party)L.push([FY(h.ry)+(h===P?.3:.2),()=>drawEnt(h,heroImg(h),'hero'),,,,,trnEnt(h,h===P?.3:.2)]);
+  if(hills)landCover(L,x0,y0,x1,y1);
   if(C3.a&&on3)trnSort(L);else L.sort((a,b)=>a[0]-b[0]);if(on3)c3Uprights(L);else for(const d of L)d[1]();drawLife();drawMice();drawPuffs();jDraw();
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(smoke[y][x]>0&&seen[y][x]){const vs=VF.smk;if(vs&&cheb(x,y,vs.x,vs.y)<2){if(T<vs.t)continue}for(let i=0;i<3;i++){const h=hash(x*3+i,y*7),px=TX(x)+Math.sin(T*.8+h*6)*6,py=TY(y)-4+Math.cos(T*.6+h*5)*4;ctx.globalAlpha=.32*Math.min(1,smoke[y][x]/2)*(vs&&cheb(x,y,vs.x,vs.y)<2?Math.min(1,(T-vs.t)/.5):1);ctx.fillStyle='#c8c8c8';trnAt(TX(x),FY(y),()=>{ctx.beginPath();ctx.ellipse(px,py,10+h*4,7,0,0,6.283);ctx.fill()})}ctx.globalAlpha=1}
   for(const p of parts){ctx.globalAlpha=Math.min(1,(1-p.t/p.life)*1.6);ctx.fillStyle=p.c;if(C3.a){const b=p.b||(p.b=trnBase(p.x,p.y));trnAt(b[0],b[1],()=>ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s));continue}ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.globalAlpha=1;
@@ -226,7 +229,7 @@ function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finish
   for(const f of floats){const k=f.t/f.dur,pop=f.t<.08?1+(1-f.t/.08)*.8:1,fs=Math.round(Math.max(13*dpr,SC*6.5*f.size)*pop);ctx.globalAlpha=k>.7?(1-k)/.3:1;const b=C3.a?f.b||(f.b=trnBase(f.x,f.y)):null,q=b?trnFrom(b,f.x,f.y):w2s(f.x,f.y);txt(f.text,q[0],q[1],fs,f.col)}ctx.globalAlpha=1;
   for(const f of flyers){const q=f.sx==null?C3.a?trnFrom(f.b||(f.b=trnBase(f.x,f.y)),f.x,f.y):w2s(f.x,f.y):null,X=q?q[0]:f.px,Y=q?q[1]:f.py,s=Math.max(5,SC*3);ctx.fillStyle='#7a5010';ctx.fillRect(X-s/2-1,Y-s/2-1,s+2,s+2);ctx.fillStyle='#d8a030';ctx.fillRect(X-s/2,Y-s/2,s,s);ctx.fillStyle='#fff4a0';ctx.fillRect(X-s/2,Y-s/2,s/2,s/2)}
   if(eyeT>0)drawEye();
-  {const dk=CSC.black>.25||cutscene==='wake';if(dk!==B3.dk){B3.dk=dk;document.body.classList.toggle('dark',dk)}}if(state==='play'&&!modal&&!B3.dk){const mm=Math.max(2,Math.round(2.4*dpr)),mt=trnQ()&1,mx=cw-(mt?MH:MW)*mm-10*dpr,my=Math.round((pfRect('res').bottom+8)*dpr),mp=trnMini(mx,my,mm);uiFrame(ctx,mx,my,mp.w,mp.h,Math.max(1,Math.round(2*dpr)));{const qt=Math.round((my+mp.h+12*dpr)/dpr);if(qt+mp.w/1e5!==lastQT){lastQT=qt+mp.w/1e5;$('quest').style.top=qt+'px';for(const[k,v]of[['--mmb',qt],['--mmw',Math.ceil(mp.w/dpr)+12],['--mmt',Math.round(my/dpr)]])document.documentElement.style.setProperty(k,v+'px')}}
+  {const dk=CSC.black>.25||cutscene==='wake';if(dk!==B3.dk){B3.dk=dk;document.body.classList.toggle('dark',dk)}}if(state==='play'&&!modal&&!B3.dk){const mm=Math.max(2,Math.min(Math.round(2.4*dpr),Math.floor(124*dpr/Math.max(MW,MH)))),mt=trnQ()&1,mx=cw-(mt?MH:MW)*mm-10*dpr,my=Math.round((pfRect('res').bottom+8)*dpr),mp=trnMini(mx,my,mm);uiFrame(ctx,mx,my,mp.w,mp.h,Math.max(1,Math.round(2*dpr)));{const qt=Math.round((my+mp.h+12*dpr)/dpr);if(qt+mp.w/1e5!==lastQT){lastQT=qt+mp.w/1e5;$('quest').style.top=qt+'px';for(const[k,v]of[['--mmb',qt],['--mmw',Math.ceil(mp.w/dpr)+12],['--mmt',Math.round(my/dpr)]])document.documentElement.style.setProperty(k,v+'px')}}
     ctx.imageSmoothingEnabled=false;mp.pic(miniMap());const MR=(x,y,d)=>{const q=mp.at(x,y);ctx.fillRect(q[0]-(d?1:0),q[1]-(d?1:0),mm+(d?2:0),mm+(d?2:0))};
     for(const e of exits){ctx.fillStyle='#c8a0ff';MR(e.x,e.y)}
     for(const it of items)if(seen[it.y][it.x]&&(it.k==='chest'||it.k==='hole')){ctx.fillStyle=it.k==='hole'?'#c8a0ff':'#ffd23a';MR(it.x,it.y,1)}

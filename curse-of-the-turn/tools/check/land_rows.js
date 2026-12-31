@@ -1,0 +1,2 @@
+const H=require('./H.js'); // the rows of a map as the game has them after every change: node land_rows.js town road
+H.run('rows',async h=>{h.p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,900))});for(const id of process.argv.slice(2))console.log(id+'\n    '+[...Array(74)].map((_,i)=>i%10).join('')+'\n'+(await h.ev(id=>MAPS[id].rows.map((r,i)=>String(i).padStart(3)+' '+r).join('\n'),id)))});

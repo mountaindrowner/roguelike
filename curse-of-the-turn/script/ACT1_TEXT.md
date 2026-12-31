@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1478)
+## What he sees when he looks at things (1498)
 
 
 ### `55_act.js`
@@ -542,6 +542,8 @@ None of this is voiced.
 - **kpmark**: The gate comes down here next.
 - **Verek Mudgrin**: Verek Mudgrin, on the top step. His fist is shut on a handful of names.
 - **Watch Tags**: Loose on the floor. HOB. PENNY. TWO-FINGERS. Nobody has picked them up.
+- A Weapon Rack
+- Everything on it has been cleaned. Nothing on it has been used.
 - **The Night Table**: Twelve places. Six bowls in use. The other six are clean, and turned over.
 - **A Stool**: Pushed in. Nobody has sat here today.
 - **A Child's Drawing**: The Baron, lifting a gate off two men. The smaller of the two has drawn him as tall as the gatehouse.
@@ -1672,6 +1674,27 @@ None of this is voiced.
 - **Look at the maps**: Not tonight.
 - **Two Tables**: The survey, the map, and one page face down.
 - **Two Tables**: They are not quite the same height. Somebody has put a coaster under one leg.
+
+### `90zz_q_vale.js`
+
+- A clean bucket, upside down on the step. Somebody has polished it.
+- Three buckets in a row by the step. All dry.
+- **door**: Nine pairs of boots on the step. The smallest pair is on top.
+- Wet footprints, going in. Small ones.
+- A note on the door: GONE UP TO THE PUMP. BACK WHEN IT WORKS.
+- **door**: Thirty places laid out for turnips. The winner's is empty. The king took it with him to announce it.
+- **A Numbered Peg**: Number nine. Grown by Pebble. Measured by Pebble.
+- **A Numbered Peg**: Number twelve. Measured four times. Somebody has oiled it.
+- **A Numbered Peg**: Number three. A small sign: DO NOT SING TO IT.
+- **A Numbered Peg**: Number twenty. It has a neighbour's ribbon on it. The ribbon has been cut.
+- **A Numbered Peg**: Number one. It was number two until yesterday.
+- **Turnips**: Entered for longest. They are still growing, very slowly.
+- It is lit.
+- It takes at once. Somebody down in the square looks up.
+- **The Lookout Fire**: It is still going. You can see it from the square.
+- **The Lookout Fire**: Laid, dry, and never lit. The whole vale is under it.
+- **door**: Rye to the rafters, and a cat on top of it. The miller's mark is on the door.
+- **Rye**: Up to your chest. It moves a little after the wind does.
 
 ## The journal (161)
 

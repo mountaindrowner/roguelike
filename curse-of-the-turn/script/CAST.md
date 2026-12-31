@@ -8,7 +8,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 | Who | Part | Voiced | Voice | Lines | Characters | Where | Note |
 |---|---|---|---|---:|---:|---|---|
-| The narrator | Narration | yes | `narr` (chosen) | 535 | 31764 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
+| The narrator | Narration | yes | `narr` (chosen) | 536 | 31816 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
 | Nell | Main | yes | `nell` (chosen) | 72 | 3752 | hall, town, rowcross, nellhouse |  |
 | Linn | Main | yes | **none yet** | 20 | 898 | frostbell, landing | The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself. |
@@ -89,6 +89,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | Vale | Background | text |  | 5 | 240 | road | Named, with two lines STORY.md gives word for word. Hired to guard the cart. Background by the rule, so text. |
 | Travellers at the toll | Background | text |  | 5 | 287 |  |  |
 | The night patrol | Background | text |  | 5 | 270 |  |  |
+| The boy with the apple, his sister and their dog | Background | text |  | 4 | 83 | town | Children, on the lower lane bridge. The apple of C02.1. |
 | A soldier, with a tray | Background | text |  | 4 | 159 | keep, mess |  |
 | Volunteers at the well | Background | text |  | 4 | 195 | town |  |
 | People of Hollowhearth | Background | text |  | 4 | 169 |  | Background: text. |
@@ -115,7 +116,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 1407 lines, 75776 characters.** 50195 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
+**To voice in Act I: 1408 lines, 75828 characters.** 50247 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 77 recorded.
 
 ## Everyone in the story, all four acts

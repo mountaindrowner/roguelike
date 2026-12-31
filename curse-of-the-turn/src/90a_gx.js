@@ -191,7 +191,7 @@ function gxEnd(){const gl=GX.gl;gxFlush();const m=GX.L.M;gl.bindFramebuffer(gl.F
 function gxLend(l){const gl=GX.gl;gxFlush();GX.set=false;gl.useProgram(B3.pr);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.bindFramebuffer(gl.FRAMEBUFFER,l?l.fb:null)}
 function gxBack(){const gl=GX.gl,c=GX.cur;gl.disable(gl.SCISSOR_TEST);GX.set=false;if(c){gl.bindFramebuffer(gl.FRAMEBUFFER,c.fb);gl.viewport(0,0,c.w,c.h)}}
 // a world layer laid onto the ground: four corners in true perspective, and the chip does the rest
-function gxGround(k,smooth){const l=GX.L[k];if(!l)return;if(C3.a){trnGround(l,smooth);return}const al=ctx.globalAlpha,bx=C3.bx,by=C3.by,x1=bx+C3.bw;let y1=by+C3.bh;const lim=C3.ty+C3.D*.97/(C3.k*C3.cp);y1=Math.min(y1,lim);gxBatch(l.tex,ctx.globalCompositeOperation,!!smooth);
+function gxGround(k,smooth){const l=GX.L[k];if(!l)return;if(cur.land&&!LND.flat&&cur.rise){landLay(k,smooth);return}if(C3.a){trnGround(l,smooth);return}const al=ctx.globalAlpha,bx=C3.bx,by=C3.by,x1=bx+C3.bw;let y1=by+C3.bh;const lim=C3.ty+C3.D*.97/(C3.k*C3.cp);y1=Math.min(y1,lim);gxBatch(l.tex,ctx.globalCompositeOperation,!!smooth);
   const c=Math.round(al*255),col=(c<<24|c<<16|c<<8|c)>>>0,o=gxI*4*GXST,P=(i,x,y)=>gxV(o+GXST*i,c3X(x,y),c3Y(y),(C3.D-c3Rel(y)*C3.cp)/C3.D,(x-bx)/l.w,1-(y-by)/l.h,col);P(0,bx,by);P(1,x1,by);P(2,x1,y1);P(3,bx,y1);gxI++}
 // what is under the hero's spot, laid back over whatever hides them, soft at the edge
 function gxSpot(l,x,y,cx,cy,r){gxBatch(l.tex,'source-over',false);const n=24,pt=(a,q)=>{const X=cx+Math.cos(a)*q,Y=cy+Math.sin(a)*q;return[X,Y,(X-x)/l.w,1-(Y-y)/l.h]},K=.78,k=Math.round(K*255),ci=(k<<24|k<<16|k<<8|k)>>>0;
