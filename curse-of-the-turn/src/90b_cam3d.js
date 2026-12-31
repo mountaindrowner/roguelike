@@ -35,7 +35,7 @@ function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
   if(C3.a){const Q=[[0,0],[cw,0],[0,ch],[cw,ch]].map(q=>c3Inv(q[0],q[1])),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),e=WH+m,x0=Math.max(-2*e,Math.min(...X)-m),y0=Math.max(-e,Math.min(...Y)-WH-m);C3.bx=Math.floor(x0);C3.by=Math.floor(y0);
     C3.bw=Math.max(8,Math.min(4096,Math.ceil(Math.min(MW*TW+2*e,Math.max(...X)+m)-x0)));C3.bh=Math.max(8,Math.min(4096,Math.ceil(Math.min(MH*TH+e,Math.max(...Y)+m)-y0)))}
   // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
-  c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
+  c3SC=SC;c3OX=offX;c3OY=offY;SC=1;C3.mid=1;offX=-C3.bx;offY=-C3.by;
   C3.main=ctx;c3Pad('G',true);ctx.fillStyle=cur.indoor||cur.dark?'#07050a':cur.sea||'#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
   if(cur.rise)return[0,0,MW-1,MH-1];// what stands high up is over ground that is not in the picture
   const x0=Math.max(0,Math.floor(C3.bx/TW)-1),y0=Math.max(0,Math.floor(C3.by/TH)-1),x1=Math.min(MW-1,Math.ceil((C3.bx+C3.bw)/TW)+1),y1=Math.min(MH-1,Math.ceil((C3.by+C3.bh)/TH)+4);
@@ -141,7 +141,7 @@ function c3Proj(k,smooth,step){if(GX.on){gxGround(k,smooth);return}const src=C3.
 function c3Compose(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';c3Foreground();
   // hits drawn in world layers stand where the ground under their feet lands
   for(const h of hits)if(h.sx==null&&C3.a){const v=trnV(h.x+h.w/2,h.y+h.h),s=c3S(v[1]);h.sx=c3X(v[0],v[1])-h.w*s/2;h.sy=c3Y(v[1])-h.h*s;h.sw=h.w*s;h.sh=h.h*s}else if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}
-  SC=c3SC;offX=c3OX;offY=c3OY}
+  SC=c3SC;C3.mid=0;offX=c3OX;offY=c3OY}
 function c3End(){C3.active=false}
 // ---- the foreground: dark, soft foliage right in front of the lens, sliding past faster than the world ----
 // It sits closer to the camera than the nearest ground, so it gets a bigger scale and moves more as the camera pans.

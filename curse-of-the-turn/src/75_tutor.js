@@ -19,7 +19,7 @@ function tutDress(quiet){const h=tutHero(),K=TUT_KIT[myJob(h)]||TUT_KIT.fighter;
 const tutOn=()=>!!flags&&flags.tut!=null&&!flags.tut_done;
 const tutText=()=>{if(!tutOn()||!TUT[flags.tut])return null;const t=TUT[flags.tut].t;return typeof t==='function'?t():t};
 const tutGoal=()=>tutOn()&&TUT[flags.tut]?TUT[flags.tut].goal():null;
-const tockTip=(t,life)=>{toast(WISP.toUpperCase(),t,'',life||8);log(WISP+': '+t,'#9cf')};
+const tockTip=(t,life)=>{toast(WISP.toUpperCase(),t,'',life||8)};// said once: the card is enough
 function tutSet(n){if(!tutOn()||flags.tut>=n)return;flags.tut=n;SFX.perk&&SFX.perk(1);toast('NEXT',tutText(),'gold',4);renderQuestHud()}
 function tutStone(){if(inv.stoneMax<1){inv.stoneMax=1;inv.stones=1;hud()}}
 function tutUndo(){if(cartOn()&&flags.tut===4)cartUndone()}

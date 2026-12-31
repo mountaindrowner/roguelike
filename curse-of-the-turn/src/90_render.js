@@ -112,7 +112,7 @@ function drawWater(x,y,X,Y){ctx.fillStyle='#1e4a6a';ctx.fillRect(X,Y,TW,TH);ctx.
 function cloudShade(){if(!cur.indoor&&!cur.dark&&(B.biome==='blossom'||B.biome==='village')){ctx.fillStyle='rgba(0,0,0,.07)';for(let i=0;i<3;i++){const cx=((T*6+i*300)%(MW*TW+400))-200,cy=(i*170+60)%(MH*TH);ctx.beginPath();ctx.ellipse(cx,cy,110,50,0,0,6.283);ctx.fill()}}}
 // the chip draws the frame if it can; if that goes wrong, the plain pen does (see 90a_gx.js)
 function render(){b3Watch();if(gxBegin()){try{paintWorld();gxEnd()}catch(e){ctx=CTX2D;if(++GX.errs>2)gxOff(e&&e.message);throw e}}else{ctx=CTX2D;paintWorld()}}
-function paintWorld(){if(C3.active){SC=c3SC;C3.active=false}/* the last frame never finished: put the scale back */C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
+function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finished: put the scale back (only then: the window may have changed size since) */C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
   const sx=(fr()-.5)*2*shakeAmt+JX.kx,sy=(fr()-.5)*2*shakeAmt+JX.ky,ZS=SC*(1+JX.zoom);offX=Math.round(cw/2-(camX+sx)*ZS);offY=Math.round(ch/2-(camY+sy)*ZS);ctx.setTransform(ZS,0,0,ZS,offX,offY);ctx.imageSmoothingEnabled=false;
   const on3=c3On();C3.active=false;let x0,y0,x1,y1;
   if(on3)[x0,y0,x1,y1]=c3Begin(ZS,sx,sy);else{x0=Math.max(0,Math.floor(-offX/SC/TW)-1);y0=Math.max(0,Math.floor(-offY/SC/TH)-1);x1=Math.min(MW-1,x0+Math.ceil(cw/SC/TW)+2);y1=Math.min(MH-1,y0+Math.ceil(ch/SC/TH)+4)}

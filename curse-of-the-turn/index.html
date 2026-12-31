@@ -3889,7 +3889,7 @@ function tutDress(quiet){const h=tutHero(),K=TUT_KIT[myJob(h)]||TUT_KIT.fighter;
 const tutOn=()=>!!flags&&flags.tut!=null&&!flags.tut_done;
 const tutText=()=>{if(!tutOn()||!TUT[flags.tut])return null;const t=TUT[flags.tut].t;return typeof t==='function'?t():t};
 const tutGoal=()=>tutOn()&&TUT[flags.tut]?TUT[flags.tut].goal():null;
-const tockTip=(t,life)=>{toast(WISP.toUpperCase(),t,'',life||8);log(WISP+': '+t,'#9cf')};
+const tockTip=(t,life)=>{toast(WISP.toUpperCase(),t,'',life||8)};// said once: the card is enough
 function tutSet(n){if(!tutOn()||flags.tut>=n)return;flags.tut=n;SFX.perk&&SFX.perk(1);toast('NEXT',tutText(),'gold',4);renderQuestHud()}
 function tutStone(){if(inv.stoneMax<1){inv.stoneMax=1;inv.stones=1;hud()}}
 function tutUndo(){if(cartOn()&&flags.tut===4)cartUndone()}
@@ -5868,7 +5868,7 @@ function drawWater(x,y,X,Y){ctx.fillStyle='#1e4a6a';ctx.fillRect(X,Y,TW,TH);ctx.
 function cloudShade(){if(!cur.indoor&&!cur.dark&&(B.biome==='blossom'||B.biome==='village')){ctx.fillStyle='rgba(0,0,0,.07)';for(let i=0;i<3;i++){const cx=((T*6+i*300)%(MW*TW+400))-200,cy=(i*170+60)%(MH*TH);ctx.beginPath();ctx.ellipse(cx,cy,110,50,0,0,6.283);ctx.fill()}}}
 // the chip draws the frame if it can; if that goes wrong, the plain pen does (see 90a_gx.js)
 function render(){b3Watch();if(gxBegin()){try{paintWorld();gxEnd()}catch(e){ctx=CTX2D;if(++GX.errs>2)gxOff(e&&e.message);throw e}}else{ctx=CTX2D;paintWorld()}}
-function paintWorld(){if(C3.active){SC=c3SC;C3.active=false}/* the last frame never finished: put the scale back */C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
+function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finished: put the scale back (only then: the window may have changed size since) */C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);if(!map||!P||!layer)return;hits=[];pvs=[];
   const sx=(fr()-.5)*2*shakeAmt+JX.kx,sy=(fr()-.5)*2*shakeAmt+JX.ky,ZS=SC*(1+JX.zoom);offX=Math.round(cw/2-(camX+sx)*ZS);offY=Math.round(ch/2-(camY+sy)*ZS);ctx.setTransform(ZS,0,0,ZS,offX,offY);ctx.imageSmoothingEnabled=false;
   const on3=c3On();C3.active=false;let x0,y0,x1,y1;
   if(on3)[x0,y0,x1,y1]=c3Begin(ZS,sx,sy);else{x0=Math.max(0,Math.floor(-offX/SC/TW)-1);y0=Math.max(0,Math.floor(-offY/SC/TH)-1);x1=Math.min(MW-1,x0+Math.ceil(cw/SC/TW)+2);y1=Math.min(MH-1,y0+Math.ceil(ch/SC/TH)+4)}
@@ -6160,6 +6160,11 @@ class GxPen{
   lineTo(x,y){if(!this.P.length)this.P.push([]);this.P[this.P.length-1].push(this._pt(x,y))}
   closePath(){const p=this.P[this.P.length-1];if(p&&p.length>1){p.closed=1;const n=[p[0]];n.auto=1;this.P.push(n)}}
   rect(x,y,w,h){const p=[this._pt(x,y),this._pt(x+w,y),this._pt(x+w,y+h),this._pt(x,y+h)];p.closed=1;this.P.push(p)}
+  // curves, as short straight pieces (from the last corner, which is already on the screen's own scale)
+  _cv(p,n){const L=this.P[this.P.length-1]||(this.P.push([]),this.P[this.P.length-1]),q=p.map(a=>this._pt(a[0],a[1]));const a=L.length?L[L.length-1]:q[0];if(!L.length)L.push(a);
+    for(let i=1;i<=n;i++){const t=i/n,u=1-t,w=q.length===2?[u*u,2*u*t,t*t]:[u*u*u,3*u*u*t,3*u*t*t,t*t*t];L.push(a.map((v,k)=>v*w[0]+q.reduce((s,c,j)=>s+c[k]*w[j+1],0)))}}
+  quadraticCurveTo(a,b,x,y){this._cv([[a,b],[x,y]],10)}
+  bezierCurveTo(a,b,c,d,x,y){this._cv([[a,b],[c,d],[x,y]],14)}
   arc(x,y,r,a0,a1,cc){GxPen.prototype.ellipse.call(this,x,y,r,r,0,a0,a1,cc)}
   ellipse(x,y,rx,ry,ro,a0,a1,cc){let d=a1-a0;const T=Math.PI*2;if(cc){if(d>0)d-=T*Math.ceil(d/T);if(d<=-T)d=-T}else{if(d<0)d+=T*Math.ceil(-d/T);if(d>=T-.001)d=T}
     const s=Math.sqrt(Math.abs(this.a*this.d-this.b*this.c)),n=Math.max(8,Math.min(64,Math.ceil(Math.sqrt(Math.max(rx,ry)*s)*4*Math.abs(d)/T))),full=Math.abs(d)>=T-.001,co=Math.cos(ro||0),si=Math.sin(ro||0);let p=this.P[this.P.length-1];if(!p||full||p.auto){p=[];this.P.push(p)}
@@ -6253,7 +6258,7 @@ function c3Begin(ZS,sx,sy){c3Set(ZS,sx,sy);C3.active=true;
   if(C3.a){const Q=[[0,0],[cw,0],[0,ch],[cw,ch]].map(q=>c3Inv(q[0],q[1])),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),e=WH+m,x0=Math.max(-2*e,Math.min(...X)-m),y0=Math.max(-e,Math.min(...Y)-WH-m);C3.bx=Math.floor(x0);C3.by=Math.floor(y0);
     C3.bw=Math.max(8,Math.min(4096,Math.ceil(Math.min(MW*TW+2*e,Math.max(...X)+m)-x0)));C3.bh=Math.max(8,Math.min(4096,Math.ceil(Math.min(MH*TH+e,Math.max(...Y)+m)-y0)))}
   // world-space drawing happens at one pixel per world pixel, offset so the layer's corner is the canvas corner
-  c3SC=SC;c3OX=offX;c3OY=offY;SC=1;offX=-C3.bx;offY=-C3.by;
+  c3SC=SC;c3OX=offX;c3OY=offY;SC=1;C3.mid=1;offX=-C3.bx;offY=-C3.by;
   C3.main=ctx;c3Pad('G',true);ctx.fillStyle=cur.indoor||cur.dark?'#07050a':cur.sea||'#141c0e';ctx.fillRect(C3.bx,C3.by,C3.bw,C3.bh);
   if(cur.rise)return[0,0,MW-1,MH-1];// what stands high up is over ground that is not in the picture
   const x0=Math.max(0,Math.floor(C3.bx/TW)-1),y0=Math.max(0,Math.floor(C3.by/TH)-1),x1=Math.min(MW-1,Math.ceil((C3.bx+C3.bw)/TW)+1),y1=Math.min(MH-1,Math.ceil((C3.by+C3.bh)/TH)+4);
@@ -6359,7 +6364,7 @@ function c3Proj(k,smooth,step){if(GX.on){gxGround(k,smooth);return}const src=C3.
 function c3Compose(){C3.air=false;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';c3Foreground();
   // hits drawn in world layers stand where the ground under their feet lands
   for(const h of hits)if(h.sx==null&&C3.a){const v=trnV(h.x+h.w/2,h.y+h.h),s=c3S(v[1]);h.sx=c3X(v[0],v[1])-h.w*s/2;h.sy=c3Y(v[1])-h.h*s;h.sw=h.w*s;h.sh=h.h*s}else if(h.sx==null){const fy=h.y+h.h,s=c3S(fy);h.sx=c3X(h.x+h.w/2,fy)-h.w*s/2;h.sy=c3Y(fy)-h.h*s;h.sw=h.w*s;h.sh=h.h*s}
-  SC=c3SC;offX=c3OX;offY=c3OY}
+  SC=c3SC;C3.mid=0;offX=c3OX;offY=c3OY}
 function c3End(){C3.active=false}
 // ---- the foreground: dark, soft foliage right in front of the lens, sliding past faster than the world ----
 // It sits closer to the camera than the nearest ground, so it gets a bigger scale and moves more as the camera pans.
@@ -15526,10 +15531,12 @@ function hrtGround(g){const R=rng(1798),W=MW*TW,H=MH*TH,cx=20.5*TW,cy=12.9*TH;g.
 const HRK=.62,HRP=()=>{const c=PX.rauth&&PX.rauth.attack&&PX.rauth.attack.s;return c||null};
 const hrtSet=o=>Object.assign(HRT.to,o);
 function hrtPose0(){HRT.v={jaw:0,wl:0,wr:0,hx:0,hy:0,al:0,ar:0,gr:0,heat:.5,ln:0,low:0,eye:1,arc:0,roll:0};HRT.to=Object.assign({},HRT.v)}hrtPose0();
-C6.fr.push(dt=>{const hb=hrtOn();if(hb!==HRT.bc){HRT.bc=hb;document.body.classList.toggle('hrt',hb)}if(!hb)return;HRT.t+=dt;cur.camBox=cutscene?[5,7,35,22]:[17,11,23,13.4];const v=HRT.v,o=HRT.to;for(const k in o)v[k]+=(o[k]-v[k])*Math.min(1,dt*(k==='low'?1.6:k==='heat'?3:k==='wl'||k==='wr'?2.4:6));JX.hold=HRT.zoom!=null?HRT.zoom:-.26;
+C6.fr.push(dt=>{const hb=hrtOn();if(hb!==HRT.bc){HRT.bc=hb;document.body.classList.toggle('hrt',hb)}if(!hb)return;HRT.t+=dt;cur.camBox=cutscene?[5,7,35,22]:HRT.on?[17,11,23,12.5]:[17,11,23,13.4];const v=HRT.v,o=HRT.to;for(const k in o)v[k]+=(o[k]-v[k])*Math.min(1,dt*(k==='low'?1.6:k==='heat'?3:k==='wl'||k==='wr'?2.4:6));JX.hold=HRT.zoom!=null?HRT.zoom:clamp(ch/(SC*430)-1,-.42,-.24);// drawn back until all of him fits, whatever the window
  const m=hrtMon();if(m){const x=clamp(P.x,17,23);m.x=x;m.y=12;m.rx=20;m.ry=12.2;m.lx=m.ly=0;if(m.frozen>0&&HRT.ph===1&&!HRT.win){m.frozen=0;hrtShut('IT SHUTS ON THE COLD')}}const p=HRT.p;if(p){p.tx=clamp(P.x,17,23);p.ty=12}
  for(let i=0;i<3;i++){const q=HRT.lid&&HRT.lid[i];if(q&&q.m3o.v===1&&fr()<dt*22){const a=fr()*6.3,r=30+fr()*22,X=TX(HRV[i][0]),Y=FY(HRV[i][1])-6;parts.push({x:X+Math.cos(a)*r,y:Y+Math.sin(a)*r*.5,vx:-Math.cos(a)*62,vy:-Math.sin(a)*31,g:0,t:0,life:.5,c:'rgba(190,226,240,.8)',s:1.4})}}
  if(v.heat>.2&&fr()<dt*12*v.heat)parts.push({x:TX(20)+fr()*60-30,y:FY(11)-60,vx:fr()*16-8,vy:-20-fr()*24,g:-4,t:0,life:1.3+fr(),c:['#ffb050','#ff6a2a','#ffe0a0'][(fr()*3)|0],s:1+fr()});if(fr()<dt*7)parts.push({x:P.rx*TW+fr()*600-300,y:FY(8+fr()*16)-fr()*60,vx:4,vy:-5-fr()*4,g:0,t:0,life:3,c:fr()<.3?'#ff9a4a':'rgba(170,154,150,.6)',s:1})});
+let hrtNk=null;// the back of his neck, in rows of scales, painted once
+function hrtNeck(){if(hrtNk)return hrtNk;const c=hrtNk=document.createElement('canvas');c.width=120;c.height=104;const g=c.getContext('2d');g.translate(60,72);g.fillStyle='#0e0b10';g.beginPath();g.ellipse(0,0,60,72,0,3.1416,6.2832);g.fill();g.fillRect(-60,-1,120,33);g.beginPath();g.ellipse(0,0,57,68,0,3.1416,6.2832);g.rect(-57,-1,114,33);g.clip();for(let j=0;j<14;j++)for(let i=-6;i<=6;i++){const y=-72+j*8,x=i*10+(j%2?5:0);g.fillStyle='#17131a';g.fillRect(x-5,y,10,8);g.fillStyle=(i*7+j*5)%4?'#322d36':'#3c3640';g.fillRect(x-4,y,8,6);g.fillStyle='#4a434e';g.fillRect(x-3,y,5,1)}return c}
 function hrtDraw(){const L=HRP();if(!L)return;const v=HRT.v,X=TX(20),Y=FY(11)+4,t=HRT.t,br=Math.sin(t*1.25)*(1-v.low*.55),k=HRK;
  ctx.save();ctx.translate(X,Y);ctx.fillStyle='rgba(0,0,0,.46)';ctx.beginPath();ctx.ellipse(0,-2,112,17,0,0,6.3);ctx.fill();ctx.scale(k*(v.roll?1-v.roll*.0:1),k*(1-v.low*.13));ctx.imageSmoothingEnabled=false;const D=(i,x,y)=>{const im=L[i];ctx.drawImage(im,(-im.width/2+(x||0)),-im.height+(im.fp||0)+(y||0))};
  const wing=(i,s,a)=>{ctx.save();ctx.translate(s*66,-215+br*2);ctx.rotate(s*(a*.42+v.low*.34+Math.sin(t*.8+i)*.012));const f=1+Math.max(0,-a)*.42;ctx.scale(f*(1+Math.max(0,a)*.06),f);ctx.translate(-s*66,215);D(i);ctx.restore()};wing(1,-1,-v.wl);wing(2,1,-v.wr);
@@ -15538,12 +15545,12 @@ function hrtDraw(){const L=HRP();if(!L)return;const v=HRT.v,X=TX(20),Y=FY(11)+4,
  const h=v.heat,gx=0,gy=-105;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,.2+h*.7+.06*Math.sin(t*9))*(1-v.gr*.55);ctx.drawImage(glowOf(v.eye<.5?'160,50,20':h>1?'255,226,170':'255,120,40'),gx-110,gy-80,220,160);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  if(v.gr>.04){const w=46*v.gr,H=27;ctx.fillStyle='#180604';ctx.fillRect(gx-w,gy-H,w*2,H*2);const q=ctx.createRadialGradient(gx,gy,2,gx,gy,w+6);q.addColorStop(0,h>1?'#fffbe8':'#ffd880');q.addColorStop(.4,h>1?'#ffe08a':'#ff8a2c');q.addColorStop(1,'rgba(90,16,6,.9)');ctx.fillStyle=q;ctx.fillRect(gx-w,gy-H,w*2,H*2);
   if(!flags.cradle){// a set of small, careful jaws, and what they are holding
-   const o=(HRT.pull||0)*7+(HRT.win?Math.sin(t*30)*1.2:0);ctx.save();ctx.beginPath();ctx.rect(gx-w,gy-H,w*2,H*2+o);ctx.clip();for(const s of[-1,1]){ctx.strokeStyle='#5a3a14';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(gx+s*26,gy-20+o);ctx.quadraticCurveTo(gx+s*30,gy+8+o,gx+s*8,gy+17+o);ctx.stroke();ctx.strokeStyle='#e0b058';ctx.lineWidth=4;ctx.stroke()}ctx.fillStyle='#e8f6ff';ctx.beginPath();ctx.moveTo(gx,gy-17+o);ctx.lineTo(gx+12,gy-2+o);ctx.lineTo(gx,gy+14+o);ctx.lineTo(gx-12,gy-2+o);ctx.fill();ctx.fillStyle='#8fd0ec';ctx.beginPath();ctx.moveTo(gx,gy-17+o);ctx.lineTo(gx+12,gy-2+o);ctx.lineTo(gx,gy+14+o);ctx.fill();ctx.restore()}
+   const o=(HRT.pull||0)*7+(HRT.win?Math.sin(t*30)*1.2:0);const q1=Math.min(1,w/40);ctx.save();ctx.translate(gx,0);ctx.scale(q1,1);ctx.translate(-gx,0);for(const s of[-1,1]){ctx.strokeStyle='#5a3a14';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(gx+s*26,gy-20+o);ctx.quadraticCurveTo(gx+s*30,gy+8+o,gx+s*8,gy+17+o);ctx.stroke();ctx.strokeStyle='#e0b058';ctx.lineWidth=4;ctx.stroke()}ctx.fillStyle='#e8f6ff';ctx.beginPath();ctx.moveTo(gx,gy-17+o);ctx.lineTo(gx+12,gy-2+o);ctx.lineTo(gx,gy+14+o);ctx.lineTo(gx-12,gy-2+o);ctx.fill();ctx.fillStyle='#8fd0ec';ctx.beginPath();ctx.moveTo(gx,gy-17+o);ctx.lineTo(gx+12,gy-2+o);ctx.lineTo(gx,gy+14+o);ctx.fill();ctx.restore()}
   for(const s of[-1,1])for(let i=0;i<3;i++){ctx.fillStyle='#2c2428';ctx.fillRect(gx+s*(w+2-i*7*(1-v.gr))-3,gy-H,6,H*2);ctx.fillStyle='#8a7460';ctx.fillRect(gx+s*(w+2-i*7*(1-v.gr))-3,gy-H,1.6,H*2)}}
  if(v.ln>.05){const s=HRT.side||1,a=v.ln*(.7+.3*Math.sin(t*18));for(const[c,w]of[['rgba(255,255,255,'+a*.4+')',11],['rgba(255,255,255,'+a+')',4]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s*54,-168);ctx.quadraticCurveTo(s*82,-118,s*58,-62);ctx.stroke()}}
  ctx.restore();D(5,-v.al*18,v.al*8+br);D(6,v.ar*18,v.ar*8+br);
  // a neck, for when his head is down: the back of him, in rows of scales
- if(v.low>.05||v.hy>.1){const n=clamp(v.low+v.hy*.6,0,1);ctx.save();ctx.fillStyle='#0e0b10';ctx.beginPath();ctx.ellipse(0,-176,60,66*n+6,0,3.1416,6.2832);ctx.fill();ctx.beginPath();ctx.ellipse(0,-176,57,63*n+3,0,3.1416,6.2832);ctx.rect(-57,-176,114,34);ctx.clip();for(let j=0;j<14;j++)for(let i=-6;i<=6;i++){const y=-242+j*8,x=i*10+(j%2?5:0);ctx.fillStyle='#17131a';ctx.fillRect(x-5,y,10,8);ctx.fillStyle=(i*7+j*5)%4?'#322d36':'#3c3640';ctx.fillRect(x-4,y,8,6);ctx.fillStyle='#4a434e';ctx.fillRect(x-3,y,5,1)}ctx.restore()}
+ {const n=clamp(v.low+v.hy*.6,0,1);if(n>.04){const q=hrtNeck(),h=(q.height-34)*n+34;ctx.drawImage(q,-60,-142-h,120,h)}}
  // the head goes where he is looking
  ctx.save();ctx.translate(v.hx*20,v.hy*46+v.low*52+br*2.4);const j=v.jaw;D(4,0,j*20);if(j>.1){ctx.fillStyle='rgba(20,4,2,.9)';ctx.fillRect(-26,-176,52,j*18);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=j;ctx.drawImage(glowOf(h>1?'255,230,170':'255,120,40'),-60,-206,120,80);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}D(3);if(v.eye<.6){ctx.fillStyle='#2a2428';ctx.fillRect(-31,-221,20,11);ctx.fillRect(12,-221,20,11);ctx.fillStyle='#120c10';ctx.fillRect(-30,-213,18,2.4);ctx.fillRect(13,-213,18,2.4)}ctx.restore();ctx.restore();
  HRT.head=[X+v.hx*12,Y-150+v.hy*28+v.low*30];if(typeof hrtOver==='function')hrtOver(X,Y);
@@ -15595,7 +15602,9 @@ function hrtCome(){if(!hrtOn()||flags.hftalk)return;if(cutscene||dlg||fadeT>0){l
 function hrtGrip(){cutscene='c6';flags.hftalk=1;const T0=T;let k=0,to=0;c6Show(hrtClawP(()=>{k+=(to-k)*.14;return k}),{w:200,h:112,s:3.6,top:'7%'});later(.5,()=>{to=1;SFX.slam();shake(5);tone(60,.9,'sawtooth',.1,44)});
  later(1.5,()=>story([['narr','He closes his fist on it. You pull.'],['narr','Something in his chest comes half an inch out of its socket.',()=>{shake(8);c6Snd.iron();tone(1240,1.6,'triangle',.06,1180)}],['narr','Every chair in the bowl rattles.',()=>{c6Hide();C6.cam=[20,15];hrtSet({gr:1,heat:.8});HRT.pull=.4;hrtRattle()}],['narr','Then the furnace goes white.',()=>{hrtSet({heat:1.5,jaw:.6,wl:-.3,wr:-.3,hy:-.3});flash('#fff4d8',.5);noiseF(2,.2,'bandpass',500,.7)}]],()=>{autoSave();cutscene=null;C6.cam=null;hrtFight()}))}
 function hrtRattle(){for(let i=0;i<14;i++)noise(.04,.07,1400+fr()*900,i*.055);for(const p of props)if(p.kind==='hfseat'||p.kind==='hfsit'){const x=p.x;for(let i=0;i<8;i++)later(i*.06,()=>{p.x=x+(i%2?1:-1)});later(.52,()=>p.x=x)}shake(4)}
-function hrtBack(){if(!hrtOn()||HRT.on)return;hrtN(20,19);cutscene='c6';C6.cam=[20,14];hrtSet({gr:1,heat:.8});later(.6,()=>story([['rauth','Again? You could have sat down.',()=>hrtVoice(2)]],()=>{cutscene=null;C6.cam=null;hrtFight()}))}
+// a second go at him starts with enough blood to have one
+const hrtFit=()=>{for(const h of party)h.hp=Math.max(h.hp,Math.round(h.max*.6));hud()};
+function hrtBack(){if(!hrtOn()||HRT.on)return;hrtFit();hrtN(20,19);cutscene='c6';C6.cam=[20,14];hrtSet({gr:1,heat:.8});later(.6,()=>story([['rauth','Again? You could have sat down.',()=>hrtVoice(2)]],()=>{cutscene=null;C6.cam=null;hrtFight()}))}
 // ---------- the first fight ----------
 Object.assign(MD,{rauthf:{n:'Rauth',hp:220,atk:13,def:4,xp:0,spd:100,boss:1,lv:14,col:'#ff9a5a',spr:'drake',weak:['frost'],d:'RAUTH. His hide does not care. Something he swallowed does.',ai:m=>hrtAi(m)}});
 {const f=monImg;monImg=function(m){return m.k==='rauthf'?HRPX:f(m)}}
@@ -15676,7 +15685,7 @@ function hrtFree(){if(!HRT.on||!hrtOn())return;const m=hrtMon();cutscene='c6';tr
 // ---------- west is not there any more ----------
 function hrtDown(){cutscene='c6';C6.cam=[20,13];HRT.lid.forEach(q=>rwLook(q,0));HRT.rib=[0,0,0,0];HRT.rv.forEach(q=>rwLook(q,0));hrtRight();
  hrtCall();later(1.2,()=>story([['narr','Then a breath, a very long way up. You have heard it before. On the quay. Under the mountain.',()=>hrtCall()],['rauth','West.',()=>{hrtSet({hy:-.4,wl:.6,wr:.6,heat:1,low:0})}],['narr','He sends it west. Outside, an empty slide goes off like a cannon.',()=>{hrtSet({hx:-1,heat:.4});later(.4,()=>{SFX.slam();shake(12);tone(40,1,'sine',.24,28);noise(.5,.3,240)})}],['narr','So it comes down on him.',()=>{hrtSet({low:.5,hx:0,hy:0,heat:1.4,wl:-.3,wr:-.3});later(.45,()=>{shake(18);SFX.slam();SFX.crash&&SFX.crash();tone(34,1.6,'sine',.26,24);hrtRattle();for(let i=0;i<30;i++)parts.push({x:TX(20)+fr()*180-90,y:FY(12),vx:fr()*160-80,vy:-20-fr()*50,t:0,life:.8+fr()*.6,c:'#8a7674',s:2,g:120})})}],['rauth','Oh, no. Not kneeling.',()=>{HRT.pl=.35;c6Snd.iron()}]],()=>{cutscene=null;C6.cam=null;hrtStart2()}))}
-function hrtTwo(){if(!hrtOn()||HRT.on)return;hrtN(20,18);hrtSet({low:.5,heat:1.4});HRT.pl=.35;hrtDown()}
+function hrtTwo(){if(!hrtOn()||HRT.on)return;hrtFit();hrtN(20,18);hrtSet({low:.5,heat:1.4});HRT.pl=.35;hrtDown()}
 function hrtStart2(){for(const m of mons.filter(m=>m.k==='rauthf'))mons.splice(mons.indexOf(m),1);Object.assign(HRT,{on:1,ph:2,st:0,win:0,notch:0,gap:0,ps:[0,0,0],orb:null,dead:0,cw:0,ch:0,lw:-1});undoSnap=null;if(!HRT.fix)hrtFloor(1);for(const[x,y]of HRG)map[y][x]=0;HRT.fix=HRT.fix.filter(([x,y])=>y!==12);rwLook(HRT.hg,0);for(const h of party)if(!h.down&&!hrtIn(h.x,h.y)){const s=freeNear(20,17);h.x=s[0];h.y=s[1];slid(h)}const m=hrtSpawn();m.hp=Math.round(m.max*.45);m.nt=clock+140;startCombat();bigText('THE LAST INSPECTION','#ffb070','The plates are turning inward');fov();hud();later(2.2,()=>HRT.on&&hrtOnce('two',()=>tockTip('It\'s not him doing that! Get that thing OUT of him! Pins, hinge, chain, ANYTHING!',6.5)))}
 // ---------- the second fight ----------
 const hrtAtF=(w,x,y)=>w===0?x>=17&&x<=19&&y>=13&&y<=14:w===1?x>=21&&x<=23&&y>=13&&y<=14:w===2?x>=15&&x<=16&&y>=12&&y<=13:cheb(x,y,...HRWN)<=1;

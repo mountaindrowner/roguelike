@@ -1,7 +1,7 @@
 // shared test harness: const H=require('./H.js'); H.run('name',async h=>{...})
 const{chromium}=require('playwright');
-exports.run=async(name,fn,o={})=>{const b=await chromium.launch();const kill=setTimeout(()=>{console.log(name,'HARD STOP');process.exit(2)},o.max||80000);
- try{const c=await b.newContext(o.ctx||{viewport:{width:1280,height:720}});const p=await c.newPage();if(process.env.CONS)p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log(name,'CONSOLE',m.text().slice(0,400))});p.on('pageerror',e=>console.log(name,'ERR',e.message,(e.stack||'').split('\n').slice(1,3).join(' ')));
+exports.run=async(name,fn,o={})=>{const b=await chromium.launch(process.env.GX?{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}:{});const kill=setTimeout(()=>{console.log(name,'HARD STOP');process.exit(2)},o.max||80000);
+ try{const c=await b.newContext(o.ctx||{viewport:{width:1280,height:720}});const p=await c.newPage();if(process.env.GX)await p.addInitScript(()=>localStorage.setItem('cott_gx','1'));if(process.env.CONS)p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log(name,'CONSOLE',m.text().slice(0,400))});p.on('pageerror',e=>console.log(name,'ERR',e.message,(e.stack||'').split('\n').slice(1,3).join(' ')));
  await p.goto('http://localhost:'+(process.env.PORT||8771)+'/'+(o.page||'index.html'));await p.waitForFunction(()=>typeof state!=='undefined'&&state==='title',null,{timeout:20000});
  if(process.env.TURN)await p.evaluate(q=>{if(typeof TRN!=='undefined')TRN.q=q},+process.env.TURN);// TURN=1..3: play it from another side
  const h={p,name,log:(...a)=>console.log(name,...a),ev:(f,a)=>p.evaluate(f,a),sleep:ms=>p.waitForTimeout(ms)};

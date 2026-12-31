@@ -137,6 +137,11 @@ class GxPen{
   lineTo(x,y){if(!this.P.length)this.P.push([]);this.P[this.P.length-1].push(this._pt(x,y))}
   closePath(){const p=this.P[this.P.length-1];if(p&&p.length>1){p.closed=1;const n=[p[0]];n.auto=1;this.P.push(n)}}
   rect(x,y,w,h){const p=[this._pt(x,y),this._pt(x+w,y),this._pt(x+w,y+h),this._pt(x,y+h)];p.closed=1;this.P.push(p)}
+  // curves, as short straight pieces (from the last corner, which is already on the screen's own scale)
+  _cv(p,n){const L=this.P[this.P.length-1]||(this.P.push([]),this.P[this.P.length-1]),q=p.map(a=>this._pt(a[0],a[1]));const a=L.length?L[L.length-1]:q[0];if(!L.length)L.push(a);
+    for(let i=1;i<=n;i++){const t=i/n,u=1-t,w=q.length===2?[u*u,2*u*t,t*t]:[u*u*u,3*u*u*t,3*u*t*t,t*t*t];L.push(a.map((v,k)=>v*w[0]+q.reduce((s,c,j)=>s+c[k]*w[j+1],0)))}}
+  quadraticCurveTo(a,b,x,y){this._cv([[a,b],[x,y]],10)}
+  bezierCurveTo(a,b,c,d,x,y){this._cv([[a,b],[c,d],[x,y]],14)}
   arc(x,y,r,a0,a1,cc){GxPen.prototype.ellipse.call(this,x,y,r,r,0,a0,a1,cc)}
   ellipse(x,y,rx,ry,ro,a0,a1,cc){let d=a1-a0;const T=Math.PI*2;if(cc){if(d>0)d-=T*Math.ceil(d/T);if(d<=-T)d=-T}else{if(d<0)d+=T*Math.ceil(-d/T);if(d>=T-.001)d=T}
     const s=Math.sqrt(Math.abs(this.a*this.d-this.b*this.c)),n=Math.max(8,Math.min(64,Math.ceil(Math.sqrt(Math.max(rx,ry)*s)*4*Math.abs(d)/T))),full=Math.abs(d)>=T-.001,co=Math.cos(ro||0),si=Math.sin(ro||0);let p=this.P[this.P.length-1];if(!p||full||p.auto){p=[];this.P.push(p)}
