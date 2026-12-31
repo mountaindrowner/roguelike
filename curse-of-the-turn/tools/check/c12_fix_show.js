@@ -1,0 +1,2 @@
+const H=require('./H.js'),{B,AT}=require('./c12_lib.js');
+H.run('c12show',async h=>{await h.start(B+AT.stew,'heartfall',[20,18]);await h.sleep(1500);await h.clean();await h.sleep(300);await h.shot('heart');await h.start(B+AT.govern,'bellows',[37,12]);await h.sleep(1500);await h.ev(()=>{$('toasts').innerHTML='';jncLine(1)});await h.wait(()=>!!dlg&&!!C6.img,60);await h.sleep(1500);await h.ev(()=>finishType());await h.sleep(200);await h.shot('ride')},{ctx:{viewport:{width:1280,height:720},deviceScaleFactor:2},max:70000});
