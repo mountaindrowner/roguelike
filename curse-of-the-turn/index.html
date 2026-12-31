@@ -6536,7 +6536,10 @@ function riseCam(ct,real){if(!ct)return;const x=ct.rx*TW+12,y=ct.ry*TH+6,h=riseA
   const H=B?riseAt(X,Y+4):h,k=RISE.map!==cur.id?1:Math.min(1,real*(cutscene?3.2:7));
   RISE.map=cur.id;RISE.x+=(X-RISE.x)*k;RISE.y+=(Y-RISE.y)*k;C3.th+=(H-C3.th)*k;if(Math.abs(C3.th-H)<.05)C3.th=H;const r=C3.th*1.7320508;camX=RISE.x-r*C3.si;camY=RISE.y-r*C3.co/2}
 // which tile is under the pointer: the nearest floor to the lens that covers it
-function riseTile(X,Y){let best=null,bd=1e9;for(let y=MH-1;y>=0;y--)for(let x=0;x<MW;x++){if(map[y][x]===4&&!cur.pickAll)continue;const px=TX(x),py=y*TH+6,h=riseAt(px,py+4),v=trnV(px,py),s=c3S(v[1],h);if(s<=0)continue;const dx=(X-c3X(v[0],v[1],h))/s,dy=(Y-c3Y(v[1],h))/s,a=trnQ()&1?Math.abs(dx)/12+Math.abs(dy)/12:Math.max(Math.abs(dx)/12,Math.abs(dy)/8);if(a<bd){bd=a;best=[x,y,px+dx*.9,py+dy*.9]}}
+// two tiles can lie under one finger where a hill hides the ground behind it: the nearer one is the one he sees
+function riseTile(X,Y){let best=null,bd=1e9,nv=-1e9;const on=[];for(let y=MH-1;y>=0;y--)for(let x=0;x<MW;x++){if(map[y][x]===4&&!cur.pickAll)continue;const px=TX(x),py=y*TH+6,h=riseAt(px,py+4),v=trnV(px,py),s=c3S(v[1],h);if(s<=0)continue;const dx=(X-c3X(v[0],v[1],h))/s,dy=(Y-c3Y(v[1],h))/s,a=trnQ()&1?Math.abs(dx)/12+Math.abs(dy)/12:Math.max(Math.abs(dx)/12,Math.abs(dy)/8),t=[x,y,px+dx*.9,py+dy*.9];
+    if(a<bd){bd=a;best=t}if(Math.abs(dx)<12&&Math.abs(dy)<6.5){on.push([a,v[1],t]);nv=Math.max(nv,v[1])}}
+  if(on.length>1){let m=1e9;for(const[a,v,t]of on)if(v>nv-13&&a<m){m=a;best=t}}
   return bd<1.6?best:null}
 
 // ================= the lie of the land: hills, banks and hollows out of doors =================

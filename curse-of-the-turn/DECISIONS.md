@@ -1173,3 +1173,4 @@ The user said yes to reshaping Tumbledown and the Petal Road, "those 2 first". T
 - **Never let `tools/maps.py` repaint `town` or `road`.**
 - **Check:** `GX=1 node land_look.js map out x,y,turn,clock` takes pictures and lists sloping water, things out of reach and rules broken for decorations.
 - A place with no walls no longer keeps empty pictures of them, so the bigger maps use no more memory than the small ones did.
+- **A tap on a hill** goes to the ground he can see: where a crest hides the tile behind it, the nearer tile wins. `GX=1 node land_tap.js map x,y …` checks it from all four sides.

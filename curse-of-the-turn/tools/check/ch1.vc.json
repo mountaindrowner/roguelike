@@ -408,7 +408,7 @@
  {
   "who": "toast:NEXT",
   "voice": null,
-  "text": "Walk to the cart. Tap the ground, or use the arrows.",
+  "text": "Walk to the cart. Arrow keys, WASD, or click the ground.",
   "map": "hollow",
   "kind": "pass"
  },
@@ -583,7 +583,7 @@
  {
   "who": "toast:NEXT",
   "voice": null,
-  "text": "Take a step, then take it back: tap ⌛.",
+  "text": "Take a step, then take it back: press U.",
   "map": "road",
   "kind": "pass"
  },
@@ -1722,44 +1722,44 @@
   "kind": "pass"
  },
  {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Goblins built it. They are very good at building things that lean.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Everyone is standing so still. No. Some of them ARE still.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Everyone is standing so still. No. Some of them ARE still.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Goblins built it. They are very good at building things that lean.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
   "who": "toast:Look around",
   "voice": null,
-  "text": "↺ and ↻ turn the view.",
+  "text": "E and R turn the view.",
   "map": "town",
   "kind": "pass"
  },
  {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Goblins built it. They are very good at building things that lean.",
-  "map": "town",
-  "kind": "line"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Everyone is standing so still. No. Some of them ARE still.",
-  "map": "town",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Everyone is standing so still. No. Some of them ARE still.",
-  "map": "town",
-  "kind": "line"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Goblins built it. They are very good at building things that lean.",
-  "map": "town",
-  "kind": "branch"
- },
- {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "line"
  },
@@ -1801,7 +1801,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "branch"
  },
@@ -1836,7 +1836,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "branch"
  },
@@ -1871,7 +1871,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "I'm on guard. I've been on guard for three days. Nobody remembered to change the rota.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "branch"
  },
