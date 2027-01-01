@@ -1,11 +1,11 @@
 // plays whole Knots by itself, without pictures: node bt_bot.js <job> <alone|friends> <think 0|1> <press 0..1> [runs] [heat clears]
 // says how every fight went: health left, his turns, seconds; and how far each run got
 const[,,JOB='fighter',WHO='alone',TH='1',PR='0.5',N='6',CL='1']=process.argv;
-require('./H.js').run('bot',async h=>{await h.ev(()=>{window.render=()=>{};render=()=>{};BTL.on=true});
+require('./H.js').run('bot',async h=>{await h.ev(x=>{window.XX=x;window.render=()=>{};render=()=>{};BTL.on=true},JSON.parse(process.env.X||'{}'));
  await h.start("",'road');await h.ev(a=>{window.requestAnimationFrame=()=>0;const[JOB,WHO,TH,PR,N,CL]=a;window.BOTOUT=[];
   window.go=(async()=>{for(let run=0;run<+N;run++){btParty(JOB,WHO==='friends');
     for(const p of party){p.hp=p.max;p.down=false}state='play';inv.pot=2;inv.gold=0;WND={id:'cellar',layout:run%3,fl:1,boons:[],fights:0,cleared:0,wl:1,wxp:0,wnext:8,wg:{max:0,atk:0}};btDown();flags.wind_cellar={runs:1,clears:+CL,hist:[]};if(!+CL){WND.floors=2;WND.easy=1}
-    BTL.bot={think:+TH,press:()=>Math.random()<+PR?(Math.random()<.4?2:1):0};const w=WINDINGS.cellar,log=[];let dead=0;
+    Object.assign(BTX,window.XX||{});BTL.bot={think:+TH,press:()=>Math.random()<+PR?(Math.random()<.4?2:1):0};const w=WINDINGS.cellar,log=[];let dead=0;
     for(let fl=1;fl<=wFl(w)+1&&!dead;fl++){WND.fl=fl;dlg=null;cutscene=null;modal=false;perkQ=[];const id=fl>wFl(w)?windKeeper(w):windFloor(w,fl);loadMap(id,'start');cutscene=null;const G={};for(const m of mons){if(m.k==='barrel')continue;(G[m.pack||('_'+m.x+m.y)]=G[m.pack||('_'+m.x+m.y)]||[]).push(m)}
      for(const g in G){const foes=G[g].filter(m=>!m.obj||m.k==='nest');if(!foes.length)continue;const hp0=party.map(p=>p.hp),n=foes.map(m=>m.k);let res=null;const S=btStage({arena:foes.some(m=>m.boss)?'court':'cellar',foes,first:null,done:o=>res=o});btFight().catch(e=>{window.__err=e;res={r:'ERR '+e.message}});let ht=0,last=null;
       for(let i=0;i<40000&&!res&&state==='play';i++){update(.05);if(S.cur!==last){last=S.cur}for(let k=0;k<6;k++)await 0;if(i>39990)res={r:'STUCK '+S.phase+' '+(S.cur&&(S.cur.k||S.cur.name))}}

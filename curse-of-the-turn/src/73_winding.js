@@ -131,7 +131,7 @@ function windTick(){if(!WND)return;const nests=mons.filter(m=>m.k==='nest'&&!m.d
 function windBattleEnd(){if(!WND||WND.over)return;WND.stoneUsed=0;for(const h of party)h._wUsed=0;
   if(cur.fl>wFl(cur.wind)&&!mons.some(m=>m.k===cur.wind.keeper)&&!WND.cleared){windClear();return}
   if(battleKills>0&&!WND.cleared){WND.fights++;if(WND.fights===1)windDraft()}}
-function windDraft(deeper){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||1)),out=[];
+function windDraft(deeper){const have={};for(const id of WND.boons)have[id]=(have[id]||0)+1;const pool=BOONS.filter(b=>(have[b.id]||0)<(b.max||1)&&!(BTL.on&&b.id==='quickwind')),out=[];
   for(let i=0;i<3&&pool.length;i++){const r=chance(.14+.04*WND.fl)?2:chance(.45)?1:0;let c=pool.filter(b=>b.r===r&&!out.includes(b));if(!c.length)c=pool.filter(b=>!out.includes(b));if(!c.length)break;out.push(pick(c.flatMap(b=>jobLean(b)?[b,b]:[b])))}
   if(!out.length)return;
   perkQ.push({t:'A BOON OF THE KNOT',s:deeper?'Deeper, and the Knot gives a little more. For the whole party, until you leave.':'The Knot offers you power. It lasts only while you are in here. One now, and one more each floor you go down.',hero:leader(),cards:out,pick:b=>{if(!WND||WND.over)return;WND.boons.push(b.id);for(const h of windHeroes())windMod(h,b.mod,1);windHud()}});

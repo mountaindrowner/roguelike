@@ -7,7 +7,7 @@
 //  4 TIMING     A ring closes on every blow, given or taken. Press as it shuts.
 //  5 TWELVE     Clever play moves the hand on. At twelve the Hour itself can be called down.
 // Nothing here heals for nothing, and nobody waits politely: the clock is the fight.
-const BTX={big:2.2,atk:[1,1.25,1.5],def:[1,.6,.35],off:[1.15,.8],hold:[2,3,4],open:1.6,pips:3,ring:.62,good:.13,perfect:.055,late:.07};
+const BTX={big:2.2,atk:[1,1.25,1.5],def:[1,.6,.35],off:[1.15,.8],hold:[2,3,4],open:1.6,pips:3,ring:.62,good:.13,perfect:.055,late:.07,crowd:[1.3,.9,2.2],foe:[1.25,1.15],job:{ranger:1.35,tiefling:1.15}};
 // what each is weak to here, so that every job has something to find
 const BTK={rat:{w:['slash','fire']},spitrat:{w:['pierce','fire']},spider:{w:['fire','slash']},roach:{w:['blunt','arcane'],r:['slash']},ratpiper:{w:['arcane','pierce']},nest:{w:['fire','blunt']},ratking:{w:['blunt','fire']}};
 const BTBACK=new Set(['spitrat','ratpiper','nest']);
@@ -20,6 +20,7 @@ const btPace=h=>.7+.3*(h.move||100)/100;
 {const f=tagMult;tagMult=function(m,tag){const k=BTL.st&&BTK[m.k];if(!k)return f(m,tag);return k.w.includes(tag)?1.5:(k.r||[]).includes(tag)?.5:1}}
 {const f=assassin;assassin=function(m){if(!BTL.st)return f(m);return H.id==='rogue'&&(m.open>0||m.stun>0||m.frozen>0||m.blind>0||m.root>0||BTL.lead&&m.hp>=m.max)}}
 {const f=strike;strike=function(m,mult,tag,o){if(!BTL.st||!m||m.dead)return f.apply(this,arguments);const w=BTL.weak;BTL.weak=tagMult(m,tag)>1;try{return f.apply(this,arguments)}finally{BTL.weak=w}}}
+{const f=calcDmg;calcDmg=function(m,b,tag){return f(m,BTL.st&&P.hero&&!P.cid?b*(BTX.job[P.job]||1):b,tag)}}
 {const f=hurtMon;hurtMon=function(m,d,crit,delay,o){const S=BTL.st;if(!S||!m||m.dead||m.ally)return f.apply(this,arguments);const own=/burn|poison|thorns/.test((o&&o.src)||'');
   if(m.bt&&m.bt.curl&&!own)d=Math.max(1,Math.round(d*(BTL.weak?1:.5)));
   const weak=BTL.weak&&!own;const r=f.call(this,m,d,crit,delay,o);S.dealt=(S.dealt||0)+d;if(!own&&weak&&S.wk<2){S.wk++;btFace12(1)}if(!own&&!m.dead)btStruck(m,weak?2:1);return r}}
@@ -209,10 +210,10 @@ async function btItem(h,k,m){const S=BTL.st;inv[k]--;if(k==='pot'){const q=m&&m.
 // ---------- twelve: the Hour is called down ----------
 // Everything stops but him. Twelve strokes, each a petal's worth of light on the face under their feet; then the hand comes down.
 // This is the Petal Vale, and its Hour is the Sixth: late afternoon, and the Blossom Twins'.
-async function btHour(h){const S=BTL.st;S.face=0;S.hour={t0:T,n:0,fall:0};btSay('THE SIXTH HOUR','#ffd8c0','called by its name');btLook('faces',h,{a:44,w:190,p:7,at:[h.bt.x+.6,h.bt.y],s:4});h._atk=T;h._al=1;SFX.warn();vfDim(.55,5.2);vfGather(...vfE(h),20,[255,190,150],[255,120,170],.9,vfN(26));await btWait(.95);
+async function btHour(h){const S=BTL.st;S.face=0;{const F=btFoes(),n=F.length||1;S.hour={t0:T,n:0,fall:0,at:[F.reduce((a,m)=>a+m.bt.x,0)/n,F.reduce((a,m)=>a+m.bt.y,0)/n]}};btSay('THE SIXTH HOUR','#ffd8c0','called by its name');btLook('faces',h,{a:44,w:190,p:7,at:[h.bt.x+.6,h.bt.y],s:4});h._atk=T;h._al=1;SFX.warn();vfDim(.3,5.2);vfGather(...vfE(h),20,[255,190,150],[255,120,170],.9,vfN(26));await btWait(.95);
  btLook('high',null);await btWait(.75);for(let i=1;i<=12;i++){S.hour.n=i;S.hour.nt=T;SFX.tick();SFX.combo&&i%3===0&&SFX.combo(i/2|0);if(i%4===0)shake(3);await btWait(.17-.008*i)}
  await btWait(.16);btShot({a:-58,p:15,w:380,d:360,at:[17,15],k:.64,s:7});S.hour.fall=T;await btWait(.42);
- SFX.boom();SFX.crash&&SFX.crash();shake(18);hitstop(.2);flash('#ffe8c8',.8);S.hour.land=T;const[x,y]=vfT(18,15);for(let i=0;i<5;i++)vfFx(.9,k=>vfRing(x,y,.5,20+(70+50*i)*vfEo3(k),10*(1-k)+.5,i%2?[255,150,180]:[255,206,120],1-k),{delay:i*.05});
+ SFX.boom();SFX.crash&&SFX.crash();shake(18);hitstop(.2);flash('#ffe8c8',.8);S.hour.land=T;const[x,y]=vfT(...S.hour.at);for(let i=0;i<5;i++)vfFx(.9,k=>vfRing(x,y,.5,20+(70+50*i)*vfEo3(k),10*(1-k)+.5,i%2?[255,150,180]:[255,206,120],1-k),{delay:i*.05});
  S.wk=9;for(const m of btFoes()){const d=withP(h,()=>Math.max(3,Math.round(atkNow()*3.6*DIFF.hero*(m.hex?1.5:1)-m.def*.5)));if(m.wind){m.wind=null;m.next=null;m.open=2;S.breaks++}m.bt.curl=0;m.nt+=70;const[a,b]=vfE(m);vfSpray('spark',vfN(16),a,b,14,{v0:60,v:200,up0:40,up:220,g:180,l0:.4,l:1,c:[[255,170,190],[255,214,140],VFC.white],s0:1.4,s:3,hot:1});withP(h,()=>hurtMon(m,d,false,.02*Math.random(),{src:'hour'}))}
  await btWait(.9);S.hour=null;S.wk=0}
 
@@ -227,7 +228,7 @@ const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k===
 function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o.done,foes:o.foes,face:Math.min(11,(WND&&WND.face)||0),faceT:-9,pips:0,mv:[],t:0,killed:[],dead:{},xp:0,gold0:inv.gold,breaks:0,wk:0,calt:0,smoke:0,snare:0,phase:'in',res:o.foes.slice(),turns:0};
  BTL.gen=(BTL.gen||0)+1;ms(A.map).seen=1;loadMap(A.map,A.hero[0]);BTL.st=S;$('big').className='';$('big').innerHTML='';combat=true;battleKills=0;cutscene='bt';stats.battles++;targeting=null;travel=null;
  mons=[];items=[];alive().forEach((h,i)=>{const s=A.hero[party.length===1?0:i]||A.hero[3];h.bt={x:s[0],y:s[1],hx:s[0],hy:s[1],hist:[h.hp]};h.x=h.rx=s[0];h.y=h.ry=s[1];h.lx=h.ly=0;turnTo(h,1,0);h.tele=null;h.riposte=0;for(const a of h.abs)a.cd=0});for(const h of party)if(h.down){h.x=h.y=1;h.rx=h.ry=1}
- const crowd=alive().length-1;for(const m of o.foes)if(crowd&&!m._pt){m._pt=1;const k=1+crowd*(m.boss?1.4:.7);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.round(m.atk*(1+crowd*.3))}
+ const crowd=alive().length-1;for(const m of o.foes)if(!m._pt){m._pt=1;const k=(m.boss?1:BTX.foe[0])*(1+crowd*BTX.crowd[m.boss?2:0]);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.max(1,Math.round(m.atk*(m.boss?1:BTX.foe[1])*(1+crowd*BTX.crowd[1])))}
  S.boss=o.foes.find(m=>m.boss)||null;if(S.boss){const m=S.boss;S.res.splice(S.res.indexOf(m),1);m.bt={r:0,c:1,n:0};[m.bt.hx,m.bt.hy]=A.boss;btPut(m)}
  S.res.sort((a,b)=>(b.elite?1:0)-(a.elite?1:0));for(const m of S.res.slice())if(btSeat(m,BTBACK.has(m.k)?1:0)){S.res.splice(S.res.indexOf(m),1);btPut(m)}
  clock=clock||0;for(const h of alive())h.nt=clock+(o.first==='foe'?75:0)+Math.random()*18*(btPace(h));for(const m of btFoes()){m.nt=clock+(o.first==='hero'?95:o.first==='foe'?5:30)+Math.random()*60;btPlan(m)}

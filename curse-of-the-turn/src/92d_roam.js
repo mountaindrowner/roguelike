@@ -34,7 +34,7 @@ function btThink(k,p,dt){const L=p.lead;if(L.boss||L.obj){if(L.boss&&cheb(L.x,L.
   else if(manh(m.x,m.y,L.x,L.y)>2)btToward(m,L.x,L.y);else if(Math.random()<dt*.3){const D=pick(D4);if(btOpen(m.x+D[0],m.y+D[1],m))btWalk(m,...D)}}}
 // ---------- every frame ----------
 function btGlide(e,v,dt){let g=e._g;if(!g||Math.hypot(g[0]-e.x,g[1]-e.y)>3)g=e._g=[e.x,e.y];const dx=e.x-g[0],dy=e.y-g[1],d=Math.hypot(dx,dy),s=v*dt;if(d<=s){g[0]=e.x;g[1]=e.y}else{g[0]+=dx/d*s;g[1]+=dy/d*s}e.rx=g[0];e.ry=g[1]}
-C6.fr.push(dt=>{const on=btRoam();document.body.classList.toggle('btroam',on);if(!on){BTW.map=null;return}if(BTW.map!==cur){BTW.map=cur;BTW.packs={};BTW.q=null;BTW.calm=Math.max(BTW.calm,T+1);for(const e of party.concat(mons))e._g=null}
+C6.fr.push(dt=>{const on=btRoam();document.body.classList.toggle('btroam',on);if(on&&!(BTW.hf=(BTW.hf||0)+1&31)){const e=$('windHud'),r=$('party').getBoundingClientRect();if(e&&r.height)e.style.top=Math.round(r.bottom+8)+'px'}if(!on){BTW.map=null;return}if(BTW.map!==cur){BTW.map=cur;BTW.packs={};BTW.q=null;BTW.calm=Math.max(BTW.calm,T+1);for(const e of party.concat(mons))e._g=null}
  const live=canAct()&&!BTW.meet;if(live){nextTick=(clock+=dt*40)+100;btPacks()}
  let run=1;if(live&&btGap(P)<=.16){const h=BTW.held[0];const q=h?trnDir(h[0],h[1]):BTW.q;BTW.q=null;if(q){if(h){travel=null;if(pinned)hideInfo()}act(...q)}}
  if(!canAct()&&!BTW.meet)BTW.held.length=0;for(const h of party)btGlide(h,BTW.v,dt);
