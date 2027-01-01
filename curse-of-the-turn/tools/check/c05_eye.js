@@ -4,7 +4,7 @@ H.run('ln4'+(PH?'p':''),async h=>{await h.start(PRE,'town','start');await h.slee
  await h.ev(()=>{const t=npcs.find(n=>n.id==='tess');P.x=P.rx=t.x;P.y=P.ry=t.y+1;fov()});await h.sleep(600);await h.clean();await h.shot('tess');
  await h.ev(()=>{talkTo(npcs.find(n=>n.id==='tess'))});await h.sleep(400);
  h.log('tess',await h.ev(()=>document.querySelector('#dlg').innerText.replace(/\n+/g,' | ').slice(0,200)));
- await h.ev(()=>{const b=[...document.querySelectorAll('#dlgO .dopt')].find(b=>/Go with her/.test(b.textContent));b&&b.click()});
+ await h.ev(()=>finishType());await h.sleep(200);await h.ev(()=>{const b=[...document.querySelectorAll('#dlgO .dopt')].find(b=>/Go with her/.test(b.textContent));b&&b.click()});
  await h.wait(()=>cutscene==='lw'&&dlg,100);
  for(let i=0;i<27;i++){await h.sleep([3,12,13,14,15].includes(i)?3200:1700);const t=await h.ev(()=>dlg?document.querySelector('#dlg').innerText.replace(/\n+/g,' | ').slice(0,110):null);if(!t)break;h.log(' ',i,t);if([0,1,3,4,5,7,8,9,12,13,14,15,17,19].includes(i))await h.shot('s'+i);await h.ev(()=>{finishType();const b=[...document.querySelectorAll('#dlgO .dopt')][0];b&&b.click()})}
  await h.sleep(4800);await h.shot('card');

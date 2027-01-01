@@ -1226,3 +1226,18 @@ The user played the trial and asked for these. They hold for every Knot that is 
 ## The whole game goes over to the new fights (1 Jan 2027)
 
 The user, after the second trial: "I think that's going to be our move in our direction… much better, much funner." So the turn-based arena fights replace the old ones everywhere, and the roguelike parts go. What it touches, what is proposed and the order of work: `TURN_PLAN.md`. Where `SYSTEMS.md` says otherwise (runs, boons, Echoes, random layouts, fights on the map), it is out of date.
+
+### Chapters 1 to 5 turned over (1 Jan 2027)
+
+- **The switch:** `BTL.on` (`?turn`, or `window.COTT_TURN=1` on a page). Places still on the old fights are listed in `BTOLD` (`92d_roam.js`); take a place off the list when its chapter is turned over. The public game stays on the old fights until the user says to switch.
+- **The opening is a real fight** (`92m_first.js`): his attack is taken, he waits, the girl opens the brass fist. Inch's line about steps became: "Mostly it all just goes. It's when somebody means you harm that it takes turns."
+- **The Turn-Stone** takes back one turn in a fight, then sleeps until he does.
+- **Losing:** to a pack, back to the last door or stairs; to one with a name, "Fight again" or "Not yet".
+- **Every ground has one marked place** to use in a fight (`BTSPOT`, `92k_wild.js`): the cart, the old dial, the great cap, the coals, a pod, Snag's rock, the chain, the swinging gate.
+- **Bosses:** Snag's shield hangs from the same rope as his rocks. The Rot Mother's pods go off in their faces if he is quick and open if he is not. Verek takes back the next blow, so he is given a small one first.
+- **The Rot Below** is two floors made by hand (`tools/rot.py` writes `72d_rot.js`).
+- **Places that still go a step at a time:** the stone garden, the Sunken Dial, and the cart (`btStepRoom`). Everywhere else he walks freely and the clock runs.
+- **Numbers:** level 3 leaving the cellar, 6 or 7 at Verek, 8 after. Each place has its own strength (`BTAREA`, `92l_growth.js`). Played with thought, all four jobs finish alone; only ever attacking fails from the cellar's second floor.
+- **Light in a fight** is one veil over the whole picture with a pool of moon in the middle (`btVeil`, `92i_fields.js`), not a shade painted on the map. Foes can be told apart at any hour, and a picture is about a quarter cheaper.
+- **Old saves** keep jobs, gear, gold and story. Talents and Echoes go, health and attack are set to the level, and potions are cut to six.
+- **Checks:** `chap.sh` (all chapter scripts under the new fights), `bt_act.sh` (balance), `bt_spots.js`, `bt_step.js`, `bt_save.js`, `bt_rot.js`, `bt_boss.js`, `bt_first.js`, `bt_prof.js`.

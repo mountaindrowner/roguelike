@@ -75,7 +75,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: I'm Inch. Mostly I ask people things, and wait.
 ### One more passenger: the cart (C01.2 and the ride of C01.3)
 
-*40 spoken, 13 narration, 3 things he can say. To voice: 38 lines, 2062 characters.*
+*41 spoken, 13 narration, 3 things he can say. To voice: 39 lines, 2141 characters.*
 
 `75b_cart.js:28`
 
@@ -93,7 +93,8 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 `75b_cart.js:75 cartTick`
 
-- **Inch** *(in passing)*: You step, and it all steps. You stop, and it stops. Except the rain.
+- **Inch** *(in passing)*: Mostly it all just goes. It's when somebody means you harm that it takes turns.
+  - or: You step, and it all steps. You stop, and it stops. Except the rain.
 
 `75b_cart.js:100 cartTurn`
 
@@ -1230,7 +1231,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 ### People of the Vale: what they say when he talks to them
 
-*138 spoken, 57 things he can say. To voice: 121 lines, 10804 characters.*
+*141 spoken, 57 things he can say. To voice: 124 lines, 10994 characters.*
 
 #### Narration
 
@@ -1353,11 +1354,14 @@ Every line the game can say, in the order it is played. Read from the code by `t
   - or: South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.
 - ▸ *He says:* Any advice for a newcomer?
 - ▸ *He says:* Goodbye
-- **Snout**: In a fight, the red tiles are where they'll hit next. Don't stand on red. Push THEM onto red.
+- **Snout**: If it starts to gather, hit what it hates. Falls right over. Free turn for you!
+  - or: Something in the way? Use it! Cart, gate, mushroom. I love carts.
+  - or: Waiting is a move too. Your friend goes first.
+  - or: If you're hurt, sleep at the inn. The Turn-Stone fills back up too.
+  - or: In a fight, the red tiles are where they'll hit next. Don't stand on red. Push THEM onto red.
   - or: Walls stop arrows. So do your friends, unfortunately.
   - or: Barrels go boom. Barrels go boom on bandits. Good barrels.
   - or: Waiting is a move too. The stone faces in the Grove only turn when you wait. Spooky.
-  - or: If you're hurt, sleep at the inn. The Turn-Stone fills back up too.
 
 #### Pebble
 
@@ -1610,14 +1614,15 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: Press J for the journal, I for the party, M for the map.
 ### Places: first visits and the old dungeons
 
-*8 spoken. To voice: 8 lines, 824 characters.*
+*9 spoken. To voice: 9 lines, 939 characters.*
 
 `70_maps.js:26 firstVisit`
 
 - **Inch**: Goblins built it. They are very good at building things that lean.
 - **Inch**: Everyone is standing so still. No. Some of them ARE still.
 - **Inch**: The Capwood. Mushrooms grow so big here they make their own night. See the grey patch to the south-east? That's the rot. It is the Stillness, eating the forest.
-- **Inch**: Mudgrin's Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Count the bells. Two turns open, two turns shut.
+- **Inch**: Mudgrin's Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Two bells open, two shut.
+  - or: Mudgrin's Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Count the bells. Two turns open, two turns shut.
 
 `70_maps.js:82 cellar`
 
@@ -1636,7 +1641,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **Inch**: Petalfall Grove. The petals here never finish falling. The shrine is at the end of the path, north-west. Mind the wolves: packs wake together.
 ### Knots
 
-*1 spoken, 9 things he can say. To voice: 1 lines, 89 characters.*
+*1 spoken, 11 things he can say. To voice: 1 lines, 89 characters.*
 
 `73_winding.js:86 windPrompt`
 
@@ -1657,6 +1662,8 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 `73_winding.js:156 windExit`
 
+- ▸ *He says:* Climb out
+- ▸ *He says:* Stay
 - ▸ *He says:* Climb out
 - ▸ *He says:* Stay
 
@@ -3807,6 +3814,61 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - **The boy with the apple, his sister and their dog**: I've got it. I've got ages.
   - or: Don't help.
 - *He does not look at you. He is looking at the apple.*
+
+`92e_btstart.js:8`
+
+- **fighter**: Shoves, slams, stands in front
+- **ranger**: Any row, from the back
+- **rogue**: First strikes and stolen turns
+- **tiefling**: Hexes, fire and swapped places
+
+`92g_cellar.js:10 btLanding`
+
+- ▸ *He says:* Go down to the Rat King
+- ▸ *He says:* Go down
+- ▸ *He says:* Not yet
+
+`92j_world.js:17 gameOver`
+
+- ▸ *He says:* Fight again
+- ▸ *He says:* Not yet
+- ▸ *He says:* Take it back
+- ▸ *He says:* Let it go
+
+`92m_first.js:20 btHeroTurn`
+
+- *She hooks the clasp from behind. The brass fist opens.*
+- **The bandit with the brass fist**: My HAND! Leave it! Leave it, GO!
+- *You watch your own boot plant itself in the mud. That step was his.*
+- *On the cart behind him, a girl is leaning out with the butt of a whip.*
+- **The girl on the cart**: Psst. Me first.
+
+`92n_below.js:4 windPrompt`
+
+- ▸ *He says:* Go in
+- ▸ *He says:* Not yet
+
+`92n_below.js:14 enterHolePrompt`
+
+- ▸ *He says:* Go in
+- ▸ *He says:* Not yet
+
+`92n_below.js:20 tutCrack`
+
+- *Under the hatch, the cellar floor is split open. The air above the crack does not move at all.*
+- **Inch**: That is a Knot. The stopped Hour, pulled tight in one place.
+- **Inch**: Something at the bottom is holding it shut. Nothing heals in there, so go in rested.
+- **Inch**: And if you fall, the Hour just lets you go. Nothing lost but time.
+- ▸ *He says:* Go in
+- ▸ *He says:* Not yet
+
+`92n_below.js:22 fight`
+
+- **Inch** *(a note on screen)*: You act, then they act. Walk into an enemy to hit it. 1, 2, 3 are your abilities.
+
+`92n_below.js:23 tutAfterWind`
+
+- **Inch**: It will still be there. Sleep first, if you are hurt.
 
 `95_input.js:48 catchWisp`
 

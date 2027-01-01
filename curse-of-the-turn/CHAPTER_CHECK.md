@@ -284,3 +284,12 @@ Three parts were built side by side, then played from end to end by somebody who
 - **Not done:** real phones; sound by ear; a single save carried from C09 to here (each join was checked by itself).
 - **Known and left:** walking back up the mitten road after the chapter takes hours, where the first time it took days. The big map has no list of places.
 
+## The new fights, C01 to C05 (1 Jan 2027)
+
+The same five chapters, played again under the new fights (`sh chap.sh`).
+
+- **Found and fixed:** the opening said everything waits for his steps, which is no longer so; leaving the sunk rooms on foot could stop the game; the "Take it back" button lay over the phone's arrows; fights by night were too dark to tell foes apart, with a strip of daylight at the edge; "Stranger" was cut short on his own plate; the phone's menu had Run on a row alone; the extra bandits on the toll road stayed after Snag was beaten.
+- **Found in the checks, not in the game:** `c05_eye.js` chose before the words had finished; `c01_play.js` only ever opened the old fights.
+- **Played:** all of C01 by real keys; every other way through C01 to C05; each marked place used in a real fight; old saves; desktop, an upright phone, the fast pen, noon and night.
+- **Not done:** real phones; one unbroken save from the waking to Frostbell.
+- **Known and left:** from C06 on the fights are still the old ones.

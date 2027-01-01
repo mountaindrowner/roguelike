@@ -2,6 +2,8 @@
 
 1 January 2027. The user played the battle trial twice and said: "I think that's going to be our move in our direction… much better, much funner." This is what that changes, from a count of everything built (`tools/check/bt_census.js` prints it again). **Decided:** the direction, and no roguelike parts. **Proposed, not yet agreed:** everything marked *(proposed)*.
 
+> **Where it stands (1 Jan 2027):** the groundwork and chapters 1 to 5 are done, behind the switch `BTL.on`. Next: C06 and C07. What was decided on the way is in `DECISIONS.md`, "Chapters 1 to 5 turned over".
+
 ## 1. In one page
 
 - The fights are the easy half. All 28 abilities, the turn strip, the camera, the menu, the clock and the packs are made and work.

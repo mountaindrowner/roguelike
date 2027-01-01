@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1498)
+## What he sees when he looks at things (1513)
 
 
 ### `55_act.js`
@@ -208,6 +208,7 @@ None of this is voiced.
 - **The Landing**: A dry ledge above the deepest room. Below, something large is breathing. No rest here: your wounds come down with you. Go on, or walk out with what you have?
 - **The Landing**: A dry ledge between floors. No rest here: your wounds come down with you. Go on, or walk out with what you have?
 - **Two Echoes at once**: You can carry two Echoes at a time. Which one should {b.n} replace? (The others stay in your collection.)
+- **Climb out?**: What you have and what you have learned go with you.
 - **Climb out?**: Your boons end when you leave, and the cellar will have rearranged itself when you come back. Everything else you keep.
 
 ### `75_tutor.js`: First steps: what he is told to do, the gear, the first Knot
@@ -1696,7 +1697,30 @@ None of this is voiced.
 - **door**: Rye to the rafters, and a cat on top of it. The miller's mark is on the door.
 - **Rye**: Up to your chest. It moves a little after the wind does.
 
-## The journal (161)
+### `92g_cellar.js`
+
+- **The last stair**: Something large is breathing down there.
+- **The last stair**: It goes on down.
+
+### `92j_world.js`
+
+- The hour lets you go. It is just before.
+- **The Turn-Stone**: It is warm in your hand. It holds {inv.stones} turns.
+- **The Turn-Stone**: It is warm in your hand. It holds one turn.
+
+### `92n_below.js`
+
+- Quieter now. Not empty.
+- Three floors, and something large at the bottom.
+- It has gone quiet. Things still live in it.
+- Grey breath comes up out of the ground. Something down there is large, and growing.
+- Go down?
+- **PASV.surefoot**: Blows that knock him back on the clock knock him less than half as far
+- **PASV.farsight**: Sees it coming: his first turn in a fight comes sooner
+- **PASV.lightfoot**: A lighter step: a little quicker on the clock
+- **PASV.shadowfoot**: A lighter step, and +5% dodge
+
+## The journal (162)
 
 
 ### `65_dialog.js`: Shops, the inn, the bench and the notice board
@@ -1721,6 +1745,7 @@ None of this is voiced.
 - Go in at the gate, to Mudgrin's Keep.
 - Get past Snag's gate. Or take the quiet way, under the roots.
 - Get past the Tolling Gate and find Verek Mudgrin.
+- Get past Verek Mudgrin. His gauntlet takes back the first blow: waste a small one on it.
 - Defeat Verek Mudgrin. When his gauntlet glows, he will undo the next hit he takes: bait it.
 - Bring the Hour-Stone home to King Grubnose.
 - Lantern Night: be in the plaza after dark. (Marigold at the inn can let you rest until evening.)
@@ -1923,7 +1948,7 @@ None of this is voiced.
 - The inn. Orris wants a bigger table.
 - Saltstair, by the freight line. (The next chapter is still being written.)
 
-## Cards: the big words across the screen (130)
+## Cards: the big words across the screen (142)
 
 
 ### `30_world.js`
@@ -2009,12 +2034,13 @@ None of this is voiced.
 - THE KNOT IS UNTIED
 - THE HOUR LETS YOU GO
 - YOU WALK OUT
+- {w.name} is quiet
 - You wake at the entrance, unhurt. Experience and gold kept; {n} boon gone.
 - You wake at the entrance, unhurt. Experience and gold kept; {n} boons gone.
 - {w.name} cleared. {n} boon fade; the Echo stays.
 - {w.name} cleared. {n} boons fade; the Echo stays.
-- Reached floor {Math.min(fl,wFl(w))}. {n} boon fade.
-- Reached floor {Math.min(fl,wFl(w))}. {n} boons fade.
+- {'Reached floor '+Math.min(fl,wFl(w))}. {n} boon fade.
+- {'Reached floor '+Math.min(fl,wFl(w))}. {n} boons fade.
 
 ### `74_jobs.js`
 
@@ -2034,6 +2060,7 @@ None of this is voiced.
 - THE BRASS FIST
 - It closes when you move
 - TURN-STONE
+- In a fight, it takes one turn back. Then it sleeps until you do.
 - ⌛ takes back your last action. One charge.
 - U takes back your last action. One charge.
 - THE STOPPED HOUR
@@ -2161,7 +2188,29 @@ None of this is voiced.
 - SUPPER, EVENTUALLY
 - The road opens
 
-## Notes and refusals: the small words the game says (359)
+### `92g_cellar.js`
+
+- THE HOUR LETS YOU GO
+- Back at the stairs. What you learned, you keep.
+
+### `92j_world.js`
+
+- THE HOUR LETS YOU GO
+- An hour gone. What you learned, you keep.
+
+### `92l_growth.js`
+
+- LEVEL {lv}
+- +{BTGR.hp} health, +{BTGR.atk} attack
+- STRONGER
+- +8 health, for good
+
+### `92n_below.js`
+
+- THE ROT MOTHER
+- She hates fire
+
+## Notes and refusals: the small words the game says (395)
 
 
 ### `40_time.js`
@@ -2700,13 +2749,64 @@ None of this is voiced.
 
 - **SEVEN O'CLOCK**: The change of watch. At the tower.
 
+### `92b_battle.js`
+
+- TURN TAKEN
+- PERFECT
+- GOOD
+- EARLY
+- STOPPED
+- STUNNED
+- HELD
+- REELING
+- SNARED
+- GONE
+- CURLS UP
+- HEXED
+- PLACES TRADED
+- HELD
+- TWIN!
+- STOLEN TURN
+- ECHO!
+
+### `92ia_orders.js`
+
+- AFTER YOU
+- WAITS
+
+### `92k_wild.js`
+
+- GONE
+- QUICKENED
+- AND THAT'S FIFTY
+- ON YOUR FEET
+- CLANG
+- +{g} GOLD BACK
+- LATER
+- POISON
+- MY SHIELD!
+- LEAVE THOSE!
+- IT OPENS
+
+### `92l_growth.js`
+
+- SIX IS ALL HE CAN CARRY
+- Six potions is all you can carry.
+
+### `92m_first.js`
+
+- CLICK
+- AFTER YOU
+- TURN TAKEN
+- Take a step first.
+
 ### `95_input.js`
 
 - {nx.name} leads the way.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (171)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (226)
 
 
 ### `20_data.js`
@@ -2924,3 +3024,70 @@ None of this is voiced.
 ### `90zz_k_heart.js`
 
 - **Rauth**: RAUTH. His hide does not care. Something he swallowed does.
+
+### `92b_battle.js`
+
+- **atk**: What his weapon does.
+- **bash**: Shoves it back a row. Hard on anything gathering.
+- **whirl**: The whole front row.
+- **charge**: Straight at it, and it goes back a row.
+- **quake**: It, and whoever stands behind it. Breaks what is gathering.
+- **shoot**: One slow, careful arrow, at anyone.
+- **pierce**: Through it and whoever stands behind it.
+- **vault**: The next blow at him misses, and the next to come close is snared.
+- **volley**: It and everyone beside it.
+- **step**: Behind anyone, even in the back row. Quick.
+- **smoke**: For three of his turns, half of what is aimed at the party misses.
+- **caltrops**: The next three to come close are hurt and slowed.
+- **knives**: A knife for every one of them.
+- **blast**: Knocks it back a row, wherever it stands.
+- **hex**: It takes half as much again from everything. Quick.
+- **swap**: Trade places with it on the clock, and it burns.
+- **spark**: Leaps from it to two more.
+- **bomb**: It and everyone beside it. They burn.
+- **turret**: A clockwork gun. It takes turns of its own.
+- **hook**: Drags it out of the back row to the front.
+- **leap**: Down on top of it and everyone beside it. Breaks what is gathering.
+- **rage**: Four turns of hitting harder and quicker, and being hit harder. Free.
+- **cleave**: The whole front row. He gets a little back for each.
+- **thornwall**: The next five to come close are hurt and slowed.
+- **entangle**: Holds it and everyone beside it for a turn.
+- **bear**: Fifteen temporary health, and claws, for five turns.
+- **tbolt**: Hits it half a turn into the past.
+- **stasis**: All of them stop for a turn.
+- **rewind**: Back to the health he had three turns ago, if that was better.
+- **Potion**: Gives back some health.
+- **Fire flask**: It and everyone beside it burn.
+- **Thunderclap**: Shoves the whole front row back.
+- **Blink**: The next blow at him misses, and he comes round sooner.
+
+### `92c_btui.js`
+
+- **Strike Twelve**: Stops time and brings twelve strokes down on every one of them. Breaks whatever they were about to do.
+- **Attack**: Anyone, in either row.
+- **Attack**: Whoever is in the front row.
+- **Items**: What is in the bag.
+- **Guard**: Half the hurt, and he takes the blows meant for friends.
+- **Guard**: Half the hurt until his next turn.
+- **Wait**: Gives his place away: the next friend acts at once.
+- **Wait**: Draws the next foe in early. He answers straight after, and harder.
+- **Take back**: The Turn-Stone: his last order never happened. {inv.stones} left until he sleeps.
+- **Take back**: Dim. It fills when he sleeps.
+- **Steal turn**: Spend a turn you took: what he does next costs no time at all.
+- **Run**: Out of here. Half the clock goes with it.
+
+### `92k_wild.js`
+
+- **Let the cart go**: It rolls through the front row. Once.
+- **Turn the old dial**: All of them come round later. Once.
+- **Shake the great cap**: Spores on every one of them: poison. Once.
+- **Kick over the coals**: The front row burns. Once.
+- **Burst a pod**: It goes off in their faces. Left alone, it opens.
+- **Knock a rock off**: His shield hangs from the same rope. It drops a little.
+- **Slip the chain**: The floor tips. The front row goes sliding back. Once.
+- **Push the old gate**: Hits them, then us, then them.
+
+### `92m_first.js`
+
+- **The Brass Fist**: It closes when you move.
+- Gives his place in the line to the girl.

@@ -39,6 +39,18 @@ const BTOUT=new Set();
 function btGround(id,o){BTOUT.add(id);BTAT.add(id);MAPS[id]=Object.assign({id,sub:'',tier:1,wisps:0,noTurn:1,camBox:[0,0,30,30],spawns:{start:[11,15]},nolane:['start'],decor:null,fore:()=>0,sea:'#3c5a34',ground:null},o);const M=MAPS[id],ol=o.onLoad;M.onLoad=function(){if(o.far!=null){const p=rtPut('btfar',15,15,{as:'btfar',v:o.far,fy:-20});p.up=0;p.all=1}for(const t of trees)t.bta=Math.atan2(t.ty-15,t.tx-15);for(const p of props)if(p.m3k&&p.kind!=='btfar'&&Math.hypot(p.tx-15,p.ty-15)>4)p.bt=Math.atan2(p.ty-15,p.tx-15);ol&&ol.call(this)};C3MAPS.add(id);TONE[id]=.5;OST_PLACE[id]=o.ost||'field'}
 // by day it is simply light, right to the edge; by night the lamps and the moon do it, but a fight can always be read
 {const f=fov;fov=function(){f();if(cur&&BTOUT.has(cur.id)){const k=Math.max(.62,Math.min(1,ambient()*1.15));for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){seen[y][x]=1;vis[y][x]=1;light[y][x]=Math.max(light[y][x]||0,k)}}}}
+// the hour is laid over the whole picture at once, not over the ground: the lens goes anywhere here, and sees past the edge of the map.
+// In the middle, where they stand, there is moon enough to tell one from another
+let btVeilC=null;
+function btVeil(){const W=64,H=36,c=btVeilC||(btVeilC=document.createElement('canvas'));c.width=W;c.height=H;const g=c.getContext('2d'),keep=ctx,am=ambient();g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ ctx=g;gradePass(0,0,W,H,am);ctx=keep;g.globalAlpha=1;
+ const lt=cur.deep?cur.deep.l:Math.max(.62,Math.min(1,am*1.15)),d=(1-(.22+.78*lt))*.97,v=o=>Math.round(o*d+255*(1-d));g.globalCompositeOperation='multiply';g.fillStyle='rgb('+v(6)+','+v(4)+','+v(14)+')';g.fillRect(0,0,W,H);
+ const n=cur.deep?.25:Math.max(0,Math.min(1,(.8-am)/.5));if(n>0){const q=trnV(TX(15),FY(15)),x=Math.max(.3,Math.min(.7,c3X(q[0],q[1])/cw))*W,y=Math.max(.45,Math.min(.72,c3Y(q[1])/ch))*H;
+  g.globalCompositeOperation='source-over';g.save();g.translate(x,y);g.scale(1,.62);const r=g.createRadialGradient(0,0,4,0,0,36);r.addColorStop(0,'rgba(226,232,255,'+.62*n+')');r.addColorStop(.55,'rgba(214,222,255,'+.5*n+')');r.addColorStop(1,'rgba(200,210,255,0)');g.fillStyle=r;g.fillRect(-W,-H*2,W*2,H*4);g.restore()}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='multiply';ctx.imageSmoothingEnabled=true;ctx.drawImage(c,0,0,cw,ch);ctx.imageSmoothingEnabled=false}
+{const f=trnTop;trnTop=function(){if(cur&&BTOUT.has(cur.id)&&C3.active)btVeil();else f()}}
+{const f=c3Cut;c3Cut=function(k,g){return f(k,k==='A'&&cur&&BTOUT.has(cur.id)?()=>{}:g)}}
+{const f=drawDark;drawDark=function(){if(cur&&BTOUT.has(cur.id)&&C3.active)return;return f.apply(this,arguments)}}
 // whatever stands between the lens and the fight is not there
 {const f=btSee;btSee=function(){f();if(!BTOUT.has(cur.id))return;for(const t of trees)if(t.bta!=null)t.gone=Math.cos(t.bta)*C3.si+Math.sin(t.bta)*C3.co>.12}}
 const btOutside=(k,map,o)=>BTA[k]=Object.assign({map,hero:BTA.cellar.hero,foe:BTA.cellar.foe,boss:[18,15]},o);
