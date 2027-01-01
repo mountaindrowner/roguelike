@@ -112,7 +112,7 @@ function drawDark(x0,y0,x1,y1,outA){if(!darkC||darkC.width!==MW||darkC.height!==
       if(U0&&L)one(sx,sy,q,q,X-E,Y-E,E,E);if(U0&&R)one(sx+sw-q,sy,q,q,X+W,Y-E,E,E);if(D&&L)one(sx,sy+sh-q,q,q,X-E,Y+H,E,E);if(D&&R)one(sx+sw-q,sy+sh-q,q,q,X+W,Y+H,E,E)};
     ctx.imageSmoothingEnabled=false;ctx.globalAlpha=.97;out(darkB,1,ax*U+U,ay*U+U,(w-2)*U,(h-2)*U,X0,Y0,W,H);ctx.globalAlpha=1;if(darkAny)out(darkV,1,ax,ay,w,h,ax*TW,ay*TH-4,w*TW,h*TH);ctx.imageSmoothingEnabled=true}
   // the topmost walls stand up past the edge of the map: the veil goes on up behind them
-  if(C3.active&&dk&&!C3.a&&y0<3){ctx.drawImage(darkB,0,0,MW*U,3,0,-96,MW*TW,100);if(darkAny)ctx.drawImage(darkV,0,0,MW,1,0,-96,MW*TW,96)}ctx.imageSmoothingEnabled=false}
+  if(C3.active&&dk&&!C3.a&&y0<3){ctx.drawImage(darkB,0,0,MW*U,3,0,-96,MW*TW,104);if(darkAny)ctx.drawImage(darkV,0,0,MW,1,0,-96,MW*TW,96)}ctx.imageSmoothingEnabled=false}
 
 // ---------- little lives: butterflies by day, fireflies by night, birds overhead, dust under feet ----------
 const BFLY=[0,1].map(f=>mk(5,3,({P})=>{const c='#fff';if(f){P(0,0,c);P(1,1,c);P(3,1,c);P(4,0,c)}else{P(1,0,c);P(3,0,c);P(1,1,c);P(3,1,c)}P(2,1,'#2a1a10');P(2,2,'#2a1a10')},false));
@@ -238,9 +238,9 @@ function drawSunShadows(x0,y0,x1,y1){const sun=sunNow();if(!sun)return;const SB=
 // ---------- tilt-shift: the top and bottom of the view go soft, like a model village under a lens ----------
 let tsB=null,tsD=null,tiltOn=true;try{tiltOn=localStorage.getItem('cott_tilt')!=='0'}catch(e){}
 function tiltShift(){if(!tiltOn)return;const w=cw,h=ch,bw=Math.max(1,w>>2),bh=Math.max(1,h>>2),dw=Math.max(1,w>>3),dh=Math.max(1,h>>3);let tsB_;
-  if(GX.on){ctx.save();ctx.imageSmoothingEnabled=true;const M=GX.L.M;gxTo('tb',bw,bh,true);ctx.drawImage(M,0,0,bw,bh);gxTo('td',dw,dh,true);ctx.drawImage(GX.L.tb,0,0,dw,dh);gxTo('tb',bw,bh,false);ctx.drawImage(GX.L.td,0,0,bw,bh);gxTo('M',cw,ch,false);ctx.restore();ctx.imageSmoothingEnabled=true}
+  if(GX.on){ctx.save();ctx.imageSmoothingEnabled=true;const M=GX.L.M;gxTo('tb',bw,bh,true);ctx.drawImage(M,0,0,bw,bh);gxTo('td',dw,dh,true);ctx.drawImage(GX.L.tb,0,0,dw,dh);if(btHere()){const ew=Math.max(1,w>>4),eh=Math.max(1,h>>4);gxTo('te',ew,eh,true);ctx.drawImage(GX.L.td,0,0,ew,eh);gxTo('td',dw,dh,false);ctx.globalAlpha=.75;ctx.drawImage(GX.L.te,0,0,dw,dh);ctx.globalAlpha=1}gxTo('tb',bw,bh,false);ctx.drawImage(GX.L.td,0,0,bw,bh);gxTo('M',cw,ch,false);ctx.restore();ctx.imageSmoothingEnabled=true}
   else if(!tsB||tsB.width!==bw||tsB.height!==bh){tsB=document.createElement('canvas');tsB.width=bw;tsB.height=bh;tsD=document.createElement('canvas');tsD.width=Math.max(1,w>>3);tsD.height=Math.max(1,h>>3)}
-  const ft=state!=='title'&&leader()?clamp(w2s(leader().rx*TW+12,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,bt=btHere(),t1=bt?.2:cur&&cur.sharpTop?.08:clamp(ft-.2,.08,.6),b0=bt?.88:clamp(ft+.17,.42,.92);
+  const ft=state!=='title'&&leader()?clamp(w2s(leader().rx*TW+12,leader().ry*TH+TH/2)[1]/h,.25,.85):.47,bt=btHere(),t1=bt?.36:cur&&cur.sharpTop?.08:clamp(ft-.2,.08,.6),b0=bt?.74:clamp(ft+.17,.42,.92);
   if(!GX.on){const b=tsB.getContext('2d'),d=tsD.getContext('2d');b.imageSmoothingEnabled=d.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true;
     // only the two bands that will be softened are read back: the top 30% and the bottom 36%
     b.drawImage(cv,0,0,w,h*t1,0,0,bw,bh*t1);b.drawImage(cv,0,h*b0,w,h*(1-b0),0,bh*b0,bw,bh*(1-b0));d.drawImage(tsB,0,0,tsD.width,tsD.height);b.drawImage(tsD,0,0,bw,bh)}

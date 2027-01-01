@@ -197,9 +197,9 @@ function rmLamp(M,{v}){const r=v?10:15,h=v?62:70;b3Box(M,'p_rope',-.5,.5,h+14,h+
 const RMK={cave:{t:'rm_cellar',trim:'rm_trim',top:'rm_earth',post:'wood',j:0,H:54},temple:{t:'rm_temple',trim:'rm_trimT',top:'rm_topT',post:'rm_trimT',j:0,H:56},shroom:{t:'rm_rot',trim:null,top:'rm_topR',post:null,j:4,H:52}};
 const rmK=()=>RMK[cur.bio]||RMK.cave;
 // how tall the front of a wall tile may stand: a tile's depth is 12 px of screen, so each row of wall behind it buys 12 more
-function rmTall(x,y){let t=1;while(t<5&&rmWall(x,y-t))t++;return Math.min(rmK().H,18+12*(t-1))}
+function rmTall(x,y){let t=1;while(t<5&&rmWall(x,y-t))t++;return Math.min(rmK().H,11+12*(t-1))}// the first row is no more than a kerb: any higher and it cuts the feet off whoever walks behind it
 const rmNear=(x,y)=>{for(let j=-1;j<=4;j++)for(let i=-2;i<=2;i++)if(!rmWall(x+i,y+j))return true;return false};
-function rmRow(M,y,K){const MW=RM.w,MH=RM.h,cx=MW*TW/2,X=x=>x*TW-cx,J=(x,q)=>K.j?(hash(x*7+q,y*3+q*5)-.5)*K.j:0,HF=x=>rmTall(x,y),HB=x=>rmWall(x,y-1)?rmTall(x,y-1):10,V=B3.tex[K.t].h;
+function rmRow(M,y,K){const MW=RM.w,MH=RM.h,cx=MW*TW/2,X=x=>x*TW-cx,J=(x,q)=>K.j?(hash(x*7+q,y*3+q*5)-.5)*K.j:0,HF=x=>rmTall(x,y),HB=x=>rmWall(x,y-1)?rmTall(x,y-1):3,V=B3.tex[K.t].h;
   let run=0;for(let x=0;x<MW;x++){if(!rmWall(x,y)){run=0;continue}if(!rmNear(x,y)){run=0;continue}
     const a=X(x),b=X(x+1),f=HF(x)+J(x,1),g=HB(x),S=y+1<MH&&!rmWall(x,y+1),ju=J(x,2),jv=J(x+1,2),o={ol:false,u0:(x*24)%B3.tex[K.t].w,v0:(V-f%V)%V};
     // a wall one tile big is a pillar, snapped off low enough to see what is behind it

@@ -1,0 +1,7 @@
+// the passages of the cellar, close up: GX=1 node bt_hall.js <layout> <floor>
+const[,,LY='0',FL='1']=process.argv;require('./H.js').run('bth',async h=>{await h.ev(()=>{BTL.on=true});await h.start('','road');
+ await h.ev(([l,f])=>{btParty('fighter',true);const w=btDown();WND={id:'cellar',layout:+l,fl:+f,boons:[],fights:0,cleared:0,wl:1,wxp:0,wnext:14,wg:{max:0,atk:0}};loadMap(windFloor(w,+f),'start');mons=mons.filter(m=>m.ally);BTW.calm=1e9;dlg&&closeDlg()},[LY,FL]);await h.sleep(2200);
+ // floor tiles with wall on both sides
+ const L=await h.ev(()=>{const o=[];for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){const w=(a,b)=>!inb(a,b)||map[b][a]===1;if(w(x,y))continue;if(w(x-1,y)&&w(x+1,y))o.push([x,y,'v']);else if(w(x,y-1)&&w(x,y+1))o.push([x,y,'h'])}return o});h.log(JSON.stringify(L));
+ const tw=q=>{const[x,y]=q;return q[2]==='h'?L.some(r=>r[0]===x+1&&r[1]===y&&r[2]==='h'):L.some(r=>r[0]===x&&r[1]===y+1&&r[2]==='v')};
+ const pick=[L.find(q=>q[2]==='h'&&tw(q)),L.find(q=>q[2]==='v'&&tw(q))].filter(Boolean);let n=0;for(const q of pick)for(const t of[0,1]){await h.ev(([q,t])=>{trnSet(0);P.x=q[0];P.y=q[1];if(t&&q[2]==='v')P.y++;if(t&&q[2]==='h')P.x++;P.rx=P.x;P.ry=P.y;P._g=null;let i=1;for(const f of party)if(f!==P){f.x=f.rx=P.x;f.y=f.ry=P.y-(q[2]==='v'?i:0);if(q[2]==='h')f.x=f.rx=P.x-i;f._g=null;i++}for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)seen[y][x]=1;fov();$('toasts').style.display='none'},[q,t]);await h.sleep(900);await h.shot(n+++'_'+q[2]+t)}},{max:60000});

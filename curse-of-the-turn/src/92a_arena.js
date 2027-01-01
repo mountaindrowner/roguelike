@@ -7,7 +7,7 @@
 const BTL={on:!!(window.COTT_BATTLE||/[?&]battle\b/.test(location.search)),st:null};
 const BTO=[15,15],BTR=290;// the middle, in tiles; how far off the walls are, in world px
 const BTA={
- cellar:{map:'btcellar',hero:[[11,15],[10,13],[10,17],[8,15]],foe:[[[18,13],[17,15],[18,17]],[[21,13],[20,15],[21,17]]],boss:[18,15]},
+ cellar:{map:'btcellar',hero:[[11,15],[10,13],[10,17],[8,15]],foe:[[[17,12],[16,15],[17,18]],[[21,12],[20,15],[21,18]]],boss:[18,15]},
  court:{map:'btcourt',hero:[[11,15],[10,13],[10,17],[8,15]],foe:[[[17,12],[16,15],[17,18]],[[21,12],[20,15],[21,18]]],boss:[18,15]}};
 const btHere=()=>!!cur&&(cur.id==='btcellar'||cur.id==='btcourt');
 // ---------- paint ----------
@@ -29,12 +29,12 @@ Object.assign(B3MAT,{bt_wall:5,bt_dark:0,bt_brass:4,bt_wheel:6,bt_cog:4,bt_tunne
 // ---------- the lens ----------
 // A shot is {a: which way it looks (degrees off north, turning left is minus), p: how steeply down, w: world px across the picture, d: how far
 // off it stands (near is deep perspective), at:[x,y] tile it looks at, k: how far down the picture that point sits, s: how fast it gets there}.
-// It is never quite still, and never arrives at quite the same angle twice.
-const BTC={on:0,s:null,v:{},to:null,sw:1,k:0};
+// It keeps still unless it has a reason to move, and it always looks from the same side, so left and right never change places.
+const BTC={on:0,s:null,v:{},to:null,sw:.1,k:0};
 const btDeg=Math.PI/180;
-function btShot(o,snap){const t=Object.assign({},BTC.to||{a:-62,p:16,w:340,d:340,at:[14.8,15],k:.66,s:4.6},o);if(o.a!=null&&!o.exact)t.a+=(fr()-.5)*7;BTC.to=t;if(snap)BTC.s=null;return t}
+function btShot(o,snap){const t=Object.assign({},BTC.to||{a:-62,p:16,w:340,d:340,at:[14.8,15],k:.66,s:4.6},o);BTC.to=t;if(snap)BTC.s=null;return t}
 function btCam(real){if(!btHere()){if(BTC.on){BTC.on=0;BTC.s=null;C3.fov=24;C3.cyK=.56;C3.pit=null;JX.hold=0;trnSet(0)}return false}
- const t=BTC.to||btShot({});let s=BTC.s;const tall=cw<ch,W=t.w*(tall?.74:1),G={a:t.a,p:t.p,w:W,d:t.d,x:TX(t.at[0]),y:FY(t.at[1])-6,k:t.k-(tall?.1:0)};if(!s||!BTC.on){s=BTC.s=Object.assign({},G);BTC.v={}}BTC.on=1;if(BTC.orbit)t.a+=real*BTC.orbit;
+ const t=BTC.to||btShot({});let s=BTC.s;const tall=cw<ch,W=t.w*(tall?.78:1),G={a:t.a,p:t.p,w:W,d:t.d,x:TX(t.at[0]),y:FY(t.at[1])-6,k:t.k-(tall?.1:0)};if(!s||!BTC.on){s=BTC.s=Object.assign({},G);BTC.v={}}BTC.on=1;if(BTC.orbit)t.a+=real*BTC.orbit;
  const w=t.s,n=Math.max(1,Math.ceil(real/.017)),dt=Math.min(.05,real)/n;for(let i=0;i<n;i++)for(const q in G){const v=BTC.v[q]||0;BTC.v[q]=v+(w*w*(G[q]-s[q])-2*w*v)*dt;s[q]+=BTC.v[q]*dt}
  const sw=BTC.sw,a=(s.a+Math.sin(T*.33)*2.6*sw)*btDeg,pt=(s.p+Math.sin(T*.47+1)*.7*sw)*btDeg,ZS=cw/s.w;C3.pit=Math.max(.05,pt);C3.fov=2*Math.atan(ch/2/(s.d*ZS))/btDeg;C3.cyK=s.k;C3.th=0;JX.hold=ZS/SC-1;if(Math.abs(JX.zoom-JX.hold)>.4)JX.zoom=JX.hold;
  trnSet(a);camX=s.x;camY=s.y;btSee();return true}

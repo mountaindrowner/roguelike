@@ -145,7 +145,7 @@ function strike(m,mult,tag,o={}){if(!m||m.dead)return 0;const crit=P.riposte||ch
   if(m.k==='baron'&&baronUndo(m,d))return 0;
   if(d>0)hurtMon(m,d,crit,o.delay||0,o);else later(o.delay||0,()=>ftext(wx(m),wy(m)-16,'IMMUNE','#aaa',.8));
   if(d>0&&!m.obj)rallyHit(d);if(!o.splash&&d>0){if(P.vamp)heal(P.vamp,true);if(P.zap&&chance(P.zap))zapChain(m);if(P.flameHand>0&&!m.dead){P.flameHand--;setBurn(m,3)}}
-  if(!o.quiet&&tagMult(m,tag)>1&&!m.obj)later((o.delay||0)+.05,()=>ftext(wx(m),wy(m)-28,'WEAK!','#ffd23a',.7));
+  if(!o.quiet&&tagMult(m,tag)>1&&!m.obj&&!BTL.st)later((o.delay||0)+.05,()=>ftext(wx(m),wy(m)-28,'WEAK!','#ffd23a',.7));
   return d}
 function zapChain(from){let cur0=from;const hitL=new Set([from]);for(let i=0;i<2;i++){let best=null,bd=99;for(const o of mons)if(!o.dead&&!o.obj&&!o.ally&&!hitL.has(o)){const d=manh(o.x,o.y,cur0.x,cur0.y);if(d<bd&&d<=5){bd=d;best=o}}
   if(!best)break;hitL.add(best);const a={x:cur0.x,y:cur0.y},b=best,dl=.08*(i+1);later(dl,()=>{bolts.push({x1:wx(a),y1:wy(a),x2:wx(b),y2:wy(b),t:0});SFX.zap();flash('#aef',.12)});hurtMon(best,Math.max(2,P.atk-best.def+1),false,dl);cur0=best}}

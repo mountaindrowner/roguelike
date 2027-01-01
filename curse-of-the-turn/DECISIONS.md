@@ -1187,7 +1187,7 @@ Asked for: fights that pop, like a classic turn-based RPG with Golden Sun's effe
 What we do with it:
 - An arena is a whole round room, built on all sides (`src/92a_arena.js`), never a stage with one back wall. The wall between the lens and the fight is taken away as it passes (`btSee`).
 - The grandest thing in the room stands where the party looks: -28 degrees.
-- A shot is a few numbers (`btShot`): which way, how steep, how wide, how near, looking at what. The lens drifts, never stands quite still, and never lands on the same angle twice.
+- A shot is a few numbers (`btShot`): which way, how steep, how wide, how near, looking at what. (The drift and the chance in the angle were taken out on 1 Jan: see "After the first play" below.)
 - The lens can now tilt (`C3.pit`). `null` is the 30 degrees everything else is drawn at.
 
 ### How the fights work (1 Jan 2027)
@@ -1199,8 +1199,26 @@ A trial only. It is off in the game (`BTL.on`), and the main game is unchanged u
 - **Turn order is the main mechanic** (`92b_battle.js`). The strip on top shows who goes next. Shoves and breaks push a foe down it, and a stolen turn moves a friend up.
 - **Every foe shows its next move**, its strength and its target. A wind-up can be broken by hitting it enough.
 - **Timing ring:** press as it closes for a better blow, or a softer one on you.
-- **Weak hits climb the clock.** At twelve, the Hour can be called down (`92f_btshow.js`).
-- **Camera** (`92a_*`): behind the party while choosing, down at the actor's side for a blow, round to the party's faces for theirs, high for the Hour.
-- **Numbers** (`BTX` in `92b`): `crowd` scales foes per extra friend, `foe` scales all but bosses, `job` evens the jobs. With five bot trips each, a thinking player clears 3 to 5; a masher with friends cleared none.
+- **Clever blows climb the clock:** a weak spot, a break, a crash or slam, a kill, a perfect press. At twelve, Strike Twelve opens in the menu and hits every foe (`92f_btshow.js`).
+- **Camera** (`92a_*`): see "After the first play".
+- **Numbers** (`BTX` in `92b`): `crowd` scales foes per extra friend, `foe` scales all but bosses, `job` evens the jobs. With five bot trips each, a thinking player clears 3 to 5; a masher with friends cleared none. (Set again on 1 Jan without boons; the mage alone is the hardest, about half.)
 - **Checks:** `bt_fight.js`, `bt_roam.js`, `bt_trial.js` (whole trip), `bt_bot.js` (balance), `bt_time.js` (frame time), `bt_film.js` (film). Each says how to run it at the top.
 - **If it is kept:** one arena per Knot, bosses redesigned one at a time, normal walking everywhere else.
+
+### After the first play (1 Jan 2027)
+
+The user played the trial and asked for these. They hold for every Knot that is turned over to the new fights.
+
+- **Nothing roguelike.** No boons, no Echoes, no level that is taken away at the door, no random floors, no "run". In the new system (`BTL.on`) a Knot has fixed floors with fixed creatures, and his own level is the only one. A level gives +3 health, and +1 attack on even levels; there are no cards to draw, so the old random talents are out as well. The public game keeps its old Knots until each is turned over.
+- **Falling:** back to the top of the stairs he last came down, whole, with the bag he had there and the levels he has earned (`btFall`, `92g_cellar.js`).
+- **The cellar's three floors** are made by hand in `tools/cellar.py`, which writes `72c_cellar.js`: the grain store, the gear pit, the old race. Every way through is at least three tiles wide; the tool refuses a floor that breaks this.
+- **A near wall never hides his feet.** The first row of a wall stands 11 px, not 18 (`rmTall`, `90o_rooms.js`). This is for all Knots.
+- **The lens in a Knot** looks down at 38 degrees (`BTX.pit`), 30 elsewhere.
+- **The lens in a fight keeps still while anyone chooses.** It always looks from the same side, leans a little toward whoever acts, and comes back. Only four moments may swing it: a boss's entrance, Strike Twelve, the roof coming down, a victory. No random angles.
+- **More tilt-shift in fights:** soft from the top 36% and the bottom 26%.
+- **A breath between turns** (`btCue`, `92h_btread.js`): about a second when it passes to them, three quarters when it comes back, half that within a side. The plate under the turn strip says whose turn it is, or "Cellar Spider > Wren, Bite".
+- **Who is hit is drawn on the floor:** a lit ring under the one, orange rings under the others the blow will also catch, an arrow from who to whom, and the rest of the room dimmed. Red when it is them. The two rows are named on the stone. A first tap picks; a second strikes.
+- **The clock says why it moves:** "+1 Weak spot" flies to it, it shows 7 / 12, and the first time a short note explains it.
+- Things placed on the battle's own panel use `btHeadZ`, not `btHead`: the panel is drawn at 74% on a low screen, and on a phone held sideways every ring and tag used to sit off its target.
+- A foe's planned move and a hero's experience to the next level are both called `next`. Never clear `next` on a hero.
+- **More checks:** `bt_cellar.js` (the floors), `bt_fall.js` (falling), `sheet4.py` (pictures side by side).

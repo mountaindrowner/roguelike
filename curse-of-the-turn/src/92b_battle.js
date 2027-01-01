@@ -7,7 +7,7 @@
 //  4 TIMING     A ring closes on every blow, given or taken. Press as it shuts.
 //  5 TWELVE     Clever play moves the hand on. At twelve the Hour itself can be called down.
 // Nothing here heals for nothing, and nobody waits politely: the clock is the fight.
-const BTX={big:2.2,atk:[1,1.25,1.5],def:[1,.6,.35],off:[1.15,.8],hold:[2,3,4],open:1.6,pips:3,ring:.62,good:.13,perfect:.055,late:.07,crowd:[1.3,.9,2.2],foe:[1.25,1.15],job:{ranger:1.35,tiefling:1.15}};
+const BTX={pit:38,big:2.2,atk:[1,1.25,1.5],def:[1,.6,.35],off:[1.15,.8],hold:[2,3,4],open:1.6,pips:3,ring:.8,good:.15,perfect:.065,late:.07,crowd:[1.35,1,2.3],foe:[1.18,1.1],job:{ranger:1.45,tiefling:1.42}};
 // what each is weak to here, so that every job has something to find
 const BTK={rat:{w:['slash','fire']},spitrat:{w:['pierce','fire']},spider:{w:['fire','slash']},roach:{w:['blunt','arcane'],r:['slash']},ratpiper:{w:['arcane','pierce']},nest:{w:['fire','blunt']},ratking:{w:['blunt','fire']}};
 const BTBACK=new Set(['spitrat','ratpiper','nest']);
@@ -23,10 +23,10 @@ const btPace=h=>.7+.3*(h.move||100)/100;
 {const f=calcDmg;calcDmg=function(m,b,tag){return f(m,BTL.st&&P.hero&&!P.cid?b*(BTX.job[P.job]||1):b,tag)}}
 {const f=hurtMon;hurtMon=function(m,d,crit,delay,o){const S=BTL.st;if(!S||!m||m.dead||m.ally)return f.apply(this,arguments);const own=/burn|poison|thorns/.test((o&&o.src)||'');
   if(m.bt&&m.bt.curl&&!own)d=Math.max(1,Math.round(d*(BTL.weak?1:.5)));
-  const weak=BTL.weak&&!own;const r=f.call(this,m,d,crit,delay,o);S.dealt=(S.dealt||0)+d;if(!own&&weak&&S.wk<2){S.wk++;btFace12(1)}if(!own&&!m.dead)btStruck(m,weak?2:1);return r}}
+  const weak=BTL.weak&&!own;const r=f.call(this,m,d,crit,delay,o);S.dealt=(S.dealt||0)+d;if(!own&&weak&&S.wk<2){S.wk++;btFace12(1,'Weak spot',m)}if(!own&&!m.dead)btStruck(m,weak?2:1);return r}}
 {const f=killMon;killMon=function(m,dl,o){const S=BTL.st;if(!S||!m||m.dead||m.ally)return f.apply(this,arguments);const b=P.bomb,at=m.bt&&[m.bt.r,m.bt.c],wind=m.wind;P.bomb=0;
   try{f.call(this,m,dl,o)}finally{P.bomb=b}
-  S.killed.push(m);if(m._mid)S.dead[m._mid]=m.unique?2:1;btFace12(1);if(wind){m.wind=null;btPip(m)}
+  S.killed.push(m);if(m._mid)S.dead[m._mid]=m.unique?2:1;btFace12(1,'Down',m);if(wind){m.wind=null;btPip(m)}
   if(b&&at){const dmg=Math.max(2,Math.ceil(m.max/3))*b;later((dl||0)+.1,()=>{SFX.boom();shake(6);vfx.boom(m.x,m.y)});for(const q of btFoes())if(Math.abs(q.bt.r-at[0])+Math.abs(q.bt.c-at[1])===1)btBlast(q,dmg)}}}
 function btBlast(q,d){if(!q.dead)hurtMon(q,d,false,.1,{src:'boom'})}
 {const f=windXP;windXP=function(x){if(BTL.st){BTL.st.xp+=Math.round(x*2);return}return f(x)};const g=jobXP;jobXP=function(x){if(BTL.st)return;return g(x)};
@@ -34,20 +34,20 @@ function btBlast(q,d){if(!q.dead)hurtMon(q,d,false,.1,{src:'boom'})}
 {const f=gameOver;gameOver=function(){if(BTL.st)btClose();return f.apply(this,arguments)}}
 
 // ---------- the twelve, and turns taken from them ----------
-function btFace12(n){const S=BTL.st;if(!S||S.hour)return;const b=S.face;S.face=Math.max(0,Math.min(12,S.face+n));if(S.face===b)return;S.faceT=T;if(n>0)SFX.tick();if(S.face===12&&b<12)later(.35,()=>{SFX.level&&SFX.level();btSay('TWELVE','#ffe08a','The Hour is listening')})}
+function btFace12(n,why,e){const S=BTL.st;if(!S||S.hour)return;const b=S.face;S.face=Math.max(0,Math.min(12,S.face+n));if(S.face===b)return;S.faceT=T;if(n>0)SFX.tick();btWhy(n,why,e);if(S.face===12&&b<12)later(.35,()=>{SFX.level&&SFX.level();btSay('TWELVE','#ffe08a','Strike Twelve is ready: it stops time and hits them all')})}
 function btSay(t,c,sub,big){const S=BTL.st;if(S)S.say={t,c,sub,at:T,big}}
 function btPip(m){const S=BTL.st;S.pips=Math.min(BTX.pips,S.pips+1);S.pipT=T;const h=P;later(.18,()=>{SFX.tick();later(.07,()=>SFX.tick());ftext(wx(m),wy(m)-46,'TURN TAKEN','#ffe08a',1.1,1.1);vfFx(.5,k=>{const a=vfE(m),b=vfE(h),u=vfEo3(k);vfGlow(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,20+46*Math.sin(Math.PI*u),12*(1-k*.4),VFC.gold,1-k*k,1)})})}
 function btStruck(m,n){if(!m.wind)return;m.wind.hold-=n;m.wind.t=T;if(m.wind.hold<=0)btBreak(m)}
-function btBreak(m){if(m.dead||!m.wind)return;const S=BTL.st;m.wind=null;m.open=2;m.nt=Math.max(m.nt,clock)+ivl(m)*.9;m.next=null;btFace12(1);btPip(m);S.breaks++;S.broke=T;
+function btBreak(m){if(m.dead||!m.wind)return;const S=BTL.st;m.wind=null;m.open=2;m.nt=Math.max(m.nt,clock)+ivl(m)*.9;m.next=null;btFace12(1,'Break',m);btPip(m);S.breaks++;S.broke=T;
  later(.05,()=>{const[x,y]=vfE(m),c=VFC.gold;SFX.crash&&SFX.crash();SFX.crit&&SFX.crit();shake(9);hitstop(.16);flash('#fff2c0',.3);btSay('BREAK','#ffd23a',null,1);
   // the face of a clock, and it shatters
   vfFx(.5,k=>{vfHoop(x,y,20,14+40*vfEo3(k),5*(1-k)+.4,c,(1-k));vfStar(x,y,20,30+30*k,VFC.white,(1-k)*(1-k),.3,6,.05)});vfSpray('spark',vfN(34),x,y,20,{v0:120,v:320,up0:0,up:190,g:300,l0:.3,l:.7,c:[c,VFC.white,VFC.amber],s0:1.2,s:2.6,hot:1});vfSpray('chip',vfN(16),x,y,20,{v0:60,v:180,up0:60,up:200,g:520,l0:.6,l:1.1,c:[[232,196,122],[176,138,76]],s0:1.6,s:3.4,bn:.35})})}
 // pushed back a row: a turn lost walking up again. Into another: CRASH. Into the wall: SLAM. A king only rocks on his feet.
 function btShove(m,by){if(!m||m.dead)return;const S=BTL.st,E=(t,q)=>later(.08,()=>{ftext(wx(q),wy(q)-22,t,'#ffb040',1.25);SFX[t==='CRASH!'?'crash':'slam']();shake(7);hitstop(.07);vfDust(...vfE(q),6,46)});
  m.nt+=m.boss?12:30;if(m.boss){btStruck(m,1);return}const d=2+(P.slam||0);
- if(m.bt.r===0){const o=btAt(1,m.bt.c);if(o){btGo(m,[o.bt.x-1.1,o.bt.y],.12).then(()=>btGo(m,btSlot(m),.3));E('CRASH!',o);btFace12(1);hurtMon(m,d,false,.08,{src:'crash'});if(!o.dead)hurtMon(o,d,false,.08,{src:'crash'});btStruck(m,1);btStruck(o,1);o.nt+=20;return}
+ if(m.bt.r===0){const o=btAt(1,m.bt.c);if(o){btGo(m,[o.bt.x-1.1,o.bt.y],.12).then(()=>btGo(m,btSlot(m),.3));E('CRASH!',o);btFace12(1,'Crash',o);hurtMon(m,d,false,.08,{src:'crash'});if(!o.dead)hurtMon(o,d,false,.08,{src:'crash'});btStruck(m,1);btStruck(o,1);o.nt+=20;return}
   m.bt.r=1;const s=btSlot(m);[m.bt.hx,m.bt.hy]=s;m.next=m.wind?m.next:BTBACK.has(m.k)?m.next:{k:'step'};btGo(m,s,.24,{slide:1});return}
- const s=btSlot(m);btGo(m,[s[0]+1.4,s[1]],.12,{slide:1}).then(()=>btGo(m,s,.3,{slide:1}));E('SLAM!',m);btFace12(1);hurtMon(m,d+1,false,.08,{src:'slam'});btStruck(m,1)}
+ const s=btSlot(m);btGo(m,[s[0]+1.4,s[1]],.12,{slide:1}).then(()=>btGo(m,s,.3,{slide:1}));E('SLAM!',m);btFace12(1,'Slam',m);hurtMon(m,d+1,false,.08,{src:'slam'});btStruck(m,1)}
 const btSlot=m=>m.boss?BTL.st.A.boss:BTL.st.A.foe[m.bt.r][m.bt.c];
 
 // ---------- getting about ----------
@@ -58,7 +58,7 @@ const btTurn=e=>{if(!e.dead)turnTo(e,e.hero?1:-1,0)};
 function btFrame(dt){const S=BTL.st;if(!S)return;S.t+=dt;
  for(let i=S.mv.length-1;i>=0;i--){const m=S.mv[i];m.t+=dt;const u=Math.min(1,m.t/m.dur),k=m.arc?u:u*u*(3-2*u);m.e.bt.x=m.x0+(m.x1-m.x0)*k;m.e.bt.y=m.y0+(m.y1-m.y0)*k;m.e.lift=m.arc?Math.sin(Math.PI*u)*m.arc:0;if(m.slide)slid(m.e);if(u>=1){S.mv.splice(i,1);m.e.lift=0;m.res()}}
  for(const e of party.concat(mons)){const b=e.bt;if(!b)continue;e.rx=b.x;e.ry=b.y;e.x=Math.round(b.x);e.y=Math.round(b.y)}
- const p=S.press;if(p){p.t+=dt;if(p.t>=p.at+BTX.late){S.press=null;S.lastPress={g:p.g,at:T,e:p.e,mode:p.mode};if(p.g===2)btFace12(1);p.res(p.g)}}}
+ const p=S.press;if(p){p.t+=dt;if(p.t>=p.at+BTX.late){S.press=null;S.lastPress={g:p.g,at:T,e:p.e,mode:p.mode};if(p.g===2)btFace12(1,'Perfect',p.e);p.res(p.g)}}}
 C6.fr.push(btFrame);
 // ---------- the ring: it shuts on whoever is about to be hit. Resolves with 0, 1 (good) or 2 (perfect) a breath after it does ----------
 function btPress(at,mode,e){const S=BTL.st;return new Promise(r=>{S.press={t:0,at,mode,e,g:BTL.bot?BTL.bot.press(mode):0,used:!!BTL.bot||BTL.noring,res:r}})}
@@ -68,11 +68,12 @@ function btTap(){const S=BTL.st,p=S&&S.press;if(!p||BTL.noring)return false;if(p
 const btK=(g,mode)=>BTL.noring?BTX.off[mode==='atk'?0:1]:BTX[mode][g];
 
 // ---------- the lens in a fight ----------
-function btLook(k,e,o){const b=e&&e.bt,hx=b?b.x:15,hy=b?b.y:15,big=e&&e.boss;
- const s={cmd:{a:-62,p:16,w:330,d:330,at:[14.7,15+(hy-15)*.3],k:.66,s:4.2},aim:{a:-54,p:16,w:big?320:290,d:300,at:[15.4+(hx-15)*.35,15+(hy-15)*.4],k:.63,s:5},
-  side:{a:-18,p:11,w:big?270:225,d:240,at:[hx-1,hy-.2],k:.68,s:6.5},over:{a:-76,p:13,w:215,d:220,at:[hx+2,hy-.4],k:.66,s:6},foe:{a:-34,p:13,w:big?280:235,d:250,at:[hx-.2,hy],k:.66,s:7.5},
-  faces:{a:50,p:12,w:250,d:270,at:[hx+1,hy],k:.67,s:5.4},wide:{a:-36,p:30,w:420,d:420,at:[16.5,15],k:.56,s:5},back:{a:128,p:20,w:360,d:380,at:[17,15],k:.6,s:4.5},
-  party:{a:64,p:9,w:230,d:250,at:[10.6,15],k:.7,s:2.6},high:{a:-40,p:60,w:500,d:470,at:[15,15],k:.5,s:3}}[k];if(!(o&&o.at)&&cw>ch&&(k==='cmd'||k==='aim')){const a=s.a*btDeg,n=(party.length>2?1.9:1.3);s.at=[s.at[0]-Math.cos(a)*n,s.at[1]+Math.sin(a)*n];if(party.length>2){s.w+=50;s.d+=40}}return btShot(Object.assign({},s,o))}
+// cmd is home: everyone in the picture, nothing moving. aim changes nothing. side/over/foe/faces all mean "lean toward these two", a little.
+// Only a shot that says big may turn the room round: the Hour, the roof coming down, the King's entrance, a victory.
+function btLook(k,e,o){o=o||{};if(k==='aim')return BTC.to;const b=e&&e.bt,hx=b?b.x:15,hy=b?b.y:15,three=party.length>2,land=cw>ch,act=/side|over|foe|faces/.test(k)&&!o.big;
+ const s=k==='cmd'?{a:-46,p:27,w:three?450:420,d:450,at:[14.9,15],k:.56,s:2.6}:act?{a:-43,p:25,w:three?410:385,d:420,at:[14.9+(hx-14.9)*.34,15+(hy-15)*.3],k:.57,s:2.4}:
+  {faces:{a:50,p:14,w:280,d:300,at:[hx+1,hy],k:.67,s:3},wide:{a:-43,p:30,w:450,d:450,at:[15.6,15],k:.55,s:2.4},back:{a:-43,p:30,w:450,d:450,at:[15.6,15],k:.55,s:2.4},party:{a:58,p:12,w:280,d:300,at:[10.8,15],k:.69,s:1.8},high:{a:-40,p:60,w:520,d:490,at:[15,15],k:.5,s:2.4}}[k];
+ if(land&&(k==='cmd'||act)){const a=s.a*btDeg,n=three?1.7:1.3;s.at=[s.at[0]-Math.cos(a)*n,s.at[1]+Math.sin(a)*n]}return btShot(o.big||!act&&k!=='wide'&&k!=='back'?Object.assign({},s,o):s)}
 
 // ---------- who is next ----------
 const btAll=()=>alive().concat(mons.filter(m=>!m.dead&&(m.bt||m.ally&&m.k==='turret')));
@@ -103,19 +104,19 @@ function btCall(k){if(btFree(0)<0&&btFree(1)<0)return null;const m=spawn(k,20,15
 async function btFoeTurn(m){const S=BTL.st,iv=ivl(m);m.bt.curl=0;
  for(const k of['burn','poison'])if(m[k]>0){m[k]--;hurtMon(m,k==='burn'?2:1,false,0,{src:k});await btWait(.3);if(m.dead)return}
  m.nt=clock+iv;if(m.slow>0)m.slow--;
- for(const k of['frozen','stun','root'])if(m[k]>0){m[k]--;ftext(wx(m),wy(m)-26,{frozen:'STOPPED',stun:'STUNNED',root:'HELD'}[k],'#bcd8ff',.85,.8);if(!m.next)btPlan(m);await btWait(.35);return}
- if(m.open>0){m.open--;if(m.open>0){ftext(wx(m),wy(m)-26,'REELING','#ffe08a',.85,.8);await btWait(.35);return}}
+ for(const k of['frozen','stun','root'])if(m[k]>0){m[k]--;await btCue(m);ftext(wx(m),wy(m)-26,{frozen:'STOPPED',stun:'STUNNED',root:'HELD'}[k],'#bcd8ff',.85,.8);if(!m.next)btPlan(m);await btWait(.35);return}
+ if(m.open>0){m.open--;if(m.open>0){await btCue(m);ftext(wx(m),wy(m)-26,'REELING','#ffe08a',.85,.8);await btWait(.35);return}}
  if(!m.next||(m.next.k==='wait'||m.next.k==='step'))btPlan(m);
  if(m.next.h&&m.next.h.down)m.next.h=btPick();const g=alive().find(h=>h.bt.guard&&h.job==='fighter');if(g&&m.next.h)m.next.h=g;
  const k=m.next.k,I=BTI[k];
- if(k==='wait')return;
+ if(k==='wait')return;btLook('foe',m);await btCue(m,I,I.big&&!m.wind?null:m.next.h);if(I.big&&!m.wind)S.cue.gather=1;
  if(k==='step'){const c=btFree(0);if(c<0)return;m.bt.r=0;m.bt.c=c;[m.bt.hx,m.bt.hy]=btSlot(m);m.nt=clock+iv*.7;await btGo(m,[m.bt.hx,m.bt.hy],.34);btTurn(m);btPlan(m);return}
- if(I.big&&!m.wind){const H_=BTX.hold[m.boss?2:m.elite?1:0]+(alive().length>1&&!m.boss?1:0);m.wind={k,hold:H_,max:H_,t:-9};btLook('foe',m,{a:k==='quake'?20:-8,w:m.boss?300:230});btGather(m);await btWait(.75);return}
+ if(I.big&&!m.wind){const H_=BTX.hold[m.boss?2:m.elite?1:0]+(alive().length>1&&!m.boss?1:0);m.wind={k,hold:H_,max:H_,t:-9};btGather(m);await btWait(.95);return}
  m.bt.n++;m.wind=null;await BTDO[k](m,I);if(!m.dead)btPlan(m)}
 // it gathers itself: red light crawls in, and the ground under it starts counting
 function btGather(m){const[x,y]=vfE(m);SFX.warn();vfGather(x,y,18,[255,70,40],[255,170,60],.8,vfN(18));vfRunes(x,y,m.boss?46:26,[255,80,44],1,5,12);vfLight(x,y,m.boss?120:80,[255,70,30],.8,.9);ftext(x,y-(m.boss?70:40),BTI[m.wind.k].n.toUpperCase(),'#ff7a5a',m.boss?1.25:1,1.1);if(m.boss)shake(5)}
 // one blow at one hero: up to him (or from where it stands), the ring, the hit
-async function btBlow(m,h,I,o){o=o||{};const S=BTL.st,far=I.far;if(!h||h.down){h=btPick();if(!h)return 0}
+async function btBlow(m,h,I,o){o=o||{};const S=BTL.st,far=I.far;if(!h||h.down){h=btPick();if(!h)return 0}if(S.cue)S.cue.to=h;
  btLook('faces',h,far?{a:58,w:280,at:[h.bt.x+1.6,h.bt.y]}:m.boss?{w:300,at:[h.bt.x+1.6,h.bt.y]}:{});
  if(!far){const st=m.boss?2.3:1.25;await btGo(m,[h.bt.x+st,h.bt.y+.02],.3+(m.boss?.12:0));if(S.calt>0){S.calt--;m.slow=Math.max(m.slow,1);m.nt+=20;hurtMon(m,3,false,0,{src:'thorns'});SFX.coin&&SFX.coin(3);if(!S.calt)traps=traps.filter(t=>t.k!=='cal');if(m.dead)return 0;await btWait(.12)}
   if(S.snare){S.snare=0;traps=traps.filter(t=>t.k!=='snare');m.root=1;ftext(wx(m),wy(m)-28,'SNARED','#9aff6a',1);SFX.hit();await btHome(m);return 0}}
@@ -124,7 +125,7 @@ async function btBlow(m,h,I,o){o=o||{};const S=BTL.st,far=I.far;if(!h||h.down){h
  const g=await pr;if(m.dead||h.down)return 0;
  if(h.bt.dodge>0){h.bt.dodge--;ftext(wx(h),wy(h)-24,'GONE','#8affff',1.1);SFX.dodge();h.ly=.5;await btWait(.1)}
  else withP(h,()=>{const hp=h.hp,gd=h.bt.guard?.5:1;if(!far)jAttack(m,h,-1,0,'claw');if(g===2){vfFx(.3,k=>vfHoop(...vfE(h),16,12+22*vfEo3(k),4*(1-k)+.3,VFC.cold,1-k));SFX.crash&&SFX.crash()}hurtP(m.atk*(I.m||1)*btK(g,'def')*gd,m,{heavy:(I.m||1)>1.5&&g<2,ranged:far});const lost=hp-h.hp;if(lost>0&&g<2&&!h.down&&o.land)o.land(h)});
- btShot({w:BTC.to.w*.9,s:12});await btWait(far?.32:.24);if(!far&&!m.dead)await btHome(m,m.boss?6:14);return 1}
+ await btWait(far?.4:.34);if(!far&&!m.dead)await btHome(m,m.boss?6:14);return 1}
 const btMark=(h,t,c)=>later(.2,()=>ftext(wx(h),wy(h)-30,t,c,.85,.8));
 const BTDO={
  bite:(m,I)=>btBlow(m,m.next.h,I,{land:m.k==='spider'?h=>{h.poison=Math.max(h.poison,2);btMark(h,'POISON','#a8e05a')}:null}),
@@ -137,7 +138,7 @@ const BTDO={
  breed:async m=>{btLook('foe',m);jSq(m,.6);shake(4);vfDust(...vfE(m),8,50,[120,90,60]);SFX.crash&&SFX.crash();await btWait(.3);btCall('rat');await btWait(.45)},
  court:async m=>{btLook('back',m,{a:-46,w:400,p:20,at:[18,15]});SFX.warn();shake(8);swing(m,-1,0,.2,3);const[x,y]=vfE(m);vfFx(.7,k=>vfRing(x,y,.5,20+130*vfEo3(k),8*(1-k)+1,[255,140,50],1-k));await btWait(.5);for(const k of m.hp<m.max/2?['rat','spitrat','roach']:['rat','rat'])btCall(k);await btWait(.6)},
  rob:async m=>{btLook('faces',m,{a:-6,w:300,at:[m.bt.x-1.5,m.bt.y]});swing(m,-1,0,.3,4);SFX.whoosh();await btWait(.35);const S=BTL.st,n=Math.min(3,S.face);S.hold=0;btFace12(-n);let t='-'+n+' HOURS';if(S.pips){S.pips--;t='A TURN ROBBED'}ftext(wx(m),wy(m)-60,t,'#ffb040',1.3,1.2);SFX.warn();flash('#a06020',.3);await btWait(.7)},
- quake:async(m,I)=>{btShot({a:64,p:18,w:360,d:360,at:[12.6,15],k:.62,s:5});const h=alive()[0];await btWait(.2);btGo(m,[m.bt.x,m.bt.y],.5,{arc:46,keep:1});const g=await btPress(.56,'def',h);if(m.dead)return;SFX.boom();shake(14);hitstop(.12);const[x,y]=vfE(m);for(let i=0;i<4;i++)vfFx(.7,k=>vfRing(x,y,.5,14+(60+60*i)*vfEo3(k),9*(1-k)+.5,i%2?VFC.dust:VFC.hot,1-k),{delay:i*.05});
+ quake:async(m,I)=>{btShot({a:-43,p:24,w:470,d:470,at:[14.8,15],k:.57,s:2.6});const h=alive()[0];await btWait(.35);btGo(m,[m.bt.x,m.bt.y],.5,{arc:46,keep:1});const g=await btPress(.56,'def',h);if(m.dead)return;SFX.boom();shake(14);hitstop(.12);const[x,y]=vfE(m);for(let i=0;i<4;i++)vfFx(.7,k=>vfRing(x,y,.5,14+(60+60*i)*vfEo3(k),9*(1-k)+.5,i%2?VFC.dust:VFC.hot,1-k),{delay:i*.05});
   for(const q of alive()){const[a,b]=vfE(q);vfSpray('chip',vfN(12),a,b,90,{v0:6,v:50,up0:-160,up:-60,g:300,l0:.3,l:.8,c:[VFC.stone,VFC.dust],s0:1.6,s:4,bn:.3});vfDust(a,b,6,60);withP(q,()=>hurtP(m.atk*I.m*btK(g,'def')*(q.bt.guard?.5:1),m,{heavy:g<2,ranged:1}))}await btWait(.6)}};
 
 // ---------- what the party can do ----------
@@ -191,7 +192,7 @@ function btLand(h,V,M,g){const S=BTL.st;withP(h,()=>{const k=btK(g,'atk')*(h.bli
  if(V===BTV.atk){const m=M[0];if(h.double&&!m.dead&&chance(h.double))later(.12,()=>{if(m.dead||!BTL.st)return;ftext(wx(h),wy(h)-24,'TWIN!','#ffd23a',.9);withP(h,()=>strike(m,k,tag,{}))});if(h.cleave)for(const q of btHits(m,'front').slice(1))strike(q,h.cleave*k,'slash',{delay:.05,splash:1})}})}
 async function btUse(h,V,m){const S=BTL.st;if(V.self){btLook('faces',h,{a:36,w:240,s:6});await btWait(.18);h._atk=T;h._al=1;withP(h,()=>0);await V.self(h);return}
  const M=btHits(m,V.to),wide=M.length>2||V.to==='all',atk=V===BTV.atk,rng=atk?wpnRanged(h):!V.near&&!V.behind&&!V.leap,L=BTX.ring;
- const hit=async fx=>{const vl=V.vl||0,pr=btPress(L,'atk',m);later(L-.31,()=>swing(h,m.bt.x-h.bt.x,(m.bt.y-h.bt.y)*.5,rng?0:.22,5));later(L-vl,()=>withP(h,()=>fx&&fx(h,M)));const g=await pr;btLand(h,V,M,g);btShot({w:BTC.to.w*.84,s:13});return g};
+ const hit=async fx=>{const vl=V.vl||0,pr=btPress(L,'atk',m);later(L-.31,()=>swing(h,m.bt.x-h.bt.x,(m.bt.y-h.bt.y)*.5,rng?0:.22,5));later(L-vl,()=>withP(h,()=>fx&&fx(h,M)));const g=await pr;btLand(h,V,M,g);return g};
  if(rng){btLook('over',h);await btWait(.2);later(L-.24,()=>wide?btLook('wide',m,{w:340,p:22,at:[17.6,15]}):btLook('foe',m));
   await hit(atk?()=>{const W=WPN[wpnOf(h)];(SFX[W.sfx]||SFX.shoot)();const A=vfE(h),B=vfE(m);if(W.bolt)vfOrb([A[0]+8,A[1],20],[B[0],B[1],16],{c:vfRGB(W.col),c2:VFC.ember,dur:.13,r:5,pop:.7});else vfShaft([A[0]+7,A[1],19],[B[0],B[1],15],{c:vfRGB(W.col),big:1,dur:.13})}:V.fx);await btWait(wide?.5:.38);btTurn(h);return}
  if(V.behind){const o=[h.x,h.y];btLook('side',m,{a:14});await btWait(.12);SFX.whoosh();vfInk(...vfT(h.x,h.y));h.bt.x=m.bt.x+(m.boss?2:1.25);h.bt.y=m.bt.y+.05;h.x=Math.round(h.bt.x);h.y=Math.round(h.bt.y);turnTo(h,-1,0);later(.02,()=>vfx.step(h,o,[h.x,h.y],m));await hit(null);await btWait(.3);vfInk(...vfT(h.x,h.y));h.bt.x=h.bt.hx;h.bt.y=h.bt.hy;btTurn(h);vfInk(...vfT(Math.round(h.bt.hx),Math.round(h.bt.hy)));return}
@@ -210,16 +211,16 @@ async function btItem(h,k,m){const S=BTL.st;inv[k]--;if(k==='pot'){const q=m&&m.
 // ---------- twelve: the Hour is called down ----------
 // Everything stops but him. Twelve strokes, each a petal's worth of light on the face under their feet; then the hand comes down.
 // This is the Petal Vale, and its Hour is the Sixth: late afternoon, and the Blossom Twins'.
-async function btHour(h){const S=BTL.st;S.face=0;{const F=btFoes(),n=F.length||1;S.hour={t0:T,n:0,fall:0,at:[F.reduce((a,m)=>a+m.bt.x,0)/n,F.reduce((a,m)=>a+m.bt.y,0)/n]}};btSay('THE SIXTH HOUR','#ffd8c0','called by its name');btLook('faces',h,{a:44,w:190,p:7,at:[h.bt.x+.6,h.bt.y],s:4});h._atk=T;h._al=1;SFX.warn();vfDim(.3,5.2);vfGather(...vfE(h),20,[255,190,150],[255,120,170],.9,vfN(26));await btWait(.95);
+async function btHour(h){const S=BTL.st;S.face=0;{const F=btFoes(),n=F.length||1;S.hour={t0:T,n:0,fall:0,at:[F.reduce((a,m)=>a+m.bt.x,0)/n,F.reduce((a,m)=>a+m.bt.y,0)/n]}};btSay('THE SIXTH HOUR','#ffd8c0','Time stops, and lands on all of them');btLook('faces',h,{big:1,a:30,w:230,d:260,p:11,at:[h.bt.x+.6,h.bt.y],s:3});h._atk=T;h._al=1;SFX.warn();vfDim(.3,5.2);vfGather(...vfE(h),20,[255,190,150],[255,120,170],.9,vfN(26));await btWait(.95);
  btLook('high',null);await btWait(.75);for(let i=1;i<=12;i++){S.hour.n=i;S.hour.nt=T;SFX.tick();SFX.combo&&i%3===0&&SFX.combo(i/2|0);if(i%4===0)shake(3);await btWait(.17-.008*i)}
- await btWait(.16);btShot({a:-58,p:15,w:380,d:360,at:[17,15],k:.64,s:7});S.hour.fall=T;await btWait(.42);
+ await btWait(.16);btShot({a:-46,p:20,w:420,d:420,at:[16.4,15],k:.6,s:4});S.hour.fall=T;await btWait(.42);
  SFX.boom();SFX.crash&&SFX.crash();shake(18);hitstop(.2);flash('#ffe8c8',.8);S.hour.land=T;const[x,y]=vfT(...S.hour.at);for(let i=0;i<5;i++)vfFx(.9,k=>vfRing(x,y,.5,20+(70+50*i)*vfEo3(k),10*(1-k)+.5,i%2?[255,150,180]:[255,206,120],1-k),{delay:i*.05});
  S.wk=9;for(const m of btFoes()){const d=withP(h,()=>Math.max(3,Math.round(atkNow()*3.6*DIFF.hero*(m.hex?1.5:1)-m.def*.5)));if(m.wind){m.wind=null;m.next=null;m.open=2;S.breaks++}m.bt.curl=0;m.nt+=70;const[a,b]=vfE(m);vfSpray('spark',vfN(16),a,b,14,{v0:60,v:200,up0:40,up:220,g:180,l0:.4,l:1,c:[[255,170,190],[255,214,140],VFC.white],s0:1.4,s:3,hot:1});withP(h,()=>hurtMon(m,d,false,.02*Math.random(),{src:'hour'}))}
  await btWait(.9);S.hour=null;S.wk=0}
 
 // ---------- fewer fights, and each one worth the trip: a floor keeps three of its packs, sized to who has come ----------
 function btTrim(){const st=ms(cur.id);if(!BTL.on||!WND||st.btTrim||cur.fl>wFl(cur.wind))return;st.btTrim=1;const G={},n=party.length;for(const m of mons)if(!m.obj||m.k==='nest'){const g=m.pack||'_'+m.x+'_'+m.y;(G[g]=G[g]||[]).push(m)}
- const L=Object.values(G).filter(g=>g.some(m=>!m.obj)).sort((a,b)=>b.length-a.length),keep=new Set(),cap=(n>1?5:2)+Math.min(2,cur.fl);for(const g of L.slice(0,3))g.sort((a,b)=>(b.elite?9:0)+(b.k==='ratpiper'?3:0)-(a.elite?9:0)-(a.k==='ratpiper'?3:0)).slice(0,cap).forEach(m=>keep.add(m));
+ const L=Object.values(G).filter(g=>g.some(m=>!m.obj)).sort((a,b)=>b.length-a.length),keep=new Set(),cap=n>1?5+Math.min(2,cur.fl):cur.fl>1?4:3;for(const g of L.slice(0,3))g.sort((a,b)=>(b.elite?9:0)+(b.k==='ratpiper'?3:0)-(a.elite?9:0)-(a.k==='ratpiper'?3:0)).slice(0,cap).forEach(m=>keep.add(m));
  for(const m of mons.slice())if((!m.obj||m.k==='nest')&&!keep.has(m)){if(m.mid)st.dead[m.mid]=1;mons.splice(mons.indexOf(m),1)}}
 {const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);if(BTL.on&&WND&&cur&&cur.wind&&state==='play'&&!btHere())btTrim();return r}}
 // ---------- the fight ----------
@@ -228,7 +229,7 @@ const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k===
 function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o.done,foes:o.foes,face:Math.min(11,(WND&&WND.face)||0),faceT:-9,pips:0,mv:[],t:0,killed:[],dead:{},xp:0,gold0:inv.gold,breaks:0,wk:0,calt:0,smoke:0,snare:0,phase:'in',res:o.foes.slice(),turns:0};
  BTL.gen=(BTL.gen||0)+1;ms(A.map).seen=1;loadMap(A.map,A.hero[0]);BTL.st=S;$('big').className='';$('big').innerHTML='';combat=true;battleKills=0;cutscene='bt';stats.battles++;targeting=null;travel=null;
  mons=[];items=[];alive().forEach((h,i)=>{const s=A.hero[party.length===1?0:i]||A.hero[3];h.bt={x:s[0],y:s[1],hx:s[0],hy:s[1],hist:[h.hp]};h.x=h.rx=s[0];h.y=h.ry=s[1];h.lx=h.ly=0;turnTo(h,1,0);h.tele=null;h.riposte=0;for(const a of h.abs)a.cd=0});for(const h of party)if(h.down){h.x=h.y=1;h.rx=h.ry=1}
- const crowd=alive().length-1;for(const m of o.foes)if(!m._pt){m._pt=1;const k=(m.boss?1:BTX.foe[0])*(1+crowd*BTX.crowd[m.boss?2:0]);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.max(1,Math.round(m.atk*(m.boss?1:BTX.foe[1])*(1+crowd*BTX.crowd[1])))}
+ const crowd=alive().length-1;for(const m of o.foes)if(!m._pt){m._pt=1;const k=(m.boss?1:BTX.foe[0]*(WND&&WND.fl===1?.84:1))*(1+crowd*BTX.crowd[m.boss?2:0]);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.max(1,Math.round(m.atk*(m.boss?1:BTX.foe[1]*(WND&&WND.fl===1?.84:1))*(1+crowd*BTX.crowd[1])))}
  S.boss=o.foes.find(m=>m.boss)||null;if(S.boss){const m=S.boss;S.res.splice(S.res.indexOf(m),1);m.bt={r:0,c:1,n:0};[m.bt.hx,m.bt.hy]=A.boss;btPut(m)}
  S.res.sort((a,b)=>(b.elite?1:0)-(a.elite?1:0));for(const m of S.res.slice())if(btSeat(m,BTBACK.has(m.k)?1:0)){S.res.splice(S.res.indexOf(m),1);btPut(m)}
  clock=clock||0;for(const h of alive())h.nt=clock+(o.first==='foe'?75:0)+Math.random()*18*(btPace(h));for(const m of btFoes()){m.nt=clock+(o.first==='hero'?95:o.first==='foe'?5:30)+Math.random()*60;btPlan(m)}
@@ -239,7 +240,7 @@ async function btFight(){const S=BTL.st;await btWait(.05);btLook('cmd',P,{s:2.4}
  if(S.boss){btShot({a:-40,p:8,w:210,d:230,at:[17,15],k:.72,s:2.4});await btWait(1.3);btLook('cmd',P,{s:3});await btWait(.6)}else await btWait(.95);
  while(true){if(state!=='play')return;if(btWon())break;if(S.fled)break;const e=btNext();clock=Math.max(clock,e.nt);S.turns++;S.cur=e;S.wk=0;
   if(S.boss&&!S.boss.dead){const k=1+btFoes().filter(q=>q.k==='nest').length;if(k<S.boss.def)btMark(S.boss,'HIS HIDE SOFTENS','#ffd23a');S.boss.def=k}
-  if(e.hero)await btHeroTurn(e);else if(e.k==='turret')await btGun(e);else{S.phase='foe';setActor(leader());await btFoeTurn(e)}
+  if(e.hero){S.phase='cue';btLook('cmd',e);await btCue(e);await btHeroTurn(e);await btRest(.4)}else if(e.k==='turret'){S.phase='cue';await btCue(e);await btGun(e)}else{S.phase='foe';setActor(leader());await btFoeTurn(e);await btRest(.4)}
   if(state!=='play'||!alive().length)return;
   for(const m of S.res.slice())if(btFree(0)>=0||btFree(1)>=0){S.res.splice(S.res.indexOf(m),1);m._mid=m.mid;m.mid=null;m.open=0;m.wind=null;m.stun=m.root=m.frozen=m.blind=0;btEnter(m)}
   if(S.mv.some(m=>m.e.bt.r!=null))await btWait(.12)}
@@ -248,7 +249,7 @@ async function btGun(t){const L=btFoes();t.nt=clock+100;if(!L.length)return;if(-
 async function btHeroTurn(h){const S=BTL.st;setActor(h);h.bt.guard=0;h.bt.hist=(h.bt.hist||[]).slice(-3);h.bt.hist.push(h.hp);
  for(const k of['burn','poison'])if(h[k]>0){h[k]--;withP(h,()=>hurtP(k==='burn'?2:1,null,{raw:1,src:k==='burn'?'Burning':'Poison'}));await btWait(.35);if(h.down)return}
  if(h===S.smoker&&S.smoke>0&&--S.smoke===0)for(const r of smoke)r.fill(0);
- while(true){if(btWon()||state!=='play')return;setActor(h);S.phase='choose';S.who=h;btLook('cmd',h);const c=await(BTL.bot?btBotAsk(h):BTL.ui.ask(h));S.phase='act';S.who=null;S.wk=0;const cost=btCost(h,c),pip=c.pip&&S.pips>0&&cost>0;if(pip){S.pips--;S.pipT=T;ftext(wx(h),wy(h)-44,'STOLEN TURN','#ffe08a',1.1,1)}S.trade=null;
+ while(true){if(btWon()||state!=='play')return;setActor(h);S.phase='choose';S.who=h;if(!BTC.to||BTC.to.w<400)btLook('cmd',h);const c=await(BTL.bot?btBotAsk(h):BTL.ui.ask(h));S.phase='act';S.who=null;S.wk=0;const cost=btCost(h,c),pip=c.pip&&S.pips>0&&cost>0;if(pip){S.pips--;S.pipT=T;ftext(wx(h),wy(h)-44,'STOLEN TURN','#ffe08a',1.1,1)}S.trade=null;
   if(c.k==='atk')await btUse(h,BTV.atk,c.m);
   else if(c.k==='ab'){const a=h.abs[c.i],V=BTV[a.id];btSay(AB[a.id].n,'#f4e6c4');if(typeof vcCast==='function')vcCast(a.id);if(a.id==='smoke')S.smoker=h;await btUse(h,V,c.m);a.cd=AB[a.id].cd+cost/100;if(a.cd&&h.echo&&chance(h.echo)){a.cd=0;ftext(wx(h),wy(h)-34,'ECHO!','#d070ff',1)}}
   else if(c.k==='item'){btSay(BTITEM[c.i].n,'#f4e6c4');await btItem(h,c.i,c.m)}
@@ -265,7 +266,7 @@ async function btFinish(r){const S=BTL.st;S.phase=r;S.press=null;await btWait(r=
  for(const h of party){if(h.down&&r==='won'){h.down=false;h.hp=Math.max(1,Math.ceil(h.max*.15))}if(h.hid==='orc')h.relent=1;h.riposte=0;h.poison=h.burn=h.blind=0;h.rage=0;if(h.bear){h.bear=0;h.temp=0}}
  S.gold=inv.gold-S.gold0;if(r==='won'){setActor(leader());if(!ostVictory(S.killed.length)||!ostSting('sting_win'))SFX.win();btShot({a:20,p:10,w:300,d:320,at:[10.8,15],k:.7,s:3.2});later(.6,()=>BTL.st===S&&(BTC.orbit=5,btLook('party',null)));for(const h of alive())turnTo(h,1,1);if(BTL.ui&&!BTL.bot)await BTL.ui.won(S);else await btWait(.1)}
  if(WND)WND.face=S.face;const done=S.done,out={r,S,items:items.slice(),kills:battleKills};btClose();if(done)done(out)}
-function btClose(){const S=BTL.st;if(!S)return;BTL.st=null;BTL.gen++;BTC.orbit=0;for(const e of party.concat(S.foes,S.killed,S.res)){delete e.bt;e.lift=0;e.wind=null;e.next=null;if(e._mid){e.mid=e._mid;delete e._mid}}for(const h of party)for(const a of h.abs)a.cd=0;combat=false;if(cutscene==='bt')cutscene=null;document.body.classList.remove('btl');if(BTL.ui)BTL.ui.close()}
+function btClose(){const S=BTL.st;if(!S)return;BTL.st=null;BTL.gen++;BTC.orbit=0;for(const e of party.concat(S.foes,S.killed,S.res)){delete e.bt;e.lift=0;e.wind=null;if(!e.hero)e.next=null;if(e._mid){e.mid=e._mid;delete e._mid}}for(const h of party)for(const a of h.abs)a.cd=0;combat=false;if(cutscene==='bt')cutscene=null;document.body.classList.remove('btl');if(BTL.ui)BTL.ui.close()}
 
 // ---------- somebody to play it by itself (tools/check/bt_bot.js): skill 0 mashes attack, 1 thinks ----------
 async function btBotAsk(h){const S=BTL.st,B=BTL.bot,F=btFoes(),near=F.filter(m=>btReach(h,m,BTV.atk));await btWait(.01);const low=(L,k)=>L.slice().sort((a,b)=>k(a)-k(b))[0];if(!B.think)return{k:'atk',m:low(near,m=>m.hp)};
