@@ -1241,3 +1241,4 @@ The user, after the second trial: "I think that's going to be our move in our di
 - **Light in a fight** is one veil over the whole picture with a pool of moon in the middle (`btVeil`, `92i_fields.js`), not a shade painted on the map. Foes can be told apart at any hour, and a picture is about a quarter cheaper.
 - **Old saves** keep jobs, gear, gold and story. Talents and Echoes go, health and attack are set to the level, and potions are cut to six.
 - **Checks:** `chap.sh` (all chapter scripts under the new fights), `bt_act.sh` (balance), `bt_spots.js`, `bt_step.js`, `bt_save.js`, `bt_rot.js`, `bt_boss.js`, `bt_first.js`, `bt_prof.js`.
+- **The private page to play it on:** artifact `35dfb277-a917-416c-a287-b5486b3b8cfb`, made with `python3 tools/make_itch.py && python3 tools/turn_page.py <folder>`. Its saved game is its own.
