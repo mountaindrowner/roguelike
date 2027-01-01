@@ -3,8 +3,8 @@
 // Aims for the story: 3 leaving the cellar, 7 at Verek, 10 entering the snow. Counted in tools/check/bt_supply.js.
 const BTGR={hp:5,atk:1,first:70,more:14,pots:6};
 const btNeed=lv=>BTGR.first+BTGR.more*(lv-1);
-// how hard the ordinary creatures of a place are: [health, attack]. Set with tools/check/bt_area.js, for him alone, thinking, at the level he gets there
-const BTAREA={'cellar#1':[.8,.75],'cellar#2':[.9,.85],'cellar#3':[1,.95],'cellar#4':[.8,.9],road:[1.1,.9],grove:[1.3,1],capwood:[1.45,1.1],toll:[1.6,1.15],'rot#1':[1.5,1.15],'rot#2':[1.5,1.2],keep:[1.7,1.2]},BTAREA0=[1.18,1.1];
+// how hard the ordinary creatures of a place are: [health, attack]. Set with tools/check/bt_act.js, for him alone, thinking, at the level he gets there
+const BTAREA={'cellar#1':[.8,.75],'cellar#2':[.9,.85],'cellar#3':[1,.95],'cellar#4':[.8,.9],road:[1.35,1.15],grove:[1.7,1.4],capwood:[1.85,1.5],toll:[2,1.6],'rot#1':[1.9,1.6],'rot#2':[1.9,1.65],keep:[1.15,1.25]},BTAREA0=[1.18,1.1];
 const btTune=()=>BTAREA[BTH.area]||BTAREA0;
 function btUpOne(h){h.lv++;h.next=btNeed(h.lv);h.max+=BTGR.hp;h.hp=Math.min(h.max,h.hp+BTGR.hp);h.atk+=BTGR.atk}
 function btLevel(x){let up=0;for(const h of party){h.xp+=Math.round(x*h.xpMult);while(h.xp>=h.next){h.xp-=h.next;btUpOne(h);if(h===leader())up=h.lv}}hud();return up}

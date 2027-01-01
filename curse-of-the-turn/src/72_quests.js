@@ -12,7 +12,7 @@ const QUESTS={
   {t:()=>flags.hm===1?'Go up to the King\'s Hall. Nell has the king by the elbow.':'Lay the Wake-Petal on King Grubnose\'s hand, in the plaza.',auto:()=>hmDone()},
   {t:()=>!flags.tollSeen?'Take the Petal Road east, to the toll.':flags.snag_down?'Go in at the gate, to Mudgrin\'s Keep.':'Get past Snag\'s gate. Or take the quiet way, under the roots.',auto:()=>flags.keep_seen},
   {t:'Get past the Tolling Gate and find Verek Mudgrin.',auto:()=>flags.baron_met},
-  {t:'Defeat Verek Mudgrin. When his gauntlet glows, he will undo the next hit he takes: bait it.',auto:()=>flags.baron_down},
+  {t:()=>BTL.on?'Get past Verek Mudgrin. His gauntlet takes back the first blow: waste a small one on it.':'Defeat Verek Mudgrin. When his gauntlet glows, he will undo the next hit he takes: bait it.',auto:()=>flags.baron_down},
   {t:'Bring the Hour-Stone home to King Grubnose.',auto:()=>flags.hour_home},
   {t:'Lantern Night: be in the plaza after dark. (Marigold at the inn can let you rest until evening.)',auto:()=>flags.feast_done},
   {t:'Chapter One is done. The well has opened onto the Mistlands. Finish your errands: Chapter Two waits below.'}]},

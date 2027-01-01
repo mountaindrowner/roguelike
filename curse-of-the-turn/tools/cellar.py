@@ -109,10 +109,11 @@ def check(f, d):
     left = [(x, y) for y in range(f.h) for x in range(f.w) if g[y][x] in '._' and (x, y) not in seen]
     assert not left, (d['n'], 'cut off', left[:8])
 
-out = []
-for fn in (grain, gears, race):
-    f, d = fn(); rows = [''.join(r) for r in f.g]
-    print(d['n']); print('\n'.join('%2d %s' % (i, r) for i, r in enumerate(rows)))
-    check(f, d); d['rows'] = rows; out.append(d)
-open(OUT, 'w').write('// Written by tools/cellar.py: the Mill Cellar for the new fights. Do not edit by hand.\nconst BTCEL=[\n' + ',\n'.join(json.dumps(d) for d in out) + '];\n')
-print('written', OUT)
+if __name__ == "__main__":
+    out = []
+    for fn in (grain, gears, race):
+        f, d = fn(); rows = [''.join(r) for r in f.g]
+        print(d['n']); print('\n'.join('%2d %s' % (i, r) for i, r in enumerate(rows)))
+        check(f, d); d['rows'] = rows; out.append(d)
+    open(OUT, 'w').write('// Written by tools/cellar.py: the Mill Cellar for the new fights. Do not edit by hand.\nconst BTCEL=[\n' + ',\n'.join(json.dumps(d) for d in out) + '];\n')
+    print('written', OUT)

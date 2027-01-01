@@ -1,8 +1,8 @@
 // ================= the new battles: who lives in the first act, and what the ground is good for =================
 // Every creature has something it is weak to, something it does when it is let alone, and one big blow that shows before it lands.
 // Every ground has one thing in it worth a turn. The ones with names are built round theirs.
-Object.assign(BTK,{bat:{w:['pierce','arcane']},slime:{w:['fire','arcane'],r:['blunt']},mslime:{w:['fire','arcane']},spore:{w:['fire','slash']},bandit:{w:['blunt','arcane']},slinger:{w:['pierce','slash']},archer:{w:['blunt','arcane'],r:['pierce']},skel:{w:['blunt','fire'],r:['pierce']},
- knight:{w:['blunt','arcane'],r:['slash','pierce']},wolf:{w:['fire','blunt']},imp:{w:['pierce','blunt'],r:['fire']},mimic:{w:['blunt','pierce']},brute:{w:['arcane','pierce'],r:['slash']},snag:{w:['blunt','arcane']},baron:{w:['arcane','blunt']},rotmother:{w:['fire','slash'],r:['nature']}});
+Object.assign(BTK,{bat:{w:['pierce','slash']},slime:{w:['fire','arcane'],r:['blunt']},mslime:{w:['fire','arcane']},spore:{w:['fire','slash']},bandit:{w:['blunt','pierce']},slinger:{w:['pierce','slash']},archer:{w:['blunt','arcane'],r:['pierce']},skel:{w:['blunt','fire'],r:['pierce']},
+ knight:{w:['blunt','arcane'],r:['slash','pierce']},wolf:{w:['fire','blunt']},imp:{w:['pierce','blunt'],r:['fire']},mimic:{w:['blunt','pierce']},brute:{w:['arcane','pierce'],r:['slash']},snag:{w:['blunt','pierce']},baron:{w:['blunt','pierce']},rotmother:{w:['fire','slash'],r:['nature']}});
 for(const k of['spore','slinger','archer'])BTBACK.add(k);
 Object.assign(BTI,{drain:{n:'Drink',ic:'claw',m:.9},shriek:{n:'Shriek',ic:'all',big:1,m:.5},slap:{n:'Slap',ic:'ram',m:1},engulf:{n:'Swallow whole',ic:'web',big:1,m:1.7},puff:{n:'Spores',ic:'spit',far:1,m:.8},cloud:{n:'Grey cloud',ic:'all',big:1,m:.7},
  stab:{n:'Stab',ic:'claw',m:1},pilfer:{n:'Cut his purse',ic:'step',m:.6},lunge:{n:'Lunge',ic:'ram',big:1,m:2},stone:{n:'Sling stone',ic:'spit',far:1,m:1},brain:{n:'At the head',ic:'dizzy',far:1,big:1,m:1.6},arrow:{n:'Arrow',ic:'step',far:1,m:1},rain:{n:'Arrows up',ic:'all',big:1,m:.8},
@@ -12,7 +12,7 @@ Object.assign(BTI,{drain:{n:'Drink',ic:'claw',m:.9},shriek:{n:'Shriek',ic:'all',
 Object.assign(BTPLAN,{bat:n=>['bite','drain','bite','shriek'][n%4],slime:n=>n%3===2?'engulf':'slap',mslime:()=>'slap',spore:n=>n%3===1?'cloud':'puff',bandit:(n,m)=>['stab','lunge','stab',inv.gold>4?'pilfer':'stab'][n%4],slinger:n=>n%3===1?'brain':'stone',archer:n=>n%3===2?'rain':'arrow',skel:n=>['hew','hew','over'][n%3],
  knight:n=>['hew','brace','over'][n%3],wolf:(n,m)=>n%4===0&&btFoes().filter(q=>q.k==='wolf').length>1?'howl':n%4===2?'pounce':'bite',imp:n=>n%3===2?'pounce':'flame',mimic:n=>n%3===1?'gulp':'chomp',brute:n=>['smash','hurl','smash','over'][n%4],
  snag:n=>{const S=BTL.st,k=['shove','toll','drop','shove'][n%4];return S.rocks===0&&n%3===1||k==='toll'&&inv.gold<4&&S.rocks<3?'weigh':k},
- baron:(n,m)=>{const h=m.hp<m.max/2,k=(h?['fist','back','again','back','watch']:['back','fist','back','watch'])[n%(h?5:4)];return k==='watch'&&btFoes().length>2?'back':k},
+ baron:(n,m)=>{const h=m.hp<m.max/2,k=(h?['fist','back','again','back','watch']:['back','fist','back','watch'])[n%(h?5:4)];return k==='watch'&&(btFoes().length>1||(m._call=(m._call||0)+1)>2)||k==='again'&&(m._ag=(m._ag||0)+1)>2?'back':k},
  rotmother:(n,m)=>{const k=(m.hp<m.max/2?['bloom','crush','seed','crush']:['crush','seed','bloom'])[n%(m.hp<m.max/2?4:3)];return k==='seed'&&BTL.st.pods.every(p=>p.on)?'crush':k}});
 // moves that are at nobody in particular
 const BTALL=/^(shriek|cloud|brace|rain|howl|hurl|weigh|drop|watch|again|seed|bloom)$/;
@@ -47,7 +47,7 @@ Object.assign(BTDO,{
  // Verek
  back:(m,I)=>btBlow(m,m.next.h,I),fist:(m,I)=>btBlow(m,m.next.h,I,{land:h=>btLate(h,60,'AN HOUR GONE','#7ae8ff')}),
  watch:async m=>{btLook('back',m,{w:410});SFX.roar();shake(6);swing(m,-1,0,.2,3);ftext(wx(m),wy(m)-60,'ON YOUR FEET','#7ae8ff',1,1.1);await btWait(.5);btCall(Math.random()<.5?'bandit':'slinger');await btWait(.6)},
- again:async m=>{btLook('foe',m);SFX.undo();flash('#7ae8ff',.35);btRingOut(m,[122,232,255],60);const d=Math.min(m.max-m.hp,Math.round(m.max*.16));m.hp+=d;ftext(wx(m),wy(m)-60,'+'+d,'#7ae8ff',1.3,1.2);btSay('TAKEN BACK','#7ae8ff','Break it next time, before he shuts his hand');await btWait(1)},
+ again:async m=>{btLook('foe',m);SFX.undo();flash('#7ae8ff',.35);btRingOut(m,[122,232,255],60);const d=Math.min(m.max-m.hp,Math.round(m.max*.14));m.hp+=d;ftext(wx(m),wy(m)-60,'+'+d,'#7ae8ff',1.3,1.2);btSay('TAKEN BACK','#7ae8ff','Break it next time, before he shuts his hand');await btWait(1)},
  // the Rot Mother
  crush:(m,I)=>btBlow(m,m.next.h,I),
  seed:async m=>{const S=BTL.st;btLook('back',m);jSq(m,.6);shake(5);for(const p of S.pods)if(!p.on){p.on=1;p.t=3;p.p&&rwLook(p.p,0);const[x,y]=[TX(p.x),FY(p.y)];vfDust(x,y,9,40,[150,90,120])}SFX.slam();btSay('PODS','#d8a0c0','Burst them before they open');await btWait(.9)},
@@ -59,12 +59,14 @@ Object.assign(BTDO,{
     if(!k){ftext(X,Y-26,'CLANG','#dfe6ee',1.1,.9);if(!S.clang){S.clang=1;later(.7,()=>BTL.st===S&&btNote('His shield','It hangs from the same rope as the pan. <i>Knock a rock off</i> and it drops a little.',8))}return}d=Math.max(1,Math.round(d*k))}
   const b=m&&!m.dead&&S;const r=f.call(this,m,d,crit,delay,o);if(b&&m.dead&&m.bag){const g=m.bag;m.bag=0;inv.gold+=g;later(.5,()=>ftext(wx(m),wy(m)-30,'+'+g+' GOLD BACK','#ffd23a',1,1))}return r}}
 // Verek's fist: shut again each time he has acted
-{const f=btFoeTurn;btFoeTurn=async function(m){const S=BTL.st;if(m.k==='rotmother'){await btPodTick();if(!alive().length||m.dead)return}if(m.k==='baron'&&S.gate){await btGateTick();if(m.dead||!alive().length)return}await f(m);if(BTL.st===S&&m.k==='baron'&&!m.dead)baronCharge(m)}}
+{const f=btFoeTurn;btFoeTurn=async function(m){const S=BTL.st;if(m.k==='rotmother'){await btPodTick();if(!alive().length||m.dead)return}if(m.k==='baron'&&S.gate){await btGateTick();if(m.dead||!alive().length)return}await f(m);if(BTL.st===S&&m.k==='baron'&&!m.dead){if(m.wound)m._wd=0;else if(!m._wd)m._wd=1;else{m._wd=0;baronCharge(m)}}}}
 // a slime comes apart; the halves come on
 {const f=killMon;killMon=function(m,dl,o){if(!BTL.st||!m||m.dead||!m.split)return f.apply(this,arguments);m.split=0;const r=f.apply(this,arguments);later(.35,()=>{if(!BTL.st)return;for(let i=0;i<2;i++){const q=btCall('mslime');if(q){q.bt.x=m.bt.x;q.bt.y=m.bt.y+(i-.5)*.5;btGo(q,[q.bt.hx,q.bt.hy],.4,{keep:1,arc:22});q.hp=q.max=Math.max(2,Math.round(m.max*.34))}}});return r}}
 // what each of the ones with names begins with
+// health and attack of each, for him alone at the level he gets there
+const BTBHP={snag:[96,11],rotmother:[190,11],baron:[230,12]};
 const BTBOSS={ratking:'Keeper of this Knot',snag:'The toll is fifty',baron:'The last man off duty',rotmother:'Fire hurts her'};
-{const f=btStage;btStage=function(o){const b=o.foes.find(m=>m.boss);if(b&&b.k==='snag'&&!b._hp){b._hp=1;b.hp=b.max=58}const S=f(o);S.spot=BTSPOT[S.arena]?{used:0}:null;if(b&&b.k==='snag'){S.rocks=BTH.rocks==null?3:BTH.rocks;TLS.n=S.rocks;btGrille()}if(b&&b.k==='baron'){b.wound=1;b.glow=1}
+{const f=btStage;btStage=function(o){const b=o.foes.find(m=>m.boss);const H=b&&BTBHP[b.k];if(H&&!b._hp){b._hp=1;b.hp=b.max=H[0];b.atk=H[1]}const S=f(o);S.spot=BTSPOT[S.arena]?{used:0}:null;if(b&&b.k==='snag'){S.rocks=BTH.rocks==null?3:BTH.rocks;TLS.n=S.rocks;btGrille()}if(b&&b.k==='baron'){b.wound=1;b.glow=1}
   if(b&&b.k==='rotmother'){S.pods=[{x:16,y:11,on:1,t:3},{x:16,y:19,on:1,t:4}]}else if(S.arena==='rot')S.pods=[{x:16,y:11,on:1,t:99}];for(const p of S.pods||[]){p.p=rtPut('btpod',p.x,p.y,{as:'btpod'+p.y,v:0,fy:p.y+.4});map[p.y][p.x]=0}S.prop=props.find(p=>p.kind==='btspot');return S}}
 function btGrille(){const S=BTL.st;TLS.n=S.rocks;BTH.rocks=S.rocks;const p=props.find(q=>q.kind==='btgrille');if(p)rwLook(p,S.rocks)}
 // ---------- spots: one thing in each place worth a turn ----------

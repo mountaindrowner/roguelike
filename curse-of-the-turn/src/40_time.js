@@ -173,7 +173,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(WND&&!WND.over){jobXP(xp);windXP(xp)}else shareXP(xp);
   if(H.id==='tiefling')heal(2,true);
   if(H.id==='dwarf'&&++P.kc>=6){P.kc=0;for(const a of P.abs)a.cd=0;later(dl+.1,()=>{ftext(wx(P),wy(P)-34,'OVERCLOCK!','#6ac8e8',1.1);SFX.tick();ring(wx(P),wy(P),'#6ac8e8',30,3)})}
-  if(m.hex){let best=null,bd=99;for(const q of mons)if(!q.dead&&!q.obj&&!q.hex&&!q.ally){const d=cheb(q.x,q.y,m.x,m.y);if(d<=4&&d<bd){bd=d;best=q}}heal(4,true);
+  if(m.hex){let best=null,bd=99;for(const q of mons)if(!q.dead&&!q.obj&&!q.hex&&!q.ally){const d=cheb(q.x,q.y,m.x,m.y);if(d<=4&&d<bd){bd=d;best=q}}if(!BTL.st)heal(4,true);
     if(best){best.hex=1;const a={x:m.x,y:m.y};later(dl+.1,()=>{bolts.push({x1:wx(a),y1:wy(a),x2:wx(best),y2:wy(best),t:0,c:'#c070ff'});ftext(wx(best),wy(best)-24,'HEX JUMPS','#c070ff',.8)})}}
   if(BTL.st){if(m.xp>1)dropGold(m.x,m.y,Math.max(1,Math.round(m.xp*.4)),dl)}else if(P.midas||chance(.35))dropGold(m.x,m.y,rr(2,5)*floor*(m.elite?4:1)*(m.k==='mimic'?6:1),dl);
   if(chance(.12))later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'heart',x:m.x,y:m.y})});
