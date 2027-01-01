@@ -161,7 +161,7 @@ function p3After(o,r){rmFlames(o.m3M);if(o.hit&&r)o.hit(r);if(o.p3==='prop'){con
 // soft contact shade on the ground under every model, so nothing floats (into the ground layer, before it is laid down)
 function p3AO(ctx){const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(10,8,14,1)');g.addColorStop(.55,'rgba(10,8,14,.55)');g.addColorStop(1,'rgba(10,8,14,0)');ctx.save();ctx.fillStyle=g;
   const blob=(cx,cy,rx,ry,a)=>{ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);ctx.globalAlpha=a;ctx.fillRect(-1,-1,2,2);ctx.restore()};
-  for(const p of props){if(!p.m3M||!seen[p.ty][p.tx])continue;const im=frameOf(p.img,p.tx);if(im)blob(p.x,p.y-4,im.width*.62,7,.34)}
+  for(const p of props){if(!p.m3M||p.nocast||!seen[p.ty][p.tx])continue;const im=frameOf(p.img,p.tx);if(im)blob(p.x,p.y-4,im.width*.62,7,.34)}
   for(const c of clutter)if(c.m3M){const im=Array.isArray(c.img)?c.img[0]:c.img;if(im)blob(c.x,c.y-3,im.width*.6+2,4.5,.32)}
   for(const b of bldgs)if(b.m3M)blob(b.px,b.py-TH*.8,b.wt*TW*.62,TH*1.6,.3);
   ctx.restore()}

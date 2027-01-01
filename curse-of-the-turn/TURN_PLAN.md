@@ -102,3 +102,7 @@ A saved game keeps its jobs, gear, gold and story. Talents and Echoes are taken 
 6. Then C13, built for the new fights from the first day.
 
 The public page keeps the old game until the user says otherwise: half old and half new would be worse than either. Each step ends with the bot's balance trips, the chapter check and pictures on a computer and a phone.
+
+## Added after chapters 1 to 5 (1 Jan 2027)
+
+Front and back lines for both sides, and specials with slow bars and small games: see DECISIONS.md, "Lines and specials". Every new arena, creature and job from here on has to use them: a foe's big blow names a line, and each new friend has a special of their own.

@@ -1242,3 +1242,18 @@ The user, after the second trial: "I think that's going to be our move in our di
 - **Old saves** keep jobs, gear, gold and story. Talents and Echoes go, health and attack are set to the level, and potions are cut to six.
 - **Checks:** `chap.sh` (all chapter scripts under the new fights), `bt_act.sh` (balance), `bt_spots.js`, `bt_step.js`, `bt_save.js`, `bt_rot.js`, `bt_boss.js`, `bt_first.js`, `bt_prof.js`.
 - **The private page to play it on:** artifact `35dfb277-a917-416c-a287-b5486b3b8cfb`, made with `python3 tools/make_itch.py && python3 tools/turn_page.py <folder>`. Its saved game is its own.
+
+### Lines and specials (1 Jan 2027)
+
+The user asked for an official front line and back line for both sides, and for special attacks with bars that fill slowly and a small game on use, "so you can maximize the damage".
+
+- **Two lines each** (`92o_lines.js`), named on the floor and on his plate. Blades reach only the front line while anyone stands in it. What does get to the back (arrows, spit, leaps, bats) lands a quarter softer. A blade swung from the back does half; arrows and spells lose nothing.
+- **Step up / Step back** is an order, and a quick one. Warrior, Thief, Grell and Fennel start in front; Archer, Mage, Tobin and the gnome behind. He remembers where he last stood.
+- **Some big blows fall on a whole line.** The line burns red while they gather, and stepping out of it is an answer. A shove throws a front man to the back.
+- **The blue bar** (`92p_specials.js`) is kept between fights and fills from good play: weak spots, good timing, breaks, guarding, being hurt. Faster in front. It comes round about once in two or three fights. It empties when spent.
+- **Everyone has one special**, and four small games between them: hold and let go (The Long Stroke, Overwound), tap on the marks (Six Away, Borrowed Minute), follow the arrows (Stolen Minute, Deep Roots), tap fast (Falling Star, All of It).
+- **Strike Twelve is played on its own clock face:** a ring closes on every second numeral; the ones he misses stay dark and do not fall. The gold clock is now kept between fights too.
+- **Nobody is shut out:** a bad game still does a fair blow, and with the timing ring turned off in the options the games are skipped for a good, not perfect, result.
+- **Played by the bot:** with thought, all four jobs still finish chapters 1 to 5 alone (none to two fights lost). Only ever attacking loses dozens.
+- **The far view in open-air fights is eight lengths** that step aside when the lens is outside them (`btfar`, `92i_fields.js`); the lens now stands further back.
+- **Checks:** `bt_special.js` (each special, with pictures), `bt_hands.js` (the games by real keys and real fingers), `bt_cmd.js` (what he sees while he chooses, on every ground).

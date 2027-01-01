@@ -28,7 +28,7 @@ function sunBake(sun){const q=C3.active?.5:1,key=[cur.id,q,sun.k,trees.length,bl
   SBK.key=key;SBK.of=trees;SBK.q=q;const W=Math.ceil(MW*TW*q),H=Math.ceil(MH*TH*q);let c=SBK.c;if(!c||c.width!==W||c.height!==H){c=SBK.c=document.createElement('canvas');c.width=W;c.height=H}
   const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.imageSmoothingEnabled=false;
   const cast=(img,cx,by,k)=>{if(!img)return;g.setTransform(q,0,-sun.sx*k*q,-sun.sy*k*q,Math.round(cx)*q,Math.round(by)*q);g.drawImage(sil(img,'#000'),-Math.round(img.width/2),-img.height)};
-  for(const t of trees)cast(t.img,t.x,t.y-2,1);for(const b of bldgs)cast(frameOf(b.img,b.x),b.px,b.py-3,.9);for(const p of props)if(!p.flat&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1,1);
+  for(const t of trees)cast(t.img,t.x,t.y-2,1);for(const b of bldgs)cast(frameOf(b.img,b.x),b.px,b.py-3,.9);for(const p of props)if(!p.flat&&!p.nocast&&seen[p.ty][p.tx])cast(frameOf(p.img,p.tx),p.x,p.y-1,1);
   return SBK}
 function aoBake(){const n=clutter.reduce((s,c)=>s+(c.m3M?1:0),0),m=props.reduce((s,p)=>s+(p.m3M?1:0),0),key=[cur.id,n,m,sbSeen(),clutter.length].join('|');if(SBK.aoKey===key&&SBK.aoOf===props)return SBK.ao;SBK.aoKey=key;SBK.aoOf=props;
   const W=MW*TW,H=MH*TH;let c=SBK.ao;if(!c||c.width!==W||c.height!==H){c=SBK.ao=document.createElement('canvas');c.width=W;c.height=H}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);p3AO(g);return c}
