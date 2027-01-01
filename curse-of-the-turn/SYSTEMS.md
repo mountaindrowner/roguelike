@@ -1,5 +1,7 @@
 # THE CURSE OF THE TURN — Game Systems
 
+> **Partly out of date (1 Jan 2027).** The game is no longer a roguelike, and fights happen in arenas. `TURN_PLAN.md` overrides sections 1, 2, 6, 7, 8 and 12 here.
+
 A design proposal, not yet built. It sits beside `STORY.md` and `WORLD.md`.
 Names marked *(working name)* are placeholders.
 

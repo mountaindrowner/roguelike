@@ -1,0 +1,6 @@
+// what there is to fight, everywhere: every map's creatures, packs, holes, chests and sellers, and every creature, ability and job in the data
+require('./H.js').run('census',async h=>{await h.start('','road');const r=await h.ev(()=>{const out={maps:{},md:{},ab:[],jobs:{}};
+ for(const id of Object.keys(MAPS)){try{loadMap(id);const M=mons.filter(m=>!m.ally);out.maps[id]={n:cur.name,w:MW,h:MH,mons:M.map(m=>(m.obj?'*':'')+m.k+(m.elite?'+':'')+(m.boss?'!':'')+(m.pack?'@'+m.pack:'')+' '+m.hp+'/'+m.atk+' l'+(m.lv||1)),items:items.map(i=>i.k+(i.to?'>'+i.to:'')+(i.loot?':'+i.loot:'')),dark:!!cur.dark,ind:!!cur.indoor,traps:(typeof traps!=='undefined'&&traps.length)||0}}catch(e){out.maps[id]={err:String(e).slice(0,80)}}}
+ for(const k in MD){const m=MD[k];out.md[k]={n:m.n,hp:m.hp,atk:m.atk,def:m.def,xp:m.xp,spd:m.spd,obj:m.obj,boss:m.boss,tele:m.tele,weak:m.weak,res:m.res,ai:!!m.ai,fly:m.fly,bt:!!BTK[k],px:!!pxFile(k)}}
+ for(const k in AB)out.ab.push([k,AB[k].n,AB[k].tgt,AB[k].t,!!BTV[k]]);for(const k in JOBS)out.jobs[k]=JOBS[k];out.holes=Object.keys(HOLES);out.wind=Object.keys(WINDINGS);out.perks=typeof PERKS!=='undefined'?PERKS.map(p=>p.n+': '+p.d):null;return JSON.parse(JSON.stringify(out))});
+ require('fs').writeFileSync(process.env.OUT||'/tmp/claude-0/s/651263914179/scratchpad/census.json',JSON.stringify(r,null,1))},{max:70000});

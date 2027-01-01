@@ -1222,3 +1222,7 @@ The user played the trial and asked for these. They hold for every Knot that is 
 - Things placed on the battle's own panel use `btHeadZ`, not `btHead`: the panel is drawn at 74% on a low screen, and on a phone held sideways every ring and tag used to sit off its target.
 - A foe's planned move and a hero's experience to the next level are both called `next`. Never clear `next` on a hero.
 - **More checks:** `bt_cellar.js` (the floors), `bt_fall.js` (falling), `sheet4.py` (pictures side by side).
+
+## The whole game goes over to the new fights (1 Jan 2027)
+
+The user, after the second trial: "I think that's going to be our move in our direction… much better, much funner." So the turn-based arena fights replace the old ones everywhere, and the roguelike parts go. What it touches, what is proposed and the order of work: `TURN_PLAN.md`. Where `SYSTEMS.md` says otherwise (runs, boons, Echoes, random layouts, fights on the map), it is out of date.
