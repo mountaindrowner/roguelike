@@ -64,7 +64,7 @@ function waited(){if(cur.onWait)cur.onWait()}
 function doorAt(x,y){for(const b of bldgs)if(b.door&&b.x===x&&b.y===y)return b;return null}
 function useDoor(b){const d=b.door;if(d.when&&!d.when()){showLine(d.no||'The door is barred.');SFX.deny();return}
   if(d.to){goMap(d.to,d.at);return}if(d.hole){const it=items.find(i=>i.k==='hole'&&i.to===d.hole);if(it)enterHolePrompt(it);return}if(d.talk){const n=NPCS.find(q=>q.id===d.talk);if(n)openDlg(n,null);return}if(d.say)showLine(d.say)}
-function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(cartRiding()?'The cart is still coming. You said you would go where they go.':'Not yet. There are people here.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y],'ladder');holeRet=null;return}goMap(ex.to,ex.at)}
+function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(cartRiding()?'The cart is still coming. You said you would go where they go.':'Not yet. There are people here.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,r.x!=null?[r.x,r.y]:r.at,'ladder');holeRet=null;return}goMap(ex.to,ex.at)}
 let holeRet=null;
 function enterHolePrompt(it){if(WINDINGS[it.to]){windPrompt(it);return}const h=HOLES[it.to]||null;if(!h)return;
   if(it.fl&&it.fl>1){goMap(genHole(h,it.fl),'start','stairs');return}

@@ -176,8 +176,8 @@ function rtLoad(){Object.assign(RTS,{u:0,st:0,car:0,cust:0,t:0});if(flags.rtT==n
 
 // ---------- who is here ----------
 Object.assign(PX_NPC,{sorrelm:'sorrel',rtsal:'roadwoman',rtoilm:'villager2',rtcus:'villager1',mossbear:'bear',mossroot:'firbolg',rtsleep:'tollorc'});
-const RT_WAIT=9000,RT_ASK=2600;                    // how long the bear takes by itself, and how long Moss stands about afterwards
-const rtLate=()=>flags.rtT!=null&&clock-flags.rtT>RT_WAIT;
+const rtWait=()=>BTL.on?4050:9000,rtAskT=()=>BTL.on?1200:2600;                    // how long the bear takes by itself, and how long Moss stands about afterwards
+const rtLate=()=>flags.rtT!=null&&clock-flags.rtT>rtWait();
 const rtThen=(t,f)=>{const m=npcs;later(t,()=>{if(cutscene==='rt'&&npcs===m&&state==='play')f()})};
 const rtAfter=(t,f)=>{const m=npcs;later(t,()=>{if(npcs===m&&state==='play')f()})};
 const rtLimb=()=>props.find(p=>p.kind==='rtlimb');
@@ -194,7 +194,7 @@ NPCS.push({id:'sorrelm',name:'Sorrel',map:'roots',x:RT.sorrel[0],y:RT.sorrel[1],
  {id:'rtcus',name:'A customer',map:'roots',x:8,y:11,still:1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:'For my mother\'s knees. She\'s Still. I do them anyway.'}}}},
  // the bear, and who it is
  {id:'mossbear',name:'A bear',map:'roots',x:RT.bear[0],y:RT.bear[1],still:1,nolane:1,when:()=>!flags.mossMet&&!flags.mossRoot&&!rtLate(),spr:()=>look('firbolg'),talk(){return{start:'a',a:{who:'narr',t:'It has not noticed you.'}}}},
- {id:'mossroot',name:'Moss',map:'roots',still:1,nolane:1,at:()=>flags.mossRoot?[30,14]:RT.bear,when:()=>!!flags.mossMet&&!flags.joined_moss&&!flags.mossGone&&(!flags.mossRoot?!rtLate():flags.mossRoot==='helped'&&clock-(flags.mossAsk||0)<=RT_ASK),spr:()=>look('firbolg'),talk(){
+ {id:'mossroot',name:'Moss',map:'roots',still:1,nolane:1,at:()=>flags.mossRoot?[30,14]:RT.bear,when:()=>!!flags.mossMet&&!flags.joined_moss&&!flags.mossGone&&(!flags.mossRoot?!rtLate():flags.mossRoot==='helped'&&clock-(flags.mossAsk||0)<=rtAskT()),spr:()=>look('firbolg'),talk(){
   if(!flags.mossRoot)return{start:'a',a:{t:'Mm. The other end. Moss has this one.'}};
   return{start:'a',a:{t:'Moss listens to the wood. The wood has been saying "ow" for a long time.',o:[['Walk with us','j'],['Go well','n']]},
    j:{t:'Mm. Yes. Moss is slow. Moss is also a bear, sometimes.',do:()=>later(.3,()=>{const n=rtN('mossroot');if(n)n.gone=1;joinParty('moss');autoSave()})},
@@ -219,7 +219,7 @@ Object.assign(FL,{rtlimb:{n:'A Fallen Root',d:()=>flags.mossRoot?'Set down on th
 // it stands up, and is somebody
 function rtStand(){if(RTS.st||flags.mossMet||flags.mossRoot)return;const b=rtN('mossbear');if(!b)return;RTS.st=1;cutscene='rt';travel=null;hideInfo();turnTo(b,P.x-b.x,P.y-b.y);tone(95,.3,'sawtooth',.05,70);
   rtThen(.8,()=>{burst(wx(b),wy(b)-14,'#7a9c52',16,60,70,1.2,.6);burst(wx(b),wy(b)-10,'#c8a47a',8,40,50,1,.5);tone(220,.25,'sine',.04,330);
-    b.gone=1;flags.mossMet=1;flags.rtT=Math.max(flags.rtT||0,clock-RT_WAIT+4000);const m=placeNpc(NPCS.find(q=>q.id==='mossroot'));turnTo(m,P.x-m.x,P.y-m.y);
+    b.gone=1;flags.mossMet=1;flags.rtT=Math.max(flags.rtT||0,clock-rtWait()+4000);const m=placeNpc(NPCS.find(q=>q.id==='mossroot'));turnTo(m,P.x-m.x,P.y-m.y);
     rtThen(.6,()=>story([['narr','The bear stands up, and is somebody.'],['mossroot','Mm. Could you take the other end?']],()=>{cutscene=null;RTS.st=0;autoSave()}))})}
 // both ends up, over to the bank, and down
 function rtLift(){if(RTS.st||flags.mossRoot||!flags.mossMet)return;const m=rtN('mossroot'),L=rtLimb();if(!m||!L)return;RTS.st=1;cutscene='rt';travel=null;hideInfo();
@@ -234,7 +234,7 @@ function rtAlone(){const b=rtN('mossbear')||rtN('mossroot'),L=rtLimb();if(!b||!L
   const D=RT.aside[1]-RT.limb[1];rtAfter(1,()=>sfGo(b.id,D<0?[[b.x,b.y-1],[b.x,RT.aside[1]]]:[[b.x,b.y+1],[b.x,RT.aside[1]]],1.5,()=>{RTS.car=2;rtAfter(.55,()=>{RTS.car=0;RTS.u=0;RTS.solo=null;rtLimbAt(L,RT.aside);shake(2);rtCaps();RTS.st=0;rtAfter(1.6,()=>rtWalkOff(b))})}))}
 function rtWalkOff(b){if(!b||b.gone)return;const p=gnPath([b.x,b.y],[24,18]);sfGo(b.id,(p&&p.length?p.slice(1):[]).concat([[24,20]]),2.3,()=>{b.gone=1})}
 function rtMossOff(){const n=rtN('mossroot');flags.mossGone=1;if(n&&rtOn())rtWalkOff(n)}
-function rtTick(){if(cutscene||dlg||RTS.st)return;if(!flags.mossRoot&&rtLate())rtAlone();else if(flags.mossRoot==='helped'&&!flags.joined_moss&&!flags.mossGone&&clock-(flags.mossAsk||0)>RT_ASK)rtMossOff();
+function rtTick(){if(cutscene||dlg||RTS.st)return;if(!flags.mossRoot&&rtLate())rtAlone();else if(flags.mossRoot==='helped'&&!flags.joined_moss&&!flags.mossGone&&clock-(flags.mossAsk||0)>rtAskT())rtMossOff();
   if(Q('roots')<1&&P.x>22)qset('roots',1)}
 MAPS.roots.onTick=rtTick;
 // under the stumps' canopy it is always evening; out on the stream bed the sky is open

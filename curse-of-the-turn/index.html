@@ -2618,7 +2618,7 @@ function waited(){if(cur.onWait)cur.onWait()}
 function doorAt(x,y){for(const b of bldgs)if(b.door&&b.x===x&&b.y===y)return b;return null}
 function useDoor(b){const d=b.door;if(d.when&&!d.when()){showLine(d.no||'The door is barred.');SFX.deny();return}
   if(d.to){goMap(d.to,d.at);return}if(d.hole){const it=items.find(i=>i.k==='hole'&&i.to===d.hole);if(it)enterHolePrompt(it);return}if(d.talk){const n=NPCS.find(q=>q.id===d.talk);if(n)openDlg(n,null);return}if(d.say)showLine(d.say)}
-function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(cartRiding()?'The cart is still coming. You said you would go where they go.':'Not yet. There are people here.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,[r.x,r.y],'ladder');holeRet=null;return}goMap(ex.to,ex.at)}
+function useExit(ex){if(tutOn()&&cur.id==='road'){tockSay(cartRiding()?'The cart is still coming. You said you would go where they go.':'Not yet. There are people here.');return}if(ex.to==='@back'&&WND){windExit();return}if(ex.to==='@back'){const r=holeRet||{map:'town',at:'start'};goMap(r.map,r.x!=null?[r.x,r.y]:r.at,'ladder');holeRet=null;return}goMap(ex.to,ex.at)}
 let holeRet=null;
 function enterHolePrompt(it){if(WINDINGS[it.to]){windPrompt(it);return}const h=HOLES[it.to]||null;if(!h)return;
   if(it.fl&&it.fl>1){goMap(genHole(h,it.fl),'start','stairs');return}
@@ -2719,7 +2719,7 @@ const FL={
   {n:'Pick the lock',h:['rogue'],r:'safe',f:o=>freeGob(o)},
   {n:'Bash it open',r:'risky',f:o=>chance(.6)?freeGob(o):(wakeAll(o,9),'CLANG! Everything nearby heard that.')}]},
  skull:{n:'Giant Skull',d:'Whatever this was, it was bigger than any dragon. Something glitters in the eye socket.',acts:[
-  {n:'Search the eye socket',r:'risky',f:o=>outcome([[.5,()=>{queuePerk('THE SKULL\'S EYE','A rare talent or better',1,P);return'Treasure!'}],[.5,()=>{rise('bat',o,3);return'A swarm of bats pours out!'}]])}]},
+  {n:'Search the eye socket',r:'risky',f:o=>outcome([[.5,()=>{queuePerk('THE SKULL\'S EYE',BTL.on?'Something old, and warm':'A rare talent or better',1,P);return'Treasure!'}],[.5,()=>{rise('bat',o,3);return'A swarm of bats pours out!'}]])}]},
  stalag:{n:'Stalagmite',d:'Drip by drip, it grows. The drips keep falling even while you think.',acts:[
   {n:'Mine it',h:['dwarf'],r:'safe',f:o=>goldO(o,rr(3,6)*floor)}]},
  ore:{n:'Ore Boulder',d:'Veins of copper and something clock-blue that hums.',acts:[
@@ -3122,7 +3122,7 @@ keep:{id:'keep',name:'Mudgrin\'s Keep',sub:'Stronghold of the Mudgrin bandits',b
  sync(){const open=gateOpen();for(const p of props)if(p.kind==='tollinggate'){p.img=GATE[open?1:0];map[p.ty][p.tx]=open?0:5}},
  onLoad(){this.sync();flags.keep_seen=1},
  onTick(){tollingTick();baronTick()},
- firstVisit(){later(1,()=>tockSay('Mudgrin\'s Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Count the bells. Two turns open, two turns shut.'))}},
+ firstVisit(){later(1,()=>tockSay(BTL.on?'Mudgrin\'s Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Two bells open, two shut.':'Mudgrin\'s Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Count the bells. Two turns open, two turns shut.'))}},
 
 // ---------------- inside ----------------
 hall:{id:'hall',name:'The King\'s Hall',sub:'',bio:'inside',indoor:1,tier:1,key:5,rows:ROWS.hall,wisps:0,
@@ -4017,7 +4017,7 @@ function cartTick(){if(!CSC.live||!cartOn()||dlg)return;const L=leader(),s=flags
   if(s===1){for(const id of['thief','thief2','thief3']){const n=cnpc(id);if(n){if(k===1||id==='thief')turnTo(n,L.x-n.x,L.y-n.y)}}
     // the other two go on emptying the cart, a step for each of yours
     const b=cnpc('thief3');if(b&&k>1){const x=k%2?18:19;if(!entAt(x,24)){turnTo(b,x-b.x,0);b.x=x}}
-    if(k===1&&!flags.stepped){flags.stepped=1;later(.35,()=>cartBark('tock','You step, and it all steps. You stop, and it stops. Except the rain.',8))}
+    if(k===1&&!flags.stepped){flags.stepped=1;later(.35,()=>cartBark('tock',BTL.on?'Mostly it all just goes. It\'s when somebody means you harm that it takes turns.':'You step, and it all steps. You stop, and it stops. Except the rain.',8))}
     if(cur.id!=='road')return;
     if(cheb(L.x,L.y,14,24)<=2||cheb(L.x,L.y,15,24)<=2){travel=null;later(.15,cartFight)}}
   else if(s===3&&flags.turnstone)cartGlass();
@@ -4064,7 +4064,7 @@ function cartOrder(e){const F=CSC.fight,sig='c'+F.ord.map(o=>o.k+o.id+(o.hot||''
 
 // ================= the glass, the count, the dog =================
 function cartGlass(){flags.tut=4;story([['tock','Turn-Stone. A chip of the old sundial.'],['narr','The last thing you did is moving in the glass.'],['tock','Tip it back, and you can take that one thing back. Then it goes dark until you sleep.']],
-  ()=>{tutStone();undoSnap=null;SFX.level();bigText('TURN-STONE','#9cf',(matchMedia('(pointer:coarse)').matches?'⌛ takes':'U takes')+' back your last action. One charge.');toast('NEXT',tutText(),'gold',4);renderQuestHud();hud()})}
+  ()=>{tutStone();undoSnap=null;SFX.level();bigText('TURN-STONE','#9cf',BTL.on?'In a fight, it takes one turn back. Then it sleeps until you do.':(matchMedia('(pointer:coarse)').matches?'⌛ takes':'U takes')+' back your last action. One charge.');toast('NEXT',tutText(),'gold',4);renderQuestHud();hud()})}
 function cartUndone(){flags.tut=6;for(const n of npcs)if(/^thief/.test(n.id))n.gone=1;later(.9,()=>story([['narr','You look for the hand you lost in the light. The glass shows you your boot.'],['narr','You count the people by the cart. Then you count them again.'],['you','We\'re missing one.'],['driver','That\'s a dog.'],
    ['you','Did he get on with you?'],['driver','Yes.'],['you','Then we\'re missing one.']],()=>{flags.tut=5;toast('NEXT',tutText(),'gold',4);renderQuestHud();later(.6,cartSnore)}))}
 function cartDog(){if(flags.tut!==5||!cartOn()||dlg)return;flags.tut=6;hideInfo();const d=npcs.find(n=>n.id==='cdog'),s=[[14,24],[14,25],[16,24],[16,25],[15,25],[15,23]].find(([x,y])=>!solid(x,y)&&!entAt(x,y))||freeNear(P.x,P.y)||[P.x,P.y];
@@ -10773,8 +10773,8 @@ function rtLoad(){Object.assign(RTS,{u:0,st:0,car:0,cust:0,t:0});if(flags.rtT==n
 
 // ---------- who is here ----------
 Object.assign(PX_NPC,{sorrelm:'sorrel',rtsal:'roadwoman',rtoilm:'villager2',rtcus:'villager1',mossbear:'bear',mossroot:'firbolg',rtsleep:'tollorc'});
-const RT_WAIT=9000,RT_ASK=2600;                    // how long the bear takes by itself, and how long Moss stands about afterwards
-const rtLate=()=>flags.rtT!=null&&clock-flags.rtT>RT_WAIT;
+const rtWait=()=>BTL.on?4050:9000,rtAskT=()=>BTL.on?1200:2600;                    // how long the bear takes by itself, and how long Moss stands about afterwards
+const rtLate=()=>flags.rtT!=null&&clock-flags.rtT>rtWait();
 const rtThen=(t,f)=>{const m=npcs;later(t,()=>{if(cutscene==='rt'&&npcs===m&&state==='play')f()})};
 const rtAfter=(t,f)=>{const m=npcs;later(t,()=>{if(npcs===m&&state==='play')f()})};
 const rtLimb=()=>props.find(p=>p.kind==='rtlimb');
@@ -10791,7 +10791,7 @@ NPCS.push({id:'sorrelm',name:'Sorrel',map:'roots',x:RT.sorrel[0],y:RT.sorrel[1],
  {id:'rtcus',name:'A customer',map:'roots',x:8,y:11,still:1,spr:()=>S.gob[1],talk(){return{start:'a',a:{t:'For my mother\'s knees. She\'s Still. I do them anyway.'}}}},
  // the bear, and who it is
  {id:'mossbear',name:'A bear',map:'roots',x:RT.bear[0],y:RT.bear[1],still:1,nolane:1,when:()=>!flags.mossMet&&!flags.mossRoot&&!rtLate(),spr:()=>look('firbolg'),talk(){return{start:'a',a:{who:'narr',t:'It has not noticed you.'}}}},
- {id:'mossroot',name:'Moss',map:'roots',still:1,nolane:1,at:()=>flags.mossRoot?[30,14]:RT.bear,when:()=>!!flags.mossMet&&!flags.joined_moss&&!flags.mossGone&&(!flags.mossRoot?!rtLate():flags.mossRoot==='helped'&&clock-(flags.mossAsk||0)<=RT_ASK),spr:()=>look('firbolg'),talk(){
+ {id:'mossroot',name:'Moss',map:'roots',still:1,nolane:1,at:()=>flags.mossRoot?[30,14]:RT.bear,when:()=>!!flags.mossMet&&!flags.joined_moss&&!flags.mossGone&&(!flags.mossRoot?!rtLate():flags.mossRoot==='helped'&&clock-(flags.mossAsk||0)<=rtAskT()),spr:()=>look('firbolg'),talk(){
   if(!flags.mossRoot)return{start:'a',a:{t:'Mm. The other end. Moss has this one.'}};
   return{start:'a',a:{t:'Moss listens to the wood. The wood has been saying "ow" for a long time.',o:[['Walk with us','j'],['Go well','n']]},
    j:{t:'Mm. Yes. Moss is slow. Moss is also a bear, sometimes.',do:()=>later(.3,()=>{const n=rtN('mossroot');if(n)n.gone=1;joinParty('moss');autoSave()})},
@@ -10816,7 +10816,7 @@ Object.assign(FL,{rtlimb:{n:'A Fallen Root',d:()=>flags.mossRoot?'Set down on th
 // it stands up, and is somebody
 function rtStand(){if(RTS.st||flags.mossMet||flags.mossRoot)return;const b=rtN('mossbear');if(!b)return;RTS.st=1;cutscene='rt';travel=null;hideInfo();turnTo(b,P.x-b.x,P.y-b.y);tone(95,.3,'sawtooth',.05,70);
   rtThen(.8,()=>{burst(wx(b),wy(b)-14,'#7a9c52',16,60,70,1.2,.6);burst(wx(b),wy(b)-10,'#c8a47a',8,40,50,1,.5);tone(220,.25,'sine',.04,330);
-    b.gone=1;flags.mossMet=1;flags.rtT=Math.max(flags.rtT||0,clock-RT_WAIT+4000);const m=placeNpc(NPCS.find(q=>q.id==='mossroot'));turnTo(m,P.x-m.x,P.y-m.y);
+    b.gone=1;flags.mossMet=1;flags.rtT=Math.max(flags.rtT||0,clock-rtWait()+4000);const m=placeNpc(NPCS.find(q=>q.id==='mossroot'));turnTo(m,P.x-m.x,P.y-m.y);
     rtThen(.6,()=>story([['narr','The bear stands up, and is somebody.'],['mossroot','Mm. Could you take the other end?']],()=>{cutscene=null;RTS.st=0;autoSave()}))})}
 // both ends up, over to the bank, and down
 function rtLift(){if(RTS.st||flags.mossRoot||!flags.mossMet)return;const m=rtN('mossroot'),L=rtLimb();if(!m||!L)return;RTS.st=1;cutscene='rt';travel=null;hideInfo();
@@ -10831,7 +10831,7 @@ function rtAlone(){const b=rtN('mossbear')||rtN('mossroot'),L=rtLimb();if(!b||!L
   const D=RT.aside[1]-RT.limb[1];rtAfter(1,()=>sfGo(b.id,D<0?[[b.x,b.y-1],[b.x,RT.aside[1]]]:[[b.x,b.y+1],[b.x,RT.aside[1]]],1.5,()=>{RTS.car=2;rtAfter(.55,()=>{RTS.car=0;RTS.u=0;RTS.solo=null;rtLimbAt(L,RT.aside);shake(2);rtCaps();RTS.st=0;rtAfter(1.6,()=>rtWalkOff(b))})}))}
 function rtWalkOff(b){if(!b||b.gone)return;const p=gnPath([b.x,b.y],[24,18]);sfGo(b.id,(p&&p.length?p.slice(1):[]).concat([[24,20]]),2.3,()=>{b.gone=1})}
 function rtMossOff(){const n=rtN('mossroot');flags.mossGone=1;if(n&&rtOn())rtWalkOff(n)}
-function rtTick(){if(cutscene||dlg||RTS.st)return;if(!flags.mossRoot&&rtLate())rtAlone();else if(flags.mossRoot==='helped'&&!flags.joined_moss&&!flags.mossGone&&clock-(flags.mossAsk||0)>RT_ASK)rtMossOff();
+function rtTick(){if(cutscene||dlg||RTS.st)return;if(!flags.mossRoot&&rtLate())rtAlone();else if(flags.mossRoot==='helped'&&!flags.joined_moss&&!flags.mossGone&&clock-(flags.mossAsk||0)>rtAskT())rtMossOff();
   if(Q('roots')<1&&P.x>22)qset('roots',1)}
 MAPS.roots.onTick=rtTick;
 // under the stumps' canopy it is always evening; out on the stream bed the sky is open
@@ -18399,7 +18399,7 @@ body.btl #hud,body.btl #order,body.btl #quest,body.btl #dock,body.btl #abil,body
 /* the party */
 #btP{position:absolute;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;transition:opacity .3s}
 #btP .m{position:relative;width:182px;padding:7px 10px 8px 60px;min-height:62px}#btP .m canvas{position:absolute;left:7px;bottom:7px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#5a3a5e,#2a1634 60%,#120a1a);box-shadow:0 0 0 2px #b08a4c,0 0 0 3px #000;image-rendering:pixelated}
-#btP .m.on{transform:translateY(-8px);border-image-source:var(--fron)}#btP .m.dn{filter:grayscale(1) brightness(.6)}#btP .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant:small-caps;letter-spacing:.06em;font-size:15px;color:#fff2d0;text-shadow:0 1px 0 #000}#btP .m .h{float:right;font:700 15px var(--sans);color:#fff}#btP .m .h small{color:var(--dim);font-weight:400}
+#btP .m.on{transform:translateY(-8px);border-image-source:var(--fron)}#btP .m.dn{filter:grayscale(1) brightness(.6)}#btP .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant:small-caps;letter-spacing:.06em;font-size:15px;color:#fff2d0;text-shadow:0 1px 0 #000}#btP .m .h{float:right;margin-left:8px;font:700 15px var(--sans);color:#fff}#btP .m .h small{color:var(--dim);font-weight:400}
 #btP .bar_{height:9px;margin-top:4px;background:#2a1018;box-shadow:0 0 0 1px #000,0 0 0 2px #6a5236;position:relative;overflow:hidden}#btP .bar_ i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#a8f07a,#3a9a3a 60%,#1e6a2a);transition:width .25s}#btP .bar_ i.r{background:#ffe0a0aa;transition:width .5s .2s}#btP .bar_.lo i:last-child{background:linear-gradient(#ff9a7a,#d0382a 60%,#8a1a1a)}
 #btP .s{height:15px;margin-top:4px;font:11px var(--sans);display:flex;gap:5px;color:#e8d8b0}#btP .s span{padding:0 4px;background:#0008}
 /* over their heads */
@@ -18954,7 +18954,7 @@ function btTollAfter(n){if(n==null)return;flags.tollN=n;const r=tlStackM();if(r)
 // More than the maps were first drawn with: a second kind in every wild place of the first act. They come back after a night's sleep like the rest
 const BTMORE={road:[['bat',43,13,2],['bandit',44,38,2]],grove:[['spore',5,34,1],['bat',27,36,3]],capwood:[['wolf',36,22,2],['spore',12,20,2]],toll:[['bandit',27,16,2]]};
 // those who were put down one by one but stand together fight together
-function btPeople(){if(!btNew()||btHere()||cur.wind||!cur.rows)return;const st=ms(cur.id);(BTMORE[cur.id]||[]).forEach(([k,x,y,n],i)=>{for(let j=0;j<n;j++){const id='x'+i+'_'+j;if(st.dead[id])continue;const s=freeNear(x+j,y);if(!s||cheb(s[0],s[1],P.x,P.y)<6)continue;const m=spawn(k,s[0],s[1],false);m.mid=id;m.pack='x'+i}});
+function btPeople(){if(!btNew()||btHere()||cur.wind||!cur.rows)return;const st=ms(cur.id);(cur.id==='toll'&&flags.snag_down?[]:BTMORE[cur.id]||[]).forEach(([k,x,y,n],i)=>{for(let j=0;j<n;j++){const id='x'+i+'_'+j;if(st.dead[id])continue;const s=freeNear(x+j,y);if(!s||cheb(s[0],s[1],P.x,P.y)<6)continue;const m=spawn(k,s[0],s[1],false);m.mid=id;m.pack='x'+i}});
  const L=mons.filter(m=>btIsFoe(m)&&!m.obj&&!m.boss&&!m.pack&&m.k!=='snag');let g=0;for(const m of L){if(m.pack)continue;const Q=[m];m.pack='n'+(++g);for(const q of L)if(!q.pack&&Q.length<4&&Q.some(a=>cheb(a.x,a.y,q.x,q.y)<=5)){q.pack=m.pack;Q.push(q)}}}
 {const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);if(BTL.on&&state==='play'&&cur&&!BTH.back)btPeople();return r}}
 
@@ -18981,7 +18981,7 @@ const BTALL=/^(shriek|cloud|brace|rain|howl|hurl|weigh|drop|watch|again|seed|blo
 async function btSweep(m,I,o){o=o||{};const S=BTL.st;btShot({a:-43,p:26,w:460,d:460,at:[14.6,15],k:.57,s:2.6});await btWait(.2);const L=.62;later(L-.3,()=>{if(!m.dead){swing(m,-1,0,.2,5);o.go&&o.go()}});const g=await btPress(L,'def',alive()[0]);if(m.dead)return;(o.snd||SFX.slam)();shake(o.sh||7);hitstop(.08);o.fx&&o.fx();
  for(const q of alive()){if(q.bt.dodge>0){q.bt.dodge--;ftext(wx(q),wy(q)-24,'GONE','#8affff',1.1);continue}withP(q,()=>{const hp=q.hp;hurtP(m.atk*I.m*btK(g,'def')*(q.bt.guard?.5:1),m,{heavy:I.m>1.2&&g<2,ranged:1});if(hp>q.hp&&g<2&&!q.down&&o.land)o.land(q)})}await btWait(.6)}
 const btPoison=(h,n)=>{h.poison=Math.max(h.poison,n);btMark(h,'POISON','#a8e05a')};
-const btLate=(h,n,t,c)=>{h.nt+=n;btMark(h,t,c||'#ffb040')};
+const btLate=(h,n,t,c)=>{h.nt+=h.ps&&h.ps.movement==='surefoot'?n*.4:n;btMark(h,t,c||'#ffb040')};
 const btRingOut=(m,c,r)=>{const[x,y]=vfE(m);for(let i=0;i<3;i++)vfFx(.7,k=>vfRing(x,y,.5,14+((r||70)+50*i)*vfEo3(k),8*(1-k)+.5,c,1-k),{delay:i*.06})};
 Object.assign(BTDO,{
  drain:async(m,I)=>{const h=m.next.h,a=h&&h.hp;await btBlow(m,h,I);if(h&&!m.dead&&h.hp<a){const d=Math.min(m.max-m.hp,a-h.hp);if(d>0){m.hp+=d;ftext(wx(m),wy(m)-24,'+'+d,'#8affa0',1,.8)}}},
@@ -19115,7 +19115,7 @@ const btTell=(L)=>new Promise(r=>{btLook('wide',null);document.body.classList.ad
 const BTSTEP=[];C6.fr.push(()=>{if(!btRoam()||!cartOn()||flags.tut!==4)return;const q=BTSTEP[BTSTEP.length-1];if(!q||q[0]!==P.x||q[1]!==P.y){BTSTEP.push([P.x,P.y]);if(BTSTEP.length>5)BTSTEP.shift()}});
 {const f=undo;undo=function(){if(BTL.on&&cartOn()&&flags.tut===4&&btRoam()&&canAct()){if(BTSTEP.length<2){say('Take a step first.');return}inv.stones=Math.max(0,inv.stones-1);const L=BTSTEP.splice(0).reverse();cutscene='back';BTW.held=[];SFX.undo();flash('#9fd0ff',.45);shake(4);for(let i=0;i<4;i++)later(i*.07,()=>ring(wx(P),wy(P)-8,'#9fd0ff',60-i*12,3));
   L.slice(1).forEach((q,i)=>later(.12+i*.13,()=>{turnTo(P,P.x-q[0],P.y-q[1]);P.x=P.rx=q[0];P.y=P.ry=q[1];P._g=null;P.step^=1;fov()}));later(.3+L.length*.13,()=>{cutscene=null;hud();cartUndone()});return}return f.apply(this,arguments)}}
-{const b=document.createElement('button');b.id='btU';b.className='fr';b.innerHTML='⌛<span>Take it back</span>';const st=document.createElement('style');st.textContent='#btU{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(74px,calc(env(safe-area-inset-bottom) + 74px));z-index:30;display:none;align-items:center;gap:8px;padding:10px 16px;font:600 17px var(--serif);color:#ffe9ac;background:#1a1026}#btU.on{display:flex}';document.head.appendChild(st);document.body.appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();undo()});
+{const b=document.createElement('button');b.id='btU';b.className='fr';b.innerHTML='⌛<span>Take it back</span>';const st=document.createElement('style');st.textContent='#btU{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(74px,calc(env(safe-area-inset-bottom) + 74px));z-index:30;display:none;align-items:center;gap:8px;padding:10px 16px;font:600 17px var(--serif);color:#ffe9ac;background:#1a1026}#btU.on{display:flex}@media (pointer:coarse){#btU{bottom:max(214px,calc(env(safe-area-inset-bottom) + 214px))}}';document.head.appendChild(st);document.body.appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();undo()});
  C6.fr.push(()=>{const on=!!(BTL.on&&flags&&flags.tut===4&&cartOn()&&btRoam()&&canAct()&&BTSTEP.length>1);if(b.classList.contains('on')!==on)b.classList.toggle('on',on)})}
 
 // ================= the new battles: going down, with nothing of the dice left in it =================
@@ -19126,7 +19126,7 @@ const BTSTEP=[];C6.fr.push(()=>{if(!btRoam()||!cartOn()||flags.tut!==4)return;co
 Object.assign(BTWHERE,{'rot#1':'rot','rot#2':'rot'});
 {const f=genHole;genHole=function(h,fl){if(!BTL.on||h.id!=='rot')return f(h,fl);const id='rot#'+fl,L=BTROT[fl-1],tiles=L.rows.map(r=>r.split('')),last=fl===BTROT.length;
  const legend={'<':{exit:{to:'@back',label:fl===1?'Climb back out':'Up to the mouth'}},'>':{hole:{to:'rot',fl:fl+1,label:'Further down'}},
-  T:pr(ROTCAP,'rotcap',{lamp:'p',lh:10,r:4}),q:pr(ROSECAP_BIG,'shroomP',{lamp:'p',lh:22,r:5}),P:pr(ROTCAP,'btpod',{m3k:'btpod',m3o:{v:0},big:1}),m:fl_(miniShrooms,'minishroom'),b:fl_(WP.bones,'wbones')};
+  T:pr(ROTCAP,'rotcap',{lamp:'p',lh:10,r:6}),q:pr(ROSECAP_BIG,'shroomP',{lamp:'p',lh:22,r:7}),P:pr(ROTCAP,'btpod',{m3k:'btpod',m3o:{v:0},big:1}),m:fl_(miniShrooms,'minishroom'),b:fl_(WP.bones,'wbones')};
  let gi=0;const put=(x,y,d)=>{const ch=String.fromCharCode(0x2500+gi++);legend[ch]=d;tiles[y][x]=ch};put(...L.chest,{chest:last?{loot:'rot',id:'rot'}:{small:1}});tiles[L.start[1]][L.start[0]]='<';if(!last)tiles[L.stairs[1]][L.stairs[0]]='>';
  L.packs.forEach((p,i)=>{for(const[k,x,y,e]of p)put(x,y,{mon:k,pack:'r'+i,elite:e})});if(L.boss)put(...L.boss,{mon:'rotmother',unique:1});
  MAPS[id]={id,name:L.n,sub:last?'':'Under the Capwood',bio:'shroom',tier:3,dark:1,key:38,rows:tiles.map(r=>r.join('')),legend,spawns:{start:L.start.slice()},wisps:2,hole:h,fl,decor:[],music:h.music};return id}}
@@ -19135,12 +19135,19 @@ Object.assign(BTWHERE,{'rot#1':'rot','rot#2':'rot'});
 // from the lower floor the way back is the upper one
 {const f=useExit;useExit=function(ex){if(BTL.on&&cur.id==='rot#2'&&ex.to==='@back'){goMap(genHole(HOLES.rot,1),BTROT[0].stairs.map((v,i)=>v+(i?1:0)),'stairs');return}return f(ex)}}
 // ---------- what is said, where it used to speak of the old rules ----------
-{const f=bossIntro;bossIntro=function(m){if(BTL.on&&m.k==='rotmother'){SFX.roar();shake(6);bigText('THE ROT MOTHER','#b8b8a4','She hates fire');later(1.4,()=>tockSay('See the pods? Burst them before they open.'));return}return f(m)}}
+{const f=bossIntro;bossIntro=function(m){if(BTL.on&&m.k==='rotmother'){SFX.roar();shake(6);bigText('THE ROT MOTHER','#b8b8a4','She hates fire');return}return f(m)}}
 {const f=tutCrack;tutCrack=function(w,it){if(!BTL.on)return f(w,it);tutDress(1);tutStone();flags.met_dunnet=1;if(Q('mill')<0)qset('mill',0);
  story([['narr','Under the hatch, the cellar floor is split open. The air above the crack does not move at all.'],['tock','That is a Knot. The stopped Hour, pulled tight in one place.'],['tock','Something at the bottom is holding it shut. Nothing heals in there, so go in rested.'],['tock','And if you fall, the Hour just lets you go. Nothing lost but time.']],
   ()=>ask(w.name,'Go down?',[['Go in',()=>{flags.knot_seen=flags.knot_seen||1;windStart(w,it)}],['Not yet',null]]))}}
 Object.assign(TWIND,{land:()=>{},fight:()=>{BTL.on||tockTip('You act, then they act. Walk into an enemy to hit it. 1, 2, 3 are your abilities.',11)}});
 {const f=tutAfterWind;tutAfterWind=function(how){if(BTL.on&&how!=='clear'&&!flags.cellar_done){if(flags.knot_seen===1&&!WND)tockSay('It will still be there. Sleep first, if you are hurt.');return}return f(how)}}
+// the pods are pointed out once, in the fight itself
+{const f=btStage;btStage=function(o){const S=f.apply(this,arguments);if(o.foes.some(m=>m.k==='rotmother'))later(3.2,()=>BTL.st===S&&btNote('The pods','Burst one and it goes off in her face. Leave it, and it opens.',8));
+ for(const h of party)if(h.ps&&h.ps.movement==='farsight')h.nt=Math.max(clock,h.nt-40);return S}}
+// two things he can learn that only meant anything a tile at a time
+if(BTL.on){PASV.surefoot.d='Blows that knock him back on the clock knock him less than half as far';PASV.farsight.d='Sees it coming: his first turn in a fight comes sooner';PASV.lightfoot.d='A lighter step: a little quicker on the clock';PASV.shadowfoot.d='A lighter step, and +5% dodge'}
+// down in the Rot the caps give more light than a lantern does
+{const f=fov;fov=function(){if(!BTL.on||!cur||!/^rot#/.test(cur.id))return f.apply(this,arguments);const L=alive();for(const h of L)h.sight+=2;f.apply(this,arguments);for(const h of L)h.sight-=2}}
 
 // ================= input: keyboard, mouse and touch all drive the same turn =================
 for(const k in AB)AB[k].id=k;

@@ -60,7 +60,7 @@ keep:{id:'keep',name:'Mudgrin\'s Keep',sub:'Stronghold of the Mudgrin bandits',b
  sync(){const open=gateOpen();for(const p of props)if(p.kind==='tollinggate'){p.img=GATE[open?1:0];map[p.ty][p.tx]=open?0:5}},
  onLoad(){this.sync();flags.keep_seen=1},
  onTick(){tollingTick();baronTick()},
- firstVisit(){later(1,()=>tockSay('Mudgrin\'s Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Count the bells. Two turns open, two turns shut.'))}},
+ firstVisit(){later(1,()=>tockSay(BTL.on?'Mudgrin\'s Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Two bells open, two shut.':'Mudgrin\'s Keep. Listen... a bell. That inner gate opens on the toll and slams shut again. Count the bells. Two turns open, two turns shut.'))}},
 
 // ---------------- inside ----------------
 hall:{id:'hall',name:'The King\'s Hall',sub:'',bio:'inside',indoor:1,tier:1,key:5,rows:ROWS.hall,wisps:0,

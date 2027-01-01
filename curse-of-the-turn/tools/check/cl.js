@@ -1,6 +1,6 @@
 const{chromium,devices}=require('playwright');const S='cam/';
 module.exports=async(fn,o={})=>{const b=await chromium.launch(),cx=await b.newContext(o.phone?{...devices['iPhone 13'],defaultBrowserType:undefined}:{viewport:{width:1280,height:720}}),p=await cx.newPage();const er=[];p.on('pageerror',e=>er.push(e.stack.slice(0,400)));
-const open=async()=>{await p.goto('http://localhost:8771/'+(o.q||''));await p.waitForFunction(()=>typeof state!=='undefined'&&state==='title',null,{timeout:20000})};
+const open=async()=>{await p.goto('http://localhost:8771/'+(o.q||process.env.PAGE||''));await p.waitForFunction(()=>typeof state!=='undefined'&&state==='title',null,{timeout:20000})};
 const adv=async(all)=>{for(let i=0;i<40;i++){if(!await p.evaluate(()=>{if(!dlg)return false;finishType();choose(0);return true}))break;await p.waitForTimeout(30)}};
 const wd=()=>p.waitForFunction(()=>dlg,null,{timeout:9000});
 const go=async(x,y)=>{await p.evaluate(([x,y])=>startTravel(x,y),[x,y]);await p.waitForFunction(()=>!travel||dlg||CSC.fight,null,{timeout:12000});await p.waitForTimeout(250)};

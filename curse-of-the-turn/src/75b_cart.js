@@ -72,7 +72,7 @@ function cartTick(){if(!CSC.live||!cartOn()||dlg)return;const L=leader(),s=flags
   if(s===1){for(const id of['thief','thief2','thief3']){const n=cnpc(id);if(n){if(k===1||id==='thief')turnTo(n,L.x-n.x,L.y-n.y)}}
     // the other two go on emptying the cart, a step for each of yours
     const b=cnpc('thief3');if(b&&k>1){const x=k%2?18:19;if(!entAt(x,24)){turnTo(b,x-b.x,0);b.x=x}}
-    if(k===1&&!flags.stepped){flags.stepped=1;later(.35,()=>cartBark('tock','You step, and it all steps. You stop, and it stops. Except the rain.',8))}
+    if(k===1&&!flags.stepped){flags.stepped=1;later(.35,()=>cartBark('tock',BTL.on?'Mostly it all just goes. It\'s when somebody means you harm that it takes turns.':'You step, and it all steps. You stop, and it stops. Except the rain.',8))}
     if(cur.id!=='road')return;
     if(cheb(L.x,L.y,14,24)<=2||cheb(L.x,L.y,15,24)<=2){travel=null;later(.15,cartFight)}}
   else if(s===3&&flags.turnstone)cartGlass();
@@ -119,7 +119,7 @@ function cartOrder(e){const F=CSC.fight,sig='c'+F.ord.map(o=>o.k+o.id+(o.hot||''
 
 // ================= the glass, the count, the dog =================
 function cartGlass(){flags.tut=4;story([['tock','Turn-Stone. A chip of the old sundial.'],['narr','The last thing you did is moving in the glass.'],['tock','Tip it back, and you can take that one thing back. Then it goes dark until you sleep.']],
-  ()=>{tutStone();undoSnap=null;SFX.level();bigText('TURN-STONE','#9cf',(matchMedia('(pointer:coarse)').matches?'⌛ takes':'U takes')+' back your last action. One charge.');toast('NEXT',tutText(),'gold',4);renderQuestHud();hud()})}
+  ()=>{tutStone();undoSnap=null;SFX.level();bigText('TURN-STONE','#9cf',BTL.on?'In a fight, it takes one turn back. Then it sleeps until you do.':(matchMedia('(pointer:coarse)').matches?'⌛ takes':'U takes')+' back your last action. One charge.');toast('NEXT',tutText(),'gold',4);renderQuestHud();hud()})}
 function cartUndone(){flags.tut=6;for(const n of npcs)if(/^thief/.test(n.id))n.gone=1;later(.9,()=>story([['narr','You look for the hand you lost in the light. The glass shows you your boot.'],['narr','You count the people by the cart. Then you count them again.'],['you','We\'re missing one.'],['driver','That\'s a dog.'],
    ['you','Did he get on with you?'],['driver','Yes.'],['you','Then we\'re missing one.']],()=>{flags.tut=5;toast('NEXT',tutText(),'gold',4);renderQuestHud();later(.6,cartSnore)}))}
 function cartDog(){if(flags.tut!==5||!cartOn()||dlg)return;flags.tut=6;hideInfo();const d=npcs.find(n=>n.id==='cdog'),s=[[14,24],[14,25],[16,24],[16,25],[15,25],[15,23]].find(([x,y])=>!solid(x,y)&&!entAt(x,y))||freeNear(P.x,P.y)||[P.x,P.y];

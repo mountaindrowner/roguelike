@@ -21,7 +21,7 @@ const BTALL=/^(shriek|cloud|brace|rain|howl|hurl|weigh|drop|watch|again|seed|blo
 async function btSweep(m,I,o){o=o||{};const S=BTL.st;btShot({a:-43,p:26,w:460,d:460,at:[14.6,15],k:.57,s:2.6});await btWait(.2);const L=.62;later(L-.3,()=>{if(!m.dead){swing(m,-1,0,.2,5);o.go&&o.go()}});const g=await btPress(L,'def',alive()[0]);if(m.dead)return;(o.snd||SFX.slam)();shake(o.sh||7);hitstop(.08);o.fx&&o.fx();
  for(const q of alive()){if(q.bt.dodge>0){q.bt.dodge--;ftext(wx(q),wy(q)-24,'GONE','#8affff',1.1);continue}withP(q,()=>{const hp=q.hp;hurtP(m.atk*I.m*btK(g,'def')*(q.bt.guard?.5:1),m,{heavy:I.m>1.2&&g<2,ranged:1});if(hp>q.hp&&g<2&&!q.down&&o.land)o.land(q)})}await btWait(.6)}
 const btPoison=(h,n)=>{h.poison=Math.max(h.poison,n);btMark(h,'POISON','#a8e05a')};
-const btLate=(h,n,t,c)=>{h.nt+=n;btMark(h,t,c||'#ffb040')};
+const btLate=(h,n,t,c)=>{h.nt+=h.ps&&h.ps.movement==='surefoot'?n*.4:n;btMark(h,t,c||'#ffb040')};
 const btRingOut=(m,c,r)=>{const[x,y]=vfE(m);for(let i=0;i<3;i++)vfFx(.7,k=>vfRing(x,y,.5,14+((r||70)+50*i)*vfEo3(k),8*(1-k)+.5,c,1-k),{delay:i*.06})};
 Object.assign(BTDO,{
  drain:async(m,I)=>{const h=m.next.h,a=h&&h.hp;await btBlow(m,h,I);if(h&&!m.dead&&h.hp<a){const d=Math.min(m.max-m.hp,a-h.hp);if(d>0){m.hp+=d;ftext(wx(m),wy(m)-24,'+'+d,'#8affa0',1,.8)}}},

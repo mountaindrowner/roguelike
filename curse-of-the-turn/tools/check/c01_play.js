@@ -18,10 +18,15 @@ require('./cl.js')(async t=>{const p=t.p,L=[];const say=s=>{L.push(s);fs.writeFi
  // walk toward the cart
  say('== UP TO THE ROAD');await t.upTo();await drain();await shot('01_road');say('  '+await st());
  say('== THE CART');await p.evaluate(()=>startTravel(14,26));for(let i=0;i<40;i++){await p.waitForTimeout(300);await drain();if(await p.evaluate(()=>!!CSC.fight||!!dlg))break}await talk();await shot('02_fist');
+ if(await p.evaluate(()=>BTL.on)){// the new fights: attack once (taken), then wait, and the girl does the rest
+  const turn=async k=>{for(let i=0;i<200;i++){const r=await p.evaluate(()=>[!!btU.ask,!!dlg,!!BTL.st]);if(r[1]){await talk();continue}if(r[0]||!r[2]&&i>40)break;await p.waitForTimeout(90)}await p.waitForTimeout(300);await p.evaluate(k=>{btPickCmd(btU.cmds.findIndex(c=>c.k===k));if(btU.mode==='aim')btFire()},k);await p.waitForTimeout(900);await drain()};
+  await turn('atk');await shot('03_taken');await turn('wait');await shot('04_wait');for(let i=0;i<160;i++){if(await p.evaluate(()=>!!dlg))await talk();if(await p.evaluate(()=>flags.tut===3&&!cutscene&&canAct()))break;await p.waitForTimeout(100)}await drain();say('  '+await st())
+ }else{
  // try to move: taken
  await act(1,0);await p.waitForTimeout(900);await drain();await talk();await shot('03_taken');await act(0,-1);await p.waitForTimeout(900);await drain();await talk();
  // wait
  await act(0,0);await p.waitForTimeout(500);await shot('04_wait');await wd();await talk();await p.waitForFunction(()=>flags.tut===3&&!cutscene,null,{timeout:8000}).catch(()=>say('!! tut never reached 3'));await drain();say('  '+await st());
+ }
  say('== THE TURN-STONE');await p.evaluate(()=>startTravel(...CSC.chip));await wd();await talk();await shot('05_glass');await p.waitForTimeout(200);
  await p.evaluate(()=>{for(const[dx,dy]of D4){if(!solid(P.x+dx,P.y+dy)&&!npcAt(P.x+dx,P.y+dy)){lastAct=0;act(dx,dy);return}}});await p.waitForTimeout(300);await p.keyboard.press('u');await p.waitForTimeout(600);await shot('06_undone');await wd();await talk();await p.waitForFunction(()=>flags.tut===5,null,{timeout:5000}).catch(()=>say('!! tut never reached 5'));say('  '+await st());
  // a second try: the glass is dark

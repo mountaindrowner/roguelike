@@ -39,6 +39,6 @@ function btTollAfter(n){if(n==null)return;flags.tollN=n;const r=tlStackM();if(r)
 // More than the maps were first drawn with: a second kind in every wild place of the first act. They come back after a night's sleep like the rest
 const BTMORE={road:[['bat',43,13,2],['bandit',44,38,2]],grove:[['spore',5,34,1],['bat',27,36,3]],capwood:[['wolf',36,22,2],['spore',12,20,2]],toll:[['bandit',27,16,2]]};
 // those who were put down one by one but stand together fight together
-function btPeople(){if(!btNew()||btHere()||cur.wind||!cur.rows)return;const st=ms(cur.id);(BTMORE[cur.id]||[]).forEach(([k,x,y,n],i)=>{for(let j=0;j<n;j++){const id='x'+i+'_'+j;if(st.dead[id])continue;const s=freeNear(x+j,y);if(!s||cheb(s[0],s[1],P.x,P.y)<6)continue;const m=spawn(k,s[0],s[1],false);m.mid=id;m.pack='x'+i}});
+function btPeople(){if(!btNew()||btHere()||cur.wind||!cur.rows)return;const st=ms(cur.id);(cur.id==='toll'&&flags.snag_down?[]:BTMORE[cur.id]||[]).forEach(([k,x,y,n],i)=>{for(let j=0;j<n;j++){const id='x'+i+'_'+j;if(st.dead[id])continue;const s=freeNear(x+j,y);if(!s||cheb(s[0],s[1],P.x,P.y)<6)continue;const m=spawn(k,s[0],s[1],false);m.mid=id;m.pack='x'+i}});
  const L=mons.filter(m=>btIsFoe(m)&&!m.obj&&!m.boss&&!m.pack&&m.k!=='snag');let g=0;for(const m of L){if(m.pack)continue;const Q=[m];m.pack='n'+(++g);for(const q of L)if(!q.pack&&Q.length<4&&Q.some(a=>cheb(a.x,a.y,q.x,q.y)<=5)){q.pack=m.pack;Q.push(q)}}}
 {const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);if(BTL.on&&state==='play'&&cur&&!BTH.back)btPeople();return r}}

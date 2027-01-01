@@ -55,7 +55,7 @@ const FL={
   {n:'Pick the lock',h:['rogue'],r:'safe',f:o=>freeGob(o)},
   {n:'Bash it open',r:'risky',f:o=>chance(.6)?freeGob(o):(wakeAll(o,9),'CLANG! Everything nearby heard that.')}]},
  skull:{n:'Giant Skull',d:'Whatever this was, it was bigger than any dragon. Something glitters in the eye socket.',acts:[
-  {n:'Search the eye socket',r:'risky',f:o=>outcome([[.5,()=>{queuePerk('THE SKULL\'S EYE','A rare talent or better',1,P);return'Treasure!'}],[.5,()=>{rise('bat',o,3);return'A swarm of bats pours out!'}]])}]},
+  {n:'Search the eye socket',r:'risky',f:o=>outcome([[.5,()=>{queuePerk('THE SKULL\'S EYE',BTL.on?'Something old, and warm':'A rare talent or better',1,P);return'Treasure!'}],[.5,()=>{rise('bat',o,3);return'A swarm of bats pours out!'}]])}]},
  stalag:{n:'Stalagmite',d:'Drip by drip, it grows. The drips keep falling even while you think.',acts:[
   {n:'Mine it',h:['dwarf'],r:'safe',f:o=>goldO(o,rr(3,6)*floor)}]},
  ore:{n:'Ore Boulder',d:'Veins of copper and something clock-blue that hums.',acts:[
