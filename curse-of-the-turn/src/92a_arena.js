@@ -77,6 +77,8 @@ ktMore({
  // the grand view: a bay as wide as three, with the pit wheel turning in it, and firelight from the mill's own workings behind
  btwheel:{n:'Under the mill: the wheel',g:'Battle stages',big:1,flat:1,f(M,{x,z}){const g=-28,[tx,ty]=btTile(g,BTR),o=btMid(x,z,tx,ty),a=btV(o,g-33.75,BTR),b=btV(o,g+33.75,BTR),L=Math.hypot(b[0]-a[0],b[1]-a[1]),H=238;M.ref=[o[0],30,o[1]];
    const A=btV(o,g-30,BTR+66),B=btV(o,g+30,BTR+66);{const L2=Math.hypot(B[0]-A[0],B[1]-A[1]),T2=[(A[0]+B[0])/2,(A[1]+B[1])/2];b3Q(M,'bt_glow',[A[0],0,A[1]],[B[0],0,B[1]],[B[0],H,B[1]],[A[0],H,A[1]],64,64,{ref:[T2[0]*2-o[0],100,T2[1]*2-o[1]],ol:false,sh:1.5})}
+   // the sides of the hole it turns in, so no slit of nothing shows past the pillars
+   {const ax=btV(o,g,BTR+33);for(const[p,q]of[[a,A],[b,B]]){const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];b3Q(M,'bt_wall',[p[0],0,p[1]],[q[0],0,q[1]],[q[0],H,q[1]],[p[0],H,p[1]],Math.hypot(q[0]-p[0],q[1]-p[1]),H,{ref:[m[0]*2-ax[0],H/2,m[1]*2-ax[1]],ol:false,sh:.5})}}
    btWallQ(M,'bt_wall',a,b,204,H+16,o);btRib(M,btOn(a,b,0,6,o),o);
    for(let k=0;k<15;k++){const an=Math.PI*(k+.5)/15,q=btOn(a,b,.5-Math.cos(an)*.49,8,o);kbx(M,k%2?'stoneD':'stone',q[0],q[1],28,15,104+Math.sin(an)*104-9,104+Math.sin(an)*104+10)}
    for(const s of[.03,.97]){const q=btOn(a,b,s,8,o);b3Prism(M,'stone',q[0],q[1],12,12,0,108)}

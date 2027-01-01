@@ -1189,3 +1189,18 @@ What we do with it:
 - The grandest thing in the room stands where the party looks: -28 degrees.
 - A shot is a few numbers (`btShot`): which way, how steep, how wide, how near, looking at what. The lens drifts, never stands quite still, and never lands on the same angle twice.
 - The lens can now tilt (`C3.pit`). `null` is the 30 degrees everything else is drawn at.
+
+### How the fights work (1 Jan 2027)
+
+A trial only. It is off in the game (`BTL.on`), and the main game is unchanged until it is judged.
+
+- **To play it:** open the game with `?battle`, or set `window.COTT_BATTLE=1` before the script (`tools/battle_page.py <folder>` makes that page, after `tools/make_itch.py`). A card picks the job and whether Tobin and Grell come. The trial never writes to a saved game.
+- **In the cellar you walk freely.** Packs roam, notice and chase (`92d_roam.js`). Touch one and the clock hand breaks the picture into twelve. Catch a pack from behind and you go first; be caught and they do.
+- **Turn order is the main mechanic** (`92b_battle.js`). The strip on top shows who goes next. Shoves and breaks push a foe down it, and a stolen turn moves a friend up.
+- **Every foe shows its next move**, its strength and its target. A wind-up can be broken by hitting it enough.
+- **Timing ring:** press as it closes for a better blow, or a softer one on you.
+- **Weak hits climb the clock.** At twelve, the Hour can be called down (`92f_btshow.js`).
+- **Camera** (`92a_*`): behind the party while choosing, down at the actor's side for a blow, round to the party's faces for theirs, high for the Hour.
+- **Numbers** (`BTX` in `92b`): `crowd` scales foes per extra friend, `foe` scales all but bosses, `job` evens the jobs. With five bot trips each, a thinking player clears 3 to 5; a masher with friends cleared none.
+- **Checks:** `bt_fight.js`, `bt_roam.js`, `bt_trial.js` (whole trip), `bt_bot.js` (balance), `bt_time.js` (frame time), `bt_film.js` (film). Each says how to run it at the top.
+- **If it is kept:** one arena per Knot, bosses redesigned one at a time, normal walking everywhere else.

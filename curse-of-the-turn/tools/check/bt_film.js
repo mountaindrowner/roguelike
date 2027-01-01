@@ -1,0 +1,11 @@
+// a short film of a fight, frame by frame, so the moves are smooth however slow this machine is: GX=1 node bt_film.js <name> <from s> <to s> ; frames in $OUT
+const fs=require('fs'),OUT=process.env.OUT,A=+process.argv[3],B=+process.argv[4],FPS=24;fs.mkdirSync(OUT,{recursive:true});
+require('./H.js').run('film',async h=>{await h.ev(()=>{BTL.on=true;Math.random=(s=>()=>{s=s*16807%2147483647;return s/2147483647})(4711)});await h.start("",'road');
+ await h.ev(()=>{btParty('fighter',true);party[0].name='Wren';const w=btDown();WND={id:'cellar',layout:0,fl:1,boons:[],fights:0,cleared:0,wl:3,wxp:0,wnext:14,wg:{max:0,atk:0}};loadMap(windFloor(w,1),'start');dlg&&closeDlg()});await h.sleep(2500);
+ await h.ev(()=>{window.requestAnimationFrame=()=>0;$('toasts').style.display='none';for(const m of mons)if(!m.obj){m.dead=1}mons=mons.filter(m=>!m.dead);const[x,y]=[P.x,P.y];let n=0;const at=[];for(let r=2;r<6&&at.length<4;r++)for(let dx=-r;dx<=r;dx++)for(const dy of[r-Math.abs(dx),-(r-Math.abs(dx))])if(at.length<4&&inb(x+dx,y+dy)&&!solid(x+dx,y+dy)&&!entAt(x+dx,y+dy)&&!hazard(x+dx,y+dy)&&!at.some(q=>q[0]===x+dx&&q[1]===y+dy))at.push([x+dx,y+dy]);
+  ['spider','roach','spitrat','rat'].forEach((k,i)=>{if(at[i]){const m=spawn(k,at[i][0],at[i][1],false);m.pack='film';m.mid='film'+i}});
+  // he knows his part: what to press, and when
+  const S=[{k:'ab',i:0},{k:'atk'},{k:'ab',i:0},{k:'hour'}];let c=0;BTL.show=1;BTL.bot={think:1,press:()=>2};const f=btBotAsk;btBotAsk=async function(hh){btU.h=hh;btU.mode='menu';btU.ask=()=>{};await btWait(.75);const q=S[c++]||{k:'atk'};if(q.k==='hour')BTL.st.face=12;const b=await f(hh),L=btFoes();btU.ask=null;if(q.k==='hour')return q;if(q.k==='ab'&&hh.abs[q.i].cd<=0){const V=BTV[hh.abs[q.i].id];return Object.assign({},q,{m:b.m||L[0]})}return b};
+  window.STEP=dt=>{update(dt);render()}});
+ const N=Math.round((B)*FPS);let hit=0;for(let i=0;i<N;i++){const t=i/FPS;await h.ev(([t,hit,dt])=>{if(!hit&&t>.9&&canAct()){const m=mons.find(btIsFoe);btMeet(m,'step')}return STEP(dt)},[t,hit,1/FPS]);if(t>1)hit=1;for(let k=0;k<2;k++)await h.ev(()=>new Promise(r=>setTimeout(r,0)));if(t>=A)await h.p.screenshot({path:OUT+'/f'+String(i).padStart(5,'0')+'.jpg',type:'jpeg',quality:88})}
+ h.log('frames',N,JSON.stringify(await h.ev(()=>BTL.st&&({p:BTL.st.phase,hour:!!BTL.st.hour,foes:btFoes().length}))))},{max:590000});
