@@ -78,15 +78,30 @@ function c3Air(){C3.air=true;const g=ctx;if(g.airy)return;g.airy=1;let last=null
 // everything that stands: drawn straight to the screen, each at its feet, at its own scale
 // Close to the lens, trees and houses are big enough to hide the hero. Anything big that stands in front of the hero and
 // covers them is drawn as usual, then what was under the hero's spot is laid back over it, soft-edged, so you see through.
-function c3HeroSpot(){const h=state!=='title'&&typeof leader==='function'&&leader();if(!h)return null;const v=trnV(TX(h.rx),FY(h.ry)),fy=v[1],up=cur.rise?riseAt(TX(h.rx),FY(h.ry)):0,s=c3S(fy,up);if(s<=0)return null;
+function c3HeroSpot(e){const h=e||state!=='title'&&typeof leader==='function'&&leader();if(!h)return null;const v=trnV(TX(h.rx),FY(h.ry)),fy=v[1],up=cur.rise?riseAt(TX(h.rx),FY(h.ry)):0,s=c3S(fy,up);if(s<=0)return null;
   const X=c3X(v[0],fy,up),Y=c3Y(fy,up),r=Math.round(34*s);return{fy,x:X-14*s,y:Y-46*s,w:28*s,h:46*s,cx:Math.round(X),cy:Math.round(Y-22*s),r}}
 function c3Peek(H,rect,draw){const ov=rect&&rect[0]<H.x+H.w&&H.x<rect[0]+rect[2]&&rect[1]<H.y+H.h&&H.y<rect[1]+rect[3];if(!ov){draw();return}
   const x=Math.max(0,H.cx-H.r),y=Math.max(0,H.cy-H.r),w=Math.min(cw,H.cx+H.r)-x,h=Math.min(ch,H.cy+H.r)-y;if(w<=0||h<=0){draw();return}
-  if(GX.on){const l=gxGrab('peek',x,y,w,h);draw();gxSpot(l,x,y,H.cx,H.cy,H.r);return}
-  const k=c3Canvas('peek',H.r*2,H.r*2),g=k.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(ctx.canvas,x,y,w,h,0,0,w,h);
-  g.globalCompositeOperation='destination-in';const gr=g.createRadialGradient(H.cx-x,H.cy-y,H.r*.25,H.cx-x,H.cy-y,H.r);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(1,'rgba(0,0,0,0)');
+  if(GX.on){const l=gxGrab('peek'+(H.n||''),x,y,w,h);draw();gxSpot(l,x,y,H.cx,H.cy,H.r,H.a);return}
+  const k=c3Canvas('peek'+(H.n||''),H.r*2,H.r*2),g=k.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(ctx.canvas,x,y,w,h,0,0,w,h);
+  g.globalCompositeOperation='destination-in';const gr=g.createRadialGradient(H.cx-x,H.cy-y,H.r*.25,H.cx-x,H.cy-y,H.r);gr.addColorStop(0,'rgba(0,0,0,'+(H.a||.78)+')');gr.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=gr;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';draw();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(k,0,0,w,h,x,y,w,h);ctx.restore()}
-function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const H=c3HeroSpot();
+// In a dungeon the whole party is looked after, and it is a real hole: the wall or the thing in the way opens round whoever is
+// behind it, floor and all, and closes again when they step out. Only for a body that is truly covered: a kerb at the feet is not.
+const PHS={t:0};
+const PHSP=[.25,.5,.75].flatMap(k=>[-.24,0,.24].map(q=>[q,k]));
+const phsKey=d=>C3.a?d[7]:d[0];// what is in front is what is drawn later, whatever its foot says
+const phsFy=d=>{const v=C3.a?d[8]:null;return v?v[1]:d[2]!=null?d[2]:d[0]};
+function phsRect(d){const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return r&&!(b._one>1)?[r.sx,r.sy,r.sw,r.sh]:null}if(!d[4])return null;const v=C3.a?d[8]:null,A=v?d[6]:null,fy=phsFy(d),s=c3S(fy);if(s<=0)return null;return v?d[4](s,c3X(v[0],fy)-A[0]*s,c3Y(fy)-A[1]*s):d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s)}
+function phsSpots(L){const now=performance.now(),dt=Math.min(.1,(now-(PHS.at||now))/1000);PHS.at=now;const look=now-PHS.t>70;if(look)PHS.t=now;const S=[];
+  for(const e of party){if(e.down||e.rx==null)continue;const H=c3HeroSpot(e);if(!H)continue;H.key=(C3.a?trnV(TX(e.rx),FY(e.ry))[1]:FY(e.ry))+.4;
+    if(look){let on=0;for(const d of L){if(!(phsKey(d)>H.key))continue;const r=phsRect(d);if(!r||r[0]>H.cx+H.w*.24||r[0]+r[2]<H.cx-H.w*.24||r[1]>H.y+H.h*.7||r[1]+r[3]<H.y+H.h*.3)continue;const b=d[3];
+      if(b&&b.m3M&&B3.ok?PHSP.filter(([q,k])=>b3Over(b,H.cx+H.w*q,H.y+H.h*k)).length>3:phsFy(d)<H.fy+TH*9){on=1;e._phBy=b?b.kind||b.as||b.n||(b.row!=null?'wall '+b.row:b.p3||'?'):'flat';break}}e._phOn=on}
+    e._ph=Math.max(0,Math.min(1,(e._ph||0)+(e._phOn?dt*5:-dt*4)));if(e._ph>0){const k=e._ph;H.r=Math.max(2,Math.round(H.r*1.15*(1-(1-k)*(1-k))));H.a=.9*Math.min(1,k*2);S.push(H)}}
+  return S}
+function phsDraw(S,d,draw){const r=S.length?phsRect(d):null,Q=r?S.filter(H=>phsKey(d)>H.key&&r[0]<H.cx+H.r&&H.cx-H.r<r[0]+r[2]&&r[1]<H.cy+H.r&&H.cy-H.r<r[1]+r[3]):[];
+  const go=i=>{if(i>=Q.length)draw();else c3Peek(Object.assign({},Q[i],{x:-1e5,y:-1e5,w:2e5,h:2e5,n:i}),r,()=>go(i+1))};go(0)}
+function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const deep=typeof btDeepIn==='function'&&BTC.low&&party.length?phsSpots(L):null,H=deep?null:c3HeroSpot();
   // seeing the hero through something that hides them needs the standing things on a sheet of their own; that is rare, so only then
   C3.sheet=!!H&&L.some(d=>{const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0];if(!d[4]||fy<=H.fy+3)return false;const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return!!r&&r.sx<H.x+H.w&&H.x<r.sx+r.sw&&r.sy<H.y+H.h&&H.y<r.sy+r.sh}
     if(fy>=H.fy+TH*9)return false;const s=c3S(fy);if(s<=0)return false;const r=v?d[4](s,c3X(v[0],fy)-A[0]*s,c3Y(fy)-A[1]*s):d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s);return!!r&&r[0]<H.x+H.w&&H.x<r[0]+r[2]&&r[1]<H.y+H.h&&H.y<r[1]+r[3]});
@@ -96,10 +111,10 @@ function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const H=c3HeroSpo
     if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy,up)-(d[5]||96)*s>ch)continue}
     C3.vx0=-ox/s;C3.vx1=(cw-ox)/s;
     const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
-    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):b.see?b3Fade(b,H,fy):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
+    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=deep?1:b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):b.see?b3Fade(b,H,fy):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if(deep)phsDraw(deep,d,go);else if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
       if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
       c3Side(b)}
-    ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
+    ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(deep&&d[4]&&deep.length)phsDraw(deep,d,()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
     for(let i=n0;i<hits.length;i++){const h=hits[i];h.sx=h.x*s+ox;h.sy=h.y*s+oy;h.sw=h.w*s;h.sh=h.h*s}}
   C3.fgL=0;ctx.restore();if(C3.sheet){c3Pad(null);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(GX.on?GX.L.U:C3.cv.U,0,0)}ctx.setTransform(1,0,0,1,0,0);c3Air()}
 // trees right in front of the lens go dark and soft, as foreground foliage does in a photograph, so the eye passes over them

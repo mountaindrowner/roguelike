@@ -1213,11 +1213,12 @@ The user played the trial and asked for these. They hold for every Knot that is 
 - **Falling:** back to the top of the stairs he last came down, whole, with the bag he had there and the levels he has earned (`btFall`, `92g_cellar.js`).
 - **The cellar's three floors** are made by hand in `tools/cellar.py`, which writes `72c_cellar.js`: the grain store, the gear pit, the old race. Every way through is at least three tiles wide; the tool refuses a floor that breaks this.
 - **A near wall never hides his feet.** The first row of a wall stands 11 px, not 18 (`rmTall`, `90o_rooms.js`). This is for all Knots.
-- **The lens in a Knot** looks down at 38 degrees (`BTX.pit`), 30 elsewhere.
+- **The lens in a dungeon** looks down at 45 degrees while he walks (`BTX.pit`; the places are `btDeepIn`, `92g_cellar.js`: every Knot and hole, the culvert, the Seam, the foundry, the junction). 30 elsewhere, and a fight has its own.
+- **Nobody in the party is ever hidden in a dungeon.** Whatever stands in front of him or a friend (wall, truck, press, ladder) opens in a soft hole round that one body, and closes when he steps out (`phsSpots`, `90b_cam3d.js`). Check: `bt_phase.js` stands them on every part of a floor and lists who was covered.
 - **The lens in a fight keeps still while anyone chooses.** It always looks from the same side, leans a little toward whoever acts, and comes back. Only four moments may swing it: a boss's entrance, Strike Twelve, the roof coming down, a victory. No random angles.
 - **More tilt-shift in fights:** soft from the top 36% and the bottom 26%.
 - **A breath between turns** (`btCue`, `92h_btread.js`): about a second when it passes to them, three quarters when it comes back, half that within a side. The plate under the turn strip says whose turn it is, or "Cellar Spider > Wren, Bite".
-- **Who is hit is drawn on the floor:** a lit ring under the one, orange rings under the others the blow will also catch, an arrow from who to whom, and the rest of the room dimmed. Red when it is them. The two rows are named on the stone. A first tap picks; a second strikes.
+- **Who is hit is drawn on the floor:** a lit ring under the one, orange rings under the others the blow will also catch, an arrow from who to whom, and the rest of the room dimmed. Red when it is them. A first tap picks; a second strikes.
 - **The clock says why it moves:** "+1 Weak spot" flies to it, it shows 7 / 12, and the first time a short note explains it.
 - Things placed on the battle's own panel use `btHeadZ`, not `btHead`: the panel is drawn at 74% on a low screen, and on a phone held sideways every ring and tag used to sit off its target.
 - A foe's planned move and a hero's experience to the next level are both called `next`. Never clear `next` on a hero.
@@ -1247,7 +1248,7 @@ The user, after the second trial: "I think that's going to be our move in our di
 
 The user asked for an official front line and back line for both sides, and for special attacks with bars that fill slowly and a small game on use, "so you can maximize the damage".
 
-- **Two lines each** (`92o_lines.js`), named on the floor and on his plate. Blades reach only the front line while anyone stands in it. What does get to the back (arrows, spit, leaps, bats) lands a quarter softer. A blade swung from the back does half; arrows and spells lose nothing.
+- **Two lines each** (`92o_lines.js`). **Nothing is labelled** (the user: "just obvious design language"): the front is a broad lit band with a hard toothed edge toward the other side, ours gold, theirs red; the back is a slate strip in the shade with thin rings. With nobody left in front, the band moves to the back line. His portrait has a gold or a slate ring to match. Check: `bt_floor.js`. Blades reach only the front line while anyone stands in it. What does get to the back (arrows, spit, leaps, bats) lands a quarter softer. A blade swung from the back does half; arrows and spells lose nothing.
 - **Step up / Step back** is an order, and a quick one. Warrior, Thief, Grell and Fennel start in front; Archer, Mage, Tobin and the gnome behind. He remembers where he last stood.
 - **Some big blows fall on a whole line.** The line burns red while they gather, and stepping out of it is an answer. A shove throws a front man to the back.
 - **The blue bar** (`92p_specials.js`) is kept between fights and fills from good play: weak spots, good timing, breaks, guarding, being hurt. Faster in front. It comes round about once in two or three fights. It empties when spent.

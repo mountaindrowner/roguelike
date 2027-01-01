@@ -1,0 +1,6 @@
+// how steeply the lens looks down in a dungeon: node bt_pit.js <cellar|rot> <floor> <degrees,degrees,..> "x,y x,y"  ; PHONE=1, TURN=quarter turns
+const[,,K='cellar',FL='1',D='38,45',AT='']=process.argv;require('./H.js').run('pit_'+K+FL+(process.env.PHONE?'p':'')+(process.env.Q||''),async h=>{await h.ev(()=>{BTL.on=true});await h.start('',K==='rot'?'capwood':'road');
+ await h.ev(([K,f])=>{btParty('fighter',true);if(K==='rot'){holeRet={map:'capwood',x:30,y:25};loadMap(genHole(HOLES.rot,+f),'start')}else{const w=btDown();WND=btKnot('cellar',+f);btKeep();loadMap(+f>3?windKeeper(w):windFloor(w,+f),'start')}BTW.calm=1e9;dlg&&closeDlg()},[K,FL]);await h.sleep(1500);
+ for(let i=0;i<+(process.env.Q||0);i++){await h.key('e',1,900)}
+ let n=0;for(const q of AT?AT.split(' '):[null]){await h.ev(q=>{if(q){const[x,y]=q.split(',').map(Number);party.forEach((e,i)=>{const z=freeNear(x-i,y)||[x,y];e.x=e.rx=z[0];e.y=e.ry=z[1];e._g=null})}for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)seen[y][x]=1;fov();$('toasts').style.display='none'},q);
+  for(const d of D.split(',')){await h.ev(d=>{BTX.pit=d},+d);await h.sleep(700);await h.shot(n+'_'+d)}n++}},{max:80000,ctx:process.env.PHONE?{viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true}:undefined});

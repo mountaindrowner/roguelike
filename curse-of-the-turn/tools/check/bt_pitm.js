@@ -1,0 +1,4 @@
+// any map with the dungeon lens: node bt_pitm.js "map[:x,y] map" <degrees,..>
+const[,,MS='culvert',D='45']=process.argv;require('./H.js').run('pitm',async h=>{await h.ev(()=>{BTL.on=true});await h.start('','road');
+ for(const q of MS.split(' ')){const[m,at]=q.split(':');const e=await h.ev(([m,at])=>{try{party[0].hp=party[0].max;cutscene=null;dlg=null;state='play';BTDEEP.add(m);if(/^sunk/.test(m))BTDEEP.add(m);loadMap(m,at?at.split(',').map(Number):'start');cutscene=null;BTW.calm=1e9;return''}catch(e){return''+e}},[m,at]);await h.sleep(1300);await h.say([]);
+  await h.ev(()=>{for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)seen[y][x]=1;fov();$('toasts').style.display='none';$('big').style.display='none'});for(const d of D.split(',')){await h.ev(d=>{BTX.pit=d},+d);await h.sleep(600);await h.shot(m.replace('#','')+'_'+d)}h.log(m,e,await h.ev(()=>cur.id+' '+P.x+','+P.y+' cs '+cutscene+' '+Object.keys(cur.spawns).slice(0,5)))}},{max:85000});
