@@ -29,7 +29,7 @@ const btPace=h=>.7+.3*(h.move||100)/100;
   S.killed.push(m);if(m._mid)S.dead[m._mid]=m.unique?2:1;btFace12(1,'Down',m);if(wind){m.wind=null;btPip(m)}
   if(b&&at){const dmg=Math.max(2,Math.ceil(m.max/3))*b;later((dl||0)+.1,()=>{SFX.boom();shake(6);vfx.boom(m.x,m.y)});for(const q of btFoes())if(Math.abs(q.bt.r-at[0])+Math.abs(q.bt.c-at[1])===1)btBlast(q,dmg)}}}
 function btBlast(q,d){if(!q.dead)hurtMon(q,d,false,.1,{src:'boom'})}
-{const f=windXP;windXP=function(x){if(BTL.st){BTL.st.xp+=Math.round(x*2);return}return f(x)};const g=jobXP;jobXP=function(x){if(BTL.st)return;return g(x)};
+{const f=windXP;windXP=function(x){if(BTL.st){BTL.st.xp+=x;return}return f(x)};const g=jobXP;jobXP=function(x){if(BTL.st)return;return g(x)};
  const j=jobReact;jobReact=function(h,m){if(BTL.st&&h.ps&&h.ps.reaction==='counter'&&m.bt&&Math.abs(m.bt.x-h.bt.x)>2.5)return;return j(h,m)}}
 {const f=gameOver;gameOver=function(){if(BTL.st)btClose();return f.apply(this,arguments)}}
 
@@ -229,7 +229,7 @@ const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k===
 function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o.done,foes:o.foes,face:Math.min(11,(WND&&WND.face)||0),faceT:-9,pips:0,mv:[],t:0,killed:[],dead:{},xp:0,gold0:inv.gold,breaks:0,wk:0,calt:0,smoke:0,snare:0,phase:'in',res:o.foes.slice(),turns:0};
  BTL.gen=(BTL.gen||0)+1;ms(A.map).seen=1;loadMap(A.map,A.hero[0]);BTL.st=S;$('big').className='';$('big').innerHTML='';combat=true;battleKills=0;cutscene='bt';stats.battles++;targeting=null;travel=null;
  mons=[];items=[];alive().forEach((h,i)=>{const s=A.hero[party.length===1?0:i]||A.hero[3];h.bt={x:s[0],y:s[1],hx:s[0],hy:s[1],hist:[h.hp]};h.x=h.rx=s[0];h.y=h.ry=s[1];h.lx=h.ly=0;turnTo(h,1,0);h.tele=null;h.riposte=0;for(const a of h.abs)a.cd=0});for(const h of party)if(h.down){h.x=h.y=1;h.rx=h.ry=1}
- const crowd=alive().length-1;for(const m of o.foes)if(!m._pt){m._pt=1;const k=(m.boss?1:BTX.foe[0]*(WND&&WND.fl===1?.84:1))*(1+crowd*BTX.crowd[m.boss?2:0]);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.max(1,Math.round(m.atk*(m.boss?1:BTX.foe[1]*(WND&&WND.fl===1?.84:1))*(1+crowd*BTX.crowd[1])))}
+ const crowd=alive().length-1;for(const m of o.foes)if(!m._pt){m._pt=1;const k=(m.boss?1:btTune()[0])*(1+crowd*BTX.crowd[m.boss?2:0]);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.max(1,Math.round(m.atk*(m.boss?1:btTune()[1])*(1+crowd*BTX.crowd[1])))}
  S.boss=o.foes.find(m=>m.boss)||null;if(S.boss){const m=S.boss;S.res.splice(S.res.indexOf(m),1);m.bt={r:0,c:1,n:0};[m.bt.hx,m.bt.hy]=A.boss;btPut(m)}
  S.res.sort((a,b)=>(b.elite?1:0)-(a.elite?1:0));for(const m of S.res.slice())if(btSeat(m,BTBACK.has(m.k)?1:0)){S.res.splice(S.res.indexOf(m),1);btPut(m)}
  clock=clock||0;for(const h of alive())h.nt=clock+(o.first==='foe'?75:0)+Math.random()*18*(btPace(h));for(const m of btFoes()){m.nt=clock+(o.first==='hero'?95:o.first==='foe'?5:30)+Math.random()*60;btPlan(m)}

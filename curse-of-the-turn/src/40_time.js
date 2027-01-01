@@ -166,7 +166,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   jKill(m,dl);
   if(o.src==='mon')stats.ff++;
   stats.kills++;battleKills++;windKill();P.combo++;P.comboT=4;stats.maxCombo=Math.max(stats.maxCombo,P.combo);const c=P.combo;
-  const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1))*xpLvMult(m));
+  const xp=Math.round(m.xp*(BTL.st?1:Math.min(2,1+.15*(c-1)))*xpLvMult(m));
   later(dl,()=>{burst(wx(m),wy(m),m.col,26,140,240,2.2,.7);burst(wx(m),wy(m),'#fff',6,60);SFX.kill(c);shake(m.boss?12:m.elite?6:3);hitstop(m.boss?.7:m.elite?.14:.06);
     if(o.src==='mon')ftext(wx(m),wy(m)-36,'FRIENDLY FIRE!','#ff9a6a',.8,1);
     if(xp)ftext(wx(m),wy(m)-26,'+'+xp+' XP','#8ac8ff',.75,.9);if(c>=2)SFX.combo(c)});
@@ -175,7 +175,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(H.id==='dwarf'&&++P.kc>=6){P.kc=0;for(const a of P.abs)a.cd=0;later(dl+.1,()=>{ftext(wx(P),wy(P)-34,'OVERCLOCK!','#6ac8e8',1.1);SFX.tick();ring(wx(P),wy(P),'#6ac8e8',30,3)})}
   if(m.hex){let best=null,bd=99;for(const q of mons)if(!q.dead&&!q.obj&&!q.hex&&!q.ally){const d=cheb(q.x,q.y,m.x,m.y);if(d<=4&&d<bd){bd=d;best=q}}heal(4,true);
     if(best){best.hex=1;const a={x:m.x,y:m.y};later(dl+.1,()=>{bolts.push({x1:wx(a),y1:wy(a),x2:wx(best),y2:wy(best),t:0,c:'#c070ff'});ftext(wx(best),wy(best)-24,'HEX JUMPS','#c070ff',.8)})}}
-  if(P.midas||chance(.35))dropGold(m.x,m.y,rr(2,5)*floor*(m.elite?4:1)*(m.k==='mimic'?6:1),dl);
+  if(BTL.st){if(m.xp>1)dropGold(m.x,m.y,Math.max(1,Math.round(m.xp*.4)),dl)}else if(P.midas||chance(.35))dropGold(m.x,m.y,rr(2,5)*floor*(m.elite?4:1)*(m.k==='mimic'?6:1),dl);
   if(chance(.12))later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'heart',x:m.x,y:m.y})});
   if(MD[m.k].drop&&chance(MD[m.k].drop[1]))later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'mat',m:MD[m.k].drop[0],x:m.x,y:m.y})});
   if(m.elite){stats.elites++;later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'chest',x:m.x,y:m.y,small:1});bigText('CHAMPION BEATEN','#ffd23a','It dropped a chest');SFX.chest()});flags['champ_'+cur.id]=(flags['champ_'+cur.id]||0)+1}
@@ -206,7 +206,7 @@ function coinBurst(x,y,v){const n=Math.min(14,3+Math.ceil(v/4));for(let i=0;i<n;
 // experience by level: a foe below you is worth a quarter less per level (never under a tenth); one above, a little more
 // the level enemies are measured against: the Winding level while inside one, else the leader's world level
 const myLv=()=>WND&&!WND.over?WND.wl:((leader()||P).lv||1);
-function xpLvMult(m){if(!m.lv)return 1;const d=myLv()-m.lv;return d>0?Math.max(.1,1-.25*d):Math.min(1.5,1-.1*d)}
+function xpLvMult(m){if(!m.lv)return 1;const d=myLv()-m.lv;if(BTL.st)return d>0?Math.max(.4,1-.1*d):1;return d>0?Math.max(.1,1-.25*d):Math.min(1.5,1-.1*d)}
 function shareXP(x){if(!x)return;jobXP(x);for(const h of alive())withP(h,()=>gainXP(Math.round(x*P.xpMult)))}
 function gainXP(x){P.xp+=x;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.38+4);P.max+=3;P.hp=Math.min(P.max,P.hp+3);if(P.lv%2===0)P.atk++;const lv=P.lv,h=P;
   later(.25,()=>{bigText('LEVEL UP!','#ffd23a',h.name+' is now level '+lv);SFX.level();flash('#ffd23a',.2);for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#ffd23a',30+i*14,2));burst(wx(h),wy(h),'#ffd23a',44,200,80,2.2,.9)});

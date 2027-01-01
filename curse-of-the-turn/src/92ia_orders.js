@@ -17,7 +17,4 @@ function btUnwind(N,why){const S=BTL.st;if(!S||!N)return;inv.stones--;BTL.gen++;
  if(S.rocks!=null&&S.boss&&S.boss.k==='snag')btGrille();for(const p of S.pods||[])if(p.p)rwLook(p.p,p.on?p.t<=1?1:0:2);for(const e of party.concat(mons))if(e.bt){e.bt.x=e.bt.hx;e.bt.y=e.bt.hy;btTurn(e)}
  S.prev=S.now=null;SFX.undo();flash('#9fd0ff',.5);shake(5);vfDim&&vfDim(.15,.8);const[x,y]=vfT(15,15);for(let i=0;i<4;i++)vfFx(.8,k=>vfRing(x,y,.5,(230-i*30)*(1-vfEo3(k))+6,7*(1-k)+.5,[150,210,255],k),{delay:i*.05});btSay('TAKEN BACK','#9fd0ff',why||'The turn is yours again');hud();btLook('cmd',P);
  const go=()=>btLoop().catch(e=>{console.error(e);window.__err=e});later(.9,()=>{if(BTL.st===S)go()})}
-// the last friend falls with the stone still full: it is asked once, before anything else is
-{const f=gameOver;gameOver=function(){const S=BTL.st;if(!S||BTL.bot||!S.now||!(inv.stones>0))return f.apply(this,arguments);const N=S.now,no=()=>f.call(this);S.phase='ask';cutscene=null;state='play';document.body.classList.add('btask');
-  ask('The Turn-Stone',inv.stones>1?'It is warm in your hand. It holds '+inv.stones+' turns.':'It is warm in your hand. It holds one turn.',[['Take it back',()=>{document.body.classList.remove('btask');cutscene='bt';later(.1,()=>btUnwind(N,'You were never hit'))}],['Let it go',()=>{document.body.classList.remove('btask');later(.2,no)}]])}}
 {const st=document.createElement('style');st.textContent='body.btask #dlg{z-index:80!important;display:block}body.btask #btM,body.btask #btG{display:none}';document.head.appendChild(st)}

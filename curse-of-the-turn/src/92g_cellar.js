@@ -3,8 +3,8 @@
 // No boons, no Echoes, no level that is taken away at the door. He keeps what he earns, and his own level is the only one there is.
 // Falling puts him back at the top of the stairs he last came down, as he was then, with everything he has learned.
 const btKnot=(id,fl)=>({id,layout:0,fl:fl||1,boons:[],fights:0,cleared:0,wl:1,wxp:0,wnext:8,wg:{max:0,atk:0},falls:0});
-const btNextXp=n=>Math.round(n*1.38+4);
-function btLevel(x){for(const h of party){h.xp+=Math.round(x*h.xpMult);while(h.xp>=h.next){h.xp-=h.next;h.lv++;h.next=btNextXp(h.next);h.max+=3;h.hp=Math.min(h.max,h.hp+3);if(h.lv%2===0)h.atk++}}hud()}
+const btNextXp=n=>n+BTGR.more;
+// what a level is: 92l_growth.js
 // what he had in the bag when he came down these stairs
 function btKeep(){WND.bag={};for(const k in BTITEM)WND.bag[k]=inv[k]||0}
 function btLanding(w,fl){const last=fl>wFl(w);ask(last?'The last stair':'The stair down',last?'Something large is breathing down there.':'It goes on down.',[[last?'Go down to the Rat King':'Go down',()=>{for(const h of party)if(h.down){h.down=false;h.hp=1}WND.fl=fl;btKeep();thCross(()=>goMap(last?windKeeper(w):windFloor(w,fl),'start','stairs',.15),last?{t:w.keeperName,col:'#ffb8a8'}:{t:BTCEL[fl-1].n})}],['Not yet',null]])}

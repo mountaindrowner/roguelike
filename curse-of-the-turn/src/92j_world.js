@@ -4,7 +4,7 @@ const BTH={last:null,ret:null,wake:null};
 const btHold=f=>{const S=BTL.st;if(!S)return false;(S.after||(S.after=[])).push(f);return true};
 {const f=bossDown;bossDown=function(m){const a=arguments;if(BTL.st){const b=m._was||[m.x,m.y];btHold(()=>{m.x=b[0];m.y=b[1];if(m.k==='baron')mons=mons.filter(q=>q.obj);if(m.k==='snag'&&tlOn())btTollAfter(BTH.rocks);f.apply(this,a)});return}return f.apply(this,a)}}
 {const f=questTick;questTick=function(){if(BTL.st)return;return f.apply(this,arguments)}}
-{const f=shareXP;shareXP=function(x){if(BTL.st){BTL.st.xp+=Math.round(x*2);return}return f.apply(this,arguments)}}
+{const f=shareXP;shareXP=function(x){if(BTL.st){BTL.st.xp+=x;return}return f.apply(this,arguments)}}
 {const f=undo;undo=function(){if(btNew()){if(btRoam())SFX.deny();return}return f.apply(this,arguments)}}
 // ---------- where he came in, and waking there ----------
 {const f=loadMap;loadMap=function(id,at){const r=f.apply(this,arguments);if(BTL.on&&state==='play'&&cur&&!btHere()&&!(WND&&cur.wind)&&!BTH.back)BTH.last={id,at:Array.isArray(at)?at.slice():at};return r}}
@@ -16,6 +16,9 @@ const btHold=f=>{const S=BTL.st;if(!S)return false;(S.after||(S.after=[])).push(
    if(boss){loadMap(R.id,R.at);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(R.seen[y]&&R.seen[y][x])seen[y][x]=1;for(const m of S.foes.concat(S.killed)){if(m.temp)continue;const b=m._was||[m.x,m.y];m.dead=false;m.hp=m.max;m.x=m.rx=b[0];m.y=m.ry=b[1];m.obj=m._ob||0;m._g=null;m.awake=false;m.burn=m.poison=m.open=m.stun=m.root=m.frozen=0}mons=R.mons.filter(m=>!m.temp&&(!m.dead));for(const m of S.foes)if(!m.temp&&!mons.includes(m))mons.push(m);items=R.items;BTW.map=null;BTW.packs={};BTW.calm=T+2;BTH.last=BTH.last||{id:R.id,at:R.at};const b=mons.find(m=>m===boss);if(b)b._in=T;fov();hud();
     later(.9,()=>ask(boss.n,'The hour lets you go. It is just before.',[['Fight again',()=>later(.15,()=>btBossGo(b))],['Not yet',()=>{BTW.calm=T+3;if(b)b._off=1}]]));return}
    clock+=6000;nextTick=clock+100;const L=BTH.last||{id:'town',at:'start'};loadMap(L.id,L.at);later(.9,()=>bigText('THE HOUR LETS YOU GO','#b8b8c8','An hour gone. What you learned, you keep.'))}}}
+// the last friend falls with the stone still full: it is asked once, before anything else is
+{const f=gameOver;gameOver=function(){const S=BTL.st;if(!S||BTL.bot||!S.now||!(inv.stones>0))return f.apply(this,arguments);const N=S.now,no=()=>f.call(this);S.phase='ask';cutscene=null;state='play';document.body.classList.add('btask');
+  ask('The Turn-Stone',inv.stones>1?'It is warm in your hand. It holds '+inv.stones+' turns.':'It is warm in your hand. It holds one turn.',[['Take it back',()=>{document.body.classList.remove('btask');cutscene='bt';later(.1,()=>btUnwind(N,'You were never hit'))}],['Let it go',()=>{document.body.classList.remove('btask');later(.2,no)}]])}}
 // ---------- the ones with names ----------
 // They do not wander or hunt. He comes near, they say their piece, and then it is up to him to walk the last of it
 const BTNEAR={baron:7,rotmother:6};

@@ -145,7 +145,7 @@ function qualStep(e){const ox=e._qx,oy=e._qy,t=ter[e.y]&&ter[e.y][e.x];if(!vis[e
   if(t==='grass'){pressT[e.y][e.x]=T;const c=B.biome==='shroom'?['#6a5a9a','#4a3a6a']:['#5e9a3e','#3a6a2a'];for(let i=0;i<4;i++)life.push({k:'bit',x:TX(e.x)+(fr()-.5)*14,y:FY(e.y)-1,z:3+fr()*4,vx:(fr()-.5)*34,vz:22+fr()*26,t:0,life:1.2,c:c[i%2]})}
   if(inb(ox,oy)&&!map[oy][ox]&&!cur.indoor){const sf=surfAt(ox,oy);if(sf==='dirt'||sf==='snow'){const dx=e.x-ox,dy=e.y-oy,px=TX(ox),py=FY(oy)-3,c=sf==='snow'?'rgba(110,130,160,.5)':'rgba(40,24,12,.28)';
     life.push({k:'pr',x:px+(dy?-2:0),y:py+(dx?-1:0),t:0,life:16,c},{k:'pr',x:px+(dy?2:0)+dx*3,y:py+(dx?1:0)+dy*3,t:0,life:16,c})}}}
-function grassPress(x,y){if(entAt(x,y))return 1;return pressT?Math.max(0,1-(T-pressT[y][x])/1.1):0}
+function grassPress(x,y){if(entAt(x,y))return 1;return pressT&&pressT[y]?Math.max(0,1-(T-pressT[y][x])/1.1):0}
 function drawLifeShadows(){for(const l of life)if(l.k==='pr'){ctx.globalAlpha=Math.min(1,(l.life-l.t)/4);ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y),2,1);ctx.globalAlpha=1}
   else if(l.k==='ring'){const p=l.t/l.life,r=2+p*9;ctx.globalAlpha=(1-p)*.5;ctx.strokeStyle='#cfeaff';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r,r*.45,0,0,6.283);ctx.stroke();if(p<.5){ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r*.5,r*.22,0,0,6.283);ctx.stroke()}ctx.globalAlpha=1}
   else if(l.k==='bird'){ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(Math.round(l.x)-2,Math.round(l.y),5,1)}else if(l.k==='bf'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(Math.round(l.x)-1,Math.round(l.y),3,1)}}

@@ -1,0 +1,3 @@
+// how much experience there is to be had in each place of Act I, everything beaten once
+require('./H.js').run('supply',async h=>{const out={};for(const M of['road','grove','capwood','toll','keep']){await h.start("flags.hedge=1",M,'start');await h.sleep(200);out[M]=await h.ev(()=>{let x=0;const P_={};for(const m of mons)if(!m.ally&&!m.obj){x+=m.xp;(P_[m.pack||m.k]=P_[m.pack||m.k]||[]).push(m.k+(m.elite?'+':''))}return x+' :: '+Object.values(P_).map(l=>l.join('+')).join(' | ')})}
+ out.cellar=await h.ev(()=>{let x=0;for(const L of BTCEL)for(const p of L.packs)for(const[k,,,e]of p)x+=(MD[k].xp||0)*(e?3:1);return x+' + king '+MD.ratking.xp});for(const k in out)console.log(k,out[k])},{max:60000});

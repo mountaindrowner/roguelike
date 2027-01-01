@@ -69,9 +69,9 @@ function btMeet(m,how,all){if(BTW.meet||!btRoam()||BTL.st)return;BTW.meet=1;BTW.
 function btBack2(o,keep,at,foes){const land=()=>{ms(keep.id).btTrim=1;for(const id in o.S.dead)ms(keep.id).dead[id]=o.S.dead[id];const nw=cutscene;loadMap(keep.id,at);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(keep.seen[y]&&keep.seen[y][x])seen[y][x]=1;
   mons=keep.mons.filter(m=>!m.dead&&!m.temp);items=keep.items;for(const it of o.items){const s=freeNear(at[0],at[1])||at;let q=s;for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[2,0],[-2,0]])if(inb(s[0]+a,s[1]+b)&&!solid(s[0]+a,s[1]+b)&&!itemAt(s[0]+a,s[1]+b)){q=[s[0]+a,s[1]+b];break}it.x=q[0];it.y=q[1];items.push(it)}
   for(const m of foes)if(!m.dead){const b=m._was;if(b){m.x=m.rx=b[0];m.y=m.ry=b[1]}m.awake=false;m.obj=m._ob||0;m._g=null;m.open=0;m.burn=m.poison=0}for(const h of party)h._g=null;BTW.map=cur;BTW.packs={};btPacks();if(o.r==='fled'){const p=BTW.packs[keep.pk];if(p){p.mode='daze';p.t=5}}BTW.calm=T+(o.r==='fled'?3:1.2);cutscene=null;combat=false;fov();hud();
-  battleKills=o.kills;if(o.r==='won'){if(o.S.xp){btLevel(o.S.xp);jobXP(o.S.xp)}if(cur.onBattleEnd)cur.onBattleEnd();questTick()}};
+  battleKills=o.kills;if(o.r==='won'){if(o.S.xp){btLevel(o.S.xp);jobXP(o.S.xp*2)}if(cur.onBattleEnd)cur.onBattleEnd();questTick()}};
  cutscene='bt';btWipe(land)}
-{const f=btStage;btStage=function(o){for(const m of o.foes){m._was=[m.x,m.y];m._ob=m.obj}return f(o)}}
+{const f=btStage;btStage=function(o){BTH.area=WND&&!WND.over?WND.id+'#'+WND.fl:o.area||cur.id;for(const m of o.foes){m._was=[m.x,m.y];m._ob=m.obj}return f(o)}}
 
 // ---------- the big one: the clock strikes, and the picture breaks into its twelve hours ----------
 const BTZ={t:-1,c:null,p:null,x:0,y:0,k:null,dur:1.5};

@@ -1616,7 +1616,7 @@ function pxFrame(e,id){const C=pxGet(id);if(!C)return null;
     if(e._wa){const f=C[e._wa.k]&&show(C[e._wa.k],Math.floor((T-e._wa.t0)*8),true);if(f)return f;e._wa=null;e._wq=T+4+Math.random()*5;e._ip=T}}
   const n=(C.idle[w]||C.idle[d]||C.idle.se).length;return show(C.idle,Math.floor((T-(e._ip||0))*(n>4?7:3)+(e._ip?0:(e.ph||0)*3)))}
 // the player's hero wears his main job's outfit, and the plain shirt he woke in when he has no armour on
-const pxHero=h=>{if(h.bear>0)return pxGet('bear')?'bear':null;if(typeof HD!=='function')return null;const s=hdOf(h).spr;
+const pxHero=h=>{if(h.cid==='girl')return pxGet('cartgirl')?'cartgirl':null;if(h.bear>0)return pxGet('bear')?'bear':null;if(typeof HD!=='function')return null;const s=hdOf(h).spr;
   if(isMe(h)&&(h.rags||!h.gear||!h.gear.armor)&&pxGet('fighter_rags'))return'fighter_rags';return h.rags&&pxGet(s+'_rags')?s+'_rags':s};
 const pxMon=m=>PX_MON[m.k]||(typeof MD!=='undefined'&&MD[m.k]&&MD[m.k].spr)||m.k;
 // the hero's job looks have no old drawn sprite: they borrow the Fighter's until their painted frames load
@@ -2226,7 +2226,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   jKill(m,dl);
   if(o.src==='mon')stats.ff++;
   stats.kills++;battleKills++;windKill();P.combo++;P.comboT=4;stats.maxCombo=Math.max(stats.maxCombo,P.combo);const c=P.combo;
-  const xp=Math.round(m.xp*Math.min(2,1+.15*(c-1))*xpLvMult(m));
+  const xp=Math.round(m.xp*(BTL.st?1:Math.min(2,1+.15*(c-1)))*xpLvMult(m));
   later(dl,()=>{burst(wx(m),wy(m),m.col,26,140,240,2.2,.7);burst(wx(m),wy(m),'#fff',6,60);SFX.kill(c);shake(m.boss?12:m.elite?6:3);hitstop(m.boss?.7:m.elite?.14:.06);
     if(o.src==='mon')ftext(wx(m),wy(m)-36,'FRIENDLY FIRE!','#ff9a6a',.8,1);
     if(xp)ftext(wx(m),wy(m)-26,'+'+xp+' XP','#8ac8ff',.75,.9);if(c>=2)SFX.combo(c)});
@@ -2235,7 +2235,7 @@ function killMon(m,dl,o={}){m.dead=true;mons=mons.filter(q=>q!==m);if(dl>0)dying
   if(H.id==='dwarf'&&++P.kc>=6){P.kc=0;for(const a of P.abs)a.cd=0;later(dl+.1,()=>{ftext(wx(P),wy(P)-34,'OVERCLOCK!','#6ac8e8',1.1);SFX.tick();ring(wx(P),wy(P),'#6ac8e8',30,3)})}
   if(m.hex){let best=null,bd=99;for(const q of mons)if(!q.dead&&!q.obj&&!q.hex&&!q.ally){const d=cheb(q.x,q.y,m.x,m.y);if(d<=4&&d<bd){bd=d;best=q}}heal(4,true);
     if(best){best.hex=1;const a={x:m.x,y:m.y};later(dl+.1,()=>{bolts.push({x1:wx(a),y1:wy(a),x2:wx(best),y2:wy(best),t:0,c:'#c070ff'});ftext(wx(best),wy(best)-24,'HEX JUMPS','#c070ff',.8)})}}
-  if(P.midas||chance(.35))dropGold(m.x,m.y,rr(2,5)*floor*(m.elite?4:1)*(m.k==='mimic'?6:1),dl);
+  if(BTL.st){if(m.xp>1)dropGold(m.x,m.y,Math.max(1,Math.round(m.xp*.4)),dl)}else if(P.midas||chance(.35))dropGold(m.x,m.y,rr(2,5)*floor*(m.elite?4:1)*(m.k==='mimic'?6:1),dl);
   if(chance(.12))later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'heart',x:m.x,y:m.y})});
   if(MD[m.k].drop&&chance(MD[m.k].drop[1]))later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'mat',m:MD[m.k].drop[0],x:m.x,y:m.y})});
   if(m.elite){stats.elites++;later(dl,()=>{if(!itemAt(m.x,m.y))items.push({k:'chest',x:m.x,y:m.y,small:1});bigText('CHAMPION BEATEN','#ffd23a','It dropped a chest');SFX.chest()});flags['champ_'+cur.id]=(flags['champ_'+cur.id]||0)+1}
@@ -2266,7 +2266,7 @@ function coinBurst(x,y,v){const n=Math.min(14,3+Math.ceil(v/4));for(let i=0;i<n;
 // experience by level: a foe below you is worth a quarter less per level (never under a tenth); one above, a little more
 // the level enemies are measured against: the Winding level while inside one, else the leader's world level
 const myLv=()=>WND&&!WND.over?WND.wl:((leader()||P).lv||1);
-function xpLvMult(m){if(!m.lv)return 1;const d=myLv()-m.lv;return d>0?Math.max(.1,1-.25*d):Math.min(1.5,1-.1*d)}
+function xpLvMult(m){if(!m.lv)return 1;const d=myLv()-m.lv;if(BTL.st)return d>0?Math.max(.4,1-.1*d):1;return d>0?Math.max(.1,1-.25*d):Math.min(1.5,1-.1*d)}
 function shareXP(x){if(!x)return;jobXP(x);for(const h of alive())withP(h,()=>gainXP(Math.round(x*P.xpMult)))}
 function gainXP(x){P.xp+=x;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(P.next*1.38+4);P.max+=3;P.hp=Math.min(P.max,P.hp+3);if(P.lv%2===0)P.atk++;const lv=P.lv,h=P;
   later(.25,()=>{bigText('LEVEL UP!','#ffd23a',h.name+' is now level '+lv);SFX.level();flash('#ffd23a',.2);for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#ffd23a',30+i*14,2));burst(wx(h),wy(h),'#ffd23a',44,200,80,2.2,.9)});
@@ -4703,7 +4703,7 @@ function qualStep(e){const ox=e._qx,oy=e._qy,t=ter[e.y]&&ter[e.y][e.x];if(!vis[e
   if(t==='grass'){pressT[e.y][e.x]=T;const c=B.biome==='shroom'?['#6a5a9a','#4a3a6a']:['#5e9a3e','#3a6a2a'];for(let i=0;i<4;i++)life.push({k:'bit',x:TX(e.x)+(fr()-.5)*14,y:FY(e.y)-1,z:3+fr()*4,vx:(fr()-.5)*34,vz:22+fr()*26,t:0,life:1.2,c:c[i%2]})}
   if(inb(ox,oy)&&!map[oy][ox]&&!cur.indoor){const sf=surfAt(ox,oy);if(sf==='dirt'||sf==='snow'){const dx=e.x-ox,dy=e.y-oy,px=TX(ox),py=FY(oy)-3,c=sf==='snow'?'rgba(110,130,160,.5)':'rgba(40,24,12,.28)';
     life.push({k:'pr',x:px+(dy?-2:0),y:py+(dx?-1:0),t:0,life:16,c},{k:'pr',x:px+(dy?2:0)+dx*3,y:py+(dx?1:0)+dy*3,t:0,life:16,c})}}}
-function grassPress(x,y){if(entAt(x,y))return 1;return pressT?Math.max(0,1-(T-pressT[y][x])/1.1):0}
+function grassPress(x,y){if(entAt(x,y))return 1;return pressT&&pressT[y]?Math.max(0,1-(T-pressT[y][x])/1.1):0}
 function drawLifeShadows(){for(const l of life)if(l.k==='pr'){ctx.globalAlpha=Math.min(1,(l.life-l.t)/4);ctx.fillStyle=l.c;ctx.fillRect(Math.round(l.x),Math.round(l.y),2,1);ctx.globalAlpha=1}
   else if(l.k==='ring'){const p=l.t/l.life,r=2+p*9;ctx.globalAlpha=(1-p)*.5;ctx.strokeStyle='#cfeaff';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r,r*.45,0,0,6.283);ctx.stroke();if(p<.5){ctx.beginPath();ctx.ellipse(l.x+.5,l.y+.5,r*.5,r*.22,0,0,6.283);ctx.stroke()}ctx.globalAlpha=1}
   else if(l.k==='bird'){ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(Math.round(l.x)-2,Math.round(l.y),5,1)}else if(l.k==='bf'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(Math.round(l.x)-1,Math.round(l.y),3,1)}}
@@ -18097,7 +18097,7 @@ const btPace=h=>.7+.3*(h.move||100)/100;
   S.killed.push(m);if(m._mid)S.dead[m._mid]=m.unique?2:1;btFace12(1,'Down',m);if(wind){m.wind=null;btPip(m)}
   if(b&&at){const dmg=Math.max(2,Math.ceil(m.max/3))*b;later((dl||0)+.1,()=>{SFX.boom();shake(6);vfx.boom(m.x,m.y)});for(const q of btFoes())if(Math.abs(q.bt.r-at[0])+Math.abs(q.bt.c-at[1])===1)btBlast(q,dmg)}}}
 function btBlast(q,d){if(!q.dead)hurtMon(q,d,false,.1,{src:'boom'})}
-{const f=windXP;windXP=function(x){if(BTL.st){BTL.st.xp+=Math.round(x*2);return}return f(x)};const g=jobXP;jobXP=function(x){if(BTL.st)return;return g(x)};
+{const f=windXP;windXP=function(x){if(BTL.st){BTL.st.xp+=x;return}return f(x)};const g=jobXP;jobXP=function(x){if(BTL.st)return;return g(x)};
  const j=jobReact;jobReact=function(h,m){if(BTL.st&&h.ps&&h.ps.reaction==='counter'&&m.bt&&Math.abs(m.bt.x-h.bt.x)>2.5)return;return j(h,m)}}
 {const f=gameOver;gameOver=function(){if(BTL.st)btClose();return f.apply(this,arguments)}}
 
@@ -18297,7 +18297,7 @@ const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k===
 function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o.done,foes:o.foes,face:Math.min(11,(WND&&WND.face)||0),faceT:-9,pips:0,mv:[],t:0,killed:[],dead:{},xp:0,gold0:inv.gold,breaks:0,wk:0,calt:0,smoke:0,snare:0,phase:'in',res:o.foes.slice(),turns:0};
  BTL.gen=(BTL.gen||0)+1;ms(A.map).seen=1;loadMap(A.map,A.hero[0]);BTL.st=S;$('big').className='';$('big').innerHTML='';combat=true;battleKills=0;cutscene='bt';stats.battles++;targeting=null;travel=null;
  mons=[];items=[];alive().forEach((h,i)=>{const s=A.hero[party.length===1?0:i]||A.hero[3];h.bt={x:s[0],y:s[1],hx:s[0],hy:s[1],hist:[h.hp]};h.x=h.rx=s[0];h.y=h.ry=s[1];h.lx=h.ly=0;turnTo(h,1,0);h.tele=null;h.riposte=0;for(const a of h.abs)a.cd=0});for(const h of party)if(h.down){h.x=h.y=1;h.rx=h.ry=1}
- const crowd=alive().length-1;for(const m of o.foes)if(!m._pt){m._pt=1;const k=(m.boss?1:BTX.foe[0]*(WND&&WND.fl===1?.84:1))*(1+crowd*BTX.crowd[m.boss?2:0]);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.max(1,Math.round(m.atk*(m.boss?1:BTX.foe[1]*(WND&&WND.fl===1?.84:1))*(1+crowd*BTX.crowd[1])))}
+ const crowd=alive().length-1;for(const m of o.foes)if(!m._pt){m._pt=1;const k=(m.boss?1:btTune()[0])*(1+crowd*BTX.crowd[m.boss?2:0]);m.hp=Math.round(m.hp*k);m.max=Math.round(m.max*k);m.atk=Math.max(1,Math.round(m.atk*(m.boss?1:btTune()[1])*(1+crowd*BTX.crowd[1])))}
  S.boss=o.foes.find(m=>m.boss)||null;if(S.boss){const m=S.boss;S.res.splice(S.res.indexOf(m),1);m.bt={r:0,c:1,n:0};[m.bt.hx,m.bt.hy]=A.boss;btPut(m)}
  S.res.sort((a,b)=>(b.elite?1:0)-(a.elite?1:0));for(const m of S.res.slice())if(btSeat(m,BTBACK.has(m.k)?1:0)){S.res.splice(S.res.indexOf(m),1);btPut(m)}
  clock=clock||0;for(const h of alive())h.nt=clock+(o.first==='foe'?75:0)+Math.random()*18*(btPace(h));for(const m of btFoes()){m.nt=clock+(o.first==='hero'?95:o.first==='foe'?5:30)+Math.random()*60;btPlan(m)}
@@ -18424,7 +18424,7 @@ BTL.ui={
  close(){btU.ask=null;btU.mode='';btU.tags.forEach(t=>t.el.remove());btU.tags.clear();const m=$('btM');if(m)m.classList.add('off')},
  ask(h){return new Promise(r=>{btU.ask=r;btU.h=h;btU.mode='menu';btU.pip=0;btU.tg=null;btMenu(h,1)})},
  won:btWonUi};
-const btPort=(e,k)=>{const im=e.hero?hsprOf(e):monImg(e);k.width=k.height=48;const g=k.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,48,48);let i=Array.isArray(im)?im[0]:im;if(!i)return;if(i.port){const p=i.port,s=52/Math.max(p.width,p.height);g.drawImage(p,24-p.width*s/2,26-p.height*s/2,p.width*s,p.height*s);return}const s=Math.min(e.hero?1.7:1.5,56/Math.max(i.width*.8,20)),w=i.width*s,h=i.height*s;g.drawImage(i,24-w/2,e.hero?3:Math.max(-6,30-h/2),w,h)};
+const btPort=(e,k)=>{const im=e.cid==='girl'?npcSpeak('girl').img():e.hero?hsprOf(e):monImg(e);k.width=k.height=48;const g=k.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,48,48);let i=Array.isArray(im)?im[0]:im;if(!i)return;if(i.port){const p=i.port,s=52/Math.max(p.width,p.height);g.drawImage(p,24-p.width*s/2,26-p.height*s/2,p.width*s,p.height*s);return}const s=Math.min(e.hero?1.7:1.5,56/Math.max(i.width*.8,20)),w=i.width*s,h=i.height*s;g.drawImage(i,24-w/2,e.hero?3:Math.max(-6,30-h/2),w,h)};
 // ---------- orders ----------
 function btCmds(h){const S=BTL.st,L=[];if(S.face>=12)L.push({k:'hour',n:'Strike Twelve',cls:'hr',ic:'🕛',d:'Stops time and brings twelve strokes down on every one of them. Breaks whatever they were about to do.'});
  L.push({k:'atk',n:'Attack',ic:{sword:'⚔',dagger:'🗡',bow:'🏹',staff:'🔮'}[wpnOf(h)]||'⚔',V:BTV.atk,d:wpnRanged(h)?'Anyone, in either row.':'Whoever is in the front row.',t:btAtkT(h)});
@@ -18457,10 +18457,10 @@ function btMove(dx,dy){if(!btU.ask)return;if(btU.mode==='aim'){const L=btU.tgs;i
 function btOk(){if(btTap())return;if($('btV').classList.contains('on')){btU.vic&&btU.vic();return}if(!btU.ask)return;if(btU.mode==='aim')btFire();else btPickCmd(btU.sel)}
 function btWire(e){e.addEventListener('pointerdown',ev=>{const b=ev.target.closest('#btM button');if(b){ev.preventDefault();ev.stopPropagation();const i=+b.dataset.i;if(btU.mode==='aim'){btU.mode=btU.was;btU.tg=null}btPickCmd(i)}});e.addEventListener('pointerover',ev=>{const b=ev.target.closest&&ev.target.closest('#btM button');if(b&&ev.pointerType==='mouse'&&btU.mode!=='aim'){btU.sel=+b.dataset.i;btSelUi()}});$('btV').addEventListener('pointerdown',ev=>{ev.stopPropagation();btU.vic&&btU.vic()})}
 const BTKEY={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
-window.addEventListener('keydown',e=>{if(!BTL.st||modal)return;const k=e.key.length===1?e.key.toLowerCase():e.key;e.stopImmediatePropagation();if(/^F\d|^Tab$/.test(k)||e.ctrlKey||e.metaKey)return;e.preventDefault();if(e.repeat&&!BTKEY[k])return;audio();
+window.addEventListener('keydown',e=>{if(!BTL.st||modal||dlg)return;const k=e.key.length===1?e.key.toLowerCase():e.key;e.stopImmediatePropagation();if(/^F\d|^Tab$/.test(k)||e.ctrlKey||e.metaKey)return;e.preventDefault();if(e.repeat&&!BTKEY[k])return;audio();
  if(BTKEY[k])btMove(...BTKEY[k]);else if(k==='Enter'||k===' '||k==='z')btOk();else if(k==='Escape'||k==='Backspace'||k==='x')btBack();else if(k==='q'&&btU.ask){const i=btU.cmds.findIndex(c=>c.k==='pip');if(i>=0)btPickCmd(i)}else if(/^[1-9]$/.test(k)&&btU.ask){const i=+k-1;if(btU.cmds[i]){if(btU.mode==='aim'){btU.mode=btU.was;btU.tg=null}btPickCmd(i)}}},true);
 // a tap on the picture: the ring first, then whoever is under it
-window.addEventListener('pointerdown',e=>{if(!BTL.st||modal||e.target.closest&&e.target.closest('#btM,#btV'))return;e.stopImmediatePropagation();e.preventDefault();audio();if(btTap()||!btU.ask)return;
+window.addEventListener('pointerdown',e=>{if(!BTL.st||modal||dlg||e.target.closest&&e.target.closest('#btM,#btV'))return;e.stopImmediatePropagation();e.preventDefault();audio();if(btTap()||!btU.ask)return;
  let b=null,bd=80;for(const m of(btU.mode==='aim'?btU.tgs:btFoes())){const q=btHead(m,.5),d=Math.hypot(q[0]-e.clientX,(q[1]-e.clientY)*.8);if(d<bd){bd=d;b=m}}
  if(btU.mode==='aim'){if(!b)btBack();else if(e.pointerType==='mouse'||b===btU.tg){btAim(b);btFire()}else{btAim(b);SFX.tick()}}else if(b&&btReach(btU.h,b,BTV.atk)){const i=btU.cmds.findIndex(c=>c.k==='atk');btU.sel=i;btPickCmd(i);btAim(b)}},true);
 window.addEventListener('pointermove',e=>{if(!BTL.st||btU.mode!=='aim'||e.pointerType!=='mouse')return;let b=null,bd=60;for(const m of btU.tgs){const q=btHead(m,.5),d=Math.hypot(q[0]-e.clientX,(q[1]-e.clientY)*.7);if(d<bd){bd=d;b=m}}if(b&&b!==btU.tg){btAim(b);SFX.tick()}},true);
@@ -18494,8 +18494,8 @@ function btUiFrame(){const S=BTL.st,U=$('bt');if(!S||!U||BTL.bot&&!BTL.show)retu
  if(S.say&&S.say!==btU.said){btU.said=S.say;const e=$('btS');e.className='';void e.offsetWidth;e.innerHTML=btEsc(S.say.t)+(S.say.sub?'<small>'+btEsc(S.say.sub)+'</small>':'');e.style.color=S.say.c;e.className='go'+(S.say.big?' big':'')}}
 C6.fr.push(btUiFrame);
 // ---------- it is over ----------
-function btWonUi(S){return new Promise(res=>{const v=$('btV'),h=leader(),lv=h.lv,need=h.next,w0=h.xp;let a=w0+Math.round(S.xp*h.xpMult),l=lv,n=need,up=0,atk=0;while(a>=n){a-=n;l++;up++;if(l%2===0)atk++;n=btNextXp(n)}
- const gain='<small>+'+up*3+' health'+(atk?', +'+atk+' attack':'')+'</small>';
+function btWonUi(S){return new Promise(res=>{const v=$('btV'),h=leader(),lv=h.lv,need=h.next,w0=h.xp;let a=w0+Math.round(S.xp*h.xpMult),l=lv,n=need,up=0,atk=0;while(a>=n){a-=n;l++;up++;atk+=BTGR.atk;n=btNextXp(n)}
+ const gain='<small>+'+up*BTGR.hp+' health'+(atk?', +'+atk+' attack':'')+'</small>';
  v.innerHTML='<h1>Victory</h1><div class="w fr"><p>Experience <b>+'+S.xp+'</b></p><div class="xb"><i style="width:'+w0/need*100+'%"></i></div>'+(up?'<div class="up"></div>':'')+(S.gold?'<p>Gold <b>+'+S.gold+'</b></p>':'')+(S.breaks?'<p>Turns taken <b>'+S.breaks+'</b></p>':'')+'</div>';v.classList.add('on');const bar=v.querySelector('.xb i'),u=v.querySelector('.up');let t0=T,done=0,fin=0,k=0;
  const end=()=>{if(fin)return;fin=1;v.classList.remove('on');btU.vic=null;res()};btU.vic=()=>{if(T-t0<.6)return;if(!done){done=1;bar.style.transition='none';bar.style.width=a/n*100+'%';if(u)u.innerHTML='Level '+l+gain;return}end()};
  const step=()=>{if(fin||done||BTL.st!==S)return;if(k<up){bar.style.transition='width .45s';bar.style.width='100%';later(.5,()=>{if(fin||done)return;k++;SFX.level&&SFX.level();flash('#ffd877',.15);u.innerHTML='Level '+(lv+k)+(k===up?gain:'');bar.style.transition='none';bar.style.width='0%';later(.1,step)})}else{bar.style.transition='width .5s';bar.style.width=a/n*100+'%';later(.5,()=>{done=1})}};later(.8,step);later(4.6+up*.6,end)})}
@@ -18571,9 +18571,9 @@ function btMeet(m,how,all){if(BTW.meet||!btRoam()||BTL.st)return;BTW.meet=1;BTW.
 function btBack2(o,keep,at,foes){const land=()=>{ms(keep.id).btTrim=1;for(const id in o.S.dead)ms(keep.id).dead[id]=o.S.dead[id];const nw=cutscene;loadMap(keep.id,at);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(keep.seen[y]&&keep.seen[y][x])seen[y][x]=1;
   mons=keep.mons.filter(m=>!m.dead&&!m.temp);items=keep.items;for(const it of o.items){const s=freeNear(at[0],at[1])||at;let q=s;for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[2,0],[-2,0]])if(inb(s[0]+a,s[1]+b)&&!solid(s[0]+a,s[1]+b)&&!itemAt(s[0]+a,s[1]+b)){q=[s[0]+a,s[1]+b];break}it.x=q[0];it.y=q[1];items.push(it)}
   for(const m of foes)if(!m.dead){const b=m._was;if(b){m.x=m.rx=b[0];m.y=m.ry=b[1]}m.awake=false;m.obj=m._ob||0;m._g=null;m.open=0;m.burn=m.poison=0}for(const h of party)h._g=null;BTW.map=cur;BTW.packs={};btPacks();if(o.r==='fled'){const p=BTW.packs[keep.pk];if(p){p.mode='daze';p.t=5}}BTW.calm=T+(o.r==='fled'?3:1.2);cutscene=null;combat=false;fov();hud();
-  battleKills=o.kills;if(o.r==='won'){if(o.S.xp){btLevel(o.S.xp);jobXP(o.S.xp)}if(cur.onBattleEnd)cur.onBattleEnd();questTick()}};
+  battleKills=o.kills;if(o.r==='won'){if(o.S.xp){btLevel(o.S.xp);jobXP(o.S.xp*2)}if(cur.onBattleEnd)cur.onBattleEnd();questTick()}};
  cutscene='bt';btWipe(land)}
-{const f=btStage;btStage=function(o){for(const m of o.foes){m._was=[m.x,m.y];m._ob=m.obj}return f(o)}}
+{const f=btStage;btStage=function(o){BTH.area=WND&&!WND.over?WND.id+'#'+WND.fl:o.area||cur.id;for(const m of o.foes){m._was=[m.x,m.y];m._ob=m.obj}return f(o)}}
 
 // ---------- the big one: the clock strikes, and the picture breaks into its twelve hours ----------
 const BTZ={t:-1,c:null,p:null,x:0,y:0,k:null,dur:1.5};
@@ -18676,8 +18676,8 @@ C6.ov.push(()=>{const S=BTL.st,H=S&&S.hour;if(!H||!btHere())return;const X=btCX(
 // No boons, no Echoes, no level that is taken away at the door. He keeps what he earns, and his own level is the only one there is.
 // Falling puts him back at the top of the stairs he last came down, as he was then, with everything he has learned.
 const btKnot=(id,fl)=>({id,layout:0,fl:fl||1,boons:[],fights:0,cleared:0,wl:1,wxp:0,wnext:8,wg:{max:0,atk:0},falls:0});
-const btNextXp=n=>Math.round(n*1.38+4);
-function btLevel(x){for(const h of party){h.xp+=Math.round(x*h.xpMult);while(h.xp>=h.next){h.xp-=h.next;h.lv++;h.next=btNextXp(h.next);h.max+=3;h.hp=Math.min(h.max,h.hp+3);if(h.lv%2===0)h.atk++}}hud()}
+const btNextXp=n=>n+BTGR.more;
+// what a level is: 92l_growth.js
 // what he had in the bag when he came down these stairs
 function btKeep(){WND.bag={};for(const k in BTITEM)WND.bag[k]=inv[k]||0}
 function btLanding(w,fl){const last=fl>wFl(w);ask(last?'The last stair':'The stair down',last?'Something large is breathing down there.':'It goes on down.',[[last?'Go down to the Rat King':'Go down',()=>{for(const h of party)if(h.down){h.down=false;h.hp=1}WND.fl=fl;btKeep();thCross(()=>goMap(last?windKeeper(w):windFloor(w,fl),'start','stairs',.15),last?{t:w.keeperName,col:'#ffb8a8'}:{t:BTCEL[fl-1].n})}],['Not yet',null]])}
@@ -18905,9 +18905,6 @@ function btUnwind(N,why){const S=BTL.st;if(!S||!N)return;inv.stones--;BTL.gen++;
  if(S.rocks!=null&&S.boss&&S.boss.k==='snag')btGrille();for(const p of S.pods||[])if(p.p)rwLook(p.p,p.on?p.t<=1?1:0:2);for(const e of party.concat(mons))if(e.bt){e.bt.x=e.bt.hx;e.bt.y=e.bt.hy;btTurn(e)}
  S.prev=S.now=null;SFX.undo();flash('#9fd0ff',.5);shake(5);vfDim&&vfDim(.15,.8);const[x,y]=vfT(15,15);for(let i=0;i<4;i++)vfFx(.8,k=>vfRing(x,y,.5,(230-i*30)*(1-vfEo3(k))+6,7*(1-k)+.5,[150,210,255],k),{delay:i*.05});btSay('TAKEN BACK','#9fd0ff',why||'The turn is yours again');hud();btLook('cmd',P);
  const go=()=>btLoop().catch(e=>{console.error(e);window.__err=e});later(.9,()=>{if(BTL.st===S)go()})}
-// the last friend falls with the stone still full: it is asked once, before anything else is
-{const f=gameOver;gameOver=function(){const S=BTL.st;if(!S||BTL.bot||!S.now||!(inv.stones>0))return f.apply(this,arguments);const N=S.now,no=()=>f.call(this);S.phase='ask';cutscene=null;state='play';document.body.classList.add('btask');
-  ask('The Turn-Stone',inv.stones>1?'It is warm in your hand. It holds '+inv.stones+' turns.':'It is warm in your hand. It holds one turn.',[['Take it back',()=>{document.body.classList.remove('btask');cutscene='bt';later(.1,()=>btUnwind(N,'You were never hit'))}],['Let it go',()=>{document.body.classList.remove('btask');later(.2,no)}]])}}
 {const st=document.createElement('style');st.textContent='body.btask #dlg{z-index:80!important;display:block}body.btask #btM,body.btask #btG{display:none}';document.head.appendChild(st)}
 
 // ================= the new battles and the wide world: what a fight hands back, where he wakes, who is out there =================
@@ -18916,7 +18913,7 @@ const BTH={last:null,ret:null,wake:null};
 const btHold=f=>{const S=BTL.st;if(!S)return false;(S.after||(S.after=[])).push(f);return true};
 {const f=bossDown;bossDown=function(m){const a=arguments;if(BTL.st){const b=m._was||[m.x,m.y];btHold(()=>{m.x=b[0];m.y=b[1];if(m.k==='baron')mons=mons.filter(q=>q.obj);if(m.k==='snag'&&tlOn())btTollAfter(BTH.rocks);f.apply(this,a)});return}return f.apply(this,a)}}
 {const f=questTick;questTick=function(){if(BTL.st)return;return f.apply(this,arguments)}}
-{const f=shareXP;shareXP=function(x){if(BTL.st){BTL.st.xp+=Math.round(x*2);return}return f.apply(this,arguments)}}
+{const f=shareXP;shareXP=function(x){if(BTL.st){BTL.st.xp+=x;return}return f.apply(this,arguments)}}
 {const f=undo;undo=function(){if(btNew()){if(btRoam())SFX.deny();return}return f.apply(this,arguments)}}
 // ---------- where he came in, and waking there ----------
 {const f=loadMap;loadMap=function(id,at){const r=f.apply(this,arguments);if(BTL.on&&state==='play'&&cur&&!btHere()&&!(WND&&cur.wind)&&!BTH.back)BTH.last={id,at:Array.isArray(at)?at.slice():at};return r}}
@@ -18928,6 +18925,9 @@ const btHold=f=>{const S=BTL.st;if(!S)return false;(S.after||(S.after=[])).push(
    if(boss){loadMap(R.id,R.at);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(R.seen[y]&&R.seen[y][x])seen[y][x]=1;for(const m of S.foes.concat(S.killed)){if(m.temp)continue;const b=m._was||[m.x,m.y];m.dead=false;m.hp=m.max;m.x=m.rx=b[0];m.y=m.ry=b[1];m.obj=m._ob||0;m._g=null;m.awake=false;m.burn=m.poison=m.open=m.stun=m.root=m.frozen=0}mons=R.mons.filter(m=>!m.temp&&(!m.dead));for(const m of S.foes)if(!m.temp&&!mons.includes(m))mons.push(m);items=R.items;BTW.map=null;BTW.packs={};BTW.calm=T+2;BTH.last=BTH.last||{id:R.id,at:R.at};const b=mons.find(m=>m===boss);if(b)b._in=T;fov();hud();
     later(.9,()=>ask(boss.n,'The hour lets you go. It is just before.',[['Fight again',()=>later(.15,()=>btBossGo(b))],['Not yet',()=>{BTW.calm=T+3;if(b)b._off=1}]]));return}
    clock+=6000;nextTick=clock+100;const L=BTH.last||{id:'town',at:'start'};loadMap(L.id,L.at);later(.9,()=>bigText('THE HOUR LETS YOU GO','#b8b8c8','An hour gone. What you learned, you keep.'))}}}
+// the last friend falls with the stone still full: it is asked once, before anything else is
+{const f=gameOver;gameOver=function(){const S=BTL.st;if(!S||BTL.bot||!S.now||!(inv.stones>0))return f.apply(this,arguments);const N=S.now,no=()=>f.call(this);S.phase='ask';cutscene=null;state='play';document.body.classList.add('btask');
+  ask('The Turn-Stone',inv.stones>1?'It is warm in your hand. It holds '+inv.stones+' turns.':'It is warm in your hand. It holds one turn.',[['Take it back',()=>{document.body.classList.remove('btask');cutscene='bt';later(.1,()=>btUnwind(N,'You were never hit'))}],['Let it go',()=>{document.body.classList.remove('btask');later(.2,no)}]])}}
 // ---------- the ones with names ----------
 // They do not wander or hunt. He comes near, they say their piece, and then it is up to him to walk the last of it
 const BTNEAR={baron:7,rotmother:6};
@@ -19050,6 +19050,65 @@ C6.gr.push(()=>{const S=BTL.st;if(!S||S.phase!=='choose'||!btHere()||BTL.bot)ret
 ktMore({
  btpod:{n:'The Rot: a pod',g:'Battle stages',big:1,vs:3,f(M,{x,z,v}){const c=z-12;M.vx=[[x-16,40,c-14],[x+16,0,c+14]];b3Prism(M,'bt_root',x,c,16,9,0,7);if(v===2){for(let i=0;i<7;i++){const a=i*.9,q=[x+Math.cos(a)*9,c+Math.sin(a)*9];p3Beam(M,'bt_plush',[q[0],5,q[1]],[q[0]+Math.cos(a)*9,15,q[1]+Math.sin(a)*9],5)}return}const s=v?1.35:1;b3Prism(M,'bt_plush',x,c,7*s,14*s,6,18*s,{sh:1.3});b3Prism(M,'bt_plush',x,c,14*s,5*s,18*s,30*s,{sh:1.5});for(let i=0;i<5;i++){const a=i*1.256;p3Beam(M,'bt_root',[x+Math.cos(a)*14,0,c+Math.sin(a)*14],[x+Math.cos(a)*9*s,24*s,c+Math.sin(a)*9*s],4)}if(v)kglow(M,x,20,c)}},
  btgrille:{n:'The toll: his shield',g:'Battle stages',big:1,vs:4,f(M,{x,z,v}){const c=z-12,H=[3,20,37,54][v];M.vx=[[x-4,H,c-30],[x+4,0,c+30]];for(let i=-3;i<=3;i++)kbx(M,'p_iron',x,c+i*8,2.6,2.6,0,H);for(const h of[H-4,H*.5])if(h>2)kbx(M,'p_iron',x,c,3.6,54,h,h+4);kbx(M,'stoneD',x,c,8,58,-2,2)}}});
+
+// ================= the new battles: how he grows, what it pays, what he can carry =================
+// Every level is the same plain gift: five health, one attack. Choices live in the jobs, not in cards. Each level asks for a little more than the last, never a lot more.
+// Aims for the story: 3 leaving the cellar, 7 at Verek, 10 entering the snow. Counted in tools/check/bt_supply.js.
+const BTGR={hp:5,atk:1,first:70,more:14,pots:6};
+const btNeed=lv=>BTGR.first+BTGR.more*(lv-1);
+// how hard the ordinary creatures of a place are: [health, attack]. Set with tools/check/bt_area.js, for him alone, thinking, at the level he gets there
+const BTAREA={'cellar#1':[.8,.75],'cellar#2':[.9,.85],'cellar#3':[1,.95],'cellar#4':[.8,.9],road:[1.1,.9],grove:[1.3,1],capwood:[1.45,1.1],toll:[1.6,1.15],'rot#1':[1.5,1.15],'rot#2':[1.5,1.2],keep:[1.7,1.2]},BTAREA0=[1.18,1.1];
+const btTune=()=>BTAREA[BTH.area]||BTAREA0;
+function btUpOne(h){h.lv++;h.next=btNeed(h.lv);h.max+=BTGR.hp;h.hp=Math.min(h.max,h.hp+BTGR.hp);h.atk+=BTGR.atk}
+function btLevel(x){let up=0;for(const h of party){h.xp+=Math.round(x*h.xpMult);while(h.xp>=h.next){h.xp-=h.next;btUpOne(h);if(h===leader())up=h.lv}}hud();return up}
+{const f=gainXP;gainXP=function(x){if(!btNew())return f(x);const h=P;h.xp+=x;while(h.xp>=h.next){h.xp-=h.next;btUpOne(h);if(h!==leader())continue;const lv=h.lv;later(.25,()=>{bigText('LEVEL '+lv,'#ffd23a','+'+BTGR.hp+' health, +'+BTGR.atk+' attack');SFX.level();flash('#ffd23a',.2);for(let i=0;i<3;i++)later(i*.12,()=>ring(wx(h),wy(h),'#ffd23a',30+i*14,2))})}}}
+{const f=mkHero;mkHero=function(){const h=f.apply(this,arguments);if(BTL.on){h.next=btNeed(1);h.g2=1}return h}}
+{const f=joinParty;joinParty=function(cid){const had=party.some(h=>h.cid===cid);f.apply(this,arguments);if(!btNew()||had)return;const h=party.find(q=>q.cid===cid);if(h&&h.lv>1)btRegrow(h)}}
+// somebody who grew by the old rules, as they would be by the new ones
+function btRegrow(h){const n=h.lv-1;h.max+=n*(BTGR.hp-3);h.hp=h.max;h.atk+=n*BTGR.atk-Math.floor(n/2);h.next=btNeed(h.lv);h.xp=0;h.g2=1}
+// talents and Echoes come off a saved game exactly as they went on, and the levels pay them back
+function btOld(h){if(!h||h.g2)return;const n=h.perks||{};for(const id in n){const p=PERKS.find(q=>q.id===id);if(!p)continue;for(let i=0;i<n[id];i++){const c=JSON.parse(JSON.stringify(h)),b=JSON.parse(JSON.stringify(h)),I=inv;inv=JSON.parse(JSON.stringify(inv));withP(c,()=>p.f());inv=I;for(const k in c)if(typeof c[k]==='number'&&k!=='hp'&&c[k]!==b[k])h[k]=+(h[k]-(c[k]-(b[k]||0))).toFixed(3)}}h.perks={};btRegrow(h)}
+{const f=loadGame;loadGame=function(){const r=f.apply(this,arguments);if(r&&BTL.on){for(const h of[...party,...(inv.bench||[])])btOld(h);if(inv.echoes){inv.echoes=[];inv.echoOn=[]}perkQ=[];hud()}return r}}
+{const f=queuePerk;queuePerk=function(t,s,r,hero){if(!btNew()&&!BTL.st)return f.apply(this,arguments);const h=hero||P;if(/LEVEL/.test(t))return;h.max+=8;h.hp+=8;later(.4,()=>bigText('STRONGER','#ffd23a','+8 health, for good'))}}
+// ---------- what he can carry ----------
+const btPotFull=()=>{ftext(wx(P),wy(P)-34,'SIX IS ALL HE CAN CARRY','#ff9a8a',.8,1.3)};
+C6.fr.push(()=>{if(BTL.on&&inv&&inv.pot>BTGR.pots){inv.pot=BTGR.pots;if(!BTL.st)btPotFull();hud()}});
+{const f=buyThing;buyThing=function(k){if(BTL.on&&k==='pot'&&inv.pot>=BTGR.pots){SFX.deny();log('Six potions is all you can carry.','#ff8a7a');return false}return f.apply(this,arguments)}}
+
+// ================= the first fight, on the new battleground: the brass fist =================
+// Whatever he spends, it takes. So he gives his place away, and a small girl with the butt of a whip has it. The last fight in the story is won the same way.
+// Nobody can be hurt in this one. What leads up to it and what comes after are in 75b_cart.js.
+const BTF={on:0,done:0,n:0,g:null};
+MD.brassfist={n:'The Brass Fist',hp:60,atk:1,def:0,xp:0,spd:100,col:'#ffb040',d:'It closes when you move.'};MS.brassfist=MS.brassfist||MS.bandit;
+BTK.brassfist={w:[]};BTI.take={n:'Takes your turn',ic:'clock'};BTPLAN.brassfist=()=>'take';BTDO.take=async m=>{await btWait(.5)};
+{const f=cartFight;cartFight=function(){if(!BTL.on)return f.apply(this,arguments);if(BTF.on||BTF.done||BTL.st||flags.tut!==1||!cartOn()||cur.id!=='road')return;const th=cnpc('thief'),g=cnpc('girl');if(!th||!g)return;
+  $('toasts').innerHTML='';BTF.on=1;BTF.n=0;flags.tut=2;travel=null;BTW.held=[];turnTo(th,P.x-th.x,P.y-th.y);turnTo(P,th.x-P.x,th.y-P.y);turnTo(g,-1,1);hideInfo();const keep={id:cur.id,mons:mons.slice(),items,seen,ter,pk:null},at=[P.x,P.y];cutscene='bt';SFX.warn();shake(3);tone(520,.25,'sine',.05,130);ring(wx(th),wy(th)-8,'#ffb040',40,3);
+  later(.5,()=>btShatter(wx(th),wy(th),null,()=>{const me=P,m=spawn('brassfist',th.x,th.y,false),G=mkHero('gnome','The girl','girl');G.max=G.hp=12;G.abs=[];BTF.g=G;party=[me,G];
+   const S=btStage({arena:'meadow',foes:[m],first:'hero',done:o=>{party=[me];setActor(me);BTF.done=1;BTF.on=0;o.S.after=[()=>{flags.tut=2;cartRout();later(2,()=>{BTF.done=0})}];btBack2(o,keep,at,[])}});
+   // she is behind him, and he has not seen her
+   G.bt.x=G.bt.hx=19.4;G.bt.y=G.bt.hy=14.4;G.rx=19.4;G.ry=14.4;turnTo(G,-1,0);const c=cartProp('cartover',20,13,{m3k:'wagonover',x:TX(20),pid:'pbtcart'});c.all=1;map[13][20]=0;btF0(S);
+   later(2.6,()=>BTL.st===S&&btNote('The brass fist','It closes when you move.',9));btFight().catch(e=>{console.error(e);window.__err=e})}))}}
+// him, then her, then the fist, over and over
+function btF0(S){P.nt=clock;BTF.g.nt=clock+30;for(const m of btFoes())m.nt=clock+62}
+const btTell=(L)=>new Promise(r=>{btLook('wide',null);document.body.classList.add('btask');cutscene=null;story(L,()=>{document.body.classList.remove('btask');if(BTL.st)cutscene='bt';r()})});
+{const f=btHeroTurn;btHeroTurn=async function(h){if(!BTF.on)return f.apply(this,arguments);const S=BTL.st,m=btFoes()[0],G=BTF.g;setActor(h);
+  if(h===G){// her turn, and only because it was given to her
+   S.phase='act';await btCue(G);btLook('side',G);await btGo(G,[m.bt.x+1.1,m.bt.y+.1],.45);turnTo(G,-1,0);swing(G,-1,-.2,.35,4);SFX.whiff();await btWait(.3);SFX.crit();hitstop(.16);shake(8);flash('#ffe8b0',.35);const[x,y]=vfE(m);vfFx(.5,k=>vfStar(x,y,26,16+70*vfEo3(k),VFC.gold,1-k,.5,6,.1));btRingOut(m,[255,208,112],60);vfSpray('spark',vfN(26),x,y,26,{v0:80,v:190,up0:30,up:150,g:380,l0:.3,l:.7,c:[[255,210,110],[122,232,255]],s0:1,s:3});ftext(wx(m),wy(m)-36,'CLICK','#ffd23a',1.4,1.3);m.lx=-.3;btStruck(m,2);btFace12(3,'She went first',m);await btWait(.9);
+   await btTell([['narr','She hooks the clasp from behind. The brass fist opens.'],['thief','My HAND! Leave it! Leave it, GO!']]);turnTo(m,1,-1);await btGo(m,[m.bt.x+4,m.bt.y-9],.7);S.fled=1;return}
+  S.phase='choose';S.who=h;btLook('cmd',h);const c=await BTL.ui.ask(h);S.phase='act';S.who=null;
+  if(c.k==='wait'){SFX.tick();ftext(wx(h),wy(h)-36,'AFTER YOU','#bcd8ff',1,1);vfFx(.5,k=>vfHoop(...vfE(h),16,10+22*vfEo3(k),2.4*(1-k)+.3,VFC.cold,1-k));btFace12(1,'Waited',G);G.nt=clock-.01;h.nt=clock+40;await btWait(.5);return}
+  // he means to move, and does, but not where he meant to
+  BTF.n++;btLook('side',h);const to=[h.bt.hx+(m.bt.x-h.bt.hx)*.42,h.bt.hy+(m.bt.y-h.bt.hy)*.42];const g=btGo(h,to,.38);await btWait(.22);swing(m,h.rx-m.rx,h.ry-m.ry,.14,3);tone(520,.25,'sine',.05,130);await g;SFX.slam();shake(7);hitstop(.14);flash('#7ae8ff',.3);btRingOut(m,[122,232,255],110);
+  const[x,y]=vfE(h);vfFx(.7,k=>vfHoop(x,y,18,70*(1-vfEo3(k))+8,6*(1-k)+1,[122,232,255],k<.8?1:5*(1-k)));ftext(wx(h),wy(h)-36,'TURN TAKEN','#7ae8ff',1.2,1.4);S.turn=1;await btWait(1);await btHome(h);
+  if(BTF.n===1)await btTell([['narr','You watch your own boot plant itself in the mud. That step was his.'],['narr','On the cart behind him, a girl is leaning out with the butt of a whip.'],['girl','Psst. Me first.']]);
+  else btNote('Give it away','He takes every turn you spend. <i>Wait</i>, and she has it.',9);btF0(S);P.nt=clock+1}}
+{const f=btCmds;btCmds=function(h){const L=f.apply(this,arguments);return BTF.on?L.filter(c=>['atk','guard','wait'].includes(c.k)).map(c=>c.k==='wait'?Object.assign(c,{d:'Gives his place in the line to the girl.',cls:BTF.n?'hr':''}):c):L}}
+// ---------- the glass, once, on the road: it shows him his last steps, and he takes them back ----------
+const BTSTEP=[];C6.fr.push(()=>{if(!btRoam()||!cartOn()||flags.tut!==4)return;const q=BTSTEP[BTSTEP.length-1];if(!q||q[0]!==P.x||q[1]!==P.y){BTSTEP.push([P.x,P.y]);if(BTSTEP.length>5)BTSTEP.shift()}});
+{const f=undo;undo=function(){if(BTL.on&&cartOn()&&flags.tut===4&&btRoam()&&canAct()){if(BTSTEP.length<2){say('Take a step first.');return}inv.stones=Math.max(0,inv.stones-1);const L=BTSTEP.splice(0).reverse();cutscene='back';BTW.held=[];SFX.undo();flash('#9fd0ff',.45);shake(4);for(let i=0;i<4;i++)later(i*.07,()=>ring(wx(P),wy(P)-8,'#9fd0ff',60-i*12,3));
+  L.slice(1).forEach((q,i)=>later(.12+i*.13,()=>{turnTo(P,P.x-q[0],P.y-q[1]);P.x=P.rx=q[0];P.y=P.ry=q[1];P._g=null;P.step^=1;fov()}));later(.3+L.length*.13,()=>{cutscene=null;hud();cartUndone()});return}return f.apply(this,arguments)}}
+{const b=document.createElement('button');b.id='btU';b.className='fr';b.innerHTML='⌛<span>Take it back</span>';const st=document.createElement('style');st.textContent='#btU{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(74px,calc(env(safe-area-inset-bottom) + 74px));z-index:30;display:none;align-items:center;gap:8px;padding:10px 16px;font:600 17px var(--serif);color:#ffe9ac;background:#1a1026}#btU.on{display:flex}';document.head.appendChild(st);document.body.appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();undo()});
+ C6.fr.push(()=>{const on=!!(BTL.on&&flags&&flags.tut===4&&cartOn()&&btRoam()&&canAct()&&BTSTEP.length>1);if(b.classList.contains('on')!==on)b.classList.toggle('on',on)})}
 
 // ================= input: keyboard, mouse and touch all drive the same turn =================
 for(const k in AB)AB[k].id=k;
