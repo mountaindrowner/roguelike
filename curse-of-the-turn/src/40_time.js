@@ -29,7 +29,7 @@ function undo(){if(state!=='play'||modal||dlg||!undoSnap||inv.stones<1){SFX.deny
   for(const e of [...party,...mons]){e.rx=e.x;e.ry=e.y;e.lx=e.ly=0}
   SFX.undo();flash('#8af',.35);ring(wx(P),wy(P),'#8af',40,3);for(let i=0;i<3;i++)later(i*.08,()=>ring(wx(P),wy(P),'#cdf',20+i*14,2));if(cur.sync)cur.sync();bigText('UNDONE','#9cf','The Turn-Stone bends the hour back... '+inv.stones+' charge'+(inv.stones===1?'':'s')+' left');fov();hud()}
 // a hero just acted: cost is the time it took
-function spend(cost){if(state!=='play')return;
+function spend(cost){if(state!=='play')return;if(btRoam()){btStep(cost);return}
   if(H.id==='gnome'&&cost>0){P.borrow=(P.borrow+1)%4;if(P.borrow===0){cost=0;ftext(wx(P),wy(P)-30,'BORROWED TIME','#9cf',.8);SFX.tick()}}
   for(const a of P.abs)if(a.cd>0)a.cd=Math.max(0,a.cd-cost/100*P.cdRate);
   if(P.comboT>0&&--P.comboT===0)P.combo=0;

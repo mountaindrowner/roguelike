@@ -4,12 +4,12 @@
 // lens goes round it: it waits behind the party's shoulders, swings out to whoever moves, and comes right round to see their faces.
 // The wall between the lens and the fight is taken away as it passes (btSee). One stage per dungeon, and one for its Keeper.
 //   Directions: 0 is east, 90 south, -90 north. Behind the party the lens looks toward -28: whatever is grandest stands there.
-const BTL={on:!!(window.COTT_BATTLE||/[?&]battle\b/.test(location.search)),st:null};
+const BTL={on:!!(window.COTT_BATTLE||window.COTT_TURN||/[?&](battle|turn)\b/.test(location.search)),st:null};
 const BTO=[15,15],BTR=290;// the middle, in tiles; how far off the walls are, in world px
 const BTA={
  cellar:{map:'btcellar',hero:[[11,15],[10,13],[10,17],[8,15]],foe:[[[17,12],[16,15],[17,18]],[[21,12],[20,15],[21,18]]],boss:[18,15]},
  court:{map:'btcourt',hero:[[11,15],[10,13],[10,17],[8,15]],foe:[[[17,12],[16,15],[17,18]],[[21,12],[20,15],[21,18]]],boss:[18,15]}};
-const btHere=()=>!!cur&&(cur.id==='btcellar'||cur.id==='btcourt');
+const BTAT=new Set(['btcellar','btcourt']),btHere=()=>!!cur&&BTAT.has(cur.id);// every ground a fight can stand on (the rest join in 92i_fields.js)
 // ---------- paint ----------
 {const t0=p3Textures;p3Textures=function(){t0();const B=b3Paint;
  b3Tex('bt_wall',B(64,64,1945,({F,P,R})=>{F(0,0,64,64,'#17151b');for(let r=0;r<6;r++){let x=-((r%2)*9);const h=10+(r%3===1?1:0),y=(r*10.67)|0;while(x<64){const w=13+((R()*3)|0)*4,c=b3C(['#5a5660','#514d58','#625c60','#4b4954'][(R()*4)|0],.86+R()*.28);F(x,y,w-1,h-1,c);F(x,y,w-1,1,b3C(c,1.32));F(x,y+h-2,w-1,1,b3C(c,.62));for(let i=0;i<5;i++)P(x+((R()*w)|0),y+((R()*h)|0),b3C(c,.8+R()*.5));x+=w}}for(let i=0;i<26;i++)P((R()*64)|0,40+((R()*24)|0),R()<.5?'#4f6a3c':'#3e5634')}),1);

@@ -25,7 +25,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='p
   if(k==='4'||k==='5'||k==='6'){const s=['flask','blink','thunder'][+k-4];if(inv[s]>0)useSlot('c:'+s);else say('You have no '+STRAT[s].n+'.');return}
   if(k==='u'){undo();return}
   if(k==='f'){e.preventDefault();wpnAuto();return}
-  if(KM[k]){e.preventDefault();travel=null;if(pinned)hideInfo();act(...trnDir(...KM[k]))}});
+  if(KM[k]){e.preventDefault();if(e.repeat&&btRoam())return;travel=null;if(pinned)hideInfo();act(...trnDir(...KM[k]))}});
 $('mute').onclick=e=>{e.stopPropagation();audio();toggleMute()};
 const PADK={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0],z:[0,0],w:['q',0]};let padIv=null;
 document.querySelectorAll('#pad button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();if(dlg){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);return}if(b.dataset.k==='j'){openPanel('journal');return}const k=PADK[b.dataset.k];lastAct=0;travel=null;if(targeting&&b.dataset.k==='z'){confirmTarget();return}act(...trnDir(...k));clearInterval(padIv);if(b.dataset.k!=='w'&&!targeting)padIv=setInterval(()=>act(...k),190)});

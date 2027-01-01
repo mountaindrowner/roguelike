@@ -1,0 +1,7 @@
+// ---------- a thumb ----------
+// Hold anywhere on the picture and lean: he walks that way until it lets go. The four buttons hold as well
+{let S0=null;const cv_=cv;cv_.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!btRoam())return;S0={id:e.pointerId,x:e.clientX,y:e.clientY,on:0}});
+ const set=(a,b)=>{BTW.held=BTW.held.filter(h=>h[2]!=='stick');if(a||b){const h=BTW.held;if(!S0.d||S0.d[0]!==a||S0.d[1]!==b){BTW.mute=0;BTW.stuck=null;S0.d=[a,b]}h.unshift([a,b,'stick'])}};
+ addEventListener('pointermove',e=>{if(!S0||e.pointerId!==S0.id)return;if(!btRoam()){set(0,0);S0=null;return}const dx=e.clientX-S0.x,dy=e.clientY-S0.y,d=Math.hypot(dx,dy);if(d<22)return;S0.on=1;downAt=null;if(pinned)hideInfo();if(d>70){S0.x+=dx*(1-70/d);S0.y+=dy*(1-70/d)}const h=Math.abs(dx)>Math.abs(dy)*(S0.d&&S0.d[0]?.75:1.3);set(h?Math.sign(dx):0,h?0:Math.sign(dy))});
+ const end=e=>{if(!S0||e.pointerId!==S0.id)return;if(S0.on){downAt=null;set(0,0)}S0=null};addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
+ document.querySelectorAll('#pad button').forEach(b=>{const k=PADK[b.dataset.k];if(!k||!k[0]&&!k[1]||typeof k[0]!=='number')return;b.addEventListener('pointerdown',e=>{if(!btRoam()||dlg)return;e.stopImmediatePropagation();e.preventDefault();audio();BTW.mute=0;BTW.stuck=null;BTW.held=[[k[0],k[1],'pad']]},true);for(const q of['pointerup','pointerleave','pointercancel'])b.addEventListener(q,()=>{BTW.held=BTW.held.filter(h=>h[2]!=='pad')})})}

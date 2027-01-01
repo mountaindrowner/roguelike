@@ -1,0 +1,9 @@
+// every new order in a real fight: node bt_orders.js <arena> <foe,foe,...> "<orders>" [friends] ; orders: atk guard wait stone spot0 spot1 ab0.. #name takes a picture
+const[,,A='meadow',F='wolf,wolf,bat',O='spot0 wait atk stone atk',FR='']=process.argv;
+require('./H.js').run('bto_'+A,async h=>{await h.ev(()=>{BTL.on=true});await h.start("",'road');
+ await h.ev(([A,F,FR])=>{btParty('fighter',FR==='friends');inv.stones=inv.stoneMax=3;inv.pot=3;inv.gold=40;if(A==='toll'&&/snag/.test(F)){BTH.rocks=3;BTH.snag=1}const L=F.split(',').map((k,i)=>{const m=spawn(k.replace('!',''),20+i%3,5+i,/!/.test(k));if(k==='snag')m.boss=1;return m});btStage({arena:A,foes:L,first:null,done:o=>{window.DONE=o.r}});btFight().catch(e=>{window.__err=e})},[A,F,FR]);
+ const st=()=>h.ev(()=>BTL.st?[btFoes().map(m=>m.k+m.hp+'/'+m.max+(m.next?':'+m.next.k:'')+(m.wind?'!':'')+(m.poison?'p'+m.poison:'')+(m.burn?'b'+m.burn:'')+' r'+m.bt.r+' t'+Math.round(m.nt-clock)).join(', '),'twelve '+BTL.st.face,'pips '+BTL.st.pips,'hp '+party.map(p=>Math.round(p.hp)+(p.down?'x':'')+' t'+Math.round(p.nt-clock)).join(),'rocks '+BTL.st.rocks,'stones '+inv.stones,'gold '+inv.gold].join(' | '):'over '+window.DONE);
+ const ready=async()=>{for(let i=0;i<220;i++){if(await h.ev(()=>window.DONE||window.__err||!!btU.ask||state!=='play'||dlg))return;await h.sleep(70)}h.log('NEVER READY',await h.ev(()=>BTL.st&&BTL.st.phase))};
+ let n=0;for(const o of O.split(' ')){if(o[0]==='#'){await h.shot((n++)+o.slice(1));continue}if(o[0]==='.'){await h.sleep(+o.slice(1));continue}await ready();const a=await st();if(a.startsWith('over')){h.log(a);break}
+  const r=await h.ev(o=>{const k=o.replace(/\d+$/,''),i=+(o.match(/\d+$/)||[0])[0],c=btU.cmds.find(c=>c.k===k&&(c.i||0)===i);if(!c)return'NO '+o+' in '+btU.cmds.map(c=>c.k+(c.i||'')).join();if(c.no)return'OFF '+o;btPickCmd(btU.cmds.indexOf(c));if(btU.mode==='aim')btFire();return c.n},o);h.log(a,'=>',r)}
+ await ready();h.log(await st())},{max:85000});

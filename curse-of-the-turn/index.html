@@ -2089,7 +2089,7 @@ function undo(){if(state!=='play'||modal||dlg||!undoSnap||inv.stones<1){SFX.deny
   for(const e of [...party,...mons]){e.rx=e.x;e.ry=e.y;e.lx=e.ly=0}
   SFX.undo();flash('#8af',.35);ring(wx(P),wy(P),'#8af',40,3);for(let i=0;i<3;i++)later(i*.08,()=>ring(wx(P),wy(P),'#cdf',20+i*14,2));if(cur.sync)cur.sync();bigText('UNDONE','#9cf','The Turn-Stone bends the hour back... '+inv.stones+' charge'+(inv.stones===1?'':'s')+' left');fov();hud()}
 // a hero just acted: cost is the time it took
-function spend(cost){if(state!=='play')return;
+function spend(cost){if(state!=='play')return;if(btRoam()){btStep(cost);return}
   if(H.id==='gnome'&&cost>0){P.borrow=(P.borrow+1)%4;if(P.borrow===0){cost=0;ftext(wx(P),wy(P)-30,'BORROWED TIME','#9cf',.8);SFX.tick()}}
   for(const a of P.abs)if(a.cd>0)a.cd=Math.max(0,a.cd-cost/100*P.cdRate);
   if(P.comboT>0&&--P.comboT===0)P.combo=0;
@@ -5906,7 +5906,7 @@ function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finish
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
   const rm=on3&&rmReady();if(rm)rmStack(L,x0,y0,x1,y1);
   if(!rm&&C3.a&&on3)trnWallRows(L);else if(!rm)for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;if(wallNone(y))continue;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH),(y+1)*TH])}
-  for(const t of trees)if(inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(C3.fgL?c3Shade(t.img,C3.fgL):t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)},undefined,undefined,(s,ox,oy)=>{const im=frameOf(t.img);return im?[(t.x-im.width/2)*s+ox,(t.y-im.height)*s+oy,im.width*s,im.height*s]:null},,[t.x,FY(t.ty),-.4]]);
+  for(const t of trees)if(!t.gone&&inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(C3.fgL?c3Shade(t.img,C3.fgL):t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)},undefined,undefined,(s,ox,oy)=>{const im=frameOf(t.img);return im?[(t.x-im.width/2)*s+ox,(t.y-im.height)*s+oy,im.width*s,im.height*s]:null},,[t.x,FY(t.ty),-.4]]);
   for(const b of bldgs)if(inView(b.x,b.y,b.m3?7:5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);b._im=im;blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,im);if(b.m3M)b3Glow(b);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})},b.py,b,(s,ox,oy)=>{const im=b.img;return[(b.px-im.width/2)*s+ox,(b.py-im.height)*s+oy,im.width*s,im.height*s]},,[b.px,b.py,-.2]]);
   for(const p of props)if(!p.gone&&inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.fy!=null?p.fy:p.ty)-.3,()=>{if(p.draw){p.draw();return}/* something with a body of its own */let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
     if(p.kind==='mill')millSails(ctx,p.x,p.y-38,T*.9)},on3&&p3Get(p)?p.y:undefined,on3&&p.m3M?p:undefined,p.big?(s,ox,oy)=>{const im=frameOf(p.img,p.tx);return im?[(p.x-im.width/2)*s+ox,(p.y-im.height)*s+oy,im.width*s,im.height*s]:null}:null,,[p.x,p.y,-.3]]);
@@ -17926,12 +17926,12 @@ vfx.swing=(a,v,dx,dy)=>{const k=wpnOf(a),[x,y]=vfE(v),[hx,hy]=vfE(a),dir=Math.at
 // lens goes round it: it waits behind the party's shoulders, swings out to whoever moves, and comes right round to see their faces.
 // The wall between the lens and the fight is taken away as it passes (btSee). One stage per dungeon, and one for its Keeper.
 //   Directions: 0 is east, 90 south, -90 north. Behind the party the lens looks toward -28: whatever is grandest stands there.
-const BTL={on:!!(window.COTT_BATTLE||/[?&]battle\b/.test(location.search)),st:null};
+const BTL={on:!!(window.COTT_BATTLE||window.COTT_TURN||/[?&](battle|turn)\b/.test(location.search)),st:null};
 const BTO=[15,15],BTR=290;// the middle, in tiles; how far off the walls are, in world px
 const BTA={
  cellar:{map:'btcellar',hero:[[11,15],[10,13],[10,17],[8,15]],foe:[[[17,12],[16,15],[17,18]],[[21,12],[20,15],[21,18]]],boss:[18,15]},
  court:{map:'btcourt',hero:[[11,15],[10,13],[10,17],[8,15]],foe:[[[17,12],[16,15],[17,18]],[[21,12],[20,15],[21,18]]],boss:[18,15]}};
-const btHere=()=>!!cur&&(cur.id==='btcellar'||cur.id==='btcourt');
+const BTAT=new Set(['btcellar','btcourt']),btHere=()=>!!cur&&BTAT.has(cur.id);// every ground a fight can stand on (the rest join in 92i_fields.js)
 // ---------- paint ----------
 {const t0=p3Textures;p3Textures=function(){t0();const B=b3Paint;
  b3Tex('bt_wall',B(64,64,1945,({F,P,R})=>{F(0,0,64,64,'#17151b');for(let r=0;r<6;r++){let x=-((r%2)*9);const h=10+(r%3===1?1:0),y=(r*10.67)|0;while(x<64){const w=13+((R()*3)|0)*4,c=b3C(['#5a5660','#514d58','#625c60','#4b4954'][(R()*4)|0],.86+R()*.28);F(x,y,w-1,h-1,c);F(x,y,w-1,1,b3C(c,1.32));F(x,y+h-2,w-1,1,b3C(c,.62));for(let i=0;i<5;i++)P(x+((R()*w)|0),y+((R()*h)|0),b3C(c,.8+R()*.5));x+=w}}for(let i=0;i<26;i++)P((R()*64)|0,40+((R()*24)|0),R()<.5?'#4f6a3c':'#3e5634')}),1);
@@ -18293,7 +18293,7 @@ function btTrim(){const st=ms(cur.id);if(!BTL.on||!WND||st.btTrim||cur.fl>wFl(cu
 {const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);if(BTL.on&&WND&&cur&&cur.wind&&state==='play'&&!btHere())btTrim();return r}}
 // ---------- the fight ----------
 // o:{arena, foes:[monsters as they stood on the map], first:'hero'|'foe'|null, done:result=>…}. The place is already under us (btStage).
-const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k==='ab'){const V=BTV[h.abs[c.i].id],A=AB[h.abs[c.i].id],t=V.t!=null?V.t:A.t;return t*(h.abTime||1)*q}return{item:60,guard:55,hour:100,run:100}[c.k]*q};
+const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k==='ab'){const V=BTV[h.abs[c.i].id],A=AB[h.abs[c.i].id],t=V.t!=null?V.t:A.t;return t*(h.abTime||1)*q}if(BTORD[c.k])return BTORD[c.k].t(h,c)*q;return{item:60,guard:55,hour:100,run:100}[c.k]*q};
 function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o.done,foes:o.foes,face:Math.min(11,(WND&&WND.face)||0),faceT:-9,pips:0,mv:[],t:0,killed:[],dead:{},xp:0,gold0:inv.gold,breaks:0,wk:0,calt:0,smoke:0,snare:0,phase:'in',res:o.foes.slice(),turns:0};
  BTL.gen=(BTL.gen||0)+1;ms(A.map).seen=1;loadMap(A.map,A.hero[0]);BTL.st=S;$('big').className='';$('big').innerHTML='';combat=true;battleKills=0;cutscene='bt';stats.battles++;targeting=null;travel=null;
  mons=[];items=[];alive().forEach((h,i)=>{const s=A.hero[party.length===1?0:i]||A.hero[3];h.bt={x:s[0],y:s[1],hx:s[0],hy:s[1],hist:[h.hp]};h.x=h.rx=s[0];h.y=h.ry=s[1];h.lx=h.ly=0;turnTo(h,1,0);h.tele=null;h.riposte=0;for(const a of h.abs)a.cd=0});for(const h of party)if(h.down){h.x=h.y=1;h.rx=h.ry=1}
@@ -18304,10 +18304,12 @@ function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o
  setActor(alive()[0]);document.body.classList.add('btl');btShot({a:-150,p:34,w:560,d:520,at:[15,15],k:.55,s:2.6},1);if(BTL.ui)BTL.ui.open();return S}
 function btPut(m){m._mid=m.mid;m.mid=null;m.obj=0;m.awake=true;m.tele=null;m.open=0;m.wind=null;m.next=null;m.stun=m.root=m.frozen=m.blind=0;if(!m.xp)m.xp=2;m.bt.x=m.bt.hx;m.bt.y=m.bt.hy;m.x=m.rx=Math.round(m.bt.x);m.y=m.ry=Math.round(m.bt.y);m.lx=m.ly=0;turnTo(m,-1,0);if(!mons.includes(m))mons.push(m)}
 const btWon=()=>!btFoes().length&&!BTL.st.res.length;
-async function btFight(){const S=BTL.st;await btWait(.05);btLook('cmd',P,{s:2.4});const n=btFoes();btSay(S.first==='foe'?'AMBUSH':S.first==='hero'?'FROM BEHIND':S.boss?S.boss.n.toUpperCase():n.length>1?n.length+' OF THEM':n[0].n.toUpperCase(),S.first==='foe'?'#ff7a5a':'#ffe08a',S.first==='foe'?'They go first':S.first==='hero'?'You go first':S.boss?'Keeper of this Knot':null);
+async function btFight(){const S=BTL.st;await btWait(.05);btLook('cmd',P,{s:2.4});const n=btFoes();btSay(S.first==='foe'?'AMBUSH':S.first==='hero'?'FROM BEHIND':S.boss?S.boss.n.toUpperCase():n.length>1?n.length+' OF THEM':n[0].n.toUpperCase(),S.first==='foe'?'#ff7a5a':'#ffe08a',S.first==='foe'?'They go first':S.first==='hero'?'You go first':S.boss?BTBOSS[S.boss.k]:null);
  if(S.boss){btShot({a:-40,p:8,w:210,d:230,at:[17,15],k:.72,s:2.4});await btWait(1.3);btLook('cmd',P,{s:3});await btWait(.6)}else await btWait(.95);
- while(true){if(state!=='play')return;if(btWon())break;if(S.fled)break;const e=btNext();clock=Math.max(clock,e.nt);S.turns++;S.cur=e;S.wk=0;
-  if(S.boss&&!S.boss.dead){const k=1+btFoes().filter(q=>q.k==='nest').length;if(k<S.boss.def)btMark(S.boss,'HIS HIDE SOFTENS','#ffd23a');S.boss.def=k}
+ return btLoop()}
+// turn after turn, until one side is down. The Turn-Stone comes back in here (92ia_orders.js)
+async function btLoop(){const S=BTL.st;while(true){if(state!=='play')return;if(btWon())break;if(S.fled)break;const e=btNext();clock=Math.max(clock,e.nt);S.turns++;S.cur=e;S.wk=0;
+  if(S.boss&&!S.boss.dead&&S.boss.k==='ratking'){const k=1+btFoes().filter(q=>q.k==='nest').length;if(k<S.boss.def)btMark(S.boss,'HIS HIDE SOFTENS','#ffd23a');S.boss.def=k}
   if(e.hero){S.phase='cue';btLook('cmd',e);await btCue(e);await btHeroTurn(e);await btRest(.4)}else if(e.k==='turret'){S.phase='cue';await btCue(e);await btGun(e)}else{S.phase='foe';setActor(leader());await btFoeTurn(e);await btRest(.4)}
   if(state!=='play'||!alive().length)return;
   for(const m of S.res.slice())if(btFree(0)>=0||btFree(1)>=0){S.res.splice(S.res.indexOf(m),1);m._mid=m.mid;m.mid=null;m.open=0;m.wind=null;m.stun=m.root=m.frozen=m.blind=0;btEnter(m)}
@@ -18317,16 +18319,18 @@ async function btGun(t){const L=btFoes();t.nt=clock+100;if(!L.length)return;if(-
 async function btHeroTurn(h){const S=BTL.st;setActor(h);h.bt.guard=0;h.bt.hist=(h.bt.hist||[]).slice(-3);h.bt.hist.push(h.hp);
  for(const k of['burn','poison'])if(h[k]>0){h[k]--;withP(h,()=>hurtP(k==='burn'?2:1,null,{raw:1,src:k==='burn'?'Burning':'Poison'}));await btWait(.35);if(h.down)return}
  if(h===S.smoker&&S.smoke>0&&--S.smoke===0)for(const r of smoke)r.fill(0);
- while(true){if(btWon()||state!=='play')return;setActor(h);S.phase='choose';S.who=h;if(!BTC.to||BTC.to.w<400)btLook('cmd',h);const c=await(BTL.bot?btBotAsk(h):BTL.ui.ask(h));S.phase='act';S.who=null;S.wk=0;const cost=btCost(h,c),pip=c.pip&&S.pips>0&&cost>0;if(pip){S.pips--;S.pipT=T;ftext(wx(h),wy(h)-44,'STOLEN TURN','#ffe08a',1.1,1)}S.trade=null;
+ while(true){if(btWon()||state!=='play')return;setActor(h);S.phase='choose';S.who=h;if(!BTC.to||BTC.to.w<400)btLook('cmd',h);if(!BTL.bot){S.prev=S.now;S.now=btTake()}const c=await(BTL.bot?btBotAsk(h):BTL.ui.ask(h));S.phase='act';S.who=null;S.wk=0;const cost=btCost(h,c),pip=c.pip&&S.pips>0&&cost>0;if(pip){S.pips--;S.pipT=T;ftext(wx(h),wy(h)-44,'STOLEN TURN','#ffe08a',1.1,1)}S.trade=null;
   if(c.k==='atk')await btUse(h,BTV.atk,c.m);
   else if(c.k==='ab'){const a=h.abs[c.i],V=BTV[a.id];btSay(AB[a.id].n,'#f4e6c4');if(typeof vcCast==='function')vcCast(a.id);if(a.id==='smoke')S.smoker=h;await btUse(h,V,c.m);a.cd=AB[a.id].cd+cost/100;if(a.cd&&h.echo&&chance(h.echo)){a.cd=0;ftext(wx(h),wy(h)-34,'ECHO!','#d070ff',1)}}
   else if(c.k==='item'){btSay(BTITEM[c.i].n,'#f4e6c4');await btItem(h,c.i,c.m)}
   else if(c.k==='guard'){h.bt.guard=1;btLook('faces',h,{a:34,w:230});SFX.slam&&SFX.slam();vfFx(.4,k=>vfHoop(...vfE(h),16,24-8*vfEo3(k),3,VFC.cold,1-k));for(const a of h.abs)a.cd=Math.max(0,a.cd-.45);await btWait(.35)}
   else if(c.k==='hour')await btHour(h);
+  else if(c.k==='stone'){btUnwind(S.prev);return new Promise(()=>{})}
+  else if(BTORD[c.k])await BTORD[c.k].go(h,c);
   else if(c.k==='run'){S.face=Math.floor(S.face/2);btShot({a:40,p:14,w:320,d:340,at:[9,15],k:.62,s:4});await Promise.all(alive().map((q,i)=>btGo(q,[q.bt.x-7,q.bt.y],.8+i*.05)));S.fled=1;return}
   if(h.down)return;let t=pip?0:cost;if(h.bt.soon){t*=.35;h.bt.soon=0}
   for(const a of h.abs)if(a.cd>0)a.cd=Math.max(0,a.cd-cost/100*(h.cdRate||1));
-  h.nt=clock+t;if(S.trade&&!S.trade.dead&&S.trade.nt<h.nt){const q=S.trade.nt;S.trade.nt=h.nt;h.nt=q}
+  h.nt=clock+t;if(c.k!=='wait')h.bt.edge=0;if(S.yield!=null){h.nt=S.yield;S.yield=null;return}if(S.trade&&!S.trade.dead&&S.trade.nt<h.nt){const q=S.trade.nt;S.trade.nt=h.nt;h.nt=q}
   if(t>0){if(h.rage>0)h.rage--;if(h.blind>0)h.blind--;if(h.bear>0&&--h.bear===0)h.temp=0;return}
   await btWait(.1)}}
 // ---------- the end of it ----------
@@ -18425,13 +18429,15 @@ const btPort=(e,k)=>{const im=e.hero?hsprOf(e):monImg(e);k.width=k.height=48;con
 function btCmds(h){const S=BTL.st,L=[];if(S.face>=12)L.push({k:'hour',n:'Strike Twelve',cls:'hr',ic:'🕛',d:'Stops time and brings twelve strokes down on every one of them. Breaks whatever they were about to do.'});
  L.push({k:'atk',n:'Attack',ic:{sword:'⚔',dagger:'🗡',bow:'🏹',staff:'🔮'}[wpnOf(h)]||'⚔',V:BTV.atk,d:wpnRanged(h)?'Anyone, in either row.':'Whoever is in the front row.',t:btAtkT(h)});
  h.abs.forEach((a,i)=>{const V=BTV[a.id],A=AB[a.id];if(V)L.push({k:'ab',i,n:A.n,ic:A.ic,V,d:V.d,cd:Math.ceil(a.cd-.001),t:btCost(h,{k:'ab',i})})});
- L.push({k:'items',n:'Items',ic:'🎒',g:1,d:'What is in the bag.',no:!Object.keys(BTITEM).some(btHasItem)},{k:'guard',n:'Guard',ic:'🛡',g:1,d:h.job==='fighter'?'Half the hurt, and he takes the blows meant for friends.':'Half the hurt until his next turn.',t:btCost(h,{k:'guard'})});
+ btSpots().forEach((q,i)=>L.push({k:'spot',i,n:q.n,ic:q.ic,cls:'sp',d:q.d,t:btCost(h,{k:'spot',i}),no:!btSpotOk(q)}));
+ L.push({k:'items',n:'Items',ic:'🎒',g:1,d:'What is in the bag.',no:!Object.keys(BTITEM).some(btHasItem)},{k:'guard',n:'Guard',ic:'🛡',g:1,d:h.job==='fighter'?'Half the hurt, and he takes the blows meant for friends.':'Half the hurt until his next turn.',t:btCost(h,{k:'guard'})},{k:'wait',n:'Wait',ic:'⏳',g:1,d:alive().length>1?'Gives his place away: the next friend acts at once.':'Draws the next foe in early. He answers straight after, and harder.',t:0});
+ if(inv.stoneMax)L.push({k:'stone',n:'Take back',ic:'⌛',cls:'tk',g:1,no:!(inv.stones>0&&S.prev),d:inv.stones>0?'The Turn-Stone: his last order never happened. '+inv.stones+' left until he sleeps.':'Dim. It fills when he sleeps.'});
  if(S.pips)L.push({k:'pip',n:'Steal turn',cls:'st',g:1,d:'Spend a turn you took: what he does next costs no time at all.'});if(!S.boss)L.push({k:'run',n:'Run',ic:'👣',g:1,d:'Out of here. Half the clock goes with it.'});return L}
 const btItems=()=>Object.keys(BTITEM).filter(btHasItem).map(k=>({k:'item',i:k,n:BTITEM[k].n+' ×'+inv[k],ic:{pot:'🧪',flask:'🔥',thunder:'⚡',blink:'✨'}[k],V:BTITEM[k],d:BTITEM[k].d,t:60}));
 function btMenu(h,fresh){const m=$('btM');btU.cmds=btU.mode==='items'?btItems():btCmds(h);if(fresh)btU.sel=Math.max(0,btU.cmds.findIndex(c=>c.k==='hour'||c.k==='atk'));btU.sel=Math.min(btU.sel,btU.cmds.length-1);
  const B=(c,i)=>'<button data-i="'+i+'" class="'+(c.cls||'')+(i===btU.sel?' sel':'')+(c.cd>0||c.no?' no':'')+(c.k==='pip'&&btU.pip?' on':'')+'"><span class="ci">'+(c.ic||'')+'</span>'+btEsc(c.n)+(c.cd>0?'<span class="t"><em>'+c.cd+(c.cd>1?' turns':' turn')+'</em></span>':c.t!=null?'<span class="t'+(c.t<=70?' k':'')+'">'+'<u></u>'.repeat(c.t<=5?0:c.t<=70?1:2)+'</span>':'')+'</button>';
  const A=btU.cmds.map((c,i)=>[c,i]);m.innerHTML='<div class="nm">'+btEsc(btU.mode==='items'?'Items':h.name)+'<small>'+(btU.mode==='items'?'':JOBS[h.job]&&!h.cid?JOBS[h.job].n:'')+'</small></div><div class="ab_">'+A.filter(([c])=>!c.g).map(([c,i])=>B(c,i)).join('')+'</div><div class="g2">'+A.filter(([c])=>c.g).map(([c,i])=>B(c,i)).join('')+'</div><div class="ds"></div>';
- m.classList.remove('off');btSelUi()}
+ m.classList.remove('off');btSelUi();$('bt').style.setProperty('--mh',m.offsetHeight+'px')}
 function btSelUi(){const c=btU.cmds[btU.sel];document.querySelectorAll('#btM button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===btU.sel));const d=document.querySelector('#btM .ds');if(d&&c)d.textContent=btU.mode==='aim'?(btU.tg&&btU.tg.hero?btU.tg.name:btU.tg?btU.tg.n+(btU.tg.next?': '+btWord(btU.tg):''):''):c.d}
 const btWord=m=>{const k=m.wind?m.wind.k:m.next&&m.next.k;const I=BTI[k];return I?(m.wind?I.n.toLowerCase()+', gathering':I.n.toLowerCase()):''};
 function btPickCmd(i){const h=btU.h,S=BTL.st,c=btU.cmds[i];if(!c||!btU.ask)return;btU.sel=i;if(c.cd>0||c.no){SFX.deny();btSelUi();return}
@@ -18497,20 +18503,33 @@ function btWonUi(S){return new Promise(res=>{const v=$('btV'),h=leader(),lv=h.lv
 // ================= the new battles, on trial: down in the Knot, everything moves at once =================
 // Nobody takes turns here any more. He walks as long as the key is held; packs wander about on business of their own, and run at him if they see him.
 // Walk into one from behind and he goes first; let one catch his back and it does. Then the clock strikes, the picture breaks, and the fight is on (92b).
-const BTW={held:[],q:null,packs:{},map:null,calm:0,v:5.4,meet:0};
-const btRoam=()=>!!(BTL.on&&WND&&!WND.over&&cur&&cur.wind&&!BTL.st&&state==='play'&&!btHere());
+const BTW={held:[],q:null,packs:{},map:null,calm:0,v:5.4,meet:0,still:0,rt:0,rate:80,round:.9};
+// places whose own fight is still the old kind. They keep the old rules, steps and all, until each is turned over
+const BTOLD=new Set(['rimehollow','wolfgate','frostbell','reedcuts','hhair','seam','anvil','bellows','heartfall']);
+const btNew=()=>!!(BTL.on&&cur&&!BTOLD.has(cur.id));
+const btRoam=()=>!!(btNew()&&!(WND&&WND.over)&&!BTL.st&&state==='play'&&!btHere()&&!combat&&!CSC.fight);
+// rooms that run on his steps: one step is one beat, and standing still stops them
+const btStepRoom=()=>!!(cartOn()&&flags.tut<7||cur.sunk||cur.id==='grove'&&sgIn()||/^(hhrooms|anvilr|crpath|crslide)$/.test(cur.id));
 const btGap=e=>e._g?Math.max(Math.abs(e.x-e._g[0]),Math.abs(e.y-e._g[1])):0;
 const btIsFoe=m=>m&&!m.dead&&!m.ally&&(!m.obj||m.k==='nest');
 // ---------- his feet ----------
-{const f=act;act=function(dx,dy){if(!btRoam()||typeof dx!=='number'||!dx&&!dy)return f.apply(this,arguments);if(!canAct()||BTW.meet)return false;
-  if(btGap(P)>.16){BTW.q=[dx,dy];return true}P._d=[dx,dy];const m=monAt(P.x+dx,P.y+dy);if(btIsFoe(m)){turnTo(P,dx,dy);btMeet(m,'step');return true}lastAct=0;return f.apply(this,arguments)}}
-// a step costs nobody a turn: he looks about, picks things up, and the world carries on
-{const f=spend;spend=function(c){if(!btRoam())return f.apply(this,arguments);turn++;fov();magnet();hud()}}
+{const f=act;act=function(dx,dy){if(!btRoam()||typeof dx!=='number'||!dx&&!dy)return f.apply(this,arguments);if(!canAct()||BTW.meet||BTW.mute)return false;
+  if(btGap(P)>.16){BTW.q=[dx,dy];return true}P._d=[dx,dy];const m=monAt(P.x+dx,P.y+dy);if(btIsFoe(m)){turnTo(P,dx,dy);btMeet(m,'step');return true}lastAct=0;const c0=confirmT&&confirmT[2],r=f.apply(this,arguments);if(confirmT&&confirmT[2]!==c0){BTW.mute=1;BTW.held=[]}return r}}
+// a step costs nobody a turn. It is still a beat for whatever in the room listens for one (40_time.js calls this from the bottom of spend)
+function btStep(c){if(c<=0)return;turn++;stats.turns++;BTW.still=0;P.nt=clock;if(cur.onTick)cur.onTick();if(state!=='play')return;fov();magnet();hud()}
+// and with nobody stepping the world goes on: people stroll, hurts close slowly out of doors, and the place keeps its own time
+function btRound(){npcTurns();for(const h of party){if(h.down){h.down=false;h.hp=Math.max(1,h.hp)}for(const k of['burn','poison'])if(h[k]>0){h[k]--;withP(h,()=>hurtP(k==='burn'?2:1,null,{raw:1,src:k==='burn'?'Burning':'Poison'}));if(state!=='play')return}if(!cur.wind&&!cur.hole&&h.hp<h.max&&minuteOf()%6===0)withP(h,()=>heal(1,true))}
+ for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(fireG[y][x]>0)fireG[y][x]--;if(smoke[y][x]>0)smoke[y][x]--;if(thorn[y][x]>0)thorn[y][x]--}
+ if(BTW.still>1.1&&!btStepRoom()&&cur.onTick)cur.onTick()}
+// anything that used to start a fight where he stood now makes them come for him: whoever is awake, all at once (the frame loop below waits until he can answer)
+{const f=startCombat;startCombat=function(){if(BTL.st)return;if(!btNew()||CSC.fight)return f.apply(this,arguments);BTW.rouse=BTW.rouse||T;travel=null}}
+{const f=wake;wake=function(){if(btNew())return;return f.apply(this,arguments)}}
+{const f=snap;snap=function(){if(btNew())return;return f.apply(this,arguments)}}
 {const f=wpnShoot;wpnShoot=function(m){if(btRoam()){btHunt(m);return true}return f.apply(this,arguments)};const g=showInfo;showInfo=function(r,pin){if(btRoam()&&pin&&r&&r.t==='mon'&&btIsFoe(r.m)){btHunt(r.m);return}return g.apply(this,arguments)};
  const c=castSlot;castSlot=function(){if(btRoam()){targeting=null;SFX.deny();return}return c.apply(this,arguments)};const s=useSlot;useSlot=function(){if(btRoam()){SFX.deny();return}return s.apply(this,arguments)}}
 function btHunt(m){let b=null,bd=99;for(const[dx,dy]of D4){const x=m.x+dx,y=m.y+dy,d=manh(x,y,P.x,P.y);if(inb(x,y)&&!solid(x,y)&&d<bd){bd=d;b=[x,y]}}if(!b)return;if(manh(m.x,m.y,P.x,P.y)===1){act(m.x-P.x,m.y-P.y);return}startTravel(b[0],b[1],null);if(travel)travel.foe=m}
-addEventListener('keydown',e=>{const k=KM[e.key.toLowerCase()];if(!k||typeof k[0]!=='number'||!k[0]&&!k[1])return;if(!BTW.held.some(h=>h[2]===e.key.toLowerCase()))BTW.held.unshift([k[0],k[1],e.key.toLowerCase()])});
-addEventListener('keyup',e=>{BTW.held=BTW.held.filter(h=>h[2]!==e.key.toLowerCase())});addEventListener('blur',()=>{BTW.held=[]});
+addEventListener('keydown',e=>{const k=KM[e.key.toLowerCase()];if(e.repeat||!k||typeof k[0]!=='number'||!k[0]&&!k[1])return;BTW.mute=0;BTW.stuck=null;if(!BTW.held.some(h=>h[2]===e.key.toLowerCase()))BTW.held.unshift([k[0],k[1],e.key.toLowerCase()])});
+addEventListener('keyup',e=>{BTW.mute=0;BTW.held=BTW.held.filter(h=>h[2]!==e.key.toLowerCase())});addEventListener('blur',()=>{BTW.held=[]});
 // ---------- theirs ----------
 const BTWALK={rat:[2.1,4.1],spitrat:[1.6,2.9],spider:[1.5,3.7],roach:[1.1,2.7],ratpiper:[1.2,2.3]};
 const btPackOf=m=>m.pack||(m._pk||(m._pk='solo'+m.x+'_'+m.y));
@@ -18518,7 +18537,7 @@ function btPacks(){const G={};for(const m of mons)if(btIsFoe(m)){const k=btPackO
 const btOpen=(x,y,m)=>inb(x,y)&&!solid(x,y)&&!mons.some(q=>q!==m&&!q.dead&&q.x===x&&q.y===y)&&!itemAt(x,y)&&!exits.some(e=>e.x===x&&e.y===y)&&!hazard(x,y)&&!npcAt(x,y);
 function btToward(m,tx,ty){const dx=Math.sign(tx-m.x),dy=Math.sign(ty-m.y),T_=Math.abs(tx-m.x)>=Math.abs(ty-m.y)?[[dx,0],[0,dy]]:[[0,dy],[dx,0]];for(const[a,b]of T_)if((a||b)&&(btOpen(m.x+a,m.y+b,m)||m.x+a===P.x&&m.y+b===P.y))return btWalk(m,a,b);return false}
 function btWalk(m,a,b){m._d=[a,b];turnTo(m,a,b);if(m.x+a===P.x&&m.y+b===P.y){btMeet(m,'touch');return true}m.x+=a;m.y+=b;m.step^=1;return true}
-function btThink(k,p,dt){const L=p.lead;if(L.boss||L.obj){if(L.boss&&cheb(L.x,L.y,P.x,P.y)<=4&&T>BTW.calm)btMeet(L,'step');return}p.t-=dt;const near=p.L.filter(m=>!m.obj).map(m=>[m,Math.hypot(m._g?m._g[0]-P.rx:m.x-P.x,m._g?m._g[1]-P.ry:m.y-P.y)]).sort((a,b)=>a[1]-b[1])[0];
+function btThink(k,p,dt){const L=p.lead;if(L.boss||L.obj){if(L.boss&&cur.wind&&cheb(L.x,L.y,P.x,P.y)<=4&&T>BTW.calm)btMeet(L,'step');return}p.t-=dt;const near=p.L.filter(m=>!m.obj).map(m=>[m,Math.hypot(m._g?m._g[0]-P.rx:m.x-P.x,m._g?m._g[1]-P.ry:m.y-P.y)]).sort((a,b)=>a[1]-b[1])[0];
  if(p.mode==='daze'){if(p.t<=0){p.mode='roam';p.t=.5}return}
  if(p.mode==='roam'&&T>BTW.calm&&near){const[m,d]=near,D=m._d||[1,0],b=(P.x-m.x)*D[0]+(P.y-m.y)*D[1]<0;// it hears less behind it
   if(d<(b?2.2:5.6)&&vis[m.y]&&vis[m.y][m.x]){p.mode='see';p.t=.5;for(const q of p.L)if(!q.obj){turnTo(q,P.x-q.x,P.y-q.y);q._d=[Math.sign(P.x-q.x),Math.sign(P.y-q.y)];jSq(q,-.25)}ftext(wx(m),wy(m)-26,'!','#ff6a4a',1.9,.8);SFX.warn();return}}
@@ -18529,27 +18548,30 @@ function btThink(k,p,dt){const L=p.lead;if(L.boss||L.obj){if(L.boss&&cheb(L.x,L.
   if(m===L){if(p.t>0)continue;p.t=.2+Math.random()*(Math.random()<.4?1.8:.1);const D=m._d&&Math.random()<.7?m._d:pick(D4),far=cheb(m.x,m.y,p.home[0],p.home[1])>5;if(far)btToward(m,...p.home);else if(btOpen(m.x+D[0],m.y+D[1],m))btWalk(m,D[0],D[1]);else m._d=pick(D4)}
   else if(manh(m.x,m.y,L.x,L.y)>2)btToward(m,L.x,L.y);else if(Math.random()<dt*.3){const D=pick(D4);if(btOpen(m.x+D[0],m.y+D[1],m))btWalk(m,...D)}}}
 // ---------- every frame ----------
-function btGlide(e,v,dt){let g=e._g;if(!g||Math.hypot(g[0]-e.x,g[1]-e.y)>3)g=e._g=[e.x,e.y];const dx=e.x-g[0],dy=e.y-g[1],d=Math.hypot(dx,dy),s=v*dt;if(d<=s){g[0]=e.x;g[1]=e.y}else{g[0]+=dx/d*s;g[1]+=dy/d*s}e.rx=g[0];e.ry=g[1]}
+function btGlide(e,v,dt){let g=e._g;if(!g)g=e._g=Math.hypot(e.rx-e.x,e.ry-e.y)<2?[e.rx,e.ry]:[e.x,e.y];if(Math.hypot(g[0]-e.x,g[1]-e.y)>3){g[0]=e.x;g[1]=e.y}const dx=e.x-g[0],dy=e.y-g[1],d=Math.hypot(dx,dy),s=v*dt;if(d<=s){g[0]=e.x;g[1]=e.y}else{g[0]+=dx/d*s;g[1]+=dy/d*s}e.rx=g[0];e.ry=g[1]}
 C6.fr.push(dt=>{const on=btRoam();document.body.classList.toggle('btroam',on);if(on&&!(BTW.hf=(BTW.hf||0)+1&3)){const e=$('windHud'),r=$('party').getBoundingClientRect();if(e&&r.height)e.style.top=Math.round(r.bottom+8)+'px'}if(!on){BTW.map=null;return}if(BTW.map!==cur){BTW.map=cur;BTW.packs={};BTW.q=null;BTW.calm=Math.max(BTW.calm,T+1);for(const e of party.concat(mons))e._g=null}
- const live=canAct()&&!BTW.meet;if(live){nextTick=(clock+=dt*40)+100;btPacks()}
- let run=1;if(live&&btGap(P)<=.16){const h=BTW.held[0];const q=h?trnDir(h[0],h[1]):BTW.q;BTW.q=null;if(q){if(h){travel=null;if(pinned)hideInfo()}act(...q)}}
- if(!canAct()&&!BTW.meet)BTW.held.length=0;for(const h of party)btGlide(h,BTW.v,dt);
+ const live=canAct()&&!BTW.meet;if(live){nextTick=(clock+=dt*BTW.rate)+100;btPacks();BTW.still+=dt;if((BTW.rt+=dt)>=BTW.round){BTW.rt=0;btRound();if(state!=='play'||!canAct())return}
+  if(BTW.rouse){const L=mons.filter(m=>btIsFoe(m)&&!m.obj&&m.awake&&cheb(m.x,m.y,P.x,P.y)<=12).sort((a,b)=>manh(a.x,a.y,P.x,P.y)-manh(b.x,b.y,P.x,P.y));if(!L.length)BTW.rouse=0;else if(T-BTW.rouse>.55){BTW.rouse=0;btMeet(L[0],'rise',L);return}}}
+ let run=1;if(live&&btGap(P)<=.16){const h=BTW.held[0];const q=h?trnDir(h[0],h[1]):BTW.q;BTW.q=null;const K=BTW.stuck;
+  // pushing at something that will not give: once is enough, until it moves or he does
+  if(q&&!(h&&K&&K[0]===P.x&&K[1]===P.y&&K[2]===q[0]&&K[3]===q[1]&&(solid(P.x+q[0],P.y+q[1])||npcAt(P.x+q[0],P.y+q[1])||T<K[4]))){if(h){travel=null;if(pinned)hideInfo()}const x=P.x,y=P.y;act(...q);BTW.stuck=h&&P.x===x&&P.y===y?[x,y,q[0],q[1],T+.4]:null}}
+ if(!canAct()&&!BTW.meet)BTW.held.length=0;if(cutscene&&!BTW.meet){for(const e of party.concat(mons))e._g=null;return}for(const h of party)btGlide(h,BTW.v,dt);
  if(live){for(const k in BTW.packs)btThink(k,BTW.packs[k],dt);if(travel&&travel.foe&&!travel.foe.dead&&T-(BTW.ht||0)>.4){BTW.ht=T;const m=travel.foe;btHunt(m)}}
  for(const m of mons){if(m.obj&&m.k!=='nest'||m.boss)continue;const s=BTWALK[m.k]||[1.5,3],p=BTW.packs[btPackOf(m)];if(!BTW.meet)btGlide(m,s[p&&p.mode==='chase'?1:0],dt);if(live&&!BTW.meet&&btIsFoe(m)&&T>BTW.calm&&m._g&&Math.hypot(m._g[0]-P.rx,m._g[1]-P.ry)<.86)btMeet(m,'touch')}});
 {const st=document.createElement('style');st.textContent='body.btroam #abil,body.btroam #order{display:none!important}#btZ{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none;display:none}';document.head.appendChild(st)}
 
 // ---------- they meet ----------
-function btMeet(m,how){if(BTW.meet||!btRoam()||BTL.st)return;BTW.meet=1;BTW.held=[];BTW.q=null;travel=null;const k=btPackOf(m),p=BTW.packs[k]||{L:[m],mode:'roam'},see=p.mode==='chase'||p.mode==='see',to=[m.x-P.x,m.y-P.y],D=m._d||[0,0],E=P._d||[0,0];
- const first=m.boss?null:how==='step'?(!see||D[0]*to[0]+D[1]*to[1]>0?'hero':null):E[0]*to[0]+E[1]*to[1]<0?'foe':see?null:'hero';
- const foes=mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
+function btMeet(m,how,all){if(BTW.meet||!btRoam()||BTL.st)return;BTW.meet=1;BTW.held=[];BTW.q=null;travel=null;const k=btPackOf(m),p=BTW.packs[k]||{L:[m],mode:'roam'},see=p.mode==='chase'||p.mode==='see',to=[m.x-P.x,m.y-P.y],D=m._d||[0,0],E=P._d||[0,0];
+ const first=m.boss||how==='rise'?null:how==='step'?(!see||D[0]*to[0]+D[1]*to[1]>0?'hero':null):E[0]*to[0]+E[1]*to[1]<0?'foe':see?null:'hero';
+ const foes=all||mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
  // the clash: everything stops, a white star where they touch
  const X=(wx(P)+wx(m))/2,Y=(wy(P)+wy(m))/2;(SFX.crit||SFX.hit)();shake(8);hitstop(.18);vfFx(.4,q=>{vfStar(X,Y,16,20+60*vfEo3(q),VFC.white,1-q,.4,6,.05);vfHoop(X,Y,16,8+50*vfEo3(q),4*(1-q)+.4,first==='foe'?[255,90,60]:VFC.gold,1-q)});jSq(P,.3);jSq(m,.3);
- later(.24,()=>btShatter(X,Y,first,()=>{BTW.meet=0;btStage({arena:foes.some(q=>q.boss)?'court':'cellar',foes,first,done:o=>btBack2(o,keep,at,foes)});btFight().catch(e=>{console.error(e);window.__err=e;if(BTL.st){const S=BTL.st;btClose();btBack2({r:'fled',S,items:[],kills:0},keep,at,foes)}})}))}
+ later(.24,()=>btShatter(X,Y,first,()=>{BTW.meet=0;btStage({arena:btArenaFor(foes),foes,first,done:o=>btBack2(o,keep,at,foes)});btFight().catch(e=>{console.error(e);window.__err=e;if(BTL.st){const S=BTL.st;btClose();btBack2({r:'fled',S,items:[],kills:0},keep,at,foes)}})}))}
 // back where he stood, with what is left of them
 function btBack2(o,keep,at,foes){const land=()=>{ms(keep.id).btTrim=1;for(const id in o.S.dead)ms(keep.id).dead[id]=o.S.dead[id];const nw=cutscene;loadMap(keep.id,at);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(keep.seen[y]&&keep.seen[y][x])seen[y][x]=1;
   mons=keep.mons.filter(m=>!m.dead&&!m.temp);items=keep.items;for(const it of o.items){const s=freeNear(at[0],at[1])||at;let q=s;for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[2,0],[-2,0]])if(inb(s[0]+a,s[1]+b)&&!solid(s[0]+a,s[1]+b)&&!itemAt(s[0]+a,s[1]+b)){q=[s[0]+a,s[1]+b];break}it.x=q[0];it.y=q[1];items.push(it)}
   for(const m of foes)if(!m.dead){const b=m._was;if(b){m.x=m.rx=b[0];m.y=m.ry=b[1]}m.awake=false;m.obj=m._ob||0;m._g=null;m.open=0;m.burn=m.poison=0}for(const h of party)h._g=null;BTW.map=cur;BTW.packs={};btPacks();if(o.r==='fled'){const p=BTW.packs[keep.pk];if(p){p.mode='daze';p.t=5}}BTW.calm=T+(o.r==='fled'?3:1.2);cutscene=null;combat=false;fov();hud();
-  battleKills=o.kills;if(o.r==='won'){if(o.S.xp){windXP(o.S.xp);jobXP(o.S.xp)}if(cur.onBattleEnd)cur.onBattleEnd();questTick()}};
+  battleKills=o.kills;if(o.r==='won'){if(o.S.xp){btLevel(o.S.xp);jobXP(o.S.xp)}if(cur.onBattleEnd)cur.onBattleEnd();questTick()}};
  cutscene='bt';btWipe(land)}
 {const f=btStage;btStage=function(o){for(const m of o.foes){m._was=[m.x,m.y];m._ob=m.obj}return f(o)}}
 
@@ -18714,7 +18736,8 @@ C6.ov.push(()=>{const S=BTL.st,V=S&&btHere()&&!(BTL.bot&&!BTL.show)?btSeen():nul
 #btC.hit canvas{animation:btC .4s cubic-bezier(.2,1.6,.4,1)}@keyframes btC{0%{transform:scale(1.28)}}
 .btF{position:absolute;left:0;top:0;font:700 17px var(--sans);color:#ffe08a;text-shadow:0 1px 0 #000,0 0 8px #000,0 0 3px #000;white-space:nowrap;z-index:5}.btF:before{content:"";display:inline-block;width:10px;height:10px;transform:rotate(45deg);background:linear-gradient(135deg,#fff4c4,#f0b83a);box-shadow:0 0 12px #ffcf5a;margin-right:7px}
 #btN i{font-style:normal;color:#ffe08a}#btN{z-index:6;position:absolute;right:132px;top:max(16px,env(safe-area-inset-top));width:236px;padding:9px 14px 11px;font:14px/1.38 var(--sans);color:#efe4cc;opacity:0;transform:translateX(14px);transition:opacity .3s,transform .3s}#btN.on{opacity:1;transform:none}#btN b{display:block;font:700 18px var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--goldhi)}#btN:after{content:"";position:absolute;right:-18px;top:34px;border:9px solid transparent;border-left:12px solid #c8963c}
-@media (max-width:760px){#btG{top:auto;bottom:calc(max(6px,env(safe-area-inset-bottom)) + 222px);padding:5px 12px 6px;min-width:150px}#btG .l{font-size:18px}#btG .d{font-size:12px;gap:9px}#btC .lb{top:80px;font-size:12px}#btC .pp{margin-top:18px!important}#btN{right:8px;top:124px;width:210px;font-size:13px}#btN:after{right:26px;top:-19px;border:9px solid transparent;border-bottom:12px solid #c8963c}}
+@media (max-width:760px){#btG{top:auto;bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--mh,222px) + 8px);padding:5px 12px 6px;min-width:150px}#btG .l{font-size:18px}#btG .d{font-size:12px;gap:9px}#btC .lb{top:80px;font-size:12px}#btC .pp{margin-top:18px!important}#btN{right:8px;top:124px;width:210px;font-size:13px}#btN:after{right:26px;top:-19px;border:9px solid transparent;border-bottom:12px solid #c8963c}}
+#btM .g2 button{white-space:nowrap}@media (max-width:760px){#btM .g2 button{font-size:13px;padding-left:4px;padding-right:2px}#btM .g2 .ci{margin-right:3px}}
 @media (max-height:520px){#btG{left:max(14px,env(safe-area-inset-left));top:14px;transform:none}#btG.n{animation:none}#btG .l{font-size:19px}}`;document.head.appendChild(st)}
 function btPlate(){const S=BTL.st,e=$('btG');if(!S||!e)return;const V=btSeen(),C=S.cue;let h='',k='',sg='';
  if(S.phase==='choose'&&V){const m=V.main;if(V.ally){k='';sg='a'+party.indexOf(m);h='<div class="l">'+btEsc(m.name)+'</div><div class="d"><span><b>'+m.hp+'</b>/'+m.max+'</span></div>'}
@@ -18730,6 +18753,303 @@ function btWhy(n,why,e){const S=BTL.st,b=$('bt');if(!S||!b||BTL.bot&&!BTL.show)r
  const a=d.animate([{transform:'translate('+x+'px,'+(y+16)+'px) scale(.6)',opacity:0},{transform:'translate('+x+'px,'+y+'px) scale(1.15)',opacity:1,offset:.1},{transform:'translate('+x+'px,'+(y-8)+'px) scale(1)',opacity:1,offset:.58,easing:'cubic-bezier(.6,0,.8,.4)'},{transform:'translate('+X+'px,'+Y+'px) scale(.5)',opacity:.9}],{duration:1500,fill:'forwards'});a.onfinish=()=>{d.remove();c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')};
  if(!flags.bt_twelve){flags.bt_twelve=1;btNote('The Twelve','Clever blows move the hand: weak spots, breaks, shoves, perfect presses. At twelve, <i>Strike Twelve</i> opens in the menu and hits them all.',9)}}
 function btNote(t,x,s){const e=$('btN');if(!e)return;e.innerHTML='<b>'+t+'</b>'+x;e.classList.add('on');const k=++BTG.note;later(s,()=>{if(k===BTG.note)e.classList.remove('on')})}
+
+// ================= the new battles, out of doors: one ground for each kind of place =================
+// Each is a small real map (30 by 30, like the two under the mill), so its grass, its trees, its weather and the hour of the day are the game's own.
+// The fight stands in the middle; round it, things that belong there; then trees; and behind the trees a painted distance that goes all the way round.
+// Nobody's ground is the same shape: the verge bends with the road, the garden is a ring, the Capwood crowds in.
+const BTFAR={meadow:0,grove:1,cap:2,rot:3,gorge:4,yard:5};
+// ---------- the distance: one long picture, wrapped round (in eight strips: a model's paint cannot be more than 512 wide) ----------
+const btRidge=(g,W,H,R,y0,amp,rough,cols,bump)=>{// a line of hills: a few slow waves that meet end to end, and something growing along the top
+ const K=[];for(let i=1;i<=8;i++)K.push([i*3+(i>3?i*2:0)+(R()*3|0),R()*6.28,amp*1.5/Math.pow(i,rough)]);const top=x=>y0+K.reduce((a,[f,p,q])=>a+Math.sin(x/W*6.2832*f+p)*q,0);
+ for(let x=0;x<W;x++){const y=Math.round(top(x)-(bump?bump(x,R):0));g.fillStyle=cols[0];g.fillRect(x,y,1,2);g.fillStyle=cols[1];g.fillRect(x,y+2,1,7);g.fillStyle=cols[2];g.fillRect(x,y+9,1,H)}return top};
+const btSky=(g,W,H,R,st,cl)=>{for(let y=0;y<H;y++){const u=y/H*(st.length-1),i=Math.min(st.length-2,u|0),f=u-i;for(let x=0;x<W;x+=2){const d=((x>>1)+y)%2?.16:-.16,k=Math.max(0,Math.min(1,f+d))>.5?1:0;g.fillStyle=st[i+k];g.fillRect(x,y,2,1)}}
+ if(cl)for(let i=0;i<26;i++){const x=R()*W,y=R()*H*.5,n=5+R()*9|0;for(let k=0;k<n;k++){const a=x+(k-n/2)*9+R()*5,r=3+Math.sin(k/n*3.14)*9*R()+3;for(const[c,o]of[[cl[1],2],[cl[0],0]]){g.fillStyle=c;for(const X of[a,a-W,a+W])g.fillRect(Math.round(X-r),Math.round(y-r*.5+o),Math.round(r*2),Math.round(r*.9))}}}};
+const btTrees=(h,w)=>(x,R)=>Math.abs(Math.sin(x*w)+Math.sin(x*w*2.3+1)*.6)*h;
+const BTFARP=[
+ // the Petal Vale: blossom on the near hills, the river, and the windmill, whose sails do not turn
+ ({g,R,w:W,h:H})=>{btSky(g,W,H,R,['#8fb4d8','#a8c6e0','#c4d6e4','#e4dcdc','#f4dcd0'],['#f6efe8','#dcdce4']);btRidge(g,W,H,R,H*.34,13,1.1,['#9fb2c8','#8fa4bc','#869cb4']);btRidge(g,W,H,R,H*.42,11,1,['#8fae9c','#7c9e8c','#70927f'],btTrees(3,.11));
+  const t=btRidge(g,W,H,R,H*.49,9,1,['#c89ab0','#a87f92','#6f9468'],btTrees(5,.09));for(let i=0;i<900;i++){const x=R()*W|0;g.fillStyle=R()<.5?'#e8b8c8':'#f4d4dc';g.fillRect(x,t(x)-4+R()*9|0,2,1)}btRidge(g,W,H,R,H*.57,6,1,['#86a85c','#6f9450','#5c8044'],btTrees(4,.13));;for(let i=0;i<90;i++){const x=R()*W,y=H*.6+R()*H*.2,w=20+R()*60,h=5+R()*9,c=['#7a9c54','#8fae5e','#688a4a','#a8b466','#6f9450'][R()*5|0];g.fillStyle=c;for(let k=0;k<h;k++)g.fillRect(Math.round(x+k*1.6),Math.round(y+k),Math.round(w),1);g.fillStyle='#4f7040';for(let k=0;k<w;k+=3)g.fillRect(Math.round(x+k),Math.round(y-1-(k*7%3?0:1)),3,2)}for(let i=0;i<120;i++){const x=R()*W,y=H*.56+R()*H*.22,r=2+R()*3;g.fillStyle='#48663a';g.fillRect(x-r|0,y-r|0,r*2|0,r*1.6|0);g.fillStyle=R()<.35?'#dca4b8':'#7ba056';g.fillRect(x-r|0,y-r-1|0,r*1.5|0,r|0)}
+  for(const[x,s]of[[W*.86,1],[W*.8,.9],[W*.33,.7]]){const y=t(x)-2,F=(a,b,c,d,q)=>{g.fillStyle=q;g.fillRect(Math.round(x+a*s),Math.round(y+b*s),Math.ceil(c*s),Math.ceil(d*s))};F(-7,-26,14,30,'#d8c8ac');F(-7,-26,5,30,'#efe2c8');F(-9,-32,18,7,'#8a4638');F(-5,-37,10,6,'#9c5444');g.strokeStyle='#4a3428';g.lineWidth=1.6*s;for(let k=0;k<4;k++){const a=k*1.571+.4;g.beginPath();g.moveTo(x,y-25*s);g.lineTo(x+Math.cos(a)*23*s,y-25*s+Math.sin(a)*23*s);g.stroke()}}},
+ // the grove: trunk behind trunk, and the light coming in low between them
+ ({g,R,w:W,h:H})=>{btSky(g,W,H,R,['#c89ab4','#dcb0c0','#f0cccc','#f8e0d0','#fae8d4']);for(let l=0;l<4;l++){const c=[['#d8a8bc','#c894ac'],['#b88aa4','#a47690'],['#8c6880','#74546c'],['#5c4458','#483646']][l];for(let i=0;i<26+l*7;i++){const x=R()*W,w=3+l*2.4+R()*3,lean=(R()-.5)*14;g.fillStyle=c[1];for(let y=0;y<H;y+=2)g.fillRect(Math.round(x+lean*y/H),y,Math.round(w),2);g.fillStyle=c[0];for(let y=0;y<H;y+=2)g.fillRect(Math.round(x+lean*y/H),y,Math.max(1,Math.round(w*.3)),2)}
+   for(let i=0;i<70;i++){const x=R()*W,y=R()*H*(.34-l*.03),r=10+R()*18;g.fillStyle=R()<.4?c[1]:c[0];for(let k=0;k<9;k++)g.fillRect(Math.round(x+(R()-.5)*r*2),Math.round(y+(R()-.5)*r),8+R()*10|0,4+R()*5|0)}}
+  btRidge(g,W,H,R,H*.86,5,1,['#7a9a5a','#64864c','#50703e'],btTrees(5,.17))},
+ // the Capwood: it goes on, and it glows a little, and nothing in it is a tree
+ ({g,R,w:W,h:H})=>{btSky(g,W,H,R,['#16222e','#1c3038','#244440','#2e5448','#38604c']);for(let l=0;l<4;l++){const s=[['#26444a','#1e383e'],['#2c4a48','#203a3a'],['#2a3c3c','#1c2c2e'],['#1c2626','#121a1c']][l];for(let i=0;i<20;i++){const x=R()*W,y=H*(.12+.17*l)+R()*H*.24,r=16+l*8+R()*20,st=5+l*2+R()*5;g.fillStyle=s[1];g.fillRect(Math.round(x-st/2),y|0,st|0,H);g.fillStyle=s[0];g.fillRect(Math.round(x-st/2),y|0,2,H);for(let k=0;k<r*.55;k++){const q=Math.sqrt(1-Math.pow(1-k/(r*.55),2))*r;g.fillStyle=k<3?s[0]:s[1];g.fillRect(Math.round(x-q),Math.round(y-r*.5+k),Math.round(q*2),1)}for(let k=0;k<5+l;k++){g.fillStyle=['#58e0c0','#7af0d0','#c8a0ff'][R()*3|0];g.globalAlpha=.3+l*.1;g.fillRect(Math.round(x+(R()-.5)*r*1.3),Math.round(y-R()*r*.3),2,2)}g.globalAlpha=1}}
+  btRidge(g,W,H,R,H*.9,5,1,['#2c4434','#1e3028','#14221e'])},
+ // the rot: wet walls, roots, holes with more of it behind
+ ({g,R,w:W,h:H})=>{g.fillStyle='#1c1220';g.fillRect(0,0,W,H);for(let i=0;i<900;i++){const x=R()*W,y=R()*H;g.fillStyle=['#261828','#301c30','#221426','#3a2236'][R()*4|0];const r=5+R()*20;g.fillRect(x-r|0,y-r*.5|0,r*2|0,r|0)}for(let i=0;i<46;i++){let x=R()*W,y=0;const w=3+R()*6;while(y<H){g.fillStyle='#120a14';g.fillRect(x|0,y|0,w+2|0,3);g.fillStyle='#4a2c40';g.fillRect(x|0,y|0,Math.max(1,w*.4|0),3);x+=Math.sin(y*.06+i)*1.6;y+=3}}for(let i=0;i<60;i++){const x=R()*W,y=H*.2+R()*H*.7,r=3+R()*6;g.fillStyle='#0a060c';g.fillRect(x-r|0,y-r*.6|0,r*2|0,r*1.2|0);g.fillStyle=R()<.5?'#d86a9a':'#8a3a6a';g.fillRect(x-r|0,y+r*.5|0,r*2|0,1)}},
+ // the gorge: two walls of rock and the drop between, with the road going on along the far one
+ ({g,R,w:W,h:H})=>{btSky(g,W,H,R,['#7f9cb8','#9cb4c8','#c0ccd4','#dcd8d0','#e8dcc8'],['#eee8e0','#ccd2da']);btRidge(g,W,H,R,H*.26,16,.8,['#a8aeb8','#98a0ac','#8c94a2']);for(const[y,a,c]of[[.36,15,['#8f8a88','#7c7876','#6c6868']],[.48,12,['#7c7068','#685e58','#564e4a']]]){const t=btRidge(g,W,H,R,H*y,a,.7,c,x=>((x*7919>>4)%5)*1.6);for(let i=0;i<700;i++){const x=R()*W|0,yy=t(x)+8+R()*70;g.fillStyle=R()<.5?c[0]:'#4a4440';g.fillRect(x,yy|0,2+R()*9|0,1);if(R()<.3)g.fillRect(x,yy|0,1,5+R()*12|0)}for(let i=0;i<60;i++){const x=R()*W|0,yy=t(x);g.fillStyle='#4c5e40';g.fillRect(x-4,yy-3|0,9,4);g.fillRect(x-2,yy-7|0,5,4)}}btRidge(g,W,H,R,H*.72,5,1,['#5e6a48','#4c583c','#3c4832'],btTrees(3,.2))},
+ // over the keep's wall: the hill it sits on, other towers, smoke
+ ({g,R,w:W,h:H})=>{btSky(g,W,H,R,['#6c7c98','#8c98ac','#b0b0b8','#d4c0b4','#e4c8ac'],['#d8ccc8','#a8a8b4']);btRidge(g,W,H,R,H*.34,14,1,['#8a94a4','#7c8696','#707a8a']);for(const x of[.08,.3,.55,.79]){const X=W*x,b=H*.14+R()*14;g.fillStyle='#5c5a64';g.fillRect(X|0,b|0,30,H);g.fillStyle='#74707a';g.fillRect(X|0,b|0,8,H);for(let k=0;k<4;k++){g.fillStyle='#5c5a64';g.fillRect((X-3+k*10)|0,b-7|0,6,8)}g.fillStyle='#e8b060';g.fillRect(X+14|0,b+18|0,3,6)}btRidge(g,W,H,R,H*.52,7,1,['#6a7460','#586250','#485242'],btTrees(5,.15))}];
+{const t0=p3Textures;p3Textures=function(){t0();BTFARP.forEach((f,i)=>{let C=null;for(let k=0;k<8;k++)b3Tex('bt_far'+i+'_'+k,{w:256,h:244,paint(){if(!C)C=b3Paint(2048,244,1957+i,f).paint();const c=document.createElement('canvas');c.width=256;c.height=244;c.getContext('2d').drawImage(C,-k*256,0);if(k===7)setTimeout(()=>C=null,4000);return c}})})}}
+ktMore({btfar:{n:'The distance',g:'Battle stages',big:1,flat:1,vs:6,f(M,{x,z,v}){const o=[x,z],R=v===3?345:400,N=32,H=v===4?170:v===3?230:185,lo=v===4?-40:-6;M.ref=[x,40,z];for(let i=0;i<N;i++){const a=btV(o,i/N*360,R),b=btV(o,(i+1)/N*360,R),m=btV(o,(i+.5)/N*360,R);b3Face(M,'bt_far'+v+'_'+(i>>2),[[a[0],lo,a[1]],[b[0],lo,b[1]],[b[0],H,b[1]],[a[0],H,a[1]]],[[0,0],[64,0],[64,244],[0,244]],256,244,{u0:(i&3)*64,ol:false,ref:[m[0]*2-o[0],40,m[1]*2-o[1]],sh:1.06})}M.vx=[[x-R,H,z-R],[x+R,0,z+R],[x-R,0,z+R],[x+R,H,z-R]]}}});
+// ---------- laying one out ----------
+// fn(put,R) gets a 30 by 30 sheet of grass with trees standing in a ring; put(x,y,letter) and polar puts for the rest
+function btSheet(seed,o,fn){const R=rng(seed),g=Array.from({length:30},(_,y)=>Array.from({length:30},(_,x)=>{const d=Math.hypot(x-15,y-15),a=Math.atan2(y-15,x-15),e=d+(o.edge?o.edge(a):0)+(hash(x*5+1,y*7+seed)-.5)*1.1;return e>o.r&&d<14.9?hash(x*3+seed,y*11)<(o.thick||.66)?'T':',':e>o.r-1.6?hash(x,y+seed)<.6?',':'.':hash(x+seed,y)<(o.tuft||.1)?',':'.'}));
+ const A={g,R,put(x,y,c){x=Math.round(x);y=Math.round(y);if(g[y]&&g[y][x]!=null)g[y][x]=c;return A},pol(deg,r,c){return A.put(15+Math.cos(deg*btDeg)*r,15+Math.sin(deg*btDeg)*r,c)},clear(x,y,n,c){for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++)if(Math.hypot(i,j)<=n+.3)A.put(x+i,y+j,c||'.')},path(P,c,w){for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[x,y]=P[i],n=Math.ceil(Math.hypot(x-a,y-b)*2);for(let k=0;k<=n;k++)for(let q=0;q<(w||1);q++)A.put(a+(x-a)*k/n,b+(y-b)*k/n+q,c||'=')}}};
+ fn(A);return g.map(r=>r.join(''))}
+const BTOUT=new Set();
+function btGround(id,o){BTOUT.add(id);BTAT.add(id);MAPS[id]=Object.assign({id,sub:'',tier:1,wisps:0,noTurn:1,camBox:[0,0,30,30],spawns:{start:[11,15]},nolane:['start'],decor:null,fore:()=>0,sea:'#3c5a34',ground:null},o);const M=MAPS[id],ol=o.onLoad;M.onLoad=function(){if(o.far!=null){const p=rtPut('btfar',15,15,{as:'btfar',v:o.far,fy:-20});p.up=0;p.all=1}for(const t of trees)t.bta=Math.atan2(t.ty-15,t.tx-15);for(const p of props)if(p.m3k&&p.kind!=='btfar'&&Math.hypot(p.tx-15,p.ty-15)>4)p.bt=Math.atan2(p.ty-15,p.tx-15);ol&&ol.call(this)};C3MAPS.add(id);TONE[id]=.5;OST_PLACE[id]=o.ost||'field'}
+// by day it is simply light, right to the edge; by night the lamps and the moon do it, but a fight can always be read
+{const f=fov;fov=function(){f();if(cur&&BTOUT.has(cur.id)){const k=Math.max(.62,Math.min(1,ambient()*1.15));for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){seen[y][x]=1;vis[y][x]=1;light[y][x]=Math.max(light[y][x]||0,k)}}}}
+// whatever stands between the lens and the fight is not there
+{const f=btSee;btSee=function(){f();if(!BTOUT.has(cur.id))return;for(const t of trees)if(t.bta!=null)t.gone=Math.cos(t.bta)*C3.si+Math.sin(t.bta)*C3.co>.12}}
+const btOutside=(k,map,o)=>BTA[k]=Object.assign({map,hero:BTA.cellar.hero,foe:BTA.cellar.foe,boss:[18,15]},o);
+
+// ---------- the verge of the Petal Road: the road bends past, somebody's cart is still in the ditch ----------
+btGround('btmeadow',{name:'The Petal Road',bio:'blossom',far:0,legend:{T:ktTree('blossom','oak','cherry','blossom','birch'),O:ktTree('twinoak'),p:ktProp('picket'),w:ktProp('wagon',{v:1}),c:ktProp('crates'),s:ktProp('swsack',{solid:0}),h:ktProp('barrow'),m:ktProp('gravestone',{v:2}),r:ktProp('rockpile'),l:ktProp('lamppost',{lamp:'w',lh:40,r:4}),y:ktPlant(['poppy','daisy','wild'],{solid:0}),W:ktPlant(['wheat','tallgrass'],{solid:0}),b:ktPlant(['rose','hydrangea','bush'])},
+ rows:btSheet(31,{r:8.7,edge:a=>Math.sin(a*2+.6)*.9,tuft:.07},A=>{A.path([[0,21],[6,21],[11,19.6],[16,20],[22,22],[29,21]],'=',2);
+  A.clear(19.6,8.6,1);A.clear(22,10,1);A.put(20,9,'w').put(22,10,'c').put(18,8,'s').put(21,11,'s').put(19,8,'s');A.pol(-118,7,'m').pol(-132,8,'b').pol(-100,7.9,'b').pol(3,8.3,'r').pol(14,8.6,'b').pol(150,8,'l').pol(-22,8.8,'O');for(const q of[-152,-161,-170])A.pol(q,8.3,'p');
+  for(const[d,r]of[[-44,8.6],[-36,8.4],[-88,7.8],[-80,8.2],[24,7.6],[-140,7.2],[176,7.4],[-8,7.7]])A.pol(d,r,'y');for(const[d,r]of[[-62,9],[-56,9.2],[-50,9.4],[-70,9],[-12,9.4],[-6,9.5]])A.pol(d,r,'W')})});
+btOutside('meadow','btmeadow');
+// ---------- the grove: a ring of standing stones in the grass, and the weeping cherries leaning in to look ----------
+btGround('btgrove',{name:'Petalfall Grove',bio:'blossom',far:1,sea:'#4a5a3c',legend:{T:ktTree('blossom','plum','cherry','blossom','spring'),C:ktTree('weepcherry'),X:ktTree('wisteria','weepcherry'),S:ktProp('runestone'),L:ktProp('stonelamp',{v:2,lamp:'i',lh:22,r:3}),F:ktProp('fallencol'),k:ktProp('pillar',{v:1}),y:ktPlant(['bluebell','iris','allium'],{solid:0}),f:ktPlant(['fern','bigfern'],{solid:0}),o:ktPlant('fairyring',{solid:0}),b:ktPlant(['azalea','lilac'])},
+ rows:btSheet(47,{r:8.9,thick:.74,tuft:.08},A=>{for(const d of[-100,-64,-28,8,140,-136]){A.pol(d,8,'.');A.pol(d,7.1,'S')}A.pol(-82,8,'L').pol(-10,8,'L').pol(-46,9.4,'C').pol(-118,9.3,'C').pol(20,9.6,'X').pol(-46,7.9,'F').pol(172,7.8,'k').pol(26,8,'b').pol(-154,8,'b').pol(160,6.9,'o');
+  for(const[d,r]of[[-76,7.6],[-54,7.6],[-18,7.6],[-112,7.5],[-2,7.6],[-126,7.3],[18,7.2],[-38,7.6]])A.pol(d,r,'y');for(const[d,r]of[[-90,8.9],[-70,8.8],[-20,8.9],[-2,8.9]])A.pol(d,r,'f')}),
+ ground(g){gvDial(g,TX(15),FY(15)-4,186,{seed:21,wear:.62,marks:12,inlay:[150,120,140],stone:[[150,150,136],[140,140,126],[160,160,146],[132,134,122]],hour:Math.PI*1.32})}});
+btOutside('grove','btgrove');
+// ---------- the Capwood: caps as big as houses, glow underfoot, no sky to speak of ----------
+btGround('btcap',{name:'The Capwood',bio:MAPS.capwood.bio,far:2,ost:'capwood',sea:'#1c2c28',legend:{G:ktPlant('giantcap'),g:ktPlant(['glowcaps','glowfern'],{solid:0}),t:ktPlant(['toadstool','puffball','chanterelle'],{solid:0}),l:ktPlant('mosslog'),r:ktPlant('roots',{solid:0}),s:ktPlant('stump'),x:ktProp('crystal',{lamp:'i',lh:14,r:4}),y:ktProp('crystal',{v:1,lamp:'p',lh:14,r:4}),f:ktPlant(['bigfern','treefern'],{solid:0})},
+ rows:btSheet(59,{r:8.2,thick:.8,tuft:.05,edge:a=>Math.sin(a*3+1)*.8},A=>{for(const[d,r]of[[-58,8.2],[-24,8.6],[-92,8],[6,8.4],[-128,8.6],[150,8.4]])A.pol(d,r,'G');for(const[d,r]of[[-74,7.2],[-44,7.4],[-12,7.3],[-106,7],[18,7.2],[170,7],[-148,7.2]])A.pol(d,r,'g');for(const[d,r]of[[-66,6.9],[-34,7],[-2,7.1],[-116,7.2],[-84,7.3]])A.pol(d,r,'t');A.pol(-40,8.4,'l').pol(-140,7.6,'s').pol(-70,8.6,'x').pol(0,9,'y').pol(-112,8.4,'x').pol(164,8,'f').pol(-18,8.2,'f').pol(-98,8.8,'f')}),
+ ground2(g){const R=rng(1974),X=btCX(),Y=btCY();for(const[d,r,w,c]of[[-64,120,120,'70,220,190'],[-12,150,110,'120,150,255'],[-120,140,110,'90,230,180'],[60,90,120,'150,120,230'],[160,120,110,'80,200,200'],[0,0,190,'90,150,140']]){const x=X+Math.cos(d*btDeg)*r,y=Y+Math.sin(d*btDeg)*r/2;g.save();g.translate(x,y);g.scale(1,.5);const q=g.createRadialGradient(0,0,0,0,0,w);q.addColorStop(0,'rgba('+c+',.34)');q.addColorStop(1,'rgba('+c+',0)');g.fillStyle=q;g.fillRect(-w,-w,w*2,w*2);g.restore()}for(let i=0;i<520;i++){const a=R()*6.28,r=Math.sqrt(R())*205;g.fillStyle=['rgba(120,240,210,.5)','rgba(180,150,255,.45)','rgba(70,110,90,.6)','rgba(96,140,104,.5)'][R()*4|0];g.fillRect(X+Math.cos(a)*r|0,Y+Math.sin(a)*r/2|0,1+R()*3|0,1)}}});
+btOutside('capwood','btcap');
+// ---------- grounds with a wall round them ----------
+// sixteen lengths of wall, each its own piece, so the near ones can step aside
+const BTWL=Array.from({length:16},(_,i)=>-28+22.5*i);
+const btWallPut=(k,R)=>BTWL.forEach((g,v)=>{const[tx,ty]=btTile(g,R),p=rtPut(k,tx,ty,{as:k+v,v,fy:ty});p.up=0;p.see=1;p.bt=g*btDeg});
+const btPart=(M,x,z,v,R,w)=>{const g=BTWL[v],[tx,ty]=btTile(g,R),o=btMid(x,z,tx,ty),h=w||11.25,a=btV(o,g-h,R),b=btV(o,g+h,R);M.ref=[o[0],30,o[1]];return{g,o,a,b,L:Math.hypot(b[0]-a[0],b[1]-a[1])}};
+{const t0=p3Textures;p3Textures=function(){t0();const B=b3Paint;
+ b3Tex('bt_root',B(64,64,1963,({g,F,P,R})=>{F(0,0,64,64,'#2c1c26');for(let i=0;i<22;i++){let x=R()*64,w=2+R()*4;const c=['#4a3040','#5a3a48','#3c2634','#6a4650'][R()*4|0];for(let y=-4;y<68;y++){for(let k=0;k<w;k++)P((x+k+64)|0,(y+64)|0,k<1?b3C(c,1.35):k>w-1.4?b3C(c,.55):c);x+=Math.sin(y*.13+i*2)*.7}}for(let i=0;i<34;i++){const x=R()*64|0,y=R()*64|0;P(x,y,'#d87aa0');P(x+1,y,'#8c3c62');P(x,y+1,'#8c3c62')}}),1);
+ b3Tex('bt_hall',B(64,64,1964,({F,P,R})=>{F(0,0,64,64,'#1e1a1c');for(let r=0;r<5;r++){let x=-((r%2)*11);const y=r*12.8|0;while(x<64){const w=18+((R()*3)|0)*4,c=b3C(['#5e6064','#55575c','#686a6c','#4e5056'][(R()*4)|0],.86+R()*.26);F(x,y,w-1,12,c);F(x,y,w-1,1,b3C(c,1.3));F(x,y+10,w-1,2,b3C(c,.62));for(let i=0;i<7;i++)P(x+((R()*w)|0),y+((R()*11)|0),b3C(c,.78+R()*.46));x+=w}}}),1);
+ b3Tex('bt_clay',B(64,64,1973,({F,P,R})=>{for(let y=0;y<64;y++){const k=Math.sin(y*.42)+Math.sin(y*1.1+2)*.6,c=k>.7?'#b87a58':k>0?'#a2634a':k>-.8?'#8c5442':'#77483c';for(let x=0;x<64;x++)P(x,(y+Math.sin(x*.1+y*.05)*2+64)|0,b3C(c,.9+R()*.18))}for(let i=0;i<26;i++){const x=R()*64|0,y=R()*64|0;F(x,y,1,4+R()*7|0,'#5e382e')}for(let i=0;i<30;i++){const x=R()*64|0,y=R()*64|0;F(x,y,3+R()*3|0,2,'#c8a088');F(x,y+2,4,1,'#5e382e')}}),1);
+ b3Tex('bt_ban',B(32,64,1965,({g,F,P,R})=>{g.clearRect(0,0,32,64);for(let x=0;x<32;x++){const e=58-Math.abs(15.5-x)*.9+(R()*4|0);for(let y=0;y<e;y++)P(x,y,b3C('#7c2420',(.8+.28*Math.sin(x*.8))*(1-y/170)*(.94+R()*.1)))}F(0,0,32,3,'#c49a48');F(3,6,1,44,'#c49a48');F(28,6,1,44,'#c49a48');const q='#d8b868';F(14,14,4,26,q);F(8,18,16,4,q);F(10,40,12,3,q);F(12,24,8,2,'#7c2420')}));
+ b3Tex('bt_slit',B(20,64,1966,({g,P})=>{g.clearRect(0,0,20,64);for(let y=0;y<64;y++)for(let x=0;x<20;x++){const d=Math.abs(x-9.5),top=10-Math.sqrt(Math.max(0,81-d*d));if(d>9||y<top)continue;P(x,y,d>6?'#3a322c':b3C('#a8c8e8',1.15-y/130))}}));
+ }}
+ktMore({
+ // under the Capwood: not dug, grown. The roots come down the walls and across overhead, and the holes in them are soft
+ btrotw:{n:'The Rot: a wall',g:'Battle stages',big:1,flat:1,vs:16,f(M,{x,z,v}){const{o,a,b,L,g}=btPart(M,x,z,v,BTR,12.4),H=150+hash(v,61)*90,R=rng(700+v);btWallQ(M,'bt_root',a,b,-4,H,o,.62);
+   for(let k=0;k<5;k++){const u=(k+.3+R()*.4)/5,w=9+R()*12,h=40+R()*H*.8,q=btOn(a,b,u,4+R()*16,o);b3Prism(M,'bt_root',q[0],q[1],w*1.5,w,-3,h*.4,{sh:.8});b3Prism(M,'bt_root',q[0]+R()*4,q[1],w,w*.6,h*.4,h,{sh:.66})}
+   if(v%3===0){let p=btOn(a,b,.2+R()*.5,12,o);p=[p[0],H*.7,p[1]];const e=btV(o,g+(R()-.5)*50,120);for(let k=1;k<=5;k++){const t=k/5,n=[p[0]+(e[0]-p[0])*.34,H*.7+Math.sin(t*1.9)*80,p[2]+(e[1]-p[2])*.34];p3Beam(M,'bt_root',p,n,12-k*1.6);p=n}}
+   for(let k=0;k<3;k++){const q=btOn(a,b,R(),22+R()*20,o),s=4+R()*7;b3Prism(M,'p_bone',q[0],q[1],s*.4,s*.3,0,s*1.5,{sh:.8});b3Prism(M,'bt_plush',q[0],q[1],s*1.5,s*.4,s*1.4,s*2.1,{sh:1.25})}
+   M.vx=[[a[0],H+90,a[1]],[b[0],-4,b[1]],[btV(o,g,110)[0],0,btV(o,g,110)[1]]]}},
+ // Verek's hall: old blocks, slits with the day in them, the watch's own colours, and a lamp to each pillar
+ bthallw:{n:'The keep: a wall of the hall',g:'Battle stages',big:1,flat:1,vs:16,f(M,{x,z,v}){const{o,a,b,L,g}=btPart(M,x,z,v,BTR),H=210;btWallQ(M,'bt_hall',a,b,0,H,o);btWallQ(M,'stoneD',btOn(a,b,0,6,o),btOn(a,b,1,6,o),0,14,o);const q=btOn(a,b,0,8,o);b3Prism(M,'stoneD',q[0],q[1],20,17,0,14);b3Prism(M,'bt_hall',q[0],q[1],14,14,14,166);b3Prism(M,'stoneD',q[0],q[1],15,23,166,184);p3Beam(M,'wood',[q[0],180,q[1]],[q[0]+(o[0]-q[0])*.4,214,q[1]+(o[1]-q[1])*.4],13);
+   if(v===0){btHang(M,'bt_dark',a,b,.5,76,0,128,1.5,o,.7);btArch(M,a,b,.5,82,104,o);for(const s of[-1,1]){const t=btOn(a,b,.5+s*45/L,5,o);b3Prism(M,'stoneD',t[0],t[1],8,8,0,104)}}
+   else if(v%2){btHang(M,'bt_slit',a,b,.5,22,84,166,1.6,o,2.2)}else btHang(M,'bt_ban',a,b,.5,42,64,164,3,o);
+   if(v%2===0&&v){const t=btOn(a,b,.5,26,o);if(v%4===0){kbx(M,'wood',t[0],t[1],52,11,18,22);for(const s of[-20,20])kbx(M,'wood',t[0]+s,t[1],5,9,0,18)}else{p3Drum(M,'p_barrel','woodL',t[0]-10,t[1],12,12,0,29);p3Drum(M,'p_barrel','woodL',t[0]+15,t[1]+3,11,11,0,26)}}
+   {const t=btOn(a,b,0,24,o);kbx(M,'p_iron',t[0],t[1],5,5,92,96);kcandle(M,t[0],t[1],96)}
+   M.vx=[[a[0],240,a[1]],[b[0],0,b[1]],[btV(o,g,150)[0],240,btV(o,g,150)[1]]]}},
+ // the yard: the keep's wall is only twice his height here, and bitten; the sky is over it
+ btyardw:{n:'The keep: the yard wall',g:'Battle stages',big:1,flat:1,vs:16,f(M,{x,z,v}){const{o,a,b,L,g}=btPart(M,x,z,v,266),t=[3,8,13].includes(v),H=v===6?30:v===11?44:74;btWallQ(M,'bt_hall',a,b,0,H,o,.94);const c=btV(o,g-11.25,290),d=btV(o,g+11.25,290);b3Q(M,'stone',[a[0],H,a[1]],[b[0],H,b[1]],[d[0],H,d[1]],[c[0],H,c[1]],L,24,{ref:[o[0],-60,o[1]],ol:false,sh:1.1});
+   if(H>70)for(let k=0;k<5;k++){if(hash(v,k+70)<.14)continue;const q=btOn(a,b,(k+.5)/5,-6,o);kbx(M,'stone',q[0],q[1],13,11,H,H+17)}else for(let k=0;k<9;k++){const q=btOn(a,b,hash(v,k+90),8+hash(k,v+91)*34,o),s=7+hash(k,v+92)*11;kbx(M,'stone',q[0],q[1],s,s*.8,0,s*.7)}
+   if(t){const q=btV(o,g,300);b3Prism(M,'bt_hall',q[0],q[1],46,40,0,170);b3Prism(M,'stoneD',q[0],q[1],42,50,170,188);for(let k=0;k<8;k++){const e=btV(q,k*45,44);kbx(M,'stone',e[0],e[1],14,14,188,206)}const w=btV(q,g+180,42);kbx(M,'winS',w[0],w[1],7,7,104,122,{sh:1.6});kglow(M,w[0],113,w[1])}
+   M.vx=[[a[0],t?215:100,a[1]],[b[0],0,b[1]],[d[0],0,d[1]],[btV(o,g,350)[0],t?215:0,btV(o,g,350)[1]]]}},
+ // the platform at the pinch of the road: a round of planks on four chains, with the drop under it
+ btdeck:{n:'The toll: the weighing floor',g:'Battle stages',big:1,flat:1,f(M,{x,z}){const o=[x,z],N=40;M.ref=[x,30,z];for(let i=0;i<N;i++){const a=btV(o,i*9,204),b=btV(o,i*9+9,204),c=btV(o,i*9,194),d=btV(o,i*9+9,194),m=btV(o,i*9+4.5,200);b3Q(M,'p_iron',[a[0],5,a[1]],[b[0],5,b[1]],[d[0],5,d[1]],[c[0],5,c[1]],32,10,{ref:[m[0],-20,m[1]],ol:false,sh:1.5});btWallQ(M,'p_iron',c,d,0,5,o,1)}
+   M.dyn=D=>{D.ref=[o[0],-60,o[1]];for(let i=0;i<N;i++){const g=(i*9+4.5)*btDeg;if(Math.cos(g)*C3.si+Math.sin(g)*C3.co<.02)continue;const a=btV(o,i*9,204),b=btV(o,i*9+9,204);p3Q(D,'planks',[a[0],-20,a[1]],[b[0],-20,b[1]],[b[0],5,b[1]],[a[0],5,a[1]],{ref:[o[0],0,o[1]],ol:false})}}}},
+ btpost:{n:'The toll: a post and its chain',g:'Battle stages',big:1,flat:1,vs:4,f(M,{x,z,v}){const g=[-76,16,-152,120][v],[tx,ty]=btTile(g,232),o=btMid(x,z,tx,ty),p=btV(o,g,236),q=btV(o,g,196);M.ref=[x,60,z];b3Prism(M,'stoneD',p[0],p[1],20,15,-30,8);b3Prism(M,'wood',p[0],p[1],9,8,8,176);p3Beam(M,'wood',[p[0],168,p[1]],[q[0],178,q[1]],10);hhChain(M,q[0],q[1],6,176,5);p3Drum(M,'woodL','wood',q[0],q[1],9,9,162,176);M.vx=[[p[0]-30,190,p[1]-30],[p[0]+30,-30,p[1]+30],[q[0],0,q[1]]]}},
+ // the walls of the cut, and what has come down off them
+ btcut:{n:'The toll: the clay cut',g:'Battle stages',big:1,flat:1,vs:16,f(M,{x,z,v}){const{o,a,b,L,g}=btPart(M,x,z,v,300),R=rng(800+v),open=[0,1,7,8].includes(v);M.vx=[[a[0],210,a[1]],[b[0],-40,b[1]],[btV(o,g,360)[0],0,btV(o,g,360)[1]]];if(open){for(let k=0;k<5;k++){const q=btOn(a,b,R(),R()*26,o),s=10+R()*16;b3Prism(M,'bt_clay',q[0],q[1],s,s*.5,-16,2+R()*16)}return}
+   for(let k=0;k<7;k++){const q=btOn(a,b,(k+.5)/7,-26-R()*26,o),s=26+R()*18,h=50+R()*70;b3Prism(M,'bt_clay',q[0],q[1],s*1.2,s*.9,-14,h*.5,{sh:1.05});b3Prism(M,'bt_clay',q[0]+R()*8-4,q[1],s*.95,s*.5,h*.5,h,{sh:1.25})}for(let k=0;k<3;k++){const q=btOn(a,b,R(),-4+R()*10,o),s=7+R()*9;b3Prism(M,'bt_clay',q[0],q[1],s,s*.5,-10,R()*12)}}}});
+// ---------- their floors ----------
+const btClip=(g,rx,fn)=>{const X=btCX(),Y=btCY();g.save();g.beginPath();g.ellipse(X,Y,rx,rx/2,0,0,6.2832);g.clip();fn(X,Y);g.restore()};
+function btFlags(g,seed,cols,sz,gap){const R=rng(seed);g.fillStyle=gap;g.fillRect(0,0,MW*TW,MH*TH);for(let y=0,r=0;y<MH*TH;r++){const h=sz*.5*(.85+R()*.4);let x=-R()*sz;while(x<MW*TW){const w=sz*(.8+R()*.7),c=b3C(cols[R()*cols.length|0],.88+R()*.22);g.fillStyle=c;g.fillRect(x|0,y|0,w-1|0,h-1|0);g.fillStyle=b3C(c,1.13);g.fillRect(x|0,y|0,w-1|0,1);g.fillStyle=b3C(c,.74);g.fillRect(x|0,(y+h-2)|0,w-1|0,1);if(R()<.2){g.fillStyle=b3C(c,.66);let q=x+R()*w,e=y+1;for(let k=0;k<5&&e<y+h-2;k++){g.fillRect(q|0,e|0,2,1);q+=R()*5-2;e++}}x+=w}y+=h}}
+function btShade(g,r0,r1,c){const X=btCX(),Y=btCY();g.save();g.translate(X,Y);g.scale(1,.5);const s=g.createRadialGradient(0,0,r0,0,0,r1);s.addColorStop(0,'rgba('+c+',0)');s.addColorStop(1,'rgba('+c+',.86)');g.fillStyle=s;g.fillRect(-600,-600,1200,1200);g.restore()}
+// a place with walls and its own light
+function btInside(id,o,lit){btGround(id,Object.assign({rise:()=>0,sharpTop:1,rows:Array.from({length:30},()=>'.'.repeat(30))},o));AVDARK.add(id);AVLUM[id]=lit;OST_PLACE[id]=o.ost||'keep'}
+const btLamp=(deg,r,h,reach,c)=>[BTO[0]+Math.cos(deg*btDeg)*r/24,BTO[1]+Math.sin(deg*btDeg)*r/24,h,0,reach,c];
+btInside('btrot',{name:'The Rot Below',bio:'shroom',ost:'knot',deep:{a:.24,l:1,c:'#e6cfe0'},sea:'#120a12',ground2(g){const R=rng(1967),X=btCX(),Y=btCY();g.fillStyle='#35232c';g.fillRect(0,0,MW*TW,MH*TH);for(let i=0;i<2600;i++){const x=R()*MW*TW,y=R()*MH*TH,w=3+R()*16;g.fillStyle=['#3e2a34','#2c1c26','#46303a','#38282c','#4c3840'][R()*5|0];g.fillRect(x|0,y|0,w|0,1+R()*3|0)}
+  for(let i=0;i<34;i++){let a=R()*6.28,r=250,x=X+Math.cos(a)*r,y=Y+Math.sin(a)*r/2,w=7+R()*4;const e=40+R()*130;while(r>e){g.fillStyle='#1c1018';g.fillRect(x-w/2|0,y|0,w+1|0,w*.5+2|0);g.fillStyle='#6a4650';g.fillRect(x-w/2|0,y-1|0,w|0,w*.35+1|0);g.fillStyle='#8a606a';g.fillRect(x-w/2|0,y-1|0,w*.6|0,1);r-=2;a+=(R()-.5)*.05;x=X+Math.cos(a)*r;y=Y+Math.sin(a)*r/2;w=Math.max(1.5,w-.045)}}
+  for(let i=0;i<9;i++){const a=R()*6.28,r=70+R()*130,x=X+Math.cos(a)*r,y=Y+Math.sin(a)*r/2,w=12+R()*22;btEll(g,x,y+1,w+2,w*.42+1,'#1a1018');btEll(g,x,y,w,w*.4,'#5c2c4c');btEll(g,x-w*.2,y-w*.08,w*.5,w*.14,'#a85c86')}btShade(g,120,290,'14,6,14')},
+  onLoad(){btWallPut('btrotw',BTR);c6Cold('btrot',[btLamp(-28,220,90,220,[.66,.28,.5]),btLamp(-90,230,60,170,[.3,.5,.42]),btLamp(40,230,60,170,[.3,.5,.42]),btLamp(-150,230,70,180,[.5,.22,.4]),btLamp(-60,60,170,240,[.42,.34,.42]),btLamp(120,90,150,220,[.36,.34,.44])])}},[[.34,.28,.34],[.42,.36,.48]]);
+btOutside('rot','btrot');
+btInside('bthall',{name:'Verek\'s hall',bio:'fort',deep:{a:.42,l:1,c:'#f2ddc6'},sea:'#171214',legend:{g:ktProp('kpgate'),t:ktProp('brazier',{v:1,lamp:'f',lh:20,r:4})},ground2(g){btFlags(g,1968,['#6a5e54','#73675c','#5f544c','#7a6c5e'],34,'#2a2320');const R=rng(1969),X=btCX(),Y=btCY();
+  // the strip he walks every night, door to chair, worn through in the middle
+  g.save();g.translate(X,Y);g.scale(1,.5);g.rotate(-28*btDeg);for(let x=-240;x<250;x+=2)for(const[y,h,c]of[[-34,68,'#6c2420'],[-34,3,'#b08a44'],[31,3,'#b08a44'],[-28,2,'#8e342c'],[26,2,'#8e342c']]){g.fillStyle=b3C(c,.86+hash(x,y)*.2);g.fillRect(x,y,2,h)}for(let i=0;i<900;i++){const x=R()*480-240,y=(R()+R()-1)*22;g.fillStyle=R()<.6?'rgba(120,104,90,.6)':'rgba(60,20,18,.5)';g.fillRect(x|0,y|0,3+R()*7|0,1)}g.restore();btShade(g,150,300,'16,10,10')},
+  onLoad(){btWallPut('bthallw',BTR);for(const d of[-70,14,-118,64]){const[tx,ty]=btTile(d,212);if(d===-70){const k=rtPut('kpgate',14,11,{as:'kpgate',v:0,fy:11.4});k.up=0}const p=rtPut('brazier',tx,ty,{as:'bthb'+d,fy:ty,lamp:'f'});p.bt=d*btDeg}c6Cold('bthall',[btLamp(-70,200,46,150,[.5,.29,.13]),btLamp(14,200,46,150,[.5,.29,.13]),btLamp(-118,200,46,140,[.44,.26,.12]),btLamp(64,200,46,140,[.44,.26,.12]),btLamp(-28,250,60,150,[.26,.2,.14]),btLamp(-50,60,180,250,[.44,.4,.4]),btLamp(120,90,150,230,[.4,.38,.44])])}},[[.42,.38,.38],[.5,.46,.5]]);
+btOutside('hall','bthall');
+btGround('btyard',{name:'The keep\'s yard',bio:'fort',far:5,ost:'keep',sea:'#3a3834',rise:()=>0,sharpTop:1,rows:Array.from({length:30},()=>'.'.repeat(30)),ground2(g){btFlags(g,1970,['#938b78','#877f6d','#a09681','#8f8571','#827a66'],26,'#3c3a2e');const R=rng(1971),X=btCX(),Y=btCY();for(let i=0;i<1500;i++){const a=R()*6.28,r=Math.sqrt(R())*300,k=r/300;if(R()>k*k*1.1)continue;g.fillStyle=['#5c6e3c','#4c5e34','#6e7e46','#58683a'][R()*4|0];g.fillRect(X+Math.cos(a)*r|0,Y+Math.sin(a)*r/2|0,2+R()*9|0,1+R()*2|0)}
+  // the ring the watch drilled in
+  g.strokeStyle='rgba(50,44,34,.55)';g.lineWidth=3;g.beginPath();g.ellipse(X,Y,170,85,0,0,6.2832);g.stroke();g.strokeStyle='rgba(190,178,150,.3)';g.lineWidth=1;g.beginPath();g.ellipse(X,Y-1,171,85,0,0,6.2832);g.stroke();btShade(g,230,330,'24,20,16')},
+  onLoad(){btWallPut('btyardw',266);const P=(k,d,r,o)=>{const[tx,ty]=btTile(d,r),p=rtPut(k,tx,ty,Object.assign({as:'bty'+k+d,fy:ty},o));p.bt=d*btDeg};P('rack',-64,206);P('dummy',-82,196);P('target',-98,210);P('brazier',-20,206,{lamp:'f'});P('brazier',-122,206,{lamp:'f'});P('barrels',2,206);P('crates',14,208);P('bannerpole',-44,214);P('wagon',-142,204);P('kpmess',40,206)}});
+btOutside('yard','btyard');
+btGround('bttoll',{name:'The Toll Road',bio:'blossom',far:4,sea:'#1c2026',rise:()=>0,sharpTop:1,rows:Array.from({length:30},()=>'.'.repeat(30)),ground2(g){const R=rng(1972),X=btCX(),Y=btCY();g.fillStyle='#20262c';g.fillRect(0,0,MW*TW,MH*TH);for(let i=0;i<900;i++){const a=R()*6.28,r=190+R()*220;g.fillStyle=['#2a323a','#1a1e24','#343c44','#262c30'][R()*4|0];g.fillRect(X+Math.cos(a)*r|0,Y+Math.sin(a)*r/2|0,6+R()*26|0,1+R()*3|0)}
+  btClip(g,200,()=>{g.save();g.translate(X,Y);g.scale(1,.5);g.rotate(-28*btDeg);for(let y=-208;y<208;y+=15){let x=-210-R()*60;while(x<210){const w=70+R()*80,c=b3C(['#7c5a3c','#866244','#6e4e34','#90694a','#785840'][R()*5|0],.9+R()*.2);g.fillStyle=c;g.fillRect(x,y,w-1.5,13.4);g.fillStyle=b3C(c,1.16);g.fillRect(x,y,w-1.5,1.6);g.fillStyle=b3C(c,.66);g.fillRect(x,y+12,w-1.5,1.6);g.fillStyle=b3C(c,.8);for(let k=0;k<3;k++)g.fillRect(x+R()*w*.6,y+3+R()*7,w*.3,1);g.fillStyle='#2a2420';for(const q of[4,w-7])for(const e of[3,9])g.fillRect(x+q,y+e,2,2);x+=w}}
+   g.fillStyle='rgba(44,46,52,.9)';for(const y of[-120,112])g.fillRect(-210,y,420,10);g.fillStyle='rgba(120,124,132,.5)';for(const y of[-120,112])g.fillRect(-210,y,420,2);g.restore();
+   for(let i=0;i<260;i++){const a=R()*6.28,r=120+R()*80;g.fillStyle=R()<.5?'rgba(150,76,54,.35)':'rgba(70,84,48,.4)';g.fillRect(X+Math.cos(a)*r|0,Y+Math.sin(a)*r/2|0,2+R()*8|0,1)}});btShade(g,210,300,'14,16,20')},
+  onLoad(){const c=rtPut('btdeck',15,15,{as:'btdeck'});c.up=0;c.all=1;if(BTH.snag){rtPut('tlpan',17,11,{as:'btpan',fy:11.4});rtPut('btgrille',17,15,{as:'btgrille',v:3,fy:15.1})}for(const v of[0,1,2,3]){const g=[-76,16,-152,120][v],[tx,ty]=btTile(g,232),p=rtPut('btpost',tx,ty,{as:'btpost'+v,v,fy:ty});p.up=0;p.see=1;p.bt=g*btDeg}btWallPut('btcut',300)}});
+btOutside('toll','bttoll');
+// ---------- which ground ----------
+const BTWHERE={road:'meadow',town:'meadow',hollow:'meadow',grove:'grove',capwood:'capwood',roots:'capwood',toll:'toll',rot1:'rot',rot2:'rot'};
+function btArenaFor(L){if(L.some(m=>m.k==='ratking'))return'court';if(cur.id==='keep')return L.some(m=>m.y<14)?'hall':'yard';const a=BTWHERE[cur.id];return a&&BTA[a]?a:cur.dark||cur.indoor?'cellar':'meadow'}
+
+// ================= the new battles: Wait, and the Turn-Stone =================
+// WAIT gives his place in the line to somebody else. The next friend acts at once. Alone, it is the foe who is drawn in early; he answers straight after, and the answer lands harder.
+// THE TURN-STONE takes back the last order he gave, and everything that came of it. It fills again when he sleeps.
+// An order here is {t:(h,c)=>how long it takes, go:async(h,c)}. 92b hands over anything it does not know by name.
+const BTORD={};
+BTORD.wait={t:()=>0,async go(h){const S=BTL.st,q=alive().filter(x=>x!==h&&x.nt>clock).sort((a,b)=>a.nt-b.nt)[0],f=btFoes().sort((a,b)=>a.nt-b.nt)[0];SFX.tick();btLook('cmd',h);vfFx(.5,k=>vfHoop(...vfE(h),16,10+22*vfEo3(k),2.4*(1-k)+.3,VFC.cold,1-k));
+ if(q){ftext(wx(h),wy(h)-36,'AFTER YOU','#bcd8ff',1,.9);q.nt=clock-.01;S.yield=clock+18;btFace12(1,'Waited',q)}else if(f){ftext(wx(h),wy(h)-36,'WAITS','#bcd8ff',1,.9);f.nt=Math.min(f.nt,clock);S.yield=clock+.5;h.bt.edge=1;btFace12(1,'Waited',h)}await btWait(.35)}};
+{const f=calcDmg;calcDmg=function(m,b,tag){return f(m,BTL.st&&P.bt&&P.bt.edge?b*1.35:b,tag)}}
+// ---------- the stone ----------
+const BTSKEEP=['face','pips','calt','smoke','snare','turns','xp','breaks','rocks','smoker','trade','killed','dead','res','boss','pods','gate','spot','fled'],BTBAG=['pot','flask','thunder','blink','gold'];
+const btDup=v=>v&&typeof v==='object'?Array.isArray(v)?v.slice():Object.assign({},v):v;
+function btTake(){const S=BTL.st,E=new Map();for(const e of new Set([...party,...mons,...S.res,...S.killed])){const o=Object.assign({},e);for(const k of['bt','wind','next'])if(e[k])o[k]=Object.assign({},e[k]);if(e.bt&&e.bt.hist)o.bt.hist=e.bt.hist.slice();if(e.abs)o.abs=e.abs.map(a=>Object.assign({},a));E.set(e,o)}
+ const s={};for(const k of BTSKEEP)s[k]=k==='pods'&&S.pods?S.pods.map(p=>Object.assign({},p)):btDup(S[k]);s.boss=S.boss;s.smoker=S.smoker;s.trade=null;return{E,s,mons:mons.slice(),items:items.slice(),traps:traps.slice(),smoke:smoke.map(r=>r.slice()),bag:BTBAG.map(k=>inv[k]),clock,bk:battleKills,act:P}}
+function btUnwind(N,why){const S=BTL.st;if(!S||!N)return;inv.stones--;BTL.gen++;S.mv=[];S.press=null;S.cue=null;S.hour=null;S.who=null;S.phase='cue';state='play';combat=true;cutscene='bt';
+ for(const[e,o]of N.E){for(const k in e)if(!(k in o))delete e[k];Object.assign(e,o);for(const k of['bt','wind','next'])if(o[k])e[k]=Object.assign({},o[k]);if(o.bt&&o.bt.hist)e.bt.hist=o.bt.hist.slice();if(o.abs)e.abs=o.abs.map(a=>Object.assign({},a));e.lift=0;e.tele=null}
+ for(const k in N.s)S[k]=k==='pods'&&N.s.pods?N.s.pods.map(p=>Object.assign({},p)):btDup(N.s[k]);S.boss=N.s.boss;S.smoker=N.s.smoker;mons=N.mons.slice();items=N.items.slice();traps=N.traps.slice();smoke=N.smoke.map(r=>r.slice());BTBAG.forEach((k,i)=>inv[k]=N.bag[i]);clock=N.clock;nextTick=clock+100;battleKills=N.bk;dying=[];setActor(N.act);
+ if(S.rocks!=null&&S.boss&&S.boss.k==='snag')btGrille();for(const p of S.pods||[])if(p.p)rwLook(p.p,p.on?p.t<=1?1:0:2);for(const e of party.concat(mons))if(e.bt){e.bt.x=e.bt.hx;e.bt.y=e.bt.hy;btTurn(e)}
+ S.prev=S.now=null;SFX.undo();flash('#9fd0ff',.5);shake(5);vfDim&&vfDim(.15,.8);const[x,y]=vfT(15,15);for(let i=0;i<4;i++)vfFx(.8,k=>vfRing(x,y,.5,(230-i*30)*(1-vfEo3(k))+6,7*(1-k)+.5,[150,210,255],k),{delay:i*.05});btSay('TAKEN BACK','#9fd0ff',why||'The turn is yours again');hud();btLook('cmd',P);
+ const go=()=>btLoop().catch(e=>{console.error(e);window.__err=e});later(.9,()=>{if(BTL.st===S)go()})}
+// the last friend falls with the stone still full: it is asked once, before anything else is
+{const f=gameOver;gameOver=function(){const S=BTL.st;if(!S||BTL.bot||!S.now||!(inv.stones>0))return f.apply(this,arguments);const N=S.now,no=()=>f.call(this);S.phase='ask';cutscene=null;state='play';document.body.classList.add('btask');
+  ask('The Turn-Stone',inv.stones>1?'It is warm in your hand. It holds '+inv.stones+' turns.':'It is warm in your hand. It holds one turn.',[['Take it back',()=>{document.body.classList.remove('btask');cutscene='bt';later(.1,()=>btUnwind(N,'You were never hit'))}],['Let it go',()=>{document.body.classList.remove('btask');later(.2,no)}]])}}
+{const st=document.createElement('style');st.textContent='body.btask #dlg{z-index:80!important;display:block}body.btask #btM,body.btask #btG{display:none}';document.head.appendChild(st)}
+
+// ================= the new battles and the wide world: what a fight hands back, where he wakes, who is out there =================
+// While a fight is on, the map he came from is put away. Whatever would have happened on it waits until he is standing there again.
+const BTH={last:null,ret:null,wake:null};
+const btHold=f=>{const S=BTL.st;if(!S)return false;(S.after||(S.after=[])).push(f);return true};
+{const f=bossDown;bossDown=function(m){const a=arguments;if(BTL.st){const b=m._was||[m.x,m.y];btHold(()=>{m.x=b[0];m.y=b[1];if(m.k==='baron')mons=mons.filter(q=>q.obj);if(m.k==='snag'&&tlOn())btTollAfter(BTH.rocks);f.apply(this,a)});return}return f.apply(this,a)}}
+{const f=questTick;questTick=function(){if(BTL.st)return;return f.apply(this,arguments)}}
+{const f=shareXP;shareXP=function(x){if(BTL.st){BTL.st.xp+=Math.round(x*2);return}return f.apply(this,arguments)}}
+{const f=undo;undo=function(){if(btNew()){if(btRoam())SFX.deny();return}return f.apply(this,arguments)}}
+// ---------- where he came in, and waking there ----------
+{const f=loadMap;loadMap=function(id,at){const r=f.apply(this,arguments);if(BTL.on&&state==='play'&&cur&&!btHere()&&!(WND&&cur.wind)&&!BTH.back)BTH.last={id,at:Array.isArray(at)?at.slice():at};return r}}
+{const f=btBack2;btBack2=function(o,keep,at,foes){BTH.back=1;const A=o.S&&o.S.after||[];f.call(this,o,keep,at,foes);BTH.ret=null;later(.5,()=>{BTH.back=0;for(const q of A)q()})}}
+{const f=btMeet;btMeet=function(m,how,all){const at=[P.x,P.y];f.apply(this,arguments);if(BTW.meet)BTH.ret={m,at,id:cur.id,boss:!!m.boss,mons,items,seen,ter}}}
+// Falling. In a Knot, the last stairs (btFall). To something he chose to fight: just before it, and he may choose again. To a pack: the last door he came through, an hour gone.
+{const f=gameOver;gameOver=function(){if(!btNew()&&!BTL.st||WND&&!WND.over)return f.apply(this,arguments);const S=BTL.st,R=BTH.ret;if(S)btClose();state='play';combat=false;targeting=null;travel=null;BTW.meet=0;BTW.held=[];const up=()=>{for(const h of party){h.down=false;h.hp=h.max;h.poison=h.burn=h.blind=0;h.tele=null}setActor(party[0])};
+  const boss=S&&R&&S.foes.find(m=>m.boss);fadeT=1;fadeFn=()=>{up();cutscene=null;BTH.back=0;
+   if(boss){loadMap(R.id,R.at);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(R.seen[y]&&R.seen[y][x])seen[y][x]=1;for(const m of S.foes.concat(S.killed)){if(m.temp)continue;const b=m._was||[m.x,m.y];m.dead=false;m.hp=m.max;m.x=m.rx=b[0];m.y=m.ry=b[1];m.obj=m._ob||0;m._g=null;m.awake=false;m.burn=m.poison=m.open=m.stun=m.root=m.frozen=0}mons=R.mons.filter(m=>!m.temp&&(!m.dead));for(const m of S.foes)if(!m.temp&&!mons.includes(m))mons.push(m);items=R.items;BTW.map=null;BTW.packs={};BTW.calm=T+2;BTH.last=BTH.last||{id:R.id,at:R.at};const b=mons.find(m=>m===boss);if(b)b._in=T;fov();hud();
+    later(.9,()=>ask(boss.n,'The hour lets you go. It is just before.',[['Fight again',()=>later(.15,()=>btBossGo(b))],['Not yet',()=>{BTW.calm=T+3;if(b)b._off=1}]]));return}
+   clock+=6000;nextTick=clock+100;const L=BTH.last||{id:'town',at:'start'};loadMap(L.id,L.at);later(.9,()=>bigText('THE HOUR LETS YOU GO','#b8b8c8','An hour gone. What you learned, you keep.'))}}}
+// ---------- the ones with names ----------
+// They do not wander or hunt. He comes near, they say their piece, and then it is up to him to walk the last of it
+const BTNEAR={baron:7,rotmother:6};
+const btSide=b=>b.k==='baron'?mons.filter(m=>m.k==='knight'&&!m.dead&&m.y<13).sort((p,q)=>manh(p.x,p.y,b.x,b.y)-manh(q.x,q.y,b.x,b.y)).slice(0,2):[];// whoever of the watch is still on their feet stands with him
+function btBossGo(b){if(!b||b.dead||!btRoam()||BTW.meet)return;if(b.k==='snag'){BTH.rocks=tlRocks();b.boss=1}BTH.snag=b.k==='snag'?1:0;btMeet(b,'step',[b,...btSide(b)])}
+C6.fr.push(()=>{if(!btRoam()||!canAct()||BTW.meet||cur.wind||T<BTW.calm)return;const b=mons.find(m=>m.boss&&!m.dead&&!m.ally&&m.k!=='snag');if(!b)return;const d=Math.hypot(b.x-P.rx,b.y-P.ry);if(b._off){if(d>5)b._off=0;return}
+ if(!b._in&&d<=(BTNEAR[b.k]||5)&&vis[b.y]&&vis[b.y][b.x]){b._in=T;BTW.held=[];travel=null;bossIntro(b);BTW.calm=T+1.2;return}if(b._in&&d<=2.6)btBossGo(b)});
+// Snag keeps to his platform until somebody touches his rocks. Then he comes off it after them; while he is off it, it is anybody's
+{const f=hurtMon;hurtMon=function(m){const r=f.apply(this,arguments);if(btRoam()&&m&&m.k==='tlstack'){const s=tlSnag();if(s&&tlRocks()>0){s._run=T+7;s._st=T+.5}}return r}}
+C6.fr.push(dt=>{if(!btRoam()||!tlOn()||BTW.meet||!canAct())return;const s=tlSnag();if(!s)return;const G=TL.gate,home=s.x===G[0]&&s.y===G[1],run=s._run>T;if(!run&&home&&!s._g)return;
+ if(T>(s._st||0)&&btGap(s)<.14){const px=s.x,py=s.y,to=run?[P.x,P.y]:G;if(run||!home){stepToward(s,bfs(to[0],to[1]));if(s.x!==px||s.y!==py){turnTo(s,s.x-px,s.y-py);s.step^=1;s._d=[Math.sign(s.x-px),Math.sign(s.y-py)]}else s._st=T+.15}}
+ btGlide(s,run?3.1:2.4,dt);if(!run&&home&&btGap(s)<.05)s._g=null;if(run&&T>BTW.calm&&Math.hypot(s.rx-P.rx,s.ry-P.ry)<1.05)btBossGo(s)});
+// what is left on the pan when it is over
+function btTollAfter(n){if(n==null)return;flags.tollN=n;const r=tlStackM();if(r){if(n>0)r.hp=n;else{r.dead=true;mons=mons.filter(m=>m!==r);map[TL.stack[1]][TL.stack[0]]=0}}}
+// the shove that starts it: a boss touched on the map goes through its own door
+{const f=btMeet;btMeet=function(m,how,all){if(m&&!all&&(m.boss||m.k==='snag')&&!cur.wind&&btRoam()&&!BTW.meet){btBossGo(m);return}return f.apply(this,arguments)}}
+// ---------- who is out there ----------
+// More than the maps were first drawn with: a second kind in every wild place of the first act. They come back after a night's sleep like the rest
+const BTMORE={road:[['bat',43,13,2],['bandit',44,38,2]],grove:[['spore',5,34,1],['bat',27,36,3]],capwood:[['wolf',36,22,2],['spore',12,20,2]],toll:[['bandit',27,16,2]]};
+// those who were put down one by one but stand together fight together
+function btPeople(){if(!btNew()||btHere()||cur.wind||!cur.rows)return;const st=ms(cur.id);(BTMORE[cur.id]||[]).forEach(([k,x,y,n],i)=>{for(let j=0;j<n;j++){const id='x'+i+'_'+j;if(st.dead[id])continue;const s=freeNear(x+j,y);if(!s||cheb(s[0],s[1],P.x,P.y)<6)continue;const m=spawn(k,s[0],s[1],false);m.mid=id;m.pack='x'+i}});
+ const L=mons.filter(m=>btIsFoe(m)&&!m.obj&&!m.boss&&!m.pack&&m.k!=='snag');let g=0;for(const m of L){if(m.pack)continue;const Q=[m];m.pack='n'+(++g);for(const q of L)if(!q.pack&&Q.length<4&&Q.some(a=>cheb(a.x,a.y,q.x,q.y)<=5)){q.pack=m.pack;Q.push(q)}}}
+{const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);if(BTL.on&&state==='play'&&cur&&!BTH.back)btPeople();return r}}
+
+// ================= the new battles: who lives in the first act, and what the ground is good for =================
+// Every creature has something it is weak to, something it does when it is let alone, and one big blow that shows before it lands.
+// Every ground has one thing in it worth a turn. The ones with names are built round theirs.
+Object.assign(BTK,{bat:{w:['pierce','arcane']},slime:{w:['fire','arcane'],r:['blunt']},mslime:{w:['fire','arcane']},spore:{w:['fire','slash']},bandit:{w:['blunt','arcane']},slinger:{w:['pierce','slash']},archer:{w:['blunt','arcane'],r:['pierce']},skel:{w:['blunt','fire'],r:['pierce']},
+ knight:{w:['blunt','arcane'],r:['slash','pierce']},wolf:{w:['fire','blunt']},imp:{w:['pierce','blunt'],r:['fire']},mimic:{w:['blunt','pierce']},brute:{w:['arcane','pierce'],r:['slash']},snag:{w:['blunt','arcane']},baron:{w:['arcane','blunt']},rotmother:{w:['fire','slash'],r:['nature']}});
+for(const k of['spore','slinger','archer'])BTBACK.add(k);
+Object.assign(BTI,{drain:{n:'Drink',ic:'claw',m:.9},shriek:{n:'Shriek',ic:'all',big:1,m:.5},slap:{n:'Slap',ic:'ram',m:1},engulf:{n:'Swallow whole',ic:'web',big:1,m:1.7},puff:{n:'Spores',ic:'spit',far:1,m:.8},cloud:{n:'Grey cloud',ic:'all',big:1,m:.7},
+ stab:{n:'Stab',ic:'claw',m:1},pilfer:{n:'Cut his purse',ic:'step',m:.6},lunge:{n:'Lunge',ic:'ram',big:1,m:2},stone:{n:'Sling stone',ic:'spit',far:1,m:1},brain:{n:'At the head',ic:'dizzy',far:1,big:1,m:1.6},arrow:{n:'Arrow',ic:'step',far:1,m:1},rain:{n:'Arrows up',ic:'all',big:1,m:.8},
+ hew:{n:'Hew',ic:'claw',m:1},brace:{n:'Shield up',ic:'curl'},over:{n:'Overhead',ic:'ram',big:1,m:2.3},howl:{n:'Howl',ic:'call'},pounce:{n:'For the throat',ic:'claw',big:1,m:1.9},flame:{n:'Spark',ic:'spit',far:1,m:.9},chomp:{n:'Chomp',ic:'claw',m:1.3},gulp:{n:'Open wide',ic:'web',big:1,m:2.1},smash:{n:'Smash',ic:'ram',m:1.1},hurl:{n:'Ground pound',ic:'all',big:1,m:1.3},
+ shove:{n:'Shoulder',ic:'ram',m:1},toll:{n:'Collect the toll',ic:'step',m:.8},weigh:{n:'Load the pan',ic:'call',big:1},drop:{n:'Drop the gate',ic:'all',big:1,m:1.5},
+ back:{n:'Backhand',ic:'claw',m:1},fist:{n:'The hour, in his fist',ic:'clock',big:1,m:1.9},watch:{n:'Call the watch',ic:'call',big:1},again:{n:'Take it all back',ic:'clock',big:1},crush:{n:'Crush',ic:'ram',m:1},seed:{n:'Seed the floor',ic:'call'},bloom:{n:'Burst',ic:'all',big:1,m:1.3}});
+Object.assign(BTPLAN,{bat:n=>['bite','drain','bite','shriek'][n%4],slime:n=>n%3===2?'engulf':'slap',mslime:()=>'slap',spore:n=>n%3===1?'cloud':'puff',bandit:(n,m)=>['stab','lunge','stab',inv.gold>4?'pilfer':'stab'][n%4],slinger:n=>n%3===1?'brain':'stone',archer:n=>n%3===2?'rain':'arrow',skel:n=>['hew','hew','over'][n%3],
+ knight:n=>['hew','brace','over'][n%3],wolf:(n,m)=>n%4===0&&btFoes().filter(q=>q.k==='wolf').length>1?'howl':n%4===2?'pounce':'bite',imp:n=>n%3===2?'pounce':'flame',mimic:n=>n%3===1?'gulp':'chomp',brute:n=>['smash','hurl','smash','over'][n%4],
+ snag:n=>{const S=BTL.st,k=['shove','toll','drop','shove'][n%4];return S.rocks===0&&n%3===1||k==='toll'&&inv.gold<4&&S.rocks<3?'weigh':k},
+ baron:(n,m)=>{const h=m.hp<m.max/2,k=(h?['fist','back','again','back','watch']:['back','fist','back','watch'])[n%(h?5:4)];return k==='watch'&&btFoes().length>2?'back':k},
+ rotmother:(n,m)=>{const k=(m.hp<m.max/2?['bloom','crush','seed','crush']:['crush','seed','bloom'])[n%(m.hp<m.max/2?4:3)];return k==='seed'&&BTL.st.pods.every(p=>p.on)?'crush':k}});
+// moves that are at nobody in particular
+const BTALL=/^(shriek|cloud|brace|rain|howl|hurl|weigh|drop|watch|again|seed|bloom)$/;
+{const f=btPlan;btPlan=function(m){f(m);if(m.next&&BTALL.test(m.next.k))m.next.h=null;else if(m.next&&m.next.k==='pounce'&&!alive().some(h=>h.bt.guard&&h.job==='fighter'))m.next.h=alive().slice().sort((a,b)=>a.hp-b.hp)[0]}}
+// one blow for everybody, one press for it
+async function btSweep(m,I,o){o=o||{};const S=BTL.st;btShot({a:-43,p:26,w:460,d:460,at:[14.6,15],k:.57,s:2.6});await btWait(.2);const L=.62;later(L-.3,()=>{if(!m.dead){swing(m,-1,0,.2,5);o.go&&o.go()}});const g=await btPress(L,'def',alive()[0]);if(m.dead)return;(o.snd||SFX.slam)();shake(o.sh||7);hitstop(.08);o.fx&&o.fx();
+ for(const q of alive()){if(q.bt.dodge>0){q.bt.dodge--;ftext(wx(q),wy(q)-24,'GONE','#8affff',1.1);continue}withP(q,()=>{const hp=q.hp;hurtP(m.atk*I.m*btK(g,'def')*(q.bt.guard?.5:1),m,{heavy:I.m>1.2&&g<2,ranged:1});if(hp>q.hp&&g<2&&!q.down&&o.land)o.land(q)})}await btWait(.6)}
+const btPoison=(h,n)=>{h.poison=Math.max(h.poison,n);btMark(h,'POISON','#a8e05a')};
+const btLate=(h,n,t,c)=>{h.nt+=n;btMark(h,t,c||'#ffb040')};
+const btRingOut=(m,c,r)=>{const[x,y]=vfE(m);for(let i=0;i<3;i++)vfFx(.7,k=>vfRing(x,y,.5,14+((r||70)+50*i)*vfEo3(k),8*(1-k)+.5,c,1-k),{delay:i*.06})};
+Object.assign(BTDO,{
+ drain:async(m,I)=>{const h=m.next.h,a=h&&h.hp;await btBlow(m,h,I);if(h&&!m.dead&&h.hp<a){const d=Math.min(m.max-m.hp,a-h.hp);if(d>0){m.hp+=d;ftext(wx(m),wy(m)-24,'+'+d,'#8affa0',1,.8)}}},
+ shriek:(m,I)=>btSweep(m,I,{snd:SFX.warn,fx:()=>btRingOut(m,[200,150,255],90),land:h=>btLate(h,15,'RATTLED','#c8a8ff')}),
+ slap:(m,I)=>btBlow(m,m.next.h,I),engulf:(m,I)=>btBlow(m,m.next.h,I,{land:h=>btLate(h,45,'STUCK','#6ae0c8')}),
+ puff:(m,I)=>btBlow(m,m.next.h,I,{c:[216,106,154],c2:[255,200,220],r:7,land:h=>btPoison(h,2)}),
+ cloud:(m,I)=>btSweep(m,I,{fx:()=>{const[x,y]=vfE(m);for(let i=0;i<5;i++)vfFx(1.1,k=>vfGlow(x-60*i*k-10,y+(i-2)*16*k,16,(18+30*k)*(1-k*.3),[170,160,150],.5*(1-k)),{delay:i*.05})},land:h=>btPoison(h,3)}),
+ stab:(m,I)=>btBlow(m,m.next.h,I),lunge:(m,I)=>btBlow(m,m.next.h,I),
+ pilfer:(m,I)=>btBlow(m,m.next.h,I,{land:h=>{const g=Math.min(inv.gold,3+Math.ceil(Math.random()*4));if(g){inv.gold-=g;m.bag=(m.bag||0)+g;btMark(h,'-'+g+' GOLD','#ffd23a')}}}),
+ stone:(m,I)=>btBlow(m,m.next.h,I,{c:[170,165,155],c2:[230,225,210],r:4}),brain:(m,I)=>btBlow(m,m.next.h,I,{c:[170,165,155],c2:[230,225,210],r:6,land:h=>btLate(h,50,'DAZED','#ffe08a')}),
+ arrow:(m,I)=>btBlow(m,m.next.h,I,{c:[220,210,180],c2:[255,250,230],r:3}),
+ rain:(m,I)=>btSweep(m,I,{snd:SFX.shoot,go:()=>{for(const h of alive())for(let i=0;i<5;i++)later(i*.03,()=>{const B=vfE(h);vfShaft([B[0]+40+i*6,B[1]-12+i*7,190],[B[0]-14+i*7,B[1]-8+i*4,2],{c:[230,222,196],dur:.24})})}}),
+ hew:(m,I)=>btBlow(m,m.next.h,I),over:(m,I)=>btBlow(m,m.next.h,I,{land:h=>btLate(h,25,'KNOCKED BACK')}),
+ brace:(m,I)=>{BTDO.curl(m,I);return btWait(.5)},
+ howl:async m=>{btLook('back',m);SFX.warn();btRingOut(m,[200,220,255],60);swing(m,-1,-.4,.1,3);for(const q of btFoes())if(q.k==='wolf'){q.nt-=25;q.nt=Math.max(q.nt,clock+1);later(.3,()=>ftext(wx(q),wy(q)-26,'QUICKENED','#c8e0ff',.9,.9))}await btWait(.8)},
+ pounce:(m,I)=>btBlow(m,m.next.h,I),flame:(m,I)=>btBlow(m,m.next.h,I,{c:[255,120,30],c2:[255,220,120],r:6,land:h=>{h.burn=Math.max(h.burn||0,2);btMark(h,'BURNING','#ff9a5a')}}),
+ chomp:(m,I)=>btBlow(m,m.next.h,I),gulp:(m,I)=>btBlow(m,m.next.h,I,{land:h=>btLate(h,40,'CHEWED')}),smash:(m,I)=>btBlow(m,m.next.h,I,{land:h=>btLate(h,10,'SHAKEN')}),hurl:(m,I)=>btSweep(m,I,{sh:11,fx:()=>btRingOut(m,VFC.dust)}),
+ // Snag
+ shove:(m,I)=>btBlow(m,m.next.h,I,{land:h=>btLate(h,25,'SHOVED')}),
+ toll:(m,I)=>btBlow(m,m.next.h,I,{land:h=>{const g=Math.min(inv.gold,5);if(g){inv.gold-=g;m.bag=(m.bag||0)+g;btMark(h,'-'+g+' GOLD','#ffd23a')}}}),
+ weigh:async m=>{const S=BTL.st;btLook('back',m);swing(m,0,-1,.2,4);await btWait(.35);S.rocks=Math.min(3,S.rocks+1);S.shk=1;SFX.slam();shake(6);btGrille();ftext(wx(m),wy(m)-44,'AND THAT\'S FIFTY','#c8d842',1,1.1);await btWait(.8)},
+ drop:(m,I)=>btSweep(m,I,{sh:12,snd:SFX.crash,fx:()=>btRingOut(m,VFC.steel)}),
+ // Verek
+ back:(m,I)=>btBlow(m,m.next.h,I),fist:(m,I)=>btBlow(m,m.next.h,I,{land:h=>btLate(h,60,'AN HOUR GONE','#7ae8ff')}),
+ watch:async m=>{btLook('back',m,{w:410});SFX.roar();shake(6);swing(m,-1,0,.2,3);ftext(wx(m),wy(m)-60,'ON YOUR FEET','#7ae8ff',1,1.1);await btWait(.5);btCall(Math.random()<.5?'bandit':'slinger');await btWait(.6)},
+ again:async m=>{btLook('foe',m);SFX.undo();flash('#7ae8ff',.35);btRingOut(m,[122,232,255],60);const d=Math.min(m.max-m.hp,Math.round(m.max*.16));m.hp+=d;ftext(wx(m),wy(m)-60,'+'+d,'#7ae8ff',1.3,1.2);btSay('TAKEN BACK','#7ae8ff','Break it next time, before he shuts his hand');await btWait(1)},
+ // the Rot Mother
+ crush:(m,I)=>btBlow(m,m.next.h,I),
+ seed:async m=>{const S=BTL.st;btLook('back',m);jSq(m,.6);shake(5);for(const p of S.pods)if(!p.on){p.on=1;p.t=3;p.p&&rwLook(p.p,0);const[x,y]=[TX(p.x),FY(p.y)];vfDust(x,y,9,40,[150,90,120])}SFX.slam();btSay('PODS','#d8a0c0','Burst them before they open');await btWait(.9)},
+ bloom:(m,I)=>btSweep(m,I,{sh:11,fx:()=>btRingOut(m,[200,190,160],90),land:h=>btPoison(h,3)})});
+// a bite is not the word for what most of them do
+// ---------- what hitting them is like ----------
+{const f=hurtMon;hurtMon=function(m,d,crit,delay,o){const S=BTL.st,own=/burn|poison/.test((o&&o.src)||'');
+  if(S&&m&&!m.dead&&m.k==='snag'&&S.rocks>0&&!own&&!m.open){const k=[1,.66,.33,0][S.rocks];S.shk=.7;const X=wx(m),Y=wy(m)-18;later((delay||0)+.02,()=>{tone(1300,.09,'square',.05,700);tone(2100,.05,'triangle',.04,1500,.03);burst(X-14,Y+6,'#dfe6ee',9,90,60,1,.35)});
+    if(!k){ftext(X,Y-26,'CLANG','#dfe6ee',1.1,.9);if(!S.clang){S.clang=1;later(.7,()=>BTL.st===S&&btNote('His shield','It hangs from the same rope as the pan. <i>Knock a rock off</i> and it drops a little.',8))}return}d=Math.max(1,Math.round(d*k))}
+  const b=m&&!m.dead&&S;const r=f.call(this,m,d,crit,delay,o);if(b&&m.dead&&m.bag){const g=m.bag;m.bag=0;inv.gold+=g;later(.5,()=>ftext(wx(m),wy(m)-30,'+'+g+' GOLD BACK','#ffd23a',1,1))}return r}}
+// Verek's fist: shut again each time he has acted
+{const f=btFoeTurn;btFoeTurn=async function(m){const S=BTL.st;if(m.k==='rotmother'){await btPodTick();if(!alive().length||m.dead)return}if(m.k==='baron'&&S.gate){await btGateTick();if(m.dead||!alive().length)return}await f(m);if(BTL.st===S&&m.k==='baron'&&!m.dead)baronCharge(m)}}
+// a slime comes apart; the halves come on
+{const f=killMon;killMon=function(m,dl,o){if(!BTL.st||!m||m.dead||!m.split)return f.apply(this,arguments);m.split=0;const r=f.apply(this,arguments);later(.35,()=>{if(!BTL.st)return;for(let i=0;i<2;i++){const q=btCall('mslime');if(q){q.bt.x=m.bt.x;q.bt.y=m.bt.y+(i-.5)*.5;btGo(q,[q.bt.hx,q.bt.hy],.4,{keep:1,arc:22});q.hp=q.max=Math.max(2,Math.round(m.max*.34))}}});return r}}
+// what each of the ones with names begins with
+const BTBOSS={ratking:'Keeper of this Knot',snag:'The toll is fifty',baron:'The last man off duty',rotmother:'Fire hurts her'};
+{const f=btStage;btStage=function(o){const b=o.foes.find(m=>m.boss);if(b&&b.k==='snag'&&!b._hp){b._hp=1;b.hp=b.max=58}const S=f(o);S.spot=BTSPOT[S.arena]?{used:0}:null;if(b&&b.k==='snag'){S.rocks=BTH.rocks==null?3:BTH.rocks;TLS.n=S.rocks;btGrille()}if(b&&b.k==='baron'){b.wound=1;b.glow=1}
+  if(b&&b.k==='rotmother'){S.pods=[{x:16,y:11,on:1,t:3},{x:16,y:19,on:1,t:4}]}else if(S.arena==='rot')S.pods=[{x:16,y:11,on:1,t:99}];for(const p of S.pods||[]){p.p=rtPut('btpod',p.x,p.y,{as:'btpod'+p.y,v:0,fy:p.y+.4});map[p.y][p.x]=0}S.prop=props.find(p=>p.kind==='btspot');return S}}
+function btGrille(){const S=BTL.st;TLS.n=S.rocks;BTH.rocks=S.rocks;const p=props.find(q=>q.kind==='btgrille');if(p)rwLook(p,S.rocks)}
+// ---------- spots: one thing in each place worth a turn ----------
+// at: where he runs to. one: once a fight. b: only when that one is here. ok: whether it can be done now
+const btAllHit=(h,d,src,o)=>{const S=BTL.st;S.wk=0;for(const m of btFoes()){if(o&&o.row!=null&&m.bt.r!==o.row&&!m.boss)continue;withP(h,()=>{const t=o&&o.tag?tagMult(m,o.tag):1;BTL.weak=t>1;hurtMon(m,Math.max(1,Math.round(d*t)),false,.02,{src});BTL.weak=0});if(!m.dead&&o&&o.each)o.each(m)}};
+const btPow=()=>5+Math.round(leader().lv*.9);
+const BTSPOT={
+ meadow:[{k:'cart',n:'Let the cart go',ic:'🛞',d:'It rolls through the front row. Once.',one:1,at:[14,11],go:async h=>{const p=props.find(q=>q.kind==='wagon'),x0=p&&p.x,y0=p&&p.y;btLook('wide',null);SFX.whoosh();noise(.7,.08,300);if(p)await new Promise(r=>vfFx(.55,k=>{p.x=x0+(TX(17)-x0)*k*1.0;p.y=y0+(FY(18)-y0)*k;p.fy=(p.y/12)-.6;if(k>=.98&&r){r();r=null}}));SFX.crash();shake(10);btAllHit(h,btPow(),'cart',{row:0,tag:'blunt',each:m=>{m.nt+=25;btStruck(m,1)}});if(p)p.gone=1;if(p)p.bt=null}}],
+ grove:[{k:'dial',n:'Turn the old dial',ic:'🕰',d:'All of them come round later. Once.',one:1,at:[15,13],go:async h=>{btLook('high',null);SFX.tick();await btWait(.5);flash('#e8c8ff',.25);if(SFX.rewind)SFX.rewind();for(const m of btFoes()){m.nt+=60;ftext(wx(m),wy(m)-26,'LATER','#d8b8ff',1,.9)}btRingOut(h,[216,184,255],90)}}],
+ capwood:[{k:'cap',n:'Shake the great cap',ic:'🍄',d:'Spores on every one of them: poison. Once.',one:1,at:[13,10],go:async h=>{btLook('wide',null);SFX.slam();shake(6);for(const m of btFoes()){const[x,y]=vfE(m);vfFx(1,k=>vfGlow(x,y-50*(1-k),16,14+18*k,[150,230,140],.6*(1-k)));later(.3,()=>{if(!m.dead){m.poison=Math.max(m.poison||0,4);ftext(wx(m),wy(m)-26,'POISON','#a8e05a',1,.8)}})}await btWait(.5)}}],
+ yard:[{k:'coals',n:'Kick over the coals',ic:'🔥',d:'The front row burns. Once.',one:1,at:[12,10],go:async h=>{SFX.fire();shake(5);btLook('wide',null);btAllHit(h,3,'coals',{row:0,tag:'fire',each:m=>{setBurn(m,3);vfx.flask(m.x,m.y)}})}}],
+ rot:[{k:'pod',n:'Burst a pod',ic:'🫧',d:'It goes off in their faces. Left alone, it opens.',ok:S=>S.pods.some(p=>p.on),at:S=>{const p=btPodOf(S);return[p.x-1,p.y+(p.y<15?1:-1)]},go:async h=>{const S=BTL.st,p=btPodOf(S);btPodPop(p);btAllHit(h,btPow()*.8,'pod',{each:m=>{btStruck(m,m.boss?2:1)}})}}],
+ toll:[{k:'rock',b:'snag',n:'Knock a rock off',ic:'🪨',d:'His shield hangs from the same rope. It drops a little.',t:50,ok:S=>S.rocks>0,at:[16,12],go:async h=>{const S=BTL.st;S.rocks--;S.shk=1;SFX.crash();shake(6);burst(TX(17),TY(11),'#aaa69a',16,120,90);btGrille();const m=S.boss;if(!S.rocks&&m&&!m.dead){await btWait(.25);SFX.slam();ftext(wx(m),wy(m)-44,'MY SHIELD!','#c8d842',1.1,1.2);if(m.wind)btBreak(m);else{m.open=2;m.nt=Math.max(m.nt,clock)+40;btPip(m);btFace12(2,'Shield down',m)}}else ftext(wx(m),wy(m)-44,'LEAVE THOSE!','#c8d842',1,1)}},
+  {k:'chain',b:'',n:'Slip the chain',ic:'⛓',d:'The floor tips. The front row goes sliding back. Once.',one:1,at:[15,11],go:async h=>{btLook('wide',null);SFX.crash();shake(12);await btWait(.15);for(const m of btFoes().filter(q=>q.bt.r===0))withP(h,()=>btShove(m))}}],
+ hall:[{k:'gate',n:'Push the old gate',ic:'🚪',d:'Hits them, then us, then them.',t:50,ok:S=>!S.gate,at:[14,12],go:async h=>{const S=BTL.st;S.gate={n:3,side:1};tone(70,.5,'sawtooth',.06,48);noise(.3,.05,300);shake(2);btSay('THE GATE SWINGS','#e8d0a0','Theirs first');const p=props.find(q=>q.kind==='kpgate');if(p)rwLook(p,1);if(!S.boss||S.boss.k!=='baron'){await btWait(.5);await btGateTick()}}}]};
+const btPodOf=S=>S.pods.filter(p=>p.on).sort((a,b)=>a.t-b.t)[0];
+function btPodPop(p){p.on=0;p.p&&rwLook(p.p,2);const x=TX(p.x),y=FY(p.y);SFX.boom?SFX.boom():SFX.crash();shake(6);vfSpray('chip',vfN(18),x,y,16,{v0:50,v:180,up0:50,up:190,g:420,l0:.4,l:.9,c:[[216,106,154],[150,70,110]],s0:1.6,s:4,bn:.3});vfFx(.6,k=>vfGlow(x,y,18,20+40*k,[230,150,190],.7*(1-k)))}
+// left alone, a pod opens, and what was in it gets up
+async function btPodTick(){const S=BTL.st;for(const p of S.pods||[])if(p.on){p.t--;if(p.p&&p.t===1)rwLook(p.p,1);if(p.t<=0){btLook('back',S.boss);btPodPop(p);const q=btCall(Math.random()<.5?'spore':'mslime');if(q){q.bt.x=p.x;q.bt.y=p.y;btGo(q,[q.bt.hx,q.bt.hy],.5,{keep:1,arc:20})}ftext(TX(p.x),TY(p.y)-20,'IT OPENS','#ff9ac0',1,1);await btWait(.7)}}}
+// the gate comes down on one side and leans to the other. It does not care whose side it is
+async function btGateTick(){const S=BTL.st,g=S.gate;if(!g)return;const p=props.find(q=>q.kind==='kpgate');btLook('wide',null);if(p)rwLook(p,g.side>0?2:1);SFX.slam();shake(8);hitstop(.06);await btWait(.12);if(g.side>0)btAllHit(leader(),btPow()+3,'gate',{row:0});else for(const h of alive())withP(h,()=>hurtP(4*(h.bt.guard?.5:1),null,{raw:1,src:'the old gate'}));g.side=-g.side;if(--g.n<=0){S.gate=null;if(p)later(.5,()=>rwLook(p,0))}await btWait(.55)}
+const btSpots=()=>{const S=BTL.st;return S&&S.spot?(BTSPOT[S.arena]||[]).filter(q=>!(q.b!=null&&q.b!==(S.boss&&!S.boss.dead?S.boss.k:''))&&!(q.one&&S.spot.used)):[]};
+const btSpotAt=q=>typeof q.at==='function'?q.at(BTL.st):q.at;
+const btSpotOk=q=>!q.ok||!!q.ok(BTL.st);
+BTORD.spot={t:(h,c)=>{const q=btSpots()[c.i];return q&&q.t||70},async go(h,c){const S=BTL.st,q=btSpots()[c.i];if(!q||!btSpotOk(q))return;btSay(q.n,'#f4e6c4');const at=btSpotAt(q);btLook('side',h);await btGo(h,at,.42);swing(h,0,-1,.25,4);await btWait(.16);if(q.one)S.spot.used=1;await q.go(h);await btWait(.35);if(BTL.st===S&&!h.down)await btHome(h)}};
+// where it is, on the floor
+C6.gr.push(()=>{const S=BTL.st;if(!S||S.phase!=='choose'||!btHere()||BTL.bot)return;const L=btSpots();if(!L.length)return;const c=btU.cmds&&btU.cmds[btU.sel],on=c&&c.k==='spot';ctx.save();L.forEach((q,i)=>{if(!btSpotOk(q))return;const a=btSpotAt(q),x=TX(a[0]),y=FY(a[1])-2,hot=on&&c.i===i;if(hot){btSights(x,y,17,'#8ae8ff','rgba(90,200,255,',1);btArrow(btSpot(S.who||P),[x,y],'#8ae8ff')}else{const k=.5+.5*Math.sin(T*2.4);ctx.globalCompositeOperation='lighter';btRingOn(x,y,9+k*3,'#6ac8e8',1.6,.35+.3*k);ctx.globalCompositeOperation='source-over'}});ctx.restore()});
+// ---------- things that stand in the fight ----------
+ktMore({
+ btpod:{n:'The Rot: a pod',g:'Battle stages',big:1,vs:3,f(M,{x,z,v}){const c=z-12;M.vx=[[x-16,40,c-14],[x+16,0,c+14]];b3Prism(M,'bt_root',x,c,16,9,0,7);if(v===2){for(let i=0;i<7;i++){const a=i*.9,q=[x+Math.cos(a)*9,c+Math.sin(a)*9];p3Beam(M,'bt_plush',[q[0],5,q[1]],[q[0]+Math.cos(a)*9,15,q[1]+Math.sin(a)*9],5)}return}const s=v?1.35:1;b3Prism(M,'bt_plush',x,c,7*s,14*s,6,18*s,{sh:1.3});b3Prism(M,'bt_plush',x,c,14*s,5*s,18*s,30*s,{sh:1.5});for(let i=0;i<5;i++){const a=i*1.256;p3Beam(M,'bt_root',[x+Math.cos(a)*14,0,c+Math.sin(a)*14],[x+Math.cos(a)*9*s,24*s,c+Math.sin(a)*9*s],4)}if(v)kglow(M,x,20,c)}},
+ btgrille:{n:'The toll: his shield',g:'Battle stages',big:1,vs:4,f(M,{x,z,v}){const c=z-12,H=[3,20,37,54][v];M.vx=[[x-4,H,c-30],[x+4,0,c+30]];for(let i=-3;i<=3;i++)kbx(M,'p_iron',x,c+i*8,2.6,2.6,0,H);for(const h of[H-4,H*.5])if(h>2)kbx(M,'p_iron',x,c,3.6,54,h,h+4);kbx(M,'stoneD',x,c,8,58,-2,2)}}});
 
 // ================= input: keyboard, mouse and touch all drive the same turn =================
 for(const k in AB)AB[k].id=k;
@@ -18758,7 +19078,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();if(state==='p
   if(k==='4'||k==='5'||k==='6'){const s=['flask','blink','thunder'][+k-4];if(inv[s]>0)useSlot('c:'+s);else say('You have no '+STRAT[s].n+'.');return}
   if(k==='u'){undo();return}
   if(k==='f'){e.preventDefault();wpnAuto();return}
-  if(KM[k]){e.preventDefault();travel=null;if(pinned)hideInfo();act(...trnDir(...KM[k]))}});
+  if(KM[k]){e.preventDefault();if(e.repeat&&btRoam())return;travel=null;if(pinned)hideInfo();act(...trnDir(...KM[k]))}});
 $('mute').onclick=e=>{e.stopPropagation();audio();toggleMute()};
 const PADK={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0],z:[0,0],w:['q',0]};let padIv=null;
 document.querySelectorAll('#pad button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();if(dlg){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);return}if(b.dataset.k==='j'){openPanel('journal');return}const k=PADK[b.dataset.k];lastAct=0;travel=null;if(targeting&&b.dataset.k==='z'){confirmTarget();return}act(...trnDir(...k));clearInterval(padIv);if(b.dataset.k!=='w'&&!targeting)padIv=setInterval(()=>act(...k),190)});
@@ -18816,6 +19136,14 @@ addEventListener('pointerdown',e=>{if(pinned&&!$('info').contains(e.target)&&e.t
 requestAnimationFrame(()=>setTimeout(()=>{toTitle();music();requestAnimationFrame(t=>{loop(t);const b=$('bootMsg');if(b)b.remove()})},0));
 window.__game={get state(){return state},get cur(){return cur},get P(){return P},get party(){return party},get inv(){return inv},get flags(){return flags},get qs(){return qs},get mons(){return mons},get npcs(){return npcs},get dlg(){return dlg},get clock(){return clock},get combat(){return combat},
   act,newGame,loadMap,goMap,choose,talkTo,undo,useSlot,confirmTarget,joinParty,spend,openPanel,closePanel,finishType,questTick,set:(k,v)=>{flags[k]=v},give:(k,n)=>{inv.mat[k]=(inv.mat[k]||0)+n},tp:(x,y)=>{P.x=P.rx=x;P.y=P.ry=y;fov()}};
+
+// ---------- a thumb ----------
+// Hold anywhere on the picture and lean: he walks that way until it lets go. The four buttons hold as well
+{let S0=null;const cv_=cv;cv_.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!btRoam())return;S0={id:e.pointerId,x:e.clientX,y:e.clientY,on:0}});
+ const set=(a,b)=>{BTW.held=BTW.held.filter(h=>h[2]!=='stick');if(a||b){const h=BTW.held;if(!S0.d||S0.d[0]!==a||S0.d[1]!==b){BTW.mute=0;BTW.stuck=null;S0.d=[a,b]}h.unshift([a,b,'stick'])}};
+ addEventListener('pointermove',e=>{if(!S0||e.pointerId!==S0.id)return;if(!btRoam()){set(0,0);S0=null;return}const dx=e.clientX-S0.x,dy=e.clientY-S0.y,d=Math.hypot(dx,dy);if(d<22)return;S0.on=1;downAt=null;if(pinned)hideInfo();if(d>70){S0.x+=dx*(1-70/d);S0.y+=dy*(1-70/d)}const h=Math.abs(dx)>Math.abs(dy)*(S0.d&&S0.d[0]?.75:1.3);set(h?Math.sign(dx):0,h?0:Math.sign(dy))});
+ const end=e=>{if(!S0||e.pointerId!==S0.id)return;if(S0.on){downAt=null;set(0,0)}S0=null};addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
+ document.querySelectorAll('#pad button').forEach(b=>{const k=PADK[b.dataset.k];if(!k||!k[0]&&!k[1]||typeof k[0]!=='number')return;b.addEventListener('pointerdown',e=>{if(!btRoam()||dlg)return;e.stopImmediatePropagation();e.preventDefault();audio();BTW.mute=0;BTW.stuck=null;BTW.held=[[k[0],k[1],'pad']]},true);for(const q of['pointerup','pointerleave','pointercancel'])b.addEventListener(q,()=>{BTW.held=BTW.held.filter(h=>h[2]!=='pad')})})}
 
 // ================= THE STOPPED HOUR: a title screen lit live =================
 // The whole title is a carved relief built with SKULL DEPTH: a stone wall, the broken Sun-Clock with its gold rays,
