@@ -1,0 +1,11 @@
+// the pair moves, the seals and the loose seconds as they look: node bt_togp.js <pair kind> [job]   PHONE=1   GX=1   frames go to cam/
+const K=process.argv[2]||'dwarf',JOB=process.argv[3]||'fighter',C={dwarf:'pip',tiefling:'ashlow',orc:'grell',firbolg:'moss',gnome:'tin'}[K];
+require('./H.js').run('tog'+K+(process.env.PHONE||'')+(process.env.GX?'':'pen'),async h=>{await h.ev(()=>{BTL.on=true});await h.start("",'road');
+ await h.ev(([JOB,C])=>{btParty(JOB,false);if(C)joinParty(C);if(C&&C!=='grell'&&C!=='moss')joinParty('grell');if(C==='grell')joinParty('ashlow');flags.bt_line=flags.bt_twelve=flags.bt_sp=flags.bt_seal=flags.bt_sec=flags.bt_tog=1;flags.prologue=1;for(const p of party)p.hp=p.max=90;inv.pips=2;clock=60000;BTL.noring=1;const L=['rat','roach','spitrat','rat','spitrat'].map(k=>spawn(k,9,9,false));btStage({arena:'meadow',foes:L,first:'hero',done:()=>{}});for(const m of L)m.hp=m.max=400;const p=party[0];p.nt=clock;BTL.st.sec=3;btFight();const m=L.find(q=>q.bt.r===0);m.next={k:'ram',h:p};BTI.ram.big=1;m.wind={k:'ram',hold:3,max:4,t:-9,s:[{k:'',o:1},{k:'fire'},{k:btTag(p,BTV.atk)},{k:'blunt'}]}},[JOB,C]);
+ await h.wait(()=>btU.mode==='menu'&&!!btU.ask,90);await h.sleep(1100);await h.shot('menu');
+ await h.ev(K=>{let i=btU.cmds.findIndex(c=>c.k==='pairs');if(i>=0)btPickCmd(i)},K);await h.sleep(300);if(C)await h.shot('list');
+ await h.ev(K=>{btPickCmd(btU.cmds.findIndex(c=>c.k==='pair'&&c.i===K));const m=btU.tgs.find(m=>m.wind);if(m)btAim(m)},K);await h.sleep(600);await h.shot('aim');
+ // from here a frame is a frame: 30 to the second, and a picture at the moments asked for (AT=.4,1.1,...)
+ const AT=(process.env.AT||'.5,1.1,1.45,1.75,2.1,2.5,2.8,3.1,3.5,4').split(',').map(Number);await h.ev(()=>{window.requestAnimationFrame=()=>0;window.STEP=()=>{update(1/30);render()};btFire()});let n=0;for(let i=1;i<=AT[AT.length-1]*30+1;i++){await h.ev(()=>STEP());await h.ev(()=>new Promise(r=>setTimeout(r,0)));if(i>=AT[n]*30){await h.shot('f'+n);n++}}
+ h.log(await h.ev(()=>JSON.stringify({err:window.__err&&window.__err.stack,pips:BTL.st&&BTL.st.pips,sec:BTL.st&&BTL.st.sec})))},
+ {max:85000,ctx:process.env.PHONE?{viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true}:undefined});

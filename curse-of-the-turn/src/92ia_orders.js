@@ -7,7 +7,7 @@ BTORD.wait={t:()=>0,async go(h){const S=BTL.st,q=alive().filter(x=>x!==h&&x.nt>c
  if(q){ftext(wx(h),wy(h)-36,'AFTER YOU','#bcd8ff',1,.9);q.nt=clock-.01;S.yield=clock+18;btFace12(1,'Waited',q)}else if(f){ftext(wx(h),wy(h)-36,'WAITS','#bcd8ff',1,.9);f.nt=Math.min(f.nt,clock);S.yield=clock+.5;h.bt.edge=1;btFace12(1,'Waited',h)}await btWait(.35)}};
 {const f=calcDmg;calcDmg=function(m,b,tag){return f(m,BTL.st&&P.bt&&P.bt.edge?b*1.35:b,tag)}}
 // ---------- the stone ----------
-const BTSKEEP=['face','pips','calt','caltD','hedge','hedgeD','smoke','snare','turns','xp','breaks','rocks','smoker','trade','killed','dead','res','boss','pods','gate','spot','fled'],BTBAG=['pot','flask','thunder','blink','gold'];
+const BTSKEEP=['face','pips','sec','calt','caltD','hedge','hedgeD','smoke','snare','turns','xp','breaks','rocks','smoker','trade','killed','dead','res','boss','pods','gate','spot','fled'],BTBAG=['pot','flask','thunder','blink','gold'];
 const btDup=v=>v&&typeof v==='object'?Array.isArray(v)?v.slice():Object.assign({},v):v;
 function btTake(){const S=BTL.st,E=new Map();for(const e of new Set([...party,...mons,...S.res,...S.killed])){const o=Object.assign({},e);for(const k of['bt','wind','next'])if(e[k])o[k]=Object.assign({},e[k]);if(e.bt&&e.bt.hist)o.bt.hist=e.bt.hist.slice();if(e.abs)o.abs=e.abs.map(a=>Object.assign({},a));E.set(e,o)}
  const s={};for(const k of BTSKEEP)s[k]=k==='pods'&&S.pods?S.pods.map(p=>Object.assign({},p)):btDup(S[k]);s.boss=S.boss;s.smoker=S.smoker;s.trade=null;return{E,s,mons:mons.slice(),items:items.slice(),traps:traps.slice(),smoke:smoke.map(r=>r.slice()),bag:BTBAG.map(k=>inv[k]),clock,bk:battleKills,act:P}}

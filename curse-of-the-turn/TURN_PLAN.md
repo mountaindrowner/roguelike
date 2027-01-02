@@ -106,3 +106,7 @@ The public page keeps the old game until the user says otherwise: half old and h
 ## Added after chapters 1 to 5 (1 Jan 2027)
 
 Front and back lines for both sides, and specials with slow bars and small games: see DECISIONS.md, "Lines and specials". Every new arena, creature and job from here on has to use them: a foe's big blow names a line, and each new friend has a special of their own.
+
+## Added after the sweep (2 Jan 2027)
+
+Seals, loose seconds and Together moves are in: see DECISIONS.md, "Borrowed from the genre". When a new foe gets a gathering move it needs nothing extra: seals are dealt by `btSeals`. A new friend needs one entry in `BTTG`. `sh bt_acts.sh "fighter alone 1" …` in `tools/check` plays the act several times side by side.

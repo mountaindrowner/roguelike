@@ -1,0 +1,6 @@
+// the one-time notes about seals, loose seconds and Together, and the help page: node bt_tell.js   PHONE=1
+require('./H.js').run('tell'+(process.env.PHONE||''),async h=>{await h.ev(()=>{BTL.on=true});await h.start("",'road');
+ await h.ev(()=>{btParty('fighter',false);joinParty('pip');flags.bt_line=flags.bt_twelve=flags.bt_sp=1;for(const p of party)p.hp=p.max=90;inv.pips=2;clock=60000;const L=['rat','rat'].map(k=>spawn(k,9,9,false));btStage({arena:'meadow',foes:L,first:'hero',done:()=>{}});for(const m of L)m.hp=m.max=400;party[0].nt=clock;btFight();const m=L[0];m.next={k:'ram',h:party[0]};m.wind={k:'ram',hold:3,max:3,t:-9,s:[{k:''},{k:'slash'},{k:'blunt'}]}});
+ await h.wait(()=>btU.mode==='menu'&&!!btU.ask,90);for(let i=0;i<4;i++){await h.sleep(1500);h.log(i,await h.ev(()=>{const e=document.querySelector('#btN');return(e&&e.className+' '+e.innerText.replace(/\n/g,' | '))+' // '+['bt_seal','bt_sec','bt_tog'].map(k=>k+flags[k])}));if(i<2)await h.shot('n'+i)}
+ await h.ev(()=>{btPickCmd(btU.cmds.findIndex(c=>c.k==='atk'));btAim(btFoes()[0]);btFire()});await h.sleep(9000);h.log('after',await h.ev(()=>document.querySelector('#btN').innerText.replace(/\n/g,' | ')+' sec '+BTL.st.sec+' '+flags.bt_sec));await h.shot('n2')},
+ {max:60000,ctx:process.env.PHONE?{viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true}:undefined});

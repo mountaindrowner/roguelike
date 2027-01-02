@@ -89,3 +89,21 @@ Run the same recorder again. Aim for a chain of two or more in most fights, five
 - https://gamedeveloper.com/design/-i-into-the-breach-i-dev-on-ui-design-sacrifice-cool-ideas-for-the-sake-of-clarity-every-time-
 - https://www.pcgamer.com/au/tactical-breach-wizards-interview
 - https://store.epicgames.com/news/clair-obscur-expedition-33-turn-based-combat-pays-homage-jrpgs
+
+## The sweep (2 January 2027)
+
+Thirteen searches. Pages could not be opened from here, so this rests on what the search results quoted.
+
+| Game | What it does | Liked / disliked | Ours |
+|---|---|---|---|
+| [Sea of Stars](https://seaofstars.fandom.com/wiki/Combat) | Locks over a casting foe, opened by kind of hit; loose mana from plain hits; combo moves by pair; timed presses | Liked: locks and combos at bosses. Disliked: few skills, a combo gauge that empties each fight ([review](https://rpgamer.com/review/sea-of-stars-review/), [review](https://nintendowire.com/reviews/sea-of-stars/)) | Took three: seals, loose seconds, Together. Diamonds are kept |
+| [Chrono Trigger](https://strategywiki.org/wiki/Chrono_Trigger/Gameplay) | Double and triple techs | Liked: a reason to choose who comes | Took: one move per friend |
+| [Octopath Traveler 2](https://www.destructoid.com/break-and-boost-system-guide-octopath-traveler-2/) | Shields, weak kinds, break, saved boosts | Liked: break then spend | Had breaks; seals make the kinds matter |
+| [Golden Sun](https://goldensunwiki.net/wiki/Djinn) | Spirits set, let loose, then spent on a summon | Liked: set or spend | Have the gold clock and blue bar. World powers left for later |
+| [Chained Echoes](https://gamerant.com/beginner-tips-chained-echoes/) | A bar that punishes repeating yourself; swaps | Liked: variety. Disliked: fussy | Left. Seals ask for variety already |
+| [Clair Obscur: Expedition 33](https://store.epicgames.com/news/clair-obscur-expedition-33-guide) | Dodge and parry; each person plays differently | Liked: each person is their own game | Have the ring. One odd rule per friend: later |
+| [Grandia](https://lparchive.org/Grandia/Update%2007) | Hit at the right moment and the foe's act is cancelled | Liked: timing with meaning | Had it: gathering and breaks |
+| [Final Fantasy X](https://www.gamerguides.com/final-fantasy-x-hd/guide/introduction/gameplay/battle-system) | Order in plain sight; swap anyone | Liked: both | Had the order. Swapping: later |
+| [Darkest Dungeon 2](https://segmentnext.com/darkest-dungeon-2-party-order) | Powers tied to where you stand | Liked: place matters | Had it: two lines |
+| [Bravely Default](https://strategywiki.org/wiki/Bravely_Default/Battles) | Save turns or borrow them | Liked: risk | Fits our story (borrowed time). Later |
+| [Persona 5](https://megatenwiki.com/wiki/Baton_Pass), [SMT](https://megatenwiki.com/wiki/Press_Turn_System) | Hit a weakness, get or pass a turn | Liked: a chain that builds | Had it: taken turns, Wait |

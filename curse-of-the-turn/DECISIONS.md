@@ -1338,3 +1338,29 @@ The user: "make sure that they fit into this kind of turn-based game with frontl
 **Where friends stand:** Tobin starts in front (armoured, cannot be thrown out of his place, swings a hammer). Tinwhistle and Sister Ashlow cast their plain attack, so it reaches from behind at full strength.
 
 **Proposed, not decided:** nearly every power is selfish. Each friend should learn one that helps someone else across the lines.
+
+## Borrowed from the genre: seals, loose seconds, Together (2 January 2027)
+
+The user asked for a sweep of games like Sea of Stars, and to take up their abilities, powers and systems. The sweep is in `COMBAT_RESEARCH.md`, "The sweep". We take how a system works. Names, art, effects and words are our own. Code: `src/92u_together.js`.
+
+| Ours | How it works | Where the idea comes from |
+|---|---|---|
+| **Seals** | A gathering foe shows two to four discs. Each opens to one kind of hit (blade, point, blunt, fire, arcane, growth); a plain brass one opens to any. Each seal opened takes some of the blow away, up to half. All open: it falls, and a turn is taken from it. Weak spots, heavy blows and shoves open one extra. Cards that fit carry a small sign. | Sea of Stars' locks; Octopath's shields |
+| **Loose seconds** | The hero's plain attack shakes a second loose, three at most, gone when the fight ends. The next power, special or Together move drinks them all: a fifth harder each. Three also open one more seal. | Sea of Stars' loose mana |
+| **Together** | One gold diamond. One move per friend, and one with Inch when he is alone. Two rings to press. Diamonds are kept from fight to fight. | Chrono Trigger's double techs; Sea of Stars' combos |
+
+| With | Move | Does |
+|---|---|---|
+| Tobin | Long Fuse | fire on one and those beside it; the next blow at everyone is halved |
+| Ashlow | Lent Light | fire on all of them; mends the party |
+| Grell | Up and Over | one huge blow; fills blue bars |
+| Moss | Hold Still | roots a line for a turn; raises a hedge |
+| Tinwhistle | Same Again | one blow struck three times; friends come round sooner |
+| Inch | Look at Me | light on all of them; they come later and the next blow at him misses |
+
+- This settles the note above that every power is selfish: each friend's shared move helps the party.
+- The dealt seals always suit what the party can do, so no blow is impossible to undo.
+- Diamonds are kept between fights because reviewers of Sea of Stars complain that its combo gauge empties each time and so goes unused.
+- Foes are 15% tougher and hit 14% harder (`BTX.up`) to pay for it. Alone and with thought: 0 to 2 fights lost in the act. Plain attack only, same act: Warrior 45 lost, Archer 25 (37 and 21 before that rise).
+- The Archer's Volley is fire, the Mage's Blast is blunt, the Thief's Shadow Step is a blade, so each job has two kinds.
+- Left for later: turn debt (Bravely Default), swapping in the middle of a fight (Final Fantasy X), moves between two friends, powers used out in the world (Golden Sun).
