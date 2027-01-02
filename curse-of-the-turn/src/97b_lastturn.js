@@ -94,29 +94,24 @@ async function ltRevoke(p){const c=await ltChoose(p);ltCheck();LST.active=null;L
   LST.sys=null;LST.frozen=0;LST.desatHold=.55;await ltStep(p,0,.9);p.dead=1;LST.active=p;
   const r=await Promise.race([ltChoose(p),ltWait(5.5).then(()=>-1)]);ltCheck();
   LST.sys={t:'There will be no next turn.',t0:LST.t,big:1};if(r===-1)ltSfx('deny');await ltWait(2.4);LST.menu=null;LST.active=null;LST.sys=null;ltCheck();
-  await ltWait(1.4);await ltSay('Now...');ltCheck();await ltWait(.6);ltCheck();
-  // a red line finds him. In the last instant he can move, he reaches for one of his friends
-  LST.aim=LST.t;ltSfx('line');LST.desatHold=.8;await ltWait(.9);ltCheck();
-  LST.sys={t:'Reach for one of them.\n'+(matchMedia('(pointer:coarse)').matches?'Tap a friend.':'Left, right, Enter.'),t0:LST.t,small:1};
-  const q0=await lhReach();ltCheck();LST.sys=null;LST.hand=LH_ID[q0.id];ltSfx('swing');await lhLean(p,q0);
-  if(LH.ok){lhCut('hands',{who:LST.hand});await ltWait(.66);ltSfx('clasp');await ltWait(1.5)}ltCheck();
-  await ltSay('Your turn is over.');ltCheck();await ltWait(.4);LST.cut=null;LST.aim=0;LST.desatHold=.55;
+  await ltWait(1.4);await ltSay('Now...');ltCheck();await ltWait(1.6);ltCheck();await ltSay('Your turn is over.');ltCheck();
   // ???'s turn. The light gathers in the halo...
-  await ltWait(.7);ltCheck();LST.charge=LST.t;LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=6;ltAudioStop(2.8);LST.musFade=2.8;LST.musK=null;ltSfx('gather');await ltWait(3.0);ltCheck();
+  await ltWait(.7);ltCheck();LST.charge=LST.t;LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=6;ltAudioStop(2.8);LST.musFade=2.8;LST.musK=null;ltSfx('gather');
+  // nothing asks him to, but while it gathers he can still throw himself toward one of them (left, right, or a tap): see lhQuiet
+  lhQuiet(p);await ltWait(3.0);LST.reach=null;ltCheck();
   // ...and comes down on the hero
   const h=LST.party.find(q=>q.hero);LST.beam=LST.t;LST.ringT=0;LST.flash=1;LST.shake=10;LST.charge=0;ltSfx('beam');
-  await ltWait(.45);h.stone=LST.t;h.dead=1;await ltWait(.6);ltCheck();
-  // his fingers harden around empty air
-  if(LH.ok){LST.flash=.9;lhCut('stone',{who:LST.hand});await ltWait(.35);ltSfx('petrify');await ltWait(1.75);LST.flash=.4;LST.cut=null}await ltWait(.4);ltCheck();
+  await ltWait(.45);h.stone=LST.t;h.dead=1;ltSfx('petrify');await ltWait(1.35);ltCheck();
   // the stillness runs out of the hero and takes the others where they stand
   LST.wave=LST.t;ltSfx('wave');lhFriends().sort((a,b)=>Math.abs(a.dx-h.dx)-Math.abs(b.dx-h.dx)).forEach((q,i)=>q.stoneAt=LST.t+.35+i*.6);
   await ltWait(1.7);LST.beamOff=LST.t;LST.sov.a0=LST.t-6/5.5;LST.sov.hold=0;await ltWait(1.4);ltCheck();
-  // the Sun-Clock breaks, and the world begins to take turns
-  LST.shatter=LST.t;LST.shake=7;LST.flash=.6;ltSfx('shatter');await ltWait(1.6);ltCheck();await lhShave();
+  // a great hand of light comes up behind the dais and closes on the Sun-Clock. It breaks, and the world begins to take turns
+  lhSeize();await ltWait(LH_SHUT);ltCheck();
+  LST.shatter=LST.t;LST.shake=12;LST.flash=.6;ltSfx('shatter');await ltWait(1.6);ltCheck();await lhShave();
   LST.pulse=LST.t;LST.stepped=LST.t;LST.stepN=-1;LST.flash=.4;ltSfx('curse');await ltWait(2.4);ltCheck();
   await ltSay('Let the whole world wait its turn.');ltCheck();await ltWait(.9);ltCheck();
   // what is left of them is thrown to the ends of the world
-  lhThrow();await ltWait(1.8);ltCheck();await ltWait(2.6);LST.fade=LST.t;await ltWait(1.8)}
+  lhThrow();await ltWait(2.6);LST.fade=LST.t;await ltWait(1.8)}
 async function ltEnding(){LST.black=LST.t;LST.stepped=0;LST.ticking=false;await ltWait(2.2);
   for(const s of['Stone, scattered to the far corners of the world.','Time passed. How much, no one can say.']){ltCheck();LST.card={s,t0:LST.t};await ltWait(5.4)}
   LST.card=null;await ltWait(1.0)}
@@ -273,7 +268,7 @@ function ltHeroDraw(g,p){const C=PX[p.px];if(!C)return;const tt=ltT(),x=200+p.dx
   let f=C.rot.n?C.rot.n[0]:C.rot.ne[0];if(p.atk>=0&&C.attack&&C.attack.ne){const i=Math.floor((tt-p.atk)*14);if(i<C.attack.ne.length)f=C.attack.ne[i]}
   const bob=0;// feet stay planted on the shadow
   g.fillStyle='rgba(10,4,16,.45)';g.beginPath();g.ellipse(x,y-2,9,3,0,0,6.283);g.fill();
-  if(p.fly&&LST.t>=p.fly.t0){const k=LST.t-p.fly.t0,to=p.fly.to&&lhFlyAt(p.fly,k),X=to?x+to[0]:x+p.fly.vx*k,Y=to?y+to[1]:y+p.fly.vy*k+60*k*k,sc=to?to[2]:Math.max(.15,1-k*.4),st=stoneOf(f);
+  if(p.fly&&LST.t>=p.fly.t0){const k=LST.t-p.fly.t0,X=x+p.fly.vx*k,Y=y+p.fly.vy*k+60*k*k,sc=Math.max(.15,1-k*.4),st=stoneOf(f);
     g.save();g.translate(Math.round(X),Math.round(Y-(f.height-f.fp)/2));g.rotate(p.fly.vr*k);g.scale(sc,sc);g.drawImage(st,-f.width/2,-f.height/2);g.restore();
     if(k<2.5)for(let i=0;i<2;i++)LST.parts.push({k:'trail',x:X+(Math.random()-.5)*6,y:Y-10+(Math.random()-.5)*6,vx:0,vy:0,t0:LST.t,life:.6,c:Math.random()<.5?'#8a8a94':'#5a5a64'});return}
   let img=f;if(p.stone){const k=Math.min(1,(LST.t-p.stone)/(p.hero?.9:.4)),st=stoneOf(f),cut=Math.round(f.height*(1-k));if(k>=1){ltSpr(g,st,x,y,p.flip,0);return}ltSpr(g,f,x,y,p.flip,bob);

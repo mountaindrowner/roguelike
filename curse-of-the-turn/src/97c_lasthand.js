@@ -1,7 +1,8 @@
 // ================= Prologue: the hand he reaches for =================
-// STORY.md C01.1. In the last instant he can move he reaches for one of his friends, and the player says which.
-// Three close-ups cut into the scene: two hands meeting, his fingers going hard around nothing, and a shaving of
-// bright metal that stops in the air beside an iron guide. Then a great hand of light reaches after him, and misses.
+// STORY.md C01.1. While the light gathers he can throw himself toward one of his friends; the game asks for nothing and
+// says nothing, and `flags.hand` keeps whose hand it was (or `unknown`). Then the blast. Then a great hand of light comes up
+// behind the dais, closes on the Sun-Clock and breaks it, and a shaving of bright metal stops in the air beside an iron guide.
+// (The two close-ups of hands, cut on 2 January 2027, are still here as `lhCut('hands')` and `lhCut('stone')`; nothing calls them.)
 // HIS OTHER HAND IS NEVER SHOWN. It had already pulled the release (C21.1), and nobody knows that yet. Do not add it.
 const LH_AT={hero_open:[0,0,211,112,-30],hero_shut:[212,0,198,112,-30],grell:[0,113,255,112,0],tobin:[256,113,242,112,0],ashlow:[0,226,245,112,0],light_open:[246,226,160,160,0],light_shut:[0,387,160,160,0]};
 // where each friend's fingertips end up against his hand: two of Grell's fingers, Tobin's glove, Ashlow's cuff
@@ -14,15 +15,18 @@ const lhEase=k=>k<=0?0:k>=1?1:1-Math.pow(1-k,3);
 // ---- the choice: three friends, no names, and a line of red light that has already found him ----
 const lhFriends=()=>LST.party.filter(q=>!q.hero);
 function lhReach(){return new Promise((res,rej)=>{LST.reach={i:-1,t0:LST.t,res,rej}})}
+// the quiet version: no prompt, no marks. He is about to be hit; whoever the player leans toward is whose hand it was
+function lhQuiet(p){LST.reach={i:-1,t0:LST.t,quiet:1,rej(){},res(q){LST.hand=LH_ID[q.id];ltSfx('swing');lhLean(p,q).catch(()=>{})}}}
 function lhPick(i){const r=LST.reach;if(!r||LST.t-r.t0<.3)return;LST.reach=null;ltSfx('ok');r.res(lhFriends()[i])}
-function lhKey(k){const r=LST.reach,n=3;if(k==='arrowleft'||k==='a'||k==='arrowup'||k==='w'){r.i=r.i<0?0:(r.i+n-1)%n;ltSfx('cur')}
+function lhKey(k){const r=LST.reach,n=3;if(r.quiet){const s=/left|^a$/.test(k)?-1:/right|^d$/.test(k)?1:0,h=LST.party.find(q=>q.hero),L=lhFriends(),b=s?L.filter(q=>(q.dx-h.dx)*s>0).sort((a,c)=>Math.abs(a.dx-h.dx)-Math.abs(c.dx-h.dx))[0]:null;if(b)lhPick(L.indexOf(b));return}
+  if(k==='arrowleft'||k==='a'||k==='arrowup'||k==='w'){r.i=r.i<0?0:(r.i+n-1)%n;ltSfx('cur')}
   else if(k==='arrowright'||k==='d'||k==='arrowdown'||k==='s'){r.i=r.i<0?n-1:(r.i+1)%n;ltSfx('cur')}
   // a key pressed too early only lights somebody up: nobody is chosen by accident
   else if(k==='enter'||k===' '||k==='z'){if(r.i<0){r.i=1;ltSfx('cur')}else lhPick(r.i)}}
 function lhTap(x,y){const[ox,oy]=ltO();let b=-1,d=24;lhFriends().forEach((q,i)=>{const e=Math.abs(x-(ox+200+q.dx));if(e<d&&y>oy+LT_PY-58&&y<oy+LT_PY+12){d=e;b=i}});if(b>=0){LST.reach.i=b;lhPick(b)}}
 function lhAimDraw(g){const h=LST.party.find(q=>q.hero),t=LST.t;if(LST.aim){g.save();g.globalCompositeOperation='lighter';const k=Math.min(1,(t-LST.aim)/.35),x1=200+(h.dx)*k,y1=64+(LT_PY-18-64)*k;
     g.globalAlpha=.35+.2*Math.sin(t*23);ltLine(g,200,64,x1,y1,'#a01028',3);g.globalAlpha=.95;ltLine(g,200,64,x1,y1,'#ff5a4a',1);if(k>=1){g.fillStyle='#ffd0c0';g.fillRect(Math.round(x1)-1,Math.round(y1)-1,3,3)}g.restore()}
-  const r=LST.reach;if(!r)return;lhFriends().forEach((q,i)=>{const on=r.i===i,x=200+q.dx,k=.5+.5*Math.sin(t*5+i*1.3);if(on){g.save();g.globalCompositeOperation='lighter';const gl=g.createRadialGradient(x,LT_PY-20,3,x,LT_PY-20,30);gl.addColorStop(0,'rgba(255,205,120,.38)');gl.addColorStop(1,'rgba(255,160,80,0)');g.fillStyle=gl;g.fillRect(x-32,LT_PY-52,64,56);g.restore();ltHeroDraw(g,q)}g.save();g.globalAlpha=on?1:.55+.4*k;g.strokeStyle=on?LTC.gold2:'#cfc4e0';g.lineWidth=1;g.beginPath();g.ellipse(x,LT_PY-1,on?14:11,on?4.5:3.5,0,0,6.283);g.stroke();
+  const r=LST.reach;if(!r||r.quiet)return;lhFriends().forEach((q,i)=>{const on=r.i===i,x=200+q.dx,k=.5+.5*Math.sin(t*5+i*1.3);if(on){g.save();g.globalCompositeOperation='lighter';const gl=g.createRadialGradient(x,LT_PY-20,3,x,LT_PY-20,30);gl.addColorStop(0,'rgba(255,205,120,.38)');gl.addColorStop(1,'rgba(255,160,80,0)');g.fillStyle=gl;g.fillRect(x-32,LT_PY-52,64,56);g.restore();ltHeroDraw(g,q)}g.save();g.globalAlpha=on?1:.55+.4*k;g.strokeStyle=on?LTC.gold2:'#cfc4e0';g.lineWidth=1;g.beginPath();g.ellipse(x,LT_PY-1,on?14:11,on?4.5:3.5,0,0,6.283);g.stroke();
     if(on){const y=LT_PY-52+Math.round(Math.sin(t*6));g.fillStyle=LTC.gold2;g.fillRect(x-3,y,7,1);g.fillRect(x-2,y+1,5,1);g.fillRect(x-1,y+2,3,1);g.fillRect(x,y+3,1,1)}g.restore()})}
 // he throws himself toward them
 async function lhLean(p,q){const a=p.dx,b=q.dx+(q.dx>p.dx?-16:16);for(let i=1;i<=6;i++){p.dx=Math.round(a+(b-a)*lhEase(i/6));await ltWait(.03)}}
@@ -68,23 +72,20 @@ function lhShaveDraw(g,t){const W=LST.W,H=LST.H,k=H>=240&&W>=300?2:1,cx=Math.rou
   if(stop){const q=t-LH_FALL;if(q<.6){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=1-q/.6;ltRing(g,sx,sy,(30+q*80)*k,'#ffe8b0');g.restore()}
     // the whole picture gives a lurch
     if(q<.12){g.fillStyle='rgba(255,250,235,'+(.5*(1-q/.12)).toFixed(2)+')';g.fillRect(0,0,W,H)}}}
-async function lhShave(){lhCut('shave');ltSfx('shave');await ltWait(LH_FALL);ltSfx('clunk');ltSfx('freeze');await ltWait(1.9);ltCheck();LST.cut=null}
+async function lhShave(){lhCut('shave');ltSfx('shave');await ltWait(LH_FALL);ltSfx('clunk');ltSfx('freeze');await ltWait(1.1);ltCheck();LST.cut=null}
 
-// ---- the hand of light: up from behind the dais, after the last of the four. It misses. ----
-// (always on the right: on the left the iron upright would cut the hand in two)
-function lhThrow(){const hs=LST.party.filter(q=>!q.hero),h=LST.party.find(q=>q.hero),dir={grell:[-1.15,-1],pip:[.7,-1.25],ashlow:[1.2,-.85]};
-  hs.forEach((q,i)=>{const d=dir[q.id];q.fly={t0:LST.t+i*.28,vx:d[0]*175,vy:d[1]*150,vr:(i%2?1:-1)*(2.5+i)}});
-  const side=1,[,oy]=ltO(),gx=200+side*Math.min(80,Math.round(LST.W/2)-48),ty=Math.max(-60,36-oy);
-  h.fly={t0:LST.t+1.15,vr:side*1.7,to:[gx-(200+h.dx),ty-(LT_PY-20)]};LST.grab={t0:LST.t+1.35,x:gx,top:ty+24}}
-// how far he has gone, k seconds after he left: a hard throw that slows, then on and away into the dark
-const lhFlyAt=(f,k)=>{const e=lhEase(k/1.35),d=Math.max(0,k-1.35);return[f.to[0]*e,f.to[1]*e-d*16,Math.max(.12,1-k*.24)]};
-function lhGrabDraw(g){const G=LST.grab,t=G?LST.t-G.t0:-1;if(!G||t<0||!LH.ok||t>3)return;if(!G.s){G.s=1;ltSfx('grab');LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=4}
-  const shut=t>.98;if(shut&&G.s<2){G.s=2;LST.shake=Math.max(LST.shake,4);ltSfx('miss')}
+// ---- the hand of light: up from behind the dais, round the Sun-Clock, and shut. That is what breaks it. ----
+const LH_SHUT=1.5;
+function lhSeize(){LST.grab={t0:LST.t,x:200,top:-22}}
+function lhThrow(){const dir={grell:[-1.15,-1],hero:[-.15,-1.4],pip:[.7,-1.25],ashlow:[1.2,-.85]};
+  LST.party.forEach((q,i)=>{const d=dir[q.id];q.fly={t0:LST.t+i*.22,vx:d[0]*175,vy:d[1]*150,vr:(i%2?1:-1)*(2.5+i)}})}
+function lhGrabDraw(g){const G=LST.grab,t=G?LST.t-G.t0:-1;if(!G||t<0||!LH.ok||t>3.4)return;if(!G.s){G.s=1;ltSfx('grab');LST.sov.anim='revoke';LST.sov.a0=LST.t;LST.sov.hold=4}
+  const shut=t>LH_SHUT-.06;if(shut&&G.s<2){G.s=2;LST.shake=Math.max(LST.shake,8);ltSfx('miss')}
   const W=LST.W,H=LST.H,[ox,oy]=ltO();if(!LH.tmp)LH.tmp=document.createElement('canvas');const c=LH.tmp;if(c.width!==W||c.height!==H){c.width=W;c.height=H}const q=c.getContext('2d');q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);
-  const up=lhEase(t/1.0),y=oy+150-up*(150-G.top)+(shut?Math.min(12,(t-.98)*16)-14:0),x=ox+G.x-76;lhSpr(q,shut?'light_shut':'light_open',x,y,1);
+  const up=lhEase(t/1.15),y=oy+150-up*(150-G.top)+(shut?Math.min(10,(t-LH_SHUT)*14):Math.sin(t*31)*up*.6),x=ox+G.x-80;lhSpr(q,shut?'light_shut':'light_open',x,y,1);
   // it stands behind the dais, so the stone hides its wrist
   q.globalCompositeOperation='destination-out';q.drawImage(ltStage(),0,0);
-  const a=Math.min(1,t*4)*(t>1.7?Math.max(0,1-(t-1.7)/1.0):1);g.save();g.globalCompositeOperation='lighter';
+  const a=Math.min(1,t*4)*(t>2.2?Math.max(0,1-(t-2.2)/1.1):1);g.save();g.globalCompositeOperation='lighter';
   const gl=g.createRadialGradient(ox+G.x,y+80,8,ox+G.x,y+80,110);gl.addColorStop(0,'rgba(255,200,100,'+(.34*a).toFixed(3)+')');gl.addColorStop(1,'rgba(160,60,120,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=a*.88;g.drawImage(c,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=a*(.16+.06*Math.sin(LST.t*17));g.drawImage(c,0,0);g.restore()}
 
 // names are gone from the window: a face, and a smear of light where the word should be
