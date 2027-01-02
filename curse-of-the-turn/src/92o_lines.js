@@ -15,7 +15,7 @@ const btLineOf=h=>h.line!=null?h.line:BTLJOB[btKit(h)]||0;
 function btLineUp(h,r){let c=btHFree(r);if(c<0){r=1-r;c=btHFree(r)}h.bt.r=r;h.bt.c=Math.max(0,c);[h.bt.hx,h.bt.hy]=BTHL[r][h.bt.c];h.bt.x=h.bt.hx;h.bt.y=h.bt.hy;h.rx=h.bt.x;h.ry=h.bt.y;h.x=Math.round(h.rx);h.y=Math.round(h.ry)}
 {const f=btStage;btStage=function(o){const S=f.apply(this,arguments);for(const h of alive())if(h.bt)delete h.bt.r;for(const h of alive())if(h.bt)btLineUp(h,BTF.on?0:btLineOf(h));btAimAgain();return S}}
 // ---------- who they can get at ----------
-{const f=btPick;btPick=function(m,I){const L=alive(),g=L.find(h=>h.bt.guard&&h.job==='fighter');if(g||!m||btOver(m,I))return g||f();const Q=L.filter(btOpenTo);return Q[Math.floor(Math.random()*Q.length)]||f()}}
+{const f=btPick;btPick=function(m,I){const L=alive(),g=btCover();if(g||!m||btOver(m,I))return g||f();const Q=L.filter(btOpenTo);return Q[Math.floor(Math.random()*Q.length)]||f()}}
 // somebody has changed lines: whoever meant to walk up to him walks up to somebody else
 function btAimAgain(){if(!BTL.st)return;for(const m of btFoes()){const n=m.next;if(n&&n.h&&(n.h.down||!btOpenTo(n.h)&&!btOver(m,BTI[n.k])))n.h=btPick(m,BTI[n.k])}}
 // ---------- blows that fall on one line ----------
@@ -26,21 +26,23 @@ function btRowFor(k){const n=btHFront().length,b=alive().length-n;return n===b?B
 {const f=btGather;btGather=function(m){const k=m.wind&&m.wind.k;if(m.next&&BTI[k]&&BTI[k].row){m.next.row=btRowFor(k);for(const h of alive())h.bt.was=h.bt.r}return f(m)}}
 // who is standing in it. Out of it on purpose is worth an hour
 const btInRow=m=>{const r=m.next&&m.next.row;return r==null?alive():alive().filter(h=>h.bt.r===r)};
-function btClear(m){const r=m.next&&m.next.row;if(r==null)return;for(const h of alive())if(h.bt.r!==r){const s=h.bt.was===r;ftext(wx(h),wy(h)-28,s?'STEPPED CLEAR':'CLEAR','#bcd8ff',s?1:.8,.9);if(s){h.bt.was=null;btFace12(1,'Stepped clear',h)}}}
+function btClear(m){const r=m.next&&m.next.row;if(r==null)return;for(const h of alive())if(h.bt.r!==r){const s=h.bt.was===r;ftext(wx(h),wy(h)-28,s?'STEPPED CLEAR':'CLEAR','#bcd8ff',s?1:.8,.9);if(s){h.bt.was=null;btRiposte(h);btFace12(1,'Stepped clear',h)}}}
 // ---------- knocked out of the front line ----------
 // to: he is thrown a line back, if there is room behind him; if not, he only comes round later
 function btPushed(h,n,t){if(!h.bt||h.down)return;const c=h.bt.r===0&&!(h.ps&&h.ps.movement==='surefoot')&&h.hid!=='dwarf'&&!h.bt.guard?btHFree(1,h.bt.c):-1;if(c<0)return btLate(h,n,t||'KNOCKED BACK');h.bt.r=1;h.bt.c=c;[h.bt.hx,h.bt.hy]=BTHL[1][c];h.nt+=Math.min(n,10);btGo(h,[h.bt.hx,h.bt.hy],.24,{slide:1});vfDust(...vfE(h),6,46);SFX.slam();btMark(h,t||'KNOCKED BACK','#ffb040');btLnFlash(1,1);later(.3,btAimAgain);btTeach()}
 // ---------- what it does to a blow ----------
 // full: this one is in among them, and no line softens it
-{const f=calcDmg;calcDmg=function(m,b,tag){const k=BTL.st&&m&&m.bt&&m.bt.r===1&&!m.boss&&P.hero&&!BTL.full&&btFront().length?BTSOFT:1;return Math.max(1,Math.round(f(m,b,tag)*k))}}
+{const f=calcDmg;calcDmg=function(m,b,tag){const k=BTL.st&&m&&m.bt&&m.bt.r===1&&!m.boss&&P.hero&&!BTL.full&&!(P.ps&&P.ps.support==='steady')&&btFront().length?BTSOFT:1;return Math.max(1,Math.round(f(m,b,tag)*k))}}
 const btNear=(h,V)=>V===BTV.atk?!wpnRanged(h):!!V.near;
-{const f=btMult;btMult=function(h,V){return f(h,V)*(h.bt&&h.bt.r===1&&btNear(h,V)?BTHALF:1)}}
+{const f=btMult;btMult=function(h,V){return f(h,V)*(h.bt&&h.bt.r===1&&btNear(h,V)?V.run?V.run/V.mult:BTHALF:1)}}
 {const f=btGuess;btGuess=function(h,V,m,i){const b=BTL.full;BTL.full=V.behind||V.full;try{return f(h,V,m,i)}finally{BTL.full=b}}}
 {const f=btLand;btLand=function(h,V,M,g){const b=BTL.full;BTL.full=V.behind||V.full;try{return f(h,V,M,g)}finally{BTL.full=b}}}
 // ---------- the order ----------
-BTORD.line={t:()=>40,async go(h){const r=1-h.bt.r;let c=btHFree(r,h.bt.c);if(c<0){c=h.bt.c;const q=btHAt(r,c);q.bt.r=1-r;[q.bt.hx,q.bt.hy]=BTHL[1-r][c];btGo(q,[q.bt.hx,q.bt.hy],.34,{keep:1})}
- h.bt.r=r;h.bt.c=c;h.line=r;[h.bt.hx,h.bt.hy]=BTHL[r][c];SFX.step&&SFX.step();await btGo(h,[h.bt.hx,h.bt.hy],.34,{keep:1,arc:r?10:0});btTurn(h);btLnFlash(1,r);btAimAgain();btTeach();await btWait(.15)}};
-function btTeach(){if(flags.bt_line||BTL.bot||BTF.on)return;flags.bt_line=1;btNote('Front and back','While a friend stands <i>in front</i>, blades cannot reach the <i>back line</i>, and arrows land softer there. A blade swung from the back does half.',11)}
+// he takes a place in the other line (nobody moves yet: btHome or btGo carries him there). If it is full, the one in his way comes the other way
+function btTakeLine(h,r){if(h.bt.r===r)return;let c=btHFree(r,h.bt.c);if(c<0){c=h.bt.c;const q=btHAt(r,c);q.bt.r=1-r;[q.bt.hx,q.bt.hy]=BTHL[1-r][c];btGo(q,[q.bt.hx,q.bt.hy],.34,{keep:1})}h.bt.r=r;h.bt.c=c;[h.bt.hx,h.bt.hy]=BTHL[r][c];btLnFlash(1,r);if(h.ps&&h.ps.movement==='shadowfoot')h.bt.veil=Math.max(h.bt.veil||0,1);btVeils()}
+// Light Foot: the first change of place in a turn costs nothing
+BTORD.line={t:h=>h.ps&&h.ps.movement==='lightfoot'&&h.bt.free!==BTL.st.turns?0:40,async go(h){const r=1-h.bt.r;h.bt.free=BTL.st.turns;btTakeLine(h,r);h.line=r;SFX.step&&SFX.step();await btGo(h,[h.bt.hx,h.bt.hy],.34,{keep:1,arc:r?10:0});btTurn(h);btAimAgain();btTeach();await btWait(.15)}};
+function btTeach(){if(flags.bt_line||BTL.bot||BTF.on)return;flags.bt_line=1;btNote('In front, or behind','While a friend stands <i>in front</i>, blades cannot reach whoever is <i>behind</i>, and arrows land softer there. A blade swung from behind does half.',11)}
 // the first time there is a choice to make about it
 {const f=btHeroTurn;btHeroTurn=function(h){if(!flags.bt_line&&!BTL.bot&&!BTF.on&&BTL.st.turns>3&&(party.length>1||btFoes().some(m=>m.wind&&m.next&&m.next.row!=null)))btTeach();return f(h)}}
 // ---------- on the floor: nothing is written there, the ground itself says which line is which ----------

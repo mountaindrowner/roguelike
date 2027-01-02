@@ -73,7 +73,7 @@ A saved game keeps its jobs, gear, gold and story. Talents and Echoes are taken 
 
 - **Now:** all the experience in the game up to supper in C12, each creature beaten once, makes about level 11. The trial's cellar alone makes level 10.
 - **Aim** *(proposed)*: 3 leaving the cellar, 7 at Verek, 10 entering the snow, 18 at Rauth, about 30 at the end. That needs a gentler curve (each level now costs 38% more than the last) and every boss's numbers set again.
-- **Jobs carry the choices.** Seven levels each, and everything learned is kept. Of the 20 passives, Sure Footing now does nothing and Far Sight only half its job, because both are about tiles and sight. Rewrite those two; the rest carry over, to be checked one by one.
+- **Jobs carry the choices.** Seven levels each, and everything learned is kept. All 20 passives and all 28 powers were measured and refitted for two lines on 2 January 2027: see DECISIONS.md, "Abilities for two lines".
 - Friends keep fixed kits, but learn one thing at set levels, so they do not fall behind him.
 
 ## 8. Money and gear

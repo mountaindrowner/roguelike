@@ -2,7 +2,7 @@
 // says how every fight went: health left, his turns, seconds; and how far each run got
 const[,,JOB='fighter',WHO='alone',TH='1',PR='0.5',N='6',CL='1']=process.argv;
 require('./H.js').run('bot',async h=>{await h.ev(x=>{window.XX=x;window.render=()=>{};render=()=>{};BTL.on=true},JSON.parse(process.env.X||'{}'));
- await h.start("",'road');await h.ev(a=>{window.requestAnimationFrame=()=>0;const[JOB,WHO,TH,PR,N,CL]=a;window.BOTOUT=[];
+ await h.start("",'road');await h.ev(a=>{window.requestAnimationFrame=()=>0;/* nobody draws here, so nothing may wait for a picture */{const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);LDG.g=LDG.quiet=null;fadeA=fadeT=0;return r}}const[JOB,WHO,TH,PR,N,CL]=a;window.BOTOUT=[];
   window.go=(async()=>{for(let run=0;run<+N;run++){btParty(JOB,WHO==='friends');
     for(const p of party){p.hp=p.max;p.down=false}state='play';inv.pot=2;inv.gold=0;btDown();WND=btKnot('cellar');btKeep();let LOST=0;btFall=()=>{LOST=1;BTL.st&&btClose()};flags.wind_cellar={runs:1,clears:+CL,hist:[]};if(!+CL){WND.floors=2;WND.easy=1}
     Object.assign(BTX,window.XX||{});BTL.bot={think:+TH,press:()=>Math.random()<+PR?(Math.random()<.4?2:1):0};const w=WINDINGS.cellar,log=[];let dead=0;

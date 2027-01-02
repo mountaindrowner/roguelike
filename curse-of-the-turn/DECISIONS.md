@@ -1302,3 +1302,37 @@ The user: "Add some tilt shift to the combat scenery". This replaces the two fix
 - Numbers to turn: `TSH` (near, far, sky, fall, glow). The switch is the old one in the menu, Tilt-shift.
 - It costs about a tenth of a millisecond on the chip, and the same as the old one on the plain pen. Check: `tools/check/tilt.js`.
 - **Also put right:** ferns and caps taller than a knee no longer stand between the lens and a fighter (the Capwood hid Tobin); the far treetops in the meadow and grove no longer end in a straight cut; the pale rim round the screen on phones is gone.
+
+## Abilities for two lines (2 January 2027)
+
+The user: "make sure that they fit into this kind of turn-based game with frontline, backline, and all that." Every power, passive and inborn trait was put through a real fight from both lines at both lines (`tools/check/bt_kit.js`). New code: `src/92t_kit.js`.
+
+**The rules**
+1. Each power has one job no other power of that person does better.
+2. A power may move its owner between the lines, and then its worth depends on where he starts.
+3. Nothing is worded in tiles, range or sight where the new fights are. The old words stay on maps not yet turned over (`BTOLD`).
+4. Where it lands is a picture, never a tag: six dots, two columns, front on the left (`btDots`). It is on the fight menu, the party sheet and the jobs page.
+5. Flat numbers grow with the leader's level (`btGrow`), so nothing fades away late.
+
+**What changed**
+
+| Who | Power | Now |
+|---|---|---|
+| Warrior | Whirlwind | everyone in front, and each comes round later |
+| | Charge | from behind he gets a run at it: far harder, and he ends in front |
+| Archer | Piercing Arrow | loses nothing on the way through |
+| | Vault | over to the back, next blow misses, next to come close is snared |
+| | Volley | one whole line, either one |
+| Thief | Smoke Bomb | covers the party wherever they step, and ends by itself |
+| | Caltrops | damage grows |
+| Artificer | Turret | hits for about two thirds of a blow (was a tenth late on) |
+| | Hook | drags out of the back; one already in front is tripped |
+| Berserker | Cleave | less damage, no longer outclasses Whirlwind |
+| Druid | Thorn Wall | while it stands, blades cannot reach the back. Bosses break through |
+| | Wild Shape | steps to the front, draws the blows, claws everyone in front |
+| Chronomancer | Time Bolt | has a rest now (it stole half a turn every turn) |
+| | Rewind | on any friend, not only himself |
+
+**Broken things mended:** Counter never answered a boss; Return Fire answered bites but not shots; smoke stayed behind when he changed line; ability smoke outlived a fallen thrower; Smoke Reflex never wore off; a Warrior guarding at the back covered those in front of him; painted grass gave hidden armour; Riposte, Overgrowth and Borrowed Time did nothing in the new fights; Warmaster, Light Foot, Steady Hands, Far Sight and the Wisp Lantern did little or nothing.
+
+**Proposed, not decided:** nearly every power is selfish. Each friend should learn one that helps someone else across the lines.

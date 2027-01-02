@@ -2188,7 +2188,7 @@ function pull(e,tx,ty){if(!pushable(e))return false;for(let g=0;g<10;g++){const 
 function slide(dx,dy){for(let g=0;g<14;g++){if(ter[P.y][P.x]!=='ice'||P.hazard)return;const nx=P.x+dx,ny=P.y+dy;if(solid(nx,ny)||entAt(nx,ny))return;P.x=nx;P.y=ny;slid(P);enterTile(P);if(state!=='play'||P.down)return}}
 
 // ================= damage =================
-const terDef=(x,y)=>ter[y][x]==='grass'||ter[y][x]==='rubble'?1:0;
+const terDef=(x,y)=>BTL.st?0:ter[y][x]==='grass'||ter[y][x]==='rubble'?1:0;
 const atkNow=()=>P.atk+P.buffAtk+P.fury*P.combo+(P.rage>0?3:0)+(P.bear>0?3:0)+(H.id==='orc'?Math.floor((1-P.hp/P.max)*5):0);
 function alone(m){return !mons.some(o=>o!==m&&!o.dead&&!o.obj&&cheb(o.x,o.y,m.x,m.y)<=1)}
 function assassin(m){return H.id==='rogue'&&!m.obj&&(!m.awake||m.stun>0||m.root>0||m.blind>0||smoke[m.y][m.x]>0||m.frozen>0||alone(m))}
@@ -3814,7 +3814,7 @@ function jobsHtml(){const h=jobHero(),inn=jobAtInn(),subOpen=jobSubOpen(h),pool=
       (inn&&role!=='main'?'<button class="mini" data-jm="'+id+'">Make main</button> ':'')+(inn&&role!=='main'&&subOpen?'<button class="mini" data-js="'+id+'">'+(role==='sub'?'Remove as sub':'Make sub')+'</button>':'')+'</div>'}).join('')+'</div>';
   if(!subOpen)o+='<div class="dim" style="margin-top:6px">The sub job slot opens when a job reaches level 2.</div>';
   o+='<h3>Abilities <small>from '+nm+'</small></h3><div class="dim">'+(inn?'Pick a slot, then pick what goes in it.':'What you carry into a fight.')+'</div><div class="lslots">'+h.abs.map((a,i)=>'<button class="lslot'+(inn&&jobSlot===i?' on':'')+'" data-ls="'+i+'"><small>SLOT '+(i+1)+'</small><span class="i">'+AB[a.id].ic+'</span><b>'+AB[a.id].n+'</b></button>').join('')+'</div>';
-  o+='<div class="jkn">'+pool.map(id=>{const ab=AB[id],eq=h.abs.some(a=>a.id===id),from=jobAbs(h,h.job).includes(id)?h.job:h.sub;return'<button class="jka'+(eq?' eq':'')+'" data-ka="'+id+'"'+(inn?'':' disabled')+'><span class="i">'+ab.ic+'</span><span><b>'+ab.n+'</b> <small>'+JOBS[from].n+(eq?' · in loadout':'')+'</small><br><small>'+ab.d+'</small></span></button>'}).join('')+'</div>';
+  o+='<div class="jkn">'+pool.map(id=>{const ab=AB[id],eq=h.abs.some(a=>a.id===id),from=jobAbs(h,h.job).includes(id)?h.job:h.sub;return'<button class="jka'+(eq?' eq':'')+'" data-ka="'+id+'"'+(inn?'':' disabled')+'><span class="i">'+ab.ic+'</span><span><b>'+ab.n+'</b> <small>'+(btNew()&&BTV[id]?btDots(BTV[id])+' ':'')+JOBS[from].n+(eq?' · in loadout':'')+'</small><br><small>'+ab.d+'</small></span></button>'}).join('')+'</div>';
   const kp=jobPas(h);
   o+='<h3>Passives <small>from every job you have learned</small></h3><div class="pslots">'+Object.keys(PTYPE).map(t=>{const cur_=h.ps[t],opts=kp.filter(p=>PASV[p].t===t);
     return'<div class="pslot"><small>'+PTYPE[t][0].toUpperCase()+'</small><div class="dim">'+PTYPE[t][1]+'</div>'+(opts.length?opts.map(p=>{const q=PASV[p],eq=cur_===p;return'<button class="jka'+(eq?' eq':'')+'" data-kp="'+p+'"'+(inn?'':' disabled')+'><span class="i">'+q.i+'</span><span><b>'+q.n+'</b>'+(eq?' <small>equipped</small>':'')+'<br><small>'+q.d+'</small></span></button>'}).join(''):'<div class="dim">None learned yet.</div>')+'</div>'}).join('')+'</div>';
@@ -3863,7 +3863,7 @@ const myJob=h=>(h&&(h.job||h.startJob))||'fighter';
 const HDC={};
 function hdOf(h){if(!isMe(h))return HD(h.hid);const j=JOBS[myJob(h)]?myJob(h):'fighter';if(HDC[j])return HDC[j];
   const b=HD(j)||HD('fighter'),J=JOBS[j];
-  return HDC[j]={id:j,race:'Human',cls:J.n,spr:JOB_LOOK[j],...HERO_BASE,pas:b.pas,ab:J.ab,pro:'As main job: '+J.main[0],con:JOB_CON[j]||null}}
+  return HDC[j]={id:j,race:'Human',cls:J.n,spr:JOB_LOOK[j],...HERO_BASE,pas:b.pas,ab:J.ab,get pro(){return'As main job: '+J.main[0]},get con(){return btNew()?null:JOB_CON[j]||null}}}
 const hsprOf=h=>(HSPR[hdOf(h).spr]||HSPR.fighter)[0];
 // gear limits
 function gearOk(h,id){const g=GEAR[id];if(!g||!isMe(h)||g.slot==='charm')return true;const G=JOB_GEAR[myJob(h)]||JOB_GEAR.fighter;
@@ -4263,10 +4263,10 @@ function drawPanel(){const tabs=[['journal','📜 Journal<kbd>J</kbd>'],['party'
     const open=BOUNTY.filter(b=>!flags[b.id+'_paid']&&flags.board_read);if(open.length)h+='<h3>Bounties</h3>'+open.map(b=>'<div class="qrow"><b>'+b.n+'</b><div>'+(flags['champ_'+b.map]?'Beaten! Claim it at the board.':b.t)+'</div></div>').join('')}
   else if(panelTab==='party'){const all=[...party,...inv.bench];panelHero=Math.min(panelHero,all.length-1);const q=all[panelHero],hd=hdOf(q);
     if(all.length>1)h+='<div class="plist">'+all.map((x,i)=>'<button class="pbtn'+(i===panelHero?' on':'')+'" data-h="'+i+'"><canvas width="40" height="40"></canvas><span>'+esc(x.name)+(i>=party.length?'<small>at the inn</small>':'')+'</span></button>').join('')+'</div>';
-    h+='<div class="pdet"><h2>'+esc(q.name)+'</h2><div class="dim">'+hd.race+' '+hd.cls+' · Level '+q.lv+' · XP '+q.xp+'/'+q.next+'</div><div class="statg">'+[['HEALTH',Math.max(0,q.hp)+'/'+q.max],['ATTACK',q.atk],['DEFENSE',q.def],['CRIT',Math.round(q.crit*100)+'%'],['DODGE',Math.round(q.dodge*100)+'%'],...(BTL.on?[]:[['STEP TIME',q.move]]),['SIGHT',q.sight],['XP',q.xp+'/'+q.next]].map(z=>'<div><small>'+z[0]+'</small><b>'+z[1]+'</b></div>').join('')+'</div>'+
-     '<div class="pro">+ '+hd.pro+'</div>'+(hd.con?'<div class="con">− '+hd.con+'</div>':'')+'<div class="pas"><b>'+hd.pas[0]+':</b> '+hd.pas[1]+'</div>'+(isMe(q)?'<div class="dim">As a '+hd.cls+': '+JOB_GEAR[myJob(q)].wpn.map(k=>WPN_KIND[k]).join(', ')+' · '+JOB_GEAR[myJob(q)].arm.map(k=>ARM_WT[k]).join(', ')+' armor · '+wpnInfo(q)+'</div>':'')+
+    h+='<div class="pdet"><h2>'+esc(q.name)+'</h2><div class="dim">'+hd.race+' '+hd.cls+' · Level '+q.lv+' · XP '+q.xp+'/'+q.next+'</div><div class="statg">'+[['HEALTH',Math.max(0,q.hp)+'/'+q.max],['ATTACK',q.atk],['DEFENSE',q.def],['CRIT',Math.round(q.crit*100)+'%'],['DODGE',Math.round(q.dodge*100)+'%'],...(BTL.on?[]:[['STEP TIME',q.move]]),...(btNew()?[]:[['SIGHT',q.sight]]),['XP',q.xp+'/'+q.next]].map(z=>'<div><small>'+z[0]+'</small><b>'+z[1]+'</b></div>').join('')+'</div>'+
+     '<div class="pro">+ '+hd.pro+'</div>'+(hd.con?'<div class="con">− '+hd.con+'</div>':'')+'<div class="pas"><b>'+hd.pas[0]+':</b> '+hd.pas[1]+'</div>'+(isMe(q)?'<div class="dim">As a '+hd.cls+': '+JOB_GEAR[myJob(q)].wpn.map(k=>WPN_KIND[k]).join(', ')+' · '+JOB_GEAR[myJob(q)].arm.map(k=>ARM_WT[k]).join(', ')+' armor'+(btNew()?'':' · '+wpnInfo(q))+'</div>':'')+
      '<h3>Gear</h3><div class="gearg">'+[['weapon','⚔'],['armor','🛡'],['charm','✦']].map(([sl,ic])=>{const g=q.gear[sl],opts=inv.gear.filter(id=>GEAR[id].slot===sl);return'<div class="gslot'+(g?' full':'')+'"><small>'+sl.toUpperCase()+'</small>'+(g?'<div class="gi">'+GEAR[g].ic+'</div><b>'+GEAR[g].n+'</b><div class="dim">'+gearKind(g)+'. '+GEAR[g].d+'</div><button class="mini" data-un="'+sl+'">Remove</button>':'<div class="gi empty">'+ic+'</div><div class="dim">Empty</div>')+opts.map(id=>gearOk(q,id)?'<button class="mini eq" data-eq="'+id+'" title="'+esc(gearKind(id)+'. '+GEAR[id].d)+'">Equip '+GEAR[id].ic+' '+GEAR[id].n+'</button>':'<button class="mini eq" disabled title="'+esc(gearKind(id)+'. '+GEAR[id].d)+'">'+GEAR[id].ic+' '+GEAR[id].n+' <small>'+gearWho(id)+'</small></button>').join('')+'</div>'}).join('')+'</div>'+
-     '<h3>Abilities</h3>'+q.abs.map(a=>{const ab=AB[a.id];return'<div class="abd"><span class="i">'+ab.ic+'</span><div><b>'+ab.n+'</b> <small>'+tgtTxt(ab)+(ab.cd?' · CD '+ab.cd:'')+'</small><br>'+ab.d+'</div></div>'}).join('')+
+     '<h3>Abilities</h3>'+q.abs.map(a=>{const ab=AB[a.id];return'<div class="abd"><span class="i">'+ab.ic+'</span><div><b>'+ab.n+'</b> <small>'+(btNew()&&BTV[a.id]?btDots(BTV[a.id])+(ab.t<=70?' quick':'')+(ab.cd?' rests '+ab.cd:''):tgtTxt(ab)+(ab.cd?' · CD '+ab.cd:''))+'</small><br>'+ab.d+'</div></div>'}).join('')+
      (Object.keys(q.perks).length?'<h3>Talents</h3>'+Object.entries(q.perks).map(([id,n])=>{const p=PERKS.find(z=>z.id===id);return'<span class="pk r'+p.r+'" title="'+esc(p.d)+'">'+p.i+' '+p.n+(n>1?' x'+n:'')+'</span>'}).join(' '):'')+
      (panelHero>0&&panelHero<party.length&&!combat?'<div style="margin-top:8px"><button class="mini" data-lead="1">Make leader</button></div>':'')+'</div>';
     h+='<h3>Pack</h3><div class="pack">⚱ Potions <b>'+inv.pot+'</b> · '+Object.keys(STRAT).map(k=>STRAT[k].i+' '+STRAT[k].n+' <b>'+inv[k]+'</b>').join(' · ')+'<br>'+Object.keys(MAT).map(k=>'<span title="'+esc(MAT[k][1])+'">'+MAT[k][0]+' <b>'+(inv.mat[k]||0)+'</b></span>').join(' · ')+'<br>Gold <b>'+inv.gold+'</b> · Turn-Stone <b>'+inv.stones+'/'+inv.stoneMax+'</b>'+(inv.gear.length?'<br>Spare gear: '+inv.gear.map(id=>GEAR[id].ic+' '+GEAR[id].n).join(', '):'')+'</div>'}
@@ -18302,7 +18302,7 @@ function btBreak(m){if(m.dead||!m.wind)return;const S=BTL.st;m.wind=null;m.open=
   vfFx(.5,k=>{vfHoop(x,y,20,14+40*vfEo3(k),5*(1-k)+.4,c,(1-k));vfStar(x,y,20,30+30*k,VFC.white,(1-k)*(1-k),.3,6,.05)});vfSpray('spark',vfN(34),x,y,20,{v0:120,v:320,up0:0,up:190,g:300,l0:.3,l:.7,c:[c,VFC.white,VFC.amber],s0:1.2,s:2.6,hot:1});vfSpray('chip',vfN(16),x,y,20,{v0:60,v:180,up0:60,up:200,g:520,l0:.6,l:1.1,c:[[232,196,122],[176,138,76]],s0:1.6,s:3.4,bn:.35})})}
 // pushed back a row: a turn lost walking up again. Into another: CRASH. Into the wall: SLAM. A king only rocks on his feet.
 function btShove(m,by){if(!m||m.dead)return;const S=BTL.st,E=(t,q)=>later(.08,()=>{ftext(wx(q),wy(q)-22,t,'#ffb040',1.25);SFX[t==='CRASH!'?'crash':'slam']();shake(7);hitstop(.07);vfDust(...vfE(q),6,46)});
- m.nt+=m.boss?12:30;if(m.boss){btStruck(m,1);return}const d=2+(P.slam||0);
+ m.nt+=(m.boss?12:30)+(P.force||0)*20;if(m.boss){btStruck(m,1);return}const d=btGrow(2,.3)+(P.slam?btGrow(P.slam,.4):0);
  if(m.bt.r===0){const o=btAt(1,m.bt.c);if(o){btGo(m,[o.bt.x-1.1,o.bt.y],.12).then(()=>btGo(m,btSlot(m),.3));E('CRASH!',o);btFace12(1,'Crash',o);hurtMon(m,d,false,.08,{src:'crash'});if(!o.dead)hurtMon(o,d,false,.08,{src:'crash'});btStruck(m,1);btStruck(o,1);o.nt+=20;return}
   m.bt.r=1;const s=btSlot(m);[m.bt.hx,m.bt.hy]=s;m.next=m.wind?m.next:BTBACK.has(m.k)?m.next:{k:'step'};btGo(m,s,.24,{slide:1});return}
  const s=btSlot(m);btGo(m,[s[0]+1.4,s[1]],.12,{slide:1}).then(()=>btGo(m,s,.3,{slide:1}));E('SLAM!',m);btFace12(1,'Slam',m);hurtMon(m,d+1,false,.08,{src:'slam'});btStruck(m,1)}
@@ -18347,7 +18347,7 @@ const BTI={bite:{n:'Bite',ic:'claw'},spit:{n:'Spit',ic:'spit',far:1},gob:{n:'Bli
  pound:{n:'Pound',ic:'ram',m:1.25},quake:{n:'Bring the roof down',ic:'all',big:1,m:1.7},court:{n:'Call the court',ic:'call',big:1},rob:{n:'Rob the clock',ic:'clock'},reel:{n:'Reeling',ic:'dizzy'}};
 const BTPLAN={rat:()=>'bite',spitrat:n=>n%3===1?'gob':'spit',spider:n=>n%3===1?'web':'bite',roach:n=>['bite','ram','curl'][n%3],ratpiper:(n,m)=>n%3===0&&btFoes().length<6?'pipe':'bite',nest:(n,m)=>btFoes().length<6&&n%2?'breed':'throb',
  ratking:(n,m)=>{const h=m.hp<m.max/2,L=h?['quake','pound','court','rob','pound']:['pound','court','pound','quake','rob'];const k=L[n%5];return k==='court'&&btFoes().length>4?'pound':k==='rob'&&BTL.st.face<2&&!BTL.st.pips?'pound':k}};
-function btPick(){const L=alive(),g=L.find(h=>h.bt.guard&&h.job==='fighter');return g||L[Math.floor(Math.random()*L.length)]}
+function btPick(){const L=alive(),g=btCover();return g||L[Math.floor(Math.random()*L.length)]}
 function btPlan(m){if(m.dead)return;if(m.bt.r===1&&!BTBACK.has(m.k)&&!m.boss){m.next={k:btFree(0)>=0?'step':'wait'};return}
  const k=BTPLAN[m.k]?BTPLAN[m.k](m.bt.n,m):'bite';m.next={k,h:/curl|pipe|breed|throb|court|rob|quake/.test(k)?null:btPick(m,BTI[k])}}
 // what it would do to him if it landed, for the marker over its head
@@ -18360,12 +18360,12 @@ function btCall(k){if(btFree(0)<0&&btFree(1)<0)return null;const m=spawn(k,20,15
 
 // ---------- a foe's turn ----------
 async function btFoeTurn(m){const S=BTL.st,iv=ivl(m);m.bt.curl=0;
- for(const k of['burn','poison'])if(m[k]>0){m[k]--;hurtMon(m,k==='burn'?2:1,false,0,{src:k});await btWait(.3);if(m.dead)return}
+ for(const k of['burn','poison'])if(m[k]>0){m[k]--;hurtMon(m,k==='burn'?btGrow(2,.3):btGrow(1,.2),false,0,{src:k});await btWait(.3);if(m.dead)return}
  m.nt=clock+iv;if(m.slow>0)m.slow--;
  for(const k of['frozen','stun','root'])if(m[k]>0){m[k]--;await btCue(m);ftext(wx(m),wy(m)-26,{frozen:'STOPPED',stun:'STUNNED',root:'HELD'}[k],'#bcd8ff',.85,.8);if(!m.next)btPlan(m);await btWait(.35);return}
  if(m.open>0){m.open--;if(m.open>0){await btCue(m);ftext(wx(m),wy(m)-26,'REELING','#ffe08a',.85,.8);await btWait(.35);return}}
  if(!m.next||(m.next.k==='wait'||m.next.k==='step'))btPlan(m);
- if(m.next.h&&(m.next.h.down||!btOpenTo(m.next.h)&&!btOver(m,BTI[m.next.k])))m.next.h=btPick(m,BTI[m.next.k]);const g=alive().find(h=>h.bt.guard&&h.job==='fighter');if(g&&m.next.h)m.next.h=g;
+ if(m.next.h&&(m.next.h.down||!btOpenTo(m.next.h)&&!btOver(m,BTI[m.next.k])))m.next.h=btPick(m,BTI[m.next.k]);const g=btCover();if(g&&m.next.h)m.next.h=g;
  const k=m.next.k,I=BTI[k];
  if(k==='wait')return;btLook('foe',m);await btCue(m,I,I.big&&!m.wind?null:m.next.h);if(I.big&&!m.wind)S.cue.gather=1;
  if(k==='step'){const c=btFree(0);if(c<0)return;m.bt.r=0;m.bt.c=c;[m.bt.hx,m.bt.hy]=btSlot(m);m.nt=clock+iv*.7;await btGo(m,[m.bt.hx,m.bt.hy],.34);btTurn(m);btPlan(m);return}
@@ -18376,13 +18376,15 @@ function btGather(m){const[x,y]=vfE(m);SFX.warn();vfGather(x,y,18,[255,70,40],[2
 // one blow at one hero: up to him (or from where it stands), the ring, the hit
 async function btBlow(m,h,I,o){o=o||{};const S=BTL.st,far=I.far;if(!h||h.down){h=btPick(m,I);if(!h)return 0}if(S.cue)S.cue.to=h;
  btLook('faces',h,far?{a:58,w:280,at:[h.bt.x+1.6,h.bt.y]}:m.boss?{w:300,at:[h.bt.x+1.6,h.bt.y]}:{});
- if(!far){const st=m.boss?2.3:1.25;await btGo(m,[h.bt.x+st,h.bt.y+.02],.3+(m.boss?.12:0));if(S.calt>0){S.calt--;m.slow=Math.max(m.slow,1);m.nt+=20;hurtMon(m,3,false,0,{src:'thorns'});SFX.coin&&SFX.coin(3);if(!S.calt)traps=traps.filter(t=>t.k!=='cal');if(m.dead)return 0;await btWait(.12)}
+ if(!far){const st=m.boss?2.3:1.25,shut=S.hedge>0&&h.bt.r===1&&!btOver(m,I);await btGo(m,shut?[15.9+(m.boss?.8:0),h.bt.y+.02]:[h.bt.x+st,h.bt.y+.02],.3+(m.boss?.12:0));
+  if(S.hedge>0){S.hedge=m.boss&&shut?0:S.hedge-1;btHedge();m.slow=Math.max(m.slow,1);m.nt+=20;hurtMon(m,S.hedgeD||4,false,0,{src:'thorns'});SFX.hit();if(m.dead)return 0;await btWait(.14);if(shut&&!m.boss){ftext(wx(m),wy(m)-28,'CAUGHT IN THE THORNS','#9aff6a',1);await btWait(.3);await btHome(m);return 0}if(shut)await btGo(m,[h.bt.x+st,h.bt.y+.02],.25)}
+  if(S.calt>0){S.calt--;m.slow=Math.max(m.slow,1);m.nt+=20;hurtMon(m,S.caltD||3,false,0,{src:'thorns'});SFX.coin&&SFX.coin(3);if(!S.calt)traps=traps.filter(t=>t.k!=='cal');if(m.dead)return 0;await btWait(.12)}
   if(S.snare){S.snare=0;traps=traps.filter(t=>t.k!=='snare');m.root=1;ftext(wx(m),wy(m)-28,'SNARED','#9aff6a',1);SFX.hit();await btHome(m);return 0}}
  else await btWait(.12);
  const L=BTX.ring,pr=btPress(L,'def',h);later(L-.31,()=>{if(!m.dead)swing(m,h.bt.x-m.bt.x,h.bt.y-m.bt.y,far?0:.3,5)});if(far)later(L-.17,()=>{const A=vfE(m),B=vfE(h);vfOrb([A[0],A[1],16],[B[0],B[1],16],{c:o.c||[150,220,80],c2:o.c2||[220,255,150],dur:.17,r:o.r||5,arc:14,pop:.6})});
  const g=await pr;if(m.dead||h.down)return 0;
- if(h.bt.dodge>0){h.bt.dodge--;ftext(wx(h),wy(h)-24,'GONE','#8affff',1.1);SFX.dodge();h.ly=.5;await btWait(.1)}
- else withP(h,()=>{const hp=h.hp,gd=h.bt.guard?.5:1;if(!far)jAttack(m,h,-1,0,'claw');if(g===2){vfFx(.3,k=>vfHoop(...vfE(h),16,12+22*vfEo3(k),4*(1-k)+.3,VFC.cold,1-k));SFX.crash&&SFX.crash()}hurtP(m.atk*(I.m||1)*btK(g,'def')*gd*(h.bt.r===1&&btOver(m,I)?BTSOFT:1),m,{heavy:(I.m||1)>1.5&&g<2,ranged:far});const lost=hp-h.hp;if(lost>0&&g<2&&!h.down&&o.land)o.land(h)});
+ if(h.bt.dodge>0){if(I.big)btRiposte(h);h.bt.dodge--;ftext(wx(h),wy(h)-24,'GONE','#8affff',1.1);SFX.dodge();h.ly=.5;await btWait(.1)}
+ else withP(h,()=>{const hp=h.hp,gd=h.bt.guard?.5:1;if(!far)jAttack(m,h,-1,0,'claw');if(g===2){if(I.big)btRiposte(h);vfFx(.3,k=>vfHoop(...vfE(h),16,12+22*vfEo3(k),4*(1-k)+.3,VFC.cold,1-k));SFX.crash&&SFX.crash()}hurtP(m.atk*(I.m||1)*btK(g,'def')*gd*(h.bt.r===1&&btOver(m,I)?BTSOFT:1),m,{heavy:(I.m||1)>1.5&&g<2,ranged:far});const lost=hp-h.hp;if(lost>0&&g<2&&!h.down&&o.land)o.land(h)});
  await btWait(far?.4:.34);if(!far&&!m.dead)await btHome(m,m.boss?6:14);return 1}
 const btMark=(h,t,c)=>later(.2,()=>ftext(wx(h),wy(h)-30,t,c,.85,.8));
 const BTDO={
@@ -18403,36 +18405,37 @@ const BTDO={
 // to: who is hit: one | front (the row before you) | col (it and whoever is behind it) | plus (it and those beside it) | all | chain | self
 // reach: 'near' = only what a blade can get at. vl: how long the effect takes from its first frame to the blow
 const btD=[1,0],BTV={
- atk:{to:'one',mult:1,d:'What his weapon does.'},
- bash:{to:'one',near:1,mult:1,tag:'blunt',shove:1,brk:1,d:'Shoves it back a line. Hard on anything gathering.',fx:(h,M)=>vfx.bash(h,M[0],btD)},
- whirl:{to:'front',near:1,mult:.8,tag:'slash',d:'The whole front line.',fx:h=>vfx.whirl(h)},
- charge:{to:'one',near:1,mult:1.5,tag:'slash',shove:1,dash:1,d:'Straight at it, and it goes back a line.'},
- quake:{to:'col',near:1,mult:.9,tag:'blunt',brk:2,d:'It, and whoever stands behind it. Breaks what is gathering.',fx:(h,M)=>{SFX.slam();shake(7);vfx.quake(h,[1,2,3,4].map(i=>[h.x+i,h.y]),btD)}},
- shoot:{to:'one',mult:1.6,tag:'pierce',vl:.25,d:'One slow, careful arrow, at anyone.',fx:(h,M)=>{later(.15,()=>SFX.shoot());vfx.shoot(h,M[0])}},
- pierce:{to:'col',mult:1.2,tag:'pierce',vl:.2,d:'Through it and whoever stands behind it.',fx:(h,M)=>{SFX.shoot();vfx.pierce(h,[[M[0].x+4,M[0].y]],M,btD)}},
- vault:{to:'self',t:50,d:'The next blow at him misses, and the next to come close is snared.',self:async h=>{const o=[h.x,h.y];h.bt.dodge=1;BTL.st.snare=1;traps.push({k:'snare',x:h.x+2,y:h.y,life:99});SFX.whoosh();vfx.vault(h,o,[h.x,h.y]);await btGo(h,[h.bt.hx,h.bt.hy],.4,{keep:1,arc:40})}},
- volley:{to:'plus',mult:.7,tag:'pierce',vl:.26,d:'It and everyone beside it.',fx:(h,M)=>{SFX.shoot();SFX.whoosh();M.forEach(m=>vfx.volley(m.x,m.y))}},
- step:{to:'one',mult:1,tag:'pierce',t:50,brk:1,behind:1,d:'Behind anyone, even in the back line. Quick.'},
- smoke:{to:'self',d:'For three of his turns, half of what is aimed at the party misses.',self:async h=>{BTL.st.smoke=3;for(const q of alive()){smoke[Math.round(q.bt.hy)][Math.round(q.bt.hx)]=9;vfx.smoke(q.x,q.y)}await btWait(.5)}},
- caltrops:{to:'self',t:50,d:'The next three to come close are hurt and slowed.',self:async h=>{const L=[[15,14],[15,16],[14,15],[15,15],[14,14]];BTL.st.calt=3;for(const[a,b]of L)traps.push({k:'cal',x:a,y:b,life:99});SFX.coin(3);vfx.caltrops(h,L);await btWait(.5)}},
+ // claws, and a master of war, catch everybody beside it as well
+ atk:{get to(){return P&&P.bt&&(P.bear>0||P.cleave>0)?'front':'one'},get m2(){return(P.bear>0?.7:P.cleave||1)*(P.bt&&P.bt.r===1&&!wpnRanged(P)?BTHALF:1)},mult:1,d:'What his weapon does.'},
+ bash:{to:'one',near:1,mult:1,tag:'blunt',shove:1,brk:1,d:'Shoves it to the back. Hard on anything gathering.',fx:(h,M)=>vfx.bash(h,M[0],btD)},
+ whirl:{to:'front',near:1,mult:.8,tag:'slash',d:'Everyone in front. Each of them comes round later.',fx:h=>vfx.whirl(h),land:(h,m)=>{m.nt+=m.boss?8:18}},
+ charge:{to:'one',near:1,mult:1.35,run:1.8,tag:'slash',shove:1,dash:1,d:'Shoves it back. From behind he gets a run at it: far harder, and he ends up in front.'},
+ quake:{to:'col',near:1,mult:.9,tag:'blunt',brk:2,d:'It, and whoever is behind it. Breaks what is gathering.',fx:(h,M)=>{SFX.slam();shake(7);vfx.quake(h,[1,2,3,4].map(i=>[h.x+i,h.y]),btD)}},
+ shoot:{to:'one',mult:1.6,tag:'pierce',vl:.25,d:'One slow, careful arrow.',fx:(h,M)=>{later(.15,()=>SFX.shoot());vfx.shoot(h,M[0])}},
+ pierce:{to:'col',mult:1.1,full:1,tag:'pierce',vl:.2,d:'Through it and whoever is behind it, and it loses nothing on the way.',fx:(h,M)=>{SFX.shoot();vfx.pierce(h,[[M[0].x+4,M[0].y]],M,btD)}},
+ vault:{to:'self',t:50,d:'Over to the back. The next blow at him misses, and the next to come close is snared.',self:async h=>{const o=[h.x,h.y];if(h.bt.r===0&&btHFree(1,h.bt.c)>=0)btTakeLine(h,1);h.bt.dodge=1;BTL.st.snare=1;traps.push({k:'snare',x:h.x+2,y:h.y,life:99});SFX.whoosh();vfx.vault(h,o,[h.x,h.y]);await btGo(h,[h.bt.hx,h.bt.hy],.4,{keep:1,arc:40})}},
+ volley:{to:'front',mult:.8,tag:'pierce',vl:.26,d:'Arrows on all of one line, whichever he likes.',fx:(h,M)=>{SFX.shoot();SFX.whoosh();M.forEach(m=>vfx.volley(m.x,m.y))}},
+ step:{to:'one',mult:1,tag:'pierce',t:50,brk:1,behind:1,d:'Behind anyone at all. Quick.'},
+ smoke:{to:'self',d:'For three of his turns, half of what is aimed at the party misses.',self:async h=>{BTL.st.smoke=3;btVeils();for(const q of alive())vfx.smoke(q.x,q.y);await btWait(.5)}},
+ caltrops:{to:'self',t:50,d:'The next three to come close are hurt and slowed.',self:async h=>{const L=[[15,14],[15,16],[14,15],[15,15],[14,14]];BTL.st.calt=3;BTL.st.caltD=btGrow(3,.5);for(const[a,b]of L)traps.push({k:'cal',x:a,y:b,life:99});SFX.coin(3);vfx.caltrops(h,L);await btWait(.5)}},
  knives:{to:'all',mult:.7,tag:'pierce',vl:.16,d:'A knife for every one of them.',fx:(h,M)=>{SFX.whoosh();vfx.knives(h,M)}},
- blast:{to:'one',mult:1,tag:'arcane',shove:1,cd:3,vl:.2,d:'Knocks it back a line, wherever it stands.',fx:(h,M)=>{SFX.zap();return vfx.blast(h,M[0],M[0].x,M[0].y)}},
+ blast:{to:'one',mult:1,tag:'arcane',shove:1,cd:3,vl:.2,d:'Knocks it back, wherever it stands.',fx:(h,M)=>{SFX.zap();return vfx.blast(h,M[0],M[0].x,M[0].y)}},
  hex:{to:'one',mult:0,t:50,vl:.2,d:'It takes half as much again from everything. Quick.',fx:(h,M)=>vfx.hex(h,M[0]),land:(h,m)=>{m.hex=1;ftext(wx(m),wy(m)-24,'HEXED','#c070ff',1)}},
  swap:{to:'one',mult:0,vl:.15,d:'Trade places with it on the clock, and it burns.',fx:(h,M)=>{SFX.zap();vfx.swap(h,[h.x,h.y],[M[0].x,M[0].y])},land:(h,m)=>{setBurn(m,3);BTL.st.trade=m;ftext(wx(m),wy(m)-24,'PLACES TRADED','#ff9a5a',1)}},
  spark:{to:'chain',mult:.9,m2:.6,tag:'arcane',vl:.1,d:'Leaps from it to two more.',fx:(h,M)=>{SFX.zap();vfx.spark(h,M[0],M[0].x,M[0].y,M.slice(1))}},
  bomb:{to:'plus',mult:1,add:3,tag:'fire',vl:.28,burn:2,d:'It and everyone beside it. They burn.',fx:(h,M)=>{const m=M[0];lobs.push({x1:wx(h),y1:wy(h),x2:wx(m),y2:wy(m),t:0,img:BOMBI});later(.27,()=>{SFX.boom();shake(8);vfx.boom(m.x,m.y)})}},
- turret:{to:'self',d:'A clockwork gun. It takes turns of its own.',self:async h=>{for(const q of mons)if(q.k==='turret')q.dead=true;mons=mons.filter(q=>!q.dead);const t=spawn('turret',12,17,false,{ally:1,life:5});t.nt=clock+60;t.awake=true;SFX.tick();burst(wx(t),wy(t),'#6ac8e8',18,90);await btWait(.5)}},
- hook:{to:'one',mult:.6,tag:'blunt',vl:.15,brk:1,d:'Drags it out of the back line to the front.',fx:(h,M)=>{SFX.whoosh();bolts.push({x1:wx(h),y1:wy(h)-4,x2:wx(M[0]),y2:wy(M[0]),t:0,rope:1})},land:(h,m)=>{if(m.boss||m.bt.r===0)return;const o=btAt(0,m.bt.c);if(o){o.bt.r=1;[o.bt.hx,o.bt.hy]=btSlot(o);btGo(o,btSlot(o),.3,{slide:1})}m.bt.r=0;[m.bt.hx,m.bt.hy]=btSlot(m);m.nt+=25;btGo(m,btSlot(m),.26,{slide:1,arc:14})}},
+ turret:{to:'self',d:'A clockwork gun. It takes turns of its own.',self:async h=>{for(const q of mons)if(q.k==='turret')q.dead=true;mons=mons.filter(q=>!q.dead);const t=spawn('turret',12,17,false,{ally:1,life:5});t.nt=clock+60;t.awake=true;t.pow=Math.max(4,Math.round(h.atk*.55));SFX.tick();burst(wx(t),wy(t),'#6ac8e8',18,90);await btWait(.5)}},
+ hook:{to:'one',mult:.6,tag:'blunt',vl:.15,brk:1,d:'Drags it out to the front. One already there is only tripped.',fx:(h,M)=>{SFX.whoosh();bolts.push({x1:wx(h),y1:wy(h)-4,x2:wx(M[0]),y2:wy(M[0]),t:0,rope:1})},land:(h,m)=>{if(m.boss)return;if(m.bt.r===0){m.nt+=25;ftext(wx(m),wy(m)-24,'TRIPPED','#ffb040',.9);return}const o=btAt(0,m.bt.c);if(o){o.bt.r=1;[o.bt.hx,o.bt.hy]=btSlot(o);btGo(o,btSlot(o),.3,{slide:1})}m.bt.r=0;[m.bt.hx,m.bt.hy]=btSlot(m);m.nt+=25;btGo(m,btSlot(m),.26,{slide:1,arc:14})}},
  leap:{to:'plus',mult:.7,tag:'blunt',brk:2,leap:1,d:'Down on top of it and everyone beside it. Breaks what is gathering.',fx:(h,M)=>{SFX.slam();shake(9);const[x,y]=vfE(h);vfFx(.5,k=>vfRing(x,y,.5,10+60*vfEo3(k),8*(1-k)+.5,VFC.dust,1-k));vfDust(x,y,10,70)}},
  rage:{to:'self',t:0,d:'Four turns of hitting harder and quicker, and being hit harder. Free.',self:async h=>{h.rage=4;SFX.rage();flash('#a00',.25);const[x,y]=vfE(h);vfFlame(x,y,.8,.6);btSay('RAGE','#ff5a3a');await btWait(.45)}},
- cleave:{to:'front',near:1,mult:1.2,tag:'slash',heal:2,d:'The whole front line. He gets a little back for each.',fx:(h,M)=>{SFX.whoosh();vfx.whirl(h)}},
- thornwall:{to:'self',d:'The next five to come close are hurt and slowed.',self:async h=>{BTL.st.calt=5;for(const[a,b]of[[15,13],[15,14],[15,15],[15,16],[15,17]])traps.push({k:'cal',x:a,y:b,life:99});SFX.slam();await btWait(.4)}},
+ cleave:{to:'front',near:1,mult:1,tag:'slash',heal:2,d:'Everyone in front. He gets a little back for each.',fx:(h,M)=>{SFX.whoosh();vfx.whirl(h)}},
+ thornwall:{to:'self',d:'Four that come close are hurt. While it stands, none of them can get at the back.',self:async h=>{const S=BTL.st;S.hedge=4;S.hedgeD=btGrow(4,.6);SFX.slam();btHedge();for(let y=13;y<18;y++){const[a,b]=vfT(15,y);vfSpray('chip',vfN(7),a,b,2,{v0:10,v:50,up0:60,up:150,g:420,l0:.4,l:.8,c:[[74,122,48],[110,90,60]],s0:1.6,s:3.4,bn:.3})}btShot({a:-46,p:20,w:420,d:420,at:[14.6,15],k:.6,s:4});await btWait(.6)}},
  entangle:{to:'plus',mult:.4,tag:'nature',vl:.1,d:'Holds it and everyone beside it for a turn.',fx:(h,M)=>{SFX.slam();for(const m of M)vfDust(...vfE(m),5,40,[90,130,60])},land:(h,m)=>{m.root=Math.max(m.root,1);ftext(wx(m),wy(m)-24,'HELD','#9aff6a',.9)}},
- bear:{to:'self',d:'Fifteen temporary health, and claws, for five turns.',self:async h=>{h.temp=15;h.bear=5;SFX.rage();await btWait(.5)}},
- tbolt:{to:'one',mult:.8,tag:'arcane',vl:.1,d:'Hits it half a turn into the past.',fx:(h,M)=>{SFX.zap();bolts.push({x1:wx(h),y1:wy(h)-4,x2:wx(M[0]),y2:wy(M[0]),t:0,c:'#8ad8ff'})},land:(h,m)=>{m.nt+=50}},
+ bear:{to:'self',d:'For five turns he stands in front and they all come at him. A thick hide, and claws for everyone in front.',self:async h=>{h.temp=Math.max(15,Math.round(h.max*.35));h.bear=5;SFX.rage();if(h.bt.r===1)btTakeLine(h,0);await btGo(h,[h.bt.hx,h.bt.hy],.35,{keep:1,arc:12});btAimAgain();await btWait(.3)}},
+ tbolt:{to:'one',mult:.8,tag:'arcane',cd:2,vl:.1,d:'Hits it half a turn into the past.',fx:(h,M)=>{SFX.zap();bolts.push({x1:wx(h),y1:wy(h)-4,x2:wx(M[0]),y2:wy(M[0]),t:0,c:'#8ad8ff'})},land:(h,m)=>{m.nt+=50}},
  stasis:{to:'all',mult:0,vl:.1,d:'All of them stop for a turn.',fx:()=>{SFX.tick();flash('#9cf',.3)},land:(h,m)=>{m.frozen=1}},
- rewind:{to:'self',t:0,d:'Back to the health he had three turns ago, if that was better.',self:async h=>{const L=h.bt.hist||[],b=Math.max(h.hp,...L.slice(-3));if(b>h.hp)heal(b-h.hp);SFX.tick();flash('#9cf',.3);await btWait(.4)}}};
-const BTITEM={pot:{n:'Potion',to:'ally',d:'Gives back some health.'},flask:{n:'Fire flask',to:'plus',d:'It and everyone beside it burn.'},thunder:{n:'Thunderclap',to:'front',d:'Shoves the whole front line back.'},blink:{n:'Blink',to:'self',d:'The next blow at him misses, and he comes round sooner.'}};
+ rewind:{to:'ally',t:50,d:'One of them goes back to the health they had three turns ago. Quick.',self:async(h,m)=>{const q=m&&m.hero?m:h,L=q.bt.hist||[],b=Math.max(q.hp,...L.slice(-3));SFX.undo?SFX.undo():SFX.tick();flash('#9cf',.3);for(let i=0;i<3;i++)vfFx(.6,k=>vfHoop(...vfE(q),6+i*12,30*(1-vfEo3(k))+6,3*(1-k)+.3,VFC.cold,k),{delay:i*.06});withP(q,()=>{if(b>q.hp)heal(b-q.hp)});await btWait(.5)}}};
+const BTITEM={pot:{n:'Potion',to:'ally',d:'Gives back some health.'},flask:{n:'Fire flask',to:'plus',d:'It and everyone beside it burn.'},thunder:{n:'Thunderclap',to:'front',d:'Shoves all of one line back.'},blink:{n:'Blink',to:'self',d:'The next blow at him misses, and he comes round sooner.'}};
 const btHasItem=k=>(inv[k]||0)>0;
 // can he get at it from here?
 const btReach=(h,m,V)=>{if(!m||m.dead)return false;const near=V===BTV.atk?!wpnRanged(h):V.near;return!near||m.bt.r===0||!btFront().length};
@@ -18445,10 +18448,10 @@ function btGuess(h,V,m,i){BTL.lead=!i;return withP(h,()=>{const tag=btTag(h,V),m
 
 // strike everyone it hits, at the press that was given
 function btLand(h,V,M,g){const S=BTL.st;withP(h,()=>{const k=btK(g,'atk')*(h.blind>0?.6:1),tag=btTag(h,V);S.wk=0;
- M.forEach((m,i)=>{if(m.dead)return;BTL.lead=!i;const mu=(i&&V.m2||btMult(h,V))*k;if(mu>0)strike(m,mu,tag,{delay:i*.05,splash:i>0,add:(V.add||0)*k});if(!m.dead){if(V.brk)btStruck(m,V.brk);if(V.burn)setBurn(m,V.burn);if(V.land)V.land(h,m)}if(V.heal)heal(V.heal,true)});BTL.lead=0;
+ M.forEach((m,i)=>{if(m.dead)return;BTL.lead=!i;const mu=(i&&V.m2||btMult(h,V))*k;if(mu>0)strike(m,mu,tag,{delay:i*.05,splash:i>0,add:(V.add||0)*k});if(!m.dead){if(V.brk)btStruck(m,V.brk);if(V.burn)setBurn(m,V.burn);if(V.land)V.land(h,m)}if(V.heal)heal(Math.max(V.heal,Math.round(P.max*.04)),true)});BTL.lead=0;
  if(V.shove)btShove(M[0]);
- if(V===BTV.atk){const m=M[0];if(h.double&&!m.dead&&chance(h.double))later(.12,()=>{if(m.dead||!BTL.st)return;ftext(wx(h),wy(h)-24,'TWIN!','#ffd23a',.9);withP(h,()=>strike(m,k,tag,{}))});if(h.cleave)for(const q of btHits(m,'front').slice(1))strike(q,h.cleave*k,'slash',{delay:.05,splash:1})}})}
-async function btUse(h,V,m){const S=BTL.st;if(V.self){btLook('faces',h,{a:36,w:240,s:6});await btWait(.18);h._atk=T;h._al=1;withP(h,()=>0);await V.self(h);return}
+ if(V===BTV.atk){const m=M[0];if(h.double&&!m.dead&&chance(h.double))later(.12,()=>{if(m.dead||!BTL.st)return;ftext(wx(h),wy(h)-24,'TWIN!','#ffd23a',.9);withP(h,()=>strike(m,k,tag,{}))})}})}
+async function btUse(h,V,m){const S=BTL.st;if(V.self){btLook('faces',m&&m.hero?m:h,{a:36,w:240,s:6});await btWait(.18);h._atk=T;h._al=1;withP(h,()=>0);await V.self(h,m);return}
  const M=btHits(m,V.to),wide=M.length>2||V.to==='all',atk=V===BTV.atk,rng=atk?wpnRanged(h):!V.near&&!V.behind&&!V.leap,L=BTX.ring;
  const hit=async fx=>{const vl=V.vl||0,pr=btPress(L,'atk',m);later(L-.31,()=>swing(h,m.bt.x-h.bt.x,(m.bt.y-h.bt.y)*.5,rng?0:.22,5));later(L-vl,()=>withP(h,()=>fx&&fx(h,M)));const g=await pr;btLand(h,V,M,g);return g};
  if(rng){btLook('over',h);await btWait(.2);later(L-.24,()=>wide?btLook('wide',m,{w:340,p:22,at:[17.6,15]}):btLook('foe',m));
@@ -18458,11 +18461,11 @@ async function btUse(h,V,m){const S=BTL.st;if(V.self){btLook('faces',h,{a:36,w:2
  if(V.leap){SFX.whoosh();const p=btGo(h,to,.6,{arc:74});await hit(V.fx);await p}
  else if(V.dash){const o=[h.x,h.y];later(L-.15,()=>{if(BTL.st!==S)return;SFX.whoosh();btGo(h,to,.14,{keep:1});withP(h,()=>vfx.charge(h,o,[Math.round(to[0]),Math.round(to[1])],btD,m))});await hit(null)}
  else{await btGo(h,to,.3);await hit(atk?()=>jAttack(h,m,1,0):V.fx)}
- await btWait(wide?.4:.26);if(!h.down)await btHome(h)}
+ await btWait(wide?.4:.26);if(!h.down){if(V.run&&h.bt.r===1){btTakeLine(h,0);btAimAgain()}await btHome(h)}}
 async function btItem(h,k,m){const S=BTL.st;inv[k]--;if(k==='pot'){const q=m&&m.hero?m:h;btLook('faces',q,{a:40,w:230});await btWait(.2);withP(q,()=>{heal(Math.round((12+floor*3)*q.potMult))});SFX.heal?SFX.heal():SFX.sel();vfx.heal(q);await btWait(.5);return}
  if(k==='blink'){btLook('faces',h,{a:36});h.bt.dodge=1;h.bt.soon=1;SFX.zap();vfx.blink([h.x,h.y],[h.x,h.y]);await btWait(.45);return}
  const M=btHits(m,BTITEM[k].to);btLook('wide',m,{w:350,p:22,at:[17,15]});await btWait(.2);swing(h,1,0,.1,3);
- if(k==='flask'){lobs.push({x1:wx(h),y1:wy(h),x2:wx(m),y2:wy(m),t:0,img:FLASK});await btWait(.26);SFX.fire();S.wk=0;for(const q of M){vfx.flask(q.x,q.y);setBurn(q,3);withP(h,()=>{BTL.weak=tagMult(q,'fire')>1;hurtMon(q,Math.round(4*tagMult(q,'fire')),false,0,{});BTL.weak=0})}}
+ if(k==='flask'){lobs.push({x1:wx(h),y1:wy(h),x2:wx(m),y2:wy(m),t:0,img:FLASK});await btWait(.26);SFX.fire();S.wk=0;for(const q of M){vfx.flask(q.x,q.y);setBurn(q,3);withP(h,()=>{BTL.weak=tagMult(q,'fire')>1;hurtMon(q,Math.round(btGrow(4,.5)*tagMult(q,'fire')),false,0,{});BTL.weak=0})}}
  else{SFX.boom();shake(9);vfx.thunder(h);S.wk=0;withP(h,()=>{for(const q of M)btShove(q)})}
  await btWait(.55)}
 
@@ -18505,10 +18508,10 @@ async function btLoop(){const S=BTL.st;while(true){if(state!=='play')return;if(b
   for(const m of S.res.slice())if(btFree(0)>=0||btFree(1)>=0){S.res.splice(S.res.indexOf(m),1);m._mid=m.mid;m.mid=null;m.open=0;m.wind=null;m.stun=m.root=m.frozen=m.blind=0;btEnter(m)}
   if(S.mv.some(m=>m.e.bt.r!=null))await btWait(.12)}
  await btFinish(S.fled?'fled':'won')}
-async function btGun(t){const L=btFoes();t.nt=clock+100;if(!L.length)return;if(--t.life<0){t.dead=true;mons=mons.filter(q=>q!==t);return}const m=L.sort((a,b)=>a.hp-b.hp)[0];btLook('foe',m);await btWait(.2);SFX.shoot();vfShaft([...vfE(t),12],[...vfE(m),14],{c:VFC.zap,big:1,dur:.1});await btWait(.1);hurtMon(m,Math.max(1,3+Math.floor(floor/2)-Math.min(2,m.def)),false,0,{src:'turret'});await btWait(.3)}
+async function btGun(t){const L=btFoes();t.nt=clock+100;if(!L.length)return;if(--t.life<0){t.dead=true;mons=mons.filter(q=>q!==t);return}const m=L.sort((a,b)=>a.hp-b.hp)[0];btLook('foe',m);await btWait(.2);SFX.shoot();vfShaft([...vfE(t),12],[...vfE(m),14],{c:VFC.zap,big:1,dur:.1});await btWait(.1);hurtMon(m,Math.max(1,(t.pow||4)-Math.min(2,m.def)),false,0,{src:'turret'});await btWait(.3)}
 async function btHeroTurn(h){const S=BTL.st;setActor(h);h.bt.guard=0;h.bt.hist=(h.bt.hist||[]).slice(-3);h.bt.hist.push(h.hp);
- for(const k of['burn','poison'])if(h[k]>0){h[k]--;withP(h,()=>hurtP(k==='burn'?2:1,null,{raw:1,src:k==='burn'?'Burning':'Poison'}));await btWait(.35);if(h.down)return}
- if(h===S.smoker&&S.smoke>0&&--S.smoke===0)for(const r of smoke)r.fill(0);
+ for(const k of['burn','poison'])if(h[k]>0){h[k]--;withP(h,()=>hurtP(Math.max(k==='burn'?2:1,Math.round(h.max*(k==='burn'?.035:.018))),null,{raw:1,src:k==='burn'?'Burning':'Poison'}));await btWait(.35);if(h.down)return}
+ if(S.smoke>0&&(h===S.smoker||!S.smoker||S.smoker.down))S.smoke--;if(h.bt.veil>0)h.bt.veil--;btVeils();btRooted(h);
  while(true){if(btWon()||state!=='play')return;setActor(h);S.phase='choose';S.who=h;if(!BTC.to||BTC.to.w<400)btLook('cmd',h);if(!BTL.bot){S.prev=S.now;S.now=btTake()}const c=await(BTL.bot?btBotAsk(h):BTL.ui.ask(h));S.phase='act';S.who=null;S.wk=0;const cost=btCost(h,c),pip=c.pip&&S.pips>0&&cost>0;if(pip){S.pips--;S.pipT=T;ftext(wx(h),wy(h)-44,'STOLEN TURN','#ffe08a',1.1,1)}S.trade=null;
   if(c.k==='atk')await btUse(h,BTV.atk,c.m);
   else if(c.k==='ab'){const a=h.abs[c.i],V=BTV[a.id];btSay(AB[a.id].n,'#f4e6c4');if(typeof vcCast==='function')vcCast(a.id);if(a.id==='smoke')S.smoker=h;await btUse(h,V,c.m);a.cd=(V.cd||AB[a.id].cd)+cost/100;if(a.cd&&h.echo&&chance(h.echo)){a.cd=0;ftext(wx(h),wy(h)-34,'ECHO!','#d070ff',1)}}
@@ -18518,7 +18521,7 @@ async function btHeroTurn(h){const S=BTL.st;setActor(h);h.bt.guard=0;h.bt.hist=(
   else if(c.k==='stone'){btUnwind(S.prev);return new Promise(()=>{})}
   else if(BTORD[c.k])await BTORD[c.k].go(h,c);
   else if(c.k==='run'){S.face=Math.floor(S.face/2);btShot({a:40,p:14,w:320,d:340,at:[9,15],k:.62,s:4});await Promise.all(alive().map((q,i)=>btGo(q,[q.bt.x-7,q.bt.y],.8+i*.05)));S.fled=1;return}
-  if(h.down)return;let t=pip?0:cost;if(h.bt.soon){t*=.35;h.bt.soon=0}
+  if(h.down)return;let t=pip?0:cost;if(h.hid==='gnome'&&t>0){h.borrow=((h.borrow||0)+1)%4;if(!h.borrow){t=0;ftext(wx(h),wy(h)-40,'BORROWED TIME','#9cf',1,1);SFX.tick()}}if(h.bt.soon){t*=.35;h.bt.soon=0}
   for(const a of h.abs)if(a.cd>0)a.cd=Math.max(0,a.cd-cost/100*(h.cdRate||1));
   h.nt=clock+t;if(c.k!=='wait')h.bt.edge=0;if(S.yield!=null){h.nt=S.yield;S.yield=null;return}if(S.trade&&!S.trade.dead&&S.trade.nt<h.nt){const q=S.trade.nt;S.trade.nt=h.nt;h.nt=q}
   if(t>0){if(h.rage>0)h.rage--;if(h.blind>0)h.blind--;if(h.bear>0&&--h.bear===0)h.temp=0;return}
@@ -18535,7 +18538,7 @@ async function btBotAsk(h){const S=BTL.st,B=BTL.bot,F=btFoes(),near=F.filter(m=>
  if(S.face>=12&&F.length)return{k:'hour'};
  if(h.hp<h.max*.35&&inv.pot>0)return{k:'item',i:'pot',m:h};
  let best=null;const see=(c,V,m)=>{const M=btHits(m,V.to);let v=m.glow&&m.k==='baron'&&V.mult!==0?7:0;M.forEach((q,i)=>{const g=btGuess(h,V,q,i);v+=Math.min(g.d,q.hp)*(1+(q.k==='ratpiper'||q.k==='nest'?.3:0))+(g.kill?6:0)+(g.brk?9+q.atk:0)+(g.weak?2:0)});if(V.shove&&!m.boss)v+=3;const t=Math.max(30,btCost(h,c));v=v/Math.pow(t/100,.7);if(!best||v>best.v)best={v,c:Object.assign({},c,{m})}};
- for(const m of near)see({k:'atk'},BTV.atk,m);h.abs.forEach((a,i)=>{const V=BTV[a.id];if(!V||a.cd>0)return;if(V.to==='self'){const v={smoke:S.smoke?0:9,caltrops:S.calt?0:7,vault:6,rage:h.rage?0:12,turret:mons.some(q=>q.k==='turret')?0:9,bear:h.bear?0:12}[a.id]||0;if(F.length>1&&v>(best?best.v:0))best={v,c:{k:'ab',i}};return}for(const m of F)if(btReach(h,m,V))see({k:'ab',i},V,m)});
+ for(const m of near)see({k:'atk'},BTV.atk,m);h.abs.forEach((a,i)=>{const V=BTV[a.id];if(!V||a.cd>0)return;if(V.to==='ally'){const q=alive().slice().sort((a,b)=>a.hp/a.max-b.hp/b.max)[0],g=Math.max(q.hp,...(q.bt.hist||[]).slice(-3))-q.hp;if(g>q.max*.25)best={v:11,c:{k:'ab',i,m:q}};return}if(V.to==='self'){const v={smoke:S.smoke?0:9,caltrops:S.calt?0:7,vault:6,rage:h.rage?0:12,turret:mons.some(q=>q.k==='turret')?0:9,bear:h.bear?0:12,thornwall:S.hedge?0:9}[a.id]||0;if(F.length>1&&v>(best?best.v:0))best={v,c:{k:'ab',i}};return}for(const m of F)if(btReach(h,m,V))see({k:'ab',i},V,m)});
  if(h.abs.some(a=>a.id==='hex'&&!a.cd)){const m=F.find(q=>q.hp>14&&!q.hex);if(m)best={v:9,c:{k:'ab',i:h.abs.findIndex(a=>a.id==='hex'),m}}}
  {const t=F.find(m=>m.wind&&m.next&&m.next.row===h.bt.r&&btOrder(3).slice(1).some(o=>o.e===m));if(t&&(!best||best.v<14))return{k:'line'};const near=!wpnRanged(h);if(near&&h.bt.r===1&&!F.some(m=>m.wind&&m.next&&m.next.row===0))return{k:'line'}}
  const danger=F.filter(m=>m.wind&&m.next&&(!m.next.h||m.next.h===h)&&btOrder(4).some(o=>o.e===m)).length;if(danger&&(!best||best.v<9)&&h.hp<h.max*.6)return{k:'guard'};
@@ -18573,7 +18576,7 @@ body.btl #hud,body.btl #order,body.btl #quest,body.btl #dock,body.btl #abil,body
 #btC .pp{display:flex;justify-content:center;gap:7px;margin-top:3px}#btC .pp b{width:16px;height:16px;transform:rotate(45deg);background:#1a1018;box-shadow:inset 0 0 0 1px #5a4426,0 0 0 1px #000}
 #btC .pp b.on{background:linear-gradient(135deg,#fff4c4,#f0b83a 50%,#a86a14);box-shadow:inset 0 0 0 1px #fff2b0,0 0 0 1px #3a2408,0 0 12px #ffcf5a}
 /* orders */
-#btM{position:absolute;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:344px;padding:6px 6px 8px;pointer-events:auto;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1)}#btM.off{opacity:0;transform:translateX(-40px);pointer-events:none}
+#btM{position:absolute;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:366px;padding:6px 6px 8px;pointer-events:auto;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1)}#btM.off{opacity:0;transform:translateX(-40px);pointer-events:none}
 #btM .nm{display:flex;align-items:baseline;gap:8px;padding:3px 10px 5px;font-variant:small-caps;letter-spacing:.09em;font-size:19px;color:var(--goldhi);text-shadow:0 2px 0 #000}#btM .nm small{margin-left:auto;font:11px var(--sans);letter-spacing:0;color:var(--dim)}
 #btM button{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;cursor:pointer;text-shadow:0 1px 0 #000;min-width:0;-webkit-tap-highlight-color:transparent}#btM .ci{flex:none;position:relative;display:grid;place-items:center}#btM .ci img{display:block;image-rendering:pixelated}
 #btM .ab_,#btM .g0{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:0 4px}#btM .g0{grid-template-columns:1fr;padding-bottom:5px}
@@ -18622,16 +18625,16 @@ BTL.ui={
 const btPort=(e,k)=>{const im=e.cid==='girl'?npcSpeak('girl').img():e.hero?fcHead(e):monImg(e);if(im&&im.face){k.width=k.height=90;const q=k.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(im,0,0,90,90);return}k.width=k.height=48;const g=k.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,48,48);let i=Array.isArray(im)?im[0]:im;if(!i)return;if(i.port){const p=i.port,s=52/Math.max(p.width,p.height);g.drawImage(p,24-p.width*s/2,26-p.height*s/2,p.width*s,p.height*s);return}const s=Math.min(e.hero?1.7:1.5,56/Math.max(i.width*.8,20)),w=i.width*s,h=i.height*s;g.drawImage(i,24-w/2,e.hero?3:Math.max(-6,30-h/2),w,h)};
 // ---------- orders ----------
 function btCmds(h){const S=BTL.st,L=[];if(S.face>=12)L.push({k:'hour',n:'Strike Twelve',cls:'hr',ic:embImg('hour'),d:'Stops time and brings twelve strokes down on every one of them. Breaks whatever they were about to do.'});{const V=BTSP[btKit(h)];if(h.sp>=100&&V)L.push({k:'sp',n:V.n,cls:'hr sp',ic:embImg('sp_'+btKit(h)),V,d:V.d,t:100})}
- L.push({k:'atk',n:'Attack',ic:embImg('atk_'+(EMBS['atk_'+wpnOf(h)]?wpnOf(h):'sword')),V:BTV.atk,d:wpnRanged(h)?'Anyone, in either line. A quarter softer on the back one.':h.bt.r===1?'Their front line. From back here it does half.':'Whoever is in their front line.',t:btAtkT(h)});
+ L.push({k:'atk',n:'Attack',ic:embImg('atk_'+(EMBS['atk_'+wpnOf(h)]?wpnOf(h):'sword')),V:BTV.atk,d:h.bear>0?'Claws, for everyone in front.':wpnRanged(h)?'Anyone. Softer on those behind.':h.bt.r===1?'From back here it does half.':'What his weapon does.',t:btAtkT(h)});
  h.abs.forEach((a,i)=>{const V=BTV[a.id],A=AB[a.id];if(V)L.push({k:'ab',i,n:A.n,ic:EMBS[a.id]?embImg(a.id):A.ic,V,d:V.d,cd:Math.ceil(a.cd-.001),t:btCost(h,{k:'ab',i})})});
  btSpots().forEach((q,i)=>L.push({k:'spot',i,n:q.n,ic:embImg('spot'),cls:'spt',d:q.d,t:btCost(h,{k:'spot',i}),no:!btSpotOk(q)}));
- L.push({k:'items',n:'Items',ic:embImg('items'),g:1,d:'What is in the bag.',no:!Object.keys(BTITEM).some(btHasItem)},{k:'guard',n:'Guard',ic:embImg('guard'),g:1,d:h.job==='fighter'?'Half the hurt, and he takes the blows meant for friends.':'Half the hurt until his next turn.',t:btCost(h,{k:'guard'})},{k:'line',n:h.bt.r===1?'Step up':'Step back',ic:embImg(h.bt.r===1?'fwd':'bck'),g:1,d:h.bt.r===1?'To the front line: full blows, and his bar fills faster. Quick.':btHFront().length>1?'To the back line: blades cannot reach him behind a friend. Quick.':'To the back line, out from under whatever is coming down on the front. Quick.',t:btCost(h,{k:'line'})},{k:'wait',n:'Wait',ic:embImg('wait'),g:1,d:alive().length>1?'Gives his place away: the next friend acts at once.':'Draws the next foe in early. He answers straight after, and harder.',t:0});
+ L.push({k:'items',n:'Items',ic:embImg('items'),g:1,d:'What is in the bag.',no:!Object.keys(BTITEM).some(btHasItem)},{k:'guard',n:'Guard',ic:embImg('guard'),g:1,d:h.job==='fighter'?h.bt.r===0||!btHFront().length?'Half the hurt, and he takes the blows meant for friends.':'Half the hurt. From in front he could cover the others too.':'Half the hurt until his next turn.',t:btCost(h,{k:'guard'})},{k:'line',n:h.bt.r===1?'Step up':'Step back',ic:embImg(h.bt.r===1?'fwd':'bck'),g:1,d:h.bt.r===1?'Forward: full blows, and his bar fills faster.':btHFront().length>1?'Back: no blade gets past a friend in front of him.':'Back, out from under whatever is coming down.',t:btCost(h,{k:'line'})},{k:'wait',n:'Wait',ic:embImg('wait'),g:1,d:alive().length>1?'Gives his place away: the next friend acts at once.':'Draws the next foe in early. He answers straight after, and harder.',t:0});
  if(inv.stoneMax)L.push({k:'stone',n:'Take back',ic:embImg('stone'),cls:'tk',g:1,no:!(inv.stones>0&&S.prev),d:inv.stones>0?'The Turn-Stone: his last order never happened. '+inv.stones+' left until he sleeps.':'Dim. It fills when he sleeps.'});
  if(S.pips)L.push({k:'pip',n:'Steal turn',cls:'st',ic:embImg('pip'),g:1,d:'Spend a turn you took: what he does next costs no time at all.'});if(!S.boss)L.push({k:'run',n:'Run',ic:embImg('run'),g:1,d:'Out of here. Half the clock goes with it.'});return L}
 const btItems=()=>Object.keys(BTITEM).filter(btHasItem).map(k=>({k:'item',i:k,n:BTITEM[k].n+' ×'+inv[k],ic:embImg(k),V:BTITEM[k],d:BTITEM[k].d,t:60}));
 function btMenu(h,fresh){const m=$('btM');btU.cmds=btU.mode==='items'?btItems():btCmds(h);if(fresh)btU.sel=Math.max(0,btU.cmds.findIndex(c=>c.k==='hour'||c.k==='atk'));btU.sel=Math.min(btU.sel,btU.cmds.length-1);
  // three shelves: what he does (dials on cards), the one thing this room offers, and the plain orders along the foot
- const B=(c,i)=>'<button data-i="'+i+'" class="'+(c.g?'o':c.cls||'c')+(c.cls&&c.g?' '+c.cls:'')+(c.cd>0||c.no?' no':'')+(c.k==='pip'&&btU.pip?' on':'')+'"><span class="ci">'+(c.ic||'')+(c.cd>0?'<em>'+c.cd+'</em>':'')+'</span><span class="cn">'+btEsc(c.n)+(!c.g&&c.t!=null&&c.t<=70&&!(c.cd>0)?'<i>quick</i>':'')+'</span></button>';
+ const B=(c,i)=>'<button data-i="'+i+'" class="'+(c.g?'o':c.cls||'c')+(c.cls&&c.g?' '+c.cls:'')+(c.cd>0||c.no?' no':'')+(c.k==='pip'&&btU.pip?' on':'')+'"><span class="ci">'+(c.ic||'')+(c.cd>0?'<em>'+c.cd+'</em>':'')+'</span><span class="cn">'+btEsc(c.n)+(!c.g&&c.t!=null&&c.t<=70&&!(c.cd>0)?'<i>quick</i>':'')+'</span>'+(c.g?'':btDots(c.V,h))+'</button>';
  const A=btU.cmds.map((c,i)=>[c,i]),has=f=>A.filter(([c])=>f(c)),J=L=>L.map(([c,i])=>B(c,i)).join(''),hr=has(c=>/^hr/.test(c.cls||'')),fo=has(c=>c.g),sp=has(c=>c.cls==='spt'),ca=has(c=>!c.g&&!c.cls);
  m.innerHTML='<div class="nm">'+btEsc(btU.mode==='items'?'Items':h.name)+'<small>'+(btU.mode==='items'?'':JOBS[h.job]&&!h.cid?JOBS[h.job].n:'')+'</small></div>'+(hr.length?'<div class="g0">'+J(hr)+'</div>':'')+'<div class="ab_">'+J(ca)+'</div>'+(sp.length?'<div class="g1">'+J(sp)+'</div>':'')+(fo.length?'<div class="g2" style="--n:'+fo.length+'">'+J(fo)+'</div>':'')+'<div class="ds"></div>';
  m.classList.remove('off');btSelUi();$('bt').style.setProperty('--mh',m.offsetHeight+'px')}
@@ -19105,7 +19108,7 @@ BTORD.wait={t:()=>0,async go(h){const S=BTL.st,q=alive().filter(x=>x!==h&&x.nt>c
  if(q){ftext(wx(h),wy(h)-36,'AFTER YOU','#bcd8ff',1,.9);q.nt=clock-.01;S.yield=clock+18;btFace12(1,'Waited',q)}else if(f){ftext(wx(h),wy(h)-36,'WAITS','#bcd8ff',1,.9);f.nt=Math.min(f.nt,clock);S.yield=clock+.5;h.bt.edge=1;btFace12(1,'Waited',h)}await btWait(.35)}};
 {const f=calcDmg;calcDmg=function(m,b,tag){return f(m,BTL.st&&P.bt&&P.bt.edge?b*1.35:b,tag)}}
 // ---------- the stone ----------
-const BTSKEEP=['face','pips','calt','smoke','snare','turns','xp','breaks','rocks','smoker','trade','killed','dead','res','boss','pods','gate','spot','fled'],BTBAG=['pot','flask','thunder','blink','gold'];
+const BTSKEEP=['face','pips','calt','caltD','hedge','hedgeD','smoke','snare','turns','xp','breaks','rocks','smoker','trade','killed','dead','res','boss','pods','gate','spot','fled'],BTBAG=['pot','flask','thunder','blink','gold'];
 const btDup=v=>v&&typeof v==='object'?Array.isArray(v)?v.slice():Object.assign({},v):v;
 function btTake(){const S=BTL.st,E=new Map();for(const e of new Set([...party,...mons,...S.res,...S.killed])){const o=Object.assign({},e);for(const k of['bt','wind','next'])if(e[k])o[k]=Object.assign({},e[k]);if(e.bt&&e.bt.hist)o.bt.hist=e.bt.hist.slice();if(e.abs)o.abs=e.abs.map(a=>Object.assign({},a));E.set(e,o)}
  const s={};for(const k of BTSKEEP)s[k]=k==='pods'&&S.pods?S.pods.map(p=>Object.assign({},p)):btDup(S[k]);s.boss=S.boss;s.smoker=S.smoker;s.trade=null;return{E,s,mons:mons.slice(),items:items.slice(),traps:traps.slice(),smoke:smoke.map(r=>r.slice()),bag:BTBAG.map(k=>inv[k]),clock,bk:battleKills,act:P}}
@@ -19113,7 +19116,7 @@ function btUnwind(N,why){const S=BTL.st;if(!S||!N)return;inv.stones--;BTL.gen++;
  for(const[e,o]of N.E){for(const k in e)if(!(k in o))delete e[k];Object.assign(e,o);for(const k of['bt','wind','next'])if(o[k])e[k]=Object.assign({},o[k]);if(o.bt&&o.bt.hist)e.bt.hist=o.bt.hist.slice();if(o.abs)e.abs=o.abs.map(a=>Object.assign({},a));e.lift=0;e.tele=null}
  for(const k in N.s)S[k]=k==='pods'&&N.s.pods?N.s.pods.map(p=>Object.assign({},p)):btDup(N.s[k]);S.boss=N.s.boss;S.smoker=N.s.smoker;mons=N.mons.slice();items=N.items.slice();traps=N.traps.slice();smoke=N.smoke.map(r=>r.slice());BTBAG.forEach((k,i)=>inv[k]=N.bag[i]);clock=N.clock;nextTick=clock+100;battleKills=N.bk;dying=[];setActor(N.act);
  if(S.rocks!=null&&S.boss&&S.boss.k==='snag')btGrille();for(const p of S.pods||[])if(p.p)rwLook(p.p,p.on?p.t<=1?1:0:2);for(const e of party.concat(mons))if(e.bt){e.bt.x=e.bt.hx;e.bt.y=e.bt.hy;btTurn(e)}
- S.prev=S.now=null;SFX.undo();flash('#9fd0ff',.5);shake(5);vfDim&&vfDim(.15,.8);const[x,y]=vfT(15,15);for(let i=0;i<4;i++)vfFx(.8,k=>vfRing(x,y,.5,(230-i*30)*(1-vfEo3(k))+6,7*(1-k)+.5,[150,210,255],k),{delay:i*.05});btSay('TAKEN BACK','#9fd0ff',why||'The turn is yours again');hud();btLook('cmd',P);
+ btHedge();btVeils();S.prev=S.now=null;SFX.undo();flash('#9fd0ff',.5);shake(5);vfDim&&vfDim(.15,.8);const[x,y]=vfT(15,15);for(let i=0;i<4;i++)vfFx(.8,k=>vfRing(x,y,.5,(230-i*30)*(1-vfEo3(k))+6,7*(1-k)+.5,[150,210,255],k),{delay:i*.05});btSay('TAKEN BACK','#9fd0ff',why||'The turn is yours again');hud();btLook('cmd',P);
  const go=()=>btLoop().catch(e=>{console.error(e);window.__err=e});later(.9,()=>{if(BTL.st===S)go()})}
 {const st=document.createElement('style');st.textContent='body.btask #dlg{z-index:80!important;display:block}body.btask #btM,body.btask #btG{display:none}';document.head.appendChild(st)}
 
@@ -19180,7 +19183,7 @@ Object.assign(BTPLAN,{bat:n=>['bite','drain','bite','shriek'][n%4],slime:n=>n%3=
  rotmother:(n,m)=>{const k=(m.hp<m.max/2?['bloom','crush','seed','crush']:['crush','seed','bloom'])[n%(m.hp<m.max/2?4:3)];return k==='seed'&&BTL.st.pods.every(p=>p.on)?'crush':k}});
 // moves that are at nobody in particular
 const BTALL=/^(shriek|cloud|brace|rain|howl|hurl|weigh|drop|watch|again|seed|bloom)$/;
-{const f=btPlan;btPlan=function(m){f(m);if(m.next&&BTALL.test(m.next.k))m.next.h=null;else if(m.next&&m.next.k==='pounce'&&!alive().some(h=>h.bt.guard&&h.job==='fighter'))m.next.h=alive().slice().sort((a,b)=>a.hp-b.hp)[0]}}
+{const f=btPlan;btPlan=function(m){f(m);if(m.next&&BTALL.test(m.next.k))m.next.h=null;else if(m.next&&m.next.k==='pounce'&&!btCover())m.next.h=alive().slice().sort((a,b)=>a.hp-b.hp)[0]}}
 // one blow for everybody, one press for it
 async function btSweep(m,I,o){o=o||{};const S=BTL.st;btShot({a:-43,p:26,w:460,d:460,at:[14.6,15],k:.57,s:2.6});await btWait(.2);const L=.62;later(L-.3,()=>{if(!m.dead){swing(m,-1,0,.2,5);o.go&&o.go()}});const Q=btInRow(m),g=Q.length?await btPress(L,'def',Q[0]):(await btWait(L+.05),0);if(m.dead)return;(o.snd||SFX.slam)();shake(o.sh||7);hitstop(.08);o.fx&&o.fx();btClear(m);
  for(const q of Q){if(q.down)continue;if(q.bt.dodge>0){q.bt.dodge--;ftext(wx(q),wy(q)-24,'GONE','#8affff',1.1);continue}withP(q,()=>{const hp=q.hp;hurtP(m.atk*I.m*btK(g,'def')*(q.bt.guard?.5:1),m,{heavy:I.m>1.2&&g<2,ranged:1});if(hp>q.hp&&g<2&&!q.down&&o.land)o.land(q)})}await btWait(.6)}
@@ -19238,7 +19241,7 @@ function btGrille(){const S=BTL.st;TLS.n=S.rocks;BTH.rocks=S.rocks;const p=props
 const btAllHit=(h,d,src,o)=>{const S=BTL.st;S.wk=0;for(const m of btFoes()){if(o&&o.row!=null&&m.bt.r!==o.row&&!m.boss)continue;withP(h,()=>{const t=o&&o.tag?tagMult(m,o.tag):1;BTL.weak=t>1;hurtMon(m,Math.max(1,Math.round(d*t)),false,.02,{src});BTL.weak=0});if(!m.dead&&o&&o.each)o.each(m)}};
 const btPow=()=>5+Math.round(leader().lv*.9);
 const BTSPOT={
- meadow:[{k:'cart',n:'Let the cart go',ic:'🛞',d:'It rolls through the front line. Once.',one:1,at:[14,11],go:async h=>{const p=props.find(q=>q.kind==='wagon'),x0=p&&p.x,y0=p&&p.y;btLook('wide',null);SFX.whoosh();noise(.7,.08,300);if(p)await new Promise(r=>vfFx(.55,k=>{p.x=x0+(TX(17)-x0)*k*1.0;p.y=y0+(FY(18)-y0)*k;p.fy=(p.y/12)-.6;if(k>=.98&&r){r();r=null}}));SFX.crash();shake(10);btAllHit(h,btPow(),'cart',{row:0,tag:'blunt',each:m=>{m.nt+=25;btStruck(m,1)}});if(p)p.gone=1;if(p)p.bt=null}}],
+ meadow:[{k:'cart',n:'Let the cart go',ic:'🛞',d:'It rolls over everyone in front. Once.',one:1,at:[14,11],go:async h=>{const p=props.find(q=>q.kind==='wagon'),x0=p&&p.x,y0=p&&p.y;btLook('wide',null);SFX.whoosh();noise(.7,.08,300);if(p)await new Promise(r=>vfFx(.55,k=>{p.x=x0+(TX(17)-x0)*k*1.0;p.y=y0+(FY(18)-y0)*k;p.fy=(p.y/12)-.6;if(k>=.98&&r){r();r=null}}));SFX.crash();shake(10);btAllHit(h,btPow(),'cart',{row:0,tag:'blunt',each:m=>{m.nt+=25;btStruck(m,1)}});if(p)p.gone=1;if(p)p.bt=null}}],
  grove:[{k:'dial',n:'Turn the old dial',ic:'🕰',d:'All of them come round later. Once.',one:1,at:[15,13],go:async h=>{btLook('high',null);SFX.tick();await btWait(.5);flash('#e8c8ff',.25);if(SFX.rewind)SFX.rewind();for(const m of btFoes()){m.nt+=60;ftext(wx(m),wy(m)-26,'LATER','#d8b8ff',1,.9)}btRingOut(h,[216,184,255],90)}}],
  capwood:[{k:'cap',n:'Shake the great cap',ic:'🍄',d:'Spores on every one of them: poison. Once.',one:1,at:[13,10],go:async h=>{btLook('wide',null);SFX.slam();shake(6);for(const m of btFoes()){const[x,y]=vfE(m);vfFx(1,k=>vfGlow(x,y-50*(1-k),16,14+18*k,[150,230,140],.6*(1-k)));later(.3,()=>{if(!m.dead){m.poison=Math.max(m.poison||0,4);ftext(wx(m),wy(m)-26,'POISON','#a8e05a',1,.8)}})}await btWait(.5)}}],
  yard:[{k:'coals',n:'Kick over the coals',ic:'🔥',d:'The front line burns. Once.',one:1,at:[12,10],go:async h=>{SFX.fire();shake(5);btLook('wide',null);btAllHit(h,3,'coals',{row:0,tag:'fire',each:m=>{setBurn(m,3);vfx.flask(m.x,m.y)}})}}],
@@ -19370,7 +19373,7 @@ const btLineOf=h=>h.line!=null?h.line:BTLJOB[btKit(h)]||0;
 function btLineUp(h,r){let c=btHFree(r);if(c<0){r=1-r;c=btHFree(r)}h.bt.r=r;h.bt.c=Math.max(0,c);[h.bt.hx,h.bt.hy]=BTHL[r][h.bt.c];h.bt.x=h.bt.hx;h.bt.y=h.bt.hy;h.rx=h.bt.x;h.ry=h.bt.y;h.x=Math.round(h.rx);h.y=Math.round(h.ry)}
 {const f=btStage;btStage=function(o){const S=f.apply(this,arguments);for(const h of alive())if(h.bt)delete h.bt.r;for(const h of alive())if(h.bt)btLineUp(h,BTF.on?0:btLineOf(h));btAimAgain();return S}}
 // ---------- who they can get at ----------
-{const f=btPick;btPick=function(m,I){const L=alive(),g=L.find(h=>h.bt.guard&&h.job==='fighter');if(g||!m||btOver(m,I))return g||f();const Q=L.filter(btOpenTo);return Q[Math.floor(Math.random()*Q.length)]||f()}}
+{const f=btPick;btPick=function(m,I){const L=alive(),g=btCover();if(g||!m||btOver(m,I))return g||f();const Q=L.filter(btOpenTo);return Q[Math.floor(Math.random()*Q.length)]||f()}}
 // somebody has changed lines: whoever meant to walk up to him walks up to somebody else
 function btAimAgain(){if(!BTL.st)return;for(const m of btFoes()){const n=m.next;if(n&&n.h&&(n.h.down||!btOpenTo(n.h)&&!btOver(m,BTI[n.k])))n.h=btPick(m,BTI[n.k])}}
 // ---------- blows that fall on one line ----------
@@ -19381,21 +19384,23 @@ function btRowFor(k){const n=btHFront().length,b=alive().length-n;return n===b?B
 {const f=btGather;btGather=function(m){const k=m.wind&&m.wind.k;if(m.next&&BTI[k]&&BTI[k].row){m.next.row=btRowFor(k);for(const h of alive())h.bt.was=h.bt.r}return f(m)}}
 // who is standing in it. Out of it on purpose is worth an hour
 const btInRow=m=>{const r=m.next&&m.next.row;return r==null?alive():alive().filter(h=>h.bt.r===r)};
-function btClear(m){const r=m.next&&m.next.row;if(r==null)return;for(const h of alive())if(h.bt.r!==r){const s=h.bt.was===r;ftext(wx(h),wy(h)-28,s?'STEPPED CLEAR':'CLEAR','#bcd8ff',s?1:.8,.9);if(s){h.bt.was=null;btFace12(1,'Stepped clear',h)}}}
+function btClear(m){const r=m.next&&m.next.row;if(r==null)return;for(const h of alive())if(h.bt.r!==r){const s=h.bt.was===r;ftext(wx(h),wy(h)-28,s?'STEPPED CLEAR':'CLEAR','#bcd8ff',s?1:.8,.9);if(s){h.bt.was=null;btRiposte(h);btFace12(1,'Stepped clear',h)}}}
 // ---------- knocked out of the front line ----------
 // to: he is thrown a line back, if there is room behind him; if not, he only comes round later
 function btPushed(h,n,t){if(!h.bt||h.down)return;const c=h.bt.r===0&&!(h.ps&&h.ps.movement==='surefoot')&&h.hid!=='dwarf'&&!h.bt.guard?btHFree(1,h.bt.c):-1;if(c<0)return btLate(h,n,t||'KNOCKED BACK');h.bt.r=1;h.bt.c=c;[h.bt.hx,h.bt.hy]=BTHL[1][c];h.nt+=Math.min(n,10);btGo(h,[h.bt.hx,h.bt.hy],.24,{slide:1});vfDust(...vfE(h),6,46);SFX.slam();btMark(h,t||'KNOCKED BACK','#ffb040');btLnFlash(1,1);later(.3,btAimAgain);btTeach()}
 // ---------- what it does to a blow ----------
 // full: this one is in among them, and no line softens it
-{const f=calcDmg;calcDmg=function(m,b,tag){const k=BTL.st&&m&&m.bt&&m.bt.r===1&&!m.boss&&P.hero&&!BTL.full&&btFront().length?BTSOFT:1;return Math.max(1,Math.round(f(m,b,tag)*k))}}
+{const f=calcDmg;calcDmg=function(m,b,tag){const k=BTL.st&&m&&m.bt&&m.bt.r===1&&!m.boss&&P.hero&&!BTL.full&&!(P.ps&&P.ps.support==='steady')&&btFront().length?BTSOFT:1;return Math.max(1,Math.round(f(m,b,tag)*k))}}
 const btNear=(h,V)=>V===BTV.atk?!wpnRanged(h):!!V.near;
-{const f=btMult;btMult=function(h,V){return f(h,V)*(h.bt&&h.bt.r===1&&btNear(h,V)?BTHALF:1)}}
+{const f=btMult;btMult=function(h,V){return f(h,V)*(h.bt&&h.bt.r===1&&btNear(h,V)?V.run?V.run/V.mult:BTHALF:1)}}
 {const f=btGuess;btGuess=function(h,V,m,i){const b=BTL.full;BTL.full=V.behind||V.full;try{return f(h,V,m,i)}finally{BTL.full=b}}}
 {const f=btLand;btLand=function(h,V,M,g){const b=BTL.full;BTL.full=V.behind||V.full;try{return f(h,V,M,g)}finally{BTL.full=b}}}
 // ---------- the order ----------
-BTORD.line={t:()=>40,async go(h){const r=1-h.bt.r;let c=btHFree(r,h.bt.c);if(c<0){c=h.bt.c;const q=btHAt(r,c);q.bt.r=1-r;[q.bt.hx,q.bt.hy]=BTHL[1-r][c];btGo(q,[q.bt.hx,q.bt.hy],.34,{keep:1})}
- h.bt.r=r;h.bt.c=c;h.line=r;[h.bt.hx,h.bt.hy]=BTHL[r][c];SFX.step&&SFX.step();await btGo(h,[h.bt.hx,h.bt.hy],.34,{keep:1,arc:r?10:0});btTurn(h);btLnFlash(1,r);btAimAgain();btTeach();await btWait(.15)}};
-function btTeach(){if(flags.bt_line||BTL.bot||BTF.on)return;flags.bt_line=1;btNote('Front and back','While a friend stands <i>in front</i>, blades cannot reach the <i>back line</i>, and arrows land softer there. A blade swung from the back does half.',11)}
+// he takes a place in the other line (nobody moves yet: btHome or btGo carries him there). If it is full, the one in his way comes the other way
+function btTakeLine(h,r){if(h.bt.r===r)return;let c=btHFree(r,h.bt.c);if(c<0){c=h.bt.c;const q=btHAt(r,c);q.bt.r=1-r;[q.bt.hx,q.bt.hy]=BTHL[1-r][c];btGo(q,[q.bt.hx,q.bt.hy],.34,{keep:1})}h.bt.r=r;h.bt.c=c;[h.bt.hx,h.bt.hy]=BTHL[r][c];btLnFlash(1,r);if(h.ps&&h.ps.movement==='shadowfoot')h.bt.veil=Math.max(h.bt.veil||0,1);btVeils()}
+// Light Foot: the first change of place in a turn costs nothing
+BTORD.line={t:h=>h.ps&&h.ps.movement==='lightfoot'&&h.bt.free!==BTL.st.turns?0:40,async go(h){const r=1-h.bt.r;h.bt.free=BTL.st.turns;btTakeLine(h,r);h.line=r;SFX.step&&SFX.step();await btGo(h,[h.bt.hx,h.bt.hy],.34,{keep:1,arc:r?10:0});btTurn(h);btAimAgain();btTeach();await btWait(.15)}};
+function btTeach(){if(flags.bt_line||BTL.bot||BTF.on)return;flags.bt_line=1;btNote('In front, or behind','While a friend stands <i>in front</i>, blades cannot reach whoever is <i>behind</i>, and arrows land softer there. A blade swung from behind does half.',11)}
 // the first time there is a choice to make about it
 {const f=btHeroTurn;btHeroTurn=function(h){if(!flags.bt_line&&!BTL.bot&&!BTF.on&&BTL.st.turns>3&&(party.length>1||btFoes().some(m=>m.wind&&m.next&&m.next.row!=null)))btTeach();return f(h)}}
 // ---------- on the floor: nothing is written there, the ground itself says which line is which ----------
@@ -19515,7 +19520,7 @@ const BTSP={
    vfInk(...vfE(h));h.bt.x=h.bt.hx;h.bt.y=h.bt.hy;btTurn(h);if(s>=.99){await btWait(.15);btPip(m)}await btWait(.5)}},
  tiefling:{n:'Falling Star',ic:'☄',g:'mash',to:'all',tag:'fire',lo:1,hi:2.3,d:'Down on all of them. They burn.',async go(h,m,s){const F=btFoes(),n=F.length||1,X=F.reduce((a,q)=>a+vfE(q)[0],0)/n,Y=F.reduce((a,q)=>a+vfE(q)[1],0)/n,r=14+22*s;btShot({a:-46,p:22,w:440,d:440,at:[16.2,15],k:.58,s:4});SFX.whoosh();tone(900,.5,'sawtooth',.05,120);let done=0;vfFx(.42,k=>{const u=k*k,z=210*(1-u)+10,x=X-120*(1-u);vfGlow(x,Y,z,r*2.4,[255,120,50],.8);vfGlow(x,Y,z,r,[255,230,170],1,1);vfStroke([[x-70,Y,z+116],[x-34,Y,z+58],[x,Y,z]],[255,150,70],r*.7,.7)});await btWait(.42);SFX.boom();SFX.crash&&SFX.crash();shake(12+10*s);hitstop(.18);flash('#ffd0a0',.35+.35*s);btBoomAt(X,Y,[255,140,60],[255,220,130],60+70*s);vfScorch(X,Y,46+30*s,2);F.forEach((q,i)=>{vfFlame(...vfE(q),.8+.5*s,.9,i*.05);btHit(h,q,btMu(this,s),this.tag,{delay:i*.05,splash:i>0,brk:s>=.7?2:1});if(!q.dead)setBurn(q,3)});await btWait(.9)}},
  orc:{n:'All of It',ic:'🪓',g:'mash',to:'one',tag:'blunt',lo:2.1,hi:4.9,d:'He comes down on one of them with all of it.',async go(h,m,s){const[x,y]=vfE(m);spSide(m);SFX.roar&&SFX.roar();await btGo(h,[m.bt.x-(m.boss?1.6:.9),m.bt.y+.04],.55,{arc:110});swing(h,1,0,.4,6);SFX.slam();SFX.boom();hitstop(.14+.12*s);shake(10+12*s);flash('#ffd8b0',.2+.3*s);btHit(h,m,btMu(this,s),this.tag,{brk:s>=.7?9:2});btBoomAt(x,y,VFC.dust,VFC.hot,50+50*s);vfDust(x,y,16,90);await btWait(.6)}},
- dwarf:{n:'Overwound',ic:'🛠',g:'hold',to:'front',tag:'blunt',lo:1.3,hi:3,d:'The spring goes. Everyone in their front line is hit, and comes round later.',async go(h,m,s){btLook('over',h);const A=vfE(h);SFX.boom();shake(8+8*s);flash('#fff0c8',.3);const F=btFoes(),L=btFront().length?btFront():F;for(const q of L){const B=vfE(q);vfOrb([A[0]+8,A[1],20],[B[0],B[1],14],{c:VFC.gold,c2:VFC.ember,dur:.16,r:7+6*s,pop:1})}await btWait(.16);hitstop(.1+.1*s);L.forEach((q,i)=>{btHit(h,q,btMu(this,s),this.tag,{delay:i*.05,splash:i>0,brk:s>=.7?2:1});btBoomAt(...vfE(q),VFC.gold,VFC.dust,30+24*s);if(!q.dead)q.nt+=15+30*s});await btWait(.7)}},
+ dwarf:{n:'Overwound',ic:'🛠',g:'hold',to:'front',tag:'blunt',lo:1.3,hi:3,d:'The spring goes. Everyone in front is hit, and comes round later.',async go(h,m,s){btLook('over',h);const A=vfE(h);SFX.boom();shake(8+8*s);flash('#fff0c8',.3);const F=btFoes(),L=btFront().length?btFront():F;for(const q of L){const B=vfE(q);vfOrb([A[0]+8,A[1],20],[B[0],B[1],14],{c:VFC.gold,c2:VFC.ember,dur:.16,r:7+6*s,pop:1})}await btWait(.16);hitstop(.1+.1*s);L.forEach((q,i)=>{btHit(h,q,btMu(this,s),this.tag,{delay:i*.05,splash:i>0,brk:s>=.7?2:1});btBoomAt(...vfE(q),VFC.gold,VFC.dust,30+24*s);if(!q.dead)q.nt+=15+30*s});await btWait(.7)}},
  gnome:{n:'Borrowed Minute',ic:'⏱',g:'marks',to:'all',tag:'arcane',lo:.7,hi:1.7,d:'Hurts all of them, and sends every one of them further down the line.',each(h,i,q){const[x,y]=vfE(h);vfFx(.4,k=>vfHoop(x,y,22,10+26*k,2.6*(1-k)+.3,q===2?VFC.gold:VFC.cold,1-k))},async go(h,m,s){btLook('high',null);await btWait(.4);SFX.undo?SFX.undo():SFX.tick();flash('#9fd0ff',.5);shake(6);const[x,y]=vfT(16,15);for(let i=0;i<4;i++)vfFx(.8,k=>vfRing(x,y,.5,(230-i*30)*(1-vfEo3(k))+6,7*(1-k)+.5,[150,210,255],k),{delay:i*.05});btFoes().forEach((q,i)=>{btHit(h,q,btMu(this,s),this.tag,{delay:i*.05,splash:i>0,brk:1});if(!q.dead){q.nt+=20+50*s;ftext(wx(q),wy(q)-26,'LATER','#bcd8ff',1,.9)}});await btWait(.8)}},
  firbolg:{n:'Deep Roots',ic:'🌿',g:'ways',to:'all',tag:'nature',lo:.7,hi:1.7,d:'The floor takes hold of every one of them.',async go(h,m,s){btLook('wide',null);SFX.slam();shake(8);await btWait(.15);btFoes().forEach((q,i)=>{const[x,y]=vfE(q);vfSpray('chip',vfN(16),x,y,4,{v0:20,v:90,up0:90,up:220,g:420,l0:.5,l:.9,c:[[110,150,70],[150,120,70]],s0:2,s:4,bn:.3});vfDust(x,y,8,50,[90,130,60]);btHit(h,q,btMu(this,s),this.tag,{delay:i*.05,splash:i>0,brk:1});if(!q.dead&&s>=.4){q.root=Math.max(q.root||0,1);ftext(wx(q),wy(q)-24,'HELD','#9aff6a',.9)}});await btWait(.8)}}};
 // so that the sights and the guess over their heads can read it like any other order
@@ -19689,6 +19694,75 @@ function tshDraw(){const[a,b]=tshBand();if(!GX.on)return tshPen(a,b);const w=cw,
 {const f=tiltShift;tiltShift=function(){if(tiltOn&&BTL.st&&btHere()&&C3.active){tshDraw();tshHaze()}else{TSH.a=null;f()}}}
 // the breath of haze at the far edge, as everywhere else outdoors
 function tshHaze(){if(cur.indoor||cur.dark)return;const am=ambient();if(am<=.6)return;const g=ctx.createLinearGradient(0,0,0,ch*.4);g.addColorStop(0,'rgba(220,230,255,'+(.1*(am-.6)/.4).toFixed(3)+')');g.addColorStop(1,'rgba(220,230,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch*.4)}
+
+// ================= the new battles: what each power and each trait is for, now that there are two lines =================
+// Written after going through all 28 powers and 20 traits one by one (tools/check/bt_kit.js says what each does, from either line).
+//  1 No two powers do the same thing. Whole front: Whirlwind (and they come round later), Bloody Cleave (and it feeds him). One line, either one: Volley. A burst: Bomb. One behind another: Ground Slam, Piercing Arrow.
+//  2 A power that moves, moves him. A charge ends in front. A vault ends at the back. A bear stands in front.
+//  3 Whatever says where a power lands is a picture, not words: two rows of three, theirs as they stand (btDots).
+//  4 No number stays small for ever: what does not come from his attack grows with his level (btGrow).
+const btGrow=(n,per)=>Math.round(n+Math.max(0,((leader()||P).lv||1)-1)*per);
+// the one who takes what is meant for the others: a guarding Warrior, or a bear, and only from in front
+const btCover=()=>alive().find(h=>h.bt&&(h.bt.guard&&h.job==='fighter'||h.bear>0)&&(h.bt.r===0||!btHFront().length));
+// ---------- smoke goes where he goes ----------
+function btVeils(){if(!BTL.st)return;for(const r of smoke)r.fill(0);for(const h of alive())if(h.bt&&(BTL.st.smoke>0||h.bt.veil>0))smoke[Math.round(h.bt.hy)][Math.round(h.bt.hx)]=9;
+ // what hurts him asks the square he is counted on
+ for(const h of alive())if(h.bt&&Math.hypot(h.bt.x-h.bt.hx,h.bt.y-h.bt.hy)<.2){h.x=Math.round(h.bt.hx);h.y=Math.round(h.bt.hy)}}
+{const f=hurtP;hurtP=function(d,m,o){if(!BTL.st||!P.bt)return f.apply(this,arguments);const w=BTL.rng,x=P.x,y=P.y;BTL.rng=!!(o&&o.ranged);P.x=Math.round(P.bt.hx);P.y=Math.round(P.bt.hy);try{return f.apply(this,arguments)}finally{BTL.rng=w;P.x=x;P.y=y}}}
+// ---------- the hedge ----------
+function btHedge(){const n=BTL.st.hedge;[15,14,16,13,17].forEach((y,i)=>{thorn[y][14]=i<(n?n+1:0)?99:0})}
+// ---------- what he does when something hurts him: once a turn ----------
+// Counter answers a blade (a King's as well). Return Fire answers whatever came from far off. Smoke Reflex hides him until his next turn is done.
+{const f=jobReact;jobReact=function(h,m){if(!BTL.st)return f(h,m);if(!h||h.cid||!h.ps||!h.ps.reaction||!h.bt||!m||m.dead||m.obj||h.down)return;if(h.rxT!=null&&clock-h.rxT<100&&clock>=h.rxT)return;const r=h.ps.reaction,say=(t,c,e)=>ftext(wx(e||h),wy(e||h)-30,t,c,.9);
+ if(r==='counter'){if(BTL.rng)return;h.rxT=clock;say('COUNTER','#ffd23a');later(.1,()=>swing(h,1,0,.2,5));withP(h,()=>strike(m,.8,'slash',{delay:.15}))}
+ else if(r==='returnfire'){if(!BTL.rng)return;h.rxT=clock;say('RETURN FIRE','#ffd23a');const A=vfE(h),B=vfE(m);later(.08,()=>{SFX.shoot();vfShaft([A[0]+7,A[1],19],[B[0],B[1],15],{c:[232,216,176],big:1,dur:.13})});withP(h,()=>strike(m,.8,'pierce',{delay:.2}))}
+ else if(r==='smokereflex'){if(h.bt.veil>0)return;h.rxT=clock;h.bt.veil=2;say('SMOKE','#c8c8d0');later(.1,()=>{SFX.whiff&&SFX.whiff();vfx.smoke(h.x,h.y)});btVeils()}
+ else if(r==='hexback'){if(m.hex)return;h.rxT=clock;m.hex=1;say('HEXED','#c070ff',m);ring(wx(m),wy(m),'#c070ff',22,2)}}}
+// ---------- what is always with him ----------
+// an Archer standing at the back has the time to aim; what feeds him feeds him more as he grows
+{const f=strike;strike=function(){if(!BTL.st||!P.bt)return f.apply(this,arguments);const h=P,c=h.crit,v=h.vamp;if(h.job==='ranger'&&!h.cid&&h.bt.r===1)h.crit=c+.1;if(v)h.vamp=Math.max(v,Math.round(h.max*.03));try{return f.apply(this,arguments)}finally{h.crit=c;if(v)h.vamp=v}}}
+// rage and claws were a flat three; they stay worth a third of what he has
+{const f=calcDmg;calcDmg=function(m,b,tag){if(BTL.st&&P.bt&&(P.rage>0||P.bear>0)){const n=(P.rage>0?1:0)+(P.bear>0?1:0),w=Math.max(3,P.atk*.35);b*=(P.atk+n*w)/(P.atk+n*3)}return f(m,b,tag)}}
+// what they are born with. Riposte: a great blow that did not find the Warrior leaves him an opening, and his next one is critical
+function btRiposte(h){if(h.job!=='fighter'||h.cid||h.riposte)return;h.riposte=1;later(.35,()=>{if(!BTL.st||h.down)return;ftext(wx(h),wy(h)-44,'RIPOSTE','#ffd23a',1.05,1.1);SFX.sel()})}
+// Overgrowth: while something is caught in what he grew, it feeds him
+function btRooted(h){if(h.hid!=='firbolg'||h.hp>=h.max)return;if(BTL.st.hedge>0||btFoes().some(m=>m.root>0))withP(h,()=>heal(Math.max(2,Math.round(h.max*.05))))}
+// Far Sight: he saw them coming
+{const f=btStage;btStage=function(){const S=f.apply(this,arguments);S.face=Math.min(12,S.face+(party.some(h=>h.ps&&h.ps.movement==='farsight')?1:0)+(party.some(h=>h.gear&&h.gear.charm==='lantern')?1:0));return S}}
+// Steady Hands was Quick Hands again, only slower. It is about aim now: it gives back the time it used to save, once
+const btSteady=h=>{if(!h||h.cid||h._st)return;h._st=1;if(h.ps&&h.ps.support==='steady')h.abTime=+(h.abTime+.15).toFixed(3)};
+if(BTL.on){PASV.steady.mod={};const f=loadGame;loadGame=function(){const r=f.apply(this,arguments);if(r)for(const h of[...party,...(inv.bench||[])])btSteady(h);return r};const g=jobInit;jobInit=function(h){if(h&&!h.cid&&!h.ps)h._st=1;return g(h)}}
+// ---------- what it says about them, wherever he reads it ----------
+// where the fights are still the old ones, the old words are the right ones
+const BTPD={bulwark:'+1 defence and +6 health',counter:'Struck by a blade, he strikes back, for most of a blow',surefoot:'Nothing throws him out of the front, and blows that set him back do it half as much',breaker:'Crashes and slams hurt far more',
+ warmaster:'His plain blow also catches everyone beside it, for half. What he shoves comes round later still',keeneye:'+10% chance of a critical blow',returnfire:'Hurt from far off, he shoots back, for most of a blow',lightfoot:'Once a turn, stepping up or back takes no time',
+ steady:'What he looses lands as hard on those behind as on those in front',deadeye:'Critical blows hurt far more, and 1 blow in 5 lands twice',slippery:'+10% chance to dodge',smokereflex:'When he is hurt, smoke hides him until his next turn is done: half of it misses',
+ shadowfoot:'When he changes line, half of what comes at him misses until his next turn. +5% dodge',quickhands:'Powers take 20% less time',cutthroat:'Every hit feeds him a little, and +10% chance of a critical blow',attuned:'Powers are ready again 20% sooner',
+ hexback:'Whatever hurts him is hexed: it takes half as much again from everything',farsight:'His first turn comes sooner, and the clock starts an hour on',surge:'1 hit in 5 jumps on, as lightning, to two more',resonance:'3 times in 10 a power needs no rest'};
+const BTMAIN={ranger:'+10% critical chance at the back'};
+if(BTL.on){const two=(o,k,f)=>{const was=o[k];Object.defineProperty(o,k,{get:()=>btNew()?f(was):was,enumerable:true,configurable:true})};
+ for(const k in BTV)if(AB[k]){two(AB[k],'d',()=>BTV[k].d);if(BTV[k].cd)two(AB[k],'cd',()=>BTV[k].cd);if(BTV[k].t!=null)two(AB[k],'t',()=>BTV[k].t)}
+ for(const k in BTPD)two(PASV[k],'d',()=>BTPD[k]);for(const k in BTMAIN)two(JOBS[k].main,0,()=>BTMAIN[k]);
+ two(JOBS.fighter,'d',()=>'Stands in front. Shoves, slams and holds.');two(JOBS.ranger,'d',()=>'Stands behind. Reaches anyone.');two(JOBS.rogue,'d',()=>'Quick, hard to hit, and behind them before they know.');two(JOBS.tiefling,'d',()=>'Bolts, curses and stolen places.');
+ two(PTYPE.reaction,1,()=>'When he is hurt, once a turn');two(PTYPE.movement,1,()=>'How he holds his place, or changes it')}
+// what each of them is, in a fight like this one: [good, bad, the thing they are born with]
+const BTBORN={fighter:['Quick to learn: +20% experience','Potions heal 20% less','When a great blow fails to find him, his next one is critical.'],ranger:['Reaches anyone from the back','Thin-skinned','At the back he has time to aim: +10% chance of a critical blow.'],
+ rogue:['+12% dodge, and quick blades','Low health','Double to whatever is fresh, blind, held, stunned or reeling.'],dwarf:['+2 defence, and nothing throws him out of his place','Slow to come round','Every sixth one he fells, all his powers are ready again.'],tiefling:['Fire does nothing to her','Potions heal 30% less','Every one that falls heals 2.'],
+ orc:['Once a fight, a killing blow leaves him standing','No armour','The more he is hurt, the harder he hits.'],firbolg:['+8 health','Slow to come round','While something is caught in what he grew, it feeds him.'],gnome:['Powers are ready again 25% sooner','The lowest health of all','Every fourth thing he does takes no time at all.']};
+if(BTL.on)for(const h of HEROES){const b=BTBORN[h.id];if(!b)continue;['pro','con'].forEach((k,i)=>{const w=h[k];Object.defineProperty(h,k,{get:()=>btNew()?b[i]:w,enumerable:true,configurable:true})});if(b[2]){const w=h.pas[1];Object.defineProperty(h.pas,1,{get:()=>btNew()?b[2]:w,enumerable:true,configurable:true})}}
+// gear and things thrown, where the old words were about tiles
+if(BTL.on){const w=(o,k,t)=>{const was=o[k].d;Object.defineProperty(o[k],'d',{get:()=>btNew()?t:was,enumerable:true,configurable:true})};
+ w(GEAR,'lantern','The clock starts each fight an hour on. A wisp lives inside and chats at night.');w(GEAR,'mail','+2 defense. Heavy: he comes round a little later.');
+ for(const k of ['flask','blink','thunder'])w(STRAT,k,BTITEM[k].d);
+ const cd=s=>s.replace(/cooldowns tick (\d+)% faster/i,(m,n)=>(m[0]==='C'?'P':'p')+'owers are ready again '+n+'% sooner');for(const k in GEAR)if(/cooldowns tick/i.test(GEAR[k].d))w(GEAR,k,cd(GEAR[k].d));
+ for(const k in JOBS)for(const a of [JOBS[k].main,JOBS[k].mast])if(/cooldowns tick/i.test(a[0])){const was=a[0],t=cd(was);Object.defineProperty(a,0,{get:()=>btNew()?t:was,enumerable:true,configurable:true})}}
+// ---------- where it lands, as a picture ----------
+// Two rows of three, as they stand: the near one is their front. Gold lands. A ring could be chosen instead. A dark dot is out of reach.
+const BTDOT={one:[[0,1,0],[0,0,0]],front:[[1,1,1],[0,0,0]],col:[[0,1,0],[0,1,0]],plus:[[1,1,1],[0,1,0]],all:[[1,1,1],[1,1,1]],chain:[[1,1,0],[0,0,1]]};
+function btDots(V,h){const D=V&&BTDOT[V.to];if(!D)return'';const near=V.to==='col'&&V.near?0:h?btNear(h,V):V.near,far=!near&&(V.to==='one'||V.to==='front');let o='';
+ for(const r of[0,1])for(const c of[0,1,2]){const x=4+r*8,y=4+c*7,on=D[r][c],alt=far&&D[0][c]&&r===1;o+=on?'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#ffd877" stroke="#3a1c08" stroke-width=".8"/>':alt?'<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="none" stroke="#ffd877" stroke-width="1.3"/>':'<circle cx="'+x+'" cy="'+y+'" r="1.7" fill="#6a5a78"/>'}
+ return'<svg class="bd" viewBox="0 0 16 22" aria-hidden="true">'+o+'</svg>'}
+{const st=document.createElement('style');st.textContent='.bd{width:16px;height:22px;flex:none;display:inline-block;vertical-align:middle}#btM .c{gap:7px;padding-right:5px}#btM .c .bd{margin-left:auto}#btM .c .cn{min-width:0}#btM .c.no .bd{opacity:.35}.abd .i{width:40px;flex:none}@media(max-width:600px){#panel h3{width:auto}#panel h3 small{display:block}#panel h3::after{width:100%}}';document.head.appendChild(st)}
 
 // ================= input: keyboard, mouse and touch all drive the same turn =================
 for(const k in AB)AB[k].id=k;

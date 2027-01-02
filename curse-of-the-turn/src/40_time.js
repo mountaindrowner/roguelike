@@ -128,7 +128,7 @@ function pull(e,tx,ty){if(!pushable(e))return false;for(let g=0;g<10;g++){const 
 function slide(dx,dy){for(let g=0;g<14;g++){if(ter[P.y][P.x]!=='ice'||P.hazard)return;const nx=P.x+dx,ny=P.y+dy;if(solid(nx,ny)||entAt(nx,ny))return;P.x=nx;P.y=ny;slid(P);enterTile(P);if(state!=='play'||P.down)return}}
 
 // ================= damage =================
-const terDef=(x,y)=>ter[y][x]==='grass'||ter[y][x]==='rubble'?1:0;
+const terDef=(x,y)=>BTL.st?0:ter[y][x]==='grass'||ter[y][x]==='rubble'?1:0;
 const atkNow=()=>P.atk+P.buffAtk+P.fury*P.combo+(P.rage>0?3:0)+(P.bear>0?3:0)+(H.id==='orc'?Math.floor((1-P.hp/P.max)*5):0);
 function alone(m){return !mons.some(o=>o!==m&&!o.dead&&!o.obj&&cheb(o.x,o.y,m.x,m.y)<=1)}
 function assassin(m){return H.id==='rogue'&&!m.obj&&(!m.awake||m.stun>0||m.root>0||m.blind>0||smoke[m.y][m.x]>0||m.frozen>0||alone(m))}

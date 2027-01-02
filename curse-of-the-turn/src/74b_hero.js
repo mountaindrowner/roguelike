@@ -20,7 +20,7 @@ const myJob=h=>(h&&(h.job||h.startJob))||'fighter';
 const HDC={};
 function hdOf(h){if(!isMe(h))return HD(h.hid);const j=JOBS[myJob(h)]?myJob(h):'fighter';if(HDC[j])return HDC[j];
   const b=HD(j)||HD('fighter'),J=JOBS[j];
-  return HDC[j]={id:j,race:'Human',cls:J.n,spr:JOB_LOOK[j],...HERO_BASE,pas:b.pas,ab:J.ab,pro:'As main job: '+J.main[0],con:JOB_CON[j]||null}}
+  return HDC[j]={id:j,race:'Human',cls:J.n,spr:JOB_LOOK[j],...HERO_BASE,pas:b.pas,ab:J.ab,get pro(){return'As main job: '+J.main[0]},get con(){return btNew()?null:JOB_CON[j]||null}}}
 const hsprOf=h=>(HSPR[hdOf(h).spr]||HSPR.fighter)[0];
 // gear limits
 function gearOk(h,id){const g=GEAR[id];if(!g||!isMe(h)||g.slot==='charm')return true;const G=JOB_GEAR[myJob(h)]||JOB_GEAR.fighter;
