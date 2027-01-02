@@ -7,13 +7,13 @@
 const PTH={on:false,t:0,sel:-1,built:false,a:[0,0,0,0],w:[0,0,0,0],atk:[-9,-9,-9,-9],idle:[0,0,0,0],hover:-1,parts:[],go:0,cam:0,drag:0,hand:0,hv:0};
 // what the glass is made of: field, rays, border, the light it throws; and the few words each path needs
 const PTHJ={
-  fighter:{fld:[[168,26,38],[204,46,42],[138,18,46]],ray:[[246,176,58],[255,214,104],[226,128,38]],brd:[[44,78,168],[246,186,64]],lit:[255,128,72],mark:'⚔',
+  fighter:{fld:[[168,26,38],[204,46,42],[138,18,46]],ray:[[246,176,58],[255,214,104],[226,128,38]],brd:[[44,78,168],[246,186,64]],lit:[255,128,72],mark:embCh('counter'),
     ab:{bash:'Shove a foe two tiles. A wall makes it worse.',whirl:'Hits all eight tiles around you, and throws them back.',charge:'Rush five tiles into the first foe.'},pas:'When a slow blow misses you, your next hit is a crit.',arm:'any armour'},
-  ranger:{fld:[[18,112,66],[38,148,76],[12,86,72]],ray:[[162,214,92],[214,232,124],[108,180,84]],brd:[[232,160,54],[30,120,130]],lit:[140,238,128],mark:'🎯',
+  ranger:{fld:[[18,112,66],[38,148,76],[12,86,72]],ray:[[162,214,92],[214,232,124],[108,180,84]],brd:[[232,160,54],[30,120,130]],lit:[140,238,128],mark:embCh('keeneye'),
     ab:{shoot:'One slow, careful arrow. Seven tiles.',pierce:'Goes through everything in the line.',vault:'Leap over anything. Leave a snare behind.'},pas:'Stand still, and your arrows hit harder.',arm:'light or medium armour'},
-  rogue:{fld:[[80,38,138],[112,58,176],[58,26,108]],ray:[[176,120,228],[214,170,248],[136,84,200]],brd:[[206,58,116],[84,74,188]],lit:[198,134,255],mark:'🩸',
+  rogue:{fld:[[80,38,138],[112,58,176],[58,26,108]],ray:[[176,120,228],[214,170,248],[136,84,200]],brd:[[206,58,116],[84,74,188]],lit:[198,134,255],mark:embCh('cutthroat'),
     ab:{step:'Vanish. Appear behind them. Stab.',smoke:'Nobody outside the smoke can see you in it.',caltrops:'Five tiles nobody wants to walk on.'},pas:'Double damage to the stunned, the blind and the alone.',arm:'light armour'},
-  tiefling:{fld:[[22,58,158],[36,92,204],[18,40,124]],ray:[[92,200,244],[164,232,255],[58,146,228]],brd:[[240,186,72],[118,58,182]],lit:[112,182,255],mark:'✨',
+  tiefling:{fld:[[22,58,158],[36,92,204],[18,40,124]],ray:[[92,200,244],[164,232,255],[58,146,228]],brd:[[240,186,72],[118,58,182]],lit:[112,182,255],mark:embCh('farsight'),
     ab:{blast:'A bolt that knocks them back.',hex:'A cursed foe takes half as much again, from everything.',swap:'Trade places with anything. It arrives burning.'},pas:'Every kill heals you a little.',arm:'robes or light armour'}};
 const PTHN=['Wren','Tamsin','Rook','Ash','Briar','Sable','Fen','Corin'];
 const pthMix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),pthCv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
@@ -240,7 +240,7 @@ body:has(#create.on) :is(#cv,#gv,#intro,#hdfx){display:none!important}
 .pa{display:grid;grid-template-columns:repeat(4,clamp(66px,11vh,150px));gap:clamp(6px,.8vw,20px)}
 .pab{position:relative;font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent}
 .pab .i{display:grid;place-items:center;width:clamp(44px,7.4vh,104px);aspect-ratio:1;background:radial-gradient(circle at 50% 38%,#2c2142,#0c0814 72%);border:2px solid #c8943e;outline:1px solid #2a1808;box-shadow:inset 0 0 0 2px #1a0e08,inset 0 0 0 3px #6a4818,0 3px 0 #1a0e06;transition:transform .14s,box-shadow .2s}
-.pab .i .ico{--s:32px;transform:scale(var(--k,1));vertical-align:middle}.pab.ps .i{border-radius:50%}
+.pab .i:has(.emb){background:none;border:0;outline:0;box-shadow:none}.pab .i .emb{width:100%;height:100%;filter:drop-shadow(0 3px 0 #0a0508)}.pab .i .ico{--s:32px;transform:scale(var(--k,1));vertical-align:middle}.pab.ps .i{border-radius:50%}
 .pab small{font:600 clamp(11px,1.6vh,22px)/1.15 var(--sans);text-align:center;color:#d8c8a8;height:2.3em}
 .pab:hover .i,.pab.on .i,.pab:focus-visible .i{transform:translateY(-3px);border-color:#ffe09a;box-shadow:inset 0 0 0 2px #1a0e08,inset 0 0 0 3px #a87828,0 0 16px var(--pc),0 5px 0 #1a0e06}.pab:focus{outline:none}.pab.on small{color:#ffe9b0}
 .pg{display:flex;flex-direction:column;gap:9px}.pg label{display:flex;align-items:center;gap:10px;font:600 clamp(14px,2vh,26px) var(--serif);color:#e8c47a;letter-spacing:.05em}

@@ -1,0 +1,2 @@
+// every emblem on one sheet: node emb.js
+require('./H.js').run('emb',async h=>{await h.ev(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1a1022;display:flex;flex-wrap:wrap;gap:8px;padding:14px;align-content:flex-start;font:10px sans-serif;color:#cbb';d.innerHTML=EMBK.map(k=>'<div style="width:74px;text-align:center"><img src="'+embUrl(k)+'" style="width:64px;height:64px;image-rendering:pixelated"><br>'+k+'</div>').join('');document.body.appendChild(d)});await h.sleep(300);await h.shot('sheet')},{max:40000});

@@ -1,0 +1,1 @@
+require('./H.js').run('embj',async h=>{await h.ev(()=>{BTL.on=true});await h.start('','town');await h.say([]);await h.ev(()=>{dlg&&closeDlg();openPage?openPage('jobs'):0});await h.sleep(900);await h.shot('jobs')},{max:40000});

@@ -113,7 +113,7 @@ function cartRout(){combat=false;CSC.fight=null;$('order').style.display='none';
 // the line of turns at the top, for this fight: portraits slide to their new places
 function cartOrder(e){const F=CSC.fight,sig='c'+F.ord.map(o=>o.k+o.id+(o.hot||'')).join('|');if(e.dataset.sig===sig)return;const was={};e.querySelectorAll('canvas').forEach(c=>was[c.dataset.t]=c.getBoundingClientRect().left);e.dataset.sig=sig;
   e.innerHTML='<small>NEXT</small>'+F.ord.map((o,i)=>'<canvas width="26" height="26" data-t="'+o.id+'" class="'+(o.k==='thief'?'m':'h')+(i===0?' now':'')+'"></canvas>').join('');
-  e.querySelectorAll('canvas').forEach((c,i)=>{const o=F.ord[i],img=o.k==='you'?hsprOf(P):npcSpeak(o.k).img();drawPortrait(c,img,o.k==='thief'?'#a22':o.k==='girl'?'#c84':null);
+  e.querySelectorAll('canvas').forEach((c,i)=>{const o=F.ord[i],img=o.k==='you'?fcHead(P):npcSpeak(o.k).img();drawPortrait(c,img,o.k==='thief'?'#a22':o.k==='girl'?'#c84':null);
     if(!c.animate)return;const w=was[c.dataset.t],x=c.getBoundingClientRect().left;if(w!=null&&Math.abs(w-x)>2)c.animate([{transform:'translateX('+(w-x)+'px) scale(1.15)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
     if(o.hot){c.animate([{filter:'brightness(3)'},{filter:'none'}],{duration:700});o.hot=0;e.dataset.sig='c'+F.ord.map(o=>o.k+o.id+(o.hot||'')).join('|')}})}
 

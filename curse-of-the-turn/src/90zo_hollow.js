@@ -304,7 +304,7 @@ C6.ov.push(()=>{if(!cur||cur.id!=='hollow'||!HLW.on||CSC.black>.97)return;const 
   if(HLW.st===0){const x=TX(9)+17,y=FY(19),s=w2s(x,y),z=C3.active?c3S(y):SC;ctx.save();ctx.globalCompositeOperation='lighter';if(t>5&&t<8.2){const a=Math.max(0,Math.sin(T*5))*v;ctx.globalAlpha=a*.6;const im=glowOf('235,214,150');ctx.drawImage(im,s[0]-z*9,s[1]-z*6,z*18,z*12);ctx.fillStyle='#f4ecc8';ctx.fillRect(s[0]-z*3*a,s[1]-z*.5,z*6*a,z);ctx.fillRect(s[0]-z*.5,s[1]-z*3*a,z,z*6*a)}
     const q=T-(HLW.plip||-9);if(q<1.3){ctx.strokeStyle='#d8f4e8';ctx.lineWidth=z*.8;for(const d of[0,.22]){const k=(q-d)/1.05;if(k<0||k>1)continue;ctx.globalAlpha=(1-k)*.8*v;ctx.beginPath();ctx.ellipse(s[0],s[1],z*(3+k*20),z*(1.5+k*9),0,0,6.283);ctx.stroke()}}ctx.restore()}
   const f1=hlwIt('f1'),f2=hlwIt('f2'),cr=hlwIt('crown');if(f2)D(HLWA.f2,...f2);if(f1)D(HLWA.f1,...f1);const wear=cr&&HLW.off==null;if(cr)D(wear?HLWHALF[0]:HLWA.crown,...cr);
-  if(!(t>7.5&&t<8.2&&HLW.st===0)&&!(HLW.st===2&&HLW.w>2.5&&HLW.w<3.2))D(TOCK2[(T%4.2)<.14?1:0],HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6,0);if(wear)D(HLWHALF[1],...cr)});
+  if(!(t>7.5&&t<8.2&&HLW.st===0)&&!(HLW.st===2&&HLW.w>2.5&&HLW.w<3.2))D(inchNow(),HLW.in[0],HLW.in[1],HLW.in[2]+Math.sin(T*2.4)*1.6,0);if(wear)D(HLWHALF[1],...cr)});
 C6.fr.push(hlwFrame);
 // the name of the place has the screen to itself for a moment
 {const f=drawGoal;drawGoal=function(){if(HLW.quiet>T)return;f()}}
