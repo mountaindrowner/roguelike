@@ -298,7 +298,7 @@ The same five chapters, played again under the new fights (`sh chap.sh`).
 
 ## The new fights, C06 and C07 (2 Jan 2027)
 
-Run: `chap67.sh`, `chap.sh`, `bt_north.js`, `bt_act.js` with `NORTH=10`, `bt_gear.js`. Chapters 6 and 7 were also run under the old rules, which the public page still uses.
+Run: `chap67.sh`, `chap.sh`, `bt_north.js`, `bt_act.js` with `NORTH=10`, `bt_gear.js`. Under the old rules, which the public page still uses: the road into Rimehollow, the Bell Prior (two parts), the reeds and the stalker.
 
 | Found | Fixed |
 |---|---|
