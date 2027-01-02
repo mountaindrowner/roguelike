@@ -295,3 +295,18 @@ The same five chapters, played again under the new fights (`sh chap.sh`).
 - **Played:** all of C01 by real keys; every other way through C01 to C05; each marked place used in a real fight; old saves; desktop, an upright phone, the fast pen, noon and night.
 - **Not done:** real phones; one unbroken save from the waking to Frostbell.
 - **Known and left:** from C06 on the fights are still the old ones.
+
+## The new fights, C06 and C07 (2 Jan 2027)
+
+Run: `chap67.sh`, `chap.sh`, `bt_north.js`, `bt_act.js` with `NORTH=10`, `bt_gear.js`. Chapters 6 and 7 were also run under the old rules, which the public page still uses.
+
+| Found | Fixed |
+|---|---|
+| Told to use a thing, he sometimes never set off: he picked the nearest square beside it, even one behind a wall. True everywhere in the game. | He picks the nearest one he can walk to. |
+| Only part of a wolf pack joined a fight. | The whole pack comes. |
+| "Fight again" did nothing after losing to the stalker. | It starts again. |
+| The stalker took the open bonus twice, and could lose most of its health to one blow. | Once; its strength measured again. |
+| The roof and a chimney hid him when the boat was nosed in. | The roof lies under everybody, and the boat backs out before it crosses. |
+| The bell corner was too bright. | Lamps lowered. It is still the brightest place in the room. |
+
+The checks with the graphics path on are too slow without a graphics card for some older scripts' time limits, so `chap.sh` uses the plain pen.
