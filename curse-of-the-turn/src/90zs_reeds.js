@@ -85,7 +85,7 @@ MD.rstalker={n:'A Reed Stalker',hp:64,atk:9,def:1,xp:42,spd:100,boss:1,lv:9,col:
 PX_HIT.stalker={se:4,ne:4};
 const rcOnce=(k,f)=>{if(!RC.said[k]){RC.said[k]=1;f()}};
 function rcRise(){if(RC.on||flags.stalk||!rcOn())return;RC.on=1;cutscene='c6';travel=null;autoSave();C6.cam=[50,14];RC.top={t:0};tone(70,1.6,'sawtooth',.05,52);
- story([['narr','Something steps off the bell tower. It makes no splash at all.',()=>{RC.top.go=1;later(1.1,()=>{shake(3);noiseF(.8,.14,'lowpass',420,.6);ring(TX(53),FY(12),'#c8f0e0',46,2)})}],['sella','Stalker. Don\'t let it get behind us.']],()=>{cutscene=null;C6.cam=null;RC.top=null;undoSnap=null;const m=spawn('rstalker',53,12,false,{unique:1,temp:1,aggro:30});m.awake=true;m.nt=clock+120;m.pots={};m.hook=0;m.side=0;m.under=0;if(!combat)startCombat();bigText('THE REED STALKER','#d8d48a','It wades where the boats go');shake(4);fov();hud()})}
+ story([['narr','Something steps off the bell tower. It makes no splash at all.',()=>{RC.top.go=1;later(1.1,()=>{shake(3);noiseF(.8,.14,'lowpass',420,.6);ring(TX(53),FY(12),'#c8f0e0',46,2)})}],['sella','Stalker. Don\'t let it get behind us.']],()=>{cutscene=null;C6.cam=null;RC.top=null;undoSnap=null;if(btNew())return rfGo();const m=spawn('rstalker',53,12,false,{unique:1,temp:1,aggro:30});m.awake=true;m.nt=clock+120;m.pots={};m.hook=0;m.side=0;m.under=0;if(!combat)startCombat();bigText('THE REED STALKER','#d8d48a','It wades where the boats go');shake(4);fov();hud()})}
 function rcSide(m){const o=D4.map(([dx,dy])=>[P.x+dx,P.y+dy]).filter(([x,y])=>!solid(x,y)&&!entAt(x,y)).sort((a,b)=>manh(...a,m.x,m.y)-manh(...b,m.x,m.y));return o[0]||null}
 function rcAi(m,adj){const d=manh(m.x,m.y,P.x,P.y),w=rcWedge(P.x,P.y);
  if(m.under){m.under=0;// it comes up again astern
@@ -117,7 +117,7 @@ C6.fr.push(dt=>{if(!cur||cur.id!=='reedcuts'||!P||!RC.b)return;const p=RC.b;P._s
  if(RC.on&&!RC.top&&!rcM()&&!combat){rcWon();return}
  if(combat)return;RC.still+=dt;for(const[i,f]of RCFORK.entries())if(Math.abs(P.x-f[0])+Math.abs(P.y-f[1])<3&&!RC.said['f'+i]){RC.said['f'+i]=1;if(RC.moss)rcStop();else if(RC.tin)tockTip('That lamp isn\'t smoking.',3.6)}
  // Sella says it at the first fork; if he only looks, she stops the boat herself
- if(!flags.stalk&&P.x>36&&P.y<23&&!RC.on)return rcRise();
+ if(RC.off&&P.x<=36)RC.off=0;if(!flags.stalk&&P.x>36&&P.y<23&&!RC.on&&!RC.off)return rcRise();
  for(let i=0;i<3;i++){const[x,y]=RCFORK[i];if(cheb(P.x,P.y,x,y)<=2&&!RC.said['f'+i]){RC.said['f'+i]=1;cartBark('sella',['Two greens and a white. That\'s "Come in." I taught her that one. Stop rowing.','There\'s another. Prettier than the last.','She\'s used the good glass. Don\'t.'][i],4.4)}}
  if(RC.still>14&&!RC.v){rcStop();rcOnce('own',()=>later(.4,()=>cartBark('sella','Hold still. Look at the water.',4)))}
  for(let i=0;i<3;i++){const[x,y]=RCEND[i];if(cheb(P.x,P.y,x,y)<=2&&!RC.said['e'+i]){RC.said['e'+i]=1;cartBark('sella',['A jam jar. She\'s kept my jam jar.','Nothing. It\'s only a light on a stick.','That\'s the wrong way round. I always did it the wrong way round.'][i],4.6)}}});

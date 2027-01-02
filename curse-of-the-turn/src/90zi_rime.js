@@ -25,7 +25,7 @@ ktMore({
  // a door left standing open, and what has blown up against the outside of it since
  rhleaf:{n:'An open door',g:'The north',vs:1,f(M,{x,z}){const c=z-9,a=1.15,ex=x-13-Math.cos(a)*10,ez=c+Math.sin(a)*24;for(const[o,s]of[[0,1],[1.8,-1]])p3Q(M,'rh_leaf',[x-13+o,1,c-1],[ex+o,1,ez],[ex+o,47,ez],[x-13+o,47,c-1],{ref:[x-13-s*-20,20,c]});kbx(M,'c6_snow',ex+1,c+12,2.4,20,46.6,48.4);c6Dome(M,'c6_snow',x-24,c+12,12,14,20);c6Dome(M,'c6_snow',x-30,c+20,11,9,9)}},
  rhgate:{n:'The town gate',g:'The north',big:1,f(M,{x,z}){const c=z-10;for(const s of[-1,1]){const X=x+s*52;b3Box(M,'stone',X-9,X+9,0,14,c-8,c+8,{top:'stone'});kbx(M,'plaster',X,c,14,12,14,58);for(const a of[-1,1])for(const b of[-1,1])kbx(M,'wood',X+a*6.4,c+b*5.4,2.4,2.4,14,58);for(const h of[14,34,56])kbx(M,'wood',X,c,16,13.6,h,h+2.6);p3Beam(M,'wood',[X-6,17,c+6.6],[X+6,34,c+6.6],1.8);p3Beam(M,'wood',[X+6,37,c+6.6],[X-6,56,c+6.6],1.8);
-     p3Tip(M,'k_slate',X,c,14,58.5,78);kbx(M,'c6_snow',X,c,3,3,77,80)}
+     p3Tip(M,'slate',X,c,14,58.5,78);kbx(M,'c6_snow',X,c,3,3,77,80)}
    kbx(M,'wood',x,c,92,5,58,63);kbx(M,'wood',x,c,92,4,48,51);for(let i=0;i<7;i++)p3Beam(M,'wood',[x-42+i*13,50,c],[x-36+i*13,59,c],1.6);kbx(M,'c6_snow',x,c,92,6,63,65.6);
    kbx(M,'woodL',x,c+3,44,1.6,50,61);p3Q(M,'rh_sign',[x-21,50.6,c+4],[x+21,50.6,c+4],[x+21,60.4,c+4],[x-21,60.4,c+4],{ref:[x,55,c-10],ol:false,sh:1.7})}},
  // v: 0 lying against the wall as it was left · 1 turned up on its edge, its runners to the lantern

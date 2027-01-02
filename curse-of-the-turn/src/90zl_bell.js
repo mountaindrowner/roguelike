@@ -130,7 +130,7 @@ function fbMonkAi(m,adj){if(!FB.on)return true;let b=-1,bd=99;FB.sh.forEach((v,i
 // a blow or a shove stays a hand; the minute will not let the Prior be killed in it
 {const f=hurtMon;hurtMon=function(m,d,crit,delay,o){if(m&&m.k==='bprior'&&!m.dead){if(m.knee>0){ftext(wx(m),wy(m)-30,'he is down','#bbb',.7,.7);return}
    if(m.cut&&d>0){m.cut=0;later(.1,()=>ftext(wx(m),wy(m)-40,'STAYED','#9aff9a',1,1))}
-   if(m.hp-d<=0){const k=m.hp-1;if(k>0)f(m,k,crit,delay,o);m.hp=1;m.knee=5;m.tele=null;SFX.crash&&SFX.crash();shake(7);hitstop&&hitstop(.18);burst(wx(m),wy(m)-10,'#d8d0f0',24,120,90,2,.8);ftext(wx(m),wy(m)-36,'ON HIS KNEES','#ffd23a',1.2,1.4);fbOnce('knee',()=>later(.8,()=>tockTip('He\'ll be up again in five turns. The minute sees to that. Go to her.',6.5)));return}}
+   if(m.hp-d<=0){const k=m.hp-1;if(k>0)f(m,k,crit,delay,o);m.hp=1;m.knee=5;m.tele=null;SFX.crash&&SFX.crash();shake(7);hitstop&&hitstop(.18);burst(wx(m),wy(m)-10,'#d8d0f0',24,120,90,2,.8);ftext(wx(m),wy(m)-36,'ON HIS KNEES','#ffd23a',1.2,1.4);fbOnce('knee',()=>later(.8,()=>tockTip('He\'ll be up again in '+(BTL.st?'three':'five')+' turns. The minute sees to that. Go to her.',6.5)));return}}
   else if(m&&m.k==='stmonk'&&m.bar&&d>0){m.bar=0;later(.1,()=>ftext(wx(m),wy(m)-36,'STAYED','#9aff9a',1,1))}
   return f.apply(this,arguments)}}
 {const f=push;push=function(e){const x=e&&e.x,y=e&&e.y,r=f.apply(this,arguments);if(e&&(e.k==='bprior'||e.k==='stmonk')&&(e.x!==x||e.y!==y)){if(e.cut||e.bar)ftext(wx(e),wy(e)-40,'STAYED','#9aff9a',1,1);e.cut=0;e.bar=0}return r}}
@@ -206,7 +206,7 @@ C6.fr.push(dt=>{if(!fbOn()){return}
   if((FB.knock-=dt)<0){FB.knock=3.2+fr()*.6;fbKnock(.8)}
   if(!flags.noviceSeen){if(Math.hypot(P.x-12,(P.y-5))<3.4){flags.noviceSeen=1;cutscene='c6';travel=null;C6.cam=[12.5,5.5];story([['narr','A young woman in a novice\'s coat has worn a bright place in the floor with the toe of her shoe.'],['tock','Pulled tight, here. Listen for the pipe.']],()=>{cutscene=null;C6.cam=null;FB.arm=1.6;autoSave()})}return}
   if(FB.arm>0){FB.arm-=dt;if(FB.arm<=0)flags.bellOnce?fbAgain():fbMinute();return}
-  if(P.y<8&&Math.abs(P.x-12)<6)FB.arm=1.2});
+  if(FB.off){if(P.y>8)FB.off=0;return}if(P.y<8&&Math.abs(P.x-12)<6)FB.arm=1.2});
 // he has seen it before: straight to the aisle
 function fbAgain(){if(cutscene||FB.busy)return;cutscene='c6';FB.busy=1;travel=null;fbKnock(1.4);later(.5,()=>{if(!fbOn()){cutscene=null;return}fbTint(1);fbRope(1);fbPrior()})}
 // the minute has a colour, and its edges are not quite there

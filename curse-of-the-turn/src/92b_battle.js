@@ -239,7 +239,7 @@ function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o
  clock=clock||0;for(const h of alive())h.nt=clock+(o.first==='foe'?75:0)+Math.random()*18*(btPace(h));for(const m of btFoes()){m.nt=clock+(o.first==='hero'?95:o.first==='foe'?5:30)+Math.random()*60;btPlan(m)}
  setActor(alive()[0]);document.body.classList.add('btl');btShot({a:-150,p:34,w:560,d:520,at:[15,15],k:.55,s:2.6},1);if(BTL.ui)BTL.ui.open();return S}
 function btPut(m){m._mid=m.mid;m.mid=null;m.obj=0;m.awake=true;m.tele=null;m.open=0;m.wind=null;m.next=null;m.stun=m.root=m.frozen=m.blind=0;if(!m.xp)m.xp=2;m.bt.x=m.bt.hx;m.bt.y=m.bt.hy;m.x=m.rx=Math.round(m.bt.x);m.y=m.ry=Math.round(m.bt.y);m.lx=m.ly=0;turnTo(m,-1,0);if(!mons.includes(m))mons.push(m)}
-const btWon=()=>!btFoes().length&&!BTL.st.res.length;
+let btWon=()=>!btFoes().length&&!BTL.st.res.length;
 async function btFight(){const S=BTL.st;await btWait(.05);btLook('cmd',P,{s:2.4});const n=btFoes();btSay(S.first==='foe'?'AMBUSH':S.first==='hero'?'FROM BEHIND':S.boss?S.boss.n.toUpperCase():n.length>1?n.length+' OF THEM':n[0].n.toUpperCase(),S.first==='foe'?'#ff7a5a':'#ffe08a',S.first==='foe'?'They go first':S.first==='hero'?'You go first':S.boss?BTBOSS[S.boss.k]:null);
  if(S.boss){btShot({a:-40,p:8,w:210,d:230,at:[17,15],k:.72,s:2.4});await btWait(1.3);btLook('cmd',P,{s:3});await btWait(.6)}else await btWait(.95);
  return btLoop()}

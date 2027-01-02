@@ -3,11 +3,11 @@
 // Walk into one from behind and he goes first; let one catch his back and it does. Then the clock strikes, the picture breaks, and the fight is on (92b).
 const BTW={held:[],q:null,packs:{},map:null,calm:0,v:5.4,meet:0,still:0,rt:0,rate:80,round:.9};
 // places whose own fight is still the old kind. They keep the old rules, steps and all, until each is turned over
-const BTOLD=new Set(['rimehollow','wolfgate','frostbell','reedcuts','hhair','seam','anvil','bellows','heartfall']);
+const BTOLD=new Set(['hhair','seam','anvil','bellows','heartfall']);
 const btNew=()=>!!(BTL.on&&cur&&!BTOLD.has(cur.id));
 const btRoam=()=>!!(btNew()&&!(WND&&WND.over)&&!BTL.st&&state==='play'&&!btHere()&&!combat&&!CSC.fight);
 // rooms that run on his steps: one step is one beat, and standing still stops them
-const btStepRoom=()=>!!(cartOn()&&flags.tut<7||cur.sunk||cur.id==='grove'&&sgIn()||/^(hhrooms|anvilr|crpath|crslide)$/.test(cur.id));
+const btStepRoom=()=>!!(cartOn()&&flags.tut<7||cur.sunk||cur.id==='grove'&&sgIn()||/^(wolfgate|reedcuts|hhrooms|anvilr|crpath|crslide)$/.test(cur.id));
 const btGap=e=>e._g?Math.max(Math.abs(e.x-e._g[0]),Math.abs(e.y-e._g[1])):0;
 const btIsFoe=m=>m&&!m.dead&&!m.ally&&(!m.obj||m.k==='nest');
 // ---------- his feet ----------
@@ -32,8 +32,10 @@ addEventListener('keyup',e=>{BTW.mute=0;BTW.held=BTW.held.filter(h=>h[2]!==e.key
 const BTWALK={rat:[2.1,4.1],spitrat:[1.6,2.9],spider:[1.5,3.7],roach:[1.1,2.7],ratpiper:[1.2,2.3]};
 const btPackOf=m=>m.pack||(m._pk||(m._pk='solo'+m.x+'_'+m.y));
 function btPacks(){const G={};for(const m of mons)if(btIsFoe(m)){const k=btPackOf(m);(G[k]=G[k]||[]).push(m)}for(const k in G){const p=BTW.packs[k]||(BTW.packs[k]={mode:'roam',t:Math.random()*2,home:null});p.L=G[k];p.lead=G[k].find(m=>!m.obj&&!m.boss)||G[k][0];if(!p.home)p.home=[p.lead.x,p.lead.y]}for(const k in BTW.packs)if(!G[k])delete BTW.packs[k]}
-const btOpen=(x,y,m)=>inb(x,y)&&!solid(x,y)&&!mons.some(q=>q!==m&&!q.dead&&q.x===x&&q.y===y)&&!itemAt(x,y)&&!exits.some(e=>e.x===x&&e.y===y)&&!hazard(x,y)&&!npcAt(x,y);
-function btToward(m,tx,ty){const dx=Math.sign(tx-m.x),dy=Math.sign(ty-m.y),T_=Math.abs(tx-m.x)>=Math.abs(ty-m.y)?[[dx,0],[0,dy]]:[[0,dy],[dx,0]];for(const[a,b]of T_)if((a||b)&&(btOpen(m.x+a,m.y+b,m)||m.x+a===P.x&&m.y+b===P.y))return btWalk(m,a,b);return false}
+// wolves do not put a foot where the lantern reaches (90zi_rime.js)
+const btShyOf=(m,x,y)=>!!(m&&m.shy&&rhLit(x,y));
+const btOpen=(x,y,m)=>inb(x,y)&&!solid(x,y)&&!mons.some(q=>q!==m&&!q.dead&&q.x===x&&q.y===y)&&!itemAt(x,y)&&!exits.some(e=>e.x===x&&e.y===y)&&!hazard(x,y)&&!npcAt(x,y)&&!btShyOf(m,x,y);
+function btToward(m,tx,ty){const dx=Math.sign(tx-m.x),dy=Math.sign(ty-m.y),T_=Math.abs(tx-m.x)>=Math.abs(ty-m.y)?[[dx,0],[0,dy]]:[[0,dy],[dx,0]];for(const[a,b]of T_)if((a||b)&&(btOpen(m.x+a,m.y+b,m)||m.x+a===P.x&&m.y+b===P.y&&!btShyOf(m,P.x,P.y)))return btWalk(m,a,b);return false}
 function btWalk(m,a,b){m._d=[a,b];turnTo(m,a,b);if(m.x+a===P.x&&m.y+b===P.y){btMeet(m,'touch');return true}m.x+=a;m.y+=b;m.step^=1;return true}
 function btThink(k,p,dt){const L=p.lead;if(L.boss||L.obj){if(L.boss&&cur.wind&&cheb(L.x,L.y,P.x,P.y)<=4&&T>BTW.calm)btMeet(L,'step');return}p.t-=dt;const near=p.L.filter(m=>!m.obj).map(m=>[m,Math.hypot(m._g?m._g[0]-P.rx:m.x-P.x,m._g?m._g[1]-P.ry:m.y-P.y)]).sort((a,b)=>a[1]-b[1])[0];
  if(p.mode==='daze'){if(p.t<=0){p.mode='roam';p.t=.5}return}
@@ -55,13 +57,13 @@ C6.fr.push(dt=>{const on=btRoam();document.body.classList.toggle('btroam',on);if
   if(q&&!(h&&K&&K[0]===P.x&&K[1]===P.y&&K[2]===q[0]&&K[3]===q[1]&&(solid(P.x+q[0],P.y+q[1])||npcAt(P.x+q[0],P.y+q[1])||T<K[4]))){if(h){travel=null;if(pinned)hideInfo()}const x=P.x,y=P.y;act(...q);BTW.stuck=h&&P.x===x&&P.y===y?[x,y,q[0],q[1],T+.4]:null}}
  if(!canAct()&&!BTW.meet)BTW.held.length=0;if(cutscene&&!BTW.meet){for(const e of party.concat(mons))e._g=null;return}for(const h of party)btGlide(h,BTW.v,dt);
  if(live){for(const k in BTW.packs)btThink(k,BTW.packs[k],dt);if(travel&&travel.foe&&!travel.foe.dead&&T-(BTW.ht||0)>.4){BTW.ht=T;const m=travel.foe;btHunt(m)}}
- for(const m of mons){if(m.obj&&m.k!=='nest'||m.boss)continue;const s=BTWALK[m.k]||[1.5,3],p=BTW.packs[btPackOf(m)];if(!BTW.meet)btGlide(m,s[p&&p.mode==='chase'?1:0],dt);if(live&&!BTW.meet&&btIsFoe(m)&&T>BTW.calm&&m._g&&Math.hypot(m._g[0]-P.rx,m._g[1]-P.ry)<.86)btMeet(m,'touch')}});
+ for(const m of mons){if(m.obj&&m.k!=='nest'||m.boss)continue;const s=BTWALK[m.k]||[1.5,3],p=BTW.packs[btPackOf(m)];if(!BTW.meet)btGlide(m,s[p&&p.mode==='chase'?1:0],dt);if(live&&!BTW.meet&&btIsFoe(m)&&T>BTW.calm&&m._g&&Math.hypot(m._g[0]-P.rx,m._g[1]-P.ry)<.86&&!btShyOf(m,P.x,P.y))btMeet(m,'touch')}});
 {const st=document.createElement('style');st.textContent='body.btroam #abil,body.btroam #order{display:none!important}#btZ{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none;display:none}';document.head.appendChild(st)}
 
 // ---------- they meet ----------
 function btMeet(m,how,all){if(BTW.meet||!btRoam()||BTL.st)return;BTW.meet=1;BTW.held=[];BTW.q=null;travel=null;const k=btPackOf(m),p=BTW.packs[k]||{L:[m],mode:'roam'},see=p.mode==='chase'||p.mode==='see',to=[m.x-P.x,m.y-P.y],D=m._d||[0,0],E=P._d||[0,0];
  const first=m.boss||how==='rise'?null:how==='step'?(!see||D[0]*to[0]+D[1]*to[1]>0?'hero':null):E[0]*to[0]+E[1]*to[1]<0?'foe':see?null:'hero';
- const foes=all||mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
+ const foes=all||mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||m.k==='rwolf'||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
  // the clash: everything stops, a white star where they touch
  const X=(wx(P)+wx(m))/2,Y=(wy(P)+wy(m))/2;(SFX.crit||SFX.hit)();shake(8);hitstop(.18);vfFx(.4,q=>{vfStar(X,Y,16,20+60*vfEo3(q),VFC.white,1-q,.4,6,.05);vfHoop(X,Y,16,8+50*vfEo3(q),4*(1-q)+.4,first==='foe'?[255,90,60]:VFC.gold,1-q)});jSq(P,.3);jSq(m,.3);
  later(.24,()=>btShatter(X,Y,first,()=>{BTW.meet=0;btStage({arena:btArenaFor(foes),foes,first,done:o=>btBack2(o,keep,at,foes)});btFight().catch(e=>{console.error(e);window.__err=e;if(BTL.st){const S=BTL.st;btClose();btBack2({r:'fled',S,items:[],kills:0},keep,at,foes)}})}))}
