@@ -52,7 +52,9 @@ function btVeil(){const W=64,H=36,c=btVeilC||(btVeilC=document.createElement('ca
 {const f=c3Cut;c3Cut=function(k,g){return f(k,k==='A'&&cur&&BTOUT.has(cur.id)?()=>{}:g)}}
 {const f=drawDark;drawDark=function(){if(cur&&BTOUT.has(cur.id)&&C3.active)return;return f.apply(this,arguments)}}
 // whatever stands between the lens and the fight is not there
-{const f=btSee;btSee=function(){f();if(!BTOUT.has(cur.id))return;for(const t of trees)if(t.bta!=null)t.gone=Math.cos(t.bta)*C3.si+Math.sin(t.bta)*C3.co>.12}}
+{const f=btSee;btSee=function(){f();if(!BTOUT.has(cur.id))return;for(const t of trees)if(t.bta!=null)t.gone=Math.cos(t.bta)*C3.si+Math.sin(t.bta)*C3.co>.12;
+ // ferns and caps too, if they come higher than his knee
+ for(const p of props)if(p.bt==null&&/^g_/.test(p.kind||'')&&p.img&&p.img.height>26){const a=Math.atan2(p.ty-15,p.tx-15);p.gone=Math.cos(a)*C3.si+Math.sin(a)*C3.co>.2}}}
 const btOutside=(k,map,o)=>BTA[k]=Object.assign({map,hero:BTA.cellar.hero,foe:BTA.cellar.foe,boss:[18,15]},o);
 
 // ---------- the verge of the Petal Road: the road bends past, somebody's cart is still in the ditch ----------

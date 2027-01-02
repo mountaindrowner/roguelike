@@ -1291,3 +1291,14 @@ The user, with two pictures from their phone: "I'm noticing some stuff doesn't l
 **Rules from this**
 - Every new drawing is checked on the chip's pen (`GX=1`) on a phone, as well as the plain pen, and `python3 tools/check/penwords.py` must say 0.
 - `tools/check/gate.js ok|slow|dead|models|chip` breaks loading on purpose in five ways; `cont.js` times Continue and seven places.
+
+## Tilt-shift in fights, properly (2 January 2027)
+
+The user: "Add some tilt shift to the combat scenery". This replaces the two fixed bands noted under the battle feedback ("soft from the top 36% and the bottom 26%"). Code: `src/92s_tilt.js`.
+
+- **The sharp strip is wherever the fighters are**, from above the farthest head to under the nearest boots, and follows them slowly. Nobody who can be hit, and no plate over a head, is ever soft.
+- **Outside it things soften by degrees**, the near ground most, then the walls or trees behind. The far view stops short of the softest, so the mountains and the sky still read as a real place far off.
+- Lights out of focus spread a little. On a tall phone screen the softening comes quicker, because the scene is small there.
+- Numbers to turn: `TSH` (near, far, sky, fall, glow). The switch is the old one in the menu, Tilt-shift.
+- It costs about a tenth of a millisecond on the chip, and the same as the old one on the plain pen. Check: `tools/check/tilt.js`.
+- **Also put right:** ferns and caps taller than a knee no longer stand between the lens and a fighter (the Capwood hid Tobin); the far treetops in the meadow and grove no longer end in a straight cut; the pale rim round the screen on phones is gone.

@@ -68,13 +68,14 @@ function bgDraw(){const B=bgOf();if(!B)return;const V=BGP[B[0]],q=trnV(TX(15),FY
  else if(V.sun){const g=glowOf('255,244,214');ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.globalAlpha=.5;const r=Z*120,x=C3.cx+C3.F*(C3.a+Math.PI/2-2.1);ctx.drawImage(g,x-r,yh-Z*40-r*.6,r*2,r*1.2);ctx.imageSmoothingEnabled=false;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
  // off the edge of the floor the country goes on. The floor itself is kept clear row by row: what lies behind the lens is cut off
  // first, or a floor seen from close by turns inside out and is painted over; and no clipping, which the chip's pen does not know
- if(V.ap){const lim=C3.ty+C3.D*.97/(C3.k*C3.cp),K=gxClip([[0,0],[MW*TW,0],[MW*TW,MH*TH],[0,MH*TH]].map(p=>trnV(p[0],p[1])),0,1,lim,-1).map(v=>[c3X(v[0],v[1]),c3Y(v[1])]);
+ let rows=null;if(V.ap){const lim=C3.ty+C3.D*.97/(C3.k*C3.cp),K=gxClip([[0,0],[MW*TW,0],[MW*TW,MH*TH],[0,MH*TH]].map(p=>trnV(p[0],p[1])),0,1,lim,-1).map(v=>[c3X(v[0],v[1]),c3Y(v[1])]);
   if(K.length>2&&K.every(p=>isFinite(p[0])&&isFinite(p[1]))){
    const out=y=>{let a=1e9,b=-1e9;for(let i=0;i<K.length;i++){const p=K[i],r=K[(i+1)%K.length];if((p[1]<=y)===(r[1]<=y))continue;const x=p[0]+(r[0]-p[0])*(y-p[1])/(r[1]-p[1]);a=Math.min(a,x);b=Math.max(b,x)}
      return a>b?[[0,cw]]:[[0,Math.min(cw,Math.round(a))],[Math.max(0,Math.round(b)),cw]].filter(s=>s[1]>s[0])};
    const S=Math.max(2,Math.round(Z)*2);for(let y=Math.round(yh);y<ch;y+=S)for(const[a,b]of out(y+S/2)){ctx.fillStyle=bgRgb(bgMix(bgHex(V.ap[0]),bgHex(V.ap[1]),Math.min(1,Math.round((y-yh)/(ch*.5)*24)/24)));ctx.fillRect(a,y,b-a,S)}
-   const t=B[1][B[1].length-1][1],W=t.width*Z;for(const[sl,f]of[[.13,-26],[.16,-44],[.19,-64]]){let X0=(C3.cx+C3.F*(C3.a+Math.PI/2)+lat*sl)%W;if(X0>0)X0-=W;const Y=Math.round(yh-t.height*Z-f*Z);
-     for(let j=0;j<t.height;j+=2){const n=Math.min(2,t.height-j),y=Math.round(Y+j*Z),h=Math.round(Y+(j+n)*Z)-y;if(y>ch||y+h<0)continue;for(const[a,b]of out(y+h/2))for(let X=X0;X<b;X+=W){const l=Math.max(a,X),r=Math.min(b,X+W);if(r-l>.5)ctx.drawImage(t,(l-X)/Z,j,(r-l)/Z,n,l,y,r-l,h)}}}}}
+   rows=()=>{const t=B[1][B[1].length-1][1],W=t.width*Z;for(const[sl,f]of[[.13,-26],[.16,-44],[.19,-64]]){let X0=(C3.cx+C3.F*(C3.a+Math.PI/2)+lat*sl)%W;if(X0>0)X0-=W;const Y=Math.round(yh-t.height*Z-f*Z);
+     for(let j=0;j<t.height;j+=2){const n=Math.min(2,t.height-j),y=Math.round(Y+j*Z),h=Math.round(Y+(j+n)*Z)-y;if(y>ch||y+h<0)continue;for(const[a,b]of out(y+h/2))for(let X=X0;X<b;X+=W){const l=Math.max(a,X),r=Math.min(b,X+W);if(r-l>.5)ctx.drawImage(t,(l-X)/Z,j,(r-l)/Z,n,l,y,r-l,h)}}}}}}
  for(const[sl,im,f]of B[1])roll(im,sl,f);
+ if(rows)rows(); // the nearer rows of trees stand in front of the far ones
  ctx.restore()}
 {const f=c3Cut;c3Cut=function(k,g){const r=f(k,g);if(k==='G'&&cur&&BGAT[cur.id])bgDraw();return r}}
