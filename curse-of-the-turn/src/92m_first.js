@@ -25,7 +25,7 @@ const btTell=(L)=>new Promise(r=>{btLook('wide',null);document.body.classList.ad
   const[x,y]=vfE(h);vfFx(.7,k=>vfHoop(x,y,18,70*(1-vfEo3(k))+8,6*(1-k)+1,[122,232,255],k<.8?1:5*(1-k)));ftext(wx(h),wy(h)-36,'TURN TAKEN','#7ae8ff',1.2,1.4);S.turn=1;await btWait(1);await btHome(h);
   if(BTF.n===1)await btTell([['narr','You watch your own boot plant itself in the mud. That step was his.'],['narr','On the cart behind him, a girl is leaning out with the butt of a whip.'],['girl','Psst. Me first.']]);
   else btNote('Give it away','He takes every turn you spend. <i>Wait</i>, and she has it.',9);btF0(S);P.nt=clock+1}}
-{const f=btCmds;btCmds=function(h){const L=f.apply(this,arguments);return BTF.on?L.filter(c=>['atk','guard','wait'].includes(c.k)).map(c=>c.k==='wait'?Object.assign(c,{d:'Gives his place in the line to the girl.',cls:BTF.n?'hr':''}):c):L}}
+{const f=btCmds;btCmds=function(h){const L=f.apply(this,arguments);return BTF.on?L.filter(c=>['atk','guard','wait'].includes(c.k)).map(c=>c.k==='wait'?Object.assign(c,{d:'Gives his place in the line to the girl.',cls:BTF.n?'lit':''}):c):L}}
 // ---------- the glass, once, on the road: it shows him his last steps, and he takes them back ----------
 const BTSTEP=[];C6.fr.push(()=>{if(!btRoam()||!cartOn()||flags.tut!==4)return;const q=BTSTEP[BTSTEP.length-1];if(!q||q[0]!==P.x||q[1]!==P.y){BTSTEP.push([P.x,P.y]);if(BTSTEP.length>5)BTSTEP.shift()}});
 {const f=undo;undo=function(){if(BTL.on&&cartOn()&&flags.tut===4&&btRoam()&&canAct()){if(BTSTEP.length<2){say('Take a step first.');return}inv.stones=Math.max(0,inv.stones-1);const L=BTSTEP.splice(0).reverse();cutscene='back';BTW.held=[];SFX.undo();flash('#9fd0ff',.45);shake(4);for(let i=0;i<4;i++)later(i*.07,()=>ring(wx(P),wy(P)-8,'#9fd0ff',60-i*12,3));

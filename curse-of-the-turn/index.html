@@ -1639,7 +1639,7 @@ function ambInit(){if(ambOn||!AC)return;ambOn=true;const sr=AC.sampleRate,buf=fn
   loop('wind',brown,'bandpass',420,.55);loop('leaves',white,'bandpass',4200,.8);loop('rain',white,'bandpass',2600,.35);loop('rain2',brown,'lowpass',900,.5);loop('water',white,'bandpass',1500,1.2);loop('water2',brown,'lowpass',500,.6);loop('room',brown,'lowpass',170,.7);loop('fire',brown,'lowpass',520,.6);
   const hg=AC.createGain();hg.gain.value=0;for(const[f,v]of[[55,1],[82.6,.6],[110.4,.3]]){const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=f;og.gain.value=v;o.connect(og);og.connect(hg);o.start()}hg.connect(ambBus);AMBL.hum={g:hg};
   setTimeout(ambTick,200)}
-const setL=(n,v,tc=1.2)=>{const L=AMBL[n];if(L)L.g.gain.setTargetAtTime(v,AC.currentTime,tc)};
+const setL=(n,v,tc=1.2)=>{const L=AMBL[n];if(L&&isFinite(v))L.g.gain.setTargetAtTime(v,AC.currentTime,tc)};
 const ambNight=()=>typeof dayLight==='function'&&dayLight()<.6;
 function ambCtx(){const o={wind:0,leaves:0,water:0,room:0,fire:0,hum:0,birds:0,crickets:0,frogs:0,owl:0,drips:0,chimes:0,smith:0,squeak:0,rumble:0};
   if(!cur||!map)return o;const bio=cur.bio,under=!!(cur.hole||cur.dark||String(cur.id).includes('#')),night=ambNight();
@@ -6234,7 +6234,8 @@ function gxInit(){if(GX.ok!==null)return GX.ok;GX.ok=false;if(GX.want==='0')retu
 function gxChip(){try{const g=B3.gl,x=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch(e){return''}}
 // put the chip aside and draw with the pen, or take it up again; the picture is the same either way
 function gxRest(v){GX.rest=v;cv.style.opacity=v?'':'0';if(B3.cv)B3.cv.style.display=v?'none':'block';GX.css='';B3.key='';C3.main=null}
-function gxOff(why){console.warn('plain drawing:',why);GX.ok=GX.on=false;ctx=CTX2D;C3.main=null;cv.style.opacity='';if(B3.cv)B3.cv.style.display='none'}
+// (the chip goes on drawing the models for the plain pen: it must be handed over clean, or it paints them where nobody looks)
+function gxOff(why){console.warn('plain drawing:',why);gxI=0;if(GX.gl&&B3.pr&&!GX.gl.isContextLost())try{gxLend(null)}catch(e){}B3.key='';GX.ok=GX.on=false;ctx=CTX2D;C3.main=null;cv.style.opacity='';if(B3.cv)B3.cv.style.display='none'}
 
 // ---------- pictures on the chip ----------
 function gxTexNew(w,h,data){const gl=GX.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);if(data)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,data);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
@@ -18581,7 +18582,7 @@ body.btl #hud,body.btl #order,body.btl #quest,body.btl #dock,body.btl #abil,body
 #btM .hr{gap:10px;min-height:48px;padding:3px 10px 3px 6px;font-size:20px;font-variant:small-caps;letter-spacing:.09em;color:#2a1604;text-shadow:0 1px 0 #ffe9ac;background:linear-gradient(#fff2bc,#ffcf62 40%,#d08a24);box-shadow:inset 0 0 0 1px #fff0b0,0 0 0 1px #4a2c08,0 0 16px #ffc84a77}#btM .hr .ci,#btM .hr .ci img{width:40px;height:40px}#btM .hr.sp{background:linear-gradient(#e2fbff,#86dcf4 42%,#2f88b8);box-shadow:inset 0 0 0 1px #e8fdff,0 0 0 1px #0c3048,0 0 16px #5ad0ff77;color:#06202e;text-shadow:0 1px 0 #c8f4ff}
 #btM .g1{padding:6px 4px 0}#btM .spt{width:100%;gap:8px;min-height:34px;padding:2px 8px;font-size:15px;color:#f0e0bc;background:linear-gradient(90deg,#4a341c,#2a1c1a);box-shadow:inset 0 0 0 1px #7a5a30,0 2px 0 #08040c}#btM .spt .ci,#btM .spt .ci img{width:24px;height:24px}#btM .spt .cn{display:flex;width:100%;justify-content:space-between;align-items:baseline}
 #btM .g2{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:7px 4px 0;background:#0e0816;box-shadow:inset 0 0 0 1px #3c2e48}#btM .o{flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:4px 0 3px;font:11px var(--sans);color:#cfc2b4;text-align:center;box-shadow:inset 1px 0 0 #2c2038}#btM .o .ci,#btM .o .ci img{width:24px;height:24px}#btM .o .cn{white-space:nowrap}
-#btM button.sel{z-index:1}#btM .c.sel,#btM .spt.sel,#btM .o.sel{color:#fff8e0}#btM .c.sel,#btM .spt.sel{background:linear-gradient(#6a4a2c,#3c2622);box-shadow:inset 0 0 0 2px #ffd878,0 0 14px #ffb83a88,0 2px 0 #08040c}#btM .o.sel{background:linear-gradient(#5a3e26,#2e1c1c);box-shadow:inset 0 0 0 2px #ffd878}#btM .hr.sel{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #4a2c08,0 0 24px #ffc84acc}#btM .hr.sp.sel{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #0c3048,0 0 24px #5ad0ffcc}#btM button.sel .ci img{filter:brightness(1.15) drop-shadow(0 0 5px #ffce6a88)}
+#btM .o.lit{color:#ffe9a8;background:linear-gradient(#5a3e20,#2e1c14);animation:btlit 1.3s ease-in-out infinite}@keyframes btlit{0%,100%{box-shadow:inset 0 0 0 1px #c89a40,0 0 6px #ffc84a44}50%{box-shadow:inset 0 0 0 2px #ffd878,0 0 18px #ffc84acc}}#btM button.sel{z-index:1}#btM .c.sel,#btM .spt.sel,#btM .o.sel{color:#fff8e0}#btM .c.sel,#btM .spt.sel{background:linear-gradient(#6a4a2c,#3c2622);box-shadow:inset 0 0 0 2px #ffd878,0 0 14px #ffb83a88,0 2px 0 #08040c}#btM .o.sel{background:linear-gradient(#5a3e26,#2e1c1c);box-shadow:inset 0 0 0 2px #ffd878}#btM .hr.sel{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #4a2c08,0 0 24px #ffc84acc}#btM .hr.sp.sel{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #0c3048,0 0 24px #5ad0ffcc}#btM button.sel .ci img{filter:brightness(1.15) drop-shadow(0 0 5px #ffce6a88)}
 #btM button.no{color:#857a88}#btM button.no .ci img{filter:grayscale(.85) brightness(.5)}#btM .st:not(.on) .ci img{filter:saturate(.5) brightness(.75)}#btM .st.on{color:#ffe9a0;background:#4a3414}
 #btM .ds{min-height:37px;padding:7px 10px 1px;font:13px/1.35 var(--sans);color:#d8ccb8}
 /* the party */
@@ -19311,7 +19312,7 @@ const btTell=(L)=>new Promise(r=>{btLook('wide',null);document.body.classList.ad
   const[x,y]=vfE(h);vfFx(.7,k=>vfHoop(x,y,18,70*(1-vfEo3(k))+8,6*(1-k)+1,[122,232,255],k<.8?1:5*(1-k)));ftext(wx(h),wy(h)-36,'TURN TAKEN','#7ae8ff',1.2,1.4);S.turn=1;await btWait(1);await btHome(h);
   if(BTF.n===1)await btTell([['narr','You watch your own boot plant itself in the mud. That step was his.'],['narr','On the cart behind him, a girl is leaning out with the butt of a whip.'],['girl','Psst. Me first.']]);
   else btNote('Give it away','He takes every turn you spend. <i>Wait</i>, and she has it.',9);btF0(S);P.nt=clock+1}}
-{const f=btCmds;btCmds=function(h){const L=f.apply(this,arguments);return BTF.on?L.filter(c=>['atk','guard','wait'].includes(c.k)).map(c=>c.k==='wait'?Object.assign(c,{d:'Gives his place in the line to the girl.',cls:BTF.n?'hr':''}):c):L}}
+{const f=btCmds;btCmds=function(h){const L=f.apply(this,arguments);return BTF.on?L.filter(c=>['atk','guard','wait'].includes(c.k)).map(c=>c.k==='wait'?Object.assign(c,{d:'Gives his place in the line to the girl.',cls:BTF.n?'lit':''}):c):L}}
 // ---------- the glass, once, on the road: it shows him his last steps, and he takes them back ----------
 const BTSTEP=[];C6.fr.push(()=>{if(!btRoam()||!cartOn()||flags.tut!==4)return;const q=BTSTEP[BTSTEP.length-1];if(!q||q[0]!==P.x||q[1]!==P.y){BTSTEP.push([P.x,P.y]);if(BTSTEP.length>5)BTSTEP.shift()}});
 {const f=undo;undo=function(){if(BTL.on&&cartOn()&&flags.tut===4&&btRoam()&&canAct()){if(BTSTEP.length<2){say('Take a step first.');return}inv.stones=Math.max(0,inv.stones-1);const L=BTSTEP.splice(0).reverse();cutscene='back';BTW.held=[];SFX.undo();flash('#9fd0ff',.45);shake(4);for(let i=0;i<4;i++)later(i*.07,()=>ring(wx(P),wy(P)-8,'#9fd0ff',60-i*12,3));
@@ -19592,8 +19593,15 @@ function bgDraw(){const B=bgOf();if(!B)return;const V=BGP[B[0]],q=trnV(TX(15),FY
   const u=night?((m<720?m+1440:m)-1170)/630:(m-350)/830,im=night?bgMoonC():bgSunC(),th=-2.55+u*1.5,h=20+Math.sin(Math.max(0,Math.min(1,u))*Math.PI)*34;let x=C3.F*(th+C3.a+Math.PI/2);const TT=Math.PI*2*C3.F;x=((x+TT/2)%TT+TT)%TT-TT/2+C3.cx;const y=yh-h*Z,g=glowOf(night?'190,206,255':'255,236,190'),r=Z*(night?34:54);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=night?.4:.6;ctx.imageSmoothingEnabled=true;ctx.drawImage(g,x-r,y-r,r*2,r*2);ctx.imageSmoothingEnabled=false;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(im,Math.round(x-im.width*Z/2),Math.round(y-im.height*Z/2),im.width*Z,im.height*Z);
   roll(bgCloudC(),0,6,night?.35:.95,T*.55)}
  else if(V.sun){const g=glowOf('255,244,214');ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.globalAlpha=.5;const r=Z*120,x=C3.cx+C3.F*(C3.a+Math.PI/2-2.1);ctx.drawImage(g,x-r,yh-Z*40-r*.6,r*2,r*1.2);ctx.imageSmoothingEnabled=false;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
- // off the edge of the floor the country goes on
- if(V.ap){const K=[[0,0],[MW*TW,0],[MW*TW,MH*TH],[0,MH*TH]].map(p=>{const v=trnV(p[0],p[1]);return[c3X(v[0],v[1]),c3Y(v[1])]});if(K.every(p=>isFinite(p[0])&&isFinite(p[1]))){ctx.save();ctx.beginPath();ctx.rect(0,Math.round(yh),cw,ch);ctx.moveTo(K[0][0],K[0][1]);for(const p of K.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.clip('evenodd');const g=ctx.createLinearGradient(0,yh,0,yh+ch*.5);g.addColorStop(0,V.ap[0]);g.addColorStop(1,V.ap[1]);ctx.fillStyle=g;ctx.fillRect(0,yh,cw,ch);const t=B[1][B[1].length-1][1];roll(t,.13,-26);roll(t,.16,-44);roll(t,.19,-64);ctx.restore()}}
+ // off the edge of the floor the country goes on. The floor itself is kept clear row by row: what lies behind the lens is cut off
+ // first, or a floor seen from close by turns inside out and is painted over; and no clipping, which the chip's pen does not know
+ if(V.ap){const lim=C3.ty+C3.D*.97/(C3.k*C3.cp),K=gxClip([[0,0],[MW*TW,0],[MW*TW,MH*TH],[0,MH*TH]].map(p=>trnV(p[0],p[1])),0,1,lim,-1).map(v=>[c3X(v[0],v[1]),c3Y(v[1])]);
+  if(K.length>2&&K.every(p=>isFinite(p[0])&&isFinite(p[1]))){
+   const out=y=>{let a=1e9,b=-1e9;for(let i=0;i<K.length;i++){const p=K[i],r=K[(i+1)%K.length];if((p[1]<=y)===(r[1]<=y))continue;const x=p[0]+(r[0]-p[0])*(y-p[1])/(r[1]-p[1]);a=Math.min(a,x);b=Math.max(b,x)}
+     return a>b?[[0,cw]]:[[0,Math.min(cw,Math.round(a))],[Math.max(0,Math.round(b)),cw]].filter(s=>s[1]>s[0])};
+   const S=Math.max(2,Math.round(Z)*2);for(let y=Math.round(yh);y<ch;y+=S)for(const[a,b]of out(y+S/2)){ctx.fillStyle=bgRgb(bgMix(bgHex(V.ap[0]),bgHex(V.ap[1]),Math.min(1,Math.round((y-yh)/(ch*.5)*24)/24)));ctx.fillRect(a,y,b-a,S)}
+   const t=B[1][B[1].length-1][1],W=t.width*Z;for(const[sl,f]of[[.13,-26],[.16,-44],[.19,-64]]){let X0=(C3.cx+C3.F*(C3.a+Math.PI/2)+lat*sl)%W;if(X0>0)X0-=W;const Y=Math.round(yh-t.height*Z-f*Z);
+     for(let j=0;j<t.height;j+=2){const n=Math.min(2,t.height-j),y=Math.round(Y+j*Z),h=Math.round(Y+(j+n)*Z)-y;if(y>ch||y+h<0)continue;for(const[a,b]of out(y+h/2))for(let X=X0;X<b;X+=W){const l=Math.max(a,X),r=Math.min(b,X+W);if(r-l>.5)ctx.drawImage(t,(l-X)/Z,j,(r-l)/Z,n,l,y,r-l,h)}}}}}
  for(const[sl,im,f]of B[1])roll(im,sl,f);
  ctx.restore()}
 {const f=c3Cut;c3Cut=function(k,g){const r=f(k,g);if(k==='G'&&cur&&BGAT[cur.id])bgDraw();return r}}
@@ -20965,5 +20973,87 @@ function rscCard(t,s){const e=document.createElement('div');e.id='rsc';e.style.c
   if(go)setTimeout(()=>{if(state==='title')loadGame()},300)}
 // a room whose floor is not all on one level (its row in RMSET has `lv`)
 for(const id in RMSET)if(RMSET[id].lv)MAPS[id].rise=rmRise;
+
+// ================= nothing is shown until it is there, and it is looked at before the curtain goes up =================
+// Going somewhere used to wait for the people only. The paints, the far view and the first picture of a place were made in front
+// of the player, a slow line was given up on after eight seconds, and nobody looked whether it had all come out.
+// Now every place passes the same gate, in this order: its people, its paints, the far view its fights will need, three whole
+// pictures painted behind the card, and then a look: are they all in, is there ground, can the models be seen? What is missing
+// is fetched or sent to the chip again. If it still will not come, he is asked. The card's clock fills as it goes, mark by mark.
+const LDG={g:null,to:null,pre:0,up:0,ms:{},quiet:null,log:[],first:0};
+const LDGNOTE='A slow line. Still coming.';
+{const st=document.createElement('style');st.textContent='#pxw{z-index:60;gap:6px;background:radial-gradient(ellipse at 50% 46%,#1c1226 0,#0d0814 58%,#060409 100%);transition:opacity .18s}#pxw.on{pointer-events:auto}'+
+ '#pxw::before{content:"";position:absolute;inset:14px;border:1px solid rgba(200,160,64,.5);outline:1px solid rgba(200,160,64,.18);outline-offset:-6px;pointer-events:none}'+
+ '#pxw canvas{width:132px;height:132px;margin-bottom:12px}#pxw .t{text-align:center;padding:0 30px}#pxw .s{min-height:20px}#pxw .b{display:none;gap:10px;margin-top:12px}#pxw.ask .b{display:flex}#pxw .b button{margin:0;min-width:120px}';document.head.appendChild(st);
+ const e=$('pxw'),b=document.createElement('div');b.className='b';b.innerHTML='<button class="btn" data-l="1">Try again</button><button class="btn alt" data-l="0">Go on</button>';e.appendChild(b);b.onclick=v=>{const q=v.target.dataset&&v.target.dataset.l;if(q==null||!LDG.ask)return;const f=LDG.ask;LDG.ask=null;e.classList.remove('ask');f(q==='1')}}
+// how far along, 0 to 1: the twelve marks of the clock light up, and a thread of gold runs round the rim
+function ldgDial(p){const c=$('pxwc');if(!c)return;const g=c.getContext('2d'),C=21.5,P=(x,y,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),1,1)};LDG.p=Math.max(LDG.p||0,p);p=LDG.p;
+ for(let a=0;a<p*6.283;a+=.02){const x=Math.sin(a),y=-Math.cos(a);P(C+x*20.5,C+y*20.5,'#ffd877')}
+ for(let i=0;i<12;i++)if((i||12)<=p*12+.01){const a=i/12*6.283,x=Math.sin(a),y=-Math.cos(a);for(const r of[14,15,16,17])P(C+x*r,C+y*r,r>15?'#fff2c8':'#ffd877')}}
+function ldgCard(id,name,sub){const e=$('pxw');if(!LDG.up){LDG.up=performance.now();LDG.p=0;if(id)pxCard(e,id);else{e.querySelector('.t').textContent=name;e.querySelector('.s').textContent=sub||''}LDG.sub=e.querySelector('.s').textContent;e.classList.add('on');const b=$('big');if(b)b.style.visibility='hidden'}}
+function ldgDown(){if(!LDG.up)return;LDG.up=0;const e=$('pxw');e.classList.remove('on','ask');const b=$('big');if(b)b.style.visibility=''}
+function ldgAsk(fn){LDG.ask=fn;const e=$('pxw');e.querySelector('.s').textContent='Some of it did not arrive.';e.classList.add('ask')}
+const ldgSub=s=>{const e=$('pxw').querySelector('.s');if(e.textContent!==s)e.textContent=s};
+
+// ---------- what a place needs ----------
+const ldgModels=()=>{const s=new Set();for(const b of[...bldgs,...props,...fprops])if(b.m3M&&b.m3M.mesh)s.add(b);return[...s]};
+function ldgPaints(){const s=new Set();if(B3.ok)for(const b of ldgModels())for(const r of b.m3M.mesh.runs||[])if(B3.tex[r.t]&&!B3.tex[r.t].t)s.add(r.t);return[...s]}
+function ldgFar(){try{if(!BTL.on||!btNew()||cur.indoor||cur.dark||!mons.some(btIsFoe))return null;const k=BGAT[BTA[btArenaFor(mons.filter(btIsFoe))].map];return k&&!BGC[k]?k:null}catch(e){return null}}
+function ldgOpen(id){const need=[...new Set([...pxNeeds(id),...mons.map(pxMon),...pxCrew()])].filter(k=>PXD[k]),g=LDG.g={id,t:performance.now(),need,miss0:need.filter(k=>!PX[k]).length,paints:ldgPaints(),far:ldgFar(),n:0,tries:0,errs:GX.errs};g.np=g.paints.length;return g}
+
+// ---------- the look ----------
+const ldgVary=(d)=>{for(let i=4;i<d.length;i+=4)if(Math.abs(d[i]-d[0])+Math.abs(d[i+1]-d[1])+Math.abs(d[i+2]-d[2])>9)return true;return false};
+function ldgPix(l,x,y,w,h,vary){// is there anything in this piece of a layer (vary: more than one flat colour)? null: cannot tell
+ if(w<1||h<1)return null;if(GX.ok&&!GX.rest&&GX.L[l]){const gl=GX.gl,L=GX.L[l];if(x<0||y<0||x+w>L.w||y+h>L.h)return null;const d=new Uint8Array(w*h*4);gl.bindFramebuffer(gl.FRAMEBUFFER,L.fb);gl.readPixels(x,L.h-y-h,w,h,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.bindFramebuffer(gl.FRAMEBUFFER,null);GX.set=false;if(vary)return ldgVary(d);for(let i=3;i<d.length;i+=4)if(d[i]>20)return true;return false}
+ const c=C3.cv&&C3.cv[l];if(!c||!RSC.sees)return null;const o=document.createElement('canvas');o.width=o.height=16;const g=o.getContext('2d');if(!g)return null;g.drawImage(c,x,y,w,h,0,0,16,16);const d=g.getImageData(0,0,16,16).data;if(vary)return ldgVary(d);for(let i=3;i<d.length;i+=4)if(d[i]>4)return true;return false}
+function ldgLook(need){const bad=[];if(need&&need.some(k=>!PX[k]))bad.push('people');
+ if(B3.lost||B3.gl&&B3.gl.isContextLost())bad.push('chip');
+ else if(B3.ok&&C3.active){const L=ldgModels().filter(b=>b._r&&b._a&&!(b._one>1)&&!b.m3M.dyn).sort((a,b)=>b._a[2]*b._a[3]-a._a[2]*a._a[3]).slice(0,4),R=L.map(b=>ldgPix('B',...b._a.map(Math.round)));if(R.length&&R.filter(v=>v===false).length>R.length/2)bad.push('models')}
+ if(C3.active&&P&&!cur.indoor&&!cur.dark){const R=[];for(const[dx,dy]of[[0,0],[2,0],[-2,0],[0,2],[0,-2]])if(inb(P.x+dx,P.y+dy))R.push(ldgPix('G',Math.round(TX(P.x+dx)-C3.bx)-4,Math.round(TY(P.y+dy)-C3.by)-4,8,8,1));const S=R.filter(v=>v!==null);if(S.length&&S.every(v=>v===false))bad.push('ground')}
+ return bad}
+// put right what the look found. Again and harder the second time
+function ldgMend(bad,n){console.warn('not all there:',cur&&cur.id,bad.join());LDG.log.push([cur&&cur.id,bad.join(),n]);
+ if(bad.includes('people'))for(const k of LDG.g?LDG.g.need:[])delete PXX[k];
+ if(bad.includes('chip')){if(B3.lost)b3Revive();else b3Lost()}
+ else if(bad.includes('models')){if(n>1)b3Lost();else{if(GX.gl)gxLend(null);for(const M of B3.mesh.values())b3Up(M);for(const k in B3.tex)B3.tex[k].t=null;B3.key=''}}
+ if(bad.includes('ground')){C3.main=null;if(n>1&&GX.ok)gxOff('no ground')}}
+
+// ---------- the gate: called every frame while the screen is black (90_render.js). True: stay black ----------
+function ldgGate(){const g=LDG.g,now=performance.now();if(!g)return false;const w=now-g.t;if(LDG.ask)return true;
+ const miss=g.need.filter(k=>!PX[k]),live=miss.filter(k=>PXP[k]);
+ const part=(g.miss0?.6*(1-miss.length/g.miss0):.6)+(g.np?.2*(1-g.paints.length/g.np):.2)+.05*(g.far?0:1)+.15*Math.min(1,g.n/3);
+ if(w>300)ldgCard(g.id);if(LDG.up){pxDial(w/1000);ldgDial(part);if(w>7000&&miss.length)ldgSub(LDGNOTE);else if(LDG.sub!=null)ldgSub(LDG.sub)}
+ if(miss.length&&!g.gave){const ask=miss.filter(k=>!PXP[k]&&!(PXX[k]>now));if(ask.length)pxWant(ask);if((live.length||ask.length)&&w<30000)return true;
+  if(!g.gave){ldgAsk(again=>{if(again){for(const k of miss){delete PXX[k];if(w>=30000)delete PXP[k]}g.t=performance.now()}else g.gave=1});return true}}
+ if(g.paints.length){const t=performance.now();try{while(g.paints.length&&performance.now()-t<12)b3T(g.paints.pop());gxFree()}catch(e){g.paints=[]}return true}
+ if(g.far){const k=g.far;g.far=null;try{BGC[k]=BGP[k].f()}catch(e){}return true}
+ if(g.n++<3)return true;
+ const bad=ldgLook(g.gave?null:g.need);if(bad.length&&g.tries<2){ldgMend(bad,++g.tries);g.n=0;g.paints=ldgPaints();return true}
+ if(bad.length&&!g.said){g.said=1;ldgCard(g.id);ldgAsk(again=>{if(again){g.tries=0;g.said=0;g.n=0}});return true}
+ if(LDG.up&&now-LDG.up<650){ldgDial(1);return true}
+ LDG.ms[g.id]=Math.round(w);LDG.last={id:g.id,ms:Math.round(w),bad,tries:g.tries};LDG.g=null;PXH=null;ldgDown();return false}
+pxHold=function(){if(LDG.g)return ldgGate();
+ // a big place takes a moment to build, and nothing moves on the screen while it does: the card goes up first
+ if(fadeFn&&LDG.to){const m=MAPS[LDG.to];if(m&&m.rows&&!(LDG.ms[LDG.to]<350)&&(m.rows.length*m.rows[0].length>700||[...pxNeeds(LDG.to)].some(k=>PXD[k]&&!PX[k]))){if(!LDG.up){ldgCard(LDG.to);LDG.pre=performance.now()}pxDial((performance.now()-LDG.pre)/1000);if(performance.now()-LDG.pre<220)return true}LDG.to=null}
+ return false};
+{const f=goMap;goMap=function(id){if(fadeT<=0)LDG.to=id;return f.apply(this,arguments)}}
+{const f=loadMap;loadMap=function(id){const was=fadeA,t=LDG.up?performance.now():0,r=f.apply(this,arguments);LDG.to=null;LDG.quiet=null;LDG.g=null;if(state==='title'||!cur)return r;
+  const g=ldgOpen(cur.id);if(g.miss0||was>.5||LDG.first||LDG.up){LDG.first=0;fadeA=1;fadeT=1;return r}
+  // nothing to wait for, and the picture is up (a fight, a cut in a scene): no black, but it is looked at all the same
+  LDG.g=null;PXH=null;try{for(const k of g.paints)b3T(k);gxFree()}catch(e){}LDG.quiet={id:cur.id,n:0,tries:0};return r}}
+C6.fr.push(()=>{const q=LDG.quiet;if(!q)return;if(!cur||cur.id!==q.id||fadeT>0){LDG.quiet=null;return}if(++q.n<6)return;const bad=ldgLook(null);if(bad.length&&q.tries<2){ldgMend(bad,++q.tries);q.n=0;return}LDG.last={id:q.id,bad,tries:q.tries,quiet:1};LDG.quiet=null});
+// while it is black nothing goes on without him seeing it: scenes start when the curtain is up
+{const f=update;update=function(dt){return f.call(this,LDG.g&&fadeA>=1?1e-4:dt)}}
+
+// ---------- before the very first step: from the title into the game ----------
+async function ldgFirst(ids,name,fn){if(LDG.busy)return;LDG.busy=1;ids=[...new Set(ids)].filter(k=>PXD[k]);const t0=performance.now();let done=false,rest=3;
+ const other=[(document.fonts&&document.fonts.ready||Promise.resolve()),new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=LTF.src}),new Promise(r=>{const go=()=>{if(B3.ok!==null||performance.now()-t0>6000){if(B3.ok===null)b3Init();r()}else setTimeout(go,80)};if(B3.ok===null&&!B3.pre)b3Warm();go()})];
+ for(const p of other)Promise.resolve(p).catch(()=>{}).then(()=>rest--);
+ const tick=()=>{if(done)return;const w=performance.now()-t0,miss=ids.filter(k=>!PX[k]).length;if(w>200)ldgCard(null,name);if(LDG.up){pxDial(w/1000);ldgDial(.85*(ids.length?1-miss/ids.length:1)+.15*(1-rest/3));if(!LDG.ask)ldgSub(w>7000&&miss?LDGNOTE:'')}requestAnimationFrame(tick)};tick();
+ for(;;){await Promise.race([pxWant(ids),pxWait(30000)]);while(rest&&performance.now()-t0<9000)await pxWait(40);if(ids.every(k=>PX[k]))break;if(!LDG.up)ldgCard(null,name);if(!await new Promise(ldgAsk))break;for(const k of ids)delete PXX[k]}
+ if(LDG.up){ldgDial(1);await pxWait(Math.max(160,650-(performance.now()-LDG.up)))}
+ done=true;LDG.busy=0;LDG.first=1;try{fn()}finally{if(!LDG.g)ldgDown()}}
+{const f=newGame;newGame=function(){audio();const S=STARTERS[selH];return ldgFirst([...ltCast(S),JOB_LOOK[S],'fighter_rags',...pxNeeds('hollow')],'The Curse of the Turn',()=>f())}}
+{const f=renderTitle;renderTitle=function(){const r=f.apply(this,arguments),b=$('contT');if(b)b.onclick=()=>{audio();let s=null;try{s=JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){}ldgFirst(s&&s.cur?[...pxNeeds(s.cur)]:[],s&&MAPS[s.cur]&&MAPS[s.cur].name||'',()=>loadGame())};return r}}
 
 </script></body></html>

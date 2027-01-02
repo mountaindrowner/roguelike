@@ -30,7 +30,8 @@ function gxInit(){if(GX.ok!==null)return GX.ok;GX.ok=false;if(GX.want==='0')retu
 function gxChip(){try{const g=B3.gl,x=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch(e){return''}}
 // put the chip aside and draw with the pen, or take it up again; the picture is the same either way
 function gxRest(v){GX.rest=v;cv.style.opacity=v?'':'0';if(B3.cv)B3.cv.style.display=v?'none':'block';GX.css='';B3.key='';C3.main=null}
-function gxOff(why){console.warn('plain drawing:',why);GX.ok=GX.on=false;ctx=CTX2D;C3.main=null;cv.style.opacity='';if(B3.cv)B3.cv.style.display='none'}
+// (the chip goes on drawing the models for the plain pen: it must be handed over clean, or it paints them where nobody looks)
+function gxOff(why){console.warn('plain drawing:',why);gxI=0;if(GX.gl&&B3.pr&&!GX.gl.isContextLost())try{gxLend(null)}catch(e){}B3.key='';GX.ok=GX.on=false;ctx=CTX2D;C3.main=null;cv.style.opacity='';if(B3.cv)B3.cv.style.display='none'}
 
 // ---------- pictures on the chip ----------
 function gxTexNew(w,h,data){const gl=GX.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);if(data)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,data);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);

@@ -1272,3 +1272,22 @@ The user asked for an official front line and back line for both sides, and for 
 - **The picture breaks six ways when a fight begins (`92r_breaks.js`):** hours, wheels, pendulum anywhere; petals out of doors; sand under the ground; stone for the ones with names. The rush in before it is always the same. Never the same twice running; the very first is hours.
 - **The prologue has its blast back.** No prompt to reach for a friend, no close-ups of hands. While the light gathers, left, right or a tap still leans him toward one of them and sets `flags.hand`; otherwise it is `unknown`. Then the great hand comes up behind and closes on the Sun-Clock, and that is what breaks it. This differs from `STORY.md` C01.1, where the hand reaches after him and misses: the user asked for it.
 - **Inch is taken by surprise.** He was dressing a statue. "There. Very handsome." Then it moves: "Hm?", a scream, "You MOVED!", "You've been in there all this TIME? I put a crown on you!" Recorded in his own voice. The two questions from the story stay.
+
+## Load screens and load checks (2 January 2027)
+
+The user, with two pictures from their phone: "I'm noticing some stuff doesn't load. Should we start implementing load screens so that everything is loaded before we start? Load screens and load checks?"
+
+**Why the two pictures were empty.** Both were mistakes of ours, not slow loading.
+- The green floor in the first fight: the new far view was clipped by the floor's corners, and with the camera close some corners are behind the lens, so the clip turned inside out and painted over the floor. It is now cut at the lens and laid in row by row.
+- No Turn-Stone and no buildings on the road: the same code used a word (`clip`) that the fast drawing of phones does not know. After three errors the game fell back to plain drawing, and the fallback left the chip aimed at a hidden layer, so every model was drawn where nobody could see it. The fallback now hands the chip over clean.
+
+**The gate (`src/99a_load.js`).** Every place passes it before the curtain goes up: its people, the paints its models wear, the far view its fights will need, three whole pictures painted behind the card, then a look: is everyone in, is there ground, can the models be seen, is the chip still there. What is missing is fetched or sent to the chip again, twice. If it still will not come he is asked: Try again, or Go on.
+- The card is the stopped clock; its twelve marks light up as things arrive. It shows only when there is something to wait for (after .3 s), so going back to a place stays quick.
+- Only what the place needs is loaded, as before. Never the whole game.
+- The prologue and Continue wait the same way.
+- Nothing runs on behind the card: scenes start when it is gone.
+- A fight is checked too, without black: its people are already in, and its transition covers the arena's building.
+
+**Rules from this**
+- Every new drawing is checked on the chip's pen (`GX=1`) on a phone, as well as the plain pen, and `python3 tools/check/penwords.py` must say 0.
+- `tools/check/gate.js ok|slow|dead|models|chip` breaks loading on purpose in five ways; `cont.js` times Continue and seven places.

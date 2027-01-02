@@ -10,7 +10,7 @@ function ambInit(){if(ambOn||!AC)return;ambOn=true;const sr=AC.sampleRate,buf=fn
   loop('wind',brown,'bandpass',420,.55);loop('leaves',white,'bandpass',4200,.8);loop('rain',white,'bandpass',2600,.35);loop('rain2',brown,'lowpass',900,.5);loop('water',white,'bandpass',1500,1.2);loop('water2',brown,'lowpass',500,.6);loop('room',brown,'lowpass',170,.7);loop('fire',brown,'lowpass',520,.6);
   const hg=AC.createGain();hg.gain.value=0;for(const[f,v]of[[55,1],[82.6,.6],[110.4,.3]]){const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=f;og.gain.value=v;o.connect(og);og.connect(hg);o.start()}hg.connect(ambBus);AMBL.hum={g:hg};
   setTimeout(ambTick,200)}
-const setL=(n,v,tc=1.2)=>{const L=AMBL[n];if(L)L.g.gain.setTargetAtTime(v,AC.currentTime,tc)};
+const setL=(n,v,tc=1.2)=>{const L=AMBL[n];if(L&&isFinite(v))L.g.gain.setTargetAtTime(v,AC.currentTime,tc)};
 const ambNight=()=>typeof dayLight==='function'&&dayLight()<.6;
 function ambCtx(){const o={wind:0,leaves:0,water:0,room:0,fire:0,hum:0,birds:0,crickets:0,frogs:0,owl:0,drips:0,chimes:0,smith:0,squeak:0,rumble:0};
   if(!cur||!map)return o;const bio=cur.bio,under=!!(cur.hole||cur.dark||String(cur.id).includes('#')),night=ambNight();
