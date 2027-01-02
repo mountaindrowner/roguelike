@@ -125,7 +125,7 @@ body:has(#title.on) #turner,body:has(#create.on) #turner,body.talking #turner,bo
 .unl{display:flex;gap:12px;justify-content:center;margin:8px 0;flex-wrap:wrap}.unl>div{display:flex;gap:8px;align-items:center;background:#2e1640;border:2px solid var(--epic);border-radius:8px;padding:6px 12px;box-shadow:0 0 18px #d070ff88;text-align:left;animation:pop .6s 2}.unl canvas{width:48px;height:48px;image-rendering:pixelated}
 @media (pointer:coarse),(max-width:760px){#abil{top:auto;transform:none;bottom:max(10px,env(safe-area-inset-bottom));left:8px;right:204px;width:auto;flex-direction:row;flex-wrap:wrap;align-items:flex-end}
  #abil .hd,#abil .ab .nm,#abil .ab .k{display:none}#abil .ab{width:auto;padding:6px 8px;flex:0 0 auto}#abil .ab .i{font-size:22px}#abil .sep{display:none}#abil .ab .cdn{right:2px;top:2px;transform:none;font-size:13px}
- #tprompt{top:auto;bottom:265px;white-space:normal;width:94vw;text-align:center;font-size:12px}#log{bottom:205px}.hgrid{grid-template-columns:repeat(4,1fr);width:100%}.hc canvas{width:48px;height:48px}.hc b{font-size:10px}.hc small{font-size:9px}#heroBox{padding:14px 10px}.stats span:nth-child(4){display:none}#info.pin{left:4vw!important;right:4vw;max-width:none;top:auto!important;bottom:250px}}
+ #tprompt{top:auto;bottom:265px;white-space:normal;width:94vw;text-align:center;font-size:12px}#log{bottom:205px}.hgrid{grid-template-columns:repeat(4,1fr);width:100%}.hc canvas{width:48px;height:48px}.hc b{font-size:10px}.hc small{font-size:9px}#heroBox{padding:14px 10px}.stats span:nth-child(4){display:none}#info{max-width:min(250px,80vw)!important}}
 @media (max-width:760px) and (pointer:fine){#abil{right:10px}}
 
 #hud{align-items:flex-start}
@@ -2569,7 +2569,7 @@ function act(dx,dy){
   if(n){talkTo(n);return false}
   if(it&&it.k==='chest'){if(it.loot&&openChestSealed(it))return false;snap();openChest(it);spend(100);return true}
   const door=doorAt(nx,ny);if(door){useDoor(door);return false}
-  if(solid(nx,ny)){const pr=props.find(p=>p.tx===nx&&p.ty===ny&&FL[p.kind]);if(pr&&pr.m3k==='wagonover'&&flags.tut===5&&cartOn()){cartDog();return false}if(pr){showInfo({t:'prop',o:pr},true,innerWidth/2,innerHeight*.55);return false}
+  if(solid(nx,ny)){const pr=props.find(p=>p.tx===nx&&p.ty===ny&&FL[p.kind]);if(pr&&pr.m3k==='wagonover'&&flags.tut===5&&cartOn()){cartDog();return false}if(pr&&tapUse(pr)){showInfo({t:'prop',o:pr},true,innerWidth/2,innerHeight*.55);return false}
     if(isWater(nx,ny)&&!flags.tut_water){flags.tut_water=1;log('Deep water. Nobody here can swim, but shove a foe in and the splash stuns them.','#9cf')}
     P.lx=dx*.12;P.ly=dy*.12;SFX.bump();return false}
   const ex=exits.find(e=>e.x===nx&&e.y===ny);if(ex&&combat){log('You cannot leave in the middle of a battle!','#ff8a7a');SFX.deny();return false}
@@ -4131,15 +4131,15 @@ function cartFrame(dt){if(!CSC.live)return;if(!cartOn()||state!=='play'||cur.id!
   if(CSC.wagon){const g=flags.cartS-CSC.d,m=Math.sign(g)*Math.min(Math.abs(g),dt*(2.2+Math.abs(g)*4.5));CSC.mov=Math.abs(g)>.02;CSC.d+=m;cartPlace()}
   if(CSC.chip&&s===3&&items.some(i=>i.id==='turnstone')&&(CSC.z-=dt)<0){CSC.z=.5;burst(TX(CSC.chip[0]),TY(CSC.chip[1])-4,'#ffe8a0',3,26,-40,1.4,.7)}
   // rain on the ground
-  if(CSC.rain>.05&&parts.length<260){const vw=cw/SC,vh=ch/SC;for(let n=CSC.rain*dt*170;n>0;n--){if(n<1&&fr()>n)break;const x=camX+(fr()-.5)*vw,y=camY+(fr()-.55)*vh;parts.push({x,y,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.75)',s:1,t:0,life:.16})}}}
+  if(CSC.rain>.05&&parts.length<260){const vw=cw/SC,vh=ch/SC;for(let n=CSC.rain*dt*170;n>0;n--){if(n<1&&fr()>n)break;const x=camX+(fr()-.5)*vw,y=camY+(fr()-.55)*vh;parts.push({x,y,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.4)',s:1,t:0,life:.16})}}}
 // the cart's shadow on the road
 function cartShade(){const W=CSC.wagon;if(!CSC.live||!W)return;ctx.save();ctx.translate(W.x,W.y+2);ctx.rotate(Math.atan2(CSC.hy*.6,CSC.hx));ctx.fillStyle='rgba(8,10,20,.34)';ctx.beginPath();ctx.ellipse(0,0,25,11,0,0,6.283);ctx.fill();ctx.restore()}
 // rain falls whether you move or not: two sheets of streaks sliding over the view
 let cartWet=null;
 function cartScreen(){if(!CSC.live)return;const r=CSC.rain;
   if(r>.02){if(!cartWet){cartWet=[[26,7,.5],[40,4,.34]].map(([n,l,a],q)=>{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),R=rng(77+q);g.fillStyle='rgba(206,224,246,'+a+')';for(let i=0;i<n;i++){const x=R()*160|0,y=R()*160|0,L=l+(R()*l|0);for(let k=0;k<L;k++)g.fillRect((x-(k>>2)+160)%160,(y+k)%160,1,1)}return c})}
-    ctx.globalAlpha=r*.2;ctx.fillStyle='#1c2a44';ctx.fillRect(0,0,cw,ch);ctx.imageSmoothingEnabled=false;
-    cartWet.forEach((im,q)=>{const k=Math.max(1,Math.round(SC*(q?.45:.7))),S=160*k,v=q?430:640,oy=Math.floor(T*v*k/2)%S,ox=-Math.floor(T*v*k/8)%S;ctx.globalAlpha=r*(q?.55:.8);for(let y=oy-S;y<ch;y+=S)for(let x=ox;x<cw;x+=S)ctx.drawImage(im,x,y,S,S)});ctx.globalAlpha=1}
+    ctx.globalAlpha=r*.1;ctx.fillStyle='#1c2a44';ctx.fillRect(0,0,cw,ch);ctx.imageSmoothingEnabled=false;
+    cartWet.forEach((im,q)=>{const k=Math.max(1,Math.round(SC*(q?.45:.7))),S=160*k,v=q?430:640,oy=Math.floor(T*v*k/2)%S,ox=-Math.floor(T*v*k/8)%S;ctx.globalAlpha=r*(q?.24:.34);for(let y=oy-S;y<ch;y+=S)for(let x=ox;x<cw;x+=S)ctx.drawImage(im,x,y,S,S)});ctx.globalAlpha=1}
   if(CSC.black>0){ctx.globalAlpha=Math.min(1,CSC.black*1.35);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}}
 
 // ================= talents (each hero levels on their own) =================
@@ -4231,9 +4231,9 @@ function infoHtml(ref,pin){let h='',acts='';const close=pin?'<button class="x" i
     if(o.used||o.freed)h+='<div class="dim">You have already done what you can here. (It may renew after you sleep.)</div>';
     else if(pin){const av=f.acts.map((a,k)=>[a,k]).filter(([a])=>!a.h||a.h.includes(H.id));const others=f.acts.filter(a=>a.h&&!a.h.includes(H.id));
       for(const[a,k]of av)acts+='<button class="act '+a.r+'" data-a="'+k+'">'+a.n+' <small>'+(a.w||(a.r==='safe'?'safe':'risky'))+(a.h?' · '+H.cls:'')+'</small></button>';
-      if(acts&&d>1)acts='<div class="dim">Clicking an option walks you there.</div>'+acts;
+      if(acts&&d>1)acts='<div class="dim">He will walk there.</div>'+acts;
       if(others.length){const who=others.map(a=>a.n.toLowerCase()+' ('+a.h.map(id=>JOBS[id]?JOBS[id].n:HD(id).cls).join('/')+')');const inParty=others.some(a=>a.h.some(id=>party.some(q=>hdOf(q).id===id&&q!==P)));acts+='<div class="dim">Other heroes could: '+who.join(', ')+'.'+(inParty?' Switch leader with Tab.':'')+'</div>'}}
-    else if(f.acts.some(a=>!a.h||a.h.includes(H.id)))h+='<div class="dim">Click to interact.</div>'}
+    else if(f.acts.some(a=>!a.h||a.h.includes(H.id)))h+=''}
   else if(ref.t==='wisp'){h='<b>Wisp</b>'+close+'<div class="flav">'+FL.wisp.d+'</div>'+(flags.jar?'<div class="pro">Click it when it is within 2 tiles to catch it in your jar.</div>':'')}
   else if(ref.t==='tock'){h='<b>'+WISP+'</b>'+close+'<div class="flav">Your wisp friend. Asks a question, then waits.</div>';if(pin)acts='<button class="act safe" data-tock="1">Ask '+WISP+' what to do</button>'}
   return h+(acts?'<div class="acts">'+acts+'</div>':'')}
@@ -4306,8 +4306,8 @@ function drawBigMap(){const c=$('bigmap');const s=Math.max(3,Math.min(12,Math.fl
   for(const m of mons)if(!m.dead&&!m.obj&&vis[m.y][m.x]){g.fillStyle=g.shadowColor='#e0503a';g.fillRect(m.x*s+1,m.y*s+1,s-2,s-2)}
   g.font='bold '+Math.max(9,s*1.4)+'px monospace';g.textAlign='center';for(const e of exits){if(!seen[e.y][e.x])continue}
   for(const h of alive()){g.fillStyle=g.shadowColor='#7aff8a';g.shadowBlur=s*2.4;g.fillRect(h.x*s,h.y*s,s,s)}g.shadowBlur=0}
-const HELP_BT='<b>Move</b>: arrows or WASD, or click where to go. On a phone, hold and lean.<br><b>Look</b>: hover or click anything. <b>Talk</b>: walk into people.<br><b>Turn the view</b>: E and R. <b>Journal</b>: J. <b>Party and gear</b>: I. <b>Map</b>: M. <b>Menu</b>: Esc.<br><br><b>Fights</b>: touch a foe to begin. The line at the top is who acts next. The sign over a foe is what it means to do, and to whom.<br><b>Gathering</b>: hit it with what it is weak to before it lets go. It falls over, and you take a turn from it.<br><b>Front and back</b>: blades reach only the front line while anyone stands in it. Arrows land softer in the back.<br><b>The blue bar</b> fills slowly, from fight to fight. Full, it is one great blow with a small game to play. So is the gold clock: Strike Twelve.<br><b>The ring</b>: press as it closes, to hit harder or be hit less.<br><b>Wait</b> gives your place to the next friend. <b>Take back</b> uses the Turn-Stone: once, until you sleep.';
-const HELP='<b>Move</b>: arrows / WASD, or click a tile (you walk there one turn at a time).<br><b>Attack</b>: walk into a foe. <b>Abilities</b>: 1 2 3. <b>Potion</b>: Q. <b>Bombs, scrolls, stones</b>: 4 5 6.<br><b>Turn the view</b>: E and R. <b>Wait</b>: Space. <b>Undo</b>: U (uses a Turn-Stone charge). <b>Switch leader</b>: Tab (out of battle).<br><b>Look</b>: hover or click anything. <b>Talk</b>: walk into people.<br><b>Journal</b>: J. <b>Party and gear</b>: I. <b>Map</b>: M. <b>Menu</b>: Esc.<br><br>Every action costs time. In battle every hero and every monster has their own turn on one shared clock: the bar at the top shows who moves next. Red tiles show where a big attack will land next turn.<br><br><b>An open eye</b> over a foe: it has read you. The same attack from the same spot will be turned aside. Move, shove it, or use an ability.<br><b>Gold sparks</b> over a foe: it missed or is stunned, and is wide open. Kill it like that, or while it is winding up, and its turn is yours.';
+const HELP_BT='<b>Move</b>: arrows or WASD, or click where to go. On a phone, hold and lean.<br><b>Look</b>: right-click anything, or hold a finger on it. <b>Talk</b>: walk into people.<br><b>Turn the view</b>: E and R. <b>Journal</b>: J. <b>Party and gear</b>: I. <b>Map</b>: M. <b>Menu</b>: Esc.<br><br><b>Fights</b>: touch a foe to begin. The line at the top is who acts next. The sign over a foe is what it means to do, and to whom.<br><b>Gathering</b>: hit it with what it is weak to before it lets go. It falls over, and you take a turn from it.<br><b>Front and back</b>: blades reach only the front line while anyone stands in it. Arrows land softer in the back.<br><b>The blue bar</b> fills slowly, from fight to fight. Full, it is one great blow with a small game to play. So is the gold clock: Strike Twelve.<br><b>The ring</b>: press as it closes, to hit harder or be hit less.<br><b>Wait</b> gives your place to the next friend. <b>Take back</b> uses the Turn-Stone: once, until you sleep.';
+const HELP='<b>Move</b>: arrows / WASD, or click a tile (you walk there one turn at a time).<br><b>Attack</b>: walk into a foe. <b>Abilities</b>: 1 2 3. <b>Potion</b>: Q. <b>Bombs, scrolls, stones</b>: 4 5 6.<br><b>Turn the view</b>: E and R. <b>Wait</b>: Space. <b>Undo</b>: U (uses a Turn-Stone charge). <b>Switch leader</b>: Tab (out of battle).<br><b>Look</b>: right-click anything, or hold a finger on it. <b>Talk</b>: walk into people.<br><b>Journal</b>: J. <b>Party and gear</b>: I. <b>Map</b>: M. <b>Menu</b>: Esc.<br><br>Every action costs time. In battle every hero and every monster has their own turn on one shared clock: the bar at the top shows who moves next. Red tiles show where a big attack will land next turn.<br><br><b>An open eye</b> over a foe: it has read you. The same attack from the same spot will be turned aside. Move, shove it, or use an ability.<br><b>Gold sparks</b> over a foe: it missed or is stunned, and is wide open. Kill it like that, or while it is winding up, and its turn is yours.';
 
 // ================= saving =================
 const SAVE_KEY='cott_ch1_save'+(window.COTT_TURN?'_turn':'');
@@ -4476,6 +4476,8 @@ function pathTufts(g,edges){const BI=BIOME[B.biome],lt=BI.t[0],dk=BI.t[1];
 
 // ---------- walls: crumbling outlines, lit rock tops, broken faces, rubble and shade at their feet ----------
 const WSTY={village:'earth',blossom:'earth',cave:'rock',fort:'rock',shroom:'shroom',snow:'snow',temple:'masonry'};
+// From a higher lens the top of a wall is deeper: that part of the picture is drawn as deep as the ground under it, so no floor shows between two rows.
+function wallRow(im,sx,w,x,y,dw){const k=C3.active&&C3.pit?Math.max(1,C3.sp*TW/TH):1;if(k<1.02){ctx.drawImage(im,sx,0,w,WRH,x,y,dw||w,WRH);return}const q=TH*(k-1);ctx.drawImage(im,sx,0,w,TH,x,y-q,dw||w,TH+q+.6);ctx.drawImage(im,sx,TH,w,WRH-TH,x,y+TH,dw||w,WRH-TH)}
 const WRH=TH+WH+6; // a wall row's canvas: the tile's top, its face below, and room for rubble
 function bakeWalls(img,W,H){
   // a place without one wall in it needs no pictures of walls: every row is the same empty dot
@@ -5911,7 +5913,7 @@ function paintWorld(){if(C3.mid){SC=c3SC;C3.mid=0}/* the last frame never finish
   // everything that stands up, sorted by its feet
   const L=[];const inView=(tx,ty,m=3)=>tx>=x0-m&&tx<=x1+m&&ty>=y0-2&&ty<=y1+m+2;
   const rm=on3&&rmReady();if(rm)rmStack(L,x0,y0,x1,y1);
-  if(!rm&&C3.a&&on3)trnWallRows(L);else if(!rm)for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;if(wallNone(y))continue;L.push([y*TH-1.5,()=>ctx.drawImage(wallRows[yy],vx,0,vw,WRH,vx,yy*TH-WH,vw,WRH),(y+1)*TH])}
+  if(!rm&&C3.a&&on3)trnWallRows(L);else if(!rm)for(let y=Math.max(0,y0-1);y<=Math.min(MH-1,y1+1);y++){const yy=y;if(wallNone(y))continue;L.push([y*TH-1.5,()=>wallRow(wallRows[yy],vx,vw,vx,yy*TH-WH),(y+1)*TH])}
   for(const t of trees)if(!t.gone&&inView(t.tx,t.ty))L.push([FY(t.ty)-.4,()=>{blitSway(C3.fgL?c3Shade(t.img,C3.fgL):t.img,t.x,t.y,B.sway,t.ph);if(t.acc)drawTreeAcc(t)},undefined,undefined,(s,ox,oy)=>{const im=frameOf(t.img);return im?[(t.x-im.width/2)*s+ox,(t.y-im.height)*s+oy,im.width*s,im.height*s]:null},,[t.x,FY(t.ty),-.4]]);
   for(const b of bldgs)if(inView(b.x,b.y,b.m3?7:5))L.push([FY(b.y)-.2,()=>{const im=weathered(frameOf(b.img,b.x),b.seed,b.wo);b._im=im;blit(im,b.px,b.py);if(b.foot)blit(b.foot,b.px,b.py+2);if(b.over)b.over(b,im);if(b.m3M)b3Glow(b);hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1})},b.py,b,(s,ox,oy)=>{const im=b.img;return[(b.px-im.width/2)*s+ox,(b.py-im.height)*s+oy,im.width*s,im.height*s]},,[b.px,b.py,-.2]]);
   for(const p of props)if(!p.gone&&inView(p.tx,p.ty)&&seen[p.ty][p.tx])L.push([FY(p.fy!=null?p.fy:p.ty)-.3,()=>{if(p.draw){p.draw();return}/* something with a body of its own */let im=frameOf(p.img,p.tx);const pk=!cur.indoor&&PKIND[p.kind];if(pk&&(p.kind!=='well'||im===WELL))im=weathered(im,((hash(p.tx,p.ty)*3)|0)+1,pk);blitSway(im,p.x,p.y,SWAMP[p.kind]||0,p.ph);if(p.foot)blit(p.foot,p.x,p.y+1);hits.push({x:p.x-im.width/2,y:p.y-im.height,w:im.width,h:im.height,ref:{t:'prop',o:p},prop:1});
@@ -6346,7 +6348,7 @@ function phsSpots(L){const now=performance.now(),dt=Math.min(.1,(now-(PHS.at||no
   return S}
 function phsDraw(S,d,draw){const r=S.length?phsRect(d):null,Q=r?S.filter(H=>phsKey(d)>H.key&&r[0]<H.cx+H.r&&H.cx-H.r<r[0]+r[2]&&r[1]<H.cy+H.r&&H.cy-H.r<r[1]+r[3]):[];
   const go=i=>{if(i>=Q.length)draw();else c3Peek(Object.assign({},Q[i],{x:-1e5,y:-1e5,w:2e5,h:2e5,n:i}),r,()=>go(i+1))};go(0)}
-function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const deep=typeof btDeepIn==='function'&&BTC.low&&party.length?phsSpots(L):null,H=deep?null:c3HeroSpot();
+function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const deep=typeof btDeepIn==='function'&&BTC.low&&party.length?phsSpots(L):null,H=deep?null:c3HeroSpot(),hero=deep&&!cur.indoor&&!cur.dark?c3HeroSpot():null;
   // seeing the hero through something that hides them needs the standing things on a sheet of their own; that is rare, so only then
   C3.sheet=!!H&&L.some(d=>{const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0];if(!d[4]||fy<=H.fy+3)return false;const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return!!r&&r.sx<H.x+H.w&&H.x<r.sx+r.sw&&r.sy<H.y+H.h&&H.y<r.sy+r.sh}
     if(fy>=H.fy+TH*9)return false;const s=c3S(fy);if(s<=0)return false;const r=v?d[4](s,c3X(v[0],fy)-A[0]*s,c3Y(fy)-A[1]*s):d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s);return!!r&&r[0]<H.x+H.w&&H.x<r[0]+r[2]&&r[1]<H.y+H.h&&H.y<r[1]+r[3]});
@@ -6356,7 +6358,7 @@ function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const deep=typeof
     if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy,up)-(d[5]||96)*s>ch)continue}
     C3.vx0=-ox/s;C3.vx1=(cw-ox)/s;
     const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
-    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=deep?1:b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):b.see?b3Fade(b,H,fy):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if(deep)phsDraw(deep,d,go);else if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
+    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=deep&&(b.p3||!hero)?1:b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):b.see?b3Fade(b,H,fy):1:b3Fade(b,hero||H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if(deep&&fa>.98)phsDraw(deep,d,go);else if(deep)go();else if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();{const q=cur.rise?riseAt(b.px!=null?b.px:b.x,b.py!=null?b.py:b.y):0;if(q){const k=c3S(fy,q);ctx.setTransform(k,0,0,k,v?c3X(v[0],fy,q)-A[0]*k:C3.cx-C3.tx*k,v?c3Y(fy,q)-A[1]*k:c3Y(fy,q)-fy*k)}else ctx.setTransform(s,0,0,s,ox,oy)}if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
       if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
       c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(deep&&d[4]&&deep.length)phsDraw(deep,d,()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();
@@ -6508,7 +6510,7 @@ function trnWalls(){const q=trnQ();if(!q)return null;let S=TRN.W;if(!S||S.of!==w
 function trnPlane(ax,ay,bx,by,len,fn){const A=trnV(ax,ay),B=trnV(bx,by),s=c3S(A[1]),X0=c3X(A[0],A[1]),Y0=c3Y(A[1]),X1=c3X(B[0],B[1]),Y1=c3Y(B[1]);ctx.setTransform((X1-X0)/len,(Y1-Y0)/len,0,(s+c3S(B[1]))/2,X0,Y0);fn();ctx.setTransform(1,0,0,1,0,0)}
 function trnWallRows(L){const S=trnWalls();if(!S)return;const q=trnQ(),W=MW*TW,H=MH*TH,n=3,ca=[1,0,-1,0][q],sa=[0,1,0,-1][q],at=(x,y)=>{const dx=x-S.w*TW/2,dz=(y-S.h*TH/2)*2;return[W/2+dx*ca+dz*sa,H/2+(dz*ca-dx*sa)/2]};
   for(let y=0;y<S.h;y++){if(S.none[y])continue;for(let x=0;x<S.w;x+=n){const x1=Math.min(S.w,x+n),a=at(x*TW,(y+1)*TH),b=at(x1*TW,(y+1)*TH),len=(x1-x)*TW,m=at((x+x1)/2*TW,(y+1)*TH),v=trnV(m[0],m[1]),X=c3X(v[0],v[1]),s=c3S(v[1]);if(s<=0||X+len*s<0||X-len*s>cw||c3Y(v[1])<-60*s||c3Y(v[1])-WRH*s>ch)continue;
-    L.push([0,()=>trnPlane(a[0],a[1],b[0],b[1],len,()=>ctx.drawImage(S.rows[y],x*TW,0,len,WRH,0,-WH-TH,len+.4,WRH)),m[1],,,,[m[0],m[1],-TH-1.5]])}}}
+    L.push([0,()=>trnPlane(a[0],a[1],b[0],b[1],len,()=>wallRow(S.rows[y],x*TW,len,0,-WH-TH,len+.4)),m[1],,,,[m[0],m[1],-TH-1.5]])}}}
 // a washing line is hung between two posts: the cloth is a plane, the posts are not
 function trnLine(l){const w=l.x1-l.x0;trnPlane(l.x0,l.y,l.x1,l.y,w,()=>{ctx.translate(-l.x0,-l.y);drawLine(l)});for(const x of[l.x0,l.x1]){const v=trnV(x,l.y),s=c3S(v[1]);ctx.setTransform(s,0,0,s,c3X(v[0],v[1]),c3Y(v[1]));blit(LVS.post,0,0)}}
 
@@ -6689,12 +6691,12 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform float uSnow;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
+uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform float uSnow;uniform vec4 uFl;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
 bool is(float m,float k){return abs(m-k)<.5;}
-void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
+void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;if(uFl.a>0.){gl_FragColor=vec4(uFl.rgb*uFl.a,uFl.a);return;}
  if(uDye.w!=0.){float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),k=uDye.w>0.?1.:smoothstep(.28,.5,(hi-lo)/max(hi,.02));c.rgb=mix(c.rgb,min(vec3(1.),uDye.rgb*dot(c.rgb,vec3(.3,.5,.2))),k);}
  if(vS>1.9){gl_FragColor=vec4(c.rgb*1.12,1.);return;}
  float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));vec3 n=normalize(vN);float m=vMt,h=vH,up=n.y;
@@ -6760,7 +6762,7 @@ function b3Watch(){if(B3.lost){if(performance.now()>B3.tryT&&!document.hidden)b3
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uUp','uC','uC2','uR','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uFl','uUp','uC','uC2','uR','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();if(typeof ktTextures3==='function')ktTextures3();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
@@ -7095,7 +7097,13 @@ function b3Proj(p){if(C3.a)p=b3View(p);const sp=C3.sp,cp=C3.cp,rel=p[2]-C3.ty*B3
 function b3Rect(M,all){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
   const sp=C3.sp,cp=C3.cp,c0=B3.cp,tz=C3.ty*B3.k;let off=false;const co=C3.co,si=C3.si,tx=C3.tx,trn=C3.a;b3Each(M,(x,h,z)=>{if(trn){const dx=x-tx,dz=z-tz;x=tx+dx*co-dz*si;z=tz+dx*si+dz*co}const rel=z-tz,d=C3.D-rel*cp-h/c0*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h/c0*cp-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return all?{sx:0,sy:0,sw:cw,sh:ch}:null;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
-function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M,b.all);if(r){b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
+// Whatever he would walk into and that is no bigger than a cart has the faintest pale line round it, so it can be told from what only lies about.
+// (the shape is drawn in one flat colour a pixel to each side, and then itself on top). How wide, in screen pixels; 0 for none.
+const B3RIM=[1,.93,.74,.6],B3AROUND=[[-1,0],[1,0],[0,-1],[0,1]];
+function b3Edge(b){if(btHere())return 0;if(b._ed==null){const M=b.m3M,F=typeof trnFoot==='function'?trnFoot(M.mesh):[0,0,0,0],small=F[1]-F[0]<58&&F[3]-F[2]<58;
+    b._ed=!small||/fence|wall|rail|hedge|gate|post/.test(b.kind||'')||b.all||b.bt!=null||b.up===0?0:b.solid_||b.p3==='prop'&&b.tx!=null&&b.ty!=null?1:0}
+  return b._ed&&(b.solid_||solid(b.tx,b.ty))?Math.max(1,Math.round(C3.ZS*.5)):0}
+function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M,b.all);if(r){const e=b3Edge(b);if(e){r.sx-=e;r.sy-=e;r.sw+=2*e;r.sh+=2*e}b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
   if(C3.a&&trnSwing()&&rmReady())trnOne(todo);
   for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);if(rmReady())rmGlass();const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
@@ -7107,7 +7115,9 @@ function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3]
   if(!still){gl.scissor(0,0,B3.aw,B3.ah);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
   // each model in its own cell, through the lens shifted so that its place on the screen falls on the cell
   for(const b of draw){const r=b._r,a=b._a;gl.scissor(a[0],B3.ah-a[1]-a[3],a[2],a[3]);if(still)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform4f(B3.L.uC,C3.F*q,C3.D,(C3.cx-r.sx)*q+a[0],(C3.cy-r.sy)*q+a[1]);b3Run(b.m3M)}
+    const e=b3Edge(b)*q,ex=(C3.cx-r.sx)*q+a[0],ey=(C3.cy-r.sy)*q+a[1];
+    if(e){gl.depthMask(false);gl.uniform4f(B3.L.uFl,...B3RIM);for(const[i,j]of B3AROUND){gl.uniform4f(B3.L.uC,C3.F*q,C3.D,ex+i*e,ey+j*e);b3Run(b.m3M)}gl.uniform4f(B3.L.uFl,0,0,0,0);gl.depthMask(true)}
+    gl.uniform4f(B3.L.uC,C3.F*q,C3.D,ex,ey);b3Run(b.m3M)}
   gl.disable(gl.SCISSOR_TEST);if(GX.on){gxBack();return}const k=c3Canvas('B',B3.aw,B3.ah),g=k.getContext('2d');g.globalCompositeOperation='copy';
   if(!still)g.drawImage(c,0,0);else for(const b of draw){const a=b._a;g.save();g.beginPath();g.rect(a[0],a[1],a[2],a[3]);g.clip();g.drawImage(c,a[0],a[1],a[2],a[3],a[0],a[1],a[2],a[3]);g.restore()}
   g.globalCompositeOperation='source-over'}
@@ -8682,7 +8692,7 @@ function rmBuild(){RM.L=[];RM.up=0;RM.set=null;RM.ladder=RM.ob=null;if(!rmOn())r
 const rmReady=()=>RM.L.length>0&&rmOn();
 // the walls and what is not a prop (ways up and down, chests, barrels), into the stack of standing things
 function rmStack(L,x0,y0,x1,y1){for(const o of RM.L){if(o.see){if(!o.lit&&!(o.lit=o.see.some(t=>seen[t[1]][t[0]])))continue;L.push([0,()=>{},o.fy,o,,,o.trn]);continue}if(o.row!=null){if(o.row<y0-5||o.row>y1+5)continue;if(!o.lit&&!(o.lit=[0,1,2,3,4,5].some(d=>seen[o.row+d]&&seen[o.row+d].some(v=>v))))continue}L.push([o.sort,()=>{},o.fy,o])}}
-function rmObj(o,kind,x,y,v){const k=kind+(v||0);if(o._rk!==k){o._rk=k;const m=b3Place(b3Mesh('p|'+kind+'|1||'+(v||0),P3KIND[kind],{x:0,z:0,s:1,v:v||0}),x,y*B3.k,0);if(m)m.bare=1;o._ro=m?{m3M:m,p3:'room'}:null}if(o._ro){o._ro.m3M.at[0]=x;o._ro.m3M.at[1]=y*B3.k}return o._ro}
+function rmObj(o,kind,x,y,v){const k=kind+(v||0);if(o._rk!==k){o._rk=k;const m=b3Place(b3Mesh('p|'+kind+'|1||'+(v||0),P3KIND[kind],{x:0,z:0,s:1,v:v||0}),x,y*B3.k,0);if(m)m.bare=1;o._ro=m?{m3M:m,p3:'room',solid_:/^(chest|barrelm)$/.test(kind)}:null}if(o._ro){o._ro.m3M.at[0]=x;o._ro.m3M.at[1]=y*B3.k}return o._ro}
 // a click box for one of those: the size of its model on the screen
 function rmHit(o,ref,x,y,w,h){const r=o._r;if(r)hits.push({x:x-w/2,y:y-h,w,h,ref,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}
 
@@ -9669,7 +9679,7 @@ function srHop(){const g=npcs.find(n=>n.id==='turnip');if(!g||SRS.go)return;cons
   SRS.go={n:g,pts:pts&&pts.length?pts:[to],px:g.rx,py:g.ry}}
 
 function srFrame(dt){SRS.rain=Math.max(0,SRS.rain-dt/26);if(!cur||state!=='play')return;
-  if(SRS.rain>.02&&!cur.indoor&&parts.length<260){const vw=cw/SC,vh=ch/SC,k=Math.min(1,SRS.rain*3);for(let n=k*dt*150;n>0;n--){if(n<1&&fr()>n)break;parts.push({x:camX+(fr()-.5)*vw,y:camY+(fr()-.55)*vh,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.7)',s:1,t:0,life:.16})}}
+  if(SRS.rain>.02&&!cur.indoor&&parts.length<260){const vw=cw/SC,vh=ch/SC,k=Math.min(1,SRS.rain*3);for(let n=k*dt*150;n>0;n--){if(n<1&&fr()>n)break;parts.push({x:camX+(fr()-.5)*vw,y:camY+(fr()-.55)*vh,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.4)',s:1,t:0,life:.16})}}
   if(cur.id!=='grove')return;
   for(const p of props)if(p.kind==='srhedge')p.x=TX(p.tx)+(T-SRS.shake<.35?Math.sin(T*46+p.tx)*1.3:0);
   const S=SRS.sc,g=npcs.find(n=>n.id==='turnip');
@@ -13080,7 +13090,7 @@ C6.gr.push(()=>{if(!cur||cur.id!=='packet')return;const s=PKT.sea,v=Math.min(1,P
  if(v>.1){for(let i=0;i<26;i++){const u=((i/26+s*.006)%1),x=PKX1-u*(PKX1-PKX0+190),w=(pkW(x)||24-(PKX0-x)*.02)+(x<PKX0?0:15),a=(1-u)*.5*v;for(const k of[-1,1]){if(k<0&&x>PKX0)continue;ctx.fillStyle='rgba(236,250,252,'+a.toFixed(2)+')';ctx.fillRect(x,PKY+k*(w+u*5)+(k>0?0:0),7+u*14,1.4)}}
   ctx.fillStyle='rgba(236,250,252,.55)';for(let i=0;i<9;i++)ctx.fillRect(PKX1-8+Math.sin(T*7+i*2)*4-i*7,PKY+10+i*2.2+Math.sin(T*9+i)*1,7,1.4)}
  if(PKT.wet>0){ctx.globalAlpha=.55*PKT.wet;ctx.fillStyle='#5a90a4';for(let i=0;i<14;i++){const x=260+i*31+Math.sin(T*1.6+i)*7,w=Math.max(4,pkW(x)-6),y=PKY+Math.sin(i*2.4)*w*.7;ctx.beginPath();ctx.ellipse(x,y,(20+(i*7)%15)*PKT.wet,(3.6+i%3)*PKT.wet,0,0,6.3);ctx.fill()}ctx.globalAlpha=1}ctx.restore()});
-C6.ov.push(()=>{if(!cur||cur.id!=='packet'||!PKT.rain||state!=='play')return;ctx.save();ctx.fillStyle='rgba(14,22,40,.24)';ctx.fillRect(0,0,cw,ch);ctx.strokeStyle='rgba(190,214,236,.4)';ctx.lineWidth=Math.max(1,SC*.5);ctx.beginPath();for(let i=0;i<120;i++){const h=hash(i,1),q=(T*(1.6+h)+hash(i,4))%1,x=hash(i,2)*(cw+200)-q*150,y=q*(ch+80)-40,l=(16+h*18)*Math.max(1,SC*.4);ctx.moveTo(x,y);ctx.lineTo(x-l*.3,y+l)}ctx.stroke();if(PKT.flash>0){ctx.fillStyle='rgba(210,224,255,'+(PKT.flash*.55).toFixed(2)+')';ctx.fillRect(0,0,cw,ch)}ctx.restore()});
+C6.ov.push(()=>{if(!cur||cur.id!=='packet'||!PKT.rain||state!=='play')return;ctx.save();ctx.fillStyle='rgba(14,22,40,.16)';ctx.fillRect(0,0,cw,ch);ctx.strokeStyle='rgba(190,214,236,.2)';ctx.lineWidth=Math.max(1,SC*.5);ctx.beginPath();for(let i=0;i<120;i++){const h=hash(i,1),q=(T*(1.6+h)+hash(i,4))%1,x=hash(i,2)*(cw+200)-q*150,y=q*(ch+80)-40,l=(16+h*18)*Math.max(1,SC*.4);ctx.moveTo(x,y);ctx.lineTo(x-l*.3,y+l)}ctx.stroke();if(PKT.flash>0){ctx.fillStyle='rgba(210,224,255,'+(PKT.flash*.55).toFixed(2)+')';ctx.fillRect(0,0,cw,ch)}ctx.restore()});
 C6.fr.push(dt=>{if(!cur||cur.id!=='packet'||state!=='play'){PKT.rain=0;return}const g=pkLeg();PKT.t+=dt;const want=g===1?0:g===0?.15+PKT.sail*.3:1.05;PKT.v+=(want-PKT.v)*Math.min(1,dt*.8);const d=PKT.v*62*dt;PKT.sea+=d*1.3;
  if(d>.02&&g!==1)for(const p of PKT.coast){const s=(p.m3o.v===4?.18:.55)*d;c7Move(p,-s,0);if(p.x<-330)c7Move(p,1560,0)}for(const t of PKT.trees||[]){t.x=t.co.x+t.ox;t.tx=Math.max(0,Math.min(MW-1,t.x/TW|0))}
  if(g===1&&fr()<dt*3)parts.push({x:460+(((T*.7)|0)%3)*72,y:20,vx:5+fr()*4,vy:-10,t:0,life:2.6,c:'#b8b4ac',s:2.4,g:-3});if(PKT.flash>0)PKT.flash-=dt*3;if(g===2&&fr()<dt*.07){PKT.flash=1;later(.5+fr(),()=>{noise(1.4,.16,180);tone(52,1.6,'sawtooth',.05,34)})}
@@ -18714,8 +18724,8 @@ function btFloorMap(w,fl){const id=w.id+'#'+fl,L=BTCEL[fl-1],tiles=L.rows.map(r=
 function btFall(){state='play';combat=false;$('order').style.display='none';targeting=null;travel=null;perkQ=[];WND.falls++;const w=WINDINGS[WND.id],last=WND.fl>wFl(w);
  fadeT=1;fadeFn=()=>{for(const h of party){h.down=false;h.hp=h.max;h.poison=h.burn=h.blind=0;h.tele=null}setActor(party[0]);for(const k in WND.bag||{})inv[k]=Math.max(inv[k]||0,WND.bag[k]);cutscene=null;loadMap(last?windKeeper(w):windFloor(w,WND.fl),'start');
   later(.9,()=>bigText('THE HOUR LETS YOU GO','#b8b8c8','Back at the stairs. What you learned, you keep.'))}}
-// the lens looks down at 45 degrees in every dungeon, so the floor can be read; 30 out of doors and in rooms. (A fight has its own lens.)
-const BTDEEP=new Set(['culvert','seam','anvil','anvilr','junction']),btDeepIn=()=>cur.id.includes('#')||BTDEEP.has(cur.id);
+// the lens looks down at 45 degrees in every dungeon and out of doors, so the ground can be read; 30 in rooms, and on the title. (A fight has its own lens.)
+const BTDEEP=new Set(['culvert','seam','anvil','anvilr','junction']),btDeepIn=()=>cur.id.includes('#')||BTDEEP.has(cur.id)||!cur.indoor&&state!=='title'&&state!=='prologue';
 C6.fr.push(()=>{const on=BTL.on&&cur&&btDeepIn()&&!btHere();if(on&&!BTC.on){C3.pit=BTX.pit*btDeg;BTC.low=1}else if(BTC.low&&!on){BTC.low=0;if(!btHere())C3.pit=null}});
 
 // ================= the new battles, on trial: so that it can be read at a glance =================
@@ -19232,10 +19242,10 @@ function btAlong(L,k,d,us){const c=i=>L[1][i]*2-(L[0][i]+L[2][i])/2,q=i=>(1-k)*(
 function btStrip(L,d0,d1,us,col,al){const N=10,k=i=>-.13+1.26*i/N;ctx.fillStyle=col;ctx.globalAlpha=al;ctx.beginPath();for(let i=0;i<=N;i++)ctx[i?'lineTo':'moveTo'](...btAlong(L,k(i),d0,us));for(let i=N;i>=0;i--)ctx.lineTo(...btAlong(L,k(i),d1,us));ctx.closePath();ctx.fill()}
 // held: somebody is standing in it. hard: this is the line a blade meets first
 function btLineDraw(L,r,us,al,hard,held){L=L.slice().sort((a,b)=>a[1]-b[1]);const C=hard?BTWARM[us]:BTCOOL,S=BTL.st,f=Math.max(0,1-(T-(S.lnT&&S.lnT[us+''+r]||-9))/.7);
- if(hard){btStrip(L,-.95,.85,us,'#0c0610',al*.5);btStrip(L,-.85,.72,us,C[1],al*(.34+.3*f));btStrip(L,.12,.72,us,C[0],al*(.2+.2*f));btStrip(L,.62,.96,us,'#0c0610',al*.9);btStrip(L,.69,.89,us,C[0],al);
-  for(const k of[0,.25,.5,.75,1]){const t=(w,o)=>{ctx.beginPath();ctx.moveTo(...btAlong(L,k-.055*w,.9,us));ctx.lineTo(...btAlong(L,k,1.3+o,us));ctx.lineTo(...btAlong(L,k+.055*w,.9,us));ctx.fill()};ctx.globalAlpha=al*.8;ctx.fillStyle='#0c0610';t(1.7,.14);ctx.globalAlpha=al;ctx.fillStyle=C[0];t(1,0)}}
- else if(r){btStrip(L,-.62,.62,us,'#080a1c',al*.5);btStrip(L,-.5,.5,us,C[1],al*(.3+.4*f))}
- for(const c of L){const x=TX(c[0]),y=FY(c[1])-2;if(hard){ctx.globalAlpha=al*.4;ctx.fillStyle='#140a10';ctx.beginPath();ctx.ellipse(x,y,16,8,0,0,6.2832);ctx.fill();btRingOn(x,y,15,C[0],2.4,al*.95);btRingOn(x,y,11,C[1],1,al*.6)}else btRingOn(x,y,13,C[0],1.1,al*(r?.6:.3))}}
+ if(hard){btStrip(L,-.95,.85,us,'#0c0610',al*.2);btStrip(L,-.85,.72,us,C[1],al*(.17+.3*f));btStrip(L,.12,.72,us,C[0],al*(.1+.2*f));btStrip(L,.62,.96,us,'#0c0610',al*.4);btStrip(L,.69,.89,us,C[0],al*.55);
+  for(const k of[0,.25,.5,.75,1]){const t=(w,o)=>{ctx.beginPath();ctx.moveTo(...btAlong(L,k-.055*w,.9,us));ctx.lineTo(...btAlong(L,k,1.3+o,us));ctx.lineTo(...btAlong(L,k+.055*w,.9,us));ctx.fill()};ctx.globalAlpha=al*.35;ctx.fillStyle='#0c0610';t(1.7,.14);ctx.globalAlpha=al*.55;ctx.fillStyle=C[0];t(1,0)}}
+ else if(r){btStrip(L,-.62,.62,us,'#080a1c',al*.2);btStrip(L,-.5,.5,us,C[1],al*(.16+.4*f))}
+ for(const c of L){const x=TX(c[0]),y=FY(c[1])-2;if(hard){ctx.globalAlpha=al*.2;ctx.fillStyle='#140a10';ctx.beginPath();ctx.ellipse(x,y,16,8,0,0,6.2832);ctx.fill();btRingOn(x,y,15,C[0],1.8,al*.6);btRingOn(x,y,11,C[1],1,al*.3)}else btRingOn(x,y,13,C[0],1.1,al*(r?.45:.22))}}
 btPlaces=function(al){const A=BTL.st.A,f=btFront().length>0,h=btHFront().length>0;for(const r of[1,0]){btLineDraw(A.foe[r],r,0,al,f?!r:!!r,f);btLineDraw(BTHL[r],r,1,al,h?!r:!!r,h)}};
 const btLnFlash=(us,r)=>{const S=BTL.st;if(S)(S.lnT||(S.lnT={}))[us+''+r]=T};
 // the line something is about to come down on: it burns along its whole length
@@ -19401,9 +19411,20 @@ function catchWisp(w){const tx=Math.floor(w.x/TW),ty=Math.floor((w.y+6)/TH);if(c
 let downAt=null;
 cv.addEventListener('pointermove',e=>{if(!map||state!=='play')return;const[tx,ty]=screenTile(e.clientX,e.clientY);hover=[tx,ty];
   if(targeting){const t=targeting;if(t.ab.tgt==='dir'){if(tx!==P.x||ty!==P.y){t.cx=tx;t.cy=ty}}else if(t.set.has(tx+','+ty)){t.cx=tx;t.cy=ty}return}
-  if(e.pointerType==='mouse'&&!pinned&&!dlg&&!modal){const r=pickRef(e.clientX,e.clientY);if(r)showInfo(r,false,e.clientX,e.clientY);else hideInfo()}});
+  if(e.pointerType==='mouse'&&!dlg&&!modal){const r=pickRef(e.clientX,e.clientY);cv.style.cursor=tapDoes(r)?'pointer':'';
+    // in the old step-by-step fights what a foe is about to do is still told by pointing at it
+    if(!pinned){if(r&&r.t==='mon'&&combat&&!btNew())showInfo(r,false,e.clientX,e.clientY);else hideInfo()}}});
+// ---------- a tap does something; looking is a held finger, or the right button ----------
+// A tap on a thing that can be used walks him to it. A tap on anything else is only a place to walk. Nothing opens by itself.
+const tapUse=o=>{const f=o&&FL[o.kind];return!!f&&!o.used&&!o.freed&&(f.acts||[]).some(a=>!a.h||a.h.includes(H.id))};
+const tapDoes=r=>!!r&&(r.t==='npc'||r.t==='mon'&&!r.m.ally||r.t==='prop'&&tapUse(r.o)||r.t==='item'||!!r.door||r.t==='wisp'&&!!flags.jar);
+let lookT=0,lookAt=null;
+function lookNow(x,y){if(state!=='play'||dlg||modal||targeting)return false;const r=pickRef(x,y);if(!r||r.t==='hero'&&r.h===P||r.t==='ter'&&/grass|path|dirt|sand|floor/.test(r.k))return false;travel=null;hideInfo();showInfo(r,true,x,y);return true}
+cv.addEventListener('pointerdown',e=>{clearTimeout(lookT);if(e.pointerType==='mouse')return;const x=e.clientX,y=e.clientY;lookAt=[x,y];lookT=setTimeout(()=>{lookAt=null;if(downAt&&lookNow(x,y)){downAt=null;navigator.vibrate&&navigator.vibrate(12)}},430)});
+addEventListener('pointermove',e=>{if(lookAt&&Math.hypot(e.clientX-lookAt[0],e.clientY-lookAt[1])>12){clearTimeout(lookT);lookAt=null}});
+for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{clearTimeout(lookT);lookAt=null},true);
 cv.addEventListener('pointerleave',()=>{hover=null;if(!pinned)hideInfo()});
-cv.addEventListener('contextmenu',e=>{e.preventDefault();if(targeting)cancelTarget();else{hideInfo();travel=null}});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(targeting)cancelTarget();else if(e.pointerType!=='touch'&&!lookNow(e.clientX,e.clientY)){hideInfo();travel=null}});
 cv.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY,e.button]});
 cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[0],dy=e.clientY-downAt[1],btn=downAt[2];downAt=null;audio();if(btn===2)return;
   if(dlg){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);return}
@@ -19420,9 +19441,12 @@ cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[
   if(ref&&ref.t==='npc'&&cheb(ref.n.x,ref.n.y,P.x,P.y)<=1&&manh(ref.n.x,ref.n.y,P.x,P.y)<=2){hideInfo();if(canAct())talkTo(ref.n);return}
   if(ref&&ref.t==='hero'&&ref.h!==P&&ref.h.down&&manh(ref.h.x,ref.h.y,P.x,P.y)===1){lastAct=0;act(ref.h.x-P.x,ref.h.y-P.y);return}
   if(ref&&ref.door){hideInfo();const b=ref.b;if(P.x===b.x&&P.y===b.y+1){lastAct=0;act(0,-1);return}startTravel(b.x,b.y+1,null);travel.door=b;tStep=0;return}
-  if(ref&&(ref.t==='prop'||ref.t==='mon'||ref.t==='wisp'||ref.t==='npc'||ref.t==='tock'||ref.t==='hero'&&ref.h===P||ref.t==='bld'&&(ref.on||manh(tx,ty,P.x,P.y)>1)||(ref.t==='item'&&!vis[ref.it.y][ref.it.x])||ref.t==='ter'&&!(inb(tx,ty)&&!solid(tx,ty)))){
-    if(ref.t==='hero'&&ref.h===P){hideInfo();showInfo(ref,true,e.clientX,e.clientY);return}
-    if(pinned&&pinned.t===ref.t&&pinned.o===ref.o&&pinned.m===ref.m&&pinned.n===ref.n){hideInfo();return}showInfo(ref,true,e.clientX,e.clientY);return}
+  if(pinned){hideInfo();return}
+  if(ref&&ref.t==='bld'&&ref.b.door&&(ref.on||solid(tx,ty))){const b=ref.b;if(P.x===b.x&&P.y===b.y+1)return;startTravel(b.x,b.y+1,null);tStep=0;return}
+  if(ref&&ref.t==='hero'&&ref.h===P){travel=null;return}
+  if(ref&&ref.t==='npc'){const n=ref.n,c=D4.map(([a,b])=>[n.x+a,n.y+b]).filter(([a,b])=>inb(a,b)&&!solid(a,b)&&!entAt(a,b));if(c.length){c.sort((a,b)=>manh(a[0],a[1],P.x,P.y)-manh(b[0],b[1],P.x,P.y));startTravel(c[0][0],c[0][1],null,n);tStep=0}return}
+  if(ref&&ref.t==='mon'&&!ref.m.ally){if(btRoam()&&btIsFoe(ref.m))btHunt(ref.m);else if(!btNew())showInfo(ref,true,e.clientX,e.clientY);return}
+  if(ref&&ref.t==='prop'&&tapUse(ref.o)){if(cheb(P.x,P.y,ref.o.tx,ref.o.ty)<=1){turnTo(P,ref.o.tx-P.x,ref.o.ty-P.y);showInfo(ref,true,e.clientX,e.clientY)}else goNear(ref.o);return}
   hideInfo();if(!inb(tx,ty)||!seen[ty][tx])return;
   const door=doorAt(tx,ty);if(door&&manh(tx,ty,P.x,P.y)===1){lastAct=0;act(tx-P.x,ty-P.y);return}
   if(door){startTravel(tx,ty+1,null);return}

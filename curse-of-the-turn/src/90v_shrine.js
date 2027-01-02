@@ -47,7 +47,7 @@ function srHop(){const g=npcs.find(n=>n.id==='turnip');if(!g||SRS.go)return;cons
   SRS.go={n:g,pts:pts&&pts.length?pts:[to],px:g.rx,py:g.ry}}
 
 function srFrame(dt){SRS.rain=Math.max(0,SRS.rain-dt/26);if(!cur||state!=='play')return;
-  if(SRS.rain>.02&&!cur.indoor&&parts.length<260){const vw=cw/SC,vh=ch/SC,k=Math.min(1,SRS.rain*3);for(let n=k*dt*150;n>0;n--){if(n<1&&fr()>n)break;parts.push({x:camX+(fr()-.5)*vw,y:camY+(fr()-.55)*vh,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.7)',s:1,t:0,life:.16})}}
+  if(SRS.rain>.02&&!cur.indoor&&parts.length<260){const vw=cw/SC,vh=ch/SC,k=Math.min(1,SRS.rain*3);for(let n=k*dt*150;n>0;n--){if(n<1&&fr()>n)break;parts.push({x:camX+(fr()-.5)*vw,y:camY+(fr()-.55)*vh,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.4)',s:1,t:0,life:.16})}}
   if(cur.id!=='grove')return;
   for(const p of props)if(p.kind==='srhedge')p.x=TX(p.tx)+(T-SRS.shake<.35?Math.sin(T*46+p.tx)*1.3:0);
   const S=SRS.sc,g=npcs.find(n=>n.id==='turnip');

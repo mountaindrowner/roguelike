@@ -17,6 +17,6 @@ function btFloorMap(w,fl){const id=w.id+'#'+fl,L=BTCEL[fl-1],tiles=L.rows.map(r=
 function btFall(){state='play';combat=false;$('order').style.display='none';targeting=null;travel=null;perkQ=[];WND.falls++;const w=WINDINGS[WND.id],last=WND.fl>wFl(w);
  fadeT=1;fadeFn=()=>{for(const h of party){h.down=false;h.hp=h.max;h.poison=h.burn=h.blind=0;h.tele=null}setActor(party[0]);for(const k in WND.bag||{})inv[k]=Math.max(inv[k]||0,WND.bag[k]);cutscene=null;loadMap(last?windKeeper(w):windFloor(w,WND.fl),'start');
   later(.9,()=>bigText('THE HOUR LETS YOU GO','#b8b8c8','Back at the stairs. What you learned, you keep.'))}}
-// the lens looks down at 45 degrees in every dungeon, so the floor can be read; 30 out of doors and in rooms. (A fight has its own lens.)
-const BTDEEP=new Set(['culvert','seam','anvil','anvilr','junction']),btDeepIn=()=>cur.id.includes('#')||BTDEEP.has(cur.id);
+// the lens looks down at 45 degrees in every dungeon and out of doors, so the ground can be read; 30 in rooms, and on the title. (A fight has its own lens.)
+const BTDEEP=new Set(['culvert','seam','anvil','anvilr','junction']),btDeepIn=()=>cur.id.includes('#')||BTDEEP.has(cur.id)||!cur.indoor&&state!=='title'&&state!=='prologue';
 C6.fr.push(()=>{const on=BTL.on&&cur&&btDeepIn()&&!btHere();if(on&&!BTC.on){C3.pit=BTX.pit*btDeg;BTC.low=1}else if(BTC.low&&!on){BTC.low=0;if(!btHere())C3.pit=null}});

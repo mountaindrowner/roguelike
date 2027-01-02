@@ -55,10 +55,10 @@ function btAlong(L,k,d,us){const c=i=>L[1][i]*2-(L[0][i]+L[2][i])/2,q=i=>(1-k)*(
 function btStrip(L,d0,d1,us,col,al){const N=10,k=i=>-.13+1.26*i/N;ctx.fillStyle=col;ctx.globalAlpha=al;ctx.beginPath();for(let i=0;i<=N;i++)ctx[i?'lineTo':'moveTo'](...btAlong(L,k(i),d0,us));for(let i=N;i>=0;i--)ctx.lineTo(...btAlong(L,k(i),d1,us));ctx.closePath();ctx.fill()}
 // held: somebody is standing in it. hard: this is the line a blade meets first
 function btLineDraw(L,r,us,al,hard,held){L=L.slice().sort((a,b)=>a[1]-b[1]);const C=hard?BTWARM[us]:BTCOOL,S=BTL.st,f=Math.max(0,1-(T-(S.lnT&&S.lnT[us+''+r]||-9))/.7);
- if(hard){btStrip(L,-.95,.85,us,'#0c0610',al*.5);btStrip(L,-.85,.72,us,C[1],al*(.34+.3*f));btStrip(L,.12,.72,us,C[0],al*(.2+.2*f));btStrip(L,.62,.96,us,'#0c0610',al*.9);btStrip(L,.69,.89,us,C[0],al);
-  for(const k of[0,.25,.5,.75,1]){const t=(w,o)=>{ctx.beginPath();ctx.moveTo(...btAlong(L,k-.055*w,.9,us));ctx.lineTo(...btAlong(L,k,1.3+o,us));ctx.lineTo(...btAlong(L,k+.055*w,.9,us));ctx.fill()};ctx.globalAlpha=al*.8;ctx.fillStyle='#0c0610';t(1.7,.14);ctx.globalAlpha=al;ctx.fillStyle=C[0];t(1,0)}}
- else if(r){btStrip(L,-.62,.62,us,'#080a1c',al*.5);btStrip(L,-.5,.5,us,C[1],al*(.3+.4*f))}
- for(const c of L){const x=TX(c[0]),y=FY(c[1])-2;if(hard){ctx.globalAlpha=al*.4;ctx.fillStyle='#140a10';ctx.beginPath();ctx.ellipse(x,y,16,8,0,0,6.2832);ctx.fill();btRingOn(x,y,15,C[0],2.4,al*.95);btRingOn(x,y,11,C[1],1,al*.6)}else btRingOn(x,y,13,C[0],1.1,al*(r?.6:.3))}}
+ if(hard){btStrip(L,-.95,.85,us,'#0c0610',al*.2);btStrip(L,-.85,.72,us,C[1],al*(.17+.3*f));btStrip(L,.12,.72,us,C[0],al*(.1+.2*f));btStrip(L,.62,.96,us,'#0c0610',al*.4);btStrip(L,.69,.89,us,C[0],al*.55);
+  for(const k of[0,.25,.5,.75,1]){const t=(w,o)=>{ctx.beginPath();ctx.moveTo(...btAlong(L,k-.055*w,.9,us));ctx.lineTo(...btAlong(L,k,1.3+o,us));ctx.lineTo(...btAlong(L,k+.055*w,.9,us));ctx.fill()};ctx.globalAlpha=al*.35;ctx.fillStyle='#0c0610';t(1.7,.14);ctx.globalAlpha=al*.55;ctx.fillStyle=C[0];t(1,0)}}
+ else if(r){btStrip(L,-.62,.62,us,'#080a1c',al*.2);btStrip(L,-.5,.5,us,C[1],al*(.16+.4*f))}
+ for(const c of L){const x=TX(c[0]),y=FY(c[1])-2;if(hard){ctx.globalAlpha=al*.2;ctx.fillStyle='#140a10';ctx.beginPath();ctx.ellipse(x,y,16,8,0,0,6.2832);ctx.fill();btRingOn(x,y,15,C[0],1.8,al*.6);btRingOn(x,y,11,C[1],1,al*.3)}else btRingOn(x,y,13,C[0],1.1,al*(r?.45:.22))}}
 btPlaces=function(al){const A=BTL.st.A,f=btFront().length>0,h=btHFront().length>0;for(const r of[1,0]){btLineDraw(A.foe[r],r,0,al,f?!r:!!r,f);btLineDraw(BTHL[r],r,1,al,h?!r:!!r,h)}};
 const btLnFlash=(us,r)=>{const S=BTL.st;if(S)(S.lnT||(S.lnT={}))[us+''+r]=T};
 // the line something is about to come down on: it burns along its whole length

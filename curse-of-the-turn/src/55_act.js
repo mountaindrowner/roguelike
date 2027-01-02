@@ -15,7 +15,7 @@ function act(dx,dy){
   if(n){talkTo(n);return false}
   if(it&&it.k==='chest'){if(it.loot&&openChestSealed(it))return false;snap();openChest(it);spend(100);return true}
   const door=doorAt(nx,ny);if(door){useDoor(door);return false}
-  if(solid(nx,ny)){const pr=props.find(p=>p.tx===nx&&p.ty===ny&&FL[p.kind]);if(pr&&pr.m3k==='wagonover'&&flags.tut===5&&cartOn()){cartDog();return false}if(pr){showInfo({t:'prop',o:pr},true,innerWidth/2,innerHeight*.55);return false}
+  if(solid(nx,ny)){const pr=props.find(p=>p.tx===nx&&p.ty===ny&&FL[p.kind]);if(pr&&pr.m3k==='wagonover'&&flags.tut===5&&cartOn()){cartDog();return false}if(pr&&tapUse(pr)){showInfo({t:'prop',o:pr},true,innerWidth/2,innerHeight*.55);return false}
     if(isWater(nx,ny)&&!flags.tut_water){flags.tut_water=1;log('Deep water. Nobody here can swim, but shove a foe in and the splash stuns them.','#9cf')}
     P.lx=dx*.12;P.ly=dy*.12;SFX.bump();return false}
   const ex=exits.find(e=>e.x===nx&&e.y===ny);if(ex&&combat){log('You cannot leave in the middle of a battle!','#ff8a7a');SFX.deny();return false}

@@ -186,13 +186,13 @@ function cartFrame(dt){if(!CSC.live)return;if(!cartOn()||state!=='play'||cur.id!
   if(CSC.wagon){const g=flags.cartS-CSC.d,m=Math.sign(g)*Math.min(Math.abs(g),dt*(2.2+Math.abs(g)*4.5));CSC.mov=Math.abs(g)>.02;CSC.d+=m;cartPlace()}
   if(CSC.chip&&s===3&&items.some(i=>i.id==='turnstone')&&(CSC.z-=dt)<0){CSC.z=.5;burst(TX(CSC.chip[0]),TY(CSC.chip[1])-4,'#ffe8a0',3,26,-40,1.4,.7)}
   // rain on the ground
-  if(CSC.rain>.05&&parts.length<260){const vw=cw/SC,vh=ch/SC;for(let n=CSC.rain*dt*170;n>0;n--){if(n<1&&fr()>n)break;const x=camX+(fr()-.5)*vw,y=camY+(fr()-.55)*vh;parts.push({x,y,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.75)',s:1,t:0,life:.16})}}}
+  if(CSC.rain>.05&&parts.length<260){const vw=cw/SC,vh=ch/SC;for(let n=CSC.rain*dt*170;n>0;n--){if(n<1&&fr()>n)break;const x=camX+(fr()-.5)*vw,y=camY+(fr()-.55)*vh;parts.push({x,y,vx:0,vy:-9,g:60,c:'rgba(205,225,245,.4)',s:1,t:0,life:.16})}}}
 // the cart's shadow on the road
 function cartShade(){const W=CSC.wagon;if(!CSC.live||!W)return;ctx.save();ctx.translate(W.x,W.y+2);ctx.rotate(Math.atan2(CSC.hy*.6,CSC.hx));ctx.fillStyle='rgba(8,10,20,.34)';ctx.beginPath();ctx.ellipse(0,0,25,11,0,0,6.283);ctx.fill();ctx.restore()}
 // rain falls whether you move or not: two sheets of streaks sliding over the view
 let cartWet=null;
 function cartScreen(){if(!CSC.live)return;const r=CSC.rain;
   if(r>.02){if(!cartWet){cartWet=[[26,7,.5],[40,4,.34]].map(([n,l,a],q)=>{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),R=rng(77+q);g.fillStyle='rgba(206,224,246,'+a+')';for(let i=0;i<n;i++){const x=R()*160|0,y=R()*160|0,L=l+(R()*l|0);for(let k=0;k<L;k++)g.fillRect((x-(k>>2)+160)%160,(y+k)%160,1,1)}return c})}
-    ctx.globalAlpha=r*.2;ctx.fillStyle='#1c2a44';ctx.fillRect(0,0,cw,ch);ctx.imageSmoothingEnabled=false;
-    cartWet.forEach((im,q)=>{const k=Math.max(1,Math.round(SC*(q?.45:.7))),S=160*k,v=q?430:640,oy=Math.floor(T*v*k/2)%S,ox=-Math.floor(T*v*k/8)%S;ctx.globalAlpha=r*(q?.55:.8);for(let y=oy-S;y<ch;y+=S)for(let x=ox;x<cw;x+=S)ctx.drawImage(im,x,y,S,S)});ctx.globalAlpha=1}
+    ctx.globalAlpha=r*.1;ctx.fillStyle='#1c2a44';ctx.fillRect(0,0,cw,ch);ctx.imageSmoothingEnabled=false;
+    cartWet.forEach((im,q)=>{const k=Math.max(1,Math.round(SC*(q?.45:.7))),S=160*k,v=q?430:640,oy=Math.floor(T*v*k/2)%S,ox=-Math.floor(T*v*k/8)%S;ctx.globalAlpha=r*(q?.24:.34);for(let y=oy-S;y<ch;y+=S)for(let x=ox;x<cw;x+=S)ctx.drawImage(im,x,y,S,S)});ctx.globalAlpha=1}
   if(CSC.black>0){ctx.globalAlpha=Math.min(1,CSC.black*1.35);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}}

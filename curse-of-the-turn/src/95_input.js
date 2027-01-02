@@ -49,9 +49,20 @@ function catchWisp(w){const tx=Math.floor(w.x/TW),ty=Math.floor((w.y+6)/TH);if(c
 let downAt=null;
 cv.addEventListener('pointermove',e=>{if(!map||state!=='play')return;const[tx,ty]=screenTile(e.clientX,e.clientY);hover=[tx,ty];
   if(targeting){const t=targeting;if(t.ab.tgt==='dir'){if(tx!==P.x||ty!==P.y){t.cx=tx;t.cy=ty}}else if(t.set.has(tx+','+ty)){t.cx=tx;t.cy=ty}return}
-  if(e.pointerType==='mouse'&&!pinned&&!dlg&&!modal){const r=pickRef(e.clientX,e.clientY);if(r)showInfo(r,false,e.clientX,e.clientY);else hideInfo()}});
+  if(e.pointerType==='mouse'&&!dlg&&!modal){const r=pickRef(e.clientX,e.clientY);cv.style.cursor=tapDoes(r)?'pointer':'';
+    // in the old step-by-step fights what a foe is about to do is still told by pointing at it
+    if(!pinned){if(r&&r.t==='mon'&&combat&&!btNew())showInfo(r,false,e.clientX,e.clientY);else hideInfo()}}});
+// ---------- a tap does something; looking is a held finger, or the right button ----------
+// A tap on a thing that can be used walks him to it. A tap on anything else is only a place to walk. Nothing opens by itself.
+const tapUse=o=>{const f=o&&FL[o.kind];return!!f&&!o.used&&!o.freed&&(f.acts||[]).some(a=>!a.h||a.h.includes(H.id))};
+const tapDoes=r=>!!r&&(r.t==='npc'||r.t==='mon'&&!r.m.ally||r.t==='prop'&&tapUse(r.o)||r.t==='item'||!!r.door||r.t==='wisp'&&!!flags.jar);
+let lookT=0,lookAt=null;
+function lookNow(x,y){if(state!=='play'||dlg||modal||targeting)return false;const r=pickRef(x,y);if(!r||r.t==='hero'&&r.h===P||r.t==='ter'&&/grass|path|dirt|sand|floor/.test(r.k))return false;travel=null;hideInfo();showInfo(r,true,x,y);return true}
+cv.addEventListener('pointerdown',e=>{clearTimeout(lookT);if(e.pointerType==='mouse')return;const x=e.clientX,y=e.clientY;lookAt=[x,y];lookT=setTimeout(()=>{lookAt=null;if(downAt&&lookNow(x,y)){downAt=null;navigator.vibrate&&navigator.vibrate(12)}},430)});
+addEventListener('pointermove',e=>{if(lookAt&&Math.hypot(e.clientX-lookAt[0],e.clientY-lookAt[1])>12){clearTimeout(lookT);lookAt=null}});
+for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{clearTimeout(lookT);lookAt=null},true);
 cv.addEventListener('pointerleave',()=>{hover=null;if(!pinned)hideInfo()});
-cv.addEventListener('contextmenu',e=>{e.preventDefault();if(targeting)cancelTarget();else{hideInfo();travel=null}});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(targeting)cancelTarget();else if(e.pointerType!=='touch'&&!lookNow(e.clientX,e.clientY)){hideInfo();travel=null}});
 cv.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY,e.button]});
 cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[0],dy=e.clientY-downAt[1],btn=downAt[2];downAt=null;audio();if(btn===2)return;
   if(dlg){if(!dlgDone)finishType();else if(dlg.opts&&dlg.opts.length===1)choose(0);return}
@@ -68,9 +79,12 @@ cv.addEventListener('pointerup',e=>{if(!downAt)return;const dx=e.clientX-downAt[
   if(ref&&ref.t==='npc'&&cheb(ref.n.x,ref.n.y,P.x,P.y)<=1&&manh(ref.n.x,ref.n.y,P.x,P.y)<=2){hideInfo();if(canAct())talkTo(ref.n);return}
   if(ref&&ref.t==='hero'&&ref.h!==P&&ref.h.down&&manh(ref.h.x,ref.h.y,P.x,P.y)===1){lastAct=0;act(ref.h.x-P.x,ref.h.y-P.y);return}
   if(ref&&ref.door){hideInfo();const b=ref.b;if(P.x===b.x&&P.y===b.y+1){lastAct=0;act(0,-1);return}startTravel(b.x,b.y+1,null);travel.door=b;tStep=0;return}
-  if(ref&&(ref.t==='prop'||ref.t==='mon'||ref.t==='wisp'||ref.t==='npc'||ref.t==='tock'||ref.t==='hero'&&ref.h===P||ref.t==='bld'&&(ref.on||manh(tx,ty,P.x,P.y)>1)||(ref.t==='item'&&!vis[ref.it.y][ref.it.x])||ref.t==='ter'&&!(inb(tx,ty)&&!solid(tx,ty)))){
-    if(ref.t==='hero'&&ref.h===P){hideInfo();showInfo(ref,true,e.clientX,e.clientY);return}
-    if(pinned&&pinned.t===ref.t&&pinned.o===ref.o&&pinned.m===ref.m&&pinned.n===ref.n){hideInfo();return}showInfo(ref,true,e.clientX,e.clientY);return}
+  if(pinned){hideInfo();return}
+  if(ref&&ref.t==='bld'&&ref.b.door&&(ref.on||solid(tx,ty))){const b=ref.b;if(P.x===b.x&&P.y===b.y+1)return;startTravel(b.x,b.y+1,null);tStep=0;return}
+  if(ref&&ref.t==='hero'&&ref.h===P){travel=null;return}
+  if(ref&&ref.t==='npc'){const n=ref.n,c=D4.map(([a,b])=>[n.x+a,n.y+b]).filter(([a,b])=>inb(a,b)&&!solid(a,b)&&!entAt(a,b));if(c.length){c.sort((a,b)=>manh(a[0],a[1],P.x,P.y)-manh(b[0],b[1],P.x,P.y));startTravel(c[0][0],c[0][1],null,n);tStep=0}return}
+  if(ref&&ref.t==='mon'&&!ref.m.ally){if(btRoam()&&btIsFoe(ref.m))btHunt(ref.m);else if(!btNew())showInfo(ref,true,e.clientX,e.clientY);return}
+  if(ref&&ref.t==='prop'&&tapUse(ref.o)){if(cheb(P.x,P.y,ref.o.tx,ref.o.ty)<=1){turnTo(P,ref.o.tx-P.x,ref.o.ty-P.y);showInfo(ref,true,e.clientX,e.clientY)}else goNear(ref.o);return}
   hideInfo();if(!inb(tx,ty)||!seen[ty][tx])return;
   const door=doorAt(tx,ty);if(door&&manh(tx,ty,P.x,P.y)===1){lastAct=0;act(tx-P.x,ty-P.y);return}
   if(door){startTravel(tx,ty+1,null);return}

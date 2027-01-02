@@ -1,0 +1,3 @@
+// one place at 30 and 45 side by side. node o45c.js map x,y
+const[,,M,AT]=process.argv;require('./H.js').run('o45c',async h=>{await h.ev(()=>{BTL.on=true});await h.start('','road');await h.ev(([id,at])=>{dlg=null;cutscene=null;CSC.live&&cartClear();flags.tut=9;loadMap(id);const[x,y]=at.split(',').map(Number);P.x=P.rx=x;P.y=P.ry=y;BTW.calm=1e9;fov();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)seen[y][x]=1;for(const k of['toasts','big','dlg'])$(k)&&($(k).style.visibility='hidden')},[M,AT]);await h.sleep(1500);await h.say([]);await h.shot(M+45);
+ await h.ev(()=>{BTX.pit=30.001});await h.sleep(900);await h.shot(M+30)},{max:60000});

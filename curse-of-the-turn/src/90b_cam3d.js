@@ -101,7 +101,7 @@ function phsSpots(L){const now=performance.now(),dt=Math.min(.1,(now-(PHS.at||no
   return S}
 function phsDraw(S,d,draw){const r=S.length?phsRect(d):null,Q=r?S.filter(H=>phsKey(d)>H.key&&r[0]<H.cx+H.r&&H.cx-H.r<r[0]+r[2]&&r[1]<H.cy+H.r&&H.cy-H.r<r[1]+r[3]):[];
   const go=i=>{if(i>=Q.length)draw();else c3Peek(Object.assign({},Q[i],{x:-1e5,y:-1e5,w:2e5,h:2e5,n:i}),r,()=>go(i+1))};go(0)}
-function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const deep=typeof btDeepIn==='function'&&BTC.low&&party.length?phsSpots(L):null,H=deep?null:c3HeroSpot();
+function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const deep=typeof btDeepIn==='function'&&BTC.low&&party.length?phsSpots(L):null,H=deep?null:c3HeroSpot(),hero=deep&&!cur.indoor&&!cur.dark?c3HeroSpot():null;
   // seeing the hero through something that hides them needs the standing things on a sheet of their own; that is rare, so only then
   C3.sheet=!!H&&L.some(d=>{const v=C3.a?d[8]:null,A=v?d[6]:null,fy=v?v[1]:d[2]!=null?d[2]:d[0];if(!d[4]||fy<=H.fy+3)return false;const b=d[3];if(b&&b.m3M&&B3.ok){const r=b._r;return!!r&&r.sx<H.x+H.w&&H.x<r.sx+r.sw&&r.sy<H.y+H.h&&H.y<r.sy+r.sh}
     if(fy>=H.fy+TH*9)return false;const s=c3S(fy);if(s<=0)return false;const r=v?d[4](s,c3X(v[0],fy)-A[0]*s,c3Y(fy)-A[1]*s):d[4](s,C3.cx-C3.tx*s,c3Y(fy)-fy*s);return!!r&&r[0]<H.x+H.w&&H.x<r[0]+r[2]&&r[1]<H.y+H.h&&H.y<r[1]+r[3]});
@@ -111,7 +111,7 @@ function c3Uprights(L){if(typeof b3Prep==='function')b3Prep(L);const deep=typeof
     if(!d[3]){const r=d[4]&&d[4](s,ox,oy);if(r?r[1]>ch||r[0]>cw+12*s||r[0]+r[2]<-12*s||r[1]+r[3]<0:c3Y(fy,up)-(d[5]||96)*s>ch)continue}
     C3.vx0=-ox/s;C3.vx1=(cw-ox)/s;
     const near=H&&d[4]&&fy>H.fy+3&&fy<H.fy+TH*9;C3.fgL=d[4]?Math.max(0,Math.min(3,Math.round((c3Y(fy)-ch*.74)/(ch*.07)))):0;
-    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=deep?1:b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):b.see?b3Fade(b,H,fy):1:b3Fade(b,H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if(deep)phsDraw(deep,d,go);else if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();ctx.setTransform(s,0,0,s,ox,oy);if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
+    if(d[3]){const b=d[3];if(b.m3M&&B3.ok){let r;const fa=deep&&(b.p3||!hero)?1:b.p3?b.fw?b3Fade(b.fw,H,b.fw.py):b.see?b3Fade(b,H,fy):1:b3Fade(b,hero||H,fy),go=()=>{ctx.globalAlpha=fa;r=b3Draw(b);ctx.globalAlpha=1};if(deep&&fa>.98)phsDraw(deep,d,go);else if(deep)go();else if((near||fa<.98)&&H&&b._r)c3Peek(H,[b._r.sx,b._r.sy,b._r.sw,b._r.sh],go);else go();{const q=cur.rise?riseAt(b.px!=null?b.px:b.x,b.py!=null?b.py:b.y):0;if(q){const k=c3S(fy,q);ctx.setTransform(k,0,0,k,v?c3X(v[0],fy,q)-A[0]*k:C3.cx-C3.tx*k,v?c3Y(fy,q)-A[1]*k:c3Y(fy,q)-fy*k)}else ctx.setTransform(s,0,0,s,ox,oy)}if(b.p3){p3After(b,r);continue}if(b.foot&&trnFootOn(b.foot))blit(b.foot,b.px,b.py+2);if(b.over){ctx.globalAlpha=fa;b.over(b,b.img);ctx.globalAlpha=1}if(fa>.6)b3Glow(b);
       if(r){const im=b.img;hits.push({x:b.px-im.width/2,y:b.py-im.height,w:im.width,h:im.height,ref:{t:'bld',b},prop:1,sx:r.sx,sy:r.sy,sw:r.sw,sh:r.sh})}continue}
       c3Side(b)}
     ctx.setTransform(s,0,0,s,ox,oy);const n0=hits.length;if(deep&&d[4]&&deep.length)phsDraw(deep,d,()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else if(near)c3Peek(H,d[4](s,ox,oy),()=>{ctx.setTransform(s,0,0,s,ox,oy);d[1]()});else d[1]();

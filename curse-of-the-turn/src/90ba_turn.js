@@ -91,7 +91,7 @@ function trnWalls(){const q=trnQ();if(!q)return null;let S=TRN.W;if(!S||S.of!==w
 function trnPlane(ax,ay,bx,by,len,fn){const A=trnV(ax,ay),B=trnV(bx,by),s=c3S(A[1]),X0=c3X(A[0],A[1]),Y0=c3Y(A[1]),X1=c3X(B[0],B[1]),Y1=c3Y(B[1]);ctx.setTransform((X1-X0)/len,(Y1-Y0)/len,0,(s+c3S(B[1]))/2,X0,Y0);fn();ctx.setTransform(1,0,0,1,0,0)}
 function trnWallRows(L){const S=trnWalls();if(!S)return;const q=trnQ(),W=MW*TW,H=MH*TH,n=3,ca=[1,0,-1,0][q],sa=[0,1,0,-1][q],at=(x,y)=>{const dx=x-S.w*TW/2,dz=(y-S.h*TH/2)*2;return[W/2+dx*ca+dz*sa,H/2+(dz*ca-dx*sa)/2]};
   for(let y=0;y<S.h;y++){if(S.none[y])continue;for(let x=0;x<S.w;x+=n){const x1=Math.min(S.w,x+n),a=at(x*TW,(y+1)*TH),b=at(x1*TW,(y+1)*TH),len=(x1-x)*TW,m=at((x+x1)/2*TW,(y+1)*TH),v=trnV(m[0],m[1]),X=c3X(v[0],v[1]),s=c3S(v[1]);if(s<=0||X+len*s<0||X-len*s>cw||c3Y(v[1])<-60*s||c3Y(v[1])-WRH*s>ch)continue;
-    L.push([0,()=>trnPlane(a[0],a[1],b[0],b[1],len,()=>ctx.drawImage(S.rows[y],x*TW,0,len,WRH,0,-WH-TH,len+.4,WRH)),m[1],,,,[m[0],m[1],-TH-1.5]])}}}
+    L.push([0,()=>trnPlane(a[0],a[1],b[0],b[1],len,()=>wallRow(S.rows[y],x*TW,len,0,-WH-TH,len+.4)),m[1],,,,[m[0],m[1],-TH-1.5]])}}}
 // a washing line is hung between two posts: the cloth is a plane, the posts are not
 function trnLine(l){const w=l.x1-l.x0;trnPlane(l.x0,l.y,l.x1,l.y,w,()=>{ctx.translate(-l.x0,-l.y);drawLine(l)});for(const x of[l.x0,l.x1]){const v=trnV(x,l.y),s=c3S(v[1]);ctx.setTransform(s,0,0,s,c3X(v[0],v[1]),c3Y(v[1]));blit(LVS.post,0,0)}}
 

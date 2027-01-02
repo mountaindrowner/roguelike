@@ -57,12 +57,12 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform float uSnow;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
+uniform sampler2D uT;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uAmb;uniform vec3 uFix;uniform float uDay;uniform float uNL;uniform float uIvy;uniform float uIn;uniform float uSnow;uniform vec4 uFl;uniform vec4 uDye;uniform vec4 uL[12];uniform vec3 uLC[12];
 varying vec2 vT;varying vec4 vE;varying float vS;varying float vH;varying vec3 vN;varying vec3 vW;varying float vMt;
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
 bool is(float m,float k){return abs(m-k)<.5;}
-void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;
+void main(){vec4 c=texture2D(uT,vT);if(c.a<.5)discard;if(uFl.a>0.){gl_FragColor=vec4(uFl.rgb*uFl.a,uFl.a);return;}
  if(uDye.w!=0.){float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),k=uDye.w>0.?1.:smoothstep(.28,.5,(hi-lo)/max(hi,.02));c.rgb=mix(c.rgb,min(vec3(1.),uDye.rgb*dot(c.rgb,vec3(.3,.5,.2))),k);}
  if(vS>1.9){gl_FragColor=vec4(c.rgb*1.12,1.);return;}
  float W=abs(vE.z),e=min(min(vE.x,W-vE.x),min(vE.y,vE.w-vE.y));vec3 n=normalize(vN);float m=vMt,h=vH,up=n.y;
@@ -128,7 +128,7 @@ function b3Watch(){if(B3.lost){if(performance.now()>B3.tryT&&!document.hidden)b3
 function b3Init(){if(B3.ok!==null)return B3.ok;B3.ok=false;
   try{if(!B3.pre)b3Shaders();if(!B3.pre)return false;const{gl,c,pr,v,f}=B3.pre;
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error([gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(pr)].join(' '));gl.useProgram(pr);
-    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uUp','uC','uC2','uR','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
+    for(const n of['aP','aT','aE','aN'])B3.L[n]=gl.getAttribLocation(pr,n);for(const n of['uAt','uTs','uDye','uIvy','uIn','uSnow','uFl','uUp','uC','uC2','uR','uV','uO','uM','uT','uSun','uSunC','uAmb','uFix','uDay','uNL','uL','uLC'])B3.L[n]=gl.getUniformLocation(pr,n);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
     B3.gl=gl;B3.cv=c;B3.pr=pr;b3Textures();if(typeof b3Textures2==='function')b3Textures2();if(typeof p3Textures==='function')p3Textures();if(typeof ktTextures==='function')ktTextures();if(typeof ktTextures3==='function')ktTextures3();B3.ok=true}
   catch(e){console.warn('3D buildings off:',e&&e.message);B3.ok=false}
@@ -463,7 +463,13 @@ function b3Proj(p){if(C3.a)p=b3View(p);const sp=C3.sp,cp=C3.cp,rel=p[2]-C3.ty*B3
 function b3Rect(M,all){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
   const sp=C3.sp,cp=C3.cp,c0=B3.cp,tz=C3.ty*B3.k;let off=false;const co=C3.co,si=C3.si,tx=C3.tx,trn=C3.a;b3Each(M,(x,h,z)=>{if(trn){const dx=x-tx,dz=z-tz;x=tx+dx*co-dz*si;z=tz+dx*si+dz*co}const rel=z-tz,d=C3.D-rel*cp-h/c0*sp;if(d<20){off=true;return}const X=C3.cx+C3.F*(x-C3.tx)/d,Y=C3.cy-C3.F*(h/c0*cp-rel*sp)/d;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y});if(off)return all?{sx:0,sy:0,sw:cw,sh:ch}:null;
   X0=Math.max(0,Math.floor(X0)-1);Y0=Math.max(0,Math.floor(Y0)-1);X1=Math.min(cw,Math.ceil(X1)+1);Y1=Math.min(ch,Math.ceil(Y1)+1);return X1>X0&&Y1>Y0?{sx:X0,sy:Y0,sw:X1-X0,sh:Y1-Y0}:null}
-function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M,b.all);if(r){b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
+// Whatever he would walk into and that is no bigger than a cart has the faintest pale line round it, so it can be told from what only lies about.
+// (the shape is drawn in one flat colour a pixel to each side, and then itself on top). How wide, in screen pixels; 0 for none.
+const B3RIM=[1,.93,.74,.6],B3AROUND=[[-1,0],[1,0],[0,-1],[0,1]];
+function b3Edge(b){if(btHere())return 0;if(b._ed==null){const M=b.m3M,F=typeof trnFoot==='function'?trnFoot(M.mesh):[0,0,0,0],small=F[1]-F[0]<58&&F[3]-F[2]<58;
+    b._ed=!small||/fence|wall|rail|hedge|gate|post/.test(b.kind||'')||b.all||b.bt!=null||b.up===0?0:b.solid_||b.p3==='prop'&&b.tx!=null&&b.ty!=null?1:0}
+  return b._ed&&(b.solid_||solid(b.tx,b.ty))?Math.max(1,Math.round(C3.ZS*.5)):0}
+function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3];if(!b||!b.m3M)continue;b._r=null;const r=b3Rect(b.m3M,b.all);if(r){const e=b3Edge(b);if(e){r.sx-=e;r.sy-=e;r.sw+=2*e;r.sh+=2*e}b._r=r;b._one=0;todo.push(b)}}if(!todo.length)return;
   if(C3.a&&trnSwing()&&rmReady())trnOne(todo);
   for(const b of todo)b3Dyn(b.m3M);if(GX.on)gxLend(null);if(rmReady())rmGlass();const gl0=B3.gl,Lt=b3LightNow(),lamps=b3Lamps(todo);B3.lt=Lt;b3SetLight(Lt,lamps);
   // the lens has not moved and the same models are on screen: last frame's pictures still hold; only moving parts (sails) are redrawn
@@ -475,7 +481,9 @@ function b3Prep(L){if(!B3.ok)return;const todo=[];for(const d of L){const b=d[3]
   if(!still){gl.scissor(0,0,B3.aw,B3.ah);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
   // each model in its own cell, through the lens shifted so that its place on the screen falls on the cell
   for(const b of draw){const r=b._r,a=b._a;gl.scissor(a[0],B3.ah-a[1]-a[3],a[2],a[3]);if(still)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform4f(B3.L.uC,C3.F*q,C3.D,(C3.cx-r.sx)*q+a[0],(C3.cy-r.sy)*q+a[1]);b3Run(b.m3M)}
+    const e=b3Edge(b)*q,ex=(C3.cx-r.sx)*q+a[0],ey=(C3.cy-r.sy)*q+a[1];
+    if(e){gl.depthMask(false);gl.uniform4f(B3.L.uFl,...B3RIM);for(const[i,j]of B3AROUND){gl.uniform4f(B3.L.uC,C3.F*q,C3.D,ex+i*e,ey+j*e);b3Run(b.m3M)}gl.uniform4f(B3.L.uFl,0,0,0,0);gl.depthMask(true)}
+    gl.uniform4f(B3.L.uC,C3.F*q,C3.D,ex,ey);b3Run(b.m3M)}
   gl.disable(gl.SCISSOR_TEST);if(GX.on){gxBack();return}const k=c3Canvas('B',B3.aw,B3.ah),g=k.getContext('2d');g.globalCompositeOperation='copy';
   if(!still)g.drawImage(c,0,0);else for(const b of draw){const a=b._a;g.save();g.beginPath();g.rect(a[0],a[1],a[2],a[3]);g.clip();g.drawImage(c,a[0],a[1],a[2],a[3],a[0],a[1],a[2],a[3]);g.restore()}
   g.globalCompositeOperation='source-over'}

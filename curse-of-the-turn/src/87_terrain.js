@@ -34,6 +34,8 @@ function pathTufts(g,edges){const BI=BIOME[B.biome],lt=BI.t[0],dk=BI.t[1];
 
 // ---------- walls: crumbling outlines, lit rock tops, broken faces, rubble and shade at their feet ----------
 const WSTY={village:'earth',blossom:'earth',cave:'rock',fort:'rock',shroom:'shroom',snow:'snow',temple:'masonry'};
+// From a higher lens the top of a wall is deeper: that part of the picture is drawn as deep as the ground under it, so no floor shows between two rows.
+function wallRow(im,sx,w,x,y,dw){const k=C3.active&&C3.pit?Math.max(1,C3.sp*TW/TH):1;if(k<1.02){ctx.drawImage(im,sx,0,w,WRH,x,y,dw||w,WRH);return}const q=TH*(k-1);ctx.drawImage(im,sx,0,w,TH,x,y-q,dw||w,TH+q+.6);ctx.drawImage(im,sx,TH,w,WRH-TH,x,y+TH,dw||w,WRH-TH)}
 const WRH=TH+WH+6; // a wall row's canvas: the tile's top, its face below, and room for rubble
 function bakeWalls(img,W,H){
   // a place without one wall in it needs no pictures of walls: every row is the same empty dot

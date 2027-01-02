@@ -1,0 +1,5 @@
+// every outdoor place from the walking lens. node out45.js "map[:x,y] …"   Q=<quarter turns> PHONE=1 TAG=x
+const Q=+(process.env.Q||0),PH=process.env.PHONE,TAG=process.env.TAG||'';require('./H.js').run('o45',async h=>{await h.ev(()=>{BTL.on=true});await h.start('','road');
+ for(const m of process.argv[2].split(' ')){const[id,at]=m.split(':');await h.ev(([id,at])=>{dlg=null;cutscene=null;CSC.live&&cartClear();flags.tut=9;loadMap(id,at?undefined:Object.keys(MAPS[id].spawns||{})[0]);if(at){const[x,y]=at.split(',').map(Number);P.x=P.rx=x;P.y=P.ry=y}BTW.calm=1e9;party=[P];fov();$('dlg').classList.remove('on')},[id,at]);
+  await h.sleep(900);await h.say([]);for(let i=0;i<Q;i++)await h.key('e',1,700);await h.ev(()=>{for(const k of['toasts','big','dlg'])$(k)&&($(k).style.visibility='hidden')});await h.sleep(900);await h.shot(TAG+id+(Q||''));h.log(id,await h.ev(()=>[cur.id,cur.indoor?'in':'out',C3.active?1:0,C3.pit&&Math.round(C3.pit*57.3),map.length,map[0].length].join(' ')))}
+},Object.assign({max:88000},PH?{ctx:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}:{}));
