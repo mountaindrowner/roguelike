@@ -72,8 +72,8 @@ const btK=(g,mode)=>BTL.noring?BTX.off[mode==='atk'?0:1]:BTX[mode][g];
 // cmd is home: everyone in the picture, nothing moving. aim changes nothing. side/over/foe/faces all mean "lean toward these two", a little.
 // Only a shot that says big may turn the room round: the Hour, the roof coming down, the King's entrance, a victory.
 function btLook(k,e,o){o=o||{};if(k==='aim')return BTC.to;const b=e&&e.bt,hx=b?b.x:15,hy=b?b.y:15,three=party.length>2,land=cw>ch,act=/side|over|foe|faces/.test(k)&&!o.big;
- const s=k==='cmd'?{a:-46,p:29,w:three?480:465,d:480,at:[14.1,15],k:.53,s:2.6}:act?{a:-43,p:26,w:three?430:410,d:440,at:[14.4+(hx-14.4)*.34,15+(hy-15)*.3],k:.57,s:2.4}:
-  {faces:{a:50,p:14,w:280,d:300,at:[hx+1,hy],k:.67,s:3},wide:{a:-43,p:30,w:450,d:450,at:[15.6,15],k:.55,s:2.4},back:{a:-43,p:30,w:450,d:450,at:[15.6,15],k:.55,s:2.4},party:{a:58,p:12,w:280,d:300,at:[10.8,15],k:.69,s:1.8},high:{a:-40,p:58,w:640,d:600,at:[15,15],k:.47,s:2.6}}[k];
+ const s=k==='cmd'?{a:-46,p:22,w:three?480:465,d:480,at:[14.1,15],k:.6,s:2.6}:act?{a:-43,p:20,w:three?430:410,d:440,at:[14.4+(hx-14.4)*.34,15+(hy-15)*.3],k:.62,s:2.4}:
+  {faces:{a:50,p:14,w:280,d:300,at:[hx+1,hy],k:.67,s:3},wide:{a:-43,p:25,w:450,d:450,at:[15.6,15],k:.59,s:2.4},back:{a:-43,p:25,w:450,d:450,at:[15.6,15],k:.59,s:2.4},party:{a:58,p:12,w:280,d:300,at:[10.8,15],k:.69,s:1.8},high:{a:-40,p:58,w:640,d:600,at:[15,15],k:.47,s:2.6}}[k];
  if(land&&(k==='cmd'||act)){const a=s.a*btDeg,n=three?1.7:1.3;s.at=[s.at[0]-Math.cos(a)*n,s.at[1]+Math.sin(a)*n]}return btShot(o.big||!act&&k!=='wide'&&k!=='back'?Object.assign({},s,o):s)}
 
 // ---------- who is next ----------
