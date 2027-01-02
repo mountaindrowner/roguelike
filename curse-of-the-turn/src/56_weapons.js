@@ -8,7 +8,7 @@
 const WPN={sword:{rng:1,time:1,tag:'slash'},dagger:{rng:1,time:.7,tag:'pierce'},
  bow:{rng:6,time:1,mult:.85,near:.6,tag:'pierce',col:'#e8d8b0',sfx:'shoot',verb:'Shoot',ic:'🏹'},
  staff:{rng:4,time:1,mult:.9,near:.9,tag:'arcane',col:'#ffb84a',sfx:'zap',verb:'Bolt',ic:'🔮',bolt:1}};
-const wpnOf=h=>{const id=h&&h.gear&&h.gear.weapon,k=id&&GEAR[id]&&GEAR[id].kind;return WPN[k]?k:'sword'};
+const wpnOf=h=>{const id=h&&h.gear&&h.gear.weapon,k=id&&GEAR[id]&&GEAR[id].kind;return WPN[k]?k:h&&h.cid&&(h.hid==='gnome'||h.hid==='tiefling')&&BTL.on&&btNew()?'staff':'sword'};/* those two cast, with nothing in their hands */
 const wpnRanged=h=>h&&!(h.bear>0)&&WPN[wpnOf(h)].rng>1;
 const wpnTime=h=>WPN[wpnOf(h)].time;
 let wpnLast=null;

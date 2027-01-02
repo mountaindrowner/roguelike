@@ -5,7 +5,7 @@
 // Some big blows come down on one line and not the other. It is named while it gathers, so there is time to walk out of it.
 const BTHL=[[[12,12.7],[12.6,15],[12,17.3]],[[8.9,12.9],[8.5,15],[8.9,17.1]]],BTSOFT=.75,BTHALF=.5;
 const btKit=h=>h.cid?h.hid:h.job;
-const BTLJOB={fighter:0,rogue:0,ranger:1,tiefling:1,dwarf:1,orc:0,gnome:1,firbolg:0};
+const BTLJOB={fighter:0,rogue:0,ranger:1,tiefling:1,dwarf:0,orc:0,gnome:1,firbolg:0};
 const btHAt=(r,c)=>party.find(h=>h.bt&&!h.down&&h.bt.r===r&&h.bt.c===c);
 const btHFree=(r,c)=>{for(const k of[c==null?1:c,1,0,2])if(!btHAt(r,k))return k;return-1};
 const btHFront=()=>alive().filter(h=>h.bt&&h.bt.r===0);

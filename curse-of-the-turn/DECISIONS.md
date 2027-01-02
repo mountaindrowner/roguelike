@@ -1335,4 +1335,6 @@ The user: "make sure that they fit into this kind of turn-based game with frontl
 
 **Broken things mended:** Counter never answered a boss; Return Fire answered bites but not shots; smoke stayed behind when he changed line; ability smoke outlived a fallen thrower; Smoke Reflex never wore off; a Warrior guarding at the back covered those in front of him; painted grass gave hidden armour; Riposte, Overgrowth and Borrowed Time did nothing in the new fights; Warmaster, Light Foot, Steady Hands, Far Sight and the Wisp Lantern did little or nothing.
 
+**Where friends stand:** Tobin starts in front (armoured, cannot be thrown out of his place, swings a hammer). Tinwhistle and Sister Ashlow cast their plain attack, so it reaches from behind at full strength.
+
 **Proposed, not decided:** nearly every power is selfish. Each friend should learn one that helps someone else across the lines.
