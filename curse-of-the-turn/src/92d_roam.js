@@ -63,7 +63,7 @@ C6.fr.push(dt=>{const on=btRoam();document.body.classList.toggle('btroam',on);if
 // ---------- they meet ----------
 function btMeet(m,how,all){if(BTW.meet||!btRoam()||BTL.st)return;BTW.meet=1;BTW.held=[];BTW.q=null;travel=null;const k=btPackOf(m),p=BTW.packs[k]||{L:[m],mode:'roam'},see=p.mode==='chase'||p.mode==='see',to=[m.x-P.x,m.y-P.y],D=m._d||[0,0],E=P._d||[0,0];
  const first=m.boss||how==='rise'?null:how==='step'?(!see||D[0]*to[0]+D[1]*to[1]>0?'hero':null):E[0]*to[0]+E[1]*to[1]<0?'foe':see?null:'hero';
- const foes=all||mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||m.k==='rwolf'||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
+ const foes=all&&m.k!=='rwolf'?all:mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||m.k==='rwolf'||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
  // the clash: everything stops, a white star where they touch
  const X=(wx(P)+wx(m))/2,Y=(wy(P)+wy(m))/2;(SFX.crit||SFX.hit)();shake(8);hitstop(.18);vfFx(.4,q=>{vfStar(X,Y,16,20+60*vfEo3(q),VFC.white,1-q,.4,6,.05);vfHoop(X,Y,16,8+50*vfEo3(q),4*(1-q)+.4,first==='foe'?[255,90,60]:VFC.gold,1-q)});jSq(P,.3);jSq(m,.3);
  later(.24,()=>btShatter(X,Y,first,()=>{BTW.meet=0;btStage({arena:btArenaFor(foes),foes,first,done:o=>btBack2(o,keep,at,foes)});btFight().catch(e=>{console.error(e);window.__err=e;if(BTL.st){const S=BTL.st;btClose();btBack2({r:'fled',S,items:[],kills:0},keep,at,foes)}})}))}

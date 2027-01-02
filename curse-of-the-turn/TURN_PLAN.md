@@ -2,7 +2,7 @@
 
 1 January 2027. The user played the battle trial twice and said: "I think that's going to be our move in our direction… much better, much funner." This is what that changes, from a count of everything built (`tools/check/bt_census.js` prints it again). **Decided:** the direction, and no roguelike parts. **Proposed, not yet agreed:** everything marked *(proposed)*.
 
-> **Where it stands (1 Jan 2027):** the groundwork and chapters 1 to 5 are done, behind the switch `BTL.on`. Next: C06 and C07. What was decided on the way is in `DECISIONS.md`, "Chapters 1 to 5 turned over".
+> **Where it stands (2 Jan 2027):** the groundwork and chapters 1 to 7 are done, behind the switch `BTL.on`. Next: C08 and C09. What was decided on the way is in `DECISIONS.md`, "Chapters 1 to 5 turned over".
 
 ## 1. In one page
 
@@ -96,7 +96,7 @@ A saved game keeps its jobs, gear, gold and story. Talents and Echoes are taken 
 
 1. **The ground:** free walking on every map, places that keep to his steps, the day's clock, packs, Wait, the Turn-Stone, saves, the curve, pay. Roguelike parts out.
 2. **Act I, C01 to C05:** road, grove, Capwood, the Rot made by hand, Snag, the keep, Verek. *Places* is built here, on Snag and Verek. Then the user plays Act I from the start.
-3. **C06 and C07:** wolves, the Prior, the stalker; the first new gear.
+3. **C06 and C07:** wolves, the Prior, the stalker; the first new gear. *Done.*
 4. **C08 and C09:** the golem, the seam, the Master.
 5. **C10 to C12:** the drake, Rauth.
 6. Then C13, built for the new fights from the first day.

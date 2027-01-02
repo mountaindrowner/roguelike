@@ -4,9 +4,9 @@
 //   THE HOOK        it draws back first, and no blow stops it. In open water it has the boat, and him in it.
 //   POLE BETWEEN THE POTS   the prow goes in between two chimneys. Now the hook holds and nothing moves, and it has to come alongside: two turns, all of it.
 // Each pair takes that twice before the chimneys go. When it pulls free the boat swings out into the middle again.
-const RFB={lanes:[12.6,17.4],x:11.2,pot:13.3,half:.92},rfHere=()=>!!cur&&cur.id==='btroofs';
+const RFB={lanes:[12.4,17.6],x:11.2,pot:11.7,half:.92},rfHere=()=>!!cur&&cur.id==='btroofs';
 BTSKEEP.push('rfLane','rfPots');
-Object.assign(BTK,{rstalker:{w:['fire'],r:['slash']}});BTBHP.rstalker=[150,13];BTBOSS.rstalker='It wades where the boats go';
+Object.assign(BTK,{rstalker:{w:['fire'],r:['slash']}});BTBHP.rstalker=[200,21];BTBOSS.rstalker='It wades where the boats go';
 Object.assign(BTI,{hook:{n:'The hook',ic:'claw',big:1,far:1,m:1.35},beak:{n:'Beak',ic:'claw',m:1},wing:{n:'Both wings',ic:'all',big:1,m:1.1}});
 BTPLAN.rstalker=n=>['hook','beak','wing','hook','beak'][n%5];
 {const f=btPlan;btPlan=function(m){f(m);if(m.next&&/^wing$/.test(m.next.k))m.next.h=null}}
@@ -26,9 +26,9 @@ Object.assign(BTDO,{
   // it has the boat
   noiseF(.6,.2,'bandpass',600,.6);shake(6);S.rfDrag=T;const g=await btPress(.42,'def',h);withP(h,()=>hurtP(m.atk*I.m*btK(g,'def')*(h.bt.guard?.5:1),m,{heavy:g<2}));if(!h.down){ftext(wx(h),wy(h)-40,'DRAGGED','#ff8a6a',1.2,1);h.nt+=g===2?0:22}if(!BTL.bot&&!S.rfS2){S.rfS2=1;later(.3,()=>BTL.st===S&&c6Bark('Sella','Not from the stern! Put the nose between something!',4))}await btWait(.5)}});
 // only reeds: what the guess over its head says has to say so too
-{const f=btGuess;btGuess=function(h,V,m,i){const g=f(h,V,m,i);if(g&&m.k==='rstalker'&&g.d){g.d=Math.max(1,Math.round(g.d*(m.open>0?1.6:.3)));g.kill=g.d>=m.hp;if(!(m.open>0))g.res=1}return g}}
+{const f=btGuess;btGuess=function(h,V,m,i){const g=f(h,V,m,i);if(g&&m.k==='rstalker'&&g.d){g.d=Math.max(1,Math.round(g.d*(m.open>0?1:.3)));g.kill=g.d>=m.hp;if(!(m.open>0))g.res=1}return g}}
 {const f=btBreak;btBreak=function(m){const r=f.apply(this,arguments);if(m.k==='rstalker'&&m.open)m.open=1;return r}}
-Object.defineProperty(BTSPOT,'roofs',{enumerable:true,get(){const S=BTL.st;if(!S||!S.rfPots)return[];const i=rfPick(S);return i<0?[]:[{k:'pots',b:'rstalker',n:'Pole between the pots',d:'The prow goes in between two chimneys. What hooks the boat then is stuck to it.',t:60,ok:()=>!S.rfLane&&!S.boss.along,at:()=>S.phase==='choose'?[RFB.pot-.2,RFB.lanes[i]]:[P.bt.hx,P.bt.hy],go:async()=>{btLook('wide',null);SFX.step();rfMove(i+1);await btWait(.95)}}]}});
+Object.defineProperty(BTSPOT,'roofs',{enumerable:true,get(){const S=BTL.st;if(!S||!S.rfPots)return[];const i=rfPick(S);return i<0?[{k:'next',b:'rstalker',n:'Pole for the next roof',d:'These chimneys are gone. There are others a little further on.',t:110,ok:()=>!S.rfLane&&!S.boss.along,at:()=>[P.bt.hx,P.bt.hy],go:async()=>{btLook('wide',null);rfMove(0);noiseF(1.2,.12,'lowpass',500,.6);S.rfPots=[1,1];await btWait(.5);rfSync();for(const p of props)if(/^btpot/.test(p.kind))vfFx(.6,k=>vfRing(p.x,p.y,1,8+18*k,3*(1-k)+.4,[200,236,222],1-k));await btWait(.6)}}]:[{k:'pots',b:'rstalker',n:'Pole between the pots',d:'The prow goes in between two chimneys. What hooks the boat then is stuck to it.',t:60,ok:()=>!S.rfLane&&!S.boss.along,at:()=>S.phase==='choose'?[RFB.pot,RFB.lanes[i]]:[P.bt.hx,P.bt.hy],go:async()=>{btLook('wide',null);SFX.step();rfMove(i+1);await btWait(1.7)}}]}});
 const rfPick=S=>S.rfPots[0]>=S.rfPots[1]?S.rfPots[0]>0?0:-1:1;
 // ---------- the boat ----------
 // Everybody in it is carried by what it does. 0: the middle. 1, 2: between a pair
@@ -41,7 +41,7 @@ function rfMove(l){const S=BTL.st;S.rfLane=l;S.rfTo=[l?RFB.x+.75:RFB.x,l?RFB.lan
 function rfSync(){const S=BTL.st;if(!S||!rfHere())return;for(const p of props)if(/^btpot/.test(p.kind)){const i=+p.kind[5];p.gone=!(S.rfPots[i>>1]>0)}}
 // he jumps to what he hits, and back: nobody runs on water
 {const f=btGo;btGo=function(e,to,dur,o){const S=BTL.st;if(S&&S.arena==='roofs'&&e.hero&&e.bt){const d=Math.hypot(to[0]-e.bt.x,to[1]-e.bt.y);if(d>1.3)o=Object.assign({},o,{arc:Math.max(o&&o.arc||0,16+d*6)})}return f(e,to,dur,o)}}
-C6.fr.push(dt=>{const S=BTL.st;if(!S||S.arena!=='roofs'||!S.rfTo)return;const k=Math.min(1,dt*3.2),far=Math.abs(S.rfTo[1]-S.rfY)>.5,tx=far?RFB.x-.7:S.rfTo[0];let dx=(tx-S.rfX)*k,dy=(S.rfTo[1]-S.rfY)*(Math.abs(S.rfX-tx)<.45||!far?k:k*.15);S.rfX+=dx;S.rfY+=dy;
+C6.fr.push(dt=>{const S=BTL.st;if(!S||S.arena!=='roofs'||!S.rfTo)return;const k=Math.min(1,dt*4.4),far=Math.abs(S.rfTo[1]-S.rfY)>.5,tx=far?RFB.x-3.9:S.rfTo[0];let dx=(tx-S.rfX)*k,dy=(S.rfTo[1]-S.rfY)*(Math.abs(S.rfX-tx)<.45||!far?k:k*.15);S.rfX+=dx;S.rfY+=dy;
  for(const r of BTHL)for(const c of r){c[0]+=dx;c[1]+=dy}for(const h of party)if(h.bt){h.bt.hx+=dx;h.bt.hy+=dy;if(!S.mv.some(m=>m.e===h)){h.bt.x+=dx;h.bt.y+=dy}h._sl=T}
  const jerk=T-S.rfDrag<.5?Math.sin((T-S.rfDrag)*6.3)*.5:0,X=TX(S.rfX+jerk),Y=FY(S.rfY)-3+Math.sin(T*1.6)*.4,p=props.find(q=>q.kind==='btskiff');if(p){p.x=X;p.y=Y;if(p.m3M){const A=p.m3M.at;A[0]=X;A[1]=Y*B3.k;p._id=0}p.fy=S.rfY-.2}
  for(const h of party)if(h.bt&&!S.mv.some(m=>m.e===h))h.lift=5+Math.sin(T*1.7)*.5;const n=npcs.find(q=>q.def.id==='btsella');if(n){n.rx=S.rfX-1.55+jerk;n.ry=S.rfY;n.lift=6+Math.sin(T*1.7+1)*.5;n._sl=T;n.face=1}
@@ -62,7 +62,7 @@ const rfReeds=()=>{const R=rng(1992);for(let i=0;i<120;i++){const a=R()*6.283,w=
 btGround('btroofs',{name:'The Reed Cuts',bio:'village',ost:'capwood',sea:'#1c3a34',water:MAPS.reedcuts.water,legend:{},rows:Array.from({length:30},()=>'~'.repeat(30)),
  ground2(g){const R=rng(1993),X=btCX(),Y=btCY();for(let i=0;i<900;i++){const a=R()*6.283,r=(R()<.7?170+R()*140:R()*170)|0,h=R();g.fillStyle=['#5c8240','#6e9448','#4c7038','#82a856'][(h*4)|0];g.fillRect(X+Math.cos(a)*r|0,Y+Math.sin(a)*r/2|0,1+R()*3|0,1)}},
  onLoad(){map[15][15]=0;const P_=(k,x,y,o)=>{const p=rtPut(k,x,y,Object.assign({as:k+x+'_'+y},o));p.up=0;return p},far=(k,x,y,o)=>{const p=P_(k,x,y,o);p.bt=Math.atan2(y-15,x-15);return p};
-  P_('btroofl',18,15,{fy:9}).bt=null;const s=P_('btskiff',11,15,{as:'btskiff'});s.bt=null;RFB.lanes.forEach((y,i)=>[-1,1].forEach((q,j)=>{const Y=y+q*RFB.half,ty=Math.floor(Y),p=P_('rcpot',13,ty,{as:'btpot'+(i*2+j),dx:(RFB.pot-13)*24,dy:(Y-ty)*12,fy:Y});p.bt=null}));
+  Object.assign(P_('btroofl',18,15,{fy:9}),{bt:null,all:1});const s=P_('btskiff',11,15,{as:'btskiff'});s.bt=null;RFB.lanes.forEach((y,i)=>[-1,1].forEach((q,j)=>{const Y=y+q*RFB.half,ty=Math.floor(Y),p=P_('rcpot',11,ty,{as:'btpot'+(i*2+j),dx:(RFB.pot-11)*24,dy:(Y-ty)*12,fy:Y});p.bt=null}));
   far('rcroof',9,8);far('rcroof',21,7);far('rcroof',24,11);far('rctower',15,5);far('rclamp',6,10,{lamp:'w',lh:52,r:5});far('rclamp',25,8,{lamp:'w',lh:52,r:5});far('rcroof',5,20);far('rcroof',22,23);rfReeds()}});
 btOutside('roofs','btroofs');BTWHERE.reedcuts='roofs';BTAREA.reedcuts=[1.5,1.35];SWAMP.rcreed=1.6;
 Object.assign(PX_NPC,{btsella:'sella'});NPCS.push({id:'btsella',name:'Sella',map:'btroofs',x:10,y:15,still:1,nolane:1,face:1,spr:()=>S.gob[2],talk:()=>null});
@@ -73,4 +73,4 @@ Object.assign(BGP,{reeds:{ap:['#5c7a68','#2c4a42'],cl:1,f:()=>{const R=rng(1994)
 function rfGo(){const m=spawn('rstalker',53,12,false,{unique:1,temp:1});m.awake=true;RC.on=0;RC.off=1;btFightGo(m)}
 {const f=btBossGo;btBossGo=function(b){if(b&&b.k==='rstalker'){if(rcOn()&&!flags.stalk)rfGo();return}return f.apply(this,arguments)}}
 {const f=btFinish;btFinish=function(r){const S=BTL.st;if(S&&S.arena==='roofs'&&r==='won')btHold(()=>rcWon());return f.apply(this,arguments)}}
-{const f=btBotAsk;btBotAsk=async function(h){const S=BTL.st;if(BTL.bot.think&&S.arena==='roofs'&&S.boss){const w=S.boss.wind,q=btSpots()[0];if(q&&btSpotOk(q)&&(w&&w.k==='hook'||S.boss.next&&S.boss.next.k==='hook'))return{k:'spot',i:0,V:{}};if(!S.boss.along&&!w&&h.hp<h.max*.6&&inv.pot>0)return{k:'item',i:'pot',m:h};if(!S.boss.along&&w&&w.k==='hook')return{k:'guard'}}return f(h)}}
+{const f=btBotAsk;btBotAsk=async function(h){const S=BTL.st;if(BTL.bot.think&&S.arena==='roofs'&&S.boss){const w=S.boss.wind,q=btSpots()[0];if(q&&btSpotOk(q)&&(q.k==='next'||w&&w.k==='hook'||S.boss.next&&S.boss.next.k==='hook'))return{k:'spot',i:0,V:{}};if(!S.boss.along&&!w&&h.hp<h.max*.6&&inv.pot>0)return{k:'item',i:'pot',m:h};if(!S.boss.along&&w&&w.k==='hook')return{k:'guard'}}return f(h)}}

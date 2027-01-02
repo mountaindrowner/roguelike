@@ -15,7 +15,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The Master of Seconds | Main | yes | **none yet** | 14 | 591 |  | Runs the forge in the Anvil Deeps, and sells the second stroke. Huge, one fist of iron, tidy about money. Not a shouter: he states prices. Returns in C17 and C18. |
 | Dema | Main | yes | **none yet** | 13 | 547 |  | Fifties. Taught Sella to steer, and to lie with lights. Tired, exact, never asks to be forgiven. |
 | Orris | Main | yes | **none yet** | 12 | 372 | heartfall, inn | A travelling post inspector of the Meridian. In his fifties, exact, dry, very tired, kind without saying so. Was stone in the third chair, his hand on a lock, for two hundred and forty years. Never raises his voice. |
-| Inch | Companion | yes | `inch` (chosen) | 226 | 11566 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
+| Inch | Companion | yes | `inch` (chosen) | 228 | 11696 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
 | Sister Ashlow | Companion | yes | **none yet** | 41 | 2655 | grove, ashhouse, town |  |
 | Sella | Companion | yes | **none yet** | 41 | 1782 |  | Twenty or so, a pilot. Quick, dry, half a joke ahead of what she feels. Joins in C07. |
 | Tobin | Companion | yes | **none yet** | 30 | 1385 | town, tobinshop |  |
@@ -27,7 +27,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The eye over the tower | Antagonist | yes | **none yet** | 25 | 853 |  | One word in Act I, "...TICK.". Unnamed and faceless there by decision. An antagonist, so voiced: his voice is designed when he talks, in C07, and the one word is recorded then. |
 | ??? (the man in the hood) | Antagonist | yes, recorded |  | 11 | 439 |  | The prologue. All eleven lines are recorded already (voice/q01.mp3 to q11.mp3, the ElevenLabs voice "??? (Curse of the Turn)") and played by the prologue's own player. |
 | The man at the forge | Antagonist | yes | **none yet** | 3 | 48 |  | Heard up a brass pipe from a long way down. Never raises it. He says yes, and that is the whole of it. Seen in C09. |
-| The Bell Prior | Boss | yes | **none yet** | 8 | 283 | frostbell | Old, certain, has counted the same nine people every minute for 240 years. |
+| The Bell Prior | Boss | yes | **none yet** | 9 | 319 | frostbell | Old, certain, has counted the same nine people every minute for 240 years. |
 | Lieutenant Snag | Boss | yes | **none yet** | 7 | 283 |  |  |
 | Baron Verek Mudgrin | Boss | yes | **none yet** | 3 | 162 |  |  |
 | Marigold | Vendor | yes | **none yet** | 25 | 1634 | inn | Keeps the inn: beds (free), jobs and talk. Not in STORY.md. |
@@ -38,6 +38,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 | The wick man | Vendor | text |  | 2 | 71 | roots | A stall at the Lantern Stumps. Two lines. He sells nothing yet: text until he does. |
 | A girl selling breakfast | Vendor | text (a child) |  | 2 | 85 | town | A child: text. She sells nothing yet. |
 | The jeweller | Vendor | yes | **none yet** | 0 |  |  | Sells dragon-glass tears, and knows what they are. |
+| The chandler | Vendor | yes | **none yet** | 0 |  |  | Sells the snow and coast gear at Ferrymoor. Not in STORY.md; lines are ours. |
 | King Grubnose | Quest giver | yes | **none yet** | 26 | 1743 | town |  |
 | The girl on the step | Quest giver | text (a child) |  | 26 | 919 | town | The watchman's daughter. ElevenLabs will not make a child's voice, so she stays text. |
 | Tess Ratchet | Quest giver | yes | **none yet** | 22 | 1000 | town, clockroom |  |
@@ -116,7 +117,7 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 1422 lines, 76855 characters.** 51274 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
+**To voice in Act I: 1425 lines, 77021 characters.** 51404 characters belong to the 8 voices already designed; 25617 characters belong to 50 people who have no voice yet.
 In the recording script so far (`voice/script.json`, Chapter 1 only): 81 lines, 4176 characters; 81 recorded.
 
 ## Everyone in the story, all four acts

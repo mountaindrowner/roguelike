@@ -112,7 +112,7 @@ async function btFoeTurn(m){const S=BTL.st,iv=ivl(m);m.bt.curl=0;
  const k=m.next.k,I=BTI[k];
  if(k==='wait')return;btLook('foe',m);await btCue(m,I,I.big&&!m.wind?null:m.next.h);if(I.big&&!m.wind)S.cue.gather=1;
  if(k==='step'){const c=btFree(0);if(c<0)return;m.bt.r=0;m.bt.c=c;[m.bt.hx,m.bt.hy]=btSlot(m);m.nt=clock+iv*.7;await btGo(m,[m.bt.hx,m.bt.hy],.34);btTurn(m);btPlan(m);return}
- if(I.big&&!m.wind){const H_=BTX.hold[m.boss?2:m.elite?1:0]+(alive().length>1&&!m.boss?1:0);m.wind={k,hold:H_,max:H_,t:-9,s:btSeals(H_)};btGather(m);await btWait(.95);return}
+ if(I.big&&!m.wind){const H_=BTX.hold[m.boss?2:m.elite?1:0]+(alive().length>1&&!m.boss?1:0)-(coAny('brk')?1:0);m.wind={k,hold:H_,max:H_,t:-9,s:btSeals(H_)};btGather(m);await btWait(.95);return}
  const soft=btSoft(m),A0=m.atk;m.bt.n++;m.wind=null;m.atk=A0*soft;await BTDO[k](m,I);m.atk=A0;if(!m.dead)btPlan(m)}
 // it gathers itself: red light crawls in, and the ground under it starts counting
 function btGather(m){const[x,y]=vfE(m);SFX.warn();vfGather(x,y,18,[255,70,40],[255,170,60],.8,vfN(18));vfRunes(x,y,m.boss?46:26,[255,80,44],1,5,12);vfLight(x,y,m.boss?120:80,[255,70,30],.8,.9);ftext(x,y-(m.boss?70:40),BTI[m.wind.k].n.toUpperCase(),'#ff7a5a',m.boss?1.25:1,1.1);if(m.boss)shake(5)}
@@ -229,7 +229,7 @@ function btTrim(){const st=ms(cur.id);if(!BTL.on||!WND||st.btTrim||cur.fl>wFl(cu
 {const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);if(BTL.on&&WND&&cur&&cur.wind&&state==='play'&&!btHere())btTrim();return r}}
 // ---------- the fight ----------
 // o:{arena, foes:[monsters as they stood on the map], first:'hero'|'foe'|null, done:result=>…}. The place is already under us (btStage).
-const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k==='ab'){const V=BTV[h.abs[c.i].id],A=AB[h.abs[c.i].id],t=V.t!=null?V.t:A.t;return t*(h.abTime||1)*q}if(BTORD[c.k])return BTORD[c.k].t(h,c)*q;return{item:60,guard:55,hour:100,run:100}[c.k]*q};
+let btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k==='ab'){const V=BTV[h.abs[c.i].id],A=AB[h.abs[c.i].id],t=V.t!=null?V.t:A.t;return t*(h.abTime||1)*q}if(BTORD[c.k])return BTORD[c.k].t(h,c)*q;return{item:60,guard:55,hour:100,run:100}[c.k]*q};
 function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o.done,foes:o.foes,face:Math.min(12,inv.face||0),faceT:-9,pips:Math.min(BTX.pips,inv.pips||0),sec:0,mv:[],t:0,killed:[],dead:{},xp:0,gold0:inv.gold,breaks:0,wk:0,calt:0,smoke:0,snare:0,phase:'in',res:o.foes.slice(),turns:0};
  BTL.gen=(BTL.gen||0)+1;ms(A.map).seen=1;loadMap(A.map,A.hero[0]);BTL.st=S;$('big').className='';$('big').innerHTML='';combat=true;battleKills=0;cutscene='bt';stats.battles++;targeting=null;travel=null;
  mons=[];items=[];alive().forEach((h,i)=>{const s=A.hero[party.length===1?0:i]||A.hero[3];h.bt={x:s[0],y:s[1],hx:s[0],hy:s[1],hist:[h.hp]};h.x=h.rx=s[0];h.y=h.ry=s[1];h.lx=h.ly=0;turnTo(h,1,0);h.tele=null;h.riposte=0;for(const a of h.abs)a.cd=0});for(const h of party)if(h.down){h.x=h.y=1;h.rx=h.ry=1}

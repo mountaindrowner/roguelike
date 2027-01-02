@@ -26418,8 +26418,21 @@
    "name": "Inch",
    "map": null,
    "fn": "hurtMon",
+   "text": "He'll be up again in three turns. The minute sees to that. Go to her.",
+   "alt": "90zl_bell.js:1",
+   "how": "or"
+  },
+  {
+   "file": "90zl_bell.js",
+   "line": 133,
+   "kind": "tip",
+   "who": "tock",
+   "name": "Inch",
+   "map": null,
+   "fn": "hurtMon",
    "text": "He'll be up again in five turns. The minute sees to that. Go to her.",
-   "alt": null
+   "alt": "90zl_bell.js:1",
+   "how": "or"
   },
   {
    "file": "90zl_bell.js",
@@ -26499,7 +26512,7 @@
    "map": null,
    "fn": "fbPull",
    "text": "ONE",
-   "alt": "90zl_bell.js:1",
+   "alt": "90zl_bell.js:2",
    "how": "or",
    "key": "float"
   },
@@ -26512,7 +26525,7 @@
    "map": null,
    "fn": "fbPull",
    "text": "TWO",
-   "alt": "90zl_bell.js:1",
+   "alt": "90zl_bell.js:2",
    "how": "or",
    "key": "float"
   },
@@ -26525,7 +26538,7 @@
    "map": null,
    "fn": "fbPull",
    "text": "THREE",
-   "alt": "90zl_bell.js:1",
+   "alt": "90zl_bell.js:2",
    "how": "or",
    "key": "float"
   },
@@ -26637,7 +26650,7 @@
    "map": null,
    "fn": "fbLinnTalk",
    "text": "Now.",
-   "alt": "90zl_bell.js:2",
+   "alt": "90zl_bell.js:3",
    "how": "or"
   },
   {
@@ -26649,7 +26662,7 @@
    "map": null,
    "fn": "fbLinnTalk",
    "text": "Not yet. Get them open.",
-   "alt": "90zl_bell.js:2",
+   "alt": "90zl_bell.js:3",
    "how": "or"
   },
   {
@@ -26886,7 +26899,7 @@
    "map": null,
    "fn": "",
    "text": "Open. Snow is coming in.",
-   "alt": "90zl_bell.js:3",
+   "alt": "90zl_bell.js:4",
    "how": "or",
    "key": "d",
    "of": "A Shutter"
@@ -26900,7 +26913,7 @@
    "map": null,
    "fn": "",
    "text": "Barred on the inside. It opens onto the roof of the postal shed.",
-   "alt": "90zl_bell.js:3",
+   "alt": "90zl_bell.js:4",
    "how": "or",
    "key": "d",
    "of": "A Shutter"
@@ -26964,7 +26977,7 @@
    "map": null,
    "fn": "",
    "text": "Whole, and in her hand.",
-   "alt": "90zl_bell.js:4",
+   "alt": "90zl_bell.js:5",
    "how": "or",
    "key": "d",
    "of": "The Bell Rope"
@@ -26978,7 +26991,7 @@
    "map": null,
    "fn": "",
    "text": "Cut. The loose end leads down through a hole in the choir floor.",
-   "alt": "90zl_bell.js:4",
+   "alt": "90zl_bell.js:5",
    "how": "or",
    "key": "d",
    "of": "The Bell Rope"
@@ -27018,7 +27031,7 @@
    "map": null,
    "fn": "",
    "text": "Dark down there. Nobody has woken them.",
-   "alt": "90zl_bell.js:5",
+   "alt": "90zl_bell.js:6",
    "how": "or",
    "key": "d",
    "of": "The Lower Dormitory"
@@ -27032,7 +27045,7 @@
    "map": null,
    "fn": "",
    "text": "Forty beds, and the blankets thrown back.",
-   "alt": "90zl_bell.js:5",
+   "alt": "90zl_bell.js:6",
    "how": "or",
    "key": "d",
    "of": "The Lower Dormitory"
@@ -27072,7 +27085,7 @@
    "map": null,
    "fn": "",
    "text": "Lit. All of them, for once.",
-   "alt": "90zl_bell.js:6",
+   "alt": "90zl_bell.js:7",
    "how": "or",
    "key": "d",
    "of": "A Candle Stand"
@@ -27086,7 +27099,7 @@
    "map": null,
    "fn": "",
    "text": "Burned down to the iron.",
-   "alt": "90zl_bell.js:6",
+   "alt": "90zl_bell.js:7",
    "how": "or",
    "key": "d",
    "of": "A Candle Stand"
@@ -49871,13 +49884,25 @@
    "name": null,
    "map": null,
    "fn": "btBlow",
+   "text": "CAUGHT IN THE THORNS",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 125,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btBlow",
    "text": "SNARED",
    "alt": null,
    "key": "float"
   },
   {
    "file": "92b_battle.js",
-   "line": 127,
+   "line": 129,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49889,7 +49914,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 136,
+   "line": 138,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49901,7 +49926,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 149,
+   "line": 152,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -49914,55 +49939,16 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 150,
-   "kind": "desc",
-   "who": "ui",
-   "name": null,
-   "map": null,
-   "fn": "",
-   "text": "Shoves it back a line. Hard on anything gathering.",
-   "alt": null,
-   "key": "d",
-   "of": "bash"
-  },
-  {
-   "file": "92b_battle.js",
-   "line": 151,
-   "kind": "desc",
-   "who": "ui",
-   "name": null,
-   "map": null,
-   "fn": "",
-   "text": "The whole front line.",
-   "alt": null,
-   "key": "d",
-   "of": "whirl"
-  },
-  {
-   "file": "92b_battle.js",
-   "line": 152,
-   "kind": "desc",
-   "who": "ui",
-   "name": null,
-   "map": null,
-   "fn": "",
-   "text": "Straight at it, and it goes back a line.",
-   "alt": null,
-   "key": "d",
-   "of": "charge"
-  },
-  {
-   "file": "92b_battle.js",
    "line": 153,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "It, and whoever stands behind it. Breaks what is gathering.",
+   "text": "Shoves it to the back. Hard on anything gathering.",
    "alt": null,
    "key": "d",
-   "of": "quake"
+   "of": "bash"
   },
   {
    "file": "92b_battle.js",
@@ -49972,10 +49958,10 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "One slow, careful arrow, at anyone.",
+   "text": "Everyone in front. Each of them comes round later.",
    "alt": null,
    "key": "d",
-   "of": "shoot"
+   "of": "whirl"
   },
   {
    "file": "92b_battle.js",
@@ -49985,10 +49971,10 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Through it and whoever stands behind it.",
+   "text": "Shoves it back. From behind he gets a run at it: far harder, and he ends up in front.",
    "alt": null,
    "key": "d",
-   "of": "pierce"
+   "of": "charge"
   },
   {
    "file": "92b_battle.js",
@@ -49998,10 +49984,10 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The next blow at him misses, and the next to come close is snared.",
+   "text": "It, and whoever is behind it. Breaks what is gathering.",
    "alt": null,
    "key": "d",
-   "of": "vault"
+   "of": "quake"
   },
   {
    "file": "92b_battle.js",
@@ -50011,10 +49997,10 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "It and everyone beside it.",
+   "text": "One slow, careful arrow.",
    "alt": null,
    "key": "d",
-   "of": "volley"
+   "of": "shoot"
   },
   {
    "file": "92b_battle.js",
@@ -50024,14 +50010,53 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Behind anyone, even in the back line. Quick.",
+   "text": "Through it and whoever is behind it, and it loses nothing on the way.",
+   "alt": null,
+   "key": "d",
+   "of": "pierce"
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 159,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Over to the back. The next blow at him misses, and the next to come close is snared.",
+   "alt": null,
+   "key": "d",
+   "of": "vault"
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 160,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Burning arrows on all of one line, whichever he likes.",
+   "alt": null,
+   "key": "d",
+   "of": "volley"
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 161,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Behind anyone at all. Quick.",
    "alt": null,
    "key": "d",
    "of": "step"
   },
   {
    "file": "92b_battle.js",
-   "line": 159,
+   "line": 162,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50044,7 +50069,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 160,
+   "line": 163,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50057,7 +50082,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 161,
+   "line": 164,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50070,20 +50095,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 162,
+   "line": 165,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Knocks it back a line, wherever it stands.",
+   "text": "Knocks it back, wherever it stands.",
    "alt": null,
    "key": "d",
    "of": "blast"
   },
   {
    "file": "92b_battle.js",
-   "line": 163,
+   "line": 166,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50095,7 +50120,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 163,
+   "line": 166,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50108,7 +50133,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 164,
+   "line": 167,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50120,7 +50145,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 164,
+   "line": 167,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50133,7 +50158,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 165,
+   "line": 168,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50146,7 +50171,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 166,
+   "line": 169,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50159,7 +50184,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 167,
+   "line": 170,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50172,20 +50197,32 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 168,
+   "line": 171,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "land",
+   "text": "TRIPPED",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 171,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Drags it out of the back line to the front.",
+   "text": "Drags it out to the front. One already there is only tripped.",
    "alt": null,
    "key": "d",
    "of": "hook"
   },
   {
    "file": "92b_battle.js",
-   "line": 169,
+   "line": 172,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50198,7 +50235,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 170,
+   "line": 173,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50211,33 +50248,33 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 171,
+   "line": 174,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The whole front line. He gets a little back for each.",
+   "text": "Everyone in front. He gets a little back for each.",
    "alt": null,
    "key": "d",
    "of": "cleave"
   },
   {
    "file": "92b_battle.js",
-   "line": 172,
+   "line": 175,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The next five to come close are hurt and slowed.",
+   "text": "Four that come close are hurt. While it stands, none of them can get at the back.",
    "alt": null,
    "key": "d",
    "of": "thornwall"
   },
   {
    "file": "92b_battle.js",
-   "line": 173,
+   "line": 176,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50249,7 +50286,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 173,
+   "line": 176,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50262,20 +50299,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 174,
+   "line": 177,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Fifteen temporary health, and claws, for five turns.",
+   "text": "For five turns he stands in front and they all come at him. A thick hide, and claws for everyone in front.",
    "alt": null,
    "key": "d",
    "of": "bear"
   },
   {
    "file": "92b_battle.js",
-   "line": 175,
+   "line": 178,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50288,7 +50325,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 176,
+   "line": 179,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50301,20 +50338,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 177,
+   "line": 180,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Back to the health he had three turns ago, if that was better.",
+   "text": "One of them goes back to the health they had three turns ago. Quick.",
    "alt": null,
    "key": "d",
    "of": "rewind"
   },
   {
    "file": "92b_battle.js",
-   "line": 178,
+   "line": 181,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50327,7 +50364,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 178,
+   "line": 181,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50340,20 +50377,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 178,
+   "line": 181,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Shoves the whole front line back.",
+   "text": "Shoves all of one line back.",
    "alt": null,
    "key": "d",
    "of": "Thunderclap"
   },
   {
    "file": "92b_battle.js",
-   "line": 178,
+   "line": 181,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50366,7 +50403,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 193,
+   "line": 196,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50378,7 +50415,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 255,
+   "line": 258,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50390,13 +50427,25 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 257,
+   "line": 260,
    "kind": "sys",
    "who": "sys",
    "name": null,
    "map": null,
    "fn": "btHeroTurn",
    "text": "ECHO!",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 267,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btHeroTurn",
+   "text": "BORROWED TIME",
    "alt": null,
    "key": "float"
   },
@@ -50421,7 +50470,7 @@
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "Anyone, in either line. A quarter softer on the back one.",
+   "text": "Claws, for everyone in front.",
    "alt": "92c_btui.js:1",
    "how": "or",
    "key": "d",
@@ -50435,7 +50484,7 @@
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "Their front line. From back here it does half.",
+   "text": "Anyone. Softer on those behind.",
    "alt": "92c_btui.js:1",
    "how": "or",
    "key": "d",
@@ -50449,7 +50498,21 @@
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "Whoever is in their front line.",
+   "text": "From back here it does half.",
+   "alt": "92c_btui.js:1",
+   "how": "or",
+   "key": "d",
+   "of": "Attack"
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 82,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "btCmds",
+   "text": "What his weapon does.",
    "alt": "92c_btui.js:1",
    "how": "or",
    "key": "d",
@@ -50490,6 +50553,20 @@
    "name": null,
    "map": null,
    "fn": "btCmds",
+   "text": "Half the hurt. From in front he could cover the others too.",
+   "alt": "92c_btui.js:2",
+   "how": "or",
+   "key": "d",
+   "of": "Guard"
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 85,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "btCmds",
    "text": "Half the hurt until his next turn.",
    "alt": "92c_btui.js:2",
    "how": "or",
@@ -50504,7 +50581,7 @@
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "To the front line: full blows, and his bar fills faster. Quick.",
+   "text": "Forward: full blows, and his bar fills faster.",
    "alt": "92c_btui.js:3",
    "how": "or",
    "key": "d",
@@ -50518,7 +50595,7 @@
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "To the back line: blades cannot reach him behind a friend. Quick.",
+   "text": "Back: no blade gets past a friend in front of him.",
    "alt": "92c_btui.js:3",
    "how": "or",
    "key": "d",
@@ -50532,7 +50609,7 @@
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "To the back line, out from under whatever is coming down on the front. Quick.",
+   "text": "Back, out from under whatever is coming down.",
    "alt": "92c_btui.js:3",
    "how": "or",
    "key": "d",
@@ -50961,7 +51038,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "It rolls through the front line. Once.",
+   "text": "It rolls over everyone in front. Once.",
    "alt": null,
    "key": "d",
    "of": "Let the cart go"
@@ -51770,7 +51847,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The spring goes. Everyone in their front line is hit, and comes round later.",
+   "text": "The spring goes. Everyone in front is hit, and comes round later.",
    "alt": null,
    "key": "d",
    "of": "Overwound"
@@ -51824,6 +51901,756 @@
    "alt": null,
    "key": "d",
    "of": "Deep Roots"
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 20,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "jobReact",
+   "text": "COUNTER",
+   "alt": null,
+   "key": "refusal"
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 21,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "jobReact",
+   "text": "RETURN FIRE",
+   "alt": null,
+   "key": "refusal"
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 22,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "jobReact",
+   "text": "SMOKE",
+   "alt": null,
+   "key": "refusal"
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 23,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "jobReact",
+   "text": "HEXED",
+   "alt": null,
+   "key": "refusal"
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 30,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btRiposte",
+   "text": "RIPOSTE",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 85,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Tobin throws it up, and it is hit into the middle of them. Its smoke halves the next blow at everyone.",
+   "alt": null,
+   "key": "d",
+   "of": "Long Fuse"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 88,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Ashlow lights whatever he is holding, and he takes it through all of them. What is left of the light mends everyone.",
+   "alt": null,
+   "key": "d",
+   "of": "Lent Light"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 92,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Grell throws him. Breaks whatever it is gathering, and everyone’s blue bar fills a little.",
+   "alt": null,
+   "key": "d",
+   "of": "Up and Over"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 95,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "go",
+   "text": "HELD",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 95,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Moss holds one line of them, and he goes down it. They lose a turn, and a low hedge grows in front of everyone.",
+   "alt": null,
+   "key": "d",
+   "of": "Hold Still"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 101,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "go",
+   "text": "SOONER",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 98,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "He strikes, and Tinwhistle plays the same second over, twice. Everyone else comes round sooner.",
+   "alt": null,
+   "key": "d",
+   "of": "Same Again"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 103,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "go",
+   "text": "DAZZLED",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 102,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Inch goes off in all their faces. They lose their place, and the next blow at him misses.",
+   "alt": null,
+   "key": "d",
+   "of": "Look at Me"
+  },
+  {
+   "file": "92u_together.js",
+   "line": 109,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "btPairCmds",
+   "text": "Him and a friend at once. It costs a turn taken from them.",
+   "alt": null,
+   "key": "d",
+   "of": "Together"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 6,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "The ice on its wings is older than the town.",
+   "alt": null,
+   "key": "d",
+   "of": "Frost Bat"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 7,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "It was part of the hill until you walked past.",
+   "alt": null,
+   "key": "d",
+   "of": "A Drift"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 20,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "circle",
+   "text": "KEEPS TO THE DARK",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 23,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "BTDO.howl",
+   "text": "QUICKENED",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 29,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btSledOn",
+   "text": "DAZZLED",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 32,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "IT SLIPS ROUND",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 35,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "The guard's light falls across their front line. No wolf will stand in it.",
+   "alt": null,
+   "key": "d",
+   "of": "Turn the sled"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 36,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "The snow on the roof comes down on their back line. Once.",
+   "alt": null,
+   "key": "d",
+   "of": "Shake the eaves"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 38,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Everything hanging over the ridge comes down on them. Once.",
+   "alt": null,
+   "key": "d",
+   "of": "Shout at the snow"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 39,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "For two of his turns, half of what is aimed at us misses. Once.",
+   "alt": null,
+   "key": "d",
+   "of": "Kick up the powder"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 18,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "knife",
+   "text": "CUT",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 19,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "bar",
+   "text": "BARRED",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 28,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "Give her your turn. It is her pull, and her count.",
+   "alt": "92w_aisle.js:1",
+   "how": "or",
+   "key": "d",
+   "of": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 28,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "The rope is cut. She is finding another.",
+   "alt": "92w_aisle.js:1",
+   "how": "or",
+   "key": "d",
+   "of": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 29,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "Snow comes in, and air. It is a way out for whoever is downstairs.",
+   "alt": null,
+   "key": "d",
+   "of": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 30,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "It only takes one pull.",
+   "alt": null,
+   "key": "d",
+   "of": "Ring it yourself"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 33,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "aisPull",
+   "text": "ONE",
+   "alt": "92w_aisle.js:2",
+   "how": "or",
+   "key": "float"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 33,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "aisPull",
+   "text": "TWO",
+   "alt": "92w_aisle.js:2",
+   "how": "or",
+   "key": "float"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 33,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "aisPull",
+   "text": "THREE",
+   "alt": "92w_aisle.js:2",
+   "how": "or",
+   "key": "float"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 35,
+   "kind": "line",
+   "who": "prior",
+   "name": "The Bell Prior",
+   "map": null,
+   "fn": "aisRing",
+   "text": "Nine. Now you have counted them too.",
+   "alt": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 36,
+   "kind": "tip",
+   "who": "tock",
+   "name": "Inch",
+   "map": null,
+   "fn": "aisRing",
+   "text": "It went back. Ringing it first is the part he is right about.",
+   "alt": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 41,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btFoeTurn",
+   "text": "A NEW ROPE",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 42,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btFoeTurn",
+   "text": "THE MINUTE STANDS HIM UP",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 42,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btFoeTurn",
+   "text": "KNEELING",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 15,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btFoeTurn",
+   "text": "IT PULLS FREE",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 22,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "hook",
+   "text": "IT HOLDS",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 24,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "hook",
+   "text": "THE POTS GO",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 27,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "hook",
+   "text": "DRAGGED",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 31,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "These chimneys are gone. There are others a little further on.",
+   "alt": null,
+   "key": "d",
+   "of": "Pole for the next roof"
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 31,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "get",
+   "text": "The prow goes in between two chimneys. What hooks the boat then is stuck to it.",
+   "alt": null,
+   "key": "d",
+   "of": "Pole between the pots"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 7,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "+3 attack. What gathers comes undone one hit sooner.",
+   "alt": null,
+   "key": "d",
+   "of": "Gaff Blade"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 8,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "+3 attack. What gathers comes undone one hit sooner.",
+   "alt": null,
+   "key": "d",
+   "of": "Driftwood Bow"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 9,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "+3 attack. What gathers comes undone one hit sooner.",
+   "alt": null,
+   "key": "d",
+   "of": "Oyster Knives"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 10,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "+3 attack. What gathers comes undone one hit sooner.",
+   "alt": null,
+   "key": "d",
+   "of": "Ferry Pole"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 11,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "+3 defense. The first shove of a fight does not move him.",
+   "alt": null,
+   "key": "d",
+   "of": "Cork Mail"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 12,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "+2 defense, +3% dodge. The first shove of a fight does not move him.",
+   "alt": null,
+   "key": "d",
+   "of": "Oilskin"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 13,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "The clock starts each fight at two.",
+   "alt": null,
+   "key": "d",
+   "of": "Pilot's Watch"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 14,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Using what is around him takes half the time.",
+   "alt": null,
+   "key": "d",
+   "of": "Boathook"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 15,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "The ring closes slower, and its mark is wider.",
+   "alt": null,
+   "key": "d",
+   "of": "End of the Ninth Rope"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 16,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "+4 max HP. Cold, wet and webs set him back half as long.",
+   "alt": null,
+   "key": "d",
+   "of": "Stalker Plume"
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 27,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "That's short weight.",
+   "alt": null,
+   "key": "no",
+   "of": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 30,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "talk",
+   "text": "Rope by weight. Oil by smell. The rest, ask.",
+   "alt": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 30,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "talk",
+   "text": "What have you got?",
+   "alt": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 30,
+   "kind": "choice",
+   "who": "you",
+   "name": null,
+   "map": null,
+   "fn": "talk",
+   "text": "Goodbye",
+   "alt": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 31,
+   "kind": "line",
+   "who": "?",
+   "name": null,
+   "map": null,
+   "fn": "talk",
+   "text": "All of it has been in the sea once.",
+   "alt": null,
+   "key": "greet"
   },
   {
    "file": "95_input.js",
@@ -60281,6 +61108,46 @@
     ],
     "map": "town"
    }
+  ],
+  "btguard": [
+   {
+    "file": "92v_north.js",
+    "line": 67,
+    "names": [
+     "The guard"
+    ],
+    "map": "btstreet"
+   }
+  ],
+  "btlinn": [
+   {
+    "file": "92w_aisle.js",
+    "line": 76,
+    "names": [
+     "The novice"
+    ],
+    "map": "btaisle"
+   }
+  ],
+  "btmk*": [
+   {
+    "file": "92w_aisle.js",
+    "line": 76,
+    "names": [
+     "A monk"
+    ],
+    "map": "btaisle"
+   }
+  ],
+  "btsella": [
+   {
+    "file": "92x_roofs.js",
+    "line": 68,
+    "names": [
+     "Sella"
+    ],
+    "map": "btroofs"
+   }
   ]
  },
  "left": [
@@ -63701,7 +64568,7 @@
    "where": ".pro",
    "ui": true,
    "text": "As main job:",
-   "fn": "hdOf",
+   "fn": "hdOf>pro",
    "who": null
   },
   {
@@ -64444,7 +65311,7 @@
   },
   {
    "file": "90a_gx.js",
-   "line": 33,
+   "line": 34,
    "where": "console.warn()",
    "ui": false,
    "text": "plain drawing:",
@@ -77809,7 +78676,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 178,
+   "line": 181,
    "where": ".n",
    "ui": true,
    "text": "Fire flask",
@@ -77818,7 +78685,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 215,
+   "line": 218,
    "where": "btSay()",
    "ui": false,
    "text": "Time stops, and lands on all of them",
@@ -77827,7 +78694,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 216,
+   "line": 219,
    "where": ".n",
    "ui": true,
    "text": "Strike Twelve",
@@ -77836,7 +78703,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 240,
+   "line": 243,
    "where": "btSay()",
    "ui": false,
    "text": "They go first",
@@ -77845,7 +78712,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 240,
+   "line": 243,
    "where": "btSay()",
    "ui": false,
    "text": "You go first",
@@ -78115,7 +78982,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 59,
+   "line": 61,
    "where": ".name",
    "ui": true,
    "text": "The Petal Road",
@@ -78124,7 +78991,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 71,
+   "line": 73,
    "where": ".name",
    "ui": true,
    "text": "The Capwood",
@@ -78133,7 +79000,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 89,
+   "line": 91,
    "where": ".n",
    "ui": true,
    "text": "The Rot: a wall",
@@ -78142,7 +79009,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 89,
+   "line": 91,
    "where": ".g",
    "ui": true,
    "text": "Battle stages",
@@ -78151,7 +79018,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 95,
+   "line": 97,
    "where": ".n",
    "ui": true,
    "text": "The keep: a wall of the hall",
@@ -78160,7 +79027,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 95,
+   "line": 97,
    "where": ".g",
    "ui": true,
    "text": "Battle stages",
@@ -78169,7 +79036,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 102,
+   "line": 104,
    "where": ".n",
    "ui": true,
    "text": "The keep: the yard wall",
@@ -78178,7 +79045,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 102,
+   "line": 104,
    "where": ".g",
    "ui": true,
    "text": "Battle stages",
@@ -78187,7 +79054,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 107,
+   "line": 109,
    "where": ".n",
    "ui": true,
    "text": "The toll: the weighing floor",
@@ -78196,7 +79063,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 107,
+   "line": 109,
    "where": ".g",
    "ui": true,
    "text": "Battle stages",
@@ -78205,7 +79072,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 109,
+   "line": 111,
    "where": ".n",
    "ui": true,
    "text": "The toll: a post and its chain",
@@ -78214,7 +79081,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 109,
+   "line": 111,
    "where": ".g",
    "ui": true,
    "text": "Battle stages",
@@ -78223,7 +79090,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 111,
+   "line": 113,
    "where": ".n",
    "ui": true,
    "text": "The toll: the clay cut",
@@ -78232,7 +79099,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 111,
+   "line": 113,
    "where": ".g",
    "ui": true,
    "text": "Battle stages",
@@ -78241,7 +79108,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 120,
+   "line": 122,
    "where": ".name",
    "ui": true,
    "text": "The Rot Below",
@@ -78250,7 +79117,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 125,
+   "line": 127,
    "where": ".name",
    "ui": true,
    "text": "Verek's hall",
@@ -78259,7 +79126,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 130,
+   "line": 132,
    "where": ".name",
    "ui": true,
    "text": "The keep's yard",
@@ -78268,7 +79135,7 @@
   },
   {
    "file": "92i_fields.js",
-   "line": 135,
+   "line": 137,
    "where": ".name",
    "ui": true,
    "text": "The Toll Road",
@@ -78763,10 +79630,10 @@
   },
   {
    "file": "92o_lines.js",
-   "line": 43,
+   "line": 45,
    "where": "btNote()",
    "ui": false,
-   "text": "Front and back",
+   "text": "In front, or behind",
    "fn": "btTeach",
    "who": null
   },
@@ -78848,6 +79715,1068 @@
    "where": ".n",
    "ui": true,
    "text": "Deep Roots",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 40,
+   "where": ".bulwark",
+   "ui": false,
+   "text": "+1 defence and +6 health",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 40,
+   "where": ".counter",
+   "ui": false,
+   "text": "Struck by a blade, he strikes back, for most of a blow",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 40,
+   "where": ".surefoot",
+   "ui": false,
+   "text": "Nothing throws him out of the front, and blows that set him back do it half as much",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 40,
+   "where": ".breaker",
+   "ui": false,
+   "text": "Crashes and slams hurt far more",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 41,
+   "where": ".warmaster",
+   "ui": false,
+   "text": "His plain blow also catches everyone beside it, for half. What he shoves comes round later still",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 41,
+   "where": ".keeneye",
+   "ui": false,
+   "text": "+10% chance of a critical blow",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 41,
+   "where": ".returnfire",
+   "ui": false,
+   "text": "Hurt from far off, he shoots back, for most of a blow",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 41,
+   "where": ".lightfoot",
+   "ui": false,
+   "text": "Once a turn, stepping up or back takes no time",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 42,
+   "where": ".steady",
+   "ui": false,
+   "text": "What he looses lands as hard on those behind as on those in front",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 42,
+   "where": ".deadeye",
+   "ui": false,
+   "text": "Critical blows hurt far more, and 1 blow in 5 lands twice",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 42,
+   "where": ".smokereflex",
+   "ui": false,
+   "text": "When he is hurt, smoke hides him until his next turn is done: half of it misses",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 43,
+   "where": ".shadowfoot",
+   "ui": false,
+   "text": "When he changes line, half of what comes at him misses until his next turn. +5% dodge",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 43,
+   "where": ".quickhands",
+   "ui": false,
+   "text": "Powers take 20% less time",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 43,
+   "where": ".cutthroat",
+   "ui": false,
+   "text": "Every hit feeds him a little, and +10% chance of a critical blow",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 43,
+   "where": ".attuned",
+   "ui": false,
+   "text": "Powers are ready again 20% sooner",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 44,
+   "where": ".hexback",
+   "ui": false,
+   "text": "Whatever hurts him is hexed: it takes half as much again from everything",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 44,
+   "where": ".farsight",
+   "ui": false,
+   "text": "His first turn comes sooner, and the clock starts an hour on",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 44,
+   "where": ".surge",
+   "ui": false,
+   "text": "1 hit in 5 jumps on, as lightning, to two more",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 44,
+   "where": ".resonance",
+   "ui": false,
+   "text": "3 times in 10 a power needs no rest",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 45,
+   "where": ".ranger",
+   "ui": false,
+   "text": "+10% critical chance at the back",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 49,
+   "where": "two()",
+   "ui": false,
+   "text": "Stands in front. Shoves, slams and holds.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 49,
+   "where": "two()",
+   "ui": false,
+   "text": "Stands behind. Reaches anyone.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 49,
+   "where": "two()",
+   "ui": false,
+   "text": "Quick, hard to hit, and behind them before they know.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 49,
+   "where": "two()",
+   "ui": false,
+   "text": "Bolts, curses and stolen places.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 50,
+   "where": "two()",
+   "ui": false,
+   "text": "When he is hurt, once a turn",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 50,
+   "where": "two()",
+   "ui": false,
+   "text": "How he holds his place, or changes it",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 52,
+   "where": ".fighter",
+   "ui": false,
+   "text": "Quick to learn: +20% experience",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 52,
+   "where": ".fighter",
+   "ui": false,
+   "text": "Potions heal 20% less",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 52,
+   "where": ".fighter",
+   "ui": false,
+   "text": "When a great blow fails to find him, his next one is critical.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 52,
+   "where": ".ranger",
+   "ui": false,
+   "text": "Reaches anyone from the back",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 52,
+   "where": ".ranger",
+   "ui": false,
+   "text": "At the back he has time to aim: +10% chance of a critical blow.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".rogue",
+   "ui": false,
+   "text": "+12% dodge, and quick blades",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".rogue",
+   "ui": false,
+   "text": "Low health",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".rogue",
+   "ui": false,
+   "text": "Double to whatever is fresh, blind, held, stunned or reeling.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".dwarf",
+   "ui": false,
+   "text": "+2 defence, and nothing throws him out of his place",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".dwarf",
+   "ui": false,
+   "text": "Slow to come round",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".dwarf",
+   "ui": false,
+   "text": "Every sixth one he fells, all his powers are ready again.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".tiefling",
+   "ui": false,
+   "text": "Fire does nothing to her",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".tiefling",
+   "ui": false,
+   "text": "Potions heal 30% less",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 53,
+   "where": ".tiefling",
+   "ui": false,
+   "text": "Every one that falls heals 2.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".orc",
+   "ui": false,
+   "text": "Once a fight, a killing blow leaves him standing",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".orc",
+   "ui": false,
+   "text": "No armour",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".orc",
+   "ui": false,
+   "text": "The more he is hurt, the harder he hits.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".firbolg",
+   "ui": false,
+   "text": "Slow to come round",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".firbolg",
+   "ui": false,
+   "text": "While something is caught in what he grew, it feeds him.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".gnome",
+   "ui": false,
+   "text": "Powers are ready again 25% sooner",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".gnome",
+   "ui": false,
+   "text": "The lowest health of all",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 54,
+   "where": ".gnome",
+   "ui": false,
+   "text": "Every fourth thing he does takes no time at all.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 58,
+   "where": "w()",
+   "ui": false,
+   "text": "The clock starts each fight an hour on. A wisp lives inside and chats at night.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 58,
+   "where": "w()",
+   "ui": false,
+   "text": "+2 defense. Heavy: he comes round a little later.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92t_kit.js",
+   "line": 60,
+   "where": "s.replace()",
+   "ui": false,
+   "text": "owers are ready again",
+   "fn": "cd",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 27,
+   "where": ".k_slash",
+   "ui": false,
+   "text": "xx , xxx , xxx , xxx , xxx , x xxx , xxxx , xxx , xxxxx ,xxx x ,xx",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 28,
+   "where": ".k_pierce",
+   "ui": false,
+   "text": "xxxxx , xxxx , xxxx , xxxxx , xxx xx , xxx , xxx ,x xx ,xxx ,xxxx ,",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 30,
+   "where": ".k_fire",
+   "ui": false,
+   "text": "x , xx , xxx , xxxx x , xxxxxxx , xxxxxxxx , xxxxx xxx , xxxx xxx , xxx xxx , xxxxxx ,",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 32,
+   "where": ".k_nature",
+   "ui": false,
+   "text": "xxxx, xxxxxx, xxxxxx x, xxxxxx xx, xxxxxx xxx, xxxxx xxx , xxxx xxxx , xxx xxxx , x xxxx , xx ,xx",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 57,
+   "where": "btTellOnce()",
+   "ui": false,
+   "text": "Loose seconds",
+   "fn": "btLand",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 57,
+   "where": "btTellOnce()",
+   "ui": false,
+   "text": "A plain blow knocks one free. The next power drinks them all, and hits harder for each.",
+   "fn": "btLand",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 64,
+   "where": "btTellOnce()",
+   "ui": false,
+   "text": "What holds it",
+   "fn": "btGather",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 65,
+   "where": "btTellOnce()",
+   "ui": false,
+   "text": "A turn taken",
+   "fn": "btPip",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 85,
+   "where": ".n",
+   "ui": true,
+   "text": "Long Fuse",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 88,
+   "where": ".n",
+   "ui": true,
+   "text": "Lent Light",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 92,
+   "where": ".n",
+   "ui": true,
+   "text": "Up and Over",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 95,
+   "where": ".n",
+   "ui": true,
+   "text": "Hold Still",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 98,
+   "where": ".n",
+   "ui": true,
+   "text": "Same Again",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 102,
+   "where": ".n",
+   "ui": true,
+   "text": "Look at Me",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 108,
+   "where": ".cls",
+   "ui": false,
+   "text": "hr tg",
+   "fn": "btPairList",
+   "who": null
+  },
+  {
+   "file": "92u_together.js",
+   "line": 109,
+   "where": ".cls",
+   "ui": false,
+   "text": "hr tg",
+   "fn": "btPairCmds",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 6,
+   "where": ".n",
+   "ui": true,
+   "text": "Frost Bat",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 12,
+   "where": ".n",
+   "ui": true,
+   "text": "Down the street",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 12,
+   "where": ".n",
+   "ui": true,
+   "text": "Keeping out of the light",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 12,
+   "where": ".n",
+   "ui": true,
+   "text": "Cold breath",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 12,
+   "where": ".n",
+   "ui": true,
+   "text": "Bury him",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 35,
+   "where": ".n",
+   "ui": true,
+   "text": "Turn the sled",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 36,
+   "where": ".n",
+   "ui": true,
+   "text": "Shake the eaves",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 38,
+   "where": ".n",
+   "ui": true,
+   "text": "Shout at the snow",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 39,
+   "where": ".n",
+   "ui": true,
+   "text": "Kick up the powder",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 67,
+   "where": ".name",
+   "ui": true,
+   "text": "The guard",
+   "fn": "",
+   "who": "btguard"
+  },
+  {
+   "file": "92v_north.js",
+   "line": 76,
+   "where": ".name",
+   "ui": true,
+   "text": "The Ridge",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 86,
+   "where": ".n",
+   "ui": true,
+   "text": "The ridge: the shelf",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 86,
+   "where": ".g",
+   "ui": true,
+   "text": "Battle stages",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 89,
+   "where": ".n",
+   "ui": true,
+   "text": "The ridge: loose snow",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92v_north.js",
+   "line": 89,
+   "where": ".g",
+   "ui": true,
+   "text": "Battle stages",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 12,
+   "where": ".n",
+   "ui": true,
+   "text": "The knife",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 12,
+   "where": ".n",
+   "ui": true,
+   "text": "He counts the gate",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 12,
+   "where": ".n",
+   "ui": true,
+   "text": "The bar",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 18,
+   "where": "btOnce2()",
+   "ui": false,
+   "text": "He cut it. She will find another. Break the knife while he gathers.",
+   "fn": "knife",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 19,
+   "where": "c6Bark()",
+   "ui": false,
+   "text": "The Bell Prior",
+   "fn": "bar",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 26,
+   "where": "c6Bark()",
+   "ui": false,
+   "text": "The Bell Prior",
+   "fn": "aisRise",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 28,
+   "where": ".n",
+   "ui": true,
+   "text": "Stand by Linn ·",
+   "fn": "get",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 29,
+   "where": ".n",
+   "ui": true,
+   "text": "Open a shutter ·",
+   "fn": "get",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 30,
+   "where": ".n",
+   "ui": true,
+   "text": "Ring it yourself",
+   "fn": "get",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 33,
+   "where": "c6Bark()",
+   "ui": false,
+   "text": "The novice",
+   "fn": "aisPull",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 44,
+   "where": "btFace12()",
+   "ui": false,
+   "text": "On his knees",
+   "fn": "hurtMon",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 51,
+   "where": ".n",
+   "ui": true,
+   "text": "Frostbell: the aisle",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 51,
+   "where": ".g",
+   "ui": true,
+   "text": "Battle stages",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92w_aisle.js",
+   "line": 76,
+   "where": ".name",
+   "ui": true,
+   "text": "The novice",
+   "fn": "",
+   "who": "btlinn"
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 10,
+   "where": ".n",
+   "ui": true,
+   "text": "The hook",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 10,
+   "where": ".n",
+   "ui": true,
+   "text": "Both wings",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 22,
+   "where": "btFace12()",
+   "ui": false,
+   "text": "It holds",
+   "fn": "hook",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 31,
+   "where": ".n",
+   "ui": true,
+   "text": "Pole for the next roof",
+   "fn": "get",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 31,
+   "where": ".n",
+   "ui": true,
+   "text": "Pole between the pots",
+   "fn": "get",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 58,
+   "where": ".n",
+   "ui": true,
+   "text": "The reed cuts: the skiff",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 58,
+   "where": ".g",
+   "ui": true,
+   "text": "Battle stages",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 60,
+   "where": ".n",
+   "ui": true,
+   "text": "The reed cuts: the long roof",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 60,
+   "where": ".g",
+   "ui": true,
+   "text": "Battle stages",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92x_roofs.js",
+   "line": 62,
+   "where": ".name",
+   "ui": true,
+   "text": "The Reed Cuts",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 7,
+   "where": ".n",
+   "ui": true,
+   "text": "Gaff Blade",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 8,
+   "where": ".n",
+   "ui": true,
+   "text": "Driftwood Bow",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 9,
+   "where": ".n",
+   "ui": true,
+   "text": "Oyster Knives",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 10,
+   "where": ".n",
+   "ui": true,
+   "text": "Ferry Pole",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 11,
+   "where": ".n",
+   "ui": true,
+   "text": "Cork Mail",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 13,
+   "where": ".n",
+   "ui": true,
+   "text": "Pilot's Watch",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 15,
+   "where": ".n",
+   "ui": true,
+   "text": "End of the Ninth Rope",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 16,
+   "where": ".n",
+   "ui": true,
+   "text": "Stalker Plume",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 27,
+   "where": ".back",
+   "ui": false,
+   "text": "Dry this time?",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 27,
+   "where": ".ok",
+   "ui": false,
+   "text": "That'll float.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 27,
+   "where": ".bye",
+   "ui": false,
+   "text": "Mind the edge. It moves.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92y_coast.js",
+   "line": 29,
+   "where": "fmN()",
+   "ui": false,
+   "text": "The chandler",
    "fn": "",
    "who": null
   },
@@ -79236,6 +81165,51 @@
    "ui": false,
    "text": "cannot build",
    "fn": "loadMap",
+   "who": null
+  },
+  {
+   "file": "99a_load.js",
+   "line": 8,
+   "where": "const LDGNOTE",
+   "ui": false,
+   "text": "A slow line. Still coming.",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "99a_load.js",
+   "line": 19,
+   "where": "e.querySelector('.s').te=",
+   "ui": false,
+   "text": "Some of it did not arrive.",
+   "fn": "ldgAsk",
+   "who": null
+  },
+  {
+   "file": "99a_load.js",
+   "line": 39,
+   "where": "console.warn()",
+   "ui": false,
+   "text": "not all there:",
+   "fn": "ldgMend",
+   "who": null
+  },
+  {
+   "file": "99a_load.js",
+   "line": 43,
+   "where": "gxOff()",
+   "ui": false,
+   "text": "no ground",
+   "fn": "ldgMend",
+   "who": null
+  },
+  {
+   "file": "99a_load.js",
+   "line": 80,
+   "where": "ldgFirst()",
+   "ui": false,
+   "text": "The Curse of the Turn",
+   "fn": "newGame",
    "who": null
   }
  ]

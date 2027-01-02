@@ -1463,6 +1463,18 @@
    "note": "Sells dragon-glass tears, and knows what they are."
   },
   {
+   "key": "chandler",
+   "name": "The chandler",
+   "role": "vendor",
+   "voiced": "yes",
+   "voice": null,
+   "ids": [
+    "chandler"
+   ],
+   "story": [],
+   "note": "Sells the snow and coast gear at Ferrymoor. Not in STORY.md; lines are ours."
+  },
+  {
    "key": "ebboys",
    "name": "The two boys of the runoff",
    "role": "quest",

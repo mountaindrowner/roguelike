@@ -13,7 +13,7 @@ exports.run=async(name,fn,o={})=>{const b=await chromium.launch(process.env.GX?{
  h.talk=async(id,picks)=>{await h.wait(()=>canAct()&&fadeT<=0&&!dlg);const ok=await h.ev(id=>{const n=npcs.find(n=>n.id===id&&!n.gone);if(!n)return 0;talkTo(n);return 1},id);if(!ok)h.log('NO NPC',id);return h.say(picks)};
  // click a prop by kind (real mouse), then press its option if named
  h.press=async(kind,opt)=>{await h.wait(()=>canAct()&&fadeT<=0&&!dlg);await h.ev(()=>hideInfo());const s=await h.ev(k=>{const a=[];for(let Y=60;Y<640;Y+=4)for(let X=10;X<1270;X+=4){const r=pickRef(X,Y);if(r&&r.t==='prop'&&r.o.kind===k)a.push([X,Y])}return a[a.length>>1]},kind);if(!s){h.log('CANNOT CLICK',kind);return 0}
-  await p.mouse.click(s[0],s[1]);await p.waitForTimeout(450);const card=await h.ev(()=>{const e=document.querySelector('#info');return e?e.innerText.replace(/\n+/g,' | ').slice(0,260):''});if(!o.quiet)h.log('  card',kind,':',card);
+  await p.mouse.click(s[0],s[1],{button:'right'});await p.waitForTimeout(450);const card=await h.ev(()=>{const e=document.querySelector('#info');return e?e.innerText.replace(/\n+/g,' | ').slice(0,260):''});if(!o.quiet)h.log('  card',kind,':',card);
   if(opt)for(let k=0;k<3;k++){const hit=await h.ev(opt=>{const e=document.querySelector('#info');if(!e||e.style.display==='none')return 0;const b=[...e.querySelectorAll('button,.act')].find(b=>b.textContent.includes(opt));if(b){b.click();return 1}return 0},opt);if(!hit){if(!k)h.log('NO OPTION',opt);break}await p.waitForTimeout(1300);await h.wait(()=>(canAct()&&!travel)||!!dlg,40);await p.waitForTimeout(250)}
   return card};
  h.key=async(k,n=1,ms=260)=>{for(let i=0;i<n;i++){await p.keyboard.press(k);await p.waitForTimeout(ms)}};

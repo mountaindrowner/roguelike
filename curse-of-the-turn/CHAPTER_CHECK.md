@@ -36,6 +36,8 @@ A deep check, done at the end of every chapter before the next one is built. It 
 | `tools/check/c05_night.js tobin\|ashlow\|grell\|alone [phone]` | Lantern Night: the choice, the show, afterwards, save and load. |
 | `tools/check/c05_eye.js [phone]` | The lantern to Tess, the whole scene at the well, the end card, the town afterwards, the watchman's favour. |
 | `tools/check/c05_missed.js`, `c05_oldsave.js`, `c05_party.js [fast]` | The show starting without him; old saves and a late bath; friends in the party, and Fast graphics. |
+| `tools/check/chap67.sh` | Every script of chapters 6 and 7 under the new fights, four at a time. |
+| `tools/check/c06_turn.js gate\|sled\|hunt\|ridge\|win\|ring\|lose`, `c07_turn.js win\|lose`, `bt_gear.js` | The fights of the two chapters started as the story starts them, and the gear. |
 | `tools/check/c06_post.js`, `c06_hush.js` | Down the well, the marked door both ways; Hushpine, the mittens and the fox. |
 | `tools/check/c06_rime.js fight\|yard`, `c06_sled.js leave\|take` | The guard, the wolves and the sled; the flooded yard; what the sled does to the road afterwards. |
 | `tools/check/c06_school.js class\|night\|sock`, `c06_gate.js cone\|steps\|wolves` | The classroom, the night, the letter and the sock; the ridge and the Wolfgate. |

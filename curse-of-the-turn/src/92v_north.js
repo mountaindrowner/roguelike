@@ -88,7 +88,7 @@ ktMore({
  // what is hanging over it. v1: it has come down
  bthang:{n:'The ridge: loose snow',g:'Battle stages',big:1,vs:2,f(M,{x,z,v}){const c=z-12,R=rng(91);M.ref=[x,60,c-60];if(!v){wgLip(M,x,c-22,110)}for(let i=0;i<(v?13:4);i++){const s=v?16+R()*16:8+R()*8;c6Dome(M,'c6_snow',x-100+(v?i*16:i*62)+R()*8,c+6+R()*(v?22:6),s,s*.6,s*(v?.7:.5))}}}});
 Object.assign(BTWHERE,{hushpine:'pines',rimehollow:'street',wolfgate:'ridge'});
-Object.assign(BTAREA,{hushpine:[1.5,1.35],rimehollow:[1.5,1.35],wolfgate:[1.6,1.4]});
+Object.assign(BTAREA,{hushpine:[1.75,2],rimehollow:[1.75,2],wolfgate:[1.9,2.2]});
 Object.assign(BTMORE,{hushpine:[['drift',26,27,2],['frostbat',41,13,3]],rimehollow:[['drift',42,18,2],['frostbat',9,18,3]]});
 
 // ---------- the gate at Rimehollow, by the new rules ----------

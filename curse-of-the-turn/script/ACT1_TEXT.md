@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1521)
+## What he sees when he looks at things (1522)
 
 
 ### `55_act.js`
@@ -1731,6 +1731,10 @@ None of this is voiced.
 - Tap, again and again!
 - Tap as each ring closes.
 
+### `92y_coast.js`
+
+- That's short weight.
+
 ## The journal (162)
 
 
@@ -2221,7 +2225,7 @@ None of this is voiced.
 - THE ROT MOTHER
 - She hates fire
 
-## Notes and refusals: the small words the game says (399)
+## Notes and refusals: the small words the game says (426)
 
 
 ### `40_time.js`
@@ -2770,15 +2774,18 @@ None of this is voiced.
 - STUNNED
 - HELD
 - REELING
+- CAUGHT IN THE THORNS
 - SNARED
 - GONE
 - CURLS UP
 - HEXED
 - PLACES TRADED
+- TRIPPED
 - HELD
 - TWIN!
 - STOLEN TURN
 - ECHO!
+- BORROWED TIME
 
 ### `92ia_orders.js`
 
@@ -2821,13 +2828,52 @@ None of this is voiced.
 - LATER
 - HELD
 
+### `92t_kit.js`
+
+- COUNTER
+- RETURN FIRE
+- SMOKE
+- HEXED
+- RIPOSTE
+
+### `92u_together.js`
+
+- HELD
+- SOONER
+- DAZZLED
+
+### `92v_north.js`
+
+- KEEPS TO THE DARK
+- QUICKENED
+- DAZZLED
+- IT SLIPS ROUND
+
+### `92w_aisle.js`
+
+- CUT
+- BARRED
+- ONE
+- TWO
+- THREE
+- A NEW ROPE
+- THE MINUTE STANDS HIM UP
+- KNEELING
+
+### `92x_roofs.js`
+
+- IT PULLS FREE
+- IT HOLDS
+- THE POTS GO
+- DRAGGED
+
 ### `95_input.js`
 
 - {nx.name} leads the way.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (238)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (269)
 
 
 ### `20_data.js`
@@ -3049,51 +3095,53 @@ None of this is voiced.
 ### `92b_battle.js`
 
 - **atk**: What his weapon does.
-- **bash**: Shoves it back a line. Hard on anything gathering.
-- **whirl**: The whole front line.
-- **charge**: Straight at it, and it goes back a line.
-- **quake**: It, and whoever stands behind it. Breaks what is gathering.
-- **shoot**: One slow, careful arrow, at anyone.
-- **pierce**: Through it and whoever stands behind it.
-- **vault**: The next blow at him misses, and the next to come close is snared.
-- **volley**: It and everyone beside it.
-- **step**: Behind anyone, even in the back line. Quick.
+- **bash**: Shoves it to the back. Hard on anything gathering.
+- **whirl**: Everyone in front. Each of them comes round later.
+- **charge**: Shoves it back. From behind he gets a run at it: far harder, and he ends up in front.
+- **quake**: It, and whoever is behind it. Breaks what is gathering.
+- **shoot**: One slow, careful arrow.
+- **pierce**: Through it and whoever is behind it, and it loses nothing on the way.
+- **vault**: Over to the back. The next blow at him misses, and the next to come close is snared.
+- **volley**: Burning arrows on all of one line, whichever he likes.
+- **step**: Behind anyone at all. Quick.
 - **smoke**: For three of his turns, half of what is aimed at the party misses.
 - **caltrops**: The next three to come close are hurt and slowed.
 - **knives**: A knife for every one of them.
-- **blast**: Knocks it back a line, wherever it stands.
+- **blast**: Knocks it back, wherever it stands.
 - **hex**: It takes half as much again from everything. Quick.
 - **swap**: Trade places with it on the clock, and it burns.
 - **spark**: Leaps from it to two more.
 - **bomb**: It and everyone beside it. They burn.
 - **turret**: A clockwork gun. It takes turns of its own.
-- **hook**: Drags it out of the back line to the front.
+- **hook**: Drags it out to the front. One already there is only tripped.
 - **leap**: Down on top of it and everyone beside it. Breaks what is gathering.
 - **rage**: Four turns of hitting harder and quicker, and being hit harder. Free.
-- **cleave**: The whole front line. He gets a little back for each.
-- **thornwall**: The next five to come close are hurt and slowed.
+- **cleave**: Everyone in front. He gets a little back for each.
+- **thornwall**: Four that come close are hurt. While it stands, none of them can get at the back.
 - **entangle**: Holds it and everyone beside it for a turn.
-- **bear**: Fifteen temporary health, and claws, for five turns.
+- **bear**: For five turns he stands in front and they all come at him. A thick hide, and claws for everyone in front.
 - **tbolt**: Hits it half a turn into the past.
 - **stasis**: All of them stop for a turn.
-- **rewind**: Back to the health he had three turns ago, if that was better.
+- **rewind**: One of them goes back to the health they had three turns ago. Quick.
 - **Potion**: Gives back some health.
 - **Fire flask**: It and everyone beside it burn.
-- **Thunderclap**: Shoves the whole front line back.
+- **Thunderclap**: Shoves all of one line back.
 - **Blink**: The next blow at him misses, and he comes round sooner.
 
 ### `92c_btui.js`
 
 - **Strike Twelve**: Stops time and brings twelve strokes down on every one of them. Breaks whatever they were about to do.
-- **Attack**: Anyone, in either line. A quarter softer on the back one.
-- **Attack**: Their front line. From back here it does half.
-- **Attack**: Whoever is in their front line.
+- **Attack**: Claws, for everyone in front.
+- **Attack**: Anyone. Softer on those behind.
+- **Attack**: From back here it does half.
+- **Attack**: What his weapon does.
 - **Items**: What is in the bag.
 - **Guard**: Half the hurt, and he takes the blows meant for friends.
+- **Guard**: Half the hurt. From in front he could cover the others too.
 - **Guard**: Half the hurt until his next turn.
-- To the front line: full blows, and his bar fills faster. Quick.
-- To the back line: blades cannot reach him behind a friend. Quick.
-- To the back line, out from under whatever is coming down on the front. Quick.
+- Forward: full blows, and his bar fills faster.
+- Back: no blade gets past a friend in front of him.
+- Back, out from under whatever is coming down.
 - **Wait**: Gives his place away: the next friend acts at once.
 - **Wait**: Draws the next foe in early. He answers straight after, and harder.
 - **Take back**: The Turn-Stone: his last order never happened. {inv.stones} left until he sleeps.
@@ -3103,7 +3151,7 @@ None of this is voiced.
 
 ### `92k_wild.js`
 
-- **Let the cart go**: It rolls through the front line. Once.
+- **Let the cart go**: It rolls over everyone in front. Once.
 - **Turn the old dial**: All of them come round later. Once.
 - **Shake the great cap**: Spores on every one of them: poison. Once.
 - **Kick over the coals**: The front line burns. Once.
@@ -3124,6 +3172,50 @@ None of this is voiced.
 - **Stolen Minute**: Five cuts at anyone before it can blink. All five, and he takes a turn with him.
 - **Falling Star**: Down on all of them. They burn.
 - **All of It**: He comes down on one of them with all of it.
-- **Overwound**: The spring goes. Everyone in their front line is hit, and comes round later.
+- **Overwound**: The spring goes. Everyone in front is hit, and comes round later.
 - **Borrowed Minute**: Hurts all of them, and sends every one of them further down the line.
 - **Deep Roots**: The floor takes hold of every one of them.
+
+### `92u_together.js`
+
+- **Long Fuse**: Tobin throws it up, and it is hit into the middle of them. Its smoke halves the next blow at everyone.
+- **Lent Light**: Ashlow lights whatever he is holding, and he takes it through all of them. What is left of the light mends everyone.
+- **Up and Over**: Grell throws him. Breaks whatever it is gathering, and everyone’s blue bar fills a little.
+- **Hold Still**: Moss holds one line of them, and he goes down it. They lose a turn, and a low hedge grows in front of everyone.
+- **Same Again**: He strikes, and Tinwhistle plays the same second over, twice. Everyone else comes round sooner.
+- **Look at Me**: Inch goes off in all their faces. They lose their place, and the next blow at him misses.
+- **Together**: Him and a friend at once. It costs a turn taken from them.
+
+### `92v_north.js`
+
+- **Frost Bat**: The ice on its wings is older than the town.
+- **A Drift**: It was part of the hill until you walked past.
+- **Turn the sled**: The guard's light falls across their front line. No wolf will stand in it.
+- **Shake the eaves**: The snow on the roof comes down on their back line. Once.
+- **Shout at the snow**: Everything hanging over the ridge comes down on them. Once.
+- **Kick up the powder**: For two of his turns, half of what is aimed at us misses. Once.
+
+### `92w_aisle.js`
+
+- Give her your turn. It is her pull, and her count.
+- The rope is cut. She is finding another.
+- Snow comes in, and air. It is a way out for whoever is downstairs.
+- **Ring it yourself**: It only takes one pull.
+
+### `92x_roofs.js`
+
+- **Pole for the next roof**: These chimneys are gone. There are others a little further on.
+- **Pole between the pots**: The prow goes in between two chimneys. What hooks the boat then is stuck to it.
+
+### `92y_coast.js`
+
+- **Gaff Blade**: +3 attack. What gathers comes undone one hit sooner.
+- **Driftwood Bow**: +3 attack. What gathers comes undone one hit sooner.
+- **Oyster Knives**: +3 attack. What gathers comes undone one hit sooner.
+- **Ferry Pole**: +3 attack. What gathers comes undone one hit sooner.
+- **Cork Mail**: +3 defense. The first shove of a fight does not move him.
+- **Oilskin**: +2 defense, +3% dodge. The first shove of a fight does not move him.
+- **Pilot's Watch**: The clock starts each fight at two.
+- **Boathook**: Using what is around him takes half the time.
+- **End of the Ninth Rope**: The ring closes slower, and its mark is wider.
+- **Stalker Plume**: +4 max HP. Cold, wet and webs set him back half as long.

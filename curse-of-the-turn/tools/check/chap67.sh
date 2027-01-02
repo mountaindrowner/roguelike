@@ -1,0 +1,4 @@
+# every script of chapters 6 and 7 under the new fights, four at a time: sh chap67.sh [page]   -> cam/chap67/<script>.txt
+export PAGE=${1:-'index.html?turn'}; mkdir -p cam/chap67; rm -f cam/chap67/*.txt
+printf '%s\n' "c06_walk" "c06_rime road" "c06_hush" "c06_name" "c06_school" "c06_gate cone" "c06_gate steps" "c06_bell minute" "c06_sled leave" "c06_sled take" "c06_turn gate" "c06_turn sled" "c06_turn ridge" "c06_turn win" "c06_turn after" "c06_turn ring" "c06_turn lose" "c07_open" "c07_packet 0" "c07_packet 2" "c07_ferry line" "c07_ferry boom" "c07_reeds way" "c07_turn win" "c07_turn lose" "c07_abbey abbey" "c07_glim play" "c07_glim board abbey" "bt_gear" | xargs -P4 -I{} sh -c 'n=$(echo {} | tr " " _); set -- {}; s=$1; shift; timeout 130 node $s.js $* > cam/chap67/$n.txt 2>&1; echo "exit $?" >> cam/chap67/$n.txt'
+echo done > cam/chap67/DONE

@@ -1364,3 +1364,21 @@ The user asked for a sweep of games like Sea of Stars, and to take up their abil
 - Foes are 15% tougher and hit 14% harder (`BTX.up`) to pay for it. Alone and with thought: 0 to 2 fights lost in the act. Plain attack only, same act: Warrior 45 lost, Archer 25 (37 and 21 before that rise).
 - The Archer's Volley is fire, the Mage's Blast is blunt, the Thief's Shadow Step is a blade, so each job has two kinds.
 - Left for later: turn debt (Bravely Default), swapping in the middle of a fight (Final Fantasy X), moves between two friends, powers used out in the world (Golden Sun).
+
+## Chapters 6 and 7 turned over (2 January 2027)
+
+Code: `src/92v_north.js` (snow), `92w_aisle.js` (the Bell Prior), `92x_roofs.js` (the boat), `92y_coast.js` (gear). Each place is its own ground, and each fight has one thing to work out.
+
+| Fight | What it asks of him |
+|---|---|
+| **Winter wolves** (Rimehollow, twice; Wolfgate) | They never stand in lantern light. Turn the sled and all three are driven back and cannot bite for a while. If he turned it on the map, the fight starts lit. If he took it, he shakes snow off the eaves. |
+| **Drifts and frost bats** (Hushpine, Rimehollow) | New ordinary packs. A drift buries whoever is in front; a frost bat circles and brings the cold. |
+| **The ridge** | Shout, and the shelf comes down on their front line. |
+| **The Bell Prior** | Won by not fighting. Open four shutters, then stand by Linn for three pulls. Each shutter stands a brother up. The Prior gathers to cut the rope. Beat him to his knees and he gets up in three turns. Ring it yourself, once, and it all goes back. |
+| **The reed stalker** | He fights from the skiff, Sella at the stern. It is only reeds: a third of any blow lands. Pole the nose between two chimneys before the hook comes, and it is stuck alongside for two turns. A pair of chimneys takes that twice. When all are gone he poles on to another roof, which is slow. |
+
+- The hook has no seals and cannot be stopped by hitting it. The boat is the answer, and it says so.
+- "Fight again" works for every boss of the two chapters, also those the map makes only for the fight.
+- **Gear that changes how a fight goes, and not only how hard.** Sold by a chandler at Ferrymoor: a weapon for each job (+3, what gathers comes undone one hit sooner), Cork Mail or an Oilskin (the first shove does not move him), a Pilot's Watch (the clock starts at two), a Boathook (things in a place take half the time). Won, not bought: the End of the Ninth Rope from Frostbell (the ring closes slower, its mark is wider) and a Stalker Plume (cold and wet set him back half as long).
+- The chandler's few lines are mine, and are text only until the user picks a voice.
+- Strength was set at level 8 to 11. With thought, nobody lost a fight alone or with friends, ending between about 55% and 100% health (two runs per job, so a rough reading). Plain attack only: the Prior is never beaten, and the stalker wins about one time in two.

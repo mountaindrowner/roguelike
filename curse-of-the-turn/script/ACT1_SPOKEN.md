@@ -1845,7 +1845,8 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 `90zl_bell.js:133 hurtMon`
 
-- **Inch** *(a note on screen)*: He'll be up again in five turns. The minute sees to that. Go to her.
+- **Inch** *(a note on screen)*: He'll be up again in three turns. The minute sees to that. Go to her.
+  - or: He'll be up again in five turns. The minute sees to that. Go to her.
 
 `90zl_bell.js:140 fbProp`
 
@@ -3869,6 +3870,18 @@ Every line the game can say, in the order it is played. Read from the code by `t
 `92n_below.js:23 tutAfterWind`
 
 - **Inch**: It will still be there. Sleep first, if you are hurt.
+
+`92w_aisle.js:35 aisRing`
+
+- **The Bell Prior**: Nine. Now you have counted them too.
+- **Inch** *(a note on screen)*: It went back. Ringing it first is the part he is right about.
+
+`92y_coast.js:30 talk`
+
+- **?**: Rope by weight. Oil by smell. The rest, ask.
+- ▸ *He says:* What have you got?
+- ▸ *He says:* Goodbye
+- **?**: All of it has been in the sea once.
 
 `95_input.js:48 catchWisp`
 

@@ -8,7 +8,7 @@ const AIS={B:[6,10,18,22],bell:14,L:[14,10],mk:[[8,10],[20,10],[25,12]]};
 const aisHere=()=>!!cur&&cur.id==='btaisle',aisN=S=>AIS.B.filter((_,i)=>S.fbSh>>i&1).length,aisP=k=>props.find(p=>p.kind===k),aisNext=S=>AIS.B.findIndex((_,i)=>!(S.fbSh>>i&1));
 BTSKEEP.push('fbSh','fbRope','fbPull','fbRise','fbRang');
 Object.assign(BTK,{bprior:{w:[]},stmonk:{w:['blunt']}});
-BTBHP.bprior=[170,14];BTBOSS.bprior='One minute, two hundred and forty years';BTWALK.stmonk=[1,1];
+BTBHP.bprior=[170,21];BTBOSS.bprior='One minute, two hundred and forty years';BTWALK.stmonk=[1,1];
 Object.assign(BTI,{knife:{n:'The knife',ic:'knife',big:1},staff:{n:'Staff',ic:'ram',m:1},count:{n:'He counts the gate',ic:'all',big:1,m:.8},bar:{n:'The bar',ic:'ram',big:1},press:{n:'Staff',ic:'ram',m:.8}});
 Object.assign(BTPLAN,{bprior:n=>{const S=BTL.st;return S.fbRope===1&&n%2===0?'knife':n%5===3?'count':'staff'},stmonk:(n,m)=>BTL.st.fbSh&&n%2?'bar':'press'});
 {const f=btPlan;btPlan=function(m){f(m);if(m.next&&/^(knife|count|bar)$/.test(m.next.k))m.next.h=null}}

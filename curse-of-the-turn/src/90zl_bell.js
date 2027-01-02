@@ -197,7 +197,7 @@ function fbAfter(){if(!fbOn()){cutscene=null;return}C6.cam=[21,4];FB.sh=[0,0,0,0
    ['narr','Her name is Linn. She puts a hand to the cut rope.',()=>{const l=fbN('linn');if(l)swing(l,1,0,3);sfGo('hero',[[15,4],[14,4]],4,()=>{P.x=14;P.y=4;turnTo(P,-1,0)})}],
    ['linn','I\'ve been holding the other end.'],['linn','It jammed on my last pull. Everyone else stopped where they stood. I stopped where the rope was.'],['linn','They\'re still on the stone.']],
    ()=>openDlg({id:'linn',name:'Linn',talk:()=>({start:'a',a:{who:'narr',mute:1,t:'The stone by the stairs. Nine lines.',o:[['The dormitory got out.','b']]},b:{who:'linn',t:'I know. I heard them go.'}})},null,()=>{
-     C6.cam=[6,4];sfGo('linn',[[11,3],[3,3],[2,3]],3,()=>{const d=fbP('fbdesk');c6Snd.latch();later(.5,()=>{c6Snd.iron();if(d)rwLook(d,1);lamps.push({x:TX(2),y:FY(3)-20,k:'w',tx:2,ty:3,r:3,fb:1});later(.6,()=>{fbDrop('linn');cutscene=null;C6.cam=null;P.x=14;P.y=4;shareXP(70);fov();hud();questTick();autoSave()})})})})))}
+     C6.cam=[6,4];sfGo('linn',[[11,3],[3,3],[2,3]],3,()=>{const d=fbP('fbdesk');c6Snd.latch();later(.5,()=>{c6Snd.iron();if(d)rwLook(d,1);lamps.push({x:TX(2),y:FY(3)-20,k:'w',tx:2,ty:3,r:3,fb:1});later(.6,()=>{fbDrop('linn');cutscene=null;C6.cam=null;P.x=14;P.y=4;coGift('ropeend');shareXP(70);fov();hud();questTick();autoSave()})})})})))}
 C6.fr.push(dt=>{if(!fbOn()){return}
   if(FB.swing>0){FB.swing-=dt;const v=FB.swing<=0?0:Math.floor(FB.swing*6)%4===0?1:Math.floor(FB.swing*6)%4===2?2:0,p=fbP('fbbell');if(p&&p.m3o.v!==v)rwLook(p,v)}
   if(FB.echo&&FB.on)for(let i=0;i<4;i++)if(FB.sh[i]&&fr()<dt*9)parts.push({x:TX(FBX[i])+fr()*22-11,y:TY(2)-30+fr()*14,vx:fr()*16-8,vy:16+fr()*18,t:0,life:1.3+fr(),c:'#eef5ff',s:fr()<.7?1:2,g:10});

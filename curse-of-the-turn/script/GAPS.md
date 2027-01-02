@@ -51,9 +51,9 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | Quill | Quest giver | 8 | 361 |
 | The sergeant | Quest giver | 10 | 342 |
 | The relieved captain | Quest giver | 5 | 330 |
+| The Bell Prior | Boss | 9 | 319 |
 | The girl's father | Quest giver | 5 | 297 |
 | Lieutenant Snag | Boss | 7 | 283 |
-| The Bell Prior | Boss | 8 | 283 |
 | The Keeper of Replies | Quest giver | 7 | 277 |
 | A young clerk | Quest giver | 6 | 265 |
 | The father | Quest giver | 3 | 228 |
@@ -76,6 +76,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | A woman with a spoon | Quest giver | 1 | 5 |
 | The cook of the pipe kitchen | Quest giver | 0 | 0 |
 | The jeweller | Vendor | 0 | 0 |
+| The chandler | Vendor | 0 | 0 |
 
 ## 6. To decide: voiced or text
 
@@ -95,6 +96,7 @@ Speaker ids the game would not find a voice for, though the roster gives them on
 | The wick man | 2 | no | — | — | — | — |
 | A girl selling breakfast | 2 | no | — | — | — | — |
 | The jeweller | 0 | no | — | — | — | — |
+| The chandler | 0 | no | — | — | — | — |
 
 Marigold's beds are free, so in place of a sale she has what she says when he wakes. Sorrel lends her bowl and sells nothing. The salve woman and the wick man sell nothing yet and stay text.
 

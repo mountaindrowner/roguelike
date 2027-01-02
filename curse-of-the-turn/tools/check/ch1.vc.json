@@ -2,9 +2,44 @@
  {
   "who": "wisp0",
   "voice": "inch",
+  "text": "There. Very handsome.",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "I can go, if you like.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "Or I could stay.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": ". . .",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
   "text": "I can go, if you like.",
   "map": "hollow",
   "kind": "line"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "There. Very handsome.",
+  "map": "hollow",
+  "kind": "branch"
  },
  {
   "who": "wisp0",
@@ -30,6 +65,13 @@
  {
   "who": "wisp0",
   "voice": "inch",
+  "text": "There. Very handsome.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
   "text": "I can go, if you like.",
   "map": "hollow",
   "kind": "branch"
@@ -47,6 +89,13 @@
   "text": ". . .",
   "map": "hollow",
   "kind": "line"
+ },
+ {
+  "who": "wisp0",
+  "voice": "inch",
+  "text": "There. Very handsome.",
+  "map": "hollow",
+  "kind": "branch"
  },
  {
   "who": "wisp0",
@@ -63,11 +112,144 @@
   "kind": "branch"
  },
  {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Hm?",
+  "map": "hollow",
+  "kind": "pass"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Waaah!",
+  "map": "hollow",
+  "kind": "pass"
+ },
+ {
   "who": "narr",
   "voice": "narr",
   "text": "Stone. Then a crack of light. Then breath.",
   "map": "hollow",
   "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You've been in there all this TIME? I put a crown on you!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You've been in there all this TIME? I put a crown on you!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You've been in there all this TIME? I put a crown on you!",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
  },
  {
   "who": "tock",
@@ -107,14 +289,14 @@
  {
   "who": "tock",
   "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
   "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
-  "text": "You MOVED!",
+  "text": "You're the first I've ever seen come BACK.",
   "map": "hollow",
   "kind": "line"
  },
@@ -128,7 +310,14 @@
  {
   "who": "tock",
   "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You've been in there all this TIME? I put a crown on you!",
   "map": "hollow",
   "kind": "branch"
  },
@@ -156,56 +345,7 @@
  {
   "who": "tock",
   "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
-  "map": "hollow",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "Stone. Then a crack of light. Then breath.",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You MOVED!",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "you",
-  "voice": null,
-  "text": "Where are the others?",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Who?",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
   "map": "hollow",
   "kind": "branch"
  },
@@ -233,6 +373,13 @@
  {
   "who": "tock",
   "voice": "inch",
+  "text": "You've been in there all this TIME? I put a crown on you!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
   "text": "You're the first I've ever seen come BACK.",
   "map": "hollow",
   "kind": "branch"
@@ -254,7 +401,7 @@
  {
   "who": "tock",
   "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
   "map": "hollow",
   "kind": "branch"
  },
@@ -282,49 +429,7 @@
  {
   "who": "tock",
   "voice": "inch",
-  "text": "You're the first I've ever seen come BACK.",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "you",
-  "voice": null,
-  "text": "Where are the others?",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
-  "map": "hollow",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "Stone. Then a crack of light. Then breath.",
-  "map": "hollow",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "You MOVED!",
+  "text": "You've been in there all this TIME? I put a crown on you!",
   "map": "hollow",
   "kind": "branch"
  },
@@ -343,23 +448,23 @@
   "kind": "branch"
  },
  {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Who?",
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
   "map": "hollow",
   "kind": "branch"
  },
  {
   "who": "tock",
   "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
   "map": "hollow",
   "kind": "branch"
  },
  {
-  "who": "tock",
-  "voice": "inch",
-  "text": "I'm Inch. Mostly I ask people things, and wait.",
+  "who": "narr",
+  "voice": "narr",
+  "text": "There were three. It was too bright to see. You reach for your own name, and that has gone too.",
   "map": "hollow",
   "kind": "line"
  },
@@ -374,6 +479,69 @@
   "who": "tock",
   "voice": "inch",
   "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You've been in there all this TIME? I put a crown on you!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You're the first I've ever seen come BACK.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "you",
+  "voice": null,
+  "text": "Where are the others?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Who?",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
+  "map": "hollow",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "Stone. Then a crack of light. Then breath.",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You MOVED!",
+  "map": "hollow",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "You've been in there all this TIME? I put a crown on you!",
   "map": "hollow",
   "kind": "branch"
  },
@@ -415,7 +583,7 @@
  {
   "who": "toast:INCH",
   "voice": "inch",
-  "text": "You step, and it all steps. You stop, and it stops. Except the rain.",
+  "text": "Mostly it all just goes. It's when somebody means you harm that it takes turns.",
   "map": "road",
   "kind": "pass"
  },
@@ -423,91 +591,91 @@
   "who": "narr",
   "voice": "narr",
   "text": "You watch your own boot plant itself in the mud. That step was his.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "line"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "On the cart behind him, a girl is leaning out with the butt of a whip.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
   "who": "girl",
   "voice": null,
   "text": "Psst. Me first.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "On the cart behind him, a girl is leaning out with the butt of a whip.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "line"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "You watch your own boot plant itself in the mud. That step was his.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
   "who": "girl",
   "voice": null,
   "text": "Psst. Me first.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
   "who": "girl",
   "voice": null,
   "text": "Psst. Me first.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "line"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "You watch your own boot plant itself in the mud. That step was his.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "On the cart behind him, a girl is leaning out with the butt of a whip.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "She hooks the clasp from behind. The brass fist opens.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "line"
  },
  {
   "who": "thief",
   "voice": null,
   "text": "My HAND! Leave it! Leave it, GO!",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
   "who": "thief",
   "voice": null,
   "text": "My HAND! Leave it! Leave it, GO!",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "line"
  },
  {
   "who": "narr",
   "voice": "narr",
   "text": "She hooks the clasp from behind. The brass fist opens.",
-  "map": "road",
+  "map": "btmeadow",
   "kind": "branch"
  },
  {
@@ -1722,34 +1890,6 @@
   "kind": "pass"
  },
  {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Goblins built it. They are very good at building things that lean.",
-  "map": "town",
-  "kind": "line"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Everyone is standing so still. No. Some of them ARE still.",
-  "map": "town",
-  "kind": "branch"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Everyone is standing so still. No. Some of them ARE still.",
-  "map": "town",
-  "kind": "line"
- },
- {
-  "who": "tock",
-  "voice": "inch",
-  "text": "Goblins built it. They are very good at building things that lean.",
-  "map": "town",
-  "kind": "branch"
- },
- {
   "who": "toast:Look around",
   "voice": null,
   "text": "E and R turn the view.",
@@ -1757,9 +1897,37 @@
   "kind": "pass"
  },
  {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Goblins built it. They are very good at building things that lean.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Everyone is standing so still. No. Some of them ARE still.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Everyone is standing so still. No. Some of them ARE still.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "tock",
+  "voice": "inch",
+  "text": "Goblins built it. They are very good at building things that lean.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "line"
  },
@@ -1801,7 +1969,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "branch"
  },
@@ -1836,7 +2004,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "branch"
  },
@@ -1871,7 +2039,7 @@
  {
   "who": "snout",
   "voice": "snout",
-  "text": "South is the Petal Road. East is the Capwood. West is the Grove. North is the king, but he's a statue right now.",
+  "text": "Halt! Who goes... oh. You came in on the cart.",
   "map": "town",
   "kind": "branch"
  },
@@ -2100,39 +2268,39 @@
   "kind": "pass"
  },
  {
+  "who": "narr",
+  "voice": "narr",
+  "text": "He lifts a hand to knock.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him gently on.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "The lantern pulls him gently on.",
+  "map": "town",
+  "kind": "line"
+ },
+ {
+  "who": "narr",
+  "voice": "narr",
+  "text": "He lifts a hand to knock.",
+  "map": "town",
+  "kind": "branch"
+ },
+ {
   "who": "toast:BRAMBLE",
   "voice": "bramble",
   "text": "There IS no stew.",
   "map": "town",
   "kind": "pass"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "He lifts a hand to knock.",
-  "map": "town",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "The lantern pulls him gently on.",
-  "map": "town",
-  "kind": "branch"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "The lantern pulls him gently on.",
-  "map": "town",
-  "kind": "line"
- },
- {
-  "who": "narr",
-  "voice": "narr",
-  "text": "He lifts a hand to knock.",
-  "map": "town",
-  "kind": "branch"
  },
  {
   "who": "toast:THE WATCHMAN",

@@ -1,0 +1,9 @@
+// what the snow and coast gear does, and the shop that sells it. node bt_gear.js
+const H=require('./H.js'),{F}=require('./c07_ferry.js');
+H.run('gear',async h=>{await h.start(F+"inv.gold=600;const o=party[0];while(o.lv<9)btUpOne(o);o.hp=o.max;",'ferrymoor',[46,7]);await h.sleep(900);h.log(await h.ev(()=>{const n=npcs.find(n=>n.def.id==='chandler');return JSON.stringify([!!n,n&&[n.x,n.y],solid(46,6),canAct()])}));await h.shot('street');h.log(await h.talk('chandler',['What have'],2));await h.sleep(300);
+ const opts=()=>h.ev(()=>{if(dlg&&!dlgDone)finishType();return dlgTxt+' | '+[...document.querySelectorAll('#dlgO .dopt')].map(b=>b.textContent.trim()).join(' | ')});h.log(await opts());await h.shot('shop');
+ h.log(await h.ev(()=>{dlg=null;closeDlg&&closeDlg();const o=party[0],out={};for(const g of['gaffblade','corkmail','pilotwatch']){inv.gear.push(g);out[g]=equip(o,g)}
+  const S=btStage({arena:'pines',foes:[spawn('rwolf',20,15,false,{temp:1})],first:null,done:()=>{}});out.face=S.face;out.brk=[coAny('brk'),btSeals(1).length];out.r0=P.bt.r;btPushed(P,15);out.held=P.bt.r;btPushed(P,15);out.then=P.bt.r;out.ring=BTX.ring;out.spot=btCost(P,{k:'spot',i:0});btClose();
+  unequip(o,'charm');inv.gear.push('boathook');equip(o,'boathook');btStage({arena:'pines',foes:[spawn('rwolf',20,15,false,{temp:1})],first:null,done:()=>{}});out.hook=btCost(P,{k:'spot',i:0});btClose();
+  unequip(o,'charm');inv.gear.push('ropeend');equip(o,'ropeend');btStage({arena:'pines',foes:[spawn('rwolf',20,15,false,{temp:1})],first:null,done:()=>{}});out.rope=[BTX.ring,BTX.good];btClose();out.back=[BTX.ring,BTX.good];
+  unequip(o,'charm');inv.gear.push('stalkplume');equip(o,'stalkplume');btStage({arena:'pines',foes:[spawn('rwolf',20,15,false,{temp:1})],first:null,done:()=>{}});const a=P.nt;btLate(P,20,'COLD');out.warm=P.nt-a;btClose();return JSON.stringify(out)}))},{max:50000});

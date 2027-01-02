@@ -2756,7 +2756,7 @@ function doAct(ref,k){if(!canAct())return;const o=ref.o,f=FL[o.kind],a=f.acts[k]
 function buy(ref,what){if(!canAct())return;const o=ref.o;if(cheb(P.x,P.y,o.tx,o.ty)>1){goNear(o);return}const c=what==='pot'?20+10*floor:30+10*floor;
   if(inv.gold<c)return say('Not enough gold ('+c+').');inv.gold-=c;dispGold=inv.gold;
   if(what==='pot'){inv.pot++}else{inv[pick(Object.keys(STRAT))]++;renderAbil()}SFX.buy();log('You drop '+c+' gold in the box.','#ffd23a');showInfo(ref,true)}
-function goNear(o){const c=D8.map(([a,b])=>[o.tx+a,o.ty+b]).filter(([a,b])=>inb(a,b)&&!solid(a,b)&&!monAt(a,b)&&!npcAt(a,b));if(!c.length)return say('You cannot reach it.');c.sort((a,b)=>manh(a[0],a[1],P.x,P.y)-manh(b[0],b[1],P.x,P.y));if(c[0][0]===P.x&&c[0][1]===P.y){showInfo({t:'prop',o},true,innerWidth/2,innerHeight*.6);return}startTravel(c[0][0],c[0][1],o)}
+function goNear(o){const c=D8.map(([a,b])=>[o.tx+a,o.ty+b]).filter(([a,b])=>inb(a,b)&&!solid(a,b)&&!monAt(a,b)&&!npcAt(a,b));if(!c.length)return say('You cannot reach it.');const D=bfs(P.x,P.y),q=p=>p[0]===P.x&&p[1]===P.y?0:D[p[1]][p[0]];/* the nearest he can get to, and not the nearest there is */c.sort((a,b)=>q(a)-q(b)||manh(a[0],a[1],P.x,P.y)-manh(b[0],b[1],P.x,P.y));if(c[0][0]===P.x&&c[0][1]===P.y){showInfo({t:'prop',o},true,innerWidth/2,innerHeight*.6);return}startTravel(c[0][0],c[0][1],o)}
 
 // ================= conversations =================
 // A conversation is a set of nodes: {t:text, who:speaker, do:fn, o:[[label, next|fn, cond?], ...], go:next}.
@@ -12501,7 +12501,7 @@ function fbAfter(){if(!fbOn()){cutscene=null;return}C6.cam=[21,4];FB.sh=[0,0,0,0
    ['narr','Her name is Linn. She puts a hand to the cut rope.',()=>{const l=fbN('linn');if(l)swing(l,1,0,3);sfGo('hero',[[15,4],[14,4]],4,()=>{P.x=14;P.y=4;turnTo(P,-1,0)})}],
    ['linn','I\'ve been holding the other end.'],['linn','It jammed on my last pull. Everyone else stopped where they stood. I stopped where the rope was.'],['linn','They\'re still on the stone.']],
    ()=>openDlg({id:'linn',name:'Linn',talk:()=>({start:'a',a:{who:'narr',mute:1,t:'The stone by the stairs. Nine lines.',o:[['The dormitory got out.','b']]},b:{who:'linn',t:'I know. I heard them go.'}})},null,()=>{
-     C6.cam=[6,4];sfGo('linn',[[11,3],[3,3],[2,3]],3,()=>{const d=fbP('fbdesk');c6Snd.latch();later(.5,()=>{c6Snd.iron();if(d)rwLook(d,1);lamps.push({x:TX(2),y:FY(3)-20,k:'w',tx:2,ty:3,r:3,fb:1});later(.6,()=>{fbDrop('linn');cutscene=null;C6.cam=null;P.x=14;P.y=4;shareXP(70);fov();hud();questTick();autoSave()})})})})))}
+     C6.cam=[6,4];sfGo('linn',[[11,3],[3,3],[2,3]],3,()=>{const d=fbP('fbdesk');c6Snd.latch();later(.5,()=>{c6Snd.iron();if(d)rwLook(d,1);lamps.push({x:TX(2),y:FY(3)-20,k:'w',tx:2,ty:3,r:3,fb:1});later(.6,()=>{fbDrop('linn');cutscene=null;C6.cam=null;P.x=14;P.y=4;coGift('ropeend');shareXP(70);fov();hud();questTick();autoSave()})})})})))}
 C6.fr.push(dt=>{if(!fbOn()){return}
   if(FB.swing>0){FB.swing-=dt;const v=FB.swing<=0?0:Math.floor(FB.swing*6)%4===0?1:Math.floor(FB.swing*6)%4===2?2:0,p=fbP('fbbell');if(p&&p.m3o.v!==v)rwLook(p,v)}
   if(FB.echo&&FB.on)for(let i=0;i<4;i++)if(FB.sh[i]&&fr()<dt*9)parts.push({x:TX(FBX[i])+fr()*22-11,y:TY(2)-30+fr()*14,vx:fr()*16-8,vy:16+fr()*18,t:0,life:1.3+fr(),c:'#eef5ff',s:fr()<.7?1:2,g:10});
@@ -13547,9 +13547,9 @@ function rcAi(m,adj){const d=manh(m.x,m.y,P.x,P.y),w=rcWedge(P.x,P.y);
  if(d<=4){m.hook=1;turnTo(m,P.x-m.x,P.y-m.y);SFX.warn();ftext(wx(m),wy(m)-62,'THE HOOK!','#ff6a4a',1.2,1);return true}
  for(let i=0;i<2;i++)if(manh(m.x,m.y,P.x,P.y)>2)stepToward(m,bfs(P.x,P.y));slid(m);return true}
 // from the stern there is nothing to hit but reeds; alongside, all of it
-{const f=hurtMon;hurtMon=function(m,d,crit,delay,o){if(m&&m.k==='rstalker'&&!m.dead&&d>0){if(m.gone2){ftext(wx(m),wy(m)-20,'under','#bbb',.7);return}const s=m.side>0||m.open>0;d=Math.max(1,Math.round(d*(s?1.6:.3)));if(!s){later(.1,()=>ftext(wx(m),wy(m)-52,'REEDS','#b8b080',.8,.8));for(let i=0;i<6;i++)parts.push({x:wx(m)+(fr()-.5)*20,y:wy(m)-20-fr()*20,vx:(fr()-.5)*50,vy:-20-fr()*30,t:0,life:.8,c:i%2?'#8a8448':'#6a6a38',s:2,g:90});rcOnce('reeds',()=>later(.4,()=>tockTip('That\'s only reeds. It has to come alongside.',5)))}arguments[1]=d;return f.call(this,m,d,crit,delay,o)}return f.apply(this,arguments)}}
+{const f=hurtMon;hurtMon=function(m,d,crit,delay,o){if(m&&m.k==='rstalker'&&!m.dead&&d>0){if(m.gone2){ftext(wx(m),wy(m)-20,'under','#bbb',.7);return}const s=m.side>0||m.open>0;d=Math.max(1,Math.round(d*(s?btNew()?1:1.6:.3)));if(!s){later(.1,()=>ftext(wx(m),wy(m)-52,'REEDS','#b8b080',.8,.8));for(let i=0;i<6;i++)parts.push({x:wx(m)+(fr()-.5)*20,y:wy(m)-20-fr()*20,vx:(fr()-.5)*50,vy:-20-fr()*30,t:0,life:.8,c:i%2?'#8a8448':'#6a6a38',s:2,g:90});rcOnce('reeds',()=>later(.4,()=>tockTip('That\'s only reeds. It has to come alongside.',5)))}arguments[1]=d;return f.call(this,m,d,crit,delay,o)}return f.apply(this,arguments)}}
 {const f=push;push=function(e){if(e&&e.k==='rstalker'){ftext(wx(e),wy(e)-40,'it only leans','#bbb',.7);if(e.hook){e.hook=0;ftext(wx(e),wy(e)-54,'STAYED','#9aff9a',1,1)}return}return f.apply(this,arguments)}}
-function rcWon(){RC.on=0;flags.stalk=1;for(const p of props)if(p.kind==='rcpot'&&p.y>9000)p.down=1;story([['narr','It folds up slowly, one leg and then the other, until it is only reeds.'],['sella','That\'s the abbey. That\'s... there are lights on.']],()=>{autoSave();questTick();renderQuestHud()})}
+function rcWon(){RC.on=0;flags.stalk=1;for(const p of props)if(p.kind==='rcpot'&&p.y>9000)p.down=1;story([['narr','It folds up slowly, one leg and then the other, until it is only reeds.'],['sella','That\'s the abbey. That\'s... there are lights on.']],()=>{coGift('stalkplume');autoSave();questTick();renderQuestHud()})}
 
 // ---------- every frame ----------
 {const f=SFX.step;SFX.step=function(){if(cur&&cur.id==='reedcuts'){noiseF(.34,.05,'bandpass',620+fr()*160,.7);noise(.02,.02,1400);return}return f&&f.apply(this,arguments)}}
@@ -18377,7 +18377,7 @@ async function btFoeTurn(m){const S=BTL.st,iv=ivl(m);m.bt.curl=0;
  const k=m.next.k,I=BTI[k];
  if(k==='wait')return;btLook('foe',m);await btCue(m,I,I.big&&!m.wind?null:m.next.h);if(I.big&&!m.wind)S.cue.gather=1;
  if(k==='step'){const c=btFree(0);if(c<0)return;m.bt.r=0;m.bt.c=c;[m.bt.hx,m.bt.hy]=btSlot(m);m.nt=clock+iv*.7;await btGo(m,[m.bt.hx,m.bt.hy],.34);btTurn(m);btPlan(m);return}
- if(I.big&&!m.wind){const H_=BTX.hold[m.boss?2:m.elite?1:0]+(alive().length>1&&!m.boss?1:0);m.wind={k,hold:H_,max:H_,t:-9,s:btSeals(H_)};btGather(m);await btWait(.95);return}
+ if(I.big&&!m.wind){const H_=BTX.hold[m.boss?2:m.elite?1:0]+(alive().length>1&&!m.boss?1:0)-(coAny('brk')?1:0);m.wind={k,hold:H_,max:H_,t:-9,s:btSeals(H_)};btGather(m);await btWait(.95);return}
  const soft=btSoft(m),A0=m.atk;m.bt.n++;m.wind=null;m.atk=A0*soft;await BTDO[k](m,I);m.atk=A0;if(!m.dead)btPlan(m)}
 // it gathers itself: red light crawls in, and the ground under it starts counting
 function btGather(m){const[x,y]=vfE(m);SFX.warn();vfGather(x,y,18,[255,70,40],[255,170,60],.8,vfN(18));vfRunes(x,y,m.boss?46:26,[255,80,44],1,5,12);vfLight(x,y,m.boss?120:80,[255,70,30],.8,.9);ftext(x,y-(m.boss?70:40),BTI[m.wind.k].n.toUpperCase(),'#ff7a5a',m.boss?1.25:1,1.1);if(m.boss)shake(5)}
@@ -18494,7 +18494,7 @@ function btTrim(){const st=ms(cur.id);if(!BTL.on||!WND||st.btTrim||cur.fl>wFl(cu
 {const f=loadMap;loadMap=function(){const r=f.apply(this,arguments);if(BTL.on&&WND&&cur&&cur.wind&&state==='play'&&!btHere())btTrim();return r}}
 // ---------- the fight ----------
 // o:{arena, foes:[monsters as they stood on the map], first:'hero'|'foe'|null, done:result=>…}. The place is already under us (btStage).
-const btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k==='ab'){const V=BTV[h.abs[c.i].id],A=AB[h.abs[c.i].id],t=V.t!=null?V.t:A.t;return t*(h.abTime||1)*q}if(BTORD[c.k])return BTORD[c.k].t(h,c)*q;return{item:60,guard:55,hour:100,run:100}[c.k]*q};
+let btCost=(h,c)=>{const q=btPace(h);if(c.k==='atk')return btAtkT(h);if(c.k==='ab'){const V=BTV[h.abs[c.i].id],A=AB[h.abs[c.i].id],t=V.t!=null?V.t:A.t;return t*(h.abTime||1)*q}if(BTORD[c.k])return BTORD[c.k].t(h,c)*q;return{item:60,guard:55,hour:100,run:100}[c.k]*q};
 function btStage(o){const A=BTA[o.arena],S={A,arena:o.arena,first:o.first,done:o.done,foes:o.foes,face:Math.min(12,inv.face||0),faceT:-9,pips:Math.min(BTX.pips,inv.pips||0),sec:0,mv:[],t:0,killed:[],dead:{},xp:0,gold0:inv.gold,breaks:0,wk:0,calt:0,smoke:0,snare:0,phase:'in',res:o.foes.slice(),turns:0};
  BTL.gen=(BTL.gen||0)+1;ms(A.map).seen=1;loadMap(A.map,A.hero[0]);BTL.st=S;$('big').className='';$('big').innerHTML='';combat=true;battleKills=0;cutscene='bt';stats.battles++;targeting=null;travel=null;
  mons=[];items=[];alive().forEach((h,i)=>{const s=A.hero[party.length===1?0:i]||A.hero[3];h.bt={x:s[0],y:s[1],hx:s[0],hy:s[1],hist:[h.hp]};h.x=h.rx=s[0];h.y=h.ry=s[1];h.lx=h.ly=0;turnTo(h,1,0);h.tele=null;h.riposte=0;for(const a of h.abs)a.cd=0});for(const h of party)if(h.down){h.x=h.y=1;h.rx=h.ry=1}
@@ -18776,7 +18776,7 @@ C6.fr.push(dt=>{const on=btRoam();document.body.classList.toggle('btroam',on);if
 // ---------- they meet ----------
 function btMeet(m,how,all){if(BTW.meet||!btRoam()||BTL.st)return;BTW.meet=1;BTW.held=[];BTW.q=null;travel=null;const k=btPackOf(m),p=BTW.packs[k]||{L:[m],mode:'roam'},see=p.mode==='chase'||p.mode==='see',to=[m.x-P.x,m.y-P.y],D=m._d||[0,0],E=P._d||[0,0];
  const first=m.boss||how==='rise'?null:how==='step'?(!see||D[0]*to[0]+D[1]*to[1]>0?'hero':null):E[0]*to[0]+E[1]*to[1]<0?'foe':see?null:'hero';
- const foes=all||mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||m.k==='rwolf'||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
+ const foes=all&&m.k!=='rwolf'?all:mons.filter(q=>btIsFoe(q)&&(q===m||btPackOf(q)===k&&(m.boss||m.k==='rwolf'||cheb(q.x,q.y,P.x,P.y)<=9)));cutscene='bt';const at=[P.x,P.y],keep={id:cur.id,mons,items,seen,pk:k,ter};
  // the clash: everything stops, a white star where they touch
  const X=(wx(P)+wx(m))/2,Y=(wy(P)+wy(m))/2;(SFX.crit||SFX.hit)();shake(8);hitstop(.18);vfFx(.4,q=>{vfStar(X,Y,16,20+60*vfEo3(q),VFC.white,1-q,.4,6,.05);vfHoop(X,Y,16,8+50*vfEo3(q),4*(1-q)+.4,first==='foe'?[255,90,60]:VFC.gold,1-q)});jSq(P,.3);jSq(m,.3);
  later(.24,()=>btShatter(X,Y,first,()=>{BTW.meet=0;btStage({arena:btArenaFor(foes),foes,first,done:o=>btBack2(o,keep,at,foes)});btFight().catch(e=>{console.error(e);window.__err=e;if(BTL.st){const S=BTL.st;btClose();btBack2({r:'fled',S,items:[],kills:0},keep,at,foes)}})}))}
@@ -19198,7 +19198,7 @@ const BTALL=/^(shriek|cloud|brace|rain|howl|hurl|weigh|drop|watch|again|seed|blo
 async function btSweep(m,I,o){o=o||{};const S=BTL.st;btShot({a:-43,p:26,w:460,d:460,at:[14.6,15],k:.57,s:2.6});await btWait(.2);const L=.62;later(L-.3,()=>{if(!m.dead){swing(m,-1,0,.2,5);o.go&&o.go()}});const Q=btInRow(m),g=Q.length?await btPress(L,'def',Q[0]):(await btWait(L+.05),0);if(m.dead)return;(o.snd||SFX.slam)();shake(o.sh||7);hitstop(.08);o.fx&&o.fx();btClear(m);
  for(const q of Q){if(q.down)continue;if(q.bt.dodge>0){q.bt.dodge--;ftext(wx(q),wy(q)-24,'GONE','#8affff',1.1);continue}withP(q,()=>{const hp=q.hp;hurtP(m.atk*I.m*btK(g,'def')*(q.bt.guard?.5:1),m,{heavy:I.m>1.2&&g<2,ranged:1});if(hp>q.hp&&g<2&&!q.down&&o.land)o.land(q)})}await btWait(.6)}
 const btPoison=(h,n)=>{h.poison=Math.max(h.poison,n);btMark(h,'POISON','#a8e05a')};
-const btLate=(h,n,t,c)=>{h.nt+=h.ps&&h.ps.movement==='surefoot'?n*.4:n;btMark(h,t,c||'#ffb040')};
+let btLate=(h,n,t,c)=>{h.nt+=h.ps&&h.ps.movement==='surefoot'?n*.4:n;btMark(h,t,c||'#ffb040')};
 const btRingOut=(m,c,r)=>{const[x,y]=vfE(m);for(let i=0;i<3;i++)vfFx(.7,k=>vfRing(x,y,.5,14+((r||70)+50*i)*vfEo3(k),8*(1-k)+.5,c,1-k),{delay:i*.06})};
 Object.assign(BTDO,{
  drain:async(m,I)=>{const h=m.next.h,a=h&&h.hp;await btBlow(m,h,I);if(h&&!m.dead&&h.hp<a){const d=Math.min(m.max-m.hp,a-h.hp);if(d>0){m.hp+=d;ftext(wx(m),wy(m)-24,'+'+d,'#8affa0',1,.8)}}},
@@ -19982,7 +19982,7 @@ ktMore({
  // what is hanging over it. v1: it has come down
  bthang:{n:'The ridge: loose snow',g:'Battle stages',big:1,vs:2,f(M,{x,z,v}){const c=z-12,R=rng(91);M.ref=[x,60,c-60];if(!v){wgLip(M,x,c-22,110)}for(let i=0;i<(v?13:4);i++){const s=v?16+R()*16:8+R()*8;c6Dome(M,'c6_snow',x-100+(v?i*16:i*62)+R()*8,c+6+R()*(v?22:6),s,s*.6,s*(v?.7:.5))}}}});
 Object.assign(BTWHERE,{hushpine:'pines',rimehollow:'street',wolfgate:'ridge'});
-Object.assign(BTAREA,{hushpine:[1.5,1.35],rimehollow:[1.5,1.35],wolfgate:[1.6,1.4]});
+Object.assign(BTAREA,{hushpine:[1.75,2],rimehollow:[1.75,2],wolfgate:[1.9,2.2]});
 Object.assign(BTMORE,{hushpine:[['drift',26,27,2],['frostbat',41,13,3]],rimehollow:[['drift',42,18,2],['frostbat',9,18,3]]});
 
 // ---------- the gate at Rimehollow, by the new rules ----------
@@ -20005,7 +20005,7 @@ const AIS={B:[6,10,18,22],bell:14,L:[14,10],mk:[[8,10],[20,10],[25,12]]};
 const aisHere=()=>!!cur&&cur.id==='btaisle',aisN=S=>AIS.B.filter((_,i)=>S.fbSh>>i&1).length,aisP=k=>props.find(p=>p.kind===k),aisNext=S=>AIS.B.findIndex((_,i)=>!(S.fbSh>>i&1));
 BTSKEEP.push('fbSh','fbRope','fbPull','fbRise','fbRang');
 Object.assign(BTK,{bprior:{w:[]},stmonk:{w:['blunt']}});
-BTBHP.bprior=[170,14];BTBOSS.bprior='One minute, two hundred and forty years';BTWALK.stmonk=[1,1];
+BTBHP.bprior=[170,21];BTBOSS.bprior='One minute, two hundred and forty years';BTWALK.stmonk=[1,1];
 Object.assign(BTI,{knife:{n:'The knife',ic:'knife',big:1},staff:{n:'Staff',ic:'ram',m:1},count:{n:'He counts the gate',ic:'all',big:1,m:.8},bar:{n:'The bar',ic:'ram',big:1},press:{n:'Staff',ic:'ram',m:.8}});
 Object.assign(BTPLAN,{bprior:n=>{const S=BTL.st;return S.fbRope===1&&n%2===0?'knife':n%5===3?'count':'staff'},stmonk:(n,m)=>BTL.st.fbSh&&n%2?'bar':'press'});
 {const f=btPlan;btPlan=function(m){f(m);if(m.next&&/^(knife|count|bar)$/.test(m.next.k))m.next.h=null}}
@@ -20090,9 +20090,9 @@ function btFightGo(m,L){const go=()=>{if(BTL.st||!mons.includes(m))return;if(!ca
 //   THE HOOK        it draws back first, and no blow stops it. In open water it has the boat, and him in it.
 //   POLE BETWEEN THE POTS   the prow goes in between two chimneys. Now the hook holds and nothing moves, and it has to come alongside: two turns, all of it.
 // Each pair takes that twice before the chimneys go. When it pulls free the boat swings out into the middle again.
-const RFB={lanes:[12.6,17.4],x:11.2,pot:13.3,half:.92},rfHere=()=>!!cur&&cur.id==='btroofs';
+const RFB={lanes:[12.4,17.6],x:11.2,pot:11.7,half:.92},rfHere=()=>!!cur&&cur.id==='btroofs';
 BTSKEEP.push('rfLane','rfPots');
-Object.assign(BTK,{rstalker:{w:['fire'],r:['slash']}});BTBHP.rstalker=[150,13];BTBOSS.rstalker='It wades where the boats go';
+Object.assign(BTK,{rstalker:{w:['fire'],r:['slash']}});BTBHP.rstalker=[200,21];BTBOSS.rstalker='It wades where the boats go';
 Object.assign(BTI,{hook:{n:'The hook',ic:'claw',big:1,far:1,m:1.35},beak:{n:'Beak',ic:'claw',m:1},wing:{n:'Both wings',ic:'all',big:1,m:1.1}});
 BTPLAN.rstalker=n=>['hook','beak','wing','hook','beak'][n%5];
 {const f=btPlan;btPlan=function(m){f(m);if(m.next&&/^wing$/.test(m.next.k))m.next.h=null}}
@@ -20112,9 +20112,9 @@ Object.assign(BTDO,{
   // it has the boat
   noiseF(.6,.2,'bandpass',600,.6);shake(6);S.rfDrag=T;const g=await btPress(.42,'def',h);withP(h,()=>hurtP(m.atk*I.m*btK(g,'def')*(h.bt.guard?.5:1),m,{heavy:g<2}));if(!h.down){ftext(wx(h),wy(h)-40,'DRAGGED','#ff8a6a',1.2,1);h.nt+=g===2?0:22}if(!BTL.bot&&!S.rfS2){S.rfS2=1;later(.3,()=>BTL.st===S&&c6Bark('Sella','Not from the stern! Put the nose between something!',4))}await btWait(.5)}});
 // only reeds: what the guess over its head says has to say so too
-{const f=btGuess;btGuess=function(h,V,m,i){const g=f(h,V,m,i);if(g&&m.k==='rstalker'&&g.d){g.d=Math.max(1,Math.round(g.d*(m.open>0?1.6:.3)));g.kill=g.d>=m.hp;if(!(m.open>0))g.res=1}return g}}
+{const f=btGuess;btGuess=function(h,V,m,i){const g=f(h,V,m,i);if(g&&m.k==='rstalker'&&g.d){g.d=Math.max(1,Math.round(g.d*(m.open>0?1:.3)));g.kill=g.d>=m.hp;if(!(m.open>0))g.res=1}return g}}
 {const f=btBreak;btBreak=function(m){const r=f.apply(this,arguments);if(m.k==='rstalker'&&m.open)m.open=1;return r}}
-Object.defineProperty(BTSPOT,'roofs',{enumerable:true,get(){const S=BTL.st;if(!S||!S.rfPots)return[];const i=rfPick(S);return i<0?[]:[{k:'pots',b:'rstalker',n:'Pole between the pots',d:'The prow goes in between two chimneys. What hooks the boat then is stuck to it.',t:60,ok:()=>!S.rfLane&&!S.boss.along,at:()=>S.phase==='choose'?[RFB.pot-.2,RFB.lanes[i]]:[P.bt.hx,P.bt.hy],go:async()=>{btLook('wide',null);SFX.step();rfMove(i+1);await btWait(.95)}}]}});
+Object.defineProperty(BTSPOT,'roofs',{enumerable:true,get(){const S=BTL.st;if(!S||!S.rfPots)return[];const i=rfPick(S);return i<0?[{k:'next',b:'rstalker',n:'Pole for the next roof',d:'These chimneys are gone. There are others a little further on.',t:110,ok:()=>!S.rfLane&&!S.boss.along,at:()=>[P.bt.hx,P.bt.hy],go:async()=>{btLook('wide',null);rfMove(0);noiseF(1.2,.12,'lowpass',500,.6);S.rfPots=[1,1];await btWait(.5);rfSync();for(const p of props)if(/^btpot/.test(p.kind))vfFx(.6,k=>vfRing(p.x,p.y,1,8+18*k,3*(1-k)+.4,[200,236,222],1-k));await btWait(.6)}}]:[{k:'pots',b:'rstalker',n:'Pole between the pots',d:'The prow goes in between two chimneys. What hooks the boat then is stuck to it.',t:60,ok:()=>!S.rfLane&&!S.boss.along,at:()=>S.phase==='choose'?[RFB.pot,RFB.lanes[i]]:[P.bt.hx,P.bt.hy],go:async()=>{btLook('wide',null);SFX.step();rfMove(i+1);await btWait(1.7)}}]}});
 const rfPick=S=>S.rfPots[0]>=S.rfPots[1]?S.rfPots[0]>0?0:-1:1;
 // ---------- the boat ----------
 // Everybody in it is carried by what it does. 0: the middle. 1, 2: between a pair
@@ -20127,7 +20127,7 @@ function rfMove(l){const S=BTL.st;S.rfLane=l;S.rfTo=[l?RFB.x+.75:RFB.x,l?RFB.lan
 function rfSync(){const S=BTL.st;if(!S||!rfHere())return;for(const p of props)if(/^btpot/.test(p.kind)){const i=+p.kind[5];p.gone=!(S.rfPots[i>>1]>0)}}
 // he jumps to what he hits, and back: nobody runs on water
 {const f=btGo;btGo=function(e,to,dur,o){const S=BTL.st;if(S&&S.arena==='roofs'&&e.hero&&e.bt){const d=Math.hypot(to[0]-e.bt.x,to[1]-e.bt.y);if(d>1.3)o=Object.assign({},o,{arc:Math.max(o&&o.arc||0,16+d*6)})}return f(e,to,dur,o)}}
-C6.fr.push(dt=>{const S=BTL.st;if(!S||S.arena!=='roofs'||!S.rfTo)return;const k=Math.min(1,dt*3.2),far=Math.abs(S.rfTo[1]-S.rfY)>.5,tx=far?RFB.x-.7:S.rfTo[0];let dx=(tx-S.rfX)*k,dy=(S.rfTo[1]-S.rfY)*(Math.abs(S.rfX-tx)<.45||!far?k:k*.15);S.rfX+=dx;S.rfY+=dy;
+C6.fr.push(dt=>{const S=BTL.st;if(!S||S.arena!=='roofs'||!S.rfTo)return;const k=Math.min(1,dt*4.4),far=Math.abs(S.rfTo[1]-S.rfY)>.5,tx=far?RFB.x-3.9:S.rfTo[0];let dx=(tx-S.rfX)*k,dy=(S.rfTo[1]-S.rfY)*(Math.abs(S.rfX-tx)<.45||!far?k:k*.15);S.rfX+=dx;S.rfY+=dy;
  for(const r of BTHL)for(const c of r){c[0]+=dx;c[1]+=dy}for(const h of party)if(h.bt){h.bt.hx+=dx;h.bt.hy+=dy;if(!S.mv.some(m=>m.e===h)){h.bt.x+=dx;h.bt.y+=dy}h._sl=T}
  const jerk=T-S.rfDrag<.5?Math.sin((T-S.rfDrag)*6.3)*.5:0,X=TX(S.rfX+jerk),Y=FY(S.rfY)-3+Math.sin(T*1.6)*.4,p=props.find(q=>q.kind==='btskiff');if(p){p.x=X;p.y=Y;if(p.m3M){const A=p.m3M.at;A[0]=X;A[1]=Y*B3.k;p._id=0}p.fy=S.rfY-.2}
  for(const h of party)if(h.bt&&!S.mv.some(m=>m.e===h))h.lift=5+Math.sin(T*1.7)*.5;const n=npcs.find(q=>q.def.id==='btsella');if(n){n.rx=S.rfX-1.55+jerk;n.ry=S.rfY;n.lift=6+Math.sin(T*1.7+1)*.5;n._sl=T;n.face=1}
@@ -20148,7 +20148,7 @@ const rfReeds=()=>{const R=rng(1992);for(let i=0;i<120;i++){const a=R()*6.283,w=
 btGround('btroofs',{name:'The Reed Cuts',bio:'village',ost:'capwood',sea:'#1c3a34',water:MAPS.reedcuts.water,legend:{},rows:Array.from({length:30},()=>'~'.repeat(30)),
  ground2(g){const R=rng(1993),X=btCX(),Y=btCY();for(let i=0;i<900;i++){const a=R()*6.283,r=(R()<.7?170+R()*140:R()*170)|0,h=R();g.fillStyle=['#5c8240','#6e9448','#4c7038','#82a856'][(h*4)|0];g.fillRect(X+Math.cos(a)*r|0,Y+Math.sin(a)*r/2|0,1+R()*3|0,1)}},
  onLoad(){map[15][15]=0;const P_=(k,x,y,o)=>{const p=rtPut(k,x,y,Object.assign({as:k+x+'_'+y},o));p.up=0;return p},far=(k,x,y,o)=>{const p=P_(k,x,y,o);p.bt=Math.atan2(y-15,x-15);return p};
-  P_('btroofl',18,15,{fy:9}).bt=null;const s=P_('btskiff',11,15,{as:'btskiff'});s.bt=null;RFB.lanes.forEach((y,i)=>[-1,1].forEach((q,j)=>{const Y=y+q*RFB.half,ty=Math.floor(Y),p=P_('rcpot',13,ty,{as:'btpot'+(i*2+j),dx:(RFB.pot-13)*24,dy:(Y-ty)*12,fy:Y});p.bt=null}));
+  Object.assign(P_('btroofl',18,15,{fy:9}),{bt:null,all:1});const s=P_('btskiff',11,15,{as:'btskiff'});s.bt=null;RFB.lanes.forEach((y,i)=>[-1,1].forEach((q,j)=>{const Y=y+q*RFB.half,ty=Math.floor(Y),p=P_('rcpot',11,ty,{as:'btpot'+(i*2+j),dx:(RFB.pot-11)*24,dy:(Y-ty)*12,fy:Y});p.bt=null}));
   far('rcroof',9,8);far('rcroof',21,7);far('rcroof',24,11);far('rctower',15,5);far('rclamp',6,10,{lamp:'w',lh:52,r:5});far('rclamp',25,8,{lamp:'w',lh:52,r:5});far('rcroof',5,20);far('rcroof',22,23);rfReeds()}});
 btOutside('roofs','btroofs');BTWHERE.reedcuts='roofs';BTAREA.reedcuts=[1.5,1.35];SWAMP.rcreed=1.6;
 Object.assign(PX_NPC,{btsella:'sella'});NPCS.push({id:'btsella',name:'Sella',map:'btroofs',x:10,y:15,still:1,nolane:1,face:1,spr:()=>S.gob[2],talk:()=>null});
@@ -20159,7 +20159,39 @@ Object.assign(BGP,{reeds:{ap:['#5c7a68','#2c4a42'],cl:1,f:()=>{const R=rng(1994)
 function rfGo(){const m=spawn('rstalker',53,12,false,{unique:1,temp:1});m.awake=true;RC.on=0;RC.off=1;btFightGo(m)}
 {const f=btBossGo;btBossGo=function(b){if(b&&b.k==='rstalker'){if(rcOn()&&!flags.stalk)rfGo();return}return f.apply(this,arguments)}}
 {const f=btFinish;btFinish=function(r){const S=BTL.st;if(S&&S.arena==='roofs'&&r==='won')btHold(()=>rcWon());return f.apply(this,arguments)}}
-{const f=btBotAsk;btBotAsk=async function(h){const S=BTL.st;if(BTL.bot.think&&S.arena==='roofs'&&S.boss){const w=S.boss.wind,q=btSpots()[0];if(q&&btSpotOk(q)&&(w&&w.k==='hook'||S.boss.next&&S.boss.next.k==='hook'))return{k:'spot',i:0,V:{}};if(!S.boss.along&&!w&&h.hp<h.max*.6&&inv.pot>0)return{k:'item',i:'pot',m:h};if(!S.boss.along&&w&&w.k==='hook')return{k:'guard'}}return f(h)}}
+{const f=btBotAsk;btBotAsk=async function(h){const S=BTL.st;if(BTL.bot.think&&S.arena==='roofs'&&S.boss){const w=S.boss.wind,q=btSpots()[0];if(q&&btSpotOk(q)&&(q.k==='next'||w&&w.k==='hook'||S.boss.next&&S.boss.next.k==='hook'))return{k:'spot',i:0,V:{}};if(!S.boss.along&&!w&&h.hp<h.max*.6&&inv.pot>0)return{k:'item',i:'pot',m:h};if(!S.boss.along&&w&&w.k==='hook')return{k:'guard'}}return f(h)}}
+
+// ================= gear from the snow and the coast =================
+// The first gear that changes how a fight goes, and not only how hard. Each piece says one thing, and every job can wear something of each kind.
+//   brk   what gathers comes undone one hit sooner          face  the clock starts this many hours on
+//   held  the first shove of a fight does not move him      hook  the things in a place take him half the time
+//   ring  the ring closes slower, and its mark is wider     warm  cold, wet and webs set him back half as long
+Object.assign(GEAR,{
+ gaffblade:{n:'Gaff Blade',slot:'weapon',kind:'sword',ic:'⚔',fx:{brk:1},mod:{atk:3},price:130,d:'+3 attack. What gathers comes undone one hit sooner.'},
+ seabow:{n:'Driftwood Bow',slot:'weapon',kind:'bow',ic:'🏹',fx:{brk:1},mod:{atk:3},price:130,d:'+3 attack. What gathers comes undone one hit sooner.'},
+ oysterknives:{n:'Oyster Knives',slot:'weapon',kind:'dagger',ic:'🔪',fx:{brk:1},mod:{atk:3},price:130,d:'+3 attack. What gathers comes undone one hit sooner.'},
+ ferrypole:{n:'Ferry Pole',slot:'weapon',kind:'staff',ic:'🔮',fx:{brk:1},mod:{atk:3},price:130,d:'+3 attack. What gathers comes undone one hit sooner.'},
+ corkmail:{n:'Cork Mail',slot:'armor',wt:'heavy',ic:'🛡',fx:{held:1},mod:{def:3},price:120,d:'+3 defense. The first shove of a fight does not move him.'},
+ oilskin:{n:'Oilskin',slot:'armor',wt:'light',ic:'🧥',fx:{held:1},mod:{def:2,dodge:.03},price:120,d:'+2 defense, +3% dodge. The first shove of a fight does not move him.'},
+ pilotwatch:{n:'Pilot\'s Watch',slot:'charm',ic:'🔔',fx:{face:2},mod:{},price:90,d:'The clock starts each fight at two.'},
+ boathook:{n:'Boathook',slot:'charm',ic:'🧤',fx:{hook:1},mod:{},price:90,d:'Using what is around him takes half the time.'},
+ ropeend:{n:'End of the Ninth Rope',slot:'charm',ic:'🔔',fx:{ring:1},mod:{},price:0,d:'The ring closes slower, and its mark is wider.'},
+ stalkplume:{n:'Stalker Plume',slot:'charm',ic:'🌿',fx:{warm:1},mod:{max:4},price:0,d:'+4 max HP. Cold, wet and webs set him back half as long.'}});
+const coWear=(h,k)=>h&&h.gear?Object.values(h.gear).reduce((s,id)=>s+(GEAR[id]&&GEAR[id].fx&&GEAR[id].fx[k]||0),0):0,coAny=k=>party.reduce((s,h)=>Math.max(s,h.down?0:coWear(h,k)),0);
+const CORING=[BTX.ring,BTX.good];
+{const f=btStage;btStage=function(){const r=coAny('ring');const S=f.apply(this,arguments);S.coRing=r;if(r){BTX.ring=CORING[0]*1.25;BTX.good=CORING[1]*1.3}S.face=Math.min(12,S.face+coAny('face'));return S}}
+{const f=btClose;btClose=function(){if(BTL.st&&BTL.st.coRing){BTX.ring=CORING[0];BTX.good=CORING[1]}return f.apply(this,arguments)}}
+{const f=btPushed;btPushed=function(h,n,t){const S=BTL.st;if(S&&h.bt&&!h.down&&h.bt.r===0&&coWear(h,'held')&&!h.bt.coHeld){h.bt.coHeld=1;SFX.block&&SFX.block();vfDust(...vfE(h),4,30);btMark(h,'HOLDS','#ffe08a');return}return f.apply(this,arguments)}}
+{const f=btLate;btLate=function(h,n,t,c){return f(h,coWear(h,'warm')?n*.5:n,t,c)}}
+{const f=btCost;btCost=function(h,c){const n=f(h,c);return c.k==='spot'&&coWear(h,'hook')?n*.5:n}}
+// something won, and not bought
+function coGift(id){if(!btNew()||ownsGear(id))return;inv.gear.push(id);later(1,()=>{if(state==='play'){SFX.level&&SFX.level();bigText(GEAR[id].n.toUpperCase(),'#ffe08a',GEAR[id].d)}})}
+// ---------- the Chandlery, Ferrymoor ----------
+VEND.chandler={back:'Dry this time?',ok:'That\'ll float.',no:'That\'s short weight.',bye:'Mind the edge. It moves.'};
+Object.assign(PX_NPC,{chandler:'bucketman'});
+fmN('chandler','The chandler',46,5,{when:()=>btNew(),talk(){const j=myJob(party[0]),W={fighter:'gaffblade',ranger:'seabow',rogue:'oysterknives',tiefling:'ferrypole'}[j]||'gaffblade',A=j==='fighter'?['corkmail']:['oilskin'];
+ return{start:'a',a:{t:vendBack('chandler')?VEND.chandler.back:'Rope by weight. Oil by smell. The rest, ask.',o:[['What have you got?','shop'],['Goodbye',()=>vendBye('chandler')]]},
+  shop:shopNode('a',[[W,130],...A.map(a=>[a,120]),['pilotwatch',90],['boathook',90],['pot',16]],'All of it has been in the sea once.','chandler')}}});
 
 // ================= input: keyboard, mouse and touch all drive the same turn =================
 for(const k in AB)AB[k].id=k;
