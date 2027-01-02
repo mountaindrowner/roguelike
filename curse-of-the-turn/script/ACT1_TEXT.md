@@ -6,7 +6,7 @@ Words on screen that nobody says: what he sees when he looks at a thing, the jou
 None of this is voiced.
 
 
-## What he sees when he looks at things (1513)
+## What he sees when he looks at things (1521)
 
 
 ### `55_act.js`
@@ -771,6 +771,8 @@ None of this is voiced.
 - **Where You Stood**: Two bare places in the moss, side by side.
 - **A Crown**: Briar and small flowers, grown round a ring of dull gold. There are hours marked on the inside.
 - **A Piece of a Dial**: An arc of something much bigger, with the hours let into it. The moss is thickest on the broken edge.
+- Hm?
+- Waaah!
 
 ### `90zp_south.js`
 
@@ -1720,6 +1722,15 @@ None of this is voiced.
 - **PASV.lightfoot**: A lighter step: a little quicker on the clock
 - **PASV.shadowfoot**: A lighter step, and +5% dodge
 
+### `92p_specials.js`
+
+- Hold. Let go on the gold.
+- Tap as the light crosses each mark.
+- The way each arrow points. Quick.
+- Swipe the way each arrow points. Quick.
+- Tap, again and again!
+- Tap as each ring closes.
+
 ## The journal (162)
 
 
@@ -2210,7 +2221,7 @@ None of this is voiced.
 - THE ROT MOTHER
 - She hates fire
 
-## Notes and refusals: the small words the game says (395)
+## Notes and refusals: the small words the game says (399)
 
 
 ### `40_time.js`
@@ -2800,13 +2811,23 @@ None of this is voiced.
 - TURN TAKEN
 - Take a step first.
 
+### `92o_lines.js`
+
+- STEPPED CLEAR
+- CLEAR
+
+### `92p_specials.js`
+
+- LATER
+- HELD
+
 ### `95_input.js`
 
 - {nx.name} leads the way.
 - You have no {STRAT[s].n}.
 - Too far. Wait for it to drift within 2 tiles.
 
-## Descriptions: abilities, jobs, gear, monsters, Knot gifts (226)
+## Descriptions: abilities, jobs, gear, monsters, Knot gifts (238)
 
 
 ### `20_data.js`
@@ -3028,28 +3049,28 @@ None of this is voiced.
 ### `92b_battle.js`
 
 - **atk**: What his weapon does.
-- **bash**: Shoves it back a row. Hard on anything gathering.
-- **whirl**: The whole front row.
-- **charge**: Straight at it, and it goes back a row.
+- **bash**: Shoves it back a line. Hard on anything gathering.
+- **whirl**: The whole front line.
+- **charge**: Straight at it, and it goes back a line.
 - **quake**: It, and whoever stands behind it. Breaks what is gathering.
 - **shoot**: One slow, careful arrow, at anyone.
 - **pierce**: Through it and whoever stands behind it.
 - **vault**: The next blow at him misses, and the next to come close is snared.
 - **volley**: It and everyone beside it.
-- **step**: Behind anyone, even in the back row. Quick.
+- **step**: Behind anyone, even in the back line. Quick.
 - **smoke**: For three of his turns, half of what is aimed at the party misses.
 - **caltrops**: The next three to come close are hurt and slowed.
 - **knives**: A knife for every one of them.
-- **blast**: Knocks it back a row, wherever it stands.
+- **blast**: Knocks it back a line, wherever it stands.
 - **hex**: It takes half as much again from everything. Quick.
 - **swap**: Trade places with it on the clock, and it burns.
 - **spark**: Leaps from it to two more.
 - **bomb**: It and everyone beside it. They burn.
 - **turret**: A clockwork gun. It takes turns of its own.
-- **hook**: Drags it out of the back row to the front.
+- **hook**: Drags it out of the back line to the front.
 - **leap**: Down on top of it and everyone beside it. Breaks what is gathering.
 - **rage**: Four turns of hitting harder and quicker, and being hit harder. Free.
-- **cleave**: The whole front row. He gets a little back for each.
+- **cleave**: The whole front line. He gets a little back for each.
 - **thornwall**: The next five to come close are hurt and slowed.
 - **entangle**: Holds it and everyone beside it for a turn.
 - **bear**: Fifteen temporary health, and claws, for five turns.
@@ -3058,17 +3079,21 @@ None of this is voiced.
 - **rewind**: Back to the health he had three turns ago, if that was better.
 - **Potion**: Gives back some health.
 - **Fire flask**: It and everyone beside it burn.
-- **Thunderclap**: Shoves the whole front row back.
+- **Thunderclap**: Shoves the whole front line back.
 - **Blink**: The next blow at him misses, and he comes round sooner.
 
 ### `92c_btui.js`
 
 - **Strike Twelve**: Stops time and brings twelve strokes down on every one of them. Breaks whatever they were about to do.
-- **Attack**: Anyone, in either row.
-- **Attack**: Whoever is in the front row.
+- **Attack**: Anyone, in either line. A quarter softer on the back one.
+- **Attack**: Their front line. From back here it does half.
+- **Attack**: Whoever is in their front line.
 - **Items**: What is in the bag.
 - **Guard**: Half the hurt, and he takes the blows meant for friends.
 - **Guard**: Half the hurt until his next turn.
+- To the front line: full blows, and his bar fills faster. Quick.
+- To the back line: blades cannot reach him behind a friend. Quick.
+- To the back line, out from under whatever is coming down on the front. Quick.
 - **Wait**: Gives his place away: the next friend acts at once.
 - **Wait**: Draws the next foe in early. He answers straight after, and harder.
 - **Take back**: The Turn-Stone: his last order never happened. {inv.stones} left until he sleeps.
@@ -3078,16 +3103,27 @@ None of this is voiced.
 
 ### `92k_wild.js`
 
-- **Let the cart go**: It rolls through the front row. Once.
+- **Let the cart go**: It rolls through the front line. Once.
 - **Turn the old dial**: All of them come round later. Once.
 - **Shake the great cap**: Spores on every one of them: poison. Once.
-- **Kick over the coals**: The front row burns. Once.
+- **Kick over the coals**: The front line burns. Once.
 - **Burst a pod**: It goes off in their faces. Left alone, it opens.
 - **Knock a rock off**: His shield hangs from the same rope. It drops a little.
-- **Slip the chain**: The floor tips. The front row goes sliding back. Once.
+- **Slip the chain**: The floor tips. The front line goes sliding back. Once.
 - **Push the old gate**: Hits them, then us, then them.
 
 ### `92m_first.js`
 
 - **The Brass Fist**: It closes when you move.
 - Gives his place in the line to the girl.
+
+### `92p_specials.js`
+
+- **The Long Stroke**: One great blow at anyone. Breaks what it is gathering.
+- **Six Away**: Six arrows, up and over, among all of them.
+- **Stolen Minute**: Five cuts at anyone before it can blink. All five, and he takes a turn with him.
+- **Falling Star**: Down on all of them. They burn.
+- **All of It**: He comes down on one of them with all of it.
+- **Overwound**: The spring goes. Everyone in their front line is hit, and comes round later.
+- **Borrowed Minute**: Hurts all of them, and sends every one of them further down the line.
+- **Deep Roots**: The floor takes hold of every one of them.

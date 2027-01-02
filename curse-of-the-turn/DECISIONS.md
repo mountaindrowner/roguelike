@@ -1258,3 +1258,17 @@ The user asked for an official front line and back line for both sides, and for 
 - **Played by the bot:** with thought, all four jobs still finish chapters 1 to 5 alone (none to two fights lost). Only ever attacking loses dozens.
 - **The far view in open-air fights is eight lengths** that step aside when the lens is outside them (`btfar`, `92i_fields.js`); the lens now stands further back.
 - **Checks:** `bt_special.js` (each special, with pictures), `bt_hands.js` (the games by real keys and real fingers), `bt_cmd.js` (what he sees while he chooses, on every ground).
+
+## The user's notes of 2 January 2027
+
+- **Out of doors he is seen from 45 degrees too** (a trial). Same lens as in the dungeons (`btDeepIn`, `92g_cellar.js`); fights keep their own. Painted cliffs stretch with the lens (`wallRow`). Capwood has no 3D camera and is unchanged.
+- **A tap walks or uses. It does not explain.** Press and hold, or right click, opens the small card. A tap on himself does nothing.
+- **Whatever he can bump into has a faint pale edge** (`b3Edge`, `90c_bld3d.js`). Not fences, walls, rails or hedges, not buildings, and never in a fight.
+- **Rain and the two lines on the battle floor are fainter.**
+- **One sign language (`81a_emblem.js`).** A round dial with twelve notches is something he does; its enamel is the kind of harm. A plate with eight sides is a trait. Bare brass is a plain order. A gold rim is a special. Any new ability gets a sign here, never a loose picture.
+- **The order menu has shelves:** specials, then his four powers two by two, then the one thing this place offers, then a tray of plain orders, then one line of words. Nothing else goes in it.
+- **Faces come from the figure (`88a_faces.js`).** The ring shows the head of the sprite he is wearing. Inch is older: narrow eyes, a dark cape, a gold clasp; a startled face when his line has an exclamation mark. The narrator is a scroll and a pen.
+- **Behind a fight out of doors there is a real distance (`92q_sky.js`).** The sky is the sky of that hour. Nothing far off slides when the lens moves; it only turns. Fights look up a little more than they did (22 degrees) so there is sky to see. Each place has its own: meadow, grove, Capwood, keep yard, toll. A new outdoor arena needs an entry in `BGP` and `BGAT`.
+- **The picture breaks six ways when a fight begins (`92r_breaks.js`):** hours, wheels, pendulum anywhere; petals out of doors; sand under the ground; stone for the ones with names. The rush in before it is always the same. Never the same twice running; the very first is hours.
+- **The prologue has its blast back.** No prompt to reach for a friend, no close-ups of hands. While the light gathers, left, right or a tap still leans him toward one of them and sets `flags.hand`; otherwise it is `unknown`. Then the great hand comes up behind and closes on the Sun-Clock, and that is what breaks it. This differs from `STORY.md` C01.1, where the hand reaches after him and misses: the user asked for it.
+- **Inch is taken by surprise.** He was dressing a statue. "There. Very handsome." Then it moves: "Hm?", a scream, "You MOVED!", "You've been in there all this TIME? I put a crown on you!" Recorded in his own voice. The two questions from the story stay.

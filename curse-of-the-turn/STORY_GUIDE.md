@@ -140,7 +140,7 @@ Flags the story reads back much later. Set them from the first scene, even befor
 
 | Part | Now | Story | Work |
 |---|---|---|---|
-| Prologue | **Built (24 December 2026).** The choice of hand, no names, the red line, stone fingers, the shaving, the hand of light that misses (`src/97b_lastturn.js`, `src/97c_lasthand.js`) | The same | Done |
+| Prologue | **Built (24 December 2026).** Changed 2 January 2027 at the user's wish: the blast simply comes down on him, no asking and no close-ups of hands; the great hand closes on the Sun-Clock and breaks it. Whose hand is still kept if the player leans toward a friend. No names, the shaving (`src/97b_lastturn.js`, `src/97c_lasthand.js`) | The same | Done |
 | Waking | **Built (24 December 2026).** The voice, the finger, the cart, the brass fist, the Turn-Stone, the dog, the whip, the trunk, the ride (`src/75b_cart.js`) | The same | Done |
 | The watch | **Built (24 December 2026).** The tag, the orchard thief, the pear house, the walk, the register, the penny (`src/90n_watch.js`) | The same | Done |
 | Mill Cellar | First and required; gives the first gear | One of three optional troubles | Keep the Knot; move the lessons and the gear |

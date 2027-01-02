@@ -27528,6 +27528,17 @@
    "name": null,
    "map": null,
    "fn": "hlwAsk>talk",
+   "text": "There. Very handsome.",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 281,
+   "kind": "line",
+   "who": "wisp0",
+   "name": null,
+   "map": null,
+   "fn": "hlwAsk>talk",
    "text": "I can go, if you like.",
    "alt": null
   },
@@ -27562,6 +27573,17 @@
    "map": null,
    "fn": "hlwEnd",
    "text": "You MOVED!",
+   "alt": null
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 297,
+   "kind": "line",
+   "who": "tock",
+   "name": "Inch",
+   "map": null,
+   "fn": "hlwEnd",
+   "text": "You've been in there all this TIME? I put a crown on you!",
    "alt": null
   },
   {
@@ -27616,7 +27638,7 @@
    "name": "Inch",
    "map": null,
    "fn": "hlwEnd",
-   "text": "I'm Inch. Mostly I ask people things, and wait.",
+   "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
    "alt": null
   },
   {
@@ -49742,7 +49764,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 39,
+   "line": 40,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49754,7 +49776,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 67,
+   "line": 68,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49767,7 +49789,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 67,
+   "line": 68,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49780,7 +49802,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 67,
+   "line": 68,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49792,7 +49814,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 107,
+   "line": 108,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49805,7 +49827,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 107,
+   "line": 108,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49818,7 +49840,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 107,
+   "line": 108,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49831,7 +49853,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 108,
+   "line": 109,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49843,7 +49865,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 122,
+   "line": 123,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49855,7 +49877,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 126,
+   "line": 127,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49867,7 +49889,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 135,
+   "line": 136,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -49879,7 +49901,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 148,
+   "line": 149,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -49892,29 +49914,16 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 149,
-   "kind": "desc",
-   "who": "ui",
-   "name": null,
-   "map": null,
-   "fn": "",
-   "text": "Shoves it back a row. Hard on anything gathering.",
-   "alt": null,
-   "key": "d",
-   "of": "bash"
-  },
-  {
-   "file": "92b_battle.js",
    "line": 150,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The whole front row.",
+   "text": "Shoves it back a line. Hard on anything gathering.",
    "alt": null,
    "key": "d",
-   "of": "whirl"
+   "of": "bash"
   },
   {
    "file": "92b_battle.js",
@@ -49924,14 +49933,27 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Straight at it, and it goes back a row.",
+   "text": "The whole front line.",
+   "alt": null,
+   "key": "d",
+   "of": "whirl"
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 152,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Straight at it, and it goes back a line.",
    "alt": null,
    "key": "d",
    "of": "charge"
   },
   {
    "file": "92b_battle.js",
-   "line": 152,
+   "line": 153,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -49944,7 +49966,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 153,
+   "line": 154,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -49957,7 +49979,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 154,
+   "line": 155,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -49970,7 +49992,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 155,
+   "line": 156,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -49983,7 +50005,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 156,
+   "line": 157,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -49996,20 +50018,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 157,
+   "line": 158,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Behind anyone, even in the back row. Quick.",
+   "text": "Behind anyone, even in the back line. Quick.",
    "alt": null,
    "key": "d",
    "of": "step"
   },
   {
    "file": "92b_battle.js",
-   "line": 158,
+   "line": 159,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50022,7 +50044,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 159,
+   "line": 160,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50035,7 +50057,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 160,
+   "line": 161,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50048,20 +50070,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 161,
+   "line": 162,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Knocks it back a row, wherever it stands.",
+   "text": "Knocks it back a line, wherever it stands.",
    "alt": null,
    "key": "d",
    "of": "blast"
   },
   {
    "file": "92b_battle.js",
-   "line": 162,
+   "line": 163,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50073,7 +50095,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 162,
+   "line": 163,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50086,7 +50108,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 163,
+   "line": 164,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50098,7 +50120,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 163,
+   "line": 164,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50111,7 +50133,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 164,
+   "line": 165,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50124,7 +50146,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 165,
+   "line": 166,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50137,7 +50159,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 166,
+   "line": 167,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50150,20 +50172,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 167,
+   "line": 168,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Drags it out of the back row to the front.",
+   "text": "Drags it out of the back line to the front.",
    "alt": null,
    "key": "d",
    "of": "hook"
   },
   {
    "file": "92b_battle.js",
-   "line": 168,
+   "line": 169,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50176,7 +50198,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 169,
+   "line": 170,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50189,20 +50211,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 170,
+   "line": 171,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The whole front row. He gets a little back for each.",
+   "text": "The whole front line. He gets a little back for each.",
    "alt": null,
    "key": "d",
    "of": "cleave"
   },
   {
    "file": "92b_battle.js",
-   "line": 171,
+   "line": 172,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50215,7 +50237,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 172,
+   "line": 173,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50227,7 +50249,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 172,
+   "line": 173,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50240,7 +50262,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 173,
+   "line": 174,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50253,7 +50275,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 174,
+   "line": 175,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50266,7 +50288,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 175,
+   "line": 176,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50279,7 +50301,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 176,
+   "line": 177,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50292,7 +50314,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 177,
+   "line": 178,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50305,7 +50327,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 177,
+   "line": 178,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50318,20 +50340,20 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 177,
+   "line": 178,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Shoves the whole front row back.",
+   "text": "Shoves the whole front line back.",
    "alt": null,
    "key": "d",
    "of": "Thunderclap"
   },
   {
    "file": "92b_battle.js",
-   "line": 177,
+   "line": 178,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50344,7 +50366,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 192,
+   "line": 193,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50356,7 +50378,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 254,
+   "line": 255,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50368,7 +50390,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 256,
+   "line": 257,
    "kind": "sys",
    "who": "sys",
    "name": null,
@@ -50380,7 +50402,7 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 77,
+   "line": 81,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50393,13 +50415,13 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 78,
+   "line": 82,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "Anyone, in either row.",
+   "text": "Anyone, in either line. A quarter softer on the back one.",
    "alt": "92c_btui.js:1",
    "how": "or",
    "key": "d",
@@ -50407,13 +50429,13 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 78,
+   "line": 82,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "btCmds",
-   "text": "Whoever is in the front row.",
+   "text": "Their front line. From back here it does half.",
    "alt": "92c_btui.js:1",
    "how": "or",
    "key": "d",
@@ -50421,7 +50443,21 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 81,
+   "line": 82,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "btCmds",
+   "text": "Whoever is in their front line.",
+   "alt": "92c_btui.js:1",
+   "how": "or",
+   "key": "d",
+   "of": "Attack"
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 85,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50434,7 +50470,7 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 81,
+   "line": 85,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50448,7 +50484,7 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 81,
+   "line": 85,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50462,63 +50498,105 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 81,
+   "line": 85,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "btCmds",
+   "text": "To the front line: full blows, and his bar fills faster. Quick.",
+   "alt": "92c_btui.js:3",
+   "how": "or",
+   "key": "d",
+   "of": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 85,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "btCmds",
+   "text": "To the back line: blades cannot reach him behind a friend. Quick.",
+   "alt": "92c_btui.js:3",
+   "how": "or",
+   "key": "d",
+   "of": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 85,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "btCmds",
+   "text": "To the back line, out from under whatever is coming down on the front. Quick.",
+   "alt": "92c_btui.js:3",
+   "how": "or",
+   "key": "d",
+   "of": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 85,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "btCmds",
    "text": "Gives his place away: the next friend acts at once.",
-   "alt": "92c_btui.js:3",
+   "alt": "92c_btui.js:4",
    "how": "or",
    "key": "d",
    "of": "Wait"
   },
   {
    "file": "92c_btui.js",
-   "line": 81,
+   "line": 85,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "btCmds",
    "text": "Draws the next foe in early. He answers straight after, and harder.",
-   "alt": "92c_btui.js:3",
+   "alt": "92c_btui.js:4",
    "how": "or",
    "key": "d",
    "of": "Wait"
   },
   {
    "file": "92c_btui.js",
-   "line": 82,
+   "line": 86,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "btCmds",
    "text": "The Turn-Stone: his last order never happened. {inv.stones} left until he sleeps.",
-   "alt": "92c_btui.js:4",
+   "alt": "92c_btui.js:5",
    "how": "or",
    "key": "d",
    "of": "Take back"
   },
   {
    "file": "92c_btui.js",
-   "line": 82,
+   "line": 86,
    "kind": "desc",
    "who": "ui",
    "name": null,
    "map": null,
    "fn": "btCmds",
    "text": "Dim. It fills when he sleeps.",
-   "alt": "92c_btui.js:4",
+   "alt": "92c_btui.js:5",
    "how": "or",
    "key": "d",
    "of": "Take back"
   },
   {
    "file": "92c_btui.js",
-   "line": 83,
+   "line": 87,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50531,7 +50609,7 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 83,
+   "line": 87,
    "kind": "desc",
    "who": "ui",
    "name": null,
@@ -50561,7 +50639,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "Any row, from the back",
+   "text": "Either line, from the back",
    "alt": null
   },
   {
@@ -50883,7 +50961,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "It rolls through the front row. Once.",
+   "text": "It rolls through the front line. Once.",
    "alt": null,
    "key": "d",
    "of": "Let the cart go"
@@ -50946,7 +51024,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The front row burns. Once.",
+   "text": "The front line burns. Once.",
    "alt": null,
    "key": "d",
    "of": "Kick over the coals"
@@ -51009,7 +51087,7 @@
    "name": null,
    "map": null,
    "fn": "",
-   "text": "The floor tips. The front row goes sliding back. Once.",
+   "text": "The floor tips. The front line goes sliding back. Once.",
    "alt": null,
    "key": "d",
    "of": "Slip the chain"
@@ -51510,6 +51588,244 @@
    "of": "PASV.shadowfoot"
   },
   {
+   "file": "92o_lines.js",
+   "line": 29,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btClear",
+   "text": "STEPPED CLEAR",
+   "alt": "92o_lines.js:1",
+   "how": "or",
+   "key": "float"
+  },
+  {
+   "file": "92o_lines.js",
+   "line": 29,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "btClear",
+   "text": "CLEAR",
+   "alt": "92o_lines.js:1",
+   "how": "or",
+   "key": "float"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 21,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "btMini",
+   "text": "Hold. Let go on the gold.",
+   "alt": "92p_specials.js:1",
+   "how": "or",
+   "key": "say",
+   "of": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 21,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "btMini",
+   "text": "Tap as the light crosses each mark.",
+   "alt": "92p_specials.js:1",
+   "how": "or",
+   "key": "say",
+   "of": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 21,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "btMini",
+   "text": "The way each arrow points. Quick.",
+   "alt": "92p_specials.js:1",
+   "how": "or",
+   "key": "say",
+   "of": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 21,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "btMini",
+   "text": "Swipe the way each arrow points. Quick.",
+   "alt": "92p_specials.js:1",
+   "how": "or",
+   "key": "say",
+   "of": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 21,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "btMini",
+   "text": "Tap, again and again!",
+   "alt": "92p_specials.js:1",
+   "how": "or",
+   "key": "say",
+   "of": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 21,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "btMini",
+   "text": "Tap as each ring closes.",
+   "alt": "92p_specials.js:1",
+   "how": "or",
+   "key": "say",
+   "of": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 88,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "One great blow at anyone. Breaks what it is gathering.",
+   "alt": null,
+   "key": "d",
+   "of": "The Long Stroke"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 89,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Six arrows, up and over, among all of them.",
+   "alt": null,
+   "key": "d",
+   "of": "Six Away"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 90,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Five cuts at anyone before it can blink. All five, and he takes a turn with him.",
+   "alt": null,
+   "key": "d",
+   "of": "Stolen Minute"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 92,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Down on all of them. They burn.",
+   "alt": null,
+   "key": "d",
+   "of": "Falling Star"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 93,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "He comes down on one of them with all of it.",
+   "alt": null,
+   "key": "d",
+   "of": "All of It"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 94,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "The spring goes. Everyone in their front line is hit, and comes round later.",
+   "alt": null,
+   "key": "d",
+   "of": "Overwound"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 95,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "go",
+   "text": "LATER",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 95,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "Hurts all of them, and sends every one of them further down the line.",
+   "alt": null,
+   "key": "d",
+   "of": "Borrowed Minute"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 96,
+   "kind": "sys",
+   "who": "sys",
+   "name": null,
+   "map": null,
+   "fn": "go",
+   "text": "HELD",
+   "alt": null,
+   "key": "float"
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 96,
+   "kind": "desc",
+   "who": "ui",
+   "name": null,
+   "map": null,
+   "fn": "",
+   "text": "The floor takes hold of every one of them.",
+   "alt": null,
+   "key": "d",
+   "of": "Deep Roots"
+  },
+  {
    "file": "95_input.js",
    "line": 22,
    "kind": "sys",
@@ -51742,31 +52058,7 @@
   },
   {
    "file": "97b_lastturn.js",
-   "line": 100,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "ltRevoke",
-   "text": "Reach for one of them. Tap a friend.",
-   "alt": "97b_lastturn.js:2",
-   "how": "or"
-  },
-  {
-   "file": "97b_lastturn.js",
-   "line": 100,
-   "kind": "narr",
-   "who": "narr",
-   "name": null,
-   "map": null,
-   "fn": "ltRevoke",
-   "text": "Reach for one of them. Left, right, Enter.",
-   "alt": "97b_lastturn.js:2",
-   "how": "or"
-  },
-  {
-   "file": "97b_lastturn.js",
-   "line": 103,
+   "line": 97,
    "kind": "line",
    "who": "???",
    "name": null,
@@ -51777,7 +52069,7 @@
   },
   {
    "file": "97b_lastturn.js",
-   "line": 117,
+   "line": 112,
    "kind": "line",
    "who": "???",
    "name": null,
@@ -52505,6 +52797,30 @@
    "text": "Move a finger",
    "alt": null,
    "where": ".o"
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 285,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "hlwFright",
+   "text": "Hm?",
+   "alt": null,
+   "where": "vcSay()"
+  },
+  {
+   "file": "90zo_hollow.js",
+   "line": 287,
+   "kind": "look",
+   "who": "narr",
+   "name": null,
+   "map": null,
+   "fn": "hlwFright",
+   "text": "Waaah!",
+   "alt": null,
+   "where": "vcSay()"
   },
   {
    "file": "90zp_south.js",
@@ -58304,7 +58620,7 @@
   },
   {
    "file": "97b_lastturn.js",
-   "line": 121,
+   "line": 116,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -58316,7 +58632,7 @@
   },
   {
    "file": "97b_lastturn.js",
-   "line": 121,
+   "line": 116,
    "kind": "narr",
    "who": "narr",
    "name": null,
@@ -77403,7 +77719,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 26,
+   "line": 27,
    "where": "btFace12()",
    "ui": false,
    "text": "Weak spot",
@@ -77412,7 +77728,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 37,
+   "line": 38,
    "where": "btSay()",
    "ui": false,
    "text": "Strike Twelve is ready: it stops time and hits them all",
@@ -77421,7 +77737,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 87,
+   "line": 88,
    "where": ".n",
    "ui": true,
    "text": "Blinding spit",
@@ -77430,7 +77746,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 87,
+   "line": 88,
    "where": ".n",
    "ui": true,
    "text": "Curl up",
@@ -77439,7 +77755,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 88,
+   "line": 89,
    "where": ".n",
    "ui": true,
    "text": "Pipe up the swarm",
@@ -77448,7 +77764,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 88,
+   "line": 89,
    "where": ".n",
    "ui": true,
    "text": "Step up",
@@ -77457,7 +77773,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 88,
+   "line": 89,
    "where": ".n",
    "ui": true,
    "text": "Waiting its turn",
@@ -77466,7 +77782,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 89,
+   "line": 90,
    "where": ".n",
    "ui": true,
    "text": "Bring the roof down",
@@ -77475,7 +77791,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 89,
+   "line": 90,
    "where": ".n",
    "ui": true,
    "text": "Call the court",
@@ -77484,7 +77800,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 89,
+   "line": 90,
    "where": ".n",
    "ui": true,
    "text": "Rob the clock",
@@ -77493,7 +77809,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 177,
+   "line": 178,
    "where": ".n",
    "ui": true,
    "text": "Fire flask",
@@ -77502,7 +77818,7 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 214,
+   "line": 215,
    "where": "btSay()",
    "ui": false,
    "text": "Time stops, and lands on all of them",
@@ -77511,7 +77827,16 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 239,
+   "line": 216,
+   "where": ".n",
+   "ui": true,
+   "text": "Strike Twelve",
+   "fn": "btHour",
+   "who": null
+  },
+  {
+   "file": "92b_battle.js",
+   "line": 240,
    "where": "btSay()",
    "ui": false,
    "text": "They go first",
@@ -77520,11 +77845,29 @@
   },
   {
    "file": "92b_battle.js",
-   "line": 239,
+   "line": 240,
    "where": "btSay()",
    "ui": false,
    "text": "You go first",
    "fn": "btFight",
+   "who": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 6,
+   "where": ".fwd",
+   "ui": false,
+   "text": "x x , xx xx , xxx xxx , xxxx xxxx , xxxxxxxxxx, xxxx xxxx , xxx xxx , xx xx , x x",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 6,
+   "where": ".bck",
+   "ui": false,
+   "text": "x x , xx xx , xxx xxx , xxxx xxxx ,xxxxxxxxxx , xxxx xxxx , xxx xxx , xx xx , x x",
+   "fn": "",
    "who": null
   },
   {
@@ -77583,7 +77926,7 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 77,
+   "line": 81,
    "where": ".n",
    "ui": true,
    "text": "Strike Twelve",
@@ -77592,7 +77935,34 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 82,
+   "line": 81,
+   "where": ".cls",
+   "ui": false,
+   "text": "hr sp",
+   "fn": "btCmds",
+   "who": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 85,
+   "where": ".n",
+   "ui": true,
+   "text": "Step up",
+   "fn": "btCmds",
+   "who": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 85,
+   "where": ".n",
+   "ui": true,
+   "text": "Step back",
+   "fn": "btCmds",
+   "who": null
+  },
+  {
+   "file": "92c_btui.js",
+   "line": 86,
    "where": ".n",
    "ui": true,
    "text": "Take back",
@@ -77601,7 +77971,7 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 83,
+   "line": 87,
    "where": ".n",
    "ui": true,
    "text": "Steal turn",
@@ -77610,7 +77980,7 @@
   },
   {
    "file": "92c_btui.js",
-   "line": 147,
+   "line": 156,
    "where": "v.querySelector()",
    "ui": false,
    "text": ".xb i",
@@ -77700,7 +78070,7 @@
   },
   {
    "file": "92h_btread.js",
-   "line": 51,
+   "line": 46,
    "where": "e.className=",
    "ui": false,
    "text": "fr on",
@@ -77709,7 +78079,7 @@
   },
   {
    "file": "92h_btread.js",
-   "line": 56,
+   "line": 51,
    "where": "l.textContent=",
    "ui": false,
    "text": "Strike!",
@@ -77718,7 +78088,7 @@
   },
   {
    "file": "92h_btread.js",
-   "line": 59,
+   "line": 54,
    "where": "btNote()",
    "ui": false,
    "text": "The Twelve",
@@ -78383,6 +78753,105 @@
    "who": null
   },
   {
+   "file": "92o_lines.js",
+   "line": 29,
+   "where": "btFace12()",
+   "ui": false,
+   "text": "Stepped clear",
+   "fn": "btClear",
+   "who": null
+  },
+  {
+   "file": "92o_lines.js",
+   "line": 43,
+   "where": "btNote()",
+   "ui": false,
+   "text": "Front and back",
+   "fn": "btTeach",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 57,
+   "where": "l.textContent=",
+   "ui": false,
+   "text": "Strike!",
+   "fn": "BTL.ui.open",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 58,
+   "where": "e.className=",
+   "ui": false,
+   "text": "fr on",
+   "fn": "btMiniUi",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 88,
+   "where": ".n",
+   "ui": true,
+   "text": "The Long Stroke",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 89,
+   "where": ".n",
+   "ui": true,
+   "text": "Six Away",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 90,
+   "where": ".n",
+   "ui": true,
+   "text": "Stolen Minute",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 92,
+   "where": ".n",
+   "ui": true,
+   "text": "Falling Star",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 93,
+   "where": ".n",
+   "ui": true,
+   "text": "All of It",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 95,
+   "where": ".n",
+   "ui": true,
+   "text": "Borrowed Minute",
+   "fn": "",
+   "who": null
+  },
+  {
+   "file": "92p_specials.js",
+   "line": 96,
+   "where": ".n",
+   "ui": true,
+   "text": "Deep Roots",
+   "fn": "",
+   "who": null
+  },
+  {
    "file": "95_input.js",
    "line": 31,
    "where": "document.querySelectorAl()",
@@ -78681,7 +79150,7 @@
   },
   {
    "file": "97b_lastturn.js",
-   "line": 135,
+   "line": 130,
    "where": "fn ltSkipLabel",
    "ui": false,
    "text": "again to skip",
@@ -78690,7 +79159,7 @@
   },
   {
    "file": "97b_lastturn.js",
-   "line": 135,
+   "line": 130,
    "where": "fn ltSkipLabel",
    "ui": false,
    "text": "skip intro",

@@ -1,0 +1,2 @@
+// how long each backdrop takes to paint, and to draw
+require('./H.js').run('skyt',async h=>{h.log(await h.ev(()=>{const o={};for(const k in BGP){const a=performance.now();BGC[k]=BGP[k].f();o[k]=Math.round(performance.now()-a)}let a=performance.now();bgCloudC();o.cloud=Math.round(performance.now()-a);a=performance.now();bgStarC();o.star=Math.round(performance.now()-a);return JSON.stringify(o)}))},{max:30000});

@@ -13,7 +13,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 ### The Last Turn: the white tower (C01.1)
 
-*11 spoken, 11 narration. To voice: 11 lines, 392 characters.*
+*11 spoken, 9 narration. To voice: 9 lines, 314 characters.*
 
 `97b_lastturn.js:57 ltScript`
 
@@ -42,12 +42,10 @@ Every line the game can say, in the order it is played. Read from the code by `t
 - *Your turn has been revoked.*
 - *There will be no next turn.*
 - **??? (the man in the hood)**: Now...
-- *Reach for one of them. Tap a friend.*
-  - or: Reach for one of them. Left, right, Enter.
 - **??? (the man in the hood)**: Your turn is over.
 - **??? (the man in the hood)**: Let the whole world wait its turn.
 
-`97b_lastturn.js:121 ltEnding`
+`97b_lastturn.js:116 ltEnding`
 
 - *Stone, scattered to the far corners of the world.*
 - *Time passed. How much, no one can say.*
@@ -56,10 +54,11 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 ### The Hollow: he wakes (C01.2)
 
-*7 spoken, 2 narration, 1 things he can say. To voice: 8 lines, 278 characters.*
+*9 spoken, 2 narration, 1 things he can say. To voice: 10 lines, 370 characters.*
 
 `90zo_hollow.js:281 hlwAsk`
 
+- **Inch**: There. Very handsome.
 - **Inch**: I can go, if you like.
 - **Inch**: Or I could stay.
 - ▸ *He says:* Move a finger
@@ -68,11 +67,12 @@ Every line the game can say, in the order it is played. Read from the code by `t
 
 - *Stone. Then a crack of light. Then breath.*
 - **Inch**: You MOVED!
+- **Inch**: You've been in there all this TIME? I put a crown on you!
 - **Inch**: You're the first I've ever seen come BACK.
 - ▸ *He says:* Where are the others?
 - **Inch**: Who?
 - *There were three. It was too bright to see. You reach for your own name, and that has gone too.*
-- **Inch**: I'm Inch. Mostly I ask people things, and wait.
+- **Inch**: I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!
 ### One more passenger: the cart (C01.2 and the ride of C01.3)
 
 *41 spoken, 13 narration, 3 things he can say. To voice: 39 lines, 2141 characters.*
@@ -3818,7 +3818,7 @@ Every line the game can say, in the order it is played. Read from the code by `t
 `92e_btstart.js:8`
 
 - **fighter**: Shoves, slams, stands in front
-- **ranger**: Any row, from the back
+- **ranger**: Either line, from the back
 - **rogue**: First strikes and stolen turns
 - **tiefling**: Hexes, fire and swapped places
 

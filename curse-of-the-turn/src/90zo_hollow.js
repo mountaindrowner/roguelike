@@ -278,13 +278,13 @@ function hlwHurry(){if(!hlwLive()||HLW.st||HLW.t<2||HLW.t>=HLWASK-.4||dlg)return
 addEventListener('pointerdown',hlwHurry,true);addEventListener('keydown',e=>{if(!e.repeat)hlwHurry()},true);
 
 // ---------- he asks, and leaves a silence, and this time somebody answers ----------
-function hlwAsk(){HLW.st=1;openDlg({id:'wisp0',name:'',talk:()=>({start:'a',a:{who:'wisp0',t:'I can go, if you like.',go:'b'},b:{who:'wisp0',t:'Or I could stay.',go:'c'},c:{who:'narr',t:'. . .',o:[['Move a finger',()=>{later(.25,hlwFinger);return null}]]}})},null)}
+function hlwAsk(){HLW.st=1;openDlg({id:'wisp0',name:'',talk:()=>({start:'z',z:{who:'wisp0',t:'There. Very handsome.',go:'a'},a:{who:'wisp0',t:'I can go, if you like.',go:'b'},b:{who:'wisp0',t:'Or I could stay.',go:'c'},c:{who:'narr',t:'. . .',o:[['Move a finger',()=>{later(.25,hlwFinger);return null}]]}})},null)}
 function hlwFinger(){const h=leader();CSC.hold=0;h.wake=T-.45;delete h.wk1;delete h.wk2;HLW.st=2;HLW.w=0;HLW.did={};HLW.off=null;HLW.from=HLW.in.slice()}
 // A finger, and then all of it. Neither of them was expecting it
 function hlwFright(dt,hx,hy){const h=leader(),w0=HLW.w+=dt,w=w0-.8,on=(s,f)=>{if(w0>=s&&!HLW.did[s]){HLW.did[s]=1;f()}},A=HLW.from,hide=[TX(19)+8,FY(11)+6,17],back=[TX(18)+9,FY(15),31],fg=n=>{const p=hlwOn('hand');hlwBu(hx+p[0],hy,p[1]+2,'#aeb0a0',n,24,150,1,.7);hlwBu(hx+p[0],hy,p[1]+2,HLWPAL.leaf[4],3,24,120,1,.7)};
-  on(.05,()=>{hlwTick(.7);fg(6)});on(.45,()=>{hlwTx(A[0],A[1],A[2]+14,'?','#cfefff',1.4,.7);tone(620,.1,'sine',.03,900)});on(1,()=>{hlwTick(1.2);fg(10);SFX.bump();shake(1.5);hlwBu(hx-14,hy,18,'#8a8880',6,30,160,1,.6)});on(1.25,()=>{hlwTx(A[0],A[1],A[2]+14,'!','#cfefff',1.5,.8);tone(700,.08,'sine',.03,1100)});
+  on(.05,()=>{hlwTick(.7);fg(6)});on(.45,()=>{vcSay('tock','Hm?',{pass:1});hlwTx(A[0],A[1],A[2]+14,'?','#cfefff',1.4,.7);tone(620,.1,'sine',.03,900)});on(1,()=>{hlwTick(1.2);fg(10);SFX.bump();shake(1.5);hlwBu(hx-14,hy,18,'#8a8880',6,30,160,1,.6)});on(1.25,()=>{hlwTx(A[0],A[1],A[2]+14,'!','#cfefff',1.5,.8);tone(700,.08,'sine',.03,1100)});
   on(1.95,()=>{HLW.off=w0;HLW.w3=[1,1,0];hlwMark(0);for(const[c,n,v]of[[HLWPAL.leaf[2],26,70],[HLWPAL.leaf[3],26,95],[HLWPAL.leaf[4],18,80],[HLWPAL.white[2],14,70],[HLWPAL.rose[2],8,60],[HLWPAL.blue[2],8,60],['#ffeebc',12,110]])hlwBu(hx,hy,24,c,n,v,120,2,1.6);
-    for(let i=0;i<7;i++)later(.1+i*.13,()=>hlwBu(hx+(fr()-.5)*26,hy,38-i*5,i%2?HLWPAL.leaf[3]:HLWPAL.leaf[2],5,34,170,2,.7));tone(1500,.3,'sine',.05,2300);later(.08,()=>tone(1900,.2,'sine',.035,900));hlwTx(HLW.in[0]+8,HLW.in[1],HLW.in[2]+12,'!!','#cfefff',1.7,1.1);bird();
+    for(let i=0;i<7;i++)later(.1+i*.13,()=>hlwBu(hx+(fr()-.5)*26,hy,38-i*5,i%2?HLWPAL.leaf[3]:HLWPAL.leaf[2],5,34,170,2,.7));tone(1500,.3,'sine',.05,2300);later(.08,()=>tone(1900,.2,'sine',.035,900));hlwTx(HLW.in[0]+8,HLW.in[1],HLW.in[2]+12,'!!','#cfefff',1.7,1.1);later(.12,()=>vcSay('tock','Waaah!',{pass:1}));bird();
     // his three things again, coming down the scale; the last is the crown, landing
     [[.5,784,1800],[.68,659,1200],[1.05,523,2400]].forEach(([at,f,tap],i)=>{hlwN(f,.34,.06,{at});hlwN(f*2,.16,.02,{at});noiseF(.03,.07,'bandpass',tap,4,at);if(i===2)hlwTing(.7,at)})});
   on(2.85,()=>{hlwTx(hx,hy,56,'!','#ffe8b0',1.7,1.1);HLW.jump=T;SFX.step&&SFX.step('dirt',1);turnTo(h,1,0)});
@@ -294,8 +294,8 @@ function hlwFright(dt,hx,hy){const h=leader(),w0=HLW.w+=dt,w=w0-.8,on=(s,f)=>{if
   if(w<1.15){p=A.slice();if(w>.35)p[0]+=Math.sin(w*60)*1.4}else if(w<1.75){p=go(A,hide,hlwEase((w-1.15)/.6),26);if(fr()<.7)hlwBu(...p,'#cfefff',1,14,20,1,.6)}
   else if(w<3.1)p=up(hide,-9+15*hlwEase((w-2.3)/.5));else p=go(up(hide,6),back,hlwEase((w-3.1)/1.3),10);HLW.in=p;
   if(w>4.7&&!HLW.did.end){HLW.did.end=1;hlwEnd()}}
-function hlwEnd(){const h=leader();h.lx=0;h.lift=0;HLW.jump=0;HLW.st=3;story([['narr','Stone. Then a crack of light. Then breath.'],['tock','You MOVED!'],['tock','You\'re the first I\'ve ever seen come BACK.'],['you','Where are the others?'],['tock','Who?'],
-   ['narr','There were three. It was too bright to see. You reach for your own name, and that has gone too.'],['tock','I\'m '+WISP+'. Mostly I ask people things, and wait.']],
+function hlwEnd(){const h=leader();h.lx=0;h.lift=0;HLW.jump=0;HLW.st=3;story([['narr','Stone. Then a crack of light. Then breath.'],['tock','You MOVED!'],['tock','You\'ve been in there all this TIME? I put a crown on you!'],['tock','You\'re the first I\'ve ever seen come BACK.'],['you','Where are the others?'],['tock','Who?'],
+   ['narr','There were three. It was too bright to see. You reach for your own name, and that has gone too.'],['tock','I\'m '+WISP+'. I ask people things, and wait. Nobody ever ANSWERS!']],
    ()=>{HLW.on=0;HLW.quiet=T+4;cutscene=null;hlwMark();showHud(true);hud();bigText('The Hollow','#ffd877','South of the Petal Road');tutSet(1)})}
 // what Inch is carrying, the glint under the water, the light in him, and Inch in front of all of it
 C6.ov.push(()=>{if(!cur||cur.id!=='hollow'||!HLW.on||CSC.black>.97)return;const v=1-Math.max(0,CSC.black),g=FY(HLWAT[1]),t=HLW.t,D=(im,x,y,h,r)=>{const s=w2s(x,y),z=C3.active?c3S(y):SC*(1+JX.zoom);ctx.save();ctx.globalAlpha=v;ctx.translate(s[0],s[1]-h*z);if(r)ctx.rotate(r);ctx.scale(z,z);ctx.imageSmoothingEnabled=false;ctx.drawImage(im,-im.width/2,-im.height/2);ctx.restore()};

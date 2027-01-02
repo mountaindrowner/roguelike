@@ -8,14 +8,14 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 | Who | Part | Voiced | Voice | Lines | Characters | Where | Note |
 |---|---|---|---|---:|---:|---|---|
-| The narrator | Narration | yes | `narr` (chosen) | 540 | 32101 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
+| The narrator | Narration | yes | `narr` (chosen) | 538 | 32023 | hall, town, grove, inn | Also reads what is written on things shown in a story scene: the receipt, the letters. |
 | The voice behind the sheet | Narration | yes, in the voice of `narr` | `narr` (chosen) | 3 | 279 |  | Tells the puppet show when Ashlow does not. It is the story the Vale tells, so the narrator speaks it. |
 | Nell | Main | yes | `nell` (chosen) | 72 | 3752 | hall, town, rowcross, nellhouse |  |
 | Linn | Main | yes | **none yet** | 20 | 898 | frostbell, landing | The novice at Frostbell. Has held the rope for 240 years. Dry, exact, not sorry for herself. |
 | The Master of Seconds | Main | yes | **none yet** | 14 | 591 |  | Runs the forge in the Anvil Deeps, and sells the second stroke. Huge, one fist of iron, tidy about money. Not a shouter: he states prices. Returns in C17 and C18. |
 | Dema | Main | yes | **none yet** | 13 | 547 |  | Fifties. Taught Sella to steer, and to lie with lights. Tired, exact, never asks to be forgiven. |
 | Orris | Main | yes | **none yet** | 12 | 372 | heartfall, inn | A travelling post inspector of the Meridian. In his fifties, exact, dry, very tired, kind without saying so. Was stone in the third chair, his hand on a lock, for two hundred and forty years. Never raises his voice. |
-| Inch | Companion | yes | `inch` (chosen) | 224 | 11474 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
+| Inch | Companion | yes | `inch` (chosen) | 226 | 11566 | town, ashhouse | The wisp. STORY.md calls him Ivalis. |
 | Sister Ashlow | Companion | yes | **none yet** | 41 | 2655 | grove, ashhouse, town |  |
 | Sella | Companion | yes | **none yet** | 41 | 1782 |  | Twenty or so, a pilot. Quick, dry, half a joke ahead of what she feels. Joins in C07. |
 | Tobin | Companion | yes | **none yet** | 30 | 1385 | town, tobinshop |  |
@@ -116,8 +116,8 @@ The rule: Voiced: narration, main characters, companions, antagonists and bosses
 
 The hero's count is the things he can choose to say. Characters are what a voice would have to read; lines the game can no longer reach are left out.
 
-**To voice in Act I: 1422 lines, 76841 characters.** 51260 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
-In the recording script so far (`voice/script.json`, Chapter 1 only): 77 lines, 4075 characters; 77 recorded.
+**To voice in Act I: 1422 lines, 76855 characters.** 51274 characters belong to the 8 voices already designed; 25581 characters belong to 49 people who have no voice yet.
+In the recording script so far (`voice/script.json`, Chapter 1 only): 81 lines, 4176 characters; 81 recorded.
 
 ## Everyone in the story, all four acts
 

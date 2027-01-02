@@ -1,13 +1,133 @@
 {
  "lines": [
   {
+   "key": "82b4c266",
+   "voice": "inch",
+   "who": "tock",
+   "text": "Waaah!",
+   "say": "[screams in fright, comic yelp] Waaah!",
+   "ch": "C01",
+   "place": "hollow",
+   "kind": "pass",
+   "dur": 1.59,
+   "gen": {
+    "generation": "1eUilfTxOKBngvczdPsa",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 2",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": -7.7,
+    "date": "2027-01-02"
+   }
+  },
+  {
+   "key": "252c2da1",
+   "voice": "inch",
+   "who": "tock",
+   "text": "Hm?",
+   "say": "[puzzled, a small curious hum] Hm?",
+   "ch": "C01",
+   "place": "hollow",
+   "kind": "pass",
+   "dur": 0.68,
+   "gen": {
+    "generation": "cD0yjP3qkbylTdp7Z3zh",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 2",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": 0.3,
+    "date": "2027-01-02"
+   }
+  },
+  {
+   "key": "e7bbfdef",
+   "voice": "inch",
+   "who": "tock",
+   "text": "I'm Inch. I ask people things, and wait. Nobody ever ANSWERS!",
+   "say": "[catching his breath] I'm Inch. I ask people things, and wait. [incredulous, delighted] Nobody ever ANSWERS!",
+   "ch": "C01",
+   "place": "hollow",
+   "kind": "line",
+   "dur": 5.62,
+   "gen": {
+    "generation": "xP4JsvS3PZzGlfGksiiV",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 2",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": -1.5,
+    "date": "2027-01-02"
+   }
+  },
+  {
+   "key": "77739a87",
+   "voice": "inch",
+   "who": "tock",
+   "text": "You've been in there all this TIME? I put a crown on you!",
+   "say": "[panicking, talking fast, high with disbelief] You've been in there all this TIME? [mortified] I put a crown on you!",
+   "ch": "C01",
+   "place": "hollow",
+   "kind": "line",
+   "dur": 3.68,
+   "gen": {
+    "generation": "YPo9rRwdtfN5fSH1H8bj",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "1 of 2",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": -2.7,
+    "date": "2027-01-02"
+   }
+  },
+  {
+   "key": "af5f1d5c",
+   "voice": "inch",
+   "who": "wisp0",
+   "text": "There. Very handsome.",
+   "say": "[cheerful, pleased with himself] There. Very handsome.",
+   "ch": "C01",
+   "place": "hollow",
+   "kind": "line",
+   "dur": 2.22,
+   "gen": {
+    "generation": "P32XcaYMr7VwEsJ5pYeP",
+    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
+    "take": "2 of 2",
+    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "similarity": "the default"
+    },
+    "gain_db": -1.1,
+    "date": "2027-01-02"
+   }
+  },
+  {
    "key": "b437e2e5",
    "voice": "inch",
    "who": "wisp0",
    "text": "I can go, if you like.",
    "say": "[curious] I can go, if you like.",
    "ch": "C01",
-   "place": "road",
+   "place": "hollow",
    "kind": "line",
    "dur": 1.72,
    "gen": {
@@ -31,7 +151,7 @@
    "text": "Or I could stay.",
    "say": "[hopeful] Or I could stay.",
    "ch": "C01",
-   "place": "road",
+   "place": "hollow",
    "kind": "line",
    "dur": 1.72,
    "gen": {
@@ -77,13 +197,13 @@
    "voice": "inch",
    "who": "tock",
    "text": "You MOVED!",
-   "say": "[excited] You MOVED!",
+   "say": "[shocked, shouting, voice cracking] You MOVED!",
    "ch": "C01",
-   "place": "road",
+   "place": "hollow",
    "kind": "line",
-   "dur": 1.12,
+   "dur": 1.36,
    "gen": {
-    "generation": "TknfHpSJR6ejjptg7A2D",
+    "generation": "Y2suNpRuAEyFu5ZiXqnT",
     "flow": "8Ko7Lu2lxS9GT6MC5SlM",
     "take": "2 of 2",
     "voice_id": "wbKxzf7i4ms0W9HXgpqg",
@@ -92,8 +212,8 @@
      "stability": 0.5,
      "similarity": "the default"
     },
-    "gain_db": -4.0,
-    "date": "2026-12-29"
+    "gain_db": -5.3,
+    "date": "2027-01-02"
    }
   },
   {
@@ -101,23 +221,23 @@
    "voice": "inch",
    "who": "tock",
    "text": "You're the first I've ever seen come BACK.",
-   "say": "You're the first I've ever seen come BACK.",
+   "say": "[breathless, amazed] You're the first I've ever seen come BACK.",
    "ch": "C01",
-   "place": "road",
+   "place": "hollow",
    "kind": "line",
-   "dur": 2.4,
+   "dur": 2.74,
    "gen": {
-    "generation": "G91IsnkWY4Udk75nQER1",
+    "generation": "zGFDuE9HOK2wDapmg5YQ",
     "flow": "8Ko7Lu2lxS9GT6MC5SlM",
-    "take": "1 of 1",
+    "take": "1 of 2",
     "voice_id": "wbKxzf7i4ms0W9HXgpqg",
     "model": "eleven_v4",
     "settings": {
      "stability": 0.5,
      "similarity": "the default"
     },
-    "gain_db": 2.1,
-    "date": "2026-12-29"
+    "gain_db": 0.3,
+    "date": "2027-01-02"
    }
   },
   {
@@ -125,13 +245,13 @@
    "voice": "inch",
    "who": "tock",
    "text": "Who?",
-   "say": "[curious] Who?",
+   "say": "[bewildered, still out of breath] Who?",
    "ch": "C01",
-   "place": "road",
+   "place": "hollow",
    "kind": "line",
-   "dur": 0.6,
+   "dur": 0.94,
    "gen": {
-    "generation": "BvF1Bqbl2NhFJH1F2J4D",
+    "generation": "ByR9H1jAE6TQGNxmHdWY",
     "flow": "8Ko7Lu2lxS9GT6MC5SlM",
     "take": "2 of 2",
     "voice_id": "wbKxzf7i4ms0W9HXgpqg",
@@ -140,8 +260,8 @@
      "stability": 0.5,
      "similarity": "the default"
     },
-    "gain_db": 1.3,
-    "date": "2026-12-29"
+    "gain_db": 0.0,
+    "date": "2027-01-02"
    }
   },
   {
@@ -165,30 +285,6 @@
      "similarity": 0.85
     },
     "gain_db": -0.7,
-    "date": "2026-12-29"
-   }
-  },
-  {
-   "key": "b27c3062",
-   "voice": "inch",
-   "who": "tock",
-   "text": "I'm Inch. Mostly I ask people things, and wait.",
-   "say": "I'm Inch. Mostly I ask people things, and wait.",
-   "ch": "C01",
-   "place": "road",
-   "kind": "line",
-   "dur": 4.21,
-   "gen": {
-    "generation": "lrJkhoYOkdNOIRDpd9ux",
-    "flow": "8Ko7Lu2lxS9GT6MC5SlM",
-    "take": "1 of 1",
-    "voice_id": "wbKxzf7i4ms0W9HXgpqg",
-    "model": "eleven_v4",
-    "settings": {
-     "stability": 0.5,
-     "similarity": "the default"
-    },
-    "gain_db": 1.3,
     "date": "2026-12-29"
    }
   },

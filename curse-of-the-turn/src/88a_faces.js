@@ -26,13 +26,13 @@ const inchFace=wow=>{const c=fcCut(32,[
 // something has startled him: it is in the line he is saying
 const inchSay=()=>{const t=typeof dlgSay==='string'&&dlg?dlgSay:'';return dlgNode&&dlgNode.wow||/!|\?\?/.test(t)?INCHW:INCHP};
 SPEAK.tock.img=inchSay;SPEAK.tock.tint=null;SPEAK.wisp0.img=inchSay;SPEAK.wisp0.tint=null;
-// the same person, the size he goes about at: three licks of the flame, and a blink in each
-const INCHS=[0,1,2].map(f=>[0,1].map(b=>{const tip=[['M7 0Q8 3 10.5 2.4'],['M9 0Q8.6 3 10.8 3.2'],['M6 .6Q7.4 2.6 10 1.8']][f][0],tail=[[6,15],[7,15],[5,15]][f],c=fcCut(18,[
+// the same person, the size he goes about at: three licks of the flame, each with a blink, and with eyes wide open
+const INCHS=[0,1,2].map(f=>[0,1,2].map(b=>{const tip=[['M7 0Q8 3 10.5 2.4'],['M9 0Q8.6 3 10.8 3.2'],['M6 .6Q7.4 2.6 10 1.8']][f][0],tail=[[6,15],[7,15],[5,15]][f],c=fcCut(18,[
  ['#2c6cc0',tip+'Q13 5.4 12.4 8Q11.8 11 7.6 11.2Q3 11 2.6 7.6Q2.6 4.8 5 3.6Q7 2.6 7 0Z'],['#9ce0ff',tip.replace('0Q','1.6Q')+'Q11.8 5.8 11.4 7.8Q10.6 10.2 7.6 10.4Q4 10 3.6 7.6Q3.6 5.4 5.6 4.4Q7.2 3.4 7 1.6Z'],
- ['#f4fdff',[[5,5,5,1],[4,6,7,2],[5,8,5,1],[6,9,3,1]]],['#14244c',b?[[5,7,2,1],[8,7,2,1]]:[[5,6,2,1],[8,6,2,1],[6,7,1,1],[9,7,1,1]]],
+ ['#f4fdff',[[5,5,5,1],[4,6,7,2],[5,8,5,1],[6,9,3,1]]],['#14244c',b===2?[[5,5,2,3],[8,5,2,3],[7,9,1,1]]:b?[[5,7,2,1],[8,7,2,1]]:[[5,6,2,1],[8,6,2,1],[6,7,1,1],[9,7,1,1]]],
  ['#16224c',[[4,10,7,1],[3,11,9,1],[3,12,9,1],[4,13,7,1]]],['#3a56a0',[[4,11,2,1],[9,11,2,1],[4,12,1,1]]],['#ffd766',[[7,10,1,2]]],['#b87a24',[[7,12,1,1]]],
  ['#7cc8f8',[[5,14,5,1],[tail[0],tail[1],3,1]]],['#c8f0ff',[[tail[0]+1,tail[1]+1,1,1]]]]),o=document.createElement('canvas');o.width=15;o.height=17;o.getContext('2d').drawImage(c,0,0);return o}));
-const inchNow=()=>INCHS[[0,1,0,2][Math.floor(T*5)%4]][(T%4.2)<.14?1:0];
+const inchNow=()=>INCHS[[0,1,0,2][Math.floor(T*5)%4]][typeof HLW!=='undefined'&&HLW.on&&HLW.st>=2?2:(T%4.2)<.14?1:0];
 // the one who tells it: an open scroll and a brass pen, cut like every other sign in the game
 EMBS.narr=['-',['w','M5 5.4H24V9H5Z'],['b','M8 8H23V25H8Z'],['w','M7 24H27V27.6H7Z'],['k','M10.6 12H19M10.6 15.4H17M10.6 18.8H15',1.3],['r','M29 3Q22 5 19.4 14L21.6 15.4Q28 11.6 29 3Z'],['g','M21 13.6L17.4 21.6',1.8]];
 SPEAK.narr.img=()=>{const c=embC('narr');c.full=1;c.bg=['#4a3060','#2a1840','#120a1e'];return c};
